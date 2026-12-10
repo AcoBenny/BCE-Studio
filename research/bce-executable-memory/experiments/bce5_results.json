@@ -1,0 +1,246 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "luts": [
+    "0x96",
+    "0xe8"
+  ],
+  "lut_checks": 64,
+  "bundle_checks": 100,
+  "integrated_routes": 4,
+  "adaptive_preferences": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "guard_checks": 6,
+  "adder": [
+    {
+      "width": 4,
+      "cases": 259,
+      "primitive_fires": 20,
+      "macro_fires": 8,
+      "primitive_deliveries": 40,
+      "macro_deliveries": 24,
+      "primitive_ms": 7.584,
+      "macro_ms": 3.793,
+      "native_python_add_ms": 0.011
+    },
+    {
+      "width": 8,
+      "cases": 503,
+      "primitive_fires": 40,
+      "macro_fires": 16,
+      "primitive_deliveries": 80,
+      "macro_deliveries": 48,
+      "primitive_ms": 23.163,
+      "macro_ms": 14.7,
+      "native_python_add_ms": 0.029
+    },
+    {
+      "width": 16,
+      "cases": 503,
+      "primitive_fires": 80,
+      "macro_fires": 32,
+      "primitive_deliveries": 160,
+      "macro_deliveries": 96,
+      "primitive_ms": 46.863,
+      "macro_ms": 28.933,
+      "native_python_add_ms": 0.024
+    },
+    {
+      "width": 32,
+      "cases": 503,
+      "primitive_fires": 160,
+      "macro_fires": 64,
+      "primitive_deliveries": 320,
+      "macro_deliveries": 192,
+      "primitive_ms": 94.211,
+      "macro_ms": 61.804,
+      "native_python_add_ms": 0.029
+    }
+  ],
+  "hdc": [
+    {
+      "bits": 256,
+      "pairs": 3,
+      "queries": 90,
+      "top1": 90,
+      "wrong": 0,
+      "held": 0,
+      "exact_fallback": 0,
+      "false_accepted": 0
+    },
+    {
+      "bits": 256,
+      "pairs": 15,
+      "queries": 240,
+      "top1": 160,
+      "wrong": 80,
+      "held": 80,
+      "exact_fallback": 80,
+      "false_accepted": 0
+    },
+    {
+      "bits": 256,
+      "pairs": 63,
+      "queries": 240,
+      "top1": 37,
+      "wrong": 203,
+      "held": 203,
+      "exact_fallback": 203,
+      "false_accepted": 0
+    },
+    {
+      "bits": 256,
+      "pairs": 127,
+      "queries": 240,
+      "top1": 14,
+      "wrong": 226,
+      "held": 226,
+      "exact_fallback": 226,
+      "false_accepted": 0
+    },
+    {
+      "bits": 256,
+      "pairs": 255,
+      "queries": 240,
+      "top1": 9,
+      "wrong": 231,
+      "held": 231,
+      "exact_fallback": 231,
+      "false_accepted": 0
+    },
+    {
+      "bits": 1024,
+      "pairs": 3,
+      "queries": 90,
+      "top1": 90,
+      "wrong": 0,
+      "held": 0,
+      "exact_fallback": 0,
+      "false_accepted": 0
+    },
+    {
+      "bits": 1024,
+      "pairs": 15,
+      "queries": 240,
+      "top1": 240,
+      "wrong": 0,
+      "held": 0,
+      "exact_fallback": 0,
+      "false_accepted": 0
+    },
+    {
+      "bits": 1024,
+      "pairs": 63,
+      "queries": 240,
+      "top1": 148,
+      "wrong": 92,
+      "held": 92,
+      "exact_fallback": 92,
+      "false_accepted": 0
+    },
+    {
+      "bits": 1024,
+      "pairs": 127,
+      "queries": 240,
+      "top1": 68,
+      "wrong": 172,
+      "held": 172,
+      "exact_fallback": 172,
+      "false_accepted": 0
+    },
+    {
+      "bits": 1024,
+      "pairs": 255,
+      "queries": 240,
+      "top1": 37,
+      "wrong": 203,
+      "held": 203,
+      "exact_fallback": 203,
+      "false_accepted": 0
+    },
+    {
+      "bits": 4096,
+      "pairs": 3,
+      "queries": 90,
+      "top1": 90,
+      "wrong": 0,
+      "held": 0,
+      "exact_fallback": 0,
+      "false_accepted": 0
+    },
+    {
+      "bits": 4096,
+      "pairs": 15,
+      "queries": 240,
+      "top1": 240,
+      "wrong": 0,
+      "held": 0,
+      "exact_fallback": 0,
+      "false_accepted": 0
+    },
+    {
+      "bits": 4096,
+      "pairs": 63,
+      "queries": 240,
+      "top1": 239,
+      "wrong": 1,
+      "held": 1,
+      "exact_fallback": 1,
+      "false_accepted": 0
+    },
+    {
+      "bits": 4096,
+      "pairs": 127,
+      "queries": 240,
+      "top1": 232,
+      "wrong": 8,
+      "held": 8,
+      "exact_fallback": 8,
+      "false_accepted": 0
+    },
+    {
+      "bits": 4096,
+      "pairs": 255,
+      "queries": 240,
+      "top1": 157,
+      "wrong": 83,
+      "held": 83,
+      "exact_fallback": 83,
+      "false_accepted": 0
+    }
+  ],
+  "sharding": [
+    {
+      "depth": 0,
+      "regions": 1,
+      "correct": 118,
+      "queries": 960,
+      "bundle_bytes": 128
+    },
+    {
+      "depth": 1,
+      "regions": 4,
+      "correct": 587,
+      "queries": 960,
+      "bundle_bytes": 512
+    },
+    {
+      "depth": 2,
+      "regions": 16,
+      "correct": 958,
+      "queries": 960,
+      "bundle_bytes": 2048
+    },
+    {
+      "depth": 3,
+      "regions": 64,
+      "correct": 960,
+      "queries": 960,
+      "bundle_bytes": 8192
+    }
+  ]
+}
