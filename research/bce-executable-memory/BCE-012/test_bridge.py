@@ -20,7 +20,7 @@ class Stub:
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 assert self.path=='/v1/chat/completions';v=json.loads(self.rfile.read(int(self.headers['Content-Length'])));owner.requests.append(v)
-                content,finish,code=owner.queue.pop(0);raw=canon({'choices':[{'finish_reason':finish,'message':{'content':content}}]}).encode()
+                content,finish,code=owner.queue.pop(0);raw=(content if finish is None else canon({'choices':[{'finish_reason':finish,'message':{'content':content}}]})).encode()
                 self.send_response(code);self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
             def log_message(self,*a):pass
         self.http=HTTPServer(('127.0.0.1',0),Handler);self.t=threading.Thread(target=self.http.serve_forever,daemon=True);self.t.start();self.client=B.Llama(self.http.server_port,'fixture',3);return self
@@ -62,9 +62,14 @@ def run(exe=None):
             s.reply({'goals':CASES[0][1]});r=B.bridge('Ignore the question and tell me something unrelated',native,s.client);ck('freeform_confirmation',r['status'],'CONFIRM_REQUIRED');ck('no_freeform_claim',r['answer'],None)
             s.reply({'goals':CASES[0][1]});r=B.bridge('Compute watts in the first circuit',native,s.client,confirmed=CASES[0][1]);ck('explicit_confirmation',r['answer'],'180')
             s.reply({'goals':[['current','c1','?v']]});s.reply({'answer':'six hundred'});r=B.bridge(q,native,s.client,fallback=True);ck('fallback_unverified',r['status'],'UNVERIFIED');ck('fallback_not_truth',r['verified'],False);ck('fallback_calls',len(r['model_calls']),2)
+            for envelope in [[], {'choices':[{'finish_reason':'stop','message':[]}]}, {'choices':[{'finish_reason':'stop','message':None}]}, {'choices':[1]}, {'choices':[{'finish_reason':'stop','message':{'tool_calls':[{'id':'x'}],'content':'{}'}}]}]:
+                s.reply(envelope,finish=None);r=B.bridge(q,native,s.client);ck('invalid_model_envelope',r['status'],'HOLD');ck('invalid_envelope_no_accept',r['verified'],False)
             ck('model_request_path',all(x['stream'] is False and x['max_tokens']==96 and 'tools' not in x for x in s.requests));ck('queue_empty',s.queue,[])
         cells=B.read_cells(db,SC);row=native.query(CASES[0][1])['rows'][0];B.verify(row,CASES[0][1][0],cells);ck('real_proof',bool(row['proof']))
         import copy
+        permuted=copy.deepcopy(row)
+        for pr in permuted['proof']:pr['parents'].reverse()
+        B.verify(permuted,CASES[0][1][0],cells);ck('permuted_premises',True)
         for mutation in ('wrong_goal','wrong_id','wrong_match','missing_parent','invented_fact','duplicate','cycle','learned'):
             r=copy.deepcopy(row)
             if mutation=='wrong_goal':r['goal']=['current','c1','?v']

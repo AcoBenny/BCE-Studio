@@ -75,7 +75,7 @@ class Llama:
                 if not b:break
             v=strict(bytes(buf));usage=v.get('usage') if isinstance(v,dict) else None
             if type(usage) is dict and all(type(usage.get(k)) is int and usage[k]>=0 for k in ('prompt_tokens','completion_tokens','total_tokens')):record['usage']={k:usage[k] for k in ('prompt_tokens','completion_tokens','total_tokens')}
-            choices=v['choices'];need(type(choices) is list and len(choices)==1,'choice count');ch=choices[0];need(ch['finish_reason']=='stop','incomplete model output');msg=ch['message'];need(not msg.get('tool_calls') and type(msg['content']) is str,'model content');record['status']='OK';record['content']=msg['content'];return msg['content']
+            need(type(v) is dict,'model envelope');choices=v.get('choices');need(type(choices) is list and len(choices)==1,'choice count');ch=choices[0];need(type(ch) is dict and ch.get('finish_reason')=='stop','incomplete model output');msg=ch.get('message');need(type(msg) is dict and not msg.get('tool_calls') and type(msg.get('content')) is str,'model content');record['status']='OK';record['content']=msg['content'];return msg['content']
         except (OSError,ValueError,KeyError,TypeError,http.client.HTTPException) as e:
             record['error']=str(e);raise Rejected('model unavailable/invalid: '+str(e)) from e
         finally:record['elapsed_ms']=(time.monotonic()-start)*1000;c.close()
