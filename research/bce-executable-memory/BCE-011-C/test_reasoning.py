@@ -98,7 +98,7 @@ def graph_tests(exe,root):
                 for y in nodes:
                     a=compare(c,n,['reach',x,y]);ck('subsumption',a['solver'],'table_subsumption');ck('bfs_oracle',a['status'],'OK' if y in seen else 'UNKNOWN')
                 a=compare(c,n,['reach',x,'?v'],route='horn');ck('horn_route',a['solver'],'horn')
-            a=n.query(['reach',nodes[0],'?v'],budget=1);ck('small_budget_hold',a['status'],'HOLD');ck('hold_no_answer',a['proof']+a['matches'],[])
+            g=['reach',nodes[0],'?v'];a=n.query(g,budget=1);ref=c.query(g,budget=1);ck('small_budget_cached_parity',a['status'],ref['status']);ck('small_budget_no_answer',a['proof']+a['matches'],[]);ck('forced_uncached_budget_hold',n.query(g,budget=1,route='horn')['status'],'HOLD')
             neg=both_add(c,n,fact('!edge',nodes[0],nodes[1]));a=compare(c,n,['reach',nodes[0],'?v']);ck('signed_fallback',a['solver'],'horn');both_revoke(c,n,neg)
             both_add(c,n,fact('extra',nodes[0],nodes[-1]));r=both_add(c,n,rule(['reach','?x','?y'],[['extra','?x','?y']]));a=compare(c,n,['reach',nodes[0],nodes[-1]]);ck('third_producer_fallback',a['solver'],'horn');both_revoke(c,n,r)
             ck('same_snapshot',n.ok('snapshot'),snapshot(c))
@@ -133,6 +133,24 @@ def access_mutations(exe,root):
             for u in users:compare(c,n,['allow',u,'file'])
         samples['cache_metrics']=n.ok('metrics');ck('granular_retained_nonzero',samples['cache_metrics']['granular_retained']>0)
     c.close()
+def heldout_tests(exe,root):
+    sc={'edge':['obj','obj'],'extra':['obj','obj'],'reach':['obj','obj']}
+    c=Runtime(root/'heldoutpy.db',sc)
+    with Child(exe,root/'heldout.db',sc) as n:
+        a=both_add(c,n,rule(['reach','?x','?y'],[['edge','?x','?y']]))
+        b=both_add(c,n,rule(['reach','?x','?y'],[['extra','?x','?y']]))
+        f1=both_add(c,n,fact('edge','a','b'));f2=both_add(c,n,fact('extra','a','b'))
+        g=['reach','a','b'];ck('alternate_initial',compare(c,n,g)['status'],'OK');both_revoke(c,n,f1);ck('alternate_survives',compare(c,n,g)['status'],'OK');both_revoke(c,n,b);ck('no_alternate',compare(c,n,g)['status'],'UNKNOWN')
+        neg=both_add(c,n,fact('!reach','a','b'));ck('explicit_refutation',compare(c,n,g)['status'],'REFUTED');both_revoke(c,n,neg);ck('refutation_invalidated',compare(c,n,g)['status'],'UNKNOWN')
+        ck('fresh_unknown_low_budget',n.query(['reach','z','never'],budget=1,route='horn')['status'],'HOLD')
+    c.close()
+    sc,_,rs,_,_,_=fixtures('circuits');c=Runtime(root/'heldout_qpy.db',sc)
+    with Child(exe,root/'heldout_q.db',sc) as n:
+        for h,b,g in rs:both_add(c,n,rule(h,b,g))
+        for a in [('voltage','a','24'),('resistance','a','6'),('voltage','z','1'),('resistance','z','2')]:both_add(c,n,fact(*a))
+        g=['power','a','?v'];ck('quantity_clean',compare(c,n,g)['matches'],[['power','a','96']]);rr=both_add(c,n,fact('voltage','z','2'));ck('quantity_conflict',compare(c,n,g)['status'],'CONFLICT');both_revoke(c,n,rr);ck('quantity_conflict_resolved',compare(c,n,g)['matches'],[['power','a','96']])
+    c.close()
+
 def peak(pid):
     """Observed process peak working set / high-water RSS, not aggregate memory."""
     if sys.platform.startswith('linux'):
@@ -228,7 +246,7 @@ def oracle():
     print('BCE_ORACLE',json.dumps({'seed':SEED,'checks':dict(counts),'total':sum(counts.values())}),flush=True)
 def main(exe):
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td);graph_tests(exe,root);learning_tests(exe,root);access_mutations(exe,root);bench=benchmark(exe,root);matched=matched_process(exe,root)
+        root=Path(td);graph_tests(exe,root);learning_tests(exe,root);access_mutations(exe,root);heldout_tests(exe,root);bench=benchmark(exe,root);matched=matched_process(exe,root)
     print('BCE_REASONING_RESULTS',json.dumps({'seed':SEED,'checks':dict(counts),'total':sum(counts.values()),'samples':samples,'benchmarks':bench,'matched_process_benchmarks':matched,'host':platform.platform(),'python':sys.version},sort_keys=True),flush=True)
 if __name__=='__main__':
     if len(sys.argv)==1:oracle()
