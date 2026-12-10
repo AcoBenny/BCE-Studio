@@ -1,0 +1,610 @@
+﻿2026-12-10T15:47:31.2215470Z Current runner version: '2.338.2'
+2026-12-10T15:47:31.2244826Z ##[group]Runner Image Provisioner
+2026-12-10T15:47:31.2246186Z Hosted Compute Agent
+2026-12-10T15:47:31.2246963Z Version: 20261111.635
+2026-12-10T15:47:31.2247848Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T15:47:31.2248789Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T15:47:31.2249667Z Worker ID: {61541051-f4bf-4140-a6d6-13d0668eab4b}
+2026-12-10T15:47:31.2250556Z Region: westus2
+2026-12-10T15:47:31.2251261Z Cloud: Azure
+2026-12-10T15:47:31.2252000Z ##[endgroup]
+2026-12-10T15:47:31.2253794Z ##[group]Operating System
+2026-12-10T15:47:31.2254541Z Ubuntu
+2026-12-10T15:47:31.2255470Z 24.04.5
+2026-12-10T15:47:31.2256132Z LTS
+2026-12-10T15:47:31.2256817Z ##[endgroup]
+2026-12-10T15:47:31.2257586Z ##[group]Runner Image
+2026-12-10T15:47:31.2258290Z Image: ubuntu-24.04
+2026-12-10T15:47:31.2259125Z Version: 20261129.29.1
+2026-12-10T15:47:31.2260731Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T15:47:31.2262836Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T15:47:31.2264091Z ##[endgroup]
+2026-12-10T15:47:31.2265789Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T15:47:31.2268054Z Contents: read
+2026-12-10T15:47:31.2268909Z Metadata: read
+2026-12-10T15:47:31.2270173Z ##[endgroup]
+2026-12-10T15:47:31.2272824Z Secret source: Actions
+2026-12-10T15:47:31.2273934Z Cache mode: write
+2026-12-10T15:47:31.2275058Z Prepare workflow directory
+2026-12-10T15:47:31.2654825Z Prepare all required actions
+2026-12-10T15:47:31.2709734Z Getting action download info
+2026-12-10T15:47:31.6769214Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-10T15:47:31.9242447Z Complete job name: native (ubuntu-24.04, 10)
+2026-12-10T15:47:32.0052066Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T15:47:32.0052990Z with:
+2026-12-10T15:47:32.0053421Z   persist-credentials: false
+2026-12-10T15:47:32.0053888Z   repository: AcoBenny/JARVIS
+2026-12-10T15:47:32.0057442Z   token: ***
+2026-12-10T15:47:32.0057843Z   ssh-strict: true
+2026-12-10T15:47:32.0058240Z   ssh-user: git
+2026-12-10T15:47:32.0058622Z   clean: true
+2026-12-10T15:47:32.0059019Z   sparse-checkout-cone-mode: true
+2026-12-10T15:47:32.0059484Z   fetch-depth: 1
+2026-12-10T15:47:32.0059868Z   fetch-tags: false
+2026-12-10T15:47:32.0060275Z   show-progress: true
+2026-12-10T15:47:32.0060706Z   lfs: false
+2026-12-10T15:47:32.0061094Z   submodules: false
+2026-12-10T15:47:32.0061501Z   set-safe-directory: true
+2026-12-10T15:47:32.0062161Z ##[endgroup]
+2026-12-10T15:47:32.3378735Z Syncing repository: AcoBenny/JARVIS
+2026-12-10T15:47:32.3386007Z ##[group]Getting Git version info
+2026-12-10T15:47:32.3387842Z Working directory is '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T15:47:32.3390416Z [command]/usr/bin/git version
+2026-12-10T15:47:32.3391932Z git version 2.56.1
+2026-12-10T15:47:32.3432104Z ##[endgroup]
+2026-12-10T15:47:32.3440963Z Temporarily overriding HOME='/home/runner/work/_temp/cea7b2d2-9746-41ea-811e-038c81a2526d' before making global git config changes
+2026-12-10T15:47:32.3444142Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:47:32.3447351Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T15:47:32.3536445Z Deleting the contents of '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T15:47:32.3539644Z ##[group]Initializing the repository
+2026-12-10T15:47:32.3541560Z [command]/usr/bin/git init /home/runner/work/JARVIS/JARVIS
+2026-12-10T15:47:32.3693630Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T15:47:32.3739448Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T15:47:32.3743991Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T15:47:32.3746571Z hint: call:
+2026-12-10T15:47:32.3748359Z hint:
+2026-12-10T15:47:32.3749880Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T15:47:32.3751651Z hint:
+2026-12-10T15:47:32.3753306Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T15:47:32.3756488Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T15:47:32.3758590Z hint:
+2026-12-10T15:47:32.3759864Z hint: 	git branch -m <name>
+2026-12-10T15:47:32.3761438Z hint:
+2026-12-10T15:47:32.3763297Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T15:47:32.3766601Z Initialized empty Git repository in /home/runner/work/JARVIS/JARVIS/.git/
+2026-12-10T15:47:32.3771349Z [command]/usr/bin/git remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-10T15:47:32.3837771Z ##[endgroup]
+2026-12-10T15:47:32.3840194Z ##[group]Disabling automatic garbage collection
+2026-12-10T15:47:32.3842097Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T15:47:32.3918711Z ##[endgroup]
+2026-12-10T15:47:32.3920723Z ##[group]Setting up auth
+2026-12-10T15:47:32.3922774Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:47:32.3988406Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:47:32.4954733Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:47:32.4962407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:47:32.5005174Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T15:47:32.5053327Z ##[endgroup]
+2026-12-10T15:47:32.5056399Z ##[group]Fetching the repository
+2026-12-10T15:47:32.5068557Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2740a2b897e5f351dfe603ec923bb00b5fbe7a69:refs/remotes/origin/research/bce-executable-memory
+2026-12-10T15:47:33.4289750Z From https://github.com/AcoBenny/JARVIS
+2026-12-10T15:47:33.4303674Z  * [new ref]         2740a2b897e5f351dfe603ec923bb00b5fbe7a69 -> origin/research/bce-executable-memory
+2026-12-10T15:47:33.4305987Z ##[endgroup]
+2026-12-10T15:47:33.4307076Z ##[group]Determining the checkout info
+2026-12-10T15:47:33.4318704Z ##[endgroup]
+2026-12-10T15:47:33.4319373Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T15:47:33.4371395Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T15:47:33.4410736Z ##[group]Checking out the ref
+2026-12-10T15:47:33.4412788Z [command]/usr/bin/git checkout --progress --force -B research/bce-executable-memory refs/remotes/origin/research/bce-executable-memory
+2026-12-10T15:47:33.4591803Z Switched to a new branch 'research/bce-executable-memory'
+2026-12-10T15:47:33.4596583Z branch 'research/bce-executable-memory' set up to track 'origin/research/bce-executable-memory'.
+2026-12-10T15:47:33.4603615Z ##[endgroup]
+2026-12-10T15:47:33.4659719Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T15:47:33.4706051Z 2740a2b897e5f351dfe603ec923bb00b5fbe7a69
+2026-12-10T15:47:33.4717292Z ##[group]Removing auth
+2026-12-10T15:47:33.4718855Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:47:33.4759110Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:47:33.4996251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:47:33.5017780Z http.https://github.com/.extraheader
+2026-12-10T15:47:33.5036744Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T15:47:33.5067154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:47:33.5291908Z ##[endgroup]
+2026-12-10T15:47:33.5510024Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T15:47:33.5510482Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T15:47:33.5511002Z [36;1mSet-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-011-B')[0m
+2026-12-10T15:47:33.5511521Z [36;1mpython -B restore_frozen.py[0m
+2026-12-10T15:47:33.5511878Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T15:47:33.5549297Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-10T15:47:33.5549652Z ##[endgroup]
+2026-12-10T15:47:35.0746983Z BCE_CHECKOUT_BYTES {"restored": [], "verified": 57}
+2026-12-10T15:47:35.1403058Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T15:47:35.1403397Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T15:47:35.1403776Z [36;1mSet-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-011-B')[0m
+2026-12-10T15:47:35.1404152Z [36;1mpython -B ci_build.py[0m
+2026-12-10T15:47:35.1404409Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T15:47:35.1434841Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-10T15:47:35.1435416Z ##[endgroup]
+2026-12-10T15:47:35.8096522Z BCE_HOST {"os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "machine": "x86_64", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "cpu_count": 2}
+2026-12-10T15:47:35.8097321Z BCE_COMMAND ['rustc', '-Vv']
+2026-12-10T15:47:35.9696169Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T15:47:35.9697366Z binary: rustc
+2026-12-10T15:47:35.9697927Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T15:47:35.9698640Z commit-date: 2026-11-25
+2026-12-10T15:47:35.9699122Z host: x86_64-unknown-linux-gnu
+2026-12-10T15:47:35.9699596Z release: 1.100.1
+2026-12-10T15:47:35.9835841Z LLVM version: 23.1.5
+2026-12-10T15:47:36.0255241Z BCE_COMMAND ['cargo', '--version']
+2026-12-10T15:47:36.4612242Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-10T15:47:36.5426428Z BCE_LOCK_SHA256 4103c1a6503fdae14385e7c8eb2a1b2b67c776f48e2e52bc56af989ee6badf2c
+2026-12-10T15:47:36.5427102Z BCE_LOCK_BEGIN
+2026-12-10T15:47:36.5445787Z # This file is automatically @generated by Cargo.
+2026-12-10T15:47:36.5446586Z # It is not intended for manual editing.
+2026-12-10T15:47:36.5450216Z version = 4
+2026-12-10T15:47:36.5465333Z 
+2026-12-10T15:47:36.5480263Z [[package]]
+2026-12-10T15:47:36.5481815Z name = "autocfg"
+2026-12-10T15:47:36.5482260Z version = "1.5.1"
+2026-12-10T15:47:36.5482937Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5486670Z checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+2026-12-10T15:47:36.5487276Z 
+2026-12-10T15:47:36.5487537Z [[package]]
+2026-12-10T15:47:36.5487964Z name = "bce-native-foundation"
+2026-12-10T15:47:36.5488464Z version = "0.1.0"
+2026-12-10T15:47:36.5488886Z dependencies = [
+2026-12-10T15:47:36.5489396Z  "keccak",
+2026-12-10T15:47:36.5496673Z  "num-bigint",
+2026-12-10T15:47:36.5497165Z  "num-rational",
+2026-12-10T15:47:36.5515299Z  "num-traits",
+2026-12-10T15:47:36.5535575Z  "serde_json",
+2026-12-10T15:47:36.5536029Z  "sha2",
+2026-12-10T15:47:36.5536435Z  "sha3",
+2026-12-10T15:47:36.5536788Z ]
+2026-12-10T15:47:36.5537052Z 
+2026-12-10T15:47:36.5537287Z [[package]]
+2026-12-10T15:47:36.5537709Z name = "bce-native-memory"
+2026-12-10T15:47:36.5538163Z version = "0.1.0"
+2026-12-10T15:47:36.5538565Z dependencies = [
+2026-12-10T15:47:36.5538979Z  "bce-native-foundation",
+2026-12-10T15:47:36.5539419Z  "libsqlite3-sys",
+2026-12-10T15:47:36.5539816Z  "rusqlite",
+2026-12-10T15:47:36.5540184Z  "serde_json",
+2026-12-10T15:47:36.5540570Z ]
+2026-12-10T15:47:36.5540830Z 
+2026-12-10T15:47:36.5541086Z [[package]]
+2026-12-10T15:47:36.5541507Z name = "bitflags"
+2026-12-10T15:47:36.5542363Z version = "2.13.2"
+2026-12-10T15:47:36.5542919Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5543668Z checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+2026-12-10T15:47:36.5544197Z 
+2026-12-10T15:47:36.5544433Z [[package]]
+2026-12-10T15:47:36.5544827Z name = "block-buffer"
+2026-12-10T15:47:36.5545582Z version = "0.10.4"
+2026-12-10T15:47:36.5546097Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5546862Z checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+2026-12-10T15:47:36.5547511Z dependencies = [
+2026-12-10T15:47:36.5547911Z  "generic-array",
+2026-12-10T15:47:36.5548295Z ]
+2026-12-10T15:47:36.5548563Z 
+2026-12-10T15:47:36.5548796Z [[package]]
+2026-12-10T15:47:36.5549174Z name = "cc"
+2026-12-10T15:47:36.5549548Z version = "1.13.0"
+2026-12-10T15:47:36.5550377Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5551187Z checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+2026-12-10T15:47:36.5551865Z dependencies = [
+2026-12-10T15:47:36.5552267Z  "find-msvc-tools",
+2026-12-10T15:47:36.5552662Z  "shlex",
+2026-12-10T15:47:36.5553038Z ]
+2026-12-10T15:47:36.5553304Z 
+2026-12-10T15:47:36.5553541Z [[package]]
+2026-12-10T15:47:36.5553922Z name = "cfg-if"
+2026-12-10T15:47:36.5554315Z version = "1.0.5"
+2026-12-10T15:47:36.5554847Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5555824Z checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+2026-12-10T15:47:36.5556369Z 
+2026-12-10T15:47:36.5556609Z [[package]]
+2026-12-10T15:47:36.5556999Z name = "cpufeatures"
+2026-12-10T15:47:36.5557417Z version = "0.2.17"
+2026-12-10T15:47:36.5557882Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5558639Z checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+2026-12-10T15:47:36.5559282Z dependencies = [
+2026-12-10T15:47:36.5559716Z  "libc",
+2026-12-10T15:47:36.5560156Z ]
+2026-12-10T15:47:36.5560410Z 
+2026-12-10T15:47:36.5560646Z [[package]]
+2026-12-10T15:47:36.5561032Z name = "crypto-common"
+2026-12-10T15:47:36.5561449Z version = "0.1.7"
+2026-12-10T15:47:36.5561977Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5562722Z checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+2026-12-10T15:47:36.5563228Z dependencies = [
+2026-12-10T15:47:36.5563465Z  "generic-array",
+2026-12-10T15:47:36.5563703Z  "typenum",
+2026-12-10T15:47:36.5563924Z ]
+2026-12-10T15:47:36.5564038Z 
+2026-12-10T15:47:36.5564146Z [[package]]
+2026-12-10T15:47:36.5564360Z name = "digest"
+2026-12-10T15:47:36.5564528Z version = "0.10.7"
+2026-12-10T15:47:36.5564772Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5565723Z checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+2026-12-10T15:47:36.5566186Z dependencies = [
+2026-12-10T15:47:36.5566436Z  "block-buffer",
+2026-12-10T15:47:36.5566686Z  "crypto-common",
+2026-12-10T15:47:36.5566935Z ]
+2026-12-10T15:47:36.5567056Z 
+2026-12-10T15:47:36.5567161Z [[package]]
+2026-12-10T15:47:36.5567409Z name = "fallible-iterator"
+2026-12-10T15:47:36.5567682Z version = "0.3.0"
+2026-12-10T15:47:36.5568039Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5568832Z checksum = "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+2026-12-10T15:47:36.5569229Z 
+2026-12-10T15:47:36.5569324Z [[package]]
+2026-12-10T15:47:36.5569584Z name = "fallible-streaming-iterator"
+2026-12-10T15:47:36.5569898Z version = "0.1.9"
+2026-12-10T15:47:36.5570260Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5570846Z checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+2026-12-10T15:47:36.5571213Z 
+2026-12-10T15:47:36.5571320Z [[package]]
+2026-12-10T15:47:36.5571706Z name = "find-msvc-tools"
+2026-12-10T15:47:36.5641616Z version = "0.1.17"
+2026-12-10T15:47:36.5642709Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5643423Z checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+2026-12-10T15:47:36.5643850Z 
+2026-12-10T15:47:36.5643978Z [[package]]
+2026-12-10T15:47:36.5644258Z name = "generic-array"
+2026-12-10T15:47:36.5644525Z version = "0.14.7"
+2026-12-10T15:47:36.5645016Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5645621Z checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+2026-12-10T15:47:36.5646048Z dependencies = [
+2026-12-10T15:47:36.5646266Z  "typenum",
+2026-12-10T15:47:36.5646476Z  "version_check",
+2026-12-10T15:47:36.5646697Z ]
+2026-12-10T15:47:36.5646808Z 
+2026-12-10T15:47:36.5646910Z [[package]]
+2026-12-10T15:47:36.5647128Z name = "itoa"
+2026-12-10T15:47:36.5647341Z version = "1.0.19"
+2026-12-10T15:47:36.5647908Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5648496Z checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+2026-12-10T15:47:36.5648868Z 
+2026-12-10T15:47:36.5648957Z [[package]]
+2026-12-10T15:47:36.5649176Z name = "keccak"
+2026-12-10T15:47:36.5649419Z version = "0.1.6"
+2026-12-10T15:47:36.5649779Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5650363Z checksum = "cb26cec98cce3a3d96cbb7bced3c4b16e3d13f27ec56dbd62cbc8f39cfb9d653"
+2026-12-10T15:47:36.5650877Z dependencies = [
+2026-12-10T15:47:36.5651127Z  "cpufeatures",
+2026-12-10T15:47:36.5651375Z ]
+2026-12-10T15:47:36.5651502Z 
+2026-12-10T15:47:36.5651597Z [[package]]
+2026-12-10T15:47:36.5651834Z name = "libc"
+2026-12-10T15:47:36.5652084Z version = "0.2.191"
+2026-12-10T15:47:36.5652483Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5653099Z checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+2026-12-10T15:47:36.5653489Z 
+2026-12-10T15:47:36.5653601Z [[package]]
+2026-12-10T15:47:36.5653856Z name = "libsqlite3-sys"
+2026-12-10T15:47:36.5654137Z version = "0.39.1"
+2026-12-10T15:47:36.5654530Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5655318Z checksum = "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+2026-12-10T15:47:36.5655830Z dependencies = [
+2026-12-10T15:47:36.5656074Z  "cc",
+2026-12-10T15:47:36.5656332Z  "pkg-config",
+2026-12-10T15:47:36.5656589Z  "vcpkg",
+2026-12-10T15:47:36.5656811Z ]
+2026-12-10T15:47:36.5656932Z 
+2026-12-10T15:47:36.5657067Z [[package]]
+2026-12-10T15:47:36.5657293Z name = "memchr"
+2026-12-10T15:47:36.5657535Z version = "2.8.4"
+2026-12-10T15:47:36.5657888Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5658479Z checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+2026-12-10T15:47:36.5658838Z 
+2026-12-10T15:47:36.5658932Z [[package]]
+2026-12-10T15:47:36.5659178Z name = "num-bigint"
+2026-12-10T15:47:36.5659418Z version = "0.4.6"
+2026-12-10T15:47:36.5659805Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5660434Z checksum = "a5e44f723f1133c9deac646763579fdb3ac745e418f2a7af9cd0c431da1f20b9"
+2026-12-10T15:47:36.5660951Z dependencies = [
+2026-12-10T15:47:36.5661214Z  "num-integer",
+2026-12-10T15:47:36.5661463Z  "num-traits",
+2026-12-10T15:47:36.5661704Z ]
+2026-12-10T15:47:36.5661839Z 
+2026-12-10T15:47:36.5661941Z [[package]]
+2026-12-10T15:47:36.5662184Z name = "num-integer"
+2026-12-10T15:47:36.5662451Z version = "0.1.47"
+2026-12-10T15:47:36.5662819Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5663377Z checksum = "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+2026-12-10T15:47:36.5663801Z dependencies = [
+2026-12-10T15:47:36.5664033Z  "num-traits",
+2026-12-10T15:47:36.5664267Z ]
+2026-12-10T15:47:36.5664387Z 
+2026-12-10T15:47:36.5664495Z [[package]]
+2026-12-10T15:47:36.5664746Z name = "num-rational"
+2026-12-10T15:47:36.5665801Z version = "0.4.2"
+2026-12-10T15:47:36.5666461Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5667075Z checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
+2026-12-10T15:47:36.5667523Z dependencies = [
+2026-12-10T15:47:36.5667767Z  "num-bigint",
+2026-12-10T15:47:36.5668006Z  "num-integer",
+2026-12-10T15:47:36.5668252Z  "num-traits",
+2026-12-10T15:47:36.5668480Z ]
+2026-12-10T15:47:36.5668601Z 
+2026-12-10T15:47:36.5668704Z [[package]]
+2026-12-10T15:47:36.5668935Z name = "num-traits"
+2026-12-10T15:47:36.5669186Z version = "0.2.19"
+2026-12-10T15:47:36.5669538Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5669921Z checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+2026-12-10T15:47:36.5670237Z dependencies = [
+2026-12-10T15:47:36.5670402Z  "autocfg",
+2026-12-10T15:47:36.5670555Z ]
+2026-12-10T15:47:36.5670641Z 
+2026-12-10T15:47:36.5670849Z [[package]]
+2026-12-10T15:47:36.5671021Z name = "pkg-config"
+2026-12-10T15:47:36.5671198Z version = "0.3.34"
+2026-12-10T15:47:36.5671451Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5671823Z checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
+2026-12-10T15:47:36.5672062Z 
+2026-12-10T15:47:36.5672136Z [[package]]
+2026-12-10T15:47:36.5672294Z name = "proc-macro2"
+2026-12-10T15:47:36.5672509Z version = "1.0.107"
+2026-12-10T15:47:36.5672749Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5673125Z checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+2026-12-10T15:47:36.5673431Z dependencies = [
+2026-12-10T15:47:36.5673612Z  "unicode-ident",
+2026-12-10T15:47:36.5673773Z ]
+2026-12-10T15:47:36.5673851Z 
+2026-12-10T15:47:36.5673919Z [[package]]
+2026-12-10T15:47:36.5674078Z name = "quote"
+2026-12-10T15:47:36.5674242Z version = "1.0.47"
+2026-12-10T15:47:36.5674532Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5675141Z checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+2026-12-10T15:47:36.5675492Z dependencies = [
+2026-12-10T15:47:36.5675665Z  "proc-macro2",
+2026-12-10T15:47:36.5675830Z ]
+2026-12-10T15:47:36.5675911Z 
+2026-12-10T15:47:36.5675983Z [[package]]
+2026-12-10T15:47:36.5676137Z name = "rusqlite"
+2026-12-10T15:47:36.5676308Z version = "0.41.0"
+2026-12-10T15:47:36.5676540Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5676904Z checksum = "9c026b4444579e8d754556c6c75d040d69c4a44283cdb648ab8a8d5965c2cfa8"
+2026-12-10T15:47:36.5677220Z dependencies = [
+2026-12-10T15:47:36.5677387Z  "bitflags",
+2026-12-10T15:47:36.5677557Z  "fallible-iterator",
+2026-12-10T15:47:36.5677751Z  "fallible-streaming-iterator",
+2026-12-10T15:47:36.5677959Z  "libsqlite3-sys",
+2026-12-10T15:47:36.5678128Z  "smallvec",
+2026-12-10T15:47:36.5678286Z ]
+2026-12-10T15:47:36.5678373Z 
+2026-12-10T15:47:36.5678448Z [[package]]
+2026-12-10T15:47:36.5678606Z name = "serde"
+2026-12-10T15:47:36.5678770Z version = "1.0.230"
+2026-12-10T15:47:36.5679022Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5679414Z checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+2026-12-10T15:47:36.5679725Z dependencies = [
+2026-12-10T15:47:36.5679891Z  "serde_core",
+2026-12-10T15:47:36.5680047Z ]
+2026-12-10T15:47:36.5680125Z 
+2026-12-10T15:47:36.5680198Z [[package]]
+2026-12-10T15:47:36.5680359Z name = "serde_core"
+2026-12-10T15:47:36.5680525Z version = "1.0.230"
+2026-12-10T15:47:36.5680757Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5681122Z checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+2026-12-10T15:47:36.5681429Z dependencies = [
+2026-12-10T15:47:36.5681593Z  "serde_derive",
+2026-12-10T15:47:36.5681760Z ]
+2026-12-10T15:47:36.5681837Z 
+2026-12-10T15:47:36.5681907Z [[package]]
+2026-12-10T15:47:36.5682072Z name = "serde_derive"
+2026-12-10T15:47:36.5682243Z version = "1.0.230"
+2026-12-10T15:47:36.5682595Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5682956Z checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+2026-12-10T15:47:36.5683259Z dependencies = [
+2026-12-10T15:47:36.5683425Z  "proc-macro2",
+2026-12-10T15:47:36.5683592Z  "quote",
+2026-12-10T15:47:36.5683747Z  "syn",
+2026-12-10T15:47:36.5683901Z ]
+2026-12-10T15:47:36.5683984Z 
+2026-12-10T15:47:36.5684052Z [[package]]
+2026-12-10T15:47:36.5684211Z name = "serde_json"
+2026-12-10T15:47:36.5684373Z version = "1.0.157"
+2026-12-10T15:47:36.5684601Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5685151Z checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+2026-12-10T15:47:36.5685454Z dependencies = [
+2026-12-10T15:47:36.5685612Z  "itoa",
+2026-12-10T15:47:36.5685763Z  "memchr",
+2026-12-10T15:47:36.5685913Z  "serde",
+2026-12-10T15:47:36.5686170Z  "serde_core",
+2026-12-10T15:47:36.5686330Z  "zmij",
+2026-12-10T15:47:36.5686478Z ]
+2026-12-10T15:47:36.5686569Z 
+2026-12-10T15:47:36.5686637Z [[package]]
+2026-12-10T15:47:36.5686786Z name = "sha2"
+2026-12-10T15:47:36.5686951Z version = "0.10.9"
+2026-12-10T15:47:36.5687185Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5687538Z checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+2026-12-10T15:47:36.5687837Z dependencies = [
+2026-12-10T15:47:36.5688000Z  "cfg-if",
+2026-12-10T15:47:36.5688157Z  "cpufeatures",
+2026-12-10T15:47:36.5688321Z  "digest",
+2026-12-10T15:47:36.5688470Z ]
+2026-12-10T15:47:36.5688552Z 
+2026-12-10T15:47:36.5688623Z [[package]]
+2026-12-10T15:47:36.5688776Z name = "sha3"
+2026-12-10T15:47:36.5688932Z version = "0.10.8"
+2026-12-10T15:47:36.5689174Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5689537Z checksum = "75872d278a8f37ef87fa0ddbda7802605cb18344497949862c0d4dcb291eba60"
+2026-12-10T15:47:36.5689842Z dependencies = [
+2026-12-10T15:47:36.5690002Z  "digest",
+2026-12-10T15:47:36.5690155Z  "keccak",
+2026-12-10T15:47:36.5690299Z ]
+2026-12-10T15:47:36.5690385Z 
+2026-12-10T15:47:36.5690448Z [[package]]
+2026-12-10T15:47:36.5690609Z name = "shlex"
+2026-12-10T15:47:36.5690779Z version = "2.0.1"
+2026-12-10T15:47:36.5691008Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5691377Z checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+2026-12-10T15:47:36.5691612Z 
+2026-12-10T15:47:36.5691684Z [[package]]
+2026-12-10T15:47:36.5691841Z name = "smallvec"
+2026-12-10T15:47:36.5692003Z version = "1.16.6"
+2026-12-10T15:47:36.5692228Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5692584Z checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
+2026-12-10T15:47:36.5692814Z 
+2026-12-10T15:47:36.5692878Z [[package]]
+2026-12-10T15:47:36.5693034Z name = "syn"
+2026-12-10T15:47:36.5693202Z version = "3.0.10"
+2026-12-10T15:47:36.5693429Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5693798Z checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+2026-12-10T15:47:36.5694100Z dependencies = [
+2026-12-10T15:47:36.5694266Z  "proc-macro2",
+2026-12-10T15:47:36.5694425Z  "quote",
+2026-12-10T15:47:36.5694576Z  "unicode-ident",
+2026-12-10T15:47:36.5694732Z ]
+2026-12-10T15:47:36.5694816Z 
+2026-12-10T15:47:36.5695031Z [[package]]
+2026-12-10T15:47:36.5695218Z name = "typenum"
+2026-12-10T15:47:36.5695376Z version = "1.20.1"
+2026-12-10T15:47:36.5695617Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5695985Z checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+2026-12-10T15:47:36.5696219Z 
+2026-12-10T15:47:36.5696292Z [[package]]
+2026-12-10T15:47:36.5696451Z name = "unicode-ident"
+2026-12-10T15:47:36.5696632Z version = "1.0.27"
+2026-12-10T15:47:36.5696874Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5697239Z checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+2026-12-10T15:47:36.5697601Z 
+2026-12-10T15:47:36.5697669Z [[package]]
+2026-12-10T15:47:36.5697830Z name = "vcpkg"
+2026-12-10T15:47:36.5697987Z version = "0.2.15"
+2026-12-10T15:47:36.5698213Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5698581Z checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+2026-12-10T15:47:36.5698818Z 
+2026-12-10T15:47:36.5698896Z [[package]]
+2026-12-10T15:47:36.5699058Z name = "version_check"
+2026-12-10T15:47:36.5699229Z version = "0.9.5"
+2026-12-10T15:47:36.5699457Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5699818Z checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+2026-12-10T15:47:36.5700056Z 
+2026-12-10T15:47:36.5700121Z [[package]]
+2026-12-10T15:47:36.5700278Z name = "zmij"
+2026-12-10T15:47:36.5700534Z version = "1.0.23"
+2026-12-10T15:47:36.5700763Z source = "registry+https://github.com/rust-lang/crates.io-index"
+2026-12-10T15:47:36.5701138Z checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+2026-12-10T15:47:36.5701443Z BCE_LOCK_END
+2026-12-10T15:47:37.5053871Z     Updating crates.io index
+2026-12-10T15:47:37.9940735Z  Downloading crates ...
+2026-12-10T15:47:38.0630674Z   Downloaded block-buffer v0.10.4
+2026-12-10T15:47:38.0702602Z   Downloaded bitflags v2.13.2
+2026-12-10T15:47:38.0813788Z   Downloaded cfg-if v1.0.5
+2026-12-10T15:47:38.0828541Z   Downloaded shlex v2.0.1
+2026-12-10T15:47:38.0845628Z   Downloaded num-traits v0.2.19
+2026-12-10T15:47:38.0875529Z   Downloaded autocfg v1.5.1
+2026-12-10T15:47:38.0900256Z   Downloaded cc v1.13.0
+2026-12-10T15:47:38.0971879Z   Downloaded quote v1.0.47
+2026-12-10T15:47:38.0995200Z   Downloaded proc-macro2 v1.0.107
+2026-12-10T15:47:38.1039956Z   Downloaded serde_derive v1.0.230
+2026-12-10T15:47:38.1084598Z   Downloaded cpufeatures v0.2.17
+2026-12-10T15:47:38.1097733Z   Downloaded pkg-config v0.3.34
+2026-12-10T15:47:38.1118553Z   Downloaded smallvec v1.16.6
+2026-12-10T15:47:38.1130160Z   Downloaded generic-array v0.14.7
+2026-12-10T15:47:38.1141681Z   Downloaded keccak v0.1.6
+2026-12-10T15:47:38.1151168Z   Downloaded unicode-ident v1.0.27
+2026-12-10T15:47:38.1173420Z   Downloaded crypto-common v0.1.7
+2026-12-10T15:47:38.1181098Z   Downloaded fallible-iterator v0.3.0
+2026-12-10T15:47:38.1191349Z   Downloaded itoa v1.0.19
+2026-12-10T15:47:38.1202660Z   Downloaded serde_core v1.0.230
+2026-12-10T15:47:38.1224698Z   Downloaded digest v0.10.7
+2026-12-10T15:47:38.1239345Z   Downloaded version_check v0.9.5
+2026-12-10T15:47:38.1249790Z   Downloaded sha2 v0.10.9
+2026-12-10T15:47:38.1270277Z   Downloaded find-msvc-tools v0.1.17
+2026-12-10T15:47:38.1284075Z   Downloaded memchr v2.8.4
+2026-12-10T15:47:38.1327507Z   Downloaded zmij v1.0.23
+2026-12-10T15:47:38.1342061Z   Downloaded serde_json v1.0.157
+2026-12-10T15:47:38.1401240Z   Downloaded typenum v1.20.1
+2026-12-10T15:47:38.1430097Z   Downloaded num-bigint v0.4.6
+2026-12-10T15:47:38.1467096Z   Downloaded num-integer v0.1.47
+2026-12-10T15:47:38.1479962Z   Downloaded num-rational v0.4.2
+2026-12-10T15:47:38.1490123Z   Downloaded fallible-streaming-iterator v0.1.9
+2026-12-10T15:47:38.1497914Z   Downloaded serde v1.0.230
+2026-12-10T15:47:38.1525234Z   Downloaded rusqlite v0.41.0
+2026-12-10T15:47:38.1580484Z   Downloaded syn v3.0.10
+2026-12-10T15:47:38.1665673Z   Downloaded vcpkg v0.2.15
+2026-12-10T15:47:38.2118407Z   Downloaded sha3 v0.10.8
+2026-12-10T15:47:38.2153230Z   Downloaded libc v0.2.191
+2026-12-10T15:47:38.2519334Z   Downloaded libsqlite3-sys v0.39.1
+2026-12-10T15:47:38.3599648Z BCE_DEPENDENCIES [{"license": "Apache-2.0 OR MIT", "name": "autocfg", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.5.1"}, {"license": "MIT OR Apache-2.0", "name": "bitflags", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "2.13.2"}, {"license": "MIT OR Apache-2.0", "name": "block-buffer", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.10.4"}, {"license": "MIT OR Apache-2.0", "name": "cc", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.13.0"}, {"license": "MIT OR Apache-2.0", "name": "cfg-if", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.5"}, {"license": "MIT OR Apache-2.0", "name": "cpufeatures", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.2.17"}, {"license": "MIT OR Apache-2.0", "name": "crypto-common", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.1.7"}, {"license": "MIT OR Apache-2.0", "name": "digest", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.10.7"}, {"license": "MIT/Apache-2.0", "name": "fallible-iterator", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.3.0"}, {"license": "MIT/Apache-2.0", "name": "fallible-streaming-iterator", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.1.9"}, {"license": "MIT OR Apache-2.0", "name": "find-msvc-tools", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.1.17"}, {"license": "MIT", "name": "generic-array", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.14.7"}, {"license": "MIT OR Apache-2.0", "name": "itoa", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.19"}, {"license": "Apache-2.0 OR MIT", "name": "keccak", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.1.6"}, {"license": "MIT OR Apache-2.0", "name": "libc", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.2.191"}, {"license": "MIT", "name": "libsqlite3-sys", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.39.1"}, {"license": "Unlicense OR MIT", "name": "memchr", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "2.8.4"}, {"license": "MIT OR Apache-2.0", "name": "num-bigint", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.4.6"}, {"license": "MIT OR Apache-2.0", "name": "num-integer", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.1.47"}, {"license": "MIT OR Apache-2.0", "name": "num-rational", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.4.2"}, {"license": "MIT OR Apache-2.0", "name": "num-traits", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.2.19"}, {"license": "MIT OR Apache-2.0", "name": "pkg-config", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.3.34"}, {"license": "MIT OR Apache-2.0", "name": "proc-macro2", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.107"}, {"license": "MIT OR Apache-2.0", "name": "quote", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.47"}, {"license": "MIT", "name": "rusqlite", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.41.0"}, {"license": "MIT OR Apache-2.0", "name": "serde", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.230"}, {"license": "MIT OR Apache-2.0", "name": "serde_core", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.230"}, {"license": "MIT OR Apache-2.0", "name": "serde_derive", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.230"}, {"license": "MIT OR Apache-2.0", "name": "serde_json", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.157"}, {"license": "MIT OR Apache-2.0", "name": "sha2", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.10.9"}, {"license": "MIT OR Apache-2.0", "name": "sha3", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.10.8"}, {"license": "MIT OR Apache-2.0", "name": "shlex", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "2.0.1"}, {"license": "MIT OR Apache-2.0", "name": "smallvec", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.16.6"}, {"license": "MIT OR Apache-2.0", "name": "syn", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "3.0.10"}, {"license": "MIT OR Apache-2.0", "name": "typenum", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.20.1"}, {"license": "(MIT OR Apache-2.0) AND Unicode-3.0", "name": "unicode-ident", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.27"}, {"license": "MIT/Apache-2.0", "name": "vcpkg", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.2.15"}, {"license": "MIT/Apache-2.0", "name": "version_check", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "0.9.5"}, {"license": "MIT", "name": "zmij", "source": "registry+https://github.com/rust-lang/crates.io-index", "version": "1.0.23"}]
+2026-12-10T15:47:38.3620735Z BCE_COMMAND ['cargo', 'test', '--locked', '--release']
+2026-12-10T15:47:38.4541305Z    Compiling version_check v0.9.5
+2026-12-10T15:47:38.4545998Z    Compiling autocfg v1.5.1
+2026-12-10T15:47:42.1396786Z    Compiling generic-array v0.14.7
+2026-12-10T15:47:42.1397523Z    Compiling typenum v1.20.1
+2026-12-10T15:47:42.9008651Z    Compiling num-traits v0.2.19
+2026-12-10T15:47:43.8688359Z    Compiling shlex v2.0.1
+2026-12-10T15:47:43.9773185Z    Compiling find-msvc-tools v0.1.17
+2026-12-10T15:47:44.1436053Z    Compiling cc v1.13.0
+2026-12-10T15:47:44.3148503Z    Compiling block-buffer v0.10.4
+2026-12-10T15:47:44.3887957Z    Compiling crypto-common v0.1.7
+2026-12-10T15:47:45.5365277Z    Compiling serde_core v1.0.230
+2026-12-10T15:47:45.6374602Z    Compiling vcpkg v0.2.15
+2026-12-10T15:47:45.7186097Z    Compiling pkg-config v0.3.34
+2026-12-10T15:47:46.0526107Z    Compiling zmij v1.0.23
+2026-12-10T15:47:46.0726670Z    Compiling libsqlite3-sys v0.39.1
+2026-12-10T15:47:46.1776097Z    Compiling num-integer v0.1.47
+2026-12-10T15:47:46.2471689Z    Compiling digest v0.10.7
+2026-12-10T15:47:46.3870450Z    Compiling serde_json v1.0.157
+2026-12-10T15:47:46.4595254Z    Compiling num-bigint v0.4.6
+2026-12-10T15:47:53.0224053Z    Compiling itoa v1.0.19
+2026-12-10T15:47:53.2016743Z    Compiling memchr v2.8.4
+2026-12-10T15:47:54.2586134Z    Compiling keccak v0.1.6
+2026-12-10T15:47:55.1996386Z    Compiling cpufeatures v0.2.17
+2026-12-10T15:47:55.2302460Z    Compiling cfg-if v1.0.5
+2026-12-10T15:47:55.2776432Z    Compiling sha2 v0.10.9
+2026-12-10T15:47:56.7966193Z    Compiling sha3 v0.10.8
+2026-12-10T15:47:59.3797190Z    Compiling num-rational v0.4.2
+2026-12-10T15:48:00.4571641Z    Compiling fallible-streaming-iterator v0.1.9
+2026-12-10T15:48:00.5412433Z    Compiling fallible-iterator v0.3.0
+2026-12-10T15:48:00.8017112Z    Compiling bitflags v2.13.2
+2026-12-10T15:48:01.0421097Z    Compiling smallvec v1.16.6
+2026-12-10T15:48:01.2066592Z    Compiling bce-native-foundation v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-A)
+2026-12-10T15:48:29.5707108Z    Compiling rusqlite v0.41.0
+2026-12-10T15:48:30.1711273Z    Compiling bce-native-memory v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-B)
+2026-12-10T15:48:34.1112194Z     Finished `release` profile [optimized] target(s) in 55.74s
+2026-12-10T15:48:34.1137751Z      Running unittests src/lib.rs (target/release/build/bce-native-memory/9c28a753a0a79c5a/out/bce_native_memory-9c28a753a0a79c5a)
+2026-12-10T15:48:34.1150025Z 
+2026-12-10T15:48:34.1150347Z running 3 tests
+2026-12-10T15:48:34.1159793Z test tests::exact_id_encoding ... ok
+2026-12-10T15:48:34.1160396Z test tests::macro_hygiene ... ok
+2026-12-10T15:48:34.1176552Z test tests::prefix_address_unique ... ok
+2026-12-10T15:48:34.1176953Z 
+2026-12-10T15:48:34.1177497Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-10T15:48:34.1178171Z 
+2026-12-10T15:48:34.1178726Z      Running unittests src/main.rs (target/release/build/bce-native-memory/a070438b22ee0262/out/bce_native_memory-a070438b22ee0262)
+2026-12-10T15:48:34.1188138Z 
+2026-12-10T15:48:34.1188429Z running 0 tests
+2026-12-10T15:48:34.1188797Z 
+2026-12-10T15:48:34.1189293Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-10T15:48:34.1189982Z    Doc-tests bce_native_memory
+2026-12-10T15:48:34.1190173Z 
+2026-12-10T15:48:34.5547199Z 
+2026-12-10T15:48:34.5547741Z running 0 tests
+2026-12-10T15:48:34.5552777Z 
+2026-12-10T15:48:34.5593149Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-10T15:48:34.5593708Z 
+2026-12-10T15:48:34.5918073Z BCE_COMMAND ['cargo', 'build', '--locked', '--release']
+2026-12-10T15:48:34.6179434Z    Compiling bce-native-memory v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-B)
+2026-12-10T15:48:35.5197615Z     Finished `release` profile [optimized] target(s) in 0.92s
+2026-12-10T15:48:35.5637975Z BCE_BINARY_SHA256 ee0c0c0b0c94100786bb487e213b81ba2ecd1d6ee6ef6ac537cfeb937f287b44
+2026-12-10T15:48:35.5639273Z BCE_COMMAND ['/usr/bin/python', '-B', 'test_memory.py', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-B/target/release/bce-native-memory']
+2026-12-10T15:48:36.9283897Z BCE_CRASH {"op": "add", "boundary": "precommit", "exit": 17}
+2026-12-10T15:48:36.9366669Z BCE_CRASH {"op": "add", "boundary": "postcommit", "exit": 23}
+2026-12-10T15:48:36.9436973Z BCE_CRASH {"op": "revoke", "boundary": "precommit", "exit": 17}
+2026-12-10T15:48:36.9516165Z BCE_CRASH {"op": "revoke", "boundary": "postcommit", "exit": 23}
+2026-12-10T15:48:39.9824193Z BCE_MEMORY_RESULT {"benchmark": {"direct_subject_index": {"checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15", "python_ms": [0.04093100000090999, 0.03885799999636674, 0.032197999999539206, 0.03314900000361831, 0.03316900000527312]}, "inverted": {"checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15", "identity_slot_payload_bytes": 34, "python_ms": [0.48123300000213476, 0.3533940000011171, 0.34596300000089286, 0.3427480000084415, 0.32947900000124264], "rust_body_bytes": 44810, "rust_ms": [0.676733, 0.428956, 0.398691, 0.392352, 0.40447]}, "tree": {"checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15", "identity_slot_payload_bytes": 34, "python_ms": [22.795745999999895, 22.20459000000119, 22.27139900000452, 23.295857999997338, 22.071312999997872], "rust_body_bytes": 44810, "rust_ms": [5.368557, 4.555752, 4.50696, 4.495943, 4.5608699999999995]}}, "checks": {"actual_process_exit": 4, "actual_spark_revoke": 1, "add_id": 160, "add_spark": 160, "bench_checksums": 2, "bench_snapshot": 1, "capacity_rollback": 1, "cascade": 1, "corrupt_reopen_exit": 2, "direct_checksum": 1, "direct_python_db_read": 1, "duplicate_no_event": 160, "dynamic_revoke": 23, "external_reopen": 1, "find_exact": 1920, "held_out_exact": 12, "hygiene_rule": 2, "hygienic_body": 1, "hygienic_id": 1, "import_count": 1, "import_rollback": 2, "inspect": 318, "last_address": 1, "native_compose": 1, "native_macro_python": 1, "native_to_python": 1, "negative_hold": 21, "new_rule": 1, "no_corrupt_result": 2, "no_success_before_crash": 4, "postcommit_recover": 1, "precommit_revoke_rollback": 1, "read_source_digest": 1, "restart": 1, "sequence_import": 1, "snapshot": 4, "tree_real_trace": 32, "unrelated_survives": 1}, "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "seed": 11002, "sqlite_python": "3.45.1", "timings": {"python_db_bytes": 245760, "python_ingest_ms": 1577.855077999999, "python_open_ms": 23.56625800000245, "python_reopen_ms": 19.67775499998936, "rust_db_bytes": 245760, "rust_ingest_ipc_ms": 1191.8549729999909, "rust_open_and_handshake_ms": 2.797426000000769, "rust_reopen_ipc_ms": 9.871982000007051}, "total": 2849, "workload": {"cells": 1024, "queries": 180, "rounds": 5}}
+2026-12-10T15:48:40.1002344Z Post job cleanup.
+2026-12-10T15:48:40.1832825Z [command]/usr/bin/git version
+2026-12-10T15:48:40.1875521Z git version 2.56.1
+2026-12-10T15:48:40.1959965Z Temporarily overriding HOME='/home/runner/work/_temp/1f79812b-893c-4b1f-bad3-90a290512902' before making global git config changes
+2026-12-10T15:48:40.1961123Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T15:48:40.1962076Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T15:48:40.2026513Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T15:48:40.2071805Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T15:48:40.2548446Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T15:48:40.2676814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T15:48:40.3137378Z Cleaning up orphan processes
+2026-12-10T15:48:40.3461788Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

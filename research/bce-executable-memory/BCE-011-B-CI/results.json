@@ -1,0 +1,623 @@
+{
+  "source": "2740a2b897e5f351dfe603ec923bb00b5fbe7a69",
+  "run": 48584747703,
+  "linux": {
+    "job": 149287887875,
+    "result": {
+      "benchmark": {
+        "direct_subject_index": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "python_ms": [
+            0.04093100000090999,
+            0.03885799999636674,
+            0.032197999999539206,
+            0.03314900000361831,
+            0.03316900000527312
+          ]
+        },
+        "inverted": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "identity_slot_payload_bytes": 34,
+          "python_ms": [
+            0.48123300000213476,
+            0.3533940000011171,
+            0.34596300000089286,
+            0.3427480000084415,
+            0.32947900000124264
+          ],
+          "rust_body_bytes": 44810,
+          "rust_ms": [
+            0.676733,
+            0.428956,
+            0.398691,
+            0.392352,
+            0.40447
+          ]
+        },
+        "tree": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "identity_slot_payload_bytes": 34,
+          "python_ms": [
+            22.795745999999895,
+            22.20459000000119,
+            22.27139900000452,
+            23.295857999997338,
+            22.071312999997872
+          ],
+          "rust_body_bytes": 44810,
+          "rust_ms": [
+            5.368557,
+            4.555752,
+            4.50696,
+            4.495943,
+            4.5608699999999995
+          ]
+        }
+      },
+      "checks": {
+        "actual_process_exit": 4,
+        "actual_spark_revoke": 1,
+        "add_id": 160,
+        "add_spark": 160,
+        "bench_checksums": 2,
+        "bench_snapshot": 1,
+        "capacity_rollback": 1,
+        "cascade": 1,
+        "corrupt_reopen_exit": 2,
+        "direct_checksum": 1,
+        "direct_python_db_read": 1,
+        "duplicate_no_event": 160,
+        "dynamic_revoke": 23,
+        "external_reopen": 1,
+        "find_exact": 1920,
+        "held_out_exact": 12,
+        "hygiene_rule": 2,
+        "hygienic_body": 1,
+        "hygienic_id": 1,
+        "import_count": 1,
+        "import_rollback": 2,
+        "inspect": 318,
+        "last_address": 1,
+        "native_compose": 1,
+        "native_macro_python": 1,
+        "native_to_python": 1,
+        "negative_hold": 21,
+        "new_rule": 1,
+        "no_corrupt_result": 2,
+        "no_success_before_crash": 4,
+        "postcommit_recover": 1,
+        "precommit_revoke_rollback": 1,
+        "read_source_digest": 1,
+        "restart": 1,
+        "sequence_import": 1,
+        "snapshot": 4,
+        "tree_real_trace": 32,
+        "unrelated_survives": 1
+      },
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "seed": 11002,
+      "sqlite_python": "3.45.1",
+      "timings": {
+        "python_db_bytes": 245760,
+        "python_ingest_ms": 1577.855077999999,
+        "python_open_ms": 23.56625800000245,
+        "python_reopen_ms": 19.67775499998936,
+        "rust_db_bytes": 245760,
+        "rust_ingest_ipc_ms": 1191.8549729999909,
+        "rust_open_and_handshake_ms": 2.797426000000769,
+        "rust_reopen_ipc_ms": 9.871982000007051
+      },
+      "total": 2849,
+      "workload": {
+        "cells": 1024,
+        "queries": 180,
+        "rounds": 5
+      }
+    },
+    "lock_sha256": "4103c1a6503fdae14385e7c8eb2a1b2b67c776f48e2e52bc56af989ee6badf2c",
+    "binary_sha256": "ee0c0c0b0c94100786bb487e213b81ba2ecd1d6ee6ef6ac537cfeb937f287b44",
+    "checkout": {
+      "restored": [],
+      "verified": 57
+    },
+    "unit_tests": 3
+  },
+  "windows": {
+    "job": 149287888626,
+    "result": {
+      "benchmark": {
+        "direct_subject_index": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "python_ms": [
+            0.05710000004910398,
+            0.04309999985707691,
+            0.0390000000152213,
+            0.03829999991467048,
+            0.03829999991467048
+          ]
+        },
+        "inverted": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "identity_slot_payload_bytes": 34,
+          "python_ms": [
+            0.49379999995835533,
+            0.37919999999758147,
+            0.3626000000167551,
+            0.3606000000218046,
+            0.34979999986717303
+          ],
+          "rust_body_bytes": 44810,
+          "rust_ms": [
+            0.7349,
+            0.5415,
+            0.5363,
+            0.4697,
+            0.4329
+          ]
+        },
+        "tree": {
+          "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+          "identity_slot_payload_bytes": 34,
+          "python_ms": [
+            25.043500000037966,
+            24.4943999998668,
+            24.08459999992374,
+            24.464099999931932,
+            24.528899999950227
+          ],
+          "rust_body_bytes": 44810,
+          "rust_ms": [
+            14.3306,
+            13.2385,
+            13.214500000000001,
+            13.432599999999999,
+            13.8247
+          ]
+        }
+      },
+      "checks": {
+        "actual_process_exit": 4,
+        "actual_spark_revoke": 1,
+        "add_id": 160,
+        "add_spark": 160,
+        "bench_checksums": 2,
+        "bench_snapshot": 1,
+        "capacity_rollback": 1,
+        "cascade": 1,
+        "corrupt_reopen_exit": 2,
+        "direct_checksum": 1,
+        "direct_python_db_read": 1,
+        "duplicate_no_event": 160,
+        "dynamic_revoke": 23,
+        "external_reopen": 1,
+        "find_exact": 1920,
+        "held_out_exact": 12,
+        "hygiene_rule": 2,
+        "hygienic_body": 1,
+        "hygienic_id": 1,
+        "import_count": 1,
+        "import_rollback": 2,
+        "inspect": 318,
+        "last_address": 1,
+        "native_compose": 1,
+        "native_macro_python": 1,
+        "native_to_python": 1,
+        "negative_hold": 21,
+        "new_rule": 1,
+        "no_corrupt_result": 2,
+        "no_success_before_crash": 4,
+        "postcommit_recover": 1,
+        "precommit_revoke_rollback": 1,
+        "read_source_digest": 1,
+        "restart": 1,
+        "sequence_import": 1,
+        "snapshot": 4,
+        "tree_real_trace": 32,
+        "unrelated_survives": 1
+      },
+      "host": "Windows-2022Server-10.0.20348-SP0",
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "seed": 11002,
+      "sqlite_python": "3.49.1",
+      "timings": {
+        "python_db_bytes": 245760,
+        "python_ingest_ms": 33924.91280000013,
+        "python_open_ms": 149.3891000000076,
+        "python_reopen_ms": 22.34030000022358,
+        "rust_db_bytes": 245760,
+        "rust_ingest_ipc_ms": 35237.54609999992,
+        "rust_open_and_handshake_ms": 25.09110000005421,
+        "rust_reopen_ipc_ms": 16.188800000008996
+      },
+      "total": 2849,
+      "workload": {
+        "cells": 1024,
+        "queries": 180,
+        "rounds": 5
+      }
+    },
+    "lock_sha256": "4103c1a6503fdae14385e7c8eb2a1b2b67c776f48e2e52bc56af989ee6badf2c",
+    "binary_sha256": "68c13e740ad1c1ac772a0a6d3689b2411e99ee2067057894b8a36705027039a6",
+    "checkout": {
+      "restored": [
+        {
+          "before_sha256": "1513501228542671e30277d709d289da75dbe093e1df76758bdde31d5ebac1a0",
+          "blob_sha256": "f0e6d6d2b6296ec7f1c089e100022651a63ab29554dee5acf9c114b46e8b6bc2",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/FROZEN_REVIEWER_RUBRIC.md"
+        },
+        {
+          "before_sha256": "d8a41149c56b620d40f3c7b0b251ccc47154c4f6cabfce9e046fdb2a9b2d9884",
+          "blob_sha256": "64ddd47ba04e4f0cbf8b79e20a46135e9555d852347e05446663b2c08a7972db",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/README.md"
+        },
+        {
+          "before_sha256": "f6f779ebc76b47e9bf3b983da742fdd4e448096548264f376ff1aee861c2be0a",
+          "blob_sha256": "3f3f74b4b35396ae80525b7b298de1b986003177e1867e52d758151fbacb175c",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/RED_TEAM.md"
+        },
+        {
+          "before_sha256": "e1e023e3d74c6880b6b29733b058fe7e5ce2d7cde3c76fbd7734d82d06801f24",
+          "blob_sha256": "c683191a6d14f952a315ce5da591c8c8273a349779b5bbf86ec8218a6856a01a",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/REVIEWER_INSTRUCTIONS.md"
+        },
+        {
+          "before_sha256": "668dee5f9418809ab023c932b8317f79da8d8507eb33d475a6fe53381d6d9476",
+          "blob_sha256": "88f6d15aa295a4c5f3a0f79a36ce5c39e6bb57ff2e4873fa1b071443087a6c3d",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/SHA256SUMS.txt"
+        },
+        {
+          "before_sha256": "945cb28a9281fded1c685140d3bb576441872a2edced5c6cf90c5a1ede49398b",
+          "blob_sha256": "17b099de107e0972b83b8f407f43a78aea9abc990afe651f76d7e621fbba80d5",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/adaptive.py"
+        },
+        {
+          "before_sha256": "3df55cbe7119952fca024d91017a8c2ec38550bea1c593e087f5aaff035a993d",
+          "blob_sha256": "79a4997be4ef7f6523c937eb404e873d2527a599e65cc93dc089c7c944da74cb",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/association_reader.json"
+        },
+        {
+          "before_sha256": "d45b4439122e2f41647174edb32e172da6d0c2345578715cc4c0c4978b29cdf5",
+          "blob_sha256": "29bf1469c26cd7df23b8ed9e036286edc5629642953b3c903c3cd0b1ab3efa2f",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/benchmark.py"
+        },
+        {
+          "before_sha256": "a94db2655bce683791692f19dc436d8f6540ebb39af9c0b1366cdeb3e8fb8f28",
+          "blob_sha256": "a46f502fc4009b95f322fa30c602647ec159127269d16fbfeabddbe857a1c712",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/benchmark_initial.json"
+        },
+        {
+          "before_sha256": "ab2edf6413e8f85432a6d3494e16f2d9af84d4cb8561afa3f187fd7d2fd847f0",
+          "blob_sha256": "fd12d4546e7e9b6d827ea23b579cf4b999d3577cc392eeceb645e669476e795b",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/benchmark_materialized.json"
+        },
+        {
+          "before_sha256": "a07f80e7fa38588f70e100a02e30f39dea931dee51d76fbfc33c48af13618f54",
+          "blob_sha256": "06c9e77130848e53c96ea9fe34cc135581bc3f69f169a72eff23dea94169f26b",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/benchmark_results.json"
+        },
+        {
+          "before_sha256": "6166f9a7ff309df31119f26ab390feb6c79bb7851816a9774aab7e95e76f5f33",
+          "blob_sha256": "66e17e777da0e14892519f6429cce12350852626805095b7073b70d08f8c1d98",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/benchmark_run.log"
+        },
+        {
+          "before_sha256": "687625793c24f73c279bd341e45a0d299f25ad19ee81a26130fc64e5162db25d",
+          "blob_sha256": "e14a6aab2f533b091cae399c05302bc05407101a639b66d8d1567793641c9c38",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/cached_reader.json"
+        },
+        {
+          "before_sha256": "5de066bd2a3e3e1decc90daed52eb4fde879cce1e54921dfb9cd208c317f36bd",
+          "blob_sha256": "d12d86e8a15a3a97f23e3c47ba59a8d0a180d2baf287306ed6dc4325e1695259",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/cold_reader.json"
+        },
+        {
+          "before_sha256": "0d803ccf4c50f8da990a737b94c96ed95c57f74dc52b696759197aeb51a73615",
+          "blob_sha256": "80f73c1f17b838008b3e9401e3d0fc2cc29b7c0544c5d7add83316bd117a90e3",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/core.py"
+        },
+        {
+          "before_sha256": "f0fb9dc152e94199f06e83f6e407dd631bd218ee1582aca9dfc439d76c67ec30",
+          "blob_sha256": "fe539cb492cfac15f44dfd3706d07ba0fb09fc1d88dd715834c68a33444fd10a",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/counterexamples.log"
+        },
+        {
+          "before_sha256": "22deaab2438c81873c44593f1dea5c49e253cdbc8fc2acbb9f629c060ae1a5ab",
+          "blob_sha256": "ffc8eb8c21c6f79a0153c8f8d7eea2efae64ad4fc37c6ad48571dcfd653a9a92",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/genesis.py"
+        },
+        {
+          "before_sha256": "c7531a03b163d541c649c76931bfaa2197b1c59e6831e8a4e14f11525ea9d0b7",
+          "blob_sha256": "ebe0ec8dd50a049b23153f440f711a801aa80ef94d07372399901deb974c5973",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/graph_reader.json"
+        },
+        {
+          "before_sha256": "45a10c9caf4eacbee5edcf730888d250c9e203f3033f5388387e127f77dff65e",
+          "blob_sha256": "05e484beb28ea22650fa39982f3824b60e41f4690aac8a2e0fe429a921dc324d",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/legacy_core.py"
+        },
+        {
+          "before_sha256": "5df3a51131f197d5fcdb85b96c93403783e7826f85828cf86afc3f98b4b68cc1",
+          "blob_sha256": "3400f220a37a60765bf8de334e5e8d3574946105129e4377206609abfee7baec",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/limit_probe.py"
+        },
+        {
+          "before_sha256": "5a1beb3ec551d21d8343c5fd4f0c697fc164507095c2c09ad14e3b8f2bb41185",
+          "blob_sha256": "bf1c52f21dbf0b8eb15229bbb2902939fa3a7578940fd4ab59b0d14b975642a9",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/limits.py"
+        },
+        {
+          "before_sha256": "a2c56d5a7d16612d3cecbb2ccca7057120e9d96d9f3e252d03b76f1dc6207926",
+          "blob_sha256": "e269e2a3a4646845ce408e4492cbf39a7e628a75bbc3e0c10273c185b64d234e",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/reader.html"
+        },
+        {
+          "before_sha256": "7264ff9f424fea6adfe7f51b9628b82dc042b0acd5c23bf30c75789e98dfadac",
+          "blob_sha256": "33ffd4e6b248f78bc738df33029f109d75206cd42941855894f2700dc8750178",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/reader_live_blocked.log"
+        },
+        {
+          "before_sha256": "c220fea48ef36ba7689e85d483251f4e87c3c4a140bdb0b8bc61645fbc4447bc",
+          "blob_sha256": "7bd2acaf18da876e05bb35d696efe78370d32172b2e455d26763b60a6254b3f1",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/reader_tests.json"
+        },
+        {
+          "before_sha256": "8571906bccfbde75ea4a8f1f64c88eed1386630791cfd05dfd5bd21bd778c667",
+          "blob_sha256": "14193a3fc9ba0ea2225014ddf2baf4adc9c9423a295a4b01d182d333796568d2",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/regression_adaptive.json"
+        },
+        {
+          "before_sha256": "9d6252dd2b1e0855e48040bed828020de6378cf9ab40894e91d9f3ce433a26b3",
+          "blob_sha256": "6da8684d941f645bd35fba0657287197d0d1c42a76c48face990eee4bd2b3db8",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/regression_core.json"
+        },
+        {
+          "before_sha256": "cdddb7b20044cad08594c6b6b124f135e1e218dd6bb8400656ac799f31cac580",
+          "blob_sha256": "b6e445c9172f9cad895f0d56ba643dbd46771f4099b688f22d3dd2f015bccb14",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/regression_genesis.json"
+        },
+        {
+          "before_sha256": "4d0a5c6ccbe83ec5f262ab45f439ccfeceda964f24f20f0ba0a7f24b1154e64c",
+          "blob_sha256": "06848457c701b2afd0f9a57aa2583bdf2db73da7f181c0a878d08155688e7091",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/runtime.py"
+        },
+        {
+          "before_sha256": "181824b099c099f42356c2d7ad2e64074cac09d20adc9f46e6bfa3d42c5d17bf",
+          "blob_sha256": "abaa262c9911ff4e4d165c4d6d8beca03fed3e0f90aa038caa0d647ccafea4d4",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/runtime_results.json"
+        },
+        {
+          "before_sha256": "ac7c1dbe8b4539b2a4c4faee87aa825ad1a5de7a64165e87954b721cd837ee3f",
+          "blob_sha256": "3dc637cafa86e0860b9512b0aa686f5c8872846c9be7267bf2c495a38d134fb7",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/serve.py"
+        },
+        {
+          "before_sha256": "c54676c12664ee0b0056e502932a9b3fbb677d1e7fa2f096c1a121eb0db7a801",
+          "blob_sha256": "f6706be411a873403c9d94ec0c54aea14b66be8dcd0d915064147d9d2b9993f1",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/subsumed_reader.json"
+        },
+        {
+          "before_sha256": "025c0767dbf3604c35a9d7b27740ec03f66683d9d648ae15581f5290baf36448",
+          "blob_sha256": "90cfdb92977df5f646eeacaad83fca453f95fb5ca73fc805f65945f68cad8e4b",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/test_adaptive.py"
+        },
+        {
+          "before_sha256": "bb707a981eab21a96039dc1a0dd693441dcfa01df06ec76a73cfae902e535cbb",
+          "blob_sha256": "38d1c3d75214c3b1b331e58113354185509ad518b38029f19d54be3d5e67883a",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/test_core.py"
+        },
+        {
+          "before_sha256": "7c41d9862781acb2c151607b013451ee06c5d6b019b0d5f5ac9bc69903f75bb7",
+          "blob_sha256": "414c51a7b56a460e23b57e78d7f26d3f7245464bee9dbdfa24c542ade7144609",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/test_reader_009.py"
+        },
+        {
+          "before_sha256": "5907590fedbcafecad9aa26da75b005f777597dc942511ee94ce8b0c33fbc2e4",
+          "blob_sha256": "7a65dcc2ad5185ab1b64fca4c476d5542bd3b5b3c494a66a38ddf2e31ee390df",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/test_runtime.py"
+        },
+        {
+          "before_sha256": "df901a4d11a81508820c03af6d91964408ea1dacdc693f83b40183d7cbf734d8",
+          "blob_sha256": "350e306245a12614b65e364c15a8d75d8ac5a2823851b802bcd8666b290a6898",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/worker.py"
+        },
+        {
+          "before_sha256": "eec92d16927cafd6cd3d81a05e008403e0ac57991802965d28fce41594b47092",
+          "blob_sha256": "fae8637df987e53767b14b9187f1587a10abf8c21cadac0c97eefeef79f9f289",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-009/workloads.py"
+        },
+        {
+          "before_sha256": "7d86f40aee5728cca800f9b322530f6d4014d11175533bb189108bf32ae0ae54",
+          "blob_sha256": "2751e89a415735e69a2f1bb6ff1b43e2720d360cfdba5801d691d2e37b3f08a3",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/Cargo.lock"
+        },
+        {
+          "before_sha256": "3aa5865eb87fafdb3f90624cffb22629be67d2e57a6874b4ce3c7a994bace5aa",
+          "blob_sha256": "794cbc479bc7b7cb6bb55aa5424acea7c3e77f0a107f2c67241b8fb757f76007",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/Cargo.toml"
+        },
+        {
+          "before_sha256": "6a60b34f50ab6f2b38e1ebc5598aeca6911781affd29d8b7fa15883d44cd5753",
+          "blob_sha256": "95f320383dac2a0fc6a35590d17545858d3bbb5564aad3377984ff4bc1794303",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/README.md"
+        },
+        {
+          "before_sha256": "70d830809ba763741bbbf90e9083b1621482a34c6c81dc1932e44f72b78ea1c8",
+          "blob_sha256": "4876f6b5c14b37a655edfa2e2b11d1e145eafd35d96e525ae57109e805f4ed86",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/SHA256SUMS.txt"
+        },
+        {
+          "before_sha256": "56012e124d308ecedb46a741bd82b72c8ceb4526e338a8a460fd1b29d996a861",
+          "blob_sha256": "fd3ec58b53db78838ccb083d5f1c29998d67d81a8fe29d7c2d56b275c525feb4",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/ci_build.py"
+        },
+        {
+          "before_sha256": "cb18becd30cda5d78cd91e30a568d07756464bf72b461fd5fc33ff24c03ae4aa",
+          "blob_sha256": "15a6edafbbee955b3779556dcff8f2ccb0908b9e78de8cbfb5e0361015c8060e",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/differential.py"
+        },
+        {
+          "before_sha256": "f1de3bed4300a292819f87559168d1757359003140ce36bd0172a5d745685522",
+          "blob_sha256": "4ebf29bf78d3b17d676724296772151cfd67b07416df234565a51db5b5b02a6f",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/oracle_local.json"
+        },
+        {
+          "before_sha256": "ee473f8c5f52fc80c4e3c2f80782a2a7a78aa6d19c0d853e0d69ae3b0d643348",
+          "blob_sha256": "6b385e5753df9c9fdec74af371868dcefb405b28fc27669e655a43daf650b87c",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/src/lib.rs"
+        },
+        {
+          "before_sha256": "ed0e8bdfe3c1330306ff77688cef1343773e745847ad1f342be619d90fc2b2af",
+          "blob_sha256": "73f9842dce0d3dc36873bd8b206f3cd9c592f9437c762518881924316cb66ced",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-A/src/main.rs"
+        },
+        {
+          "before_sha256": "4ac7e591b980bf99a0adfc8961cca715f107f29110ca62d25bb7901108d4a6d4",
+          "blob_sha256": "4103c1a6503fdae14385e7c8eb2a1b2b67c776f48e2e52bc56af989ee6badf2c",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/Cargo.lock"
+        },
+        {
+          "before_sha256": "5d12bfd05604d7746cd52c5f52e24c01cc440a0946b37fff1841b112cf5bcaf9",
+          "blob_sha256": "db81794818cdae2cb3835380c5d37e5b3dcd63f7806c73453dfba181cb61be69",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/Cargo.toml"
+        },
+        {
+          "before_sha256": "a41157b9008e21589173430c207e0a984a02fac3f50f49f6ac39e710e900f96d",
+          "blob_sha256": "935d07fcfae5b0d3b52e94de4a4c42122d3460d3d10ac451481593d1027e44ab",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/README.md"
+        },
+        {
+          "before_sha256": "dbcd637168caf55496c13e54ea850145bbdc3f851eacf886d47d23f3fac1c9f8",
+          "blob_sha256": "2ac01b5fb40881e00b83d5d4d51ff960689f26e5b6547a1045af1d9454a151e7",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/ci_build.py"
+        },
+        {
+          "before_sha256": "1044f5bcc62a938946d852e63f68b4d2790b215822a234cd1518a03581a8e1e0",
+          "blob_sha256": "d329adde0aa7064b07a03fd326dc99d0cf9d0b163ff0c50603d9270228d5e5fe",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/oracle_local.json"
+        },
+        {
+          "before_sha256": "907e28197e2f44b3d64357c2c29e20a679c9ea4b52a20934b313bfd24ccd3645",
+          "blob_sha256": "8ad5efd445fc3d219830fc6953fb44513c30a80ec4355587aef4ddcd56c94016",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/restore_frozen.py"
+        },
+        {
+          "before_sha256": "d8dbb795900f255c4e6f47990403df12ae6f68a9cc604ff9716d6495f3baf273",
+          "blob_sha256": "6dc09f8cd47212ad1494815bd7dd9a8e65cb5abaa55ec5477a5d70dc36944511",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/src/lib.rs"
+        },
+        {
+          "before_sha256": "5ef7dd9fd6ad48c82dfd30491dd1af1fa8d591aa6b1dae71c87805381b844bc4",
+          "blob_sha256": "d7327cbd28a0c3d456c0df72fe192ce95517e9e6482858645b5dd3457530b28a",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/src/main.rs"
+        },
+        {
+          "before_sha256": "2494d97095dec58517b969f8a2aa140b34e9c649941929d856b3f9d3153bf5a5",
+          "blob_sha256": "8f88939486b76277a7b604b49d736adcfa4ee06c5069b7e112b8caa8c45d46e2",
+          "crlf_only": true,
+          "path": "research/bce-executable-memory/BCE-011-B/test_memory.py"
+        }
+      ],
+      "verified": 57
+    },
+    "unit_tests": 3
+  },
+  "stats": {
+    "linux": {
+      "tree": [
+        22.27139900000452,
+        4.555752
+      ],
+      "inverted": [
+        0.34596300000089286,
+        0.40447
+      ],
+      "direct": 0.03316900000527312,
+      "timings": {
+        "python_db_bytes": 245760,
+        "python_ingest_ms": 1577.855077999999,
+        "python_open_ms": 23.56625800000245,
+        "python_reopen_ms": 19.67775499998936,
+        "rust_db_bytes": 245760,
+        "rust_ingest_ipc_ms": 1191.8549729999909,
+        "rust_open_and_handshake_ms": 2.797426000000769,
+        "rust_reopen_ipc_ms": 9.871982000007051
+      }
+    },
+    "windows": {
+      "tree": [
+        24.4943999998668,
+        13.432599999999999
+      ],
+      "inverted": [
+        0.3626000000167551,
+        0.5363
+      ],
+      "direct": 0.0390000000152213,
+      "timings": {
+        "python_db_bytes": 245760,
+        "python_ingest_ms": 33924.91280000013,
+        "python_open_ms": 149.3891000000076,
+        "python_reopen_ms": 22.34030000022358,
+        "rust_db_bytes": 245760,
+        "rust_ingest_ipc_ms": 35237.54609999992,
+        "rust_open_and_handshake_ms": 25.09110000005421,
+        "rust_reopen_ipc_ms": 16.188800000008996
+      }
+    }
+  }
+}
