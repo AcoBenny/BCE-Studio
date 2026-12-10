@@ -1,0 +1,28 @@
+# BCE-008-A | Genesis consolidation spike
+Date: 2026-12-10. Frozen GitHub research base 5e509b5a1bdee7cadd477d60355db2326412d854. Isolated research only. ACP GUIDED; no production modification, CI dispatch, paid jobs, release or independent review.
+
+## Recovery
+Original BCE-006/007 ZIPs were recovered from this conversation, CRC and SHA-256 verified against the previous checkpoint. All 13 entries in their inner SHA256SUMS manifests matched. The originals are preserved unchanged in the combined downloadable package. Their complete GitHub transfer is still not established.
+
+## Decisions and scope
+Use one SQLite-backed authoritative rule store, content-derived rule IDs, typed quantities, exact rational operators, derived sparse 64-root/four-way clue tree, bounded dependency planning and SPARK trace. Macros are validated reusable rule plans keyed by goal/input signature and active rule-set digest; no arbitrary code or learned algebraic rewrite. Explicitly one producer per quantity, single writer, trusted registration, restricted SI domains. No trained semantic model. The electrical examples assume an ideal DC resistive circuit with R>0; dimensional validity alone does not establish physical truth. Cache invalidation is conservative (whole rule-set digest); old plans referring to revoked rules are removed transactionally. RCN uses exact masks and leaf verification. Stable cell address allocation, persistent graph index, HDC routing and UI integration are still open. Reused design mechanisms from BCE-005–007, not wholesale code imports.
+
+## DRP / ARD evidence
+- Soufflé provenance: https://www.souffle-lang.com/provenance (rule/tuple annotations and lazy backward proof reconstruction). Adapt principle; no dependency.
+- SQLite transactions: https://www.sqlite.org/transactional.html (atomicity; not proof of our application's crash/concurrent behavior).
+- Ruler/e-graphs: https://arxiv.org/abs/2108.10436 (rewrite synthesis and validation). Defer rewrite inference; start with structural composition.
+- SymPy assumptions: https://docs.sympy.org/latest/guides/assumptions.html (explicit predicates/unknown). Adapt domain guards; no SymPy import.
+- ARD challenge: rule plans preserve original operations and their guards; inferring an equivalent expression requires separate proof under assumptions. Dimensional types cannot validate real-world laws. Do not equate exact arithmetic with verified semantic truth. Source access to one Soufflé language page failed; provenance and search result used instead. No external library adopted or licensed code copied.
+
+## Reproduction
+From bce008/: `python genesis.py > new-results.json`; `python benchmark.py > new-benchmark.json`. Python 3.13.5 sandbox; stdlib. Two final self-test executions produced byte-identical JSON, 1019 fixture checks. 500 held-out electrical inputs, 200 geometry inputs, 300 exact-clue comparisons vs flat scan, and 19 other checks (first plan, restart, guards, bad registration, corrupted cache, cycle, revocation, unaffected computation). Exact arithmetic, not discovery of new physical laws. First query 24V/6ohm -> 96W; new query after reopen 30V/5ohm -> 180W with cache hit. Work metric 18 -> 2 in four-rule fixture includes planner, clue nodes/leaf tests and execution but excludes tree/index construction and SQL overhead. No claim of global operation count. The self-test originally had 1016 checks; after adding numeric format and budget guards and cache integrity test, 1019.
+
+## Benchmark and limitations
+500 inputs per arm; five rounds; setup excluded; direct Fraction baseline, uncached planner (learning disabled), and warm macro. All answers identical; median 0.2384/82.4141/81.5488 ms respectively. 7000 vs 1000 instrumented work steps, but only ~1.01x wall-clock gain; no meaningful speedup established. Python traced allocation peaks in separate runs 43664/1838215/990337 bytes; not RSS or total SQLite memory. Both DB files 28672 B in fixture. Native formula wins by far. Tree and active rules rebuilt each query, and trace output retained by benchmark. Compare optimized output-to-rule index and persistent indices before claiming RCN benefit. No native Rust compiler in observed environment. No Windows, concurrent writers, crash injection, semantic retrieval, independent qualification, UI integration, or generalized rule induction. Hashes detect accidental alteration, not hostile tampering.
+
+## Next batch / acceptance gate
+1. Unify stable identity/address and dynamic persistent index: atomic update/rollback, exact leaf results across add/revoke, stable addresses after restart, dependency-specific invalidation, no stale result. Compare direct indexed lookup against RCN and count end-to-end setup, RAM and time. Single source of truth; no duplicate graph authority.
+2. Expand typed DSL with explicit object identities, relations, predicates, unknown and conflict states; bounded multi-producer search and counterexamples. Compose generative clues; distinguish trusted rule composition from inferred rule discovery. Evaluate held-out task families and oracle-free abstention. Preserve all earlier negative controls; no arbitrary eval.
+3. Connect BCE-007 reader to actual core events, not fake signals; include exact address, clues, rule versions, guard failures, dependencies, trace and persistence. Independent QA and native Windows before qualification. Rust optimization only after reference behavior frozen.
+
+Status: BCE-008-A local functional spike PASS for listed fixture assertions, broader Genesis HOLD; no production approval. Historical benchmark evidence retained. Next step BCE-008-B persistent cell store + indexed graph + reader integration.
