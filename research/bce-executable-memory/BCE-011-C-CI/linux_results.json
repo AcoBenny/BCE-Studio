@@ -1,0 +1,337 @@
+{
+  "benchmarks": {
+    "access": {
+      "after": {
+        "answer_sha256": "714fe81ef4082d6350ce72dfc6aff2b963dc057ab0e1e8b89c662892e7401e4d",
+        "median_ms": {
+          "direct": 0.18122899999184483,
+          "python": 5.381870000007893,
+          "rust": 9.911346000009758
+        },
+        "ms": {
+          "direct": [
+            0.18122899999184483,
+            0.1852470000045514,
+            0.14178600000036568
+          ],
+          "python": [
+            6.867771000003131,
+            5.381870000007893,
+            5.337087000000906
+          ],
+          "rust": [
+            10.88160200001198,
+            9.911346000009758,
+            9.865950999994766
+          ]
+        }
+      },
+      "before": {
+        "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+        "median_ms": {
+          "direct": 0.16975799999841001,
+          "python": 5.595920999994064,
+          "rust": 10.024798000003443
+        },
+        "ms": {
+          "direct": [
+            0.2066469999988385,
+            0.16975799999841001,
+            0.14502100000868268
+          ],
+          "python": [
+            20.35750299999961,
+            5.447802999995588,
+            5.595920999994064
+          ],
+          "rust": [
+            16.796389000006684,
+            10.024798000003443,
+            9.941893000004143
+          ]
+        }
+      },
+      "facts": 273,
+      "goals": 72,
+      "note": "Python driver peak is cumulative across tests and includes harness. Rust peak is child process. Not matched isolated memory.",
+      "python_driver_peak_process_bytes": 26808320,
+      "python_ingest_ms": 283.13420400000666,
+      "python_mutation_ms": 3.0486240000016096,
+      "python_reopen_ms": 12.252707000001806,
+      "rust_import_ms": 10.480179000012413,
+      "rust_mutation_ipc_ms": 5.170024999998191,
+      "rust_peak_process_bytes": 7938048
+    },
+    "circuits": {
+      "after": {
+        "answer_sha256": "a52c9fb00925685dba4cb639279e60c04579a07d2daa572cb0e559888036375a",
+        "median_ms": {
+          "direct": 0.3851810000128353,
+          "python": 2.3028389999950605,
+          "rust": 4.410562999993317
+        },
+        "ms": {
+          "direct": [
+            0.5024799999944207,
+            0.3825560000052519,
+            0.3851810000128353
+          ],
+          "python": [
+            101.4475600000111,
+            2.3028389999950605,
+            2.2533870000103207
+          ],
+          "rust": [
+            41.259855999996375,
+            4.410562999993317,
+            4.206100000004653
+          ]
+        }
+      },
+      "before": {
+        "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+        "median_ms": {
+          "direct": 0.37579300000345484,
+          "python": 2.279515999987325,
+          "rust": 4.3719919999887225
+        },
+        "ms": {
+          "direct": [
+            0.4847269999999071,
+            0.37579300000345484,
+            0.3692310000076304
+          ],
+          "python": [
+            100.25468599999954,
+            2.279515999987325,
+            2.2277480000099104
+          ],
+          "rust": [
+            39.80216799999425,
+            4.309112999990816,
+            4.3719919999887225
+          ]
+        }
+      },
+      "facts": 64,
+      "goals": 33,
+      "note": "Python driver peak is cumulative across tests and includes harness. Rust peak is child process. Not matched isolated memory.",
+      "python_driver_peak_process_bytes": 27074560,
+      "python_ingest_ms": 66.775118999999,
+      "python_mutation_ms": 2.693820000004621,
+      "python_reopen_ms": 4.052923999992686,
+      "rust_import_ms": 5.937282000004984,
+      "rust_mutation_ipc_ms": 2.974266999999031,
+      "rust_peak_process_bytes": 6434816
+    },
+    "software": {
+      "after": {
+        "answer_sha256": "70d831eb50b2d833e8ba74b340e3eccb29abec42f5eec86d1b36276aea953f93",
+        "median_ms": {
+          "direct": 0.9262629999966521,
+          "python": 12.051059999990343,
+          "rust": 19.87409900000614
+        },
+        "ms": {
+          "direct": [
+            0.942613999995956,
+            0.9262629999966521,
+            0.8617320000041673
+          ],
+          "python": [
+            15.476219000007063,
+            11.980789000006098,
+            12.051059999990343
+          ],
+          "rust": [
+            25.376223999998615,
+            18.733345000001123,
+            19.87409900000614
+          ]
+        }
+      },
+      "before": {
+        "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+        "median_ms": {
+          "direct": 0.6986870000105228,
+          "python": 7.770640999993361,
+          "rust": 13.256216000002041
+        },
+        "ms": {
+          "direct": [
+            0.6986870000105228,
+            0.7135050000073306,
+            0.6428229999926316
+          ],
+          "python": [
+            10.02750400000707,
+            7.770640999993361,
+            7.57109699999603
+          ],
+          "rust": [
+            17.649385999988,
+            13.256216000002041,
+            12.817353999992065
+          ]
+        }
+      },
+      "facts": 113,
+      "goals": 48,
+      "note": "Python driver peak is cumulative across tests and includes harness. Rust peak is child process. Not matched isolated memory.",
+      "python_driver_peak_process_bytes": 26341376,
+      "python_ingest_ms": 118.73801299999798,
+      "python_mutation_ms": 2.934662999990678,
+      "python_reopen_ms": 5.778853999999001,
+      "rust_import_ms": 8.173793999986856,
+      "rust_mutation_ipc_ms": 4.088417999994931,
+      "rust_peak_process_bytes": 7462912
+    }
+  },
+  "checks": {
+    "alternate_initial": 1,
+    "alternate_survives": 1,
+    "bench_add": 3,
+    "benchmark_direct": 18,
+    "benchmark_exact": 18,
+    "bfs_oracle": 720,
+    "bfs_route": 80,
+    "differential": 1183,
+    "disjoint_hit": 1,
+    "explicit_refutation": 1,
+    "external_cache_hold": 1,
+    "forced_uncached_budget_hold": 10,
+    "fresh_unknown_low_budget": 1,
+    "granular_retained_nonzero": 1,
+    "guard_preserved": 1,
+    "horn_route": 80,
+    "id": 230,
+    "learn_ok": 1,
+    "learn_proof": 1,
+    "learned_id": 1,
+    "macro_inactive": 1,
+    "matched_all_answers": 3,
+    "matched_db_unchanged": 6,
+    "matched_direct": 3,
+    "matched_peak_observed": 6,
+    "matched_same_snapshot": 6,
+    "native_macro": 1,
+    "no_alternate": 1,
+    "no_stale": 1,
+    "proof_valid": 1183,
+    "quantity_clean": 1,
+    "quantity_conflict": 1,
+    "quantity_conflict_resolved": 1,
+    "refutation_invalidated": 1,
+    "remote_conflict": 1,
+    "restart_learned_active": 1,
+    "revocation": 35,
+    "revoke_repair": 1,
+    "same_snapshot": 10,
+    "signed_fallback": 10,
+    "small_budget_cached_parity": 10,
+    "small_budget_no_answer": 10,
+    "snapshot_learn": 1,
+    "subsumption": 640,
+    "third_producer_fallback": 10,
+    "unknown_invalidated": 1,
+    "unknown_repaired": 1
+  },
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "matched_process_benchmarks": {
+    "access": {
+      "python": {
+        "batch_ms": [
+          19.67306199999541,
+          5.590190999996025,
+          5.498368999994341
+        ],
+        "cold_ms": 19.67306199999541,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 78.76015700000494,
+        "peak_process_bytes": 25726976,
+        "total_bench_request_ms": 31.602583999998046,
+        "warm_median_ms": 5.544279999995183
+      },
+      "rust": {
+        "batch_ms": [
+          9.491731,
+          3.297881,
+          3.3433759999999997
+        ],
+        "cold_ms": 9.491731,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 7.246941000005336,
+        "peak_process_bytes": 7364608,
+        "total_bench_request_ms": 16.732129999994072,
+        "warm_median_ms": 3.3206284999999998
+      }
+    },
+    "circuits": {
+      "python": {
+        "batch_ms": [
+          100.7340440000064,
+          2.3077879999959805,
+          2.244640000000686
+        ],
+        "cold_ms": 100.7340440000064,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 68.16741499999068,
+        "peak_process_bytes": 26107904,
+        "total_bench_request_ms": 105.7512929999973,
+        "warm_median_ms": 2.2762139999983333
+      },
+      "rust": {
+        "batch_ms": [
+          35.60766,
+          1.2885609999999998,
+          1.236764
+        ],
+        "cold_ms": 35.60766,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 3.2269179999957487,
+        "peak_process_bytes": 6459392,
+        "total_bench_request_ms": 38.5250179999872,
+        "warm_median_ms": 1.2626624999999998
+      }
+    },
+    "software": {
+      "python": {
+        "batch_ms": [
+          10.49089999999353,
+          7.483773999993559,
+          7.373737999998298
+        ],
+        "cold_ms": 10.49089999999353,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 70.34537999999202,
+        "peak_process_bytes": 25124864,
+        "total_bench_request_ms": 27.58436599999925,
+        "warm_median_ms": 7.4287559999959285
+      },
+      "rust": {
+        "batch_ms": [
+          10.754413000000001,
+          6.799343,
+          6.827566
+        ],
+        "cold_ms": 10.754413000000001,
+        "memory_kind": "VmHWM bytes",
+        "open_snapshot_ipc_ms": 4.212483000003431,
+        "peak_process_bytes": 7049216,
+        "total_bench_request_ms": 25.34624799999108,
+        "warm_median_ms": 6.813454500000001
+      }
+    }
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "samples": {
+    "cache_metrics": {
+      "cache_bytes": 4928,
+      "cache_entries": 8,
+      "granular_retained": 164,
+      "invalidated": 134
+    }
+  },
+  "seed": 11003,
+  "total": 4299
+}
