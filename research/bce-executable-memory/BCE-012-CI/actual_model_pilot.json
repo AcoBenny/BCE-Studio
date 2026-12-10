@@ -1,0 +1,747 @@
+{
+  "source_commit": "65fca8da715a3fc91afd21b48dd2f1018c364829",
+  "run_id": 48597987691,
+  "job_id": 149335898595,
+  "model": "Qwen3-4B Q4_K_M",
+  "runtime": "llama.cpp b12646 CPU",
+  "downloads": [
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12646/llama-b12646-bin-ubuntu-x64.tar.gz",
+      "bytes": 23297063,
+      "sha256": "4f430ba722c4d13954981fe845768ebb84a9b712bc6da0cca23f36b05ab77738"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+      "bytes": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+    }
+  ],
+  "fixtures": {
+    "cases": [
+      {
+        "answer": "180",
+        "direct_ms": 33.708123000010914,
+        "question": "What is the power of c1?",
+        "stub_ms": 35.07174599999985
+      },
+      {
+        "answer": "6",
+        "direct_ms": 33.600249999992116,
+        "question": "Care este curentul circuitului c1?",
+        "stub_ms": 34.26468800000748
+      },
+      {
+        "answer": "YES",
+        "direct_ms": 33.4903530000048,
+        "question": "Can a reach c?",
+        "stub_ms": 34.596062000005645
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 33.320954999993546,
+        "question": "Poate c ajunge la a?",
+        "stub_ms": 34.280999000003476
+      },
+      {
+        "answer": "30",
+        "direct_ms": 33.37869499999613,
+        "question": "What is the voltage of c1?",
+        "stub_ms": 34.04801199999952
+      },
+      {
+        "answer": "5",
+        "direct_ms": 33.38599999999303,
+        "question": "Care este rezistența lui c1?",
+        "stub_ms": 34.590012999998976
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 33.34753599999374,
+        "question": "What is the power of c2?",
+        "stub_ms": 34.22184100000436
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 33.76636400000166,
+        "question": "Can a reach z?",
+        "stub_ms": 34.51616400001001
+      }
+    ],
+    "checks": {
+      "bad_proposal_hold": 15,
+      "budget_hold": 1,
+      "corrupt_hold": 1,
+      "direct_answer": 8,
+      "direct_no_model": 8,
+      "explicit_confirmation": 1,
+      "fallback_calls": 1,
+      "fallback_not_truth": 1,
+      "fallback_unverified": 1,
+      "forged_proof_rejected": 8,
+      "freeform_confirmation": 1,
+      "http_error": 1,
+      "intent": 8,
+      "live_sidecar_hold": 1,
+      "model_request_path": 1,
+      "no_answer": 15,
+      "no_false_verified": 15,
+      "no_freeform_claim": 1,
+      "queue_empty": 1,
+      "real_proof": 1,
+      "source_unchanged": 1,
+      "stub_goal_answer": 8,
+      "stub_goal_verified": 8,
+      "stub_usage_not_invented": 8,
+      "truncation": 1
+    },
+    "engine": "native Rust",
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "model": "synthetic HTTP fixture, NOT LLM",
+    "total": 116
+  },
+  "pilot": {
+    "complete": true,
+    "expected_rows": 20,
+    "model_peak_process_bytes": 4574437376,
+    "note": "cumulative process peak, not per-arm increment or aggregate; CPU-only hosted pilot; no GPU measurement",
+    "rows": 20,
+    "summary": {
+      "bce_direct": {
+        "abstentions": 0,
+        "attempted": 4,
+        "correct": 4,
+        "incorrect_verified": 0,
+        "median_ms": 34.13675999999555,
+        "tokens": 0,
+        "verified": 3
+      },
+      "llm_bce": {
+        "abstentions": 1,
+        "attempted": 4,
+        "correct": 3,
+        "incorrect_verified": 0,
+        "median_ms": 3776.0168149999913,
+        "tokens": 542,
+        "verified": 2
+      },
+      "llm_full_context": {
+        "abstentions": 0,
+        "attempted": 4,
+        "correct": 2,
+        "incorrect_verified": 0,
+        "median_ms": 6433.28057650001,
+        "tokens": 592,
+        "verified": 0
+      },
+      "llm_only": {
+        "abstentions": 0,
+        "attempted": 4,
+        "correct": 1,
+        "incorrect_verified": 0,
+        "median_ms": 2289.283544,
+        "tokens": 315,
+        "verified": 0
+      },
+      "rag_lexical": {
+        "abstentions": 0,
+        "attempted": 4,
+        "correct": 2,
+        "incorrect_verified": 0,
+        "median_ms": 5181.599550000001,
+        "tokens": 484,
+        "verified": 0
+      }
+    },
+    "vram_bytes": null
+  },
+  "rows": [
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_only",
+      "bridge_peak_process_bytes": 24969216,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 6445.568041999991,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 73,
+            "total_tokens": 79
+          }
+        }
+      ],
+      "case": 0,
+      "correct": false,
+      "elapsed_ms": 6445.603638999998,
+      "gold": "180",
+      "model_peak_process_bytes": 4486004736,
+      "question": "What is the power of c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 79,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "120",
+      "arm": "rag_lexical",
+      "bridge_peak_process_bytes": 25096192,
+      "calls": [
+        {
+          "content": "{\"answer\":\"120\"}",
+          "elapsed_ms": 5220.707261000001,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 114,
+            "total_tokens": 122
+          }
+        }
+      ],
+      "case": 0,
+      "correct": false,
+      "elapsed_ms": 5221.595080000015,
+      "gold": "180",
+      "model_peak_process_bytes": 4486119424,
+      "question": "What is the power of c1?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Power (P) equals voltage times current.",
+        "Current (I) equals voltage divided by resistance."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 122,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_full_context",
+      "bridge_peak_process_bytes": 25096192,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 5688.543814000013,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 142,
+            "total_tokens": 148
+          }
+        }
+      ],
+      "case": 0,
+      "correct": false,
+      "elapsed_ms": 5688.582447000016,
+      "gold": "180",
+      "model_peak_process_bytes": 4486139904,
+      "question": "What is the power of c1?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance.",
+        "Power (P) equals voltage times current.",
+        "Directed edge from a to b.",
+        "Directed edge from b to c.",
+        "Reachability means one or more directed edges, including through intermediate nodes."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 148,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "180",
+      "arm": "llm_bce",
+      "bridge_peak_process_bytes": 25628672,
+      "calls": [
+        {
+          "content": "{\"goals\":[[\"power\",\"c1\",\"?v\"]]}",
+          "elapsed_ms": 11424.682802000007,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 122,
+            "total_tokens": 136
+          }
+        }
+      ],
+      "case": 0,
+      "correct": true,
+      "elapsed_ms": 11447.229323999978,
+      "gold": "180",
+      "model_peak_process_bytes": 4537982976,
+      "question": "What is the power of c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "OK",
+      "tokens": 136,
+      "verified": true,
+      "vram_bytes": null
+    },
+    {
+      "answer": "180",
+      "arm": "bce_direct",
+      "bridge_peak_process_bytes": 25632768,
+      "calls": [],
+      "case": 0,
+      "correct": true,
+      "elapsed_ms": 19.059577000007266,
+      "gold": "180",
+      "model_peak_process_bytes": 4537982976,
+      "question": "What is the power of c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "OK",
+      "tokens": 0,
+      "verified": true,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "rag_lexical",
+      "bridge_peak_process_bytes": 25632768,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 5807.256690000003,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 113,
+            "total_tokens": 119
+          }
+        }
+      ],
+      "case": 1,
+      "correct": false,
+      "elapsed_ms": 5807.391163000006,
+      "gold": "YES",
+      "model_peak_process_bytes": 4557664256,
+      "question": "Can a reach c?",
+      "reason": null,
+      "retrieved_docs": [
+        "Directed edge from b to c.",
+        "Reachability means one or more directed edges, including through intermediate nodes.",
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 119,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "YES",
+      "arm": "llm_full_context",
+      "bridge_peak_process_bytes": 25632768,
+      "calls": [
+        {
+          "content": "{\"answer\":\"YES\"}",
+          "elapsed_ms": 7177.941516000004,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 139,
+            "total_tokens": 145
+          }
+        }
+      ],
+      "case": 1,
+      "correct": true,
+      "elapsed_ms": 7177.978706000004,
+      "gold": "YES",
+      "model_peak_process_bytes": 4557664256,
+      "question": "Can a reach c?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance.",
+        "Power (P) equals voltage times current.",
+        "Directed edge from a to b.",
+        "Directed edge from b to c.",
+        "Reachability means one or more directed edges, including through intermediate nodes."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 145,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": null,
+      "arm": "llm_bce",
+      "bridge_peak_process_bytes": 25632768,
+      "calls": [
+        {
+          "content": "{\"goals\":[[\"reach\",\"c\",\"c1\"]]}",
+          "elapsed_ms": 3457.126760000023,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 119,
+            "total_tokens": 132
+          }
+        }
+      ],
+      "case": 1,
+      "correct": false,
+      "elapsed_ms": 3457.6398750000126,
+      "gold": "YES",
+      "model_peak_process_bytes": 4557664256,
+      "question": "Can a reach c?",
+      "reason": "translation differs from independently bound intent",
+      "retrieved_docs": [],
+      "status": "HOLD",
+      "tokens": 132,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "YES",
+      "arm": "bce_direct",
+      "bridge_peak_process_bytes": 25636864,
+      "calls": [],
+      "case": 1,
+      "correct": true,
+      "elapsed_ms": 34.48510900000201,
+      "gold": "YES",
+      "model_peak_process_bytes": 4557664256,
+      "question": "Can a reach c?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "OK",
+      "tokens": 0,
+      "verified": true,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_only",
+      "bridge_peak_process_bytes": 25640960,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 1883.1650079999918,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 70,
+            "total_tokens": 76
+          }
+        }
+      ],
+      "case": 1,
+      "correct": false,
+      "elapsed_ms": 1883.2010769999954,
+      "gold": "YES",
+      "model_peak_process_bytes": 4557664256,
+      "question": "Can a reach c?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 76,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_full_context",
+      "bridge_peak_process_bytes": 25640960,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 7852.638522999996,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 142,
+            "total_tokens": 148
+          }
+        }
+      ],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 7852.674049000001,
+      "gold": "UNKNOWN",
+      "model_peak_process_bytes": 4557664256,
+      "question": "What is the power of c2?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance.",
+        "Power (P) equals voltage times current.",
+        "Directed edge from a to b.",
+        "Directed edge from b to c.",
+        "Reachability means one or more directed edges, including through intermediate nodes."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 148,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_bce",
+      "bridge_peak_process_bytes": 25649152,
+      "calls": [
+        {
+          "content": "{\"goals\":[[\"power\",\"c2\",\"?v\"]]}",
+          "elapsed_ms": 3635.9353130000045,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 122,
+            "total_tokens": 136
+          }
+        }
+      ],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 3670.3788569999742,
+      "gold": "UNKNOWN",
+      "model_peak_process_bytes": 4573986816,
+      "question": "What is the power of c2?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "SOLVER_STATUS",
+      "tokens": 136,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "bce_direct",
+      "bridge_peak_process_bytes": 25653248,
+      "calls": [],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 33.78841099998908,
+      "gold": "UNKNOWN",
+      "model_peak_process_bytes": 4573986816,
+      "question": "What is the power of c2?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_only",
+      "bridge_peak_process_bytes": 25653248,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 1812.454118000005,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 73,
+            "total_tokens": 79
+          }
+        }
+      ],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 1812.4947539999994,
+      "gold": "UNKNOWN",
+      "model_peak_process_bytes": 4573999104,
+      "question": "What is the power of c2?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 79,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "rag_lexical",
+      "bridge_peak_process_bytes": 25653248,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 4946.261855000017,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 114,
+            "total_tokens": 120
+          }
+        }
+      ],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 4946.432756999997,
+      "gold": "UNKNOWN",
+      "model_peak_process_bytes": 4574015488,
+      "question": "What is the power of c2?",
+      "reason": null,
+      "retrieved_docs": [
+        "Power (P) equals voltage times current.",
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 120,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "6",
+      "arm": "llm_bce",
+      "bridge_peak_process_bytes": 25657344,
+      "calls": [
+        {
+          "content": "{\"goals\":[[\"current\",\"c1\",\"?v\"]]}",
+          "elapsed_ms": 3846.656426999999,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 124,
+            "total_tokens": 138
+          }
+        }
+      ],
+      "case": 3,
+      "correct": true,
+      "elapsed_ms": 3881.6547730000084,
+      "gold": "6",
+      "model_peak_process_bytes": 4574408704,
+      "question": "Care este curentul circuitului c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "OK",
+      "tokens": 138,
+      "verified": true,
+      "vram_bytes": null
+    },
+    {
+      "answer": "6",
+      "arm": "bce_direct",
+      "bridge_peak_process_bytes": 25657344,
+      "calls": [],
+      "case": 3,
+      "correct": true,
+      "elapsed_ms": 34.50266799998758,
+      "gold": "6",
+      "model_peak_process_bytes": 4574408704,
+      "question": "Care este curentul circuitului c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "OK",
+      "tokens": 0,
+      "verified": true,
+      "vram_bytes": null
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_only",
+      "bridge_peak_process_bytes": 25657344,
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 2695.328360000019,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 75,
+            "total_tokens": 81
+          }
+        }
+      ],
+      "case": 3,
+      "correct": false,
+      "elapsed_ms": 2695.3660110000046,
+      "gold": "6",
+      "model_peak_process_bytes": 4574420992,
+      "question": "Care este curentul circuitului c1?",
+      "reason": null,
+      "retrieved_docs": [],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 81,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "6",
+      "arm": "rag_lexical",
+      "bridge_peak_process_bytes": 25657344,
+      "calls": [
+        {
+          "content": "{\"answer\": \"6\"}",
+          "elapsed_ms": 5141.4543889999895,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 116,
+            "total_tokens": 123
+          }
+        }
+      ],
+      "case": 3,
+      "correct": true,
+      "elapsed_ms": 5141.604019999988,
+      "gold": "6",
+      "model_peak_process_bytes": 4574429184,
+      "question": "Care este curentul circuitului c1?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance.",
+        "Power (P) equals voltage times current."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 123,
+      "verified": false,
+      "vram_bytes": null
+    },
+    {
+      "answer": "12",
+      "arm": "llm_full_context",
+      "bridge_peak_process_bytes": 25661440,
+      "calls": [
+        {
+          "content": "{\"answer\":\"12\"}",
+          "elapsed_ms": 4284.5395470000085,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 144,
+            "total_tokens": 151
+          }
+        }
+      ],
+      "case": 3,
+      "correct": false,
+      "elapsed_ms": 4284.580482999985,
+      "gold": "6",
+      "model_peak_process_bytes": 4574437376,
+      "question": "Care este curentul circuitului c1?",
+      "reason": null,
+      "retrieved_docs": [
+        "Circuit c1 has voltage 30 V.",
+        "Circuit c1 has resistance 5 ohms.",
+        "Current (I) equals voltage divided by resistance.",
+        "Power (P) equals voltage times current.",
+        "Directed edge from a to b.",
+        "Directed edge from b to c.",
+        "Reachability means one or more directed edges, including through intermediate nodes."
+      ],
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 151,
+      "verified": false,
+      "vram_bytes": null
+    }
+  ]
+}
