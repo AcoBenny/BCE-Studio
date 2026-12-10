@@ -15,6 +15,11 @@ fn s(v:&Value)->R<&str>{v.as_str().ok_or_else(||"string".into())}
 fn arr(v:&Value)->R<&Vec<Value>>{v.as_array().ok_or_else(||"array".into())}
 fn canon(v:&Value)->R<String>{b::canonical(v).map_err(err)}
 fn id(v:&Value)->R<String>{b::identity(v).map_err(err)}
+fn hex_id(id:&Id)->String{
+ const DIGITS:&[u8;16]=b"0123456789abcdef";
+ let mut bytes=[0u8;64];for(i,&x)in id.iter().enumerate(){bytes[i*2]=DIGITS[(x>>4)as usize];bytes[i*2+1]=DIGITS[(x&15)as usize];}
+ String::from_utf8(bytes.to_vec()).expect("ASCII hex")
+}
 fn parse_id(x:&str)->R<Id>{if x.len()!=64||!x.bytes().all(|v|v.is_ascii_digit()||(b'a'..=b'f').contains(&v)){return Err("id format".into())}let mut r=[0;32];for i in 0..32{r[i]=u8::from_str_radix(&x[i*2..i*2+2],16).map_err(err)?}Ok(r)}
 fn is_var(v:&Value)->bool{v.as_str().is_some_and(|x|x.starts_with('?'))}
 fn head(v:&Value)->&Value{if v["kind"]=="fact"{&v["atom"]}else{&v["head"]}}
@@ -54,7 +59,7 @@ impl State{
  fn index(&mut self,n:Slot,v:&Value,on:bool){for t in tags(v){if on{self.post.entry(t.clone()).or_default().insert(n);}else if let Some(p)=self.post.get_mut(&t){p.remove(&n);if p.is_empty(){self.post.remove(&t);}}for k in prefix_keys(n){if on{*self.tree.entry(k).or_default().entry(t.clone()).or_default()+=1;}else{let m=self.tree.get_mut(&k).expect("index invariant");let count=m.get_mut(&t).expect("tag invariant");*count-=1;if *count==0{m.remove(&t);}if m.is_empty(){self.tree.remove(&k);}}}}}
  fn insert(&mut self,n:Slot,c:Cell)->R<()>{for p in deps(&c.body)?{let parent=*self.ids.get(&p).ok_or("parent")?;self.children.entry(parent).or_default().insert(n);}if c.active{self.index(n,&c.body,true);}self.bytes+=c.bytes;self.ids.insert(c.id,n);self.cells.insert(n,c);Ok(())}
  fn disable(&mut self,n:Slot){let body=self.cells[&n].body.clone();self.index(n,&body,false);self.cells.get_mut(&n).unwrap().active=false;}
- fn sorted_ids(&self,p:&Posting)->Vec<String>{let mut a:Vec<_>=p.iter().map(|n|b::hex(&self.cells[n].id)).collect();a.sort();a}
+ fn sorted_ids(&self,p:&Posting)->Vec<String>{let mut a:Vec<_>=p.iter().map(|n|self.cells[n].id).collect();a.sort_unstable();a.iter().map(hex_id).collect()}
  fn descend(&self,p:&mut Vec<u8>,ts:&BTreeSet<String>,found:&mut Posting,events:&mut Vec<Value>,trace:bool){let k=path_to_key(p);let Some(m)=self.tree.get(&k) else{return};let ok=ts.iter().all(|t|m.contains_key(t));if trace{events.push(json!({"event":"clue","path":p,"passed":ok}));}if !ok{return}if p.len()==5{let n=b::slot(p.as_slice().try_into().unwrap()).unwrap() as Slot;if let Some(c)=self.cells.get(&n){if c.active&&ts.is_subset(&tags(&c.body)){found.insert(n);}}}else{for i in 0..if p.is_empty(){64}else{4}{p.push(i);self.descend(p,ts,found,events,trace);p.pop();}}}
  pub fn find(&self,ts:&BTreeSet<String>,route:&str,trace:bool)->R<(Vec<String>,Vec<Value>)>{let mut events=vec![];let found:Posting=match route{"tree"=>{let mut f=Posting::new();self.descend(&mut vec![],ts,&mut f,&mut events,trace);f},"flat"=>self.cells.iter().filter(|(_,c)|c.active&&ts.is_subset(&tags(&c.body))).map(|(n,_)|*n).collect(),"inverted"=>{if ts.is_empty(){self.cells.iter().filter(|(_,c)|c.active).map(|(n,_)|*n).collect()}else{let lists:Option<Vec<_>>=ts.iter().map(|t|self.post.get(t)).collect();match lists{None=>Posting::new(),Some(l)=>l.iter().min_by_key(|p|p.len()).unwrap().iter().filter(|n|l.iter().all(|p|p.contains(*n))).copied().collect()}}},_=>return Err("route".into())};Ok((self.sorted_ids(&found),events))}
  fn lookup(&self,tag:&str)->Vec<String>{self.post.get(tag).map(|p|self.sorted_ids(p)).unwrap_or_default()}
@@ -82,4 +87,12 @@ impl Store{
  pub fn snapshot(&self)->R<Value>{self.fresh()?;let x=self.st.snapshot(&self.sc);self.fresh()?;Ok(x)}
  pub fn find(&self,ts:&BTreeSet<String>,route:&str,trace:bool)->R<Value>{self.fresh()?;let(ids,events)=self.st.find(ts,route,trace)?;self.fresh()?;Ok(json!({"ids":ids,"events":events}))}
  pub fn benchmark(&self,queries:&[BTreeSet<String>],route:&str)->R<Value>{self.fresh()?;let mut ms=vec![];let mut checks=vec![];for _ in 0..5{let now=std::time::Instant::now();let mut matches=Vec::new();for ts in queries{matches.push(self.st.find(ts,route,false)?.0);}ms.push(now.elapsed().as_secs_f64()*1000.);checks.push(id(&json!(matches))?);}self.fresh()?;Ok(json!({"ms":ms,"checksums":checks,"header_bytes":std::mem::size_of::<Id>()+std::mem::size_of::<Slot>(),"body_bytes":self.st.bytes,"cells":self.st.cells.len()}))}
+}
+
+#[cfg(test)]
+mod tests {
+ use super::*;
+ #[test] fn exact_id_encoding(){for i in 0..=255u8{let a=std::array::from_fn(|j|i.wrapping_add(j as u8));assert_eq!(hex_id(&a),b::hex(&a));assert_eq!(parse_id(&hex_id(&a)).unwrap(),a);}}
+ #[test] fn prefix_address_unique(){let mut all=BTreeSet::new();for n in 1..=b::MAX_SLOT{let a=b::address(n).unwrap();let keys=prefix_keys(n as Slot);for i in 0..=5{assert_eq!(keys[i],path_to_key(&a[..i]));}assert!(all.insert(keys[5]));}assert_eq!(all.len(),16384);}
+ #[test] fn macro_hygiene(){let a=json!({"kind":"rule","head":["link","?x","?y"],"body":[["reach","?x","?y"],["edge","?x","?fresh0"]],"guards":[]});let z=json!({"kind":"rule","head":["reach","?a","?b"],"body":[["edge","?a","?m"],["edge","?m","?b"]],"guards":[]});let m=unfold("outer",&a,"inner",&z,0).unwrap();assert_eq!(m["body"],json!([["edge","?x","?fresh1"],["edge","?fresh1","?y"],["edge","?x","?fresh0"]]));}
 }

@@ -1,0 +1,108 @@
+{
+  "benchmark": {
+    "direct_subject_index": {
+      "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+      "python_ms": [
+        0.05673700000841109,
+        0.050885000007383496,
+        0.0468080000075588,
+        0.04765900000336387,
+        0.04571499999883599
+      ]
+    },
+    "inverted": {
+      "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+      "identity_slot_payload_bytes": 34,
+      "python_ms": [
+        0.5495939999917709,
+        0.46298200000194356,
+        0.44673000000727825,
+        0.43714200000977144,
+        0.43039900000962916
+      ],
+      "rust_body_bytes": 44810,
+      "rust_ms": [
+        2.507227,
+        2.2574370000000004,
+        2.225057,
+        2.249121,
+        2.226679
+      ]
+    },
+    "tree": {
+      "checksum": "01f27169e40ca92f42ddae9bb9a0dff5d7da8d6678958fcec1723d25e27aea15",
+      "identity_slot_payload_bytes": 34,
+      "python_ms": [
+        31.232629000001566,
+        30.995825000005084,
+        31.150525999990464,
+        31.898674000004235,
+        30.87162199999227
+      ],
+      "rust_body_bytes": 44810,
+      "rust_ms": [
+        8.912097000000001,
+        8.369256,
+        8.309603000000001,
+        8.305916999999999,
+        8.317008000000001
+      ]
+    }
+  },
+  "checks": {
+    "actual_process_exit": 4,
+    "actual_spark_revoke": 1,
+    "add_id": 160,
+    "add_spark": 160,
+    "bench_checksums": 2,
+    "bench_snapshot": 1,
+    "capacity_rollback": 1,
+    "cascade": 1,
+    "corrupt_reopen_exit": 2,
+    "direct_checksum": 1,
+    "direct_python_db_read": 1,
+    "duplicate_no_event": 160,
+    "dynamic_revoke": 23,
+    "external_reopen": 1,
+    "find_exact": 1920,
+    "import_count": 1,
+    "import_rollback": 2,
+    "inspect": 315,
+    "last_address": 1,
+    "native_compose": 1,
+    "native_macro_python": 1,
+    "native_to_python": 1,
+    "negative_hold": 21,
+    "new_rule": 1,
+    "no_corrupt_result": 2,
+    "no_success_before_crash": 4,
+    "postcommit_recover": 1,
+    "precommit_revoke_rollback": 1,
+    "read_source_digest": 1,
+    "restart": 1,
+    "sequence_import": 1,
+    "snapshot": 4,
+    "tree_real_trace": 32,
+    "unrelated_survives": 1
+  },
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "seed": 11002,
+  "sqlite_python": "3.45.1",
+  "timings": {
+    "python_db_bytes": 245760,
+    "python_ingest_ms": 1081.1143489999893,
+    "python_open_ms": 5.561175000011076,
+    "python_reopen_ms": 31.150756999991813,
+    "rust_db_bytes": 245760,
+    "rust_ingest_ipc_ms": 1126.6226759999968,
+    "rust_open_and_handshake_ms": 2.9269850000019915,
+    "rust_reopen_ipc_ms": 12.667622999998684
+  },
+  "total": 2830,
+  "workload": {
+    "cells": 1024,
+    "queries": 180,
+    "rounds": 5
+  }
+}

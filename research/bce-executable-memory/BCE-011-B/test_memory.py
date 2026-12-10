@@ -85,6 +85,9 @@ def run(exe):
         bad=json.loads(canon(old));bad['cells'][0]['slot']=0;n.hold('import',snapshot=bad)
         ck('import_rollback',n.ok('snapshot')['cells'],[])
         ck('import_count',n.ok('import',snapshot=old)['cells'],len(old['cells']));compare(py,n)
+        for ts0 in ([],['out:edge','value:gone'],['out:edge','out:mark'],['out:!edge','value:a']):
+            exp=py.idx.find(set(ts0),'inverted')
+            for route in ('tree','inverted','flat'):ck('held_out_exact',n.ok('find',tags=ts0,route=route)['ids'],exp)
         n.hold('import',snapshot=old);n.hold('add',body=old['cells'][3]['body']);n.hold('add',body=fact('mark','gone',3));n.hold('inspect',id=dead)
         n.hold('add',body=fact('mark','bad',True));n.hold('add',body=fact('voltage','n','2/4'));n.hold('add',body=rule(['great','?x','?z'],[['edge','?x','?y']]))
         n.hold('compose',outer=b,inner=b,at=0)
@@ -106,7 +109,12 @@ def run(exe):
         compare(py,n)
         # Add an actual independently computed macro on native and Python.
         x=py.rule(['reach','?x','?y'],[['edge','?x','?y']]);ck('new_rule',n.ok('add',body=py.idx.cells[x][2])['id'],x)
-        y=py.add(unfold(b,py.idx.cells[b][2],x,py.idx.cells[x][2],0),True);ck('native_compose',n.ok('compose',outer=b,inner=x,at=0)['id'],y);compare(py,n)
+        y=py.add(unfold(b,py.idx.cells[b][2],x,py.idx.cells[x][2],0),True);ck('native_compose',n.ok('compose',outer=b,inner=x,at=0)['id'],y)
+        # Guard-free structural hygiene with a pre-existing fresh variable in the consumer.
+        outer=py.rule(['link','?x','?y'],[['reach','?x','?y'],['edge','?x','?fresh0']]);inner=py.rule(['reach','?a','?b'],[['edge','?a','?m'],['edge','?m','?b']])
+        for rr in (outer,inner):ck('hygiene_rule',n.ok('add',body=py.idx.cells[rr][2])['id'],rr)
+        macro=unfold(outer,py.idx.cells[outer][2],inner,py.idx.cells[inner][2],0);native=n.ok('compose',outer=outer,inner=inner,at=0)['id'];ck('hygienic_id',native,py.add(macro,True));ck('hygienic_body',n.ok('inspect',id=native)['body'],macro)
+        compare(py,n)
         final=n.ok('snapshot')
     py.close()
     with Child(exe,p/'native.db') as n:ck('restart',n.ok('snapshot'),final)

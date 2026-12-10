@@ -14,7 +14,7 @@ for folder in (base,ROOT.parent/'BCE-009'):
  for line in (folder/'SHA256SUMS.txt').read_text().splitlines():
   h,p=line.split(None,1);p=p.strip().lstrip('*');assert hashlib.sha256((folder/p).read_bytes()).hexdigest()==h,(folder,p)
 if not Path('Cargo.lock').exists():run('cargo','generate-lockfile',timeout=120)
-lock=Path('Cargo.lock').read_bytes();print('BCE_LOCK_SHA256',hashlib.sha256(lock).hexdigest(),flush=True);print('BCE_LOCK_BEGIN\n'+lock.decode()+'BCE_LOCK_END',flush=True)
+lock=Path('Cargo.lock').read_bytes();assert hashlib.sha256(lock).hexdigest()=='4103c1a6503fdae14385e7c8eb2a1b2b67c776f48e2e52bc56af989ee6badf2c','resolved lock drift';print('BCE_LOCK_SHA256',hashlib.sha256(lock).hexdigest(),flush=True);print('BCE_LOCK_BEGIN\n'+lock.decode()+'BCE_LOCK_END',flush=True)
 meta=json.loads(subprocess.check_output(['cargo','metadata','--locked','--format-version','1'],timeout=120))
 inv=[{k:p.get(k) for k in ('name','version','license','source')} for p in meta['packages'] if p.get('source')]
 print('BCE_DEPENDENCIES',json.dumps(inv,sort_keys=True),flush=True)
