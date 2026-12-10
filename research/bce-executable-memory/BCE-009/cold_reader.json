@@ -1,0 +1,1329 @@
+{
+  "format": "BCE-009-reader-1",
+  "run": {
+    "status": "OK",
+    "reason": "",
+    "goal": [
+      "great",
+      "x",
+      "w"
+    ],
+    "work": 154,
+    "events": [
+      {
+        "event": "demand_plan",
+        "bindings": {
+          "great": "x",
+          "grand": "x"
+        }
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "great",
+        "count": 2,
+        "binding": "x"
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "!great",
+        "count": 0,
+        "binding": null
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "grand",
+        "count": 1,
+        "binding": "x"
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "parent",
+        "count": 6,
+        "binding": null
+      },
+      {
+        "event": "spark",
+        "cell": "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "atom": [
+          "parent",
+          "x",
+          "y"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "atom": [
+          "parent",
+          "z",
+          "w"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "atom": [
+          "parent",
+          "c",
+          "d"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "atom": [
+          "parent",
+          "a",
+          "b"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "atom": [
+          "parent",
+          "y",
+          "z"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+        "atom": [
+          "parent",
+          "b",
+          "c"
+        ],
+        "parents": []
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "!grand",
+        "count": 0,
+        "binding": null
+      },
+      {
+        "event": "indexed_candidates",
+        "predicate": "!parent",
+        "count": 0,
+        "binding": null
+      },
+      {
+        "event": "spark",
+        "cell": "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "atom": [
+          "grand",
+          "x",
+          "z"
+        ],
+        "parents": [
+          [
+            "parent",
+            "x",
+            "y"
+          ],
+          [
+            "parent",
+            "y",
+            "z"
+          ]
+        ]
+      },
+      {
+        "event": "spark",
+        "cell": "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "atom": [
+          "great",
+          "x",
+          "w"
+        ],
+        "parents": [
+          [
+            "parent",
+            "x",
+            "y"
+          ],
+          [
+            "parent",
+            "y",
+            "z"
+          ],
+          [
+            "parent",
+            "z",
+            "w"
+          ]
+        ]
+      }
+    ],
+    "proof": [
+      {
+        "atom": [
+          "great",
+          "x",
+          "w"
+        ],
+        "cell": "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "parents": [
+          [
+            "parent",
+            "x",
+            "y"
+          ],
+          [
+            "parent",
+            "y",
+            "z"
+          ],
+          [
+            "parent",
+            "z",
+            "w"
+          ]
+        ]
+      },
+      {
+        "atom": [
+          "parent",
+          "x",
+          "y"
+        ],
+        "cell": "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "parents": []
+      },
+      {
+        "atom": [
+          "parent",
+          "y",
+          "z"
+        ],
+        "cell": "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "parents": []
+      },
+      {
+        "atom": [
+          "parent",
+          "z",
+          "w"
+        ],
+        "cell": "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "parents": []
+      }
+    ],
+    "matches": [
+      [
+        "great",
+        "x",
+        "w"
+      ]
+    ],
+    "learned": null,
+    "solver": "horn",
+    "cache_hit": false,
+    "route": "inverted"
+  },
+  "cache": {
+    "entries": 1,
+    "logical_bytes": 752,
+    "metrics": {
+      "invalidated": 0,
+      "queries": 4,
+      "misses": 4
+    }
+  },
+  "cells": [
+    {
+      "id": "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "hex": "0x3",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:x",
+        "value:y"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "x",
+          "y"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:x",
+        "out:parent:2:y",
+        "value:x",
+        "value:y"
+      ],
+      "hdc_hex": "8b42e49c2dc09309278921cc78e4b5be3c1eecdb75f5275d0602471e7c011c92a7caf3cc96bae8f616b35ad2e7c7e3bd27784d307a2e01a28011da4b3b66106a649dd37bec2c4494cefd22d278547d7bcab44836b82b3a73a7dda4a8e2ff02501d0ca1df7ce52c8e6d7c6a567f4f32ebdf6a3f58ecefc1ae9e4fa159f34937ea",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+      "address": [
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      "hex": "0xe",
+      "clues": [
+        "in:resistance",
+        "in:voltage",
+        "kind:rule",
+        "out:current"
+      ],
+      "body": {
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "resistance",
+            "?c",
+            "?r"
+          ]
+        ],
+        "guards": [
+          [
+            "calc",
+            "div",
+            "I",
+            "?u",
+            "?r",
+            "?i"
+          ]
+        ],
+        "head": [
+          "current",
+          "?c",
+          "?i"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "producers": [
+        "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6"
+      ],
+      "semantic_clues": [
+        "guard:calc:div",
+        "in:resistance",
+        "in:voltage",
+        "kind:rule",
+        "out:current"
+      ],
+      "hdc_hex": "9ee3795682c86f1830bf52b5f996ded9140b017e5680be20154989d8437cf25a039cbe03b2e67db384c5729fd7d3935e12006a8c56118a739236ae7cca1b1748115583c8f734642ee217dce8f0eede2086b7a5422d328df2b36b9bbb547984d440f5b25bd6540458a7bbf0f77588020551b839d9095c6efd185018944da686ca",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "1de957470e490e1ccf163124ed05a5045e8f976fbc9fbbbc4c2002fbeeddc942",
+      "address": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "hex": "0xa",
+      "clues": [
+        "kind:fact",
+        "out:age",
+        "value:18",
+        "value:b"
+      ],
+      "body": {
+        "atom": [
+          "age",
+          "b",
+          18
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "7510a6229c13b20facffe1b58f02435d2955510105cd1443012d22d3a3ef8092"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:age",
+        "out:age:1:b",
+        "out:age:2:18",
+        "value:18",
+        "value:b"
+      ],
+      "hdc_hex": "e30f9df59d99822ff48ee143212281063405e5cf177ea716748e0723ec45b41ae114bfc85bc18b53cee2b1fdb660c49140e94956c270a1a6dd814ee133628bdaf6ef5918f226d6ff8c97f2f80d085b1a73cf4be7ecf84cb7b59da0eaee520990253e45a9e6372868be6bc8b2dd7ef6d7cbea1b5de52f0524fc1b18babd57eff7",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+      "address": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "hex": "0x7",
+      "clues": [
+        "in:grand",
+        "in:parent",
+        "kind:rule",
+        "out:great"
+      ],
+      "body": {
+        "body": [
+          [
+            "grand",
+            "?x",
+            "?z"
+          ],
+          [
+            "parent",
+            "?z",
+            "?w"
+          ]
+        ],
+        "guards": [],
+        "head": [
+          "great",
+          "?x",
+          "?w"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [],
+      "producers": [
+        "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab"
+      ],
+      "semantic_clues": [
+        "in:grand",
+        "in:parent",
+        "kind:rule",
+        "out:great"
+      ],
+      "hdc_hex": "18496dce398a6fa2f8b9e23459863d2e80fcc99cf5b75fe2570d9b4c61e20d80cf1ae458cb7d907b06429f2960c30121647b891a98c12ef410b6da7b3bc30580fdf79b8cb63ffc02caa5a999d05c420ac357df52bd4b1777b92f00e2fa5a0a990535a919ca37248c4d2b929476e23a9ec5f3566d1d4f167559131edd44dac77d",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+      "address": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "hex": "0x11",
+      "clues": [
+        "kind:fact",
+        "out:resistance",
+        "value:6",
+        "value:c0"
+      ],
+      "body": {
+        "atom": [
+          "resistance",
+          "c0",
+          "6"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:resistance",
+        "out:resistance:1:c0",
+        "out:resistance:2:6",
+        "value:6",
+        "value:c0"
+      ],
+      "hdc_hex": "eb40d3f604818609048e62fcf98b952e37455fd2a57f6f16dd91be34bcb184e2adac83098fa9c91212971075fa30aaf1f22a5092ca4b26dc11856ac8bc66826af486691c709fced58a26b8d08e10580b83933b661a1e3b33b09c18e3b75e2e58a83d61b99e6da84a7eb9633edf9184e0c1e27a5cec9499a849ea094de55ddbb9",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+      "address": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "hex": "0x5",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:w",
+        "value:z"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "z",
+          "w"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:z",
+        "out:parent:2:w",
+        "value:w",
+        "value:z"
+      ],
+      "hdc_hex": "9b414c9c2d69fb286296227aef6123863623f99f7e53d75cc197234986411487f369d508f8f9caf106a49ff9f225c7e935f95150ccb01834014640a9296ad6c26e92151df864c6940efd206e385e511a7b3509b280f31ad7bfdcbbe158765b5a3538ea8f7a62c0ea61e48732eb5a3b488b733bcefc8d9971d05bb971397ff7b3",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+      "address": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "hex": "0x12",
+      "clues": [
+        "in:resistance",
+        "in:voltage",
+        "kind:macro",
+        "out:power"
+      ],
+      "body": {
+        "at": 1,
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "voltage",
+            "?c",
+            "?fresh0"
+          ],
+          [
+            "resistance",
+            "?c",
+            "?fresh1"
+          ]
+        ],
+        "deps": [
+          "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+          "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+        ],
+        "guards": [
+          [
+            "calc",
+            "div",
+            "I",
+            "?fresh0",
+            "?fresh1",
+            "?i"
+          ],
+          [
+            "calc",
+            "mul",
+            "P",
+            "?u",
+            "?i",
+            "?p"
+          ]
+        ],
+        "head": [
+          "power",
+          "?c",
+          "?p"
+        ],
+        "kind": "macro"
+      },
+      "links": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "consumers": [],
+      "producers": [
+        "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6"
+      ],
+      "semantic_clues": [
+        "guard:calc:div",
+        "guard:calc:mul",
+        "in:resistance",
+        "in:voltage",
+        "kind:macro",
+        "out:power"
+      ],
+      "hdc_hex": "5acd79d60a8d6f1ca4b522cd38dac69b141b44ce97193f741549d88800c5bc9593a48f0b17d758b2c807589dd653a0c0b6415b145ed210081336badc4abe320a94ddbf7d5ced30cfe72718f8747e5e2005b6b1713f3b04f1a2a9f3ff189baaf64134c09f125206586dbb1016e7078fe46abe4d4b6dde5e7558451a3c4eea93e5",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+      "address": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "hex": "0x10",
+      "clues": [
+        "kind:fact",
+        "out:voltage",
+        "value:24",
+        "value:c0"
+      ],
+      "body": {
+        "atom": [
+          "voltage",
+          "c0",
+          "24"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:voltage",
+        "out:voltage:1:c0",
+        "out:voltage:2:24",
+        "value:24",
+        "value:c0"
+      ],
+      "hdc_hex": "6306d7d4058dc641269772dcfa8c852e3667d74db0e709b5d695f2202cd14486e11ea5c9955bc893b6d61359fd45a68143f9451aea3a61d4c8ac4a08c8acc2eedd26e97cf52c56dc1dafd0d50d447809abfb082a8732cd33b5cdd8e0ec4d0bc98c0eb29bde274e003f6d1a3a3f1ab2094bd29e9a2db0d8681c178921731a66fa",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+      "address": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "hex": "0x14",
+      "clues": [
+        "kind:fact",
+        "out:resistance",
+        "value:5",
+        "value:c1"
+      ],
+      "body": {
+        "atom": [
+          "resistance",
+          "c1",
+          "5"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:resistance",
+        "out:resistance:1:c1",
+        "out:resistance:2:5",
+        "value:5",
+        "value:c1"
+      ],
+      "hdc_hex": "e352cf5c450deb83920c63cd38e4b68e66a750d7bc7f584b549b9b182c893ce3e1ac372407c9c0f737da1a86d25defd181b24f129a6bc8542cd158c1a84ec28bd28051449c2e4cd58defa03619599a5b6bd700e6a09a8477a699b74326f62f1a29348e9b0302b94e793a0b4d37f3f75f9d3b52deedad098cc84f9d6fed515606",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+      "address": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "hex": "0x6",
+      "clues": [
+        "in:parent",
+        "kind:rule",
+        "out:grand"
+      ],
+      "body": {
+        "body": [
+          [
+            "parent",
+            "?x",
+            "?y"
+          ],
+          [
+            "parent",
+            "?y",
+            "?z"
+          ]
+        ],
+        "guards": [],
+        "head": [
+          "grand",
+          "?x",
+          "?z"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea"
+      ],
+      "producers": [
+        "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab"
+      ],
+      "semantic_clues": [
+        "in:parent",
+        "kind:rule",
+        "out:grand"
+      ],
+      "hdc_hex": "5c5ded4d14de7bf248bba0245fd63f0c88bcc93e78b7e0a6cc0dd05c4b666100cc18ab78fb6e155364509d084a00103d2e51813b1851a7fc9a8c9fa8dbe339c27f5bcaa8b528e70aab12ba59f4ceee3ae3478474b882a55eeb6690f3fc23c6b089a5a118da0564dc657af6f576b0501fc12bb6c71e4b2f3d560aeec9c4b78d76",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "hex": "0x2",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:c",
+        "value:d"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "c",
+          "d"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:c",
+        "out:parent:2:d",
+        "value:c",
+        "value:d"
+      ],
+      "hdc_hex": "fb40cd5e6529620b3f87e26e79d34596184f69eb75f28f0554930336cf010cdae5ceff499242cdf33f0193f7dac6a76366354981c62010840b55ce02684ca28a72c3d52dd8849e9d91bba2f83834795f57371139909b1aa3b9bdb260675712526c3664d45274a468e670abca5d6b9a89bfbc5249cc4953ac414f3939bb897fe2",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "7510a6229c13b20facffe1b58f02435d2955510105cd1443012d22d3a3ef8092",
+      "address": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "hex": "0x8",
+      "clues": [
+        "in:age",
+        "kind:rule",
+        "out:adult"
+      ],
+      "body": {
+        "body": [
+          [
+            "age",
+            "?x",
+            "?n"
+          ]
+        ],
+        "guards": [
+          [
+            "ge",
+            "?n",
+            18
+          ]
+        ],
+        "head": [
+          "adult",
+          "?x"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [],
+      "producers": [
+        "1de957470e490e1ccf163124ed05a5045e8f976fbc9fbbbc4c2002fbeeddc942",
+        "ebccdacae0a01c341012c666aa9deafea8eb50f23641ab8e973461dfb29c3514"
+      ],
+      "semantic_clues": [
+        "guard:ge",
+        "in:age",
+        "kind:rule",
+        "out:adult"
+      ],
+      "hdc_hex": "ae4b4d6624ec09238c814a1d7d868f0e303d743c551695d76f0c91847bc53da76ebcdd60e324d95b66451f6c7842613366e7dc8a90b0ea669536f76ac257e9223c4fc49cf836df26fbc3bc1b1858dd2a4255dd4caa3bb77795e899f7be1a27b2207c291ade766ae0c428d6b5dcd27aefddfa1c9d185f5fd1521d3fd947785eab",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hex": "0x0",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:a",
+        "value:b"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "a",
+          "b"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:a",
+        "out:parent:2:b",
+        "value:a",
+        "value:b"
+      ],
+      "hdc_hex": "634a8c988df1ae696299e034f2e0471e7c04faff77f34114770328105c4914834574edf89789da774fa5a374c246a1e2063805137e6088840417c6ab38608112f2c0e57da87f8c3f99e62af00840591fca77212685dbba7eb5ddb261b7d70b68ed6d6098666460be02628b728b4532ad977abfa3ac7985481f1fb9f97d0f6677",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+      "address": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hex": "0x4",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:y",
+        "value:z"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "y",
+          "z"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:y",
+        "out:parent:2:z",
+        "value:y",
+        "value:z"
+      ],
+      "hdc_hex": "d353efdc0d609329e7992275eb41c2b63c2af8db4cf4571f0686033f7cc11cd6616cc148d479ca329624ab71f297ebe927fc0c105b7800720975de2b7aeac25265c5755dfc66c6945edd32501850791f57151133a0991ef1f7bcbbf34e718a5abf0cc0cede64e02aca788e42fb67b3abdafaabd4cdeb010dd045fd61ab5bf7d3",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hex": "0x1",
+      "clues": [
+        "kind:fact",
+        "out:parent",
+        "value:b",
+        "value:c"
+      ],
+      "body": {
+        "atom": [
+          "parent",
+          "b",
+          "c"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+        "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:parent",
+        "out:parent:1:b",
+        "out:parent:2:c",
+        "value:b",
+        "value:c"
+      ],
+      "hdc_hex": "b34a8d9e2d29436d3e82e064215015961c6ce0ce3377af9c55878435cc0d1cbae774ff4892c9dbf397ad3a5cf253816364b94c51c22000141905c8ab4a64be4a6b8fc71cd9dfcabd9bee21f01854595e4e3703a7805b1cf3b1a99662675b1252651ce39b7a622cfca370e9b2bd56b28bbf7a7fef9d7f57645103b9a9bb8bf7e3",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "b7596e2e681fa86947f6d9a9f259a1a57bef6e94d8cde370b8917ad9e39dfea1",
+      "address": [
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      "hex": "0xd",
+      "clues": [
+        "in:parent",
+        "kind:macro",
+        "out:great"
+      ],
+      "body": {
+        "at": 0,
+        "body": [
+          [
+            "parent",
+            "?x",
+            "?fresh0"
+          ],
+          [
+            "parent",
+            "?fresh0",
+            "?z"
+          ],
+          [
+            "parent",
+            "?z",
+            "?w"
+          ]
+        ],
+        "deps": [
+          "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+          "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde"
+        ],
+        "guards": [],
+        "head": [
+          "great",
+          "?x",
+          "?w"
+        ],
+        "kind": "macro"
+      },
+      "links": [
+        "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+        "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde"
+      ],
+      "consumers": [],
+      "producers": [
+        "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab"
+      ],
+      "semantic_clues": [
+        "in:parent",
+        "kind:macro",
+        "out:great"
+      ],
+      "hdc_hex": "59cde89e3b2b1fe6d9b9a1154cc739ae8adc81b89bd76b6bc65d4a4d6d9a0d908912a959db7e8879de4add7d0dc701a0c41281133debb7d40394dba9092303e0ccffbb2f3cfd702bc7a6b3f8c65f46e0c7d6dc75bdc333b8c9af48e6f95a9add9da18500491584944c1bc31477a4373c61e23566ae6b1f6dcd622e4dd47e8145",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+      "address": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "hex": "0xf",
+      "clues": [
+        "in:current",
+        "in:voltage",
+        "kind:rule",
+        "out:power"
+      ],
+      "body": {
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "current",
+            "?c",
+            "?i"
+          ]
+        ],
+        "guards": [
+          [
+            "calc",
+            "mul",
+            "P",
+            "?u",
+            "?i",
+            "?p"
+          ]
+        ],
+        "head": [
+          "power",
+          "?c",
+          "?p"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [],
+      "producers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6"
+      ],
+      "semantic_clues": [
+        "guard:calc:mul",
+        "in:current",
+        "in:voltage",
+        "kind:rule",
+        "out:power"
+      ],
+      "hdc_hex": "1ecd7b7540d347b6e415429c5f9acf2b00bf6cde149bb5f6550dd4a85247b2111b894e224f7652716884789be053f8d8be203a9008d0980a9387fa76c21b180299cdae8a5d7c790baf0a18d83cfa76330194a941b71a0551a2a7fbbb588f98764925a01dd65247d849fadf8765f6082ec89ff84c459e5e570c160a5804a20eb0",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+      "address": [
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "hex": "0x13",
+      "clues": [
+        "kind:fact",
+        "out:voltage",
+        "value:30",
+        "value:c1"
+      ],
+      "body": {
+        "atom": [
+          "voltage",
+          "c1",
+          "30"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:voltage",
+        "out:voltage:1:c1",
+        "out:voltage:2:30",
+        "value:30",
+        "value:c1"
+      ],
+      "hdc_hex": "e30acd8e19f15e0428cf755cbb44e40ef445f3df7477bcd5d797b298658cb0f6610e05682663c24313c312a1d3ed83e30599cd4e69db00dccc0326097b64f64ed4f3395cfb8cc694ce2611f708143f5b6ddf0faea43bc523a7c8a86260e015522e2410190321ea087b7c493cef6a72cdc7f91edc0d3b90997d5fa10f711d63fe",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "ebccdacae0a01c341012c666aa9deafea8eb50f23641ab8e973461dfb29c3514",
+      "address": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "hex": "0x9",
+      "clues": [
+        "kind:fact",
+        "out:age",
+        "value:17",
+        "value:a"
+      ],
+      "body": {
+        "atom": [
+          "age",
+          "a",
+          17
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "7510a6229c13b20facffe1b58f02435d2955510105cd1443012d22d3a3ef8092"
+      ],
+      "producers": [],
+      "semantic_clues": [
+        "kind:fact",
+        "out:age",
+        "out:age:1:a",
+        "out:age:2:17",
+        "value:17",
+        "value:a"
+      ],
+      "hdc_hex": "eb4109548d19dca92e93c3cb5e41a91e3e0574ff77f30cd451208a03249dacb1ed34f9483a885179b6c2e1fbc27285e5c3765154e2422c8a806142a018c08202f4c3717d92a6367689b66070095c057f1bdd094e629808b8ca8da4ecfe52af7aa43644d76a3e70ca5e4942527bd7f2cdf5ab2f5c285d83cc85dfbbff944ff7bb",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+      "address": [
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "hex": "0xb",
+      "clues": [
+        "in:parent",
+        "kind:rule",
+        "out:reach"
+      ],
+      "body": {
+        "body": [
+          [
+            "parent",
+            "?x",
+            "?y"
+          ]
+        ],
+        "guards": [],
+        "head": [
+          "reach",
+          "?x",
+          "?y"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [
+        "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab"
+      ],
+      "semantic_clues": [
+        "in:parent",
+        "kind:rule",
+        "out:reach"
+      ],
+      "hdc_hex": "9e542ffeb0e8ffa3c809a6b553dcbf2c089ccdb4f2a7b0af9f0d185c41be398acb582ccac87495536450830002401095ee2ca03b1a4196ff1a909f6de3f33d027f778a88bcbd652b8992bd89d45dcf7aa2409544adcaa5b6b93690b3f443c6f98bf58118d3956dcc65fad2f576b4743cc3abb31c3c4aae75561aaccbc5bdcd6e",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    },
+    {
+      "id": "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f",
+      "address": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "hex": "0xc",
+      "clues": [
+        "in:parent",
+        "in:reach",
+        "kind:rule",
+        "out:reach"
+      ],
+      "body": {
+        "body": [
+          [
+            "reach",
+            "?x",
+            "?y"
+          ],
+          [
+            "parent",
+            "?y",
+            "?z"
+          ]
+        ],
+        "guards": [],
+        "head": [
+          "reach",
+          "?x",
+          "?z"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "producers": [
+        "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+        "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+        "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+        "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+        "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+        "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+        "f86c046d06824c6796d764ea15246d5110db832a1bf709df2d450ca1ef643e7d",
+        "fb219ecf13d56c21ae35d74c1ff836a73bcee6edc92ee1a54be06aa839dd107f"
+      ],
+      "semantic_clues": [
+        "in:parent",
+        "in:reach",
+        "kind:rule",
+        "out:reach"
+      ],
+      "hdc_hex": "ce592ffe35ecef0be80d66b450d49f28003c5d967ea799e7930d197e45ca3982cb1c2d48c9fd91530445920082421835ee3fe83b9a4186fc9330fe6d63e3b4027c73caccbc9ff5039af6a999945c4e6ae6061560ac5b2576b16490f2f45b22fb03f5e0991b37688c65eb52f53621f23dcb73b71cbddb0f75501b2cdf4d1bdd3e",
+      "hdc_bits": 1024,
+      "clue_kind": "derived structural features; not semantic truth"
+    }
+  ]
+}

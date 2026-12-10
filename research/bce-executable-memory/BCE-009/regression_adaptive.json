@@ -1,0 +1,504 @@
+{
+  "seed": 80084,
+  "checks": {
+    "bundle_bits": 19456,
+    "differential": 1871,
+    "demand_emitted": 1,
+    "proof_reuse": 1,
+    "result_copy": 1,
+    "low_budget": 1,
+    "tree_real": 1,
+    "unknown_initial": 1,
+    "unknown_cached": 1,
+    "unrelated_retains_cache": 1,
+    "broad_conflict_preserved": 1,
+    "conflict_recovered": 1,
+    "new_refutation_invalidates": 1,
+    "new_positive_invalidates": 1,
+    "negative_cache_not_reused": 1,
+    "reachable": 1,
+    "alternate_route": 1,
+    "unknown_before_producer": 1,
+    "new_producer": 1,
+    "producer_revoked": 1,
+    "candidate_only": 1,
+    "new_vector": 1,
+    "vector_revoke": 1,
+    "candidate_budget": 1,
+    "association_no_truth": 1,
+    "bounded_lru": 1,
+    "watch_integrity": 1,
+    "cache_transient": 1,
+    "vector_rebuilt": 1,
+    "external_change_hold": 1,
+    "bfs_oracle": 1600,
+    "wildcard_oracle": 200,
+    "macro_learning": 1,
+    "quantity_fallback": 1,
+    "quantity_cache": 1,
+    "quantity_hit": 1,
+    "remote_quantity_conflict": 1,
+    "context_group": 24,
+    "context_updates": 1,
+    "context_unknown": 1,
+    "context_budget": 1,
+    "context_no_new_facts": 1
+  },
+  "total": 23188,
+  "samples": {
+    "cold": {
+      "status": "OK",
+      "reason": "",
+      "goal": [
+        "great",
+        "a",
+        "d"
+      ],
+      "work": 83,
+      "events": [
+        {
+          "event": "demand_plan",
+          "bindings": {
+            "great": "a",
+            "grand": "a"
+          }
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "great",
+          "count": 1,
+          "binding": "a"
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "!great",
+          "count": 0,
+          "binding": null
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "grand",
+          "count": 1,
+          "binding": "a"
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "parent",
+          "count": 6,
+          "binding": null
+        },
+        {
+          "event": "spark",
+          "cell": "0a5e39f6d8a06db420a9338dffe1fcf07be750b095c7024c16ef43a93c4c14a9",
+          "atom": [
+            "parent",
+            "x",
+            "y"
+          ],
+          "parents": []
+        },
+        {
+          "event": "spark",
+          "cell": "40a7bd5b505376ff55b61103c36612072d6e43b991afe3b3ea0f9bf4b2cf186b",
+          "atom": [
+            "parent",
+            "z",
+            "w"
+          ],
+          "parents": []
+        },
+        {
+          "event": "spark",
+          "cell": "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+          "atom": [
+            "parent",
+            "c",
+            "d"
+          ],
+          "parents": []
+        },
+        {
+          "event": "spark",
+          "cell": "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+          "atom": [
+            "parent",
+            "a",
+            "b"
+          ],
+          "parents": []
+        },
+        {
+          "event": "spark",
+          "cell": "95a662c8886ead82f6670e36a00def963a9de0bf43c553840969fc9a82c34f0e",
+          "atom": [
+            "parent",
+            "y",
+            "z"
+          ],
+          "parents": []
+        },
+        {
+          "event": "spark",
+          "cell": "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+          "atom": [
+            "parent",
+            "b",
+            "c"
+          ],
+          "parents": []
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "!grand",
+          "count": 0,
+          "binding": null
+        },
+        {
+          "event": "indexed_candidates",
+          "predicate": "!parent",
+          "count": 0,
+          "binding": null
+        },
+        {
+          "event": "spark",
+          "cell": "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+          "atom": [
+            "grand",
+            "a",
+            "c"
+          ],
+          "parents": [
+            [
+              "parent",
+              "a",
+              "b"
+            ],
+            [
+              "parent",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "event": "spark",
+          "cell": "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+          "atom": [
+            "great",
+            "a",
+            "d"
+          ],
+          "parents": [
+            [
+              "grand",
+              "a",
+              "c"
+            ],
+            [
+              "parent",
+              "c",
+              "d"
+            ]
+          ]
+        }
+      ],
+      "proof": [
+        {
+          "atom": [
+            "great",
+            "a",
+            "d"
+          ],
+          "cell": "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+          "parents": [
+            [
+              "grand",
+              "a",
+              "c"
+            ],
+            [
+              "parent",
+              "c",
+              "d"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "grand",
+            "a",
+            "c"
+          ],
+          "cell": "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+          "parents": [
+            [
+              "parent",
+              "a",
+              "b"
+            ],
+            [
+              "parent",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "parent",
+            "a",
+            "b"
+          ],
+          "cell": "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+          "parents": []
+        },
+        {
+          "atom": [
+            "parent",
+            "b",
+            "c"
+          ],
+          "cell": "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+          "parents": []
+        },
+        {
+          "atom": [
+            "parent",
+            "c",
+            "d"
+          ],
+          "cell": "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+          "parents": []
+        }
+      ],
+      "matches": [
+        [
+          "great",
+          "a",
+          "d"
+        ]
+      ],
+      "learned": null,
+      "solver": "horn",
+      "cache_hit": false,
+      "route": "inverted"
+    },
+    "warm": {
+      "status": "OK",
+      "reason": "",
+      "goal": [
+        "great",
+        "a",
+        "d"
+      ],
+      "work": 7,
+      "events": [
+        {
+          "event": "proof_cache_hit",
+          "source_work": 83,
+          "dependencies": [
+            "!grand",
+            "!great",
+            "!parent",
+            "grand",
+            "great",
+            "parent"
+          ],
+          "proof_cells": [
+            "2d6ee0f3e20ad7bc7a0b34407973e105689cbe883a6462c792270680f6303eea",
+            "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+            "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+            "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+            "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3"
+          ]
+        }
+      ],
+      "proof": [
+        {
+          "atom": [
+            "great",
+            "a",
+            "d"
+          ],
+          "cell": "tampered",
+          "parents": [
+            [
+              "grand",
+              "a",
+              "c"
+            ],
+            [
+              "parent",
+              "c",
+              "d"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "grand",
+            "a",
+            "c"
+          ],
+          "cell": "6497433b96c8c1e573feff535a8ba24a81d6f0a6663753a73d226b0de566acde",
+          "parents": [
+            [
+              "parent",
+              "a",
+              "b"
+            ],
+            [
+              "parent",
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "parent",
+            "a",
+            "b"
+          ],
+          "cell": "8d190d601919c04c8c11392cc233c5efa367952d589cad4f895e066a3d56dc8d",
+          "parents": []
+        },
+        {
+          "atom": [
+            "parent",
+            "b",
+            "c"
+          ],
+          "cell": "a3b9342372403a54f94cf693231e67d8d60381e2d291f8023f80aa5ace27beab",
+          "parents": []
+        },
+        {
+          "atom": [
+            "parent",
+            "c",
+            "d"
+          ],
+          "cell": "67ec45ce790f417c21e6510deb6eac1166ffee13dde86d2e9dd868fefb1141b3",
+          "parents": []
+        }
+      ],
+      "matches": [
+        [
+          "great",
+          "a",
+          "d"
+        ]
+      ],
+      "learned": null,
+      "solver": "horn",
+      "cache_hit": true,
+      "route": "cache"
+    },
+    "context": {
+      "status": "CANDIDATES",
+      "method": "jaccard",
+      "examined": 59,
+      "entities": 24,
+      "query_clues": [
+        "edge:connected:1>2",
+        "edge:connected:1>2|role:connected:2",
+        "role:connected:1",
+        "role:resistance:1"
+      ],
+      "candidates": [
+        {
+          "entity": "c1",
+          "id": "04fedb74b534e577859cff02ea02be1fa56209ef6f8bf5356b29892c914f8b18",
+          "similarity": 0.8,
+          "address": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "shared_clues": [
+            "edge:connected:1>2",
+            "edge:connected:1>2|role:connected:2",
+            "role:connected:1",
+            "role:resistance:1"
+          ]
+        },
+        {
+          "entity": "c10",
+          "id": "03f29e696eb0cac64e912011748b15d684ea5db7b130d10d14accaba65462ee9",
+          "similarity": 0.8,
+          "address": [
+            0,
+            0,
+            3,
+            0,
+            2
+          ],
+          "shared_clues": [
+            "edge:connected:1>2",
+            "edge:connected:1>2|role:connected:2",
+            "role:connected:1",
+            "role:resistance:1"
+          ]
+        },
+        {
+          "entity": "c11",
+          "id": "52b411c04179fa4825950fc904d0548b10ea1a37cee7c7163cf77d72eda4c021",
+          "similarity": 0.8,
+          "address": [
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          "shared_clues": [
+            "edge:connected:1>2",
+            "edge:connected:1>2|role:connected:2",
+            "role:connected:1",
+            "role:resistance:1"
+          ]
+        },
+        {
+          "entity": "c2",
+          "id": "29ad4d4f45e1687ec961a8f0938c68f2017f516ac6600f4e32e786a75c9ec251",
+          "similarity": 0.8,
+          "address": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "shared_clues": [
+            "edge:connected:1>2",
+            "edge:connected:1>2|role:connected:2",
+            "role:connected:1",
+            "role:resistance:1"
+          ]
+        },
+        {
+          "entity": "c3",
+          "id": "069b25584a6c793b371c8a83290c7cb7e3fec7da18c8842d80697333eaf3fb25",
+          "similarity": 0.8,
+          "address": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "shared_clues": [
+            "edge:connected:1>2",
+            "edge:connected:1>2|role:connected:2",
+            "role:connected:1",
+            "role:resistance:1"
+          ]
+        }
+      ],
+      "authoritative": false
+    }
+  },
+  "python": "3.13.5"
+}
