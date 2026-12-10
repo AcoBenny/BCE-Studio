@@ -1,0 +1,186 @@
+{
+  "seed": 80085,
+  "budget_per_query": 1000000,
+  "rounds": 5,
+  "python": "3.13.5",
+  "graph": {
+    "vertices": 45,
+    "arcs": 76,
+    "queries": 40,
+    "distinct_queries": 39,
+    "arms": {
+      "B": {
+        "median_ms": 544.4865,
+        "all_ms": [
+          544.4865,
+          472.0952,
+          559.6479,
+          465.733,
+          600.7975
+        ],
+        "work": 234924,
+        "cache_hits": 0
+      },
+      "C": {
+        "median_ms": 39.3135,
+        "all_ms": [
+          37.7124,
+          35.8895,
+          39.3135,
+          40.7112,
+          47.2228
+        ],
+        "work": 21445,
+        "cache_hits": 0
+      },
+      "C_cache": {
+        "median_ms": 2.813,
+        "all_ms": [
+          3.3785,
+          2.362,
+          2.3298,
+          2.813,
+          3.1396
+        ],
+        "work": 270,
+        "cache_hits": 40,
+        "serialized_cache_bytes": 33909
+      },
+      "B_static_memo": {
+        "median_ms": 1.4801,
+        "all_ms": [
+          1.6277,
+          1.3628,
+          1.5191,
+          1.4519,
+          1.4801
+        ],
+        "serialized_cache_bytes": 31218
+      },
+      "BFS_path": {
+        "median_ms": 0.3516,
+        "all_ms": [
+          0.498,
+          0.334,
+          0.3516,
+          0.3869,
+          0.3076
+        ]
+      }
+    },
+    "setup": {
+      "B": {
+        "ingest_ms": 311.9179,
+        "reopen_traced_ms": 19.4249,
+        "reopen_python_peak_bytes": 197342,
+        "db_bytes": 57344
+      },
+      "C": {
+        "ingest_ms": 373.6131,
+        "reopen_traced_ms": 16.8552,
+        "reopen_python_peak_bytes": 242412,
+        "db_bytes": 57344
+      },
+      "C_cache": {
+        "ingest_ms": 346.0824,
+        "reopen_traced_ms": 19.5261,
+        "reopen_python_peak_bytes": 242362,
+        "db_bytes": 57344,
+        "prefill_ms": 45.3076
+      },
+      "B_static_memo": {
+        "prefill_ms": 449.303
+      }
+    },
+    "related_insert_ms": 3.6457,
+    "cache_entries_invalidated": 39,
+    "same_status": true
+  },
+  "association": {
+    "cells": 512,
+    "queries_per_mode": 100,
+    "k": 5,
+    "candidate_budget": 512,
+    "vector_bits": 1024,
+    "raw_vector_bytes": 65536,
+    "arms": {
+      "missing": {
+        "hdc": {
+          "median_ms": 37.4118,
+          "all_ms": [
+            44.0219,
+            34.9039,
+            36.1012,
+            43.337,
+            37.4118
+          ],
+          "top1": 100,
+          "top5": 100
+        },
+        "jaccard": {
+          "median_ms": 44.1975,
+          "all_ms": [
+            44.1229,
+            44.1975,
+            59.0678,
+            56.9815,
+            42.3131
+          ],
+          "top1": 100,
+          "top5": 100
+        },
+        "exact_known_subject": {
+          "median_ms": 0.0328,
+          "all_ms": [
+            0.1034,
+            0.0364,
+            0.0328,
+            0.0315,
+            0.0307
+          ],
+          "top1": 100,
+          "top5": 100
+        }
+      },
+      "corrupted": {
+        "hdc": {
+          "median_ms": 39.9411,
+          "all_ms": [
+            35.9603,
+            39.9411,
+            53.5542,
+            37.7859,
+            50.1646
+          ],
+          "top1": 16,
+          "top5": 35
+        },
+        "jaccard": {
+          "median_ms": 45.9603,
+          "all_ms": [
+            54.5595,
+            58.191,
+            45.9603,
+            45.6502,
+            42.2381
+          ],
+          "top1": 9,
+          "top5": 27
+        },
+        "exact_known_subject": {
+          "median_ms": 0.032,
+          "all_ms": [
+            0.1138,
+            0.0332,
+            0.032,
+            0.0315,
+            0.0305
+          ],
+          "top1": 100,
+          "top5": 100
+        }
+      }
+    },
+    "scope": "synthetic known subject; not natural-language semantics or truth"
+  }
+}
