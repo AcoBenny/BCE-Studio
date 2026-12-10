@@ -1,0 +1,106 @@
+{
+  "source": "1be8ab96d5b32dd72981653169f265c84d9ee927",
+  "run_id": 48598786723,
+  "receipts": [
+    {
+      "host": "Linux",
+      "id": 149338810891,
+      "status": "completed",
+      "conclusion": "success",
+      "report": {
+        "cases": [
+          {
+            "answer": "180",
+            "direct_ms": 33.30875599999672,
+            "question": "What is the power of c1?",
+            "stub_ms": 34.623401000004606
+          },
+          {
+            "answer": "6",
+            "direct_ms": 33.56514499998298,
+            "question": "Care este curentul circuitului c1?",
+            "stub_ms": 33.96982000001003
+          },
+          {
+            "answer": "YES",
+            "direct_ms": 17.057407000010016,
+            "question": "Can a reach c?",
+            "stub_ms": 33.96038200000362
+          },
+          {
+            "answer": "UNKNOWN",
+            "direct_ms": 16.986749000011514,
+            "question": "Poate c ajunge la a?",
+            "stub_ms": 33.80108500002166
+          },
+          {
+            "answer": "30",
+            "direct_ms": 16.95000999998797,
+            "question": "What is the voltage of c1?",
+            "stub_ms": 17.71085000001449
+          },
+          {
+            "answer": "5",
+            "direct_ms": 16.836879000010185,
+            "question": "Care este rezistența lui c1?",
+            "stub_ms": 17.745654999998806
+          },
+          {
+            "answer": "UNKNOWN",
+            "direct_ms": 16.89059899999279,
+            "question": "What is the power of c2?",
+            "stub_ms": 17.552303999991636
+          },
+          {
+            "answer": "UNKNOWN",
+            "direct_ms": 33.11051600002202,
+            "question": "Can a reach z?",
+            "stub_ms": 17.56227500001728
+          }
+        ],
+        "checks": {
+          "bad_proposal_hold": 15,
+          "budget_hold": 1,
+          "corrupt_hold": 1,
+          "direct_answer": 8,
+          "direct_no_model": 8,
+          "explicit_confirmation": 1,
+          "fallback_calls": 1,
+          "fallback_not_truth": 1,
+          "fallback_unverified": 1,
+          "forged_proof_rejected": 8,
+          "freeform_confirmation": 1,
+          "http_error": 1,
+          "intent": 8,
+          "invalid_envelope_no_accept": 5,
+          "invalid_model_envelope": 5,
+          "live_sidecar_hold": 1,
+          "model_request_path": 1,
+          "no_answer": 15,
+          "no_false_verified": 15,
+          "no_freeform_claim": 1,
+          "permuted_premises": 1,
+          "queue_empty": 1,
+          "real_proof": 1,
+          "source_unchanged": 1,
+          "stub_goal_answer": 8,
+          "stub_goal_verified": 8,
+          "stub_usage_not_invented": 8,
+          "truncation": 1
+        },
+        "engine": "native Rust",
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "model": "synthetic HTTP fixture, NOT LLM",
+        "total": 127
+      }
+    },
+    {
+      "host": "Windows",
+      "id": 149338811993,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "source_zip_sha256": "e5906ae8024ee3120887de99cd52eef49c3752dec01ef7801a5058ef9f54f0d1",
+  "manifest_entries": 107
+}

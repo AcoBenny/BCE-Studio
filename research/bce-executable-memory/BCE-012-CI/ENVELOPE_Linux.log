@@ -1,0 +1,218 @@
+﻿2026-12-10T16:55:26.2794623Z Current runner version: '2.338.2'
+2026-12-10T16:55:26.2872223Z ##[group]Runner Image Provisioner
+2026-12-10T16:55:26.2873641Z Hosted Compute Agent
+2026-12-10T16:55:26.2874705Z Version: 20261111.635
+2026-12-10T16:55:26.2876290Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T16:55:26.2877775Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T16:55:26.2879083Z Worker ID: {c747a010-1fa6-4b36-ac98-74ae342179f0}
+2026-12-10T16:55:26.2880407Z Region: westus
+2026-12-10T16:55:26.2881437Z Cloud: Azure
+2026-12-10T16:55:26.2882567Z ##[endgroup]
+2026-12-10T16:55:26.2906211Z ##[group]Operating System
+2026-12-10T16:55:26.2907396Z Ubuntu
+2026-12-10T16:55:26.2908480Z 24.04.5
+2026-12-10T16:55:26.2909409Z LTS
+2026-12-10T16:55:26.2910450Z ##[endgroup]
+2026-12-10T16:55:26.2911746Z ##[group]Runner Image
+2026-12-10T16:55:26.2912857Z Image: ubuntu-24.04
+2026-12-10T16:55:26.2914091Z Version: 20261129.29.1
+2026-12-10T16:55:26.2916692Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T16:55:26.2919676Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T16:55:26.2921410Z ##[endgroup]
+2026-12-10T16:55:26.2923388Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T16:55:26.2946740Z Contents: read
+2026-12-10T16:55:26.2947908Z Metadata: read
+2026-12-10T16:55:26.2948956Z ##[endgroup]
+2026-12-10T16:55:26.2953201Z Secret source: Actions
+2026-12-10T16:55:26.2954878Z Cache mode: write
+2026-12-10T16:55:26.2956818Z Prepare workflow directory
+2026-12-10T16:55:26.3671269Z Prepare all required actions
+2026-12-10T16:55:26.3777170Z Getting action download info
+2026-12-10T16:55:26.8283626Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-10T16:55:27.0427991Z Complete job name: native (ubuntu-24.04, 6)
+2026-12-10T16:55:27.1410064Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T16:55:27.1411346Z with:
+2026-12-10T16:55:27.1411823Z   persist-credentials: false
+2026-12-10T16:55:27.1412364Z   repository: AcoBenny/JARVIS
+2026-12-10T16:55:27.1416514Z   token: ***
+2026-12-10T16:55:27.1416966Z   ssh-strict: true
+2026-12-10T16:55:27.1417453Z   ssh-user: git
+2026-12-10T16:55:27.1417874Z   clean: true
+2026-12-10T16:55:27.1418329Z   sparse-checkout-cone-mode: true
+2026-12-10T16:55:27.1418861Z   fetch-depth: 1
+2026-12-10T16:55:27.1419297Z   fetch-tags: false
+2026-12-10T16:55:27.1419741Z   show-progress: true
+2026-12-10T16:55:27.1420199Z   lfs: false
+2026-12-10T16:55:27.1420614Z   submodules: false
+2026-12-10T16:55:27.1421071Z   set-safe-directory: true
+2026-12-10T16:55:27.1421823Z ##[endgroup]
+2026-12-10T16:55:27.4373652Z Syncing repository: AcoBenny/JARVIS
+2026-12-10T16:55:27.4380376Z ##[group]Getting Git version info
+2026-12-10T16:55:27.4382045Z Working directory is '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T16:55:27.4384150Z [command]/usr/bin/git version
+2026-12-10T16:55:27.4419534Z git version 2.56.1
+2026-12-10T16:55:27.4490043Z ##[endgroup]
+2026-12-10T16:55:27.4497878Z Temporarily overriding HOME='/home/runner/work/_temp/c69f639e-3c67-4e88-99ff-57be2184f857' before making global git config changes
+2026-12-10T16:55:27.4500663Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T16:55:27.4502967Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T16:55:27.4586504Z Deleting the contents of '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T16:55:27.4590143Z ##[group]Initializing the repository
+2026-12-10T16:55:27.4591630Z [command]/usr/bin/git init /home/runner/work/JARVIS/JARVIS
+2026-12-10T16:55:27.4746858Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T16:55:27.4749143Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T16:55:27.4769939Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T16:55:27.4771868Z hint: call:
+2026-12-10T16:55:27.4776675Z hint:
+2026-12-10T16:55:27.4777837Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T16:55:27.4779146Z hint:
+2026-12-10T16:55:27.4780467Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T16:55:27.4806919Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T16:55:27.4812619Z hint:
+2026-12-10T16:55:27.4814355Z hint: 	git branch -m <name>
+2026-12-10T16:55:27.4815601Z hint:
+2026-12-10T16:55:27.4817902Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T16:55:27.4823168Z Initialized empty Git repository in /home/runner/work/JARVIS/JARVIS/.git/
+2026-12-10T16:55:27.4830976Z [command]/usr/bin/git remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-10T16:55:27.4938449Z ##[endgroup]
+2026-12-10T16:55:27.4940322Z ##[group]Disabling automatic garbage collection
+2026-12-10T16:55:27.4942132Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T16:55:27.4945836Z ##[endgroup]
+2026-12-10T16:55:27.4947493Z ##[group]Setting up auth
+2026-12-10T16:55:27.4949792Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T16:55:27.5021251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T16:55:27.6326973Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T16:55:27.6372349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T16:55:27.6459533Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T16:55:27.6515434Z ##[endgroup]
+2026-12-10T16:55:27.6516589Z ##[group]Fetching the repository
+2026-12-10T16:55:27.6532389Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1be8ab96d5b32dd72981653169f265c84d9ee927:refs/remotes/origin/research/bce-executable-memory
+2026-12-10T16:55:28.8488174Z From https://github.com/AcoBenny/JARVIS
+2026-12-10T16:55:28.8504199Z  * [new ref]         1be8ab96d5b32dd72981653169f265c84d9ee927 -> origin/research/bce-executable-memory
+2026-12-10T16:55:28.8518900Z ##[endgroup]
+2026-12-10T16:55:28.8519982Z ##[group]Determining the checkout info
+2026-12-10T16:55:28.8521013Z ##[endgroup]
+2026-12-10T16:55:28.8521697Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T16:55:28.8579834Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T16:55:28.8628689Z ##[group]Checking out the ref
+2026-12-10T16:55:28.8630961Z [command]/usr/bin/git checkout --progress --force -B research/bce-executable-memory refs/remotes/origin/research/bce-executable-memory
+2026-12-10T16:55:28.8900005Z Switched to a new branch 'research/bce-executable-memory'
+2026-12-10T16:55:28.8916857Z branch 'research/bce-executable-memory' set up to track 'origin/research/bce-executable-memory'.
+2026-12-10T16:55:28.8920462Z ##[endgroup]
+2026-12-10T16:55:28.8973308Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T16:55:28.9022474Z 1be8ab96d5b32dd72981653169f265c84d9ee927
+2026-12-10T16:55:28.9034482Z ##[group]Removing auth
+2026-12-10T16:55:28.9040023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T16:55:28.9084321Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T16:55:28.9343724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T16:55:28.9383660Z http.https://github.com/.extraheader
+2026-12-10T16:55:28.9393507Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T16:55:28.9441312Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T16:55:28.9694000Z ##[endgroup]
+2026-12-10T16:55:28.9918555Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T16:55:28.9919093Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T16:55:28.9919693Z [36;1mSet-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-012')[0m
+2026-12-10T16:55:28.9920254Z [36;1mpython -B restore_frozen.py[0m
+2026-12-10T16:55:28.9920659Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T16:55:28.9921063Z [36;1mpython -B ci_build.py[0m
+2026-12-10T16:55:28.9921461Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T16:55:28.9960870Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-10T16:55:28.9961296Z ##[endgroup]
+2026-12-10T16:55:33.1124183Z BCE_CHECKOUT_BYTES {"restored": [], "verified": 95}
+2026-12-10T16:55:33.1604562Z BCE_HOST {"os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "machine": "x86_64", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "cpu_count": 2}
+2026-12-10T16:55:33.1606124Z BCE_COMMAND ['rustc', '-Vv']
+2026-12-10T16:55:33.2775108Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T16:55:33.2776038Z binary: rustc
+2026-12-10T16:55:33.2776743Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T16:55:33.2777686Z commit-date: 2026-11-25
+2026-12-10T16:55:33.2778420Z host: x86_64-unknown-linux-gnu
+2026-12-10T16:55:33.2779038Z release: 1.100.1
+2026-12-10T16:55:33.2789076Z LLVM version: 23.1.5
+2026-12-10T16:55:33.3251035Z BCE_COMMAND ['cargo', '--version']
+2026-12-10T16:55:33.3685571Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-10T16:55:33.3976589Z BCE_SOURCE_HASHES 88
+2026-12-10T16:55:33.3977552Z BCE_COMMAND ['cargo', 'build', '--locked', '--release']
+2026-12-10T16:55:33.5132854Z     Updating crates.io index
+2026-12-10T16:55:33.6452765Z  Downloading crates ...
+2026-12-10T16:55:33.7006341Z   Downloaded num-traits v0.2.19
+2026-12-10T16:55:33.7158845Z   Downloaded cc v1.13.0
+2026-12-10T16:55:33.7235880Z   Downloaded cfg-if v1.0.5
+2026-12-10T16:55:33.7258406Z   Downloaded generic-array v0.14.7
+2026-12-10T16:55:33.7282618Z   Downloaded rusqlite v0.41.0
+2026-12-10T16:55:33.7369397Z   Downloaded keccak v0.1.6
+2026-12-10T16:55:33.7405805Z   Downloaded num-rational v0.4.2
+2026-12-10T16:55:33.7410998Z   Downloaded sha2 v0.10.9
+2026-12-10T16:55:33.7449504Z   Downloaded fallible-iterator v0.3.0
+2026-12-10T16:55:33.7476577Z   Downloaded zmij v1.0.23
+2026-12-10T16:55:33.7505807Z   Downloaded serde_core v1.0.230
+2026-12-10T16:55:33.7555584Z   Downloaded cpufeatures v0.2.17
+2026-12-10T16:55:33.7565852Z   Downloaded num-bigint v0.4.6
+2026-12-10T16:55:33.7645957Z   Downloaded typenum v1.20.1
+2026-12-10T16:55:33.7695980Z   Downloaded autocfg v1.5.1
+2026-12-10T16:55:33.7724628Z   Downloaded crypto-common v0.1.7
+2026-12-10T16:55:33.7752422Z   Downloaded digest v0.10.7
+2026-12-10T16:55:33.7775710Z   Downloaded pkg-config v0.3.34
+2026-12-10T16:55:33.7795894Z   Downloaded vcpkg v0.2.15
+2026-12-10T16:55:33.8661389Z   Downloaded itoa v1.0.19
+2026-12-10T16:55:33.8684025Z   Downloaded sha3 v0.10.8
+2026-12-10T16:55:33.8757355Z   Downloaded shlex v2.0.1
+2026-12-10T16:55:33.8784097Z   Downloaded fallible-streaming-iterator v0.1.9
+2026-12-10T16:55:33.8805696Z   Downloaded num-integer v0.1.47
+2026-12-10T16:55:33.8825639Z   Downloaded smallvec v1.16.6
+2026-12-10T16:55:33.8865654Z   Downloaded memchr v2.8.4
+2026-12-10T16:55:33.8916756Z   Downloaded bitflags v2.13.2
+2026-12-10T16:55:33.8985703Z   Downloaded serde_json v1.0.157
+2026-12-10T16:55:33.9185756Z   Downloaded block-buffer v0.10.4
+2026-12-10T16:55:33.9226198Z   Downloaded find-msvc-tools v0.1.17
+2026-12-10T16:55:33.9245710Z   Downloaded version_check v0.9.5
+2026-12-10T16:55:33.9285695Z   Downloaded libsqlite3-sys v0.39.1
+2026-12-10T16:55:34.0066227Z    Compiling version_check v0.9.5
+2026-12-10T16:55:34.0095854Z    Compiling autocfg v1.5.1
+2026-12-10T16:55:34.6736315Z    Compiling generic-array v0.14.7
+2026-12-10T16:55:34.7716574Z    Compiling typenum v1.20.1
+2026-12-10T16:55:34.9716251Z    Compiling num-traits v0.2.19
+2026-12-10T16:55:35.1296548Z    Compiling find-msvc-tools v0.1.17
+2026-12-10T16:55:35.2891054Z    Compiling shlex v2.0.1
+2026-12-10T16:55:35.3984821Z    Compiling cc v1.13.0
+2026-12-10T16:55:36.1623703Z    Compiling block-buffer v0.10.4
+2026-12-10T16:55:36.2600226Z    Compiling crypto-common v0.1.7
+2026-12-10T16:55:37.0701925Z    Compiling zmij v1.0.23
+2026-12-10T16:55:37.1926795Z    Compiling serde_core v1.0.230
+2026-12-10T16:55:37.3053617Z    Compiling vcpkg v0.2.15
+2026-12-10T16:55:37.3426232Z    Compiling pkg-config v0.3.34
+2026-12-10T16:55:37.7786455Z    Compiling num-integer v0.1.47
+2026-12-10T16:55:37.8376387Z    Compiling libsqlite3-sys v0.39.1
+2026-12-10T16:55:38.0347481Z    Compiling digest v0.10.7
+2026-12-10T16:55:38.1529354Z    Compiling serde_json v1.0.157
+2026-12-10T16:55:38.4776498Z    Compiling num-bigint v0.4.6
+2026-12-10T16:55:45.8887264Z    Compiling memchr v2.8.4
+2026-12-10T16:55:47.1206161Z    Compiling keccak v0.1.6
+2026-12-10T16:55:48.4082531Z    Compiling itoa v1.0.19
+2026-12-10T16:55:48.5946431Z    Compiling cpufeatures v0.2.17
+2026-12-10T16:55:48.6266188Z    Compiling cfg-if v1.0.5
+2026-12-10T16:55:48.6576146Z    Compiling sha2 v0.10.9
+2026-12-10T16:55:54.2766205Z    Compiling sha3 v0.10.8
+2026-12-10T16:55:54.6078750Z    Compiling num-rational v0.4.2
+2026-12-10T16:55:56.0060638Z    Compiling fallible-streaming-iterator v0.1.9
+2026-12-10T16:55:56.1135776Z    Compiling fallible-iterator v0.3.0
+2026-12-10T16:55:56.4436090Z    Compiling bitflags v2.13.2
+2026-12-10T16:55:56.7436094Z    Compiling smallvec v1.16.6
+2026-12-10T16:55:56.9496806Z    Compiling bce-native-foundation v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-A)
+2026-12-10T16:56:35.8644780Z    Compiling rusqlite v0.41.0
+2026-12-10T16:56:36.5176917Z    Compiling bce-native-memory v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-B)
+2026-12-10T16:56:37.7108770Z    Compiling bce-native-runtime v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-D)
+2026-12-10T16:56:46.2438859Z     Finished `release` profile [optimized] target(s) in 1m 12s
+2026-12-10T16:56:46.2980933Z BCE_BINARY_SHA256 3ed337b0698b622277cec39ec5c1dd33d4e9d9bcf5cf00224a7c0a0a49fe9ee6
+2026-12-10T16:56:46.2983125Z BCE_COMMAND ['/usr/bin/python', '-B', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-012/test_bridge.py', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-D/target/release/bce-native-runtime']
+2026-12-10T16:56:46.8651373Z BCE_BRIDGE_RESULTS {"cases":[{"answer":"180","direct_ms":33.30875599999672,"question":"What is the power of c1?","stub_ms":34.623401000004606},{"answer":"6","direct_ms":33.56514499998298,"question":"Care este curentul circuitului c1?","stub_ms":33.96982000001003},{"answer":"YES","direct_ms":17.057407000010016,"question":"Can a reach c?","stub_ms":33.96038200000362},{"answer":"UNKNOWN","direct_ms":16.986749000011514,"question":"Poate c ajunge la a?","stub_ms":33.80108500002166},{"answer":"30","direct_ms":16.95000999998797,"question":"What is the voltage of c1?","stub_ms":17.71085000001449},{"answer":"5","direct_ms":16.836879000010185,"question":"Care este rezisten\u021ba lui c1?","stub_ms":17.745654999998806},{"answer":"UNKNOWN","direct_ms":16.89059899999279,"question":"What is the power of c2?","stub_ms":17.552303999991636},{"answer":"UNKNOWN","direct_ms":33.11051600002202,"question":"Can a reach z?","stub_ms":17.56227500001728}],"checks":{"bad_proposal_hold":15,"budget_hold":1,"corrupt_hold":1,"direct_answer":8,"direct_no_model":8,"explicit_confirmation":1,"fallback_calls":1,"fallback_not_truth":1,"fallback_unverified":1,"forged_proof_rejected":8,"freeform_confirmation":1,"http_error":1,"intent":8,"invalid_envelope_no_accept":5,"invalid_model_envelope":5,"live_sidecar_hold":1,"model_request_path":1,"no_answer":15,"no_false_verified":15,"no_freeform_claim":1,"permuted_premises":1,"queue_empty":1,"real_proof":1,"source_unchanged":1,"stub_goal_answer":8,"stub_goal_verified":8,"stub_usage_not_invented":8,"truncation":1},"engine":"native Rust","host":"Linux-7.0.0-1020-azure-x86_64-with-glibc2.39","model":"synthetic HTTP fixture, NOT LLM","total":127}
+2026-12-10T16:56:47.0957556Z Post job cleanup.
+2026-12-10T16:56:47.1943042Z [command]/usr/bin/git version
+2026-12-10T16:56:47.2010716Z git version 2.56.1
+2026-12-10T16:56:47.2087355Z Temporarily overriding HOME='/home/runner/work/_temp/7cc32bfc-f4fe-4763-96f1-ad4250bfea10' before making global git config changes
+2026-12-10T16:56:47.2100642Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T16:56:47.2136128Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T16:56:47.2177210Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T16:56:47.2239845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T16:56:47.2776008Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T16:56:47.2812547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T16:56:47.3548380Z Cleaning up orphan processes
+2026-12-10T16:56:47.3899743Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
