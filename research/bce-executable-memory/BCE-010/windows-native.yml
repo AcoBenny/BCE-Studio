@@ -1,0 +1,50 @@
+# Research branch only. Activation requires workflow-write permission.
+name: BCE-010 Windows native evidence
+on:
+  push:
+    branches: [research/bce-executable-memory]
+    paths: ['.github/workflows/bce-010-windows.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce010-windows-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows-native:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native fixture and hard envelope
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory'
+          $env:PYTHONPATH = Join-Path $root 'BCE-009'
+          Set-Location (Join-Path $root 'BCE-010')
+          python --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "import sys, platform; print(platform.platform()); assert sys.platform == 'win32' and sys.version_info >= (3,12)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B test_hardening.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B test_reader_live.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Live browser gate (real Windows browser, no replay substitution)
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory'
+          $env:PYTHONPATH = Join-Path $root 'BCE-009'
+          $env:BCE_BROWSER_CHANNEL = 'msedge'
+          Set-Location (Join-Path $root 'BCE-010')
+          python -m pip install --disable-pip-version-check --no-input playwright==1.57.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B test_reader_live.py --browser > native-reader.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content native-reader.json
+          $r = Get-Content native-reader.json -Raw | ConvertFrom-Json
+          if ($r.browser_status -ne 'PASS') { throw 'Live browser evidence HOLD' }

@@ -1,0 +1,21 @@
+{
+  "platform": "linux",
+  "checks": [
+    "loopback",
+    "origin",
+    "mutation",
+    "size",
+    "probe_denied",
+    "snapshot_real",
+    "arithmetic",
+    "proof",
+    "no_fake_cache",
+    "hdc",
+    "hdc_no_authority",
+    "bfs",
+    "unknown"
+  ],
+  "total": 13,
+  "browser_status": "HOLD",
+  "blocker": "Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45115/\nCall log:\n  - navigating to \"http://127.0.0.1:45115/\", waiting until \"load\"\n"
+}
