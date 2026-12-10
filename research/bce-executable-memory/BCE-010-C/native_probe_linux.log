@@ -1,0 +1,4 @@
+probe_output {"status": "HOLD", "reason": "output limit", "returncode": -9}
+probe_wall {"status": "HOLD", "reason": "wall timeout", "returncode": -9}
+probe_memory {"status": "HOLD", "reason": "MemoryError", "limits": {"address_space": [805306368, 805306368], "cpu_seconds": [5, 5], "file_bytes": [8388608, 8388608], "core_bytes": [0, 0]}, "elapsed_ms": 921.861}
+probe_cpu {"status": "HOLD", "reason": "worker exit", "returncode": -9, "transport_fault": false}

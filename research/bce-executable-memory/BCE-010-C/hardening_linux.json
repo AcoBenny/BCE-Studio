@@ -1,0 +1,133 @@
+{
+  "platform": "linux",
+  "python": "3.13.5",
+  "checks": {
+    "baseline": 1,
+    "concurrent_exit": 4,
+    "concurrent_ack": 24,
+    "concurrent_persisted": 24,
+    "lock_ready": 1,
+    "lock_contention_hold": 1,
+    "lock_released_after_kill": 1,
+    "precommit_exit": 1,
+    "precommit_old_proof": 1,
+    "postcommit_exit": 1,
+    "postcommit_old_proof": 1,
+    "committed_fact_recovers": 1,
+    "committed_address": 1,
+    "idempotent_add": 1,
+    "address_stable": 1,
+    "postrevoke_exit": 1,
+    "revocation_recovers": 1,
+    "independent_survives": 1,
+    "db_quick_check": 1,
+    "external_digest_matches": 1,
+    "bounded_real_packet": 1,
+    "bounded_actual_events": 1,
+    "bounded_source_unchanged": 1,
+    "observed_limits": 1,
+    "probe_output": 1,
+    "probe_wall": 1,
+    "probe_memory": 1,
+    "probe_cpu": 1,
+    "cpu_exit_not_wall": 1,
+    "memory_denial": 1,
+    "linux_file_limit": 1,
+    "low_work_hold": 1,
+    "real_packet_output_hold": 1,
+    "cap_source_unchanged": 1,
+    "tamper_external_digest": 1,
+    "tamper_identity_hold": 1,
+    "tamper_worker_hold": 1,
+    "constructor_failure_retained": 1,
+    "constructor_object_found": 1,
+    "constructor_handle_closed": 1,
+    "tampered_db_rename_delete": 1,
+    "missing_db_hold": 1,
+    "empty_store_hold": 1
+  },
+  "total": 92,
+  "evidence": {
+    "probe_output": {
+      "status": "HOLD",
+      "reason": "output limit",
+      "returncode": -9
+    },
+    "probe_wall": {
+      "status": "HOLD",
+      "reason": "wall timeout",
+      "returncode": -9
+    },
+    "probe_memory": {
+      "status": "HOLD",
+      "reason": "MemoryError",
+      "limits": {
+        "address_space": [
+          805306368,
+          805306368
+        ],
+        "cpu_seconds": [
+          5,
+          5
+        ],
+        "file_bytes": [
+          8388608,
+          8388608
+        ],
+        "core_bytes": [
+          0,
+          0
+        ]
+      },
+      "elapsed_ms": 921.861
+    },
+    "probe_cpu": {
+      "status": "HOLD",
+      "reason": "worker exit",
+      "returncode": -9,
+      "transport_fault": false
+    },
+    "probe_file": {
+      "status": "HOLD",
+      "reason": "EFBIG",
+      "limits": {
+        "address_space": [
+          805306368,
+          805306368
+        ],
+        "cpu_seconds": [
+          5,
+          5
+        ],
+        "file_bytes": [
+          65536,
+          65536
+        ],
+        "core_bytes": [
+          0,
+          0
+        ]
+      },
+      "elapsed_ms": 975.357
+    },
+    "observed_limits": {
+      "address_space": [
+        805306368,
+        805306368
+      ],
+      "cpu_seconds": [
+        5,
+        5
+      ],
+      "file_bytes": [
+        8388608,
+        8388608
+      ],
+      "core_bytes": [
+        0,
+        0
+      ]
+    },
+    "worker_elapsed_ms": 972.266
+  }
+}

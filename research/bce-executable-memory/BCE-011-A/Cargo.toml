@@ -1,0 +1,17 @@
+[package]
+name = "bce-native-foundation"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+sha3 = "=0.10.8"
+num-bigint = "=0.4.6"
+num-rational = "=0.4.2"
+num-traits = "=0.2.19"
+
+# Require the patched transitive SHAKE backend; default feature set only.
+keccak = "=0.1.6"
