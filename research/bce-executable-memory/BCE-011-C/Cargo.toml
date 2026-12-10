@@ -1,0 +1,11 @@
+[package]
+name = "bce-native-reasoning"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+bce-native-foundation = { path = "../BCE-011-A" }
+bce-native-memory = { path = "../BCE-011-B" }
+serde_json = "=1.0.157"
