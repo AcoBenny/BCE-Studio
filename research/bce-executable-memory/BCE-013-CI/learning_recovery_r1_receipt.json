@@ -1,0 +1,1173 @@
+{
+  "candidate": "a1d3cc98cf7d3a672a19c64beeb024d507c8df96",
+  "run_id": 48611653523,
+  "windows_job": 149385322686,
+  "linux_job": 149385322993,
+  "windows": {
+    "bridge": {
+      "cases": [
+        {
+          "answer": "180",
+          "direct_ms": 14.999999999986358,
+          "question": "What is the power of c1?",
+          "stub_ms": 79.00000000000773
+        },
+        {
+          "answer": "6",
+          "direct_ms": 16.000000000019554,
+          "question": "Care este curentul circuitului c1?",
+          "stub_ms": 0
+        },
+        {
+          "answer": "YES",
+          "direct_ms": 14.999999999986358,
+          "question": "Can a reach c?",
+          "stub_ms": 0
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 0,
+          "question": "Poate c ajunge la a?",
+          "stub_ms": 0
+        },
+        {
+          "answer": "30",
+          "direct_ms": 0,
+          "question": "What is the voltage of c1?",
+          "stub_ms": 16.000000000019554
+        },
+        {
+          "answer": "5",
+          "direct_ms": 15.000000000043201,
+          "question": "Care este rezistența lui c1?",
+          "stub_ms": 0
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 0,
+          "question": "What is the power of c2?",
+          "stub_ms": 0
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 0,
+          "question": "Can a reach z?",
+          "stub_ms": 15.99999999996271
+        }
+      ],
+      "checks": {
+        "bad_proposal_hold": 15,
+        "budget_hold": 1,
+        "corrupt_hold": 1,
+        "direct_answer": 8,
+        "direct_no_model": 8,
+        "explicit_confirmation": 1,
+        "fallback_calls": 1,
+        "fallback_not_truth": 1,
+        "fallback_unverified": 1,
+        "forged_proof_rejected": 8,
+        "freeform_confirmation": 1,
+        "http_error": 1,
+        "intent": 8,
+        "invalid_envelope_no_accept": 5,
+        "invalid_model_envelope": 5,
+        "live_sidecar_hold": 1,
+        "model_request_path": 1,
+        "no_answer": 15,
+        "no_false_verified": 15,
+        "no_freeform_claim": 1,
+        "permuted_premises": 1,
+        "queue_empty": 1,
+        "real_proof": 1,
+        "source_unchanged": 1,
+        "stub_goal_answer": 8,
+        "stub_goal_verified": 8,
+        "stub_usage_not_invented": 8,
+        "truncation": 1
+      },
+      "engine": "native Rust",
+      "host": "Windows-2022Server-10.0.20348-SP0",
+      "model": "synthetic HTTP fixture, NOT LLM",
+      "total": 127
+    },
+    "compiler": {
+      "admission_receipt": {
+        "base_sha256": "2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93",
+        "cell_id": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "output_sha256": "f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba",
+        "quarantine_sha256": "ee2a8716f4ae963ba097552ad7c8bebd86180d554433d16074cc2c6c5438c28c",
+        "review_sha256": "818156e907d4edda30fd08fbd578abfbe2c23d34455a8e25d38e4b35e7fd1f3e",
+        "source_sha256": "57d04095418e3399cc7a2b1e600e13699fff300e5be41f7c3be70abc88b04258",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "checks": {
+        "admitted": 1,
+        "bad_approval_digest": 1,
+        "counterexample_reject": 1,
+        "direct_first": 1,
+        "direct_model_calls": 1,
+        "direct_route": 1,
+        "direct_unknown": 1,
+        "direct_unknown_no_model": 1,
+        "exact_cell": 1,
+        "existing_destination": 1,
+        "existing_output_unchanged": 1,
+        "fact_admitted": 1,
+        "heldout_review": 1,
+        "missing_competence": 1,
+        "missing_grant": 1,
+        "new_fact_reasoning": 1,
+        "no_dest_without_grant": 1,
+        "no_write_review": 1,
+        "old_source_no_fact": 1,
+        "original_unchanged_final": 1,
+        "output_hash": 1,
+        "quarantine_digest": 1,
+        "quarantine_entries": 1,
+        "quarantine_no_write": 1,
+        "quarantine_reject": 8,
+        "reopen_learned": 1,
+        "replay_no_effect": 1,
+        "replayed_grant": 1,
+        "source_unchanged": 1,
+        "stale_base": 1,
+        "tampered_quarantine": 1,
+        "transfer_answer": 6,
+        "transfer_compiled_cell": 6,
+        "transfer_verified": 6,
+        "transfer_zero_model_calls": 1,
+        "unknown_source": 1,
+        "unlearned_control": 6
+      },
+      "engine": "native Rust",
+      "fact_receipt": {
+        "base_sha256": "d8c4e2251180ccbcea4e87c7c1bf8a8098bf6f856be25a2c88f63ef6401eedca",
+        "cell_id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "output_sha256": "4f2c5e8890711f5e5768a2585eefbd30f6753bb1466a0d03b34c80cf9d26c4fd",
+        "quarantine_sha256": "d99be8647e4a9cd8b26e4ce2c76d088e37b880b989ffe7c1c7bd1ce49ed02a3c",
+        "review_sha256": "780d82f8c09339455f5c8a768ff854541b2fd7e009feee684a818a0eea634fa4",
+        "source_sha256": "ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "host": "Windows-2022Server-10.0.20348-SP0",
+      "model": "synthetic fixture, NOT LLM",
+      "negative": [
+        {
+          "case": "wrong_op",
+          "reason": "source semantic mismatch"
+        },
+        {
+          "case": "wrong_concept",
+          "reason": "rule concepts"
+        },
+        {
+          "case": "forged_source",
+          "reason": "proposal shape"
+        },
+        {
+          "case": "wrong_value",
+          "reason": "rule fields"
+        },
+        {
+          "case": "wrong_fact",
+          "reason": "source semantic mismatch"
+        },
+        {
+          "case": "bad_shape",
+          "reason": "proposal shape"
+        },
+        {
+          "case": "duplicate_json",
+          "reason": "duplicate key"
+        },
+        {
+          "case": "macro",
+          "reason": "rule fields"
+        },
+        {
+          "case": "training_only_rule",
+          "reason": "counterexample (7, 2, {'cache_hit': False, 'events': [], 'goal': ['power', 'held0', '?v'], 'learned': None, 'matches': [], 'proof': [], 'reason': '', 'route': 'inverted', 'solver': 'horn', 'status': 'UNKNOWN', 'work': 71}, '49/2')"
+        }
+      ],
+      "total": 64
+    },
+    "accounting_transition": [],
+    "fixture_logs": 2
+  },
+  "linux": {
+    "bridge": {
+      "cases": [
+        {
+          "answer": "180",
+          "direct_ms": 16.585401999989813,
+          "question": "What is the power of c1?",
+          "stub_ms": 17.7142139999944
+        },
+        {
+          "answer": "6",
+          "direct_ms": 16.48789400000794,
+          "question": "Care este curentul circuitului c1?",
+          "stub_ms": 17.022982000000297
+        },
+        {
+          "answer": "YES",
+          "direct_ms": 16.581666000007544,
+          "question": "Can a reach c?",
+          "stub_ms": 17.000918000007914
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 16.457287999998016,
+          "question": "Poate c ajunge la a?",
+          "stub_ms": 17.160809000003496
+        },
+        {
+          "answer": "30",
+          "direct_ms": 16.426160999998274,
+          "question": "What is the voltage of c1?",
+          "stub_ms": 17.022199999999543
+        },
+        {
+          "answer": "5",
+          "direct_ms": 16.456316999992282,
+          "question": "Care este rezistența lui c1?",
+          "stub_ms": 17.07857499999932
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 16.390407000002938,
+          "question": "What is the power of c2?",
+          "stub_ms": 17.001579000009315
+        },
+        {
+          "answer": "UNKNOWN",
+          "direct_ms": 16.38643100000081,
+          "question": "Can a reach z?",
+          "stub_ms": 16.915609999998082
+        }
+      ],
+      "checks": {
+        "bad_proposal_hold": 15,
+        "budget_hold": 1,
+        "corrupt_hold": 1,
+        "direct_answer": 8,
+        "direct_no_model": 8,
+        "explicit_confirmation": 1,
+        "fallback_calls": 1,
+        "fallback_not_truth": 1,
+        "fallback_unverified": 1,
+        "forged_proof_rejected": 8,
+        "freeform_confirmation": 1,
+        "http_error": 1,
+        "intent": 8,
+        "invalid_envelope_no_accept": 5,
+        "invalid_model_envelope": 5,
+        "live_sidecar_hold": 1,
+        "model_request_path": 1,
+        "no_answer": 15,
+        "no_false_verified": 15,
+        "no_freeform_claim": 1,
+        "permuted_premises": 1,
+        "queue_empty": 1,
+        "real_proof": 1,
+        "source_unchanged": 1,
+        "stub_goal_answer": 8,
+        "stub_goal_verified": 8,
+        "stub_usage_not_invented": 8,
+        "truncation": 1
+      },
+      "engine": "native Rust",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "model": "synthetic HTTP fixture, NOT LLM",
+      "total": 127
+    },
+    "compiler": {
+      "admission_receipt": {
+        "base_sha256": "2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93",
+        "cell_id": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "output_sha256": "f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba",
+        "quarantine_sha256": "ee2a8716f4ae963ba097552ad7c8bebd86180d554433d16074cc2c6c5438c28c",
+        "review_sha256": "818156e907d4edda30fd08fbd578abfbe2c23d34455a8e25d38e4b35e7fd1f3e",
+        "source_sha256": "57d04095418e3399cc7a2b1e600e13699fff300e5be41f7c3be70abc88b04258",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "checks": {
+        "admitted": 1,
+        "bad_approval_digest": 1,
+        "counterexample_reject": 1,
+        "direct_first": 1,
+        "direct_model_calls": 1,
+        "direct_route": 1,
+        "direct_unknown": 1,
+        "direct_unknown_no_model": 1,
+        "exact_cell": 1,
+        "existing_destination": 1,
+        "existing_output_unchanged": 1,
+        "fact_admitted": 1,
+        "heldout_review": 1,
+        "missing_competence": 1,
+        "missing_grant": 1,
+        "new_fact_reasoning": 1,
+        "no_dest_without_grant": 1,
+        "no_write_review": 1,
+        "old_source_no_fact": 1,
+        "original_unchanged_final": 1,
+        "output_hash": 1,
+        "quarantine_digest": 1,
+        "quarantine_entries": 1,
+        "quarantine_no_write": 1,
+        "quarantine_reject": 8,
+        "reopen_learned": 1,
+        "replay_no_effect": 1,
+        "replayed_grant": 1,
+        "source_unchanged": 1,
+        "stale_base": 1,
+        "tampered_quarantine": 1,
+        "transfer_answer": 6,
+        "transfer_compiled_cell": 6,
+        "transfer_verified": 6,
+        "transfer_zero_model_calls": 1,
+        "unknown_source": 1,
+        "unlearned_control": 6
+      },
+      "engine": "native Rust",
+      "fact_receipt": {
+        "base_sha256": "d8c4e2251180ccbcea4e87c7c1bf8a8098bf6f856be25a2c88f63ef6401eedca",
+        "cell_id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "output_sha256": "4f2c5e8890711f5e5768a2585eefbd30f6753bb1466a0d03b34c80cf9d26c4fd",
+        "quarantine_sha256": "d99be8647e4a9cd8b26e4ce2c76d088e37b880b989ffe7c1c7bd1ce49ed02a3c",
+        "review_sha256": "780d82f8c09339455f5c8a768ff854541b2fd7e009feee684a818a0eea634fa4",
+        "source_sha256": "ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "model": "synthetic fixture, NOT LLM",
+      "negative": [
+        {
+          "case": "wrong_op",
+          "reason": "source semantic mismatch"
+        },
+        {
+          "case": "wrong_concept",
+          "reason": "rule concepts"
+        },
+        {
+          "case": "forged_source",
+          "reason": "proposal shape"
+        },
+        {
+          "case": "wrong_value",
+          "reason": "rule fields"
+        },
+        {
+          "case": "wrong_fact",
+          "reason": "source semantic mismatch"
+        },
+        {
+          "case": "bad_shape",
+          "reason": "proposal shape"
+        },
+        {
+          "case": "duplicate_json",
+          "reason": "duplicate key"
+        },
+        {
+          "case": "macro",
+          "reason": "rule fields"
+        },
+        {
+          "case": "training_only_rule",
+          "reason": "counterexample (7, 2, {'cache_hit': False, 'events': [], 'goal': ['power', 'held0', '?v'], 'learned': None, 'matches': [], 'proof': [], 'reason': '', 'route': 'inverted', 'solver': 'horn', 'status': 'UNKNOWN', 'work': 71}, '49/2')"
+        }
+      ],
+      "total": 64
+    },
+    "fixture_logs": 2
+  },
+  "learning": [
+    {
+      "admitted": true,
+      "calls": [
+        {
+          "content": "{\"entity\":\"\",\"kind\":\"rule\",\"left\":\"voltage\",\"op\":\"mul\",\"predicate\":\"power\",\"right\":\"current\",\"value\":\"\"}",
+          "elapsed_ms": 8411.485736000002,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 214,
+            "total_tokens": 242
+          }
+        }
+      ],
+      "elapsed_ms": 11105.69427600001,
+      "quarantine_sha256": "cbfb5948ea57a32aa3757443fd91746efce7d704076982d3aaa12e2ad97fabba",
+      "raw": "{\"entity\":\"\",\"kind\":\"rule\",\"left\":\"voltage\",\"op\":\"mul\",\"predicate\":\"power\",\"right\":\"current\",\"value\":\"\"}",
+      "receipt": {
+        "base_sha256": "2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93",
+        "cell_id": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "output_sha256": "f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba",
+        "quarantine_sha256": "cbfb5948ea57a32aa3757443fd91746efce7d704076982d3aaa12e2ad97fabba",
+        "review_sha256": "6387922339efd71f4307d7f817312e30161cdccdc18eaf5a44bcbd5f30ba32e6",
+        "source_sha256": "57d04095418e3399cc7a2b1e600e13699fff300e5be41f7c3be70abc88b04258",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "review_sha256": "6387922339efd71f4307d7f817312e30161cdccdc18eaf5a44bcbd5f30ba32e6",
+      "source": "power-v1",
+      "tokens": 242,
+      "validation": {
+        "cell_id": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "checks": [
+          {
+            "actual": "49/2",
+            "entity": "held0",
+            "expected": "49/2"
+          },
+          {
+            "actual": "576/5",
+            "entity": "held1",
+            "expected": "576/5"
+          },
+          {
+            "actual": "0",
+            "entity": "held2",
+            "expected": "0"
+          },
+          {
+            "actual": "81/2",
+            "entity": "held3",
+            "expected": "81/2"
+          },
+          {
+            "actual": "1183",
+            "entity": "held4",
+            "expected": "1183"
+          },
+          {
+            "actual": "15129/11",
+            "entity": "held5",
+            "expected": "15129/11"
+          },
+          {
+            "actual": "1/8",
+            "entity": "held6",
+            "expected": "1/8"
+          },
+          {
+            "actual": "9/2",
+            "entity": "held7",
+            "expected": "9/2"
+          },
+          {
+            "actual": "UNKNOWN",
+            "entity": "missing",
+            "expected": "UNKNOWN"
+          }
+        ],
+        "old_cells_preserved": 6,
+        "source_sha256": "2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93"
+      }
+    },
+    {
+      "admitted": true,
+      "calls": [
+        {
+          "content": "{\"entity\":\"c0\",\"kind\":\"fact\",\"left\":\"\",\"op\":\"\",\"predicate\":\"voltage\",\"right\":\"\",\"value\":\"24\"}",
+          "elapsed_ms": 3563.817417999999,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 212,
+            "total_tokens": 239
+          }
+        }
+      ],
+      "elapsed_ms": 3654.6458100000054,
+      "quarantine_sha256": "538b81c2b36841593c1db9b26ba2bd0ee4df937ddb06afabeaa23a14c4e31643",
+      "raw": "{\"entity\":\"c0\",\"kind\":\"fact\",\"left\":\"\",\"op\":\"\",\"predicate\":\"voltage\",\"right\":\"\",\"value\":\"24\"}",
+      "receipt": {
+        "base_sha256": "f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba",
+        "cell_id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "output_sha256": "8ef416161058c7cba4063ec55dff009c872a509907603e6273b5f889679f7548",
+        "quarantine_sha256": "538b81c2b36841593c1db9b26ba2bd0ee4df937ddb06afabeaa23a14c4e31643",
+        "review_sha256": "80727afca5d39c1cbc5fb68f06f02af36d0ada06cac8ac8de835c0341a03267f",
+        "source_sha256": "ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686",
+        "status": "ADMITTED_FIXTURE"
+      },
+      "review_sha256": "80727afca5d39c1cbc5fb68f06f02af36d0ada06cac8ac8de835c0341a03267f",
+      "source": "voltage-c0",
+      "tokens": 239,
+      "validation": {
+        "cell_id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "checks": [
+          {
+            "actual": "24",
+            "entity": "c0",
+            "expected": "24"
+          }
+        ],
+        "old_cells_preserved": 7,
+        "source_sha256": "f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 0,
+      "correct": false,
+      "elapsed_ms": 16.746890999996822,
+      "gold": "144/5",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test0?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "144/5",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 0,
+      "correct": true,
+      "elapsed_ms": 16.6427229999897,
+      "gold": "144/5",
+      "normalized": "144/5",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "7a0701c8cbd5fcabf4998af240ea3c0854d30efb604435227bbc76e0e3f96e05",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "86d01053d0fb5795c6066ec0c850db739a35d65f57f9995ce834957cd153a95e"
+      ],
+      "question": "What is the power of test0?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "96",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"96\"}",
+          "elapsed_ms": 3284.5565220000026,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 95,
+            "total_tokens": 103
+          }
+        }
+      ],
+      "case": 0,
+      "correct": false,
+      "elapsed_ms": 3284.6267079999907,
+      "gold": "144/5",
+      "normalized": "96",
+      "proof_ids": [],
+      "question": "What is the power of test0?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 103,
+      "verified": false
+    },
+    {
+      "answer": "10000/7",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 1,
+      "correct": true,
+      "elapsed_ms": 17.33113700001354,
+      "gold": "10000/7",
+      "normalized": "10000/7",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "9d45b6cd609feb78246b1c5fd8b4f8535fc55f412052874032c21b54a0e41a40",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "05efaca7359e34bacf54b475db7d69adcb4cc411c0e761f4703d57410063b364"
+      ],
+      "question": "What is the power of test1?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "10000/7",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"10000/7\"}",
+          "elapsed_ms": 2594.8749359999965,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 96,
+            "total_tokens": 109
+          }
+        }
+      ],
+      "case": 1,
+      "correct": true,
+      "elapsed_ms": 2594.9383720000014,
+      "gold": "10000/7",
+      "normalized": "10000/7",
+      "proof_ids": [],
+      "question": "What is the power of test1?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 109,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 1,
+      "correct": false,
+      "elapsed_ms": 18.143420999990667,
+      "gold": "10000/7",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test1?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "0",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"0\"}",
+          "elapsed_ms": 1874.6660170000098,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 94,
+            "total_tokens": 101
+          }
+        }
+      ],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 1874.7260979999965,
+      "gold": "0",
+      "normalized": "0",
+      "proof_ids": [],
+      "question": "What is the power of test2?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 101,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 2,
+      "correct": false,
+      "elapsed_ms": 18.12368299999889,
+      "gold": "0",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test2?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "0",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 2,
+      "correct": true,
+      "elapsed_ms": 17.82311699997763,
+      "gold": "0",
+      "normalized": "0",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "c9862428bfb4a8f5507b780fb49816fafbc9c93889736fd6e088b50537479ed1",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "58aa05fb341334a23f6fb377df15d23f288ec86ec53cccab01f22d87b0c32768"
+      ],
+      "question": "What is the power of test2?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 3,
+      "correct": false,
+      "elapsed_ms": 16.547543000001497,
+      "gold": "9/4",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test3?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "9/4",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 3,
+      "correct": true,
+      "elapsed_ms": 16.69391499999051,
+      "gold": "9/4",
+      "normalized": "9/4",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "3e8deee348b12e0a4e04f675f0eace23ea4be1109e3df30391f73f3991747a96",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "7b6596d5d5cb0b3ac791ad3a66351b58b588f183d788b1ad613ce0e68ff048aa"
+      ],
+      "question": "What is the power of test3?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "1.125",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"1.125\"}",
+          "elapsed_ms": 2307.503409999981,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 94,
+            "total_tokens": 105
+          }
+        }
+      ],
+      "case": 3,
+      "correct": false,
+      "elapsed_ms": 2307.572223999983,
+      "gold": "9/4",
+      "normalized": "9/8",
+      "proof_ids": [],
+      "question": "What is the power of test3?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 105,
+      "verified": false
+    },
+    {
+      "answer": "625/2",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 4,
+      "correct": true,
+      "elapsed_ms": 16.986118999994915,
+      "gold": "625/2",
+      "normalized": "625/2",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "a07a4a68a85bb59ae0f4621bde20184f1663594e0c8d71d2964e2eadbf4809ed",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "bb44cf6e83d08277cfc4b955e43aeafcf514f2c6b0235c913310f04f38103853"
+      ],
+      "question": "What is the power of test4?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "25*25/2",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"25*25/2\"}",
+          "elapsed_ms": 2591.6559659999903,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 95,
+            "total_tokens": 108
+          }
+        }
+      ],
+      "case": 4,
+      "correct": false,
+      "elapsed_ms": 2591.722627999985,
+      "gold": "625/2",
+      "normalized": "25*25/2",
+      "proof_ids": [],
+      "question": "What is the power of test4?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 108,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 4,
+      "correct": false,
+      "elapsed_ms": 19.33689200001254,
+      "gold": "625/2",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test4?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "121/3",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"121/3\"}",
+          "elapsed_ms": 2363.4540239999924,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 95,
+            "total_tokens": 106
+          }
+        }
+      ],
+      "case": 5,
+      "correct": true,
+      "elapsed_ms": 2363.5161690000077,
+      "gold": "121/3",
+      "normalized": "121/3",
+      "proof_ids": [],
+      "question": "What is the power of test5?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 106,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 5,
+      "correct": false,
+      "elapsed_ms": 21.96809400001598,
+      "gold": "121/3",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test5?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "121/3",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 5,
+      "correct": true,
+      "elapsed_ms": 18.060286999997288,
+      "gold": "121/3",
+      "normalized": "121/3",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "a22414f9c0986aa2612879006eb8a5c7912ea20872879e552ad742a5a33ff776",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "108168322f26c76742d17829f58c1091052052962f21f03d8a66d5619660dca8"
+      ],
+      "question": "What is the power of test5?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 6,
+      "correct": true,
+      "elapsed_ms": 16.60638199999198,
+      "gold": "UNKNOWN",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test6?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 6,
+      "correct": true,
+      "elapsed_ms": 16.595967000000655,
+      "gold": "UNKNOWN",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test6?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\":\"UNKNOWN\"}",
+          "elapsed_ms": 1665.977010000006,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 93,
+            "total_tokens": 99
+          }
+        }
+      ],
+      "case": 6,
+      "correct": true,
+      "elapsed_ms": 1666.0111219999862,
+      "gold": "UNKNOWN",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of test6?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 99,
+      "verified": false
+    },
+    {
+      "answer": "144",
+      "arm": "learned_bce",
+      "calls": [],
+      "case": 7,
+      "correct": true,
+      "elapsed_ms": 20.217768000009073,
+      "gold": "144",
+      "normalized": "144",
+      "proof_ids": [
+        "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "c82acc62b27eba4235dea5b67e9b54edfec7a0d91895f73bb4b271156a2753ba"
+      ],
+      "question": "What is the power of c0?",
+      "reason": null,
+      "status": "OK",
+      "tokens": 0,
+      "verified": true
+    },
+    {
+      "answer": "144",
+      "arm": "llm_full_context",
+      "calls": [
+        {
+          "content": "{\"answer\": \"144\"}",
+          "elapsed_ms": 2222.5506629999927,
+          "status": "OK",
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 95,
+            "total_tokens": 104
+          }
+        }
+      ],
+      "case": 7,
+      "correct": true,
+      "elapsed_ms": 2222.6100629999905,
+      "gold": "144",
+      "normalized": "144",
+      "proof_ids": [],
+      "question": "What is the power of c0?",
+      "reason": null,
+      "status": "MODEL_UNVERIFIED",
+      "tokens": 104,
+      "verified": false
+    },
+    {
+      "answer": "UNKNOWN",
+      "arm": "unlearned_bce",
+      "calls": [],
+      "case": 7,
+      "correct": false,
+      "elapsed_ms": 19.111831000003576,
+      "gold": "144",
+      "normalized": "UNKNOWN",
+      "proof_ids": [],
+      "question": "What is the power of c0?",
+      "reason": null,
+      "status": "SOLVER_STATUS",
+      "tokens": 0,
+      "verified": false
+    }
+  ],
+  "reported_summary": {
+    "admitted_sources": [
+      "power-v1",
+      "voltage-c0"
+    ],
+    "bridge_peak_process_bytes": 25714688,
+    "complete": true,
+    "learning_elapsed_ms": 14760.340086000015,
+    "learning_tokens": 481,
+    "model_peak_process_bytes": 4600643584,
+    "note": "Synthetic bounded domain; admission requires independently authored source contract; no unrestricted learning or proof of general intelligence.",
+    "summary": {
+      "learned_bce": {
+        "attempted": 8,
+        "correct": 8,
+        "incorrect_verified": 0,
+        "median_ms": 17.158628000004228,
+        "tokens": 0,
+        "verified": 7
+      },
+      "llm_full_context": {
+        "attempted": 8,
+        "correct": 5,
+        "incorrect_verified": 0,
+        "median_ms": 2335.5441964999955,
+        "tokens": 835,
+        "verified": 0
+      },
+      "unlearned_bce": {
+        "attempted": 8,
+        "correct": 1,
+        "incorrect_verified": 0,
+        "median_ms": 18.13355199999478,
+        "tokens": 0,
+        "verified": 0
+      }
+    },
+    "vram_bytes": null
+  },
+  "recomputed": {
+    "unlearned_bce": {
+      "attempted": 8,
+      "correct": 1,
+      "verified": 0,
+      "incorrect_verified": 0,
+      "unknown": 8,
+      "null_answer": 0,
+      "query_tokens": 0,
+      "median_ms": 18.13355199999478,
+      "correct_verified_no_model": 0,
+      "learned_rule_proof": 0,
+      "learned_rule_only_new_cases": 0,
+      "learned_fact_proof": 0
+    },
+    "learned_bce": {
+      "attempted": 8,
+      "correct": 8,
+      "verified": 7,
+      "incorrect_verified": 0,
+      "unknown": 1,
+      "null_answer": 0,
+      "query_tokens": 0,
+      "median_ms": 17.158628000004228,
+      "correct_verified_no_model": 7,
+      "learned_rule_proof": 7,
+      "learned_rule_only_new_cases": 6,
+      "learned_fact_proof": 1
+    },
+    "llm_full_context": {
+      "attempted": 8,
+      "correct": 5,
+      "verified": 0,
+      "incorrect_verified": 0,
+      "unknown": 1,
+      "null_answer": 0,
+      "query_tokens": 835,
+      "median_ms": 2335.5441964999955,
+      "correct_verified_no_model": 0,
+      "learned_rule_proof": 0,
+      "learned_rule_only_new_cases": 0,
+      "learned_fact_proof": 0
+    }
+  },
+  "expected_gold": [
+    "144/5",
+    "10000/7",
+    "0",
+    "9/4",
+    "625/2",
+    "121/3",
+    "UNKNOWN",
+    "144"
+  ],
+  "learning_tokens": 481,
+  "learning_seconds": 14.760340086000015,
+  "amortized_total_tokens_8_queries": 481,
+  "full_context_total_tokens": 835,
+  "observed_rule_cell": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+  "observed_fact_cell": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+  "previous_run_summary": {
+    "admitted_sources": [
+      "voltage-c0"
+    ],
+    "bridge_peak_process_bytes": 25899008,
+    "complete": true,
+    "learning_elapsed_ms": 18897.756714000025,
+    "learning_tokens": 389,
+    "model_peak_process_bytes": 4582854656,
+    "note": "Synthetic bounded domain; admission requires independently authored source contract; no unrestricted learning or proof of general intelligence.",
+    "summary": {
+      "learned_bce": {
+        "attempted": 8,
+        "correct": 1,
+        "incorrect_verified": 0,
+        "median_ms": 17.226224999987494,
+        "tokens": 0,
+        "verified": 0
+      },
+      "llm_full_context": {
+        "attempted": 8,
+        "correct": 5,
+        "incorrect_verified": 0,
+        "median_ms": 3518.244135499998,
+        "tokens": 835,
+        "verified": 0
+      },
+      "unlearned_bce": {
+        "attempted": 8,
+        "correct": 1,
+        "incorrect_verified": 0,
+        "median_ms": 19.068869499989205,
+        "tokens": 0,
+        "verified": 0
+      }
+    },
+    "vram_bytes": null
+  },
+  "local_checks": {
+    "native_tests_blob": "f20031a5d093688ac5404949ad59e62a9bb2693b",
+    "settle_fixtures": "7/7",
+    "pilot_blob": "a877742363b1c0601d52cf98fc544193ba65bb99",
+    "json_schema_fixtures": "9/9",
+    "scope": "local deterministic shape/accounting fixtures; not native or model qualification"
+  },
+  "windows_root_cause": "UNCONFIRMED; regression not reproduced; no accounting transition observed",
+  "budget": {
+    "reservation_usd": 0.184,
+    "remaining_estimate_usd": 8.628,
+    "billing_verified": false
+  },
+  "qualification": "HOLD; synthetic trusted bounded domain; independent review not performed"
+}

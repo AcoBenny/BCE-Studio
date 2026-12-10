@@ -1,0 +1,383 @@
+﻿2026-12-10T18:03:41.6831649Z Current runner version: '2.338.2'
+2026-12-10T18:03:41.6848274Z ##[group]Runner Image Provisioner
+2026-12-10T18:03:41.6848880Z Hosted Compute Agent
+2026-12-10T18:03:41.6849246Z Version: 20261111.635
+2026-12-10T18:03:41.6849632Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T18:03:41.6850158Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T18:03:41.6850581Z Worker ID: {c4fcdb87-ba32-4f1a-a77e-4034e3e9dc84}
+2026-12-10T18:03:41.6851040Z Region: centralus
+2026-12-10T18:03:41.6851402Z Cloud: Azure
+2026-12-10T18:03:41.6851743Z ##[endgroup]
+2026-12-10T18:03:41.6852737Z ##[group]Operating System
+2026-12-10T18:03:41.6853116Z Ubuntu
+2026-12-10T18:03:41.6853468Z 24.04.5
+2026-12-10T18:03:41.6853807Z LTS
+2026-12-10T18:03:41.6854132Z ##[endgroup]
+2026-12-10T18:03:41.6854541Z ##[group]Runner Image
+2026-12-10T18:03:41.6854905Z Image: ubuntu-24.04
+2026-12-10T18:03:41.6855254Z Version: 20261129.29.1
+2026-12-10T18:03:41.6856076Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T18:03:41.6857317Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T18:03:41.6857885Z ##[endgroup]
+2026-12-10T18:03:41.6858606Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T18:03:41.6859762Z Contents: read
+2026-12-10T18:03:41.6860138Z Metadata: read
+2026-12-10T18:03:41.6860583Z ##[endgroup]
+2026-12-10T18:03:41.6862296Z Secret source: Actions
+2026-12-10T18:03:41.6862911Z Cache mode: write
+2026-12-10T18:03:41.6863379Z Prepare workflow directory
+2026-12-10T18:03:41.7149642Z Prepare all required actions
+2026-12-10T18:03:41.7197947Z Getting action download info
+2026-12-10T18:03:42.0861779Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-10T18:03:43.1871675Z Complete job name: native (ubuntu-24.04, 14)
+2026-12-10T18:03:43.3162063Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T18:03:43.3162762Z with:
+2026-12-10T18:03:43.3163069Z   persist-credentials: false
+2026-12-10T18:03:43.3163392Z   repository: AcoBenny/JARVIS
+2026-12-10T18:03:43.3165685Z   token: ***
+2026-12-10T18:03:43.3165946Z   ssh-strict: true
+2026-12-10T18:03:43.3166212Z   ssh-user: git
+2026-12-10T18:03:43.3166469Z   clean: true
+2026-12-10T18:03:43.3166746Z   sparse-checkout-cone-mode: true
+2026-12-10T18:03:43.3167061Z   fetch-depth: 1
+2026-12-10T18:03:43.3167325Z   fetch-tags: false
+2026-12-10T18:03:43.3167602Z   show-progress: true
+2026-12-10T18:03:43.3167873Z   lfs: false
+2026-12-10T18:03:43.3168134Z   submodules: false
+2026-12-10T18:03:43.3168423Z   set-safe-directory: true
+2026-12-10T18:03:43.3168796Z ##[endgroup]
+2026-12-10T18:03:43.6137163Z Syncing repository: AcoBenny/JARVIS
+2026-12-10T18:03:43.6141338Z ##[group]Getting Git version info
+2026-12-10T18:03:43.6142688Z Working directory is '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T18:03:43.6144370Z [command]/usr/bin/git version
+2026-12-10T18:03:43.6293355Z git version 2.56.1
+2026-12-10T18:03:43.6333569Z ##[endgroup]
+2026-12-10T18:03:43.6344012Z Temporarily overriding HOME='/home/runner/work/_temp/e664e8e9-0a8e-4bac-a95a-e15efcb53060' before making global git config changes
+2026-12-10T18:03:43.6346499Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T18:03:43.6348479Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T18:03:43.7700246Z Deleting the contents of '/home/runner/work/JARVIS/JARVIS'
+2026-12-10T18:03:43.7702374Z ##[group]Initializing the repository
+2026-12-10T18:03:43.7703587Z [command]/usr/bin/git init /home/runner/work/JARVIS/JARVIS
+2026-12-10T18:03:43.7732984Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T18:03:43.7734963Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T18:03:43.7736715Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T18:03:43.7738207Z hint: call:
+2026-12-10T18:03:43.7739232Z hint:
+2026-12-10T18:03:43.7740316Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T18:03:43.7741733Z hint:
+2026-12-10T18:03:43.7751141Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T18:03:43.7753599Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T18:03:43.7762900Z hint:
+2026-12-10T18:03:43.7764192Z hint: 	git branch -m <name>
+2026-12-10T18:03:43.7765371Z hint:
+2026-12-10T18:03:43.7766823Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T18:03:43.7769093Z Initialized empty Git repository in /home/runner/work/JARVIS/JARVIS/.git/
+2026-12-10T18:03:43.7772832Z [command]/usr/bin/git remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-10T18:03:43.7845789Z ##[endgroup]
+2026-12-10T18:03:43.7847489Z ##[group]Disabling automatic garbage collection
+2026-12-10T18:03:43.7848982Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T18:03:43.7924349Z ##[endgroup]
+2026-12-10T18:03:43.7925976Z ##[group]Setting up auth
+2026-12-10T18:03:43.7929259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T18:03:43.7970264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T18:03:43.8446086Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T18:03:43.8484362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T18:03:43.8694944Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T18:03:43.8732030Z ##[endgroup]
+2026-12-10T18:03:43.8738201Z ##[group]Fetching the repository
+2026-12-10T18:03:43.8741201Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a1d3cc98cf7d3a672a19c64beeb024d507c8df96:refs/remotes/origin/research/bce-013-candidate
+2026-12-10T18:03:45.4375517Z From https://github.com/AcoBenny/JARVIS
+2026-12-10T18:03:45.4377272Z  * [new ref]         a1d3cc98cf7d3a672a19c64beeb024d507c8df96 -> origin/research/bce-013-candidate
+2026-12-10T18:03:45.4381331Z ##[endgroup]
+2026-12-10T18:03:45.4381974Z ##[group]Determining the checkout info
+2026-12-10T18:03:45.4382623Z ##[endgroup]
+2026-12-10T18:03:45.4383296Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T18:03:45.4442559Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T18:03:45.4481056Z ##[group]Checking out the ref
+2026-12-10T18:03:45.4482528Z [command]/usr/bin/git checkout --progress --force -B research/bce-013-candidate refs/remotes/origin/research/bce-013-candidate
+2026-12-10T18:03:45.4696135Z Switched to a new branch 'research/bce-013-candidate'
+2026-12-10T18:03:45.4701402Z branch 'research/bce-013-candidate' set up to track 'origin/research/bce-013-candidate'.
+2026-12-10T18:03:45.4710845Z ##[endgroup]
+2026-12-10T18:03:45.4753990Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T18:03:45.4793705Z a1d3cc98cf7d3a672a19c64beeb024d507c8df96
+2026-12-10T18:03:45.4800021Z ##[group]Removing auth
+2026-12-10T18:03:45.4805211Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T18:03:45.4843488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T18:03:45.5041801Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T18:03:45.5073757Z http.https://github.com/.extraheader
+2026-12-10T18:03:45.5090810Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T18:03:45.5123129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T18:03:45.5321090Z ##[endgroup]
+2026-12-10T18:03:45.5491725Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T18:03:45.5492240Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T18:03:45.5492559Z [36;1mSet-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-013')[0m
+2026-12-10T18:03:45.5492869Z [36;1mpython -B restore_frozen.py[0m
+2026-12-10T18:03:45.5493085Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T18:03:45.5493300Z [36;1mSet-Location ../BCE-013-R1[0m
+2026-12-10T18:03:45.5493498Z [36;1mpython -B ci_build.py[0m
+2026-12-10T18:03:45.5493724Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T18:03:45.5527032Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-10T18:03:45.5527259Z ##[endgroup]
+2026-12-10T18:03:49.7563314Z BCE_CHECKOUT_BYTES {"restored": [], "verified": 105}
+2026-12-10T18:03:49.7971020Z BCE_HOST {"os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "machine": "x86_64", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "cpu_count": 2}
+2026-12-10T18:03:49.7971644Z BCE_COMMAND ['rustc', '-Vv']
+2026-12-10T18:03:49.9376383Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-10T18:03:49.9376581Z binary: rustc
+2026-12-10T18:03:49.9376737Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-10T18:03:49.9376916Z commit-date: 2026-11-25
+2026-12-10T18:03:49.9377057Z host: x86_64-unknown-linux-gnu
+2026-12-10T18:03:49.9377339Z release: 1.100.1
+2026-12-10T18:03:49.9388706Z LLVM version: 23.1.5
+2026-12-10T18:03:50.0152842Z BCE_COMMAND ['cargo', '--version']
+2026-12-10T18:03:50.4327722Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-10T18:03:50.4844024Z BCE_SOURCE_HASHES 96
+2026-12-10T18:03:50.4862165Z BCE_COMMAND ['cargo', 'build', '--locked', '--release']
+2026-12-10T18:03:51.0783914Z     Updating crates.io index
+2026-12-10T18:03:51.4606562Z  Downloading crates ...
+2026-12-10T18:03:51.5425664Z   Downloaded cfg-if v1.0.5
+2026-12-10T18:03:51.5512422Z   Downloaded block-buffer v0.10.4
+2026-12-10T18:03:51.5543781Z   Downloaded autocfg v1.5.1
+2026-12-10T18:03:51.5656309Z   Downloaded bitflags v2.13.2
+2026-12-10T18:03:51.5706296Z   Downloaded cc v1.13.0
+2026-12-10T18:03:51.5766833Z   Downloaded cpufeatures v0.2.17
+2026-12-10T18:03:51.5798091Z   Downloaded crypto-common v0.1.7
+2026-12-10T18:03:51.5805762Z   Downloaded version_check v0.9.5
+2026-12-10T18:03:51.5827118Z   Downloaded generic-array v0.14.7
+2026-12-10T18:03:51.5847189Z   Downloaded fallible-streaming-iterator v0.1.9
+2026-12-10T18:03:51.5854568Z   Downloaded itoa v1.0.19
+2026-12-10T18:03:51.5867989Z   Downloaded keccak v0.1.6
+2026-12-10T18:03:51.5913798Z   Downloaded fallible-iterator v0.3.0
+2026-12-10T18:03:51.5923831Z   Downloaded num-rational v0.4.2
+2026-12-10T18:03:51.5933168Z   Downloaded sha2 v0.10.9
+2026-12-10T18:03:51.5951668Z   Downloaded digest v0.10.7
+2026-12-10T18:03:51.6002670Z   Downloaded find-msvc-tools v0.1.17
+2026-12-10T18:03:51.6020813Z   Downloaded num-integer v0.1.47
+2026-12-10T18:03:51.6059146Z   Downloaded pkg-config v0.3.34
+2026-12-10T18:03:51.6073669Z   Downloaded shlex v2.0.1
+2026-12-10T18:03:51.6086277Z   Downloaded smallvec v1.16.6
+2026-12-10T18:03:51.6094798Z   Downloaded zmij v1.0.23
+2026-12-10T18:03:51.6122389Z   Downloaded serde_core v1.0.230
+2026-12-10T18:03:51.6142299Z   Downloaded num-traits v0.2.19
+2026-12-10T18:03:51.6168455Z   Downloaded typenum v1.20.1
+2026-12-10T18:03:51.6210031Z   Downloaded memchr v2.8.4
+2026-12-10T18:03:51.6271015Z   Downloaded num-bigint v0.4.6
+2026-12-10T18:03:51.6310998Z   Downloaded serde_json v1.0.157
+2026-12-10T18:03:51.6367695Z   Downloaded rusqlite v0.41.0
+2026-12-10T18:03:51.6416918Z   Downloaded vcpkg v0.2.15
+2026-12-10T18:03:51.6824880Z   Downloaded sha3 v0.10.8
+2026-12-10T18:03:51.6856671Z   Downloaded libsqlite3-sys v0.39.1
+2026-12-10T18:03:51.7807284Z    Compiling version_check v0.9.5
+2026-12-10T18:03:51.7812634Z    Compiling autocfg v1.5.1
+2026-12-10T18:03:55.3177503Z    Compiling generic-array v0.14.7
+2026-12-10T18:03:55.3182584Z    Compiling typenum v1.20.1
+2026-12-10T18:03:56.0993995Z    Compiling num-traits v0.2.19
+2026-12-10T18:03:56.9740584Z    Compiling shlex v2.0.1
+2026-12-10T18:03:57.0736074Z    Compiling find-msvc-tools v0.1.17
+2026-12-10T18:03:57.2186303Z    Compiling cc v1.13.0
+2026-12-10T18:03:57.3523696Z    Compiling crypto-common v0.1.7
+2026-12-10T18:03:57.3959430Z    Compiling block-buffer v0.10.4
+2026-12-10T18:03:58.2445261Z    Compiling pkg-config v0.3.34
+2026-12-10T18:03:58.3993998Z    Compiling zmij v1.0.23
+2026-12-10T18:03:58.4703909Z    Compiling serde_core v1.0.230
+2026-12-10T18:03:58.4946936Z    Compiling vcpkg v0.2.15
+2026-12-10T18:03:58.6143204Z    Compiling num-integer v0.1.47
+2026-12-10T18:03:58.8369541Z    Compiling libsqlite3-sys v0.39.1
+2026-12-10T18:03:58.9474676Z    Compiling digest v0.10.7
+2026-12-10T18:03:59.0374303Z    Compiling serde_json v1.0.157
+2026-12-10T18:03:59.4208174Z    Compiling num-bigint v0.4.6
+2026-12-10T18:04:04.9933033Z    Compiling itoa v1.0.19
+2026-12-10T18:04:05.1613101Z    Compiling cpufeatures v0.2.17
+2026-12-10T18:04:05.1882760Z    Compiling cfg-if v1.0.5
+2026-12-10T18:04:05.2157872Z    Compiling keccak v0.1.6
+2026-12-10T18:04:05.9271731Z    Compiling memchr v2.8.4
+2026-12-10T18:04:08.9552939Z    Compiling sha3 v0.10.8
+2026-12-10T18:04:09.1802763Z    Compiling sha2 v0.10.9
+2026-12-10T18:04:10.3781324Z    Compiling num-rational v0.4.2
+2026-12-10T18:04:11.3608334Z    Compiling smallvec v1.16.6
+2026-12-10T18:04:11.5093710Z    Compiling fallible-streaming-iterator v0.1.9
+2026-12-10T18:04:11.5794057Z    Compiling fallible-iterator v0.3.0
+2026-12-10T18:04:11.8216915Z    Compiling bitflags v2.13.2
+2026-12-10T18:04:12.0278072Z    Compiling bce-native-foundation v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-A)
+2026-12-10T18:04:35.1000957Z    Compiling rusqlite v0.41.0
+2026-12-10T18:04:35.5821189Z    Compiling bce-native-memory v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-B)
+2026-12-10T18:04:36.4114043Z    Compiling bce-native-runtime v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-D)
+2026-12-10T18:04:42.2483947Z     Finished `release` profile [optimized] target(s) in 51.74s
+2026-12-10T18:04:42.3033606Z BCE_BINARY_SHA256 3ed337b0698b622277cec39ec5c1dd33d4e9d9bcf5cf00224a7c0a0a49fe9ee6
+2026-12-10T18:04:42.3034993Z BCE_COMMAND ['/usr/bin/python', '-B', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-013-R1/native_tests.py', 'bridge', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-D/target/release/bce-native-runtime']
+2026-12-10T18:04:42.3241686Z BCE_RECOVERY_SETTLE_FIXTURES 7/7
+2026-12-10T18:04:42.6398911Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "duplicate key"}
+2026-12-10T18:04:42.6402765Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "proposal fields"}
+2026-12-10T18:04:42.6407282Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "proposal fields"}
+2026-12-10T18:04:42.6411611Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "proposal fields"}
+2026-12-10T18:04:42.6415820Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "unapproved entity"}
+2026-12-10T18:04:42.6420147Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "quantity goal must request value"}
+2026-12-10T18:04:42.6424095Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "goal count"}
+2026-12-10T18:04:42.6428468Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "duplicate goal"}
+2026-12-10T18:04:42.6432692Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "translation differs from independently bound intent"}
+2026-12-10T18:04:42.6436616Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "translation differs from independently bound intent"}
+2026-12-10T18:04:42.6442088Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "nonfinite JSON"}
+2026-12-10T18:04:42.6445798Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "proposal fields"}
+2026-12-10T18:04:42.6451679Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "goal count"}
+2026-12-10T18:04:42.6455954Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "quantity goal must request value"}
+2026-12-10T18:04:42.6462332Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model response cap"}
+2026-12-10T18:04:42.6467651Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: incomplete model output"}
+2026-12-10T18:04:42.6470850Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model HTTP 500"}
+2026-12-10T18:04:42.6657033Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model envelope"}
+2026-12-10T18:04:42.6660929Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model content"}
+2026-12-10T18:04:42.6664966Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model content"}
+2026-12-10T18:04:42.6669010Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: incomplete model output"}
+2026-12-10T18:04:42.6673091Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "model unavailable/invalid: model content"}
+2026-12-10T18:04:43.2034602Z BCE_RECOVERY_NATIVE_HOLD {"receipt": {"elapsed_ms": 16.105, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "response": {"reason": "batch aborted: \"budget exhausted\"", "status": "HOLD"}, "returncode": 0, "status": "HOLD"}, "request": {"budget": 1, "goals": [["power", "c1", "?v"]], "op": "batch", "route": "auto", "trace": false}}
+2026-12-10T18:04:43.2036459Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "native HOLD: batch aborted: \"budget exhausted\""}
+2026-12-10T18:04:43.2037410Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "source has live/recovery sidecar"}
+2026-12-10T18:04:43.2042586Z BCE_RECOVERY_BRIDGE_HOLD {"question": "What is the power of c1?", "reason": "file is not a database"}
+2026-12-10T18:04:43.2060998Z BCE_BRIDGE_RESULTS {"cases":[{"answer":"180","direct_ms":16.585401999989813,"question":"What is the power of c1?","stub_ms":17.7142139999944},{"answer":"6","direct_ms":16.48789400000794,"question":"Care este curentul circuitului c1?","stub_ms":17.022982000000297},{"answer":"YES","direct_ms":16.581666000007544,"question":"Can a reach c?","stub_ms":17.000918000007914},{"answer":"UNKNOWN","direct_ms":16.457287999998016,"question":"Poate c ajunge la a?","stub_ms":17.160809000003496},{"answer":"30","direct_ms":16.426160999998274,"question":"What is the voltage of c1?","stub_ms":17.022199999999543},{"answer":"5","direct_ms":16.456316999992282,"question":"Care este rezisten\u021ba lui c1?","stub_ms":17.07857499999932},{"answer":"UNKNOWN","direct_ms":16.390407000002938,"question":"What is the power of c2?","stub_ms":17.001579000009315},{"answer":"UNKNOWN","direct_ms":16.38643100000081,"question":"Can a reach z?","stub_ms":16.915609999998082}],"checks":{"bad_proposal_hold":15,"budget_hold":1,"corrupt_hold":1,"direct_answer":8,"direct_no_model":8,"explicit_confirmation":1,"fallback_calls":1,"fallback_not_truth":1,"fallback_unverified":1,"forged_proof_rejected":8,"freeform_confirmation":1,"http_error":1,"intent":8,"invalid_envelope_no_accept":5,"invalid_model_envelope":5,"live_sidecar_hold":1,"model_request_path":1,"no_answer":15,"no_false_verified":15,"no_freeform_claim":1,"permuted_premises":1,"queue_empty":1,"real_proof":1,"source_unchanged":1,"stub_goal_answer":8,"stub_goal_verified":8,"stub_usage_not_invented":8,"truncation":1},"engine":"native Rust","host":"Linux-7.0.0-1020-azure-x86_64-with-glibc2.39","model":"synthetic HTTP fixture, NOT LLM","total":127}
+2026-12-10T18:04:43.2189018Z BCE_COMMAND ['/usr/bin/python', '-B', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-013-R1/native_tests.py', 'compiler', '/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-011-D/target/release/bce-native-runtime']
+2026-12-10T18:04:43.2375600Z BCE_RECOVERY_SETTLE_FIXTURES 7/7
+2026-12-10T18:04:45.8313296Z BCE_COMPILER_RESULTS {"admission_receipt":{"base_sha256":"2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93","cell_id":"7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","output_sha256":"f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba","quarantine_sha256":"ee2a8716f4ae963ba097552ad7c8bebd86180d554433d16074cc2c6c5438c28c","review_sha256":"818156e907d4edda30fd08fbd578abfbe2c23d34455a8e25d38e4b35e7fd1f3e","source_sha256":"57d04095418e3399cc7a2b1e600e13699fff300e5be41f7c3be70abc88b04258","status":"ADMITTED_FIXTURE"},"checks":{"admitted":1,"bad_approval_digest":1,"counterexample_reject":1,"direct_first":1,"direct_model_calls":1,"direct_route":1,"direct_unknown":1,"direct_unknown_no_model":1,"exact_cell":1,"existing_destination":1,"existing_output_unchanged":1,"fact_admitted":1,"heldout_review":1,"missing_competence":1,"missing_grant":1,"new_fact_reasoning":1,"no_dest_without_grant":1,"no_write_review":1,"old_source_no_fact":1,"original_unchanged_final":1,"output_hash":1,"quarantine_digest":1,"quarantine_entries":1,"quarantine_no_write":1,"quarantine_reject":8,"reopen_learned":1,"replay_no_effect":1,"replayed_grant":1,"source_unchanged":1,"stale_base":1,"tampered_quarantine":1,"transfer_answer":6,"transfer_compiled_cell":6,"transfer_verified":6,"transfer_zero_model_calls":1,"unknown_source":1,"unlearned_control":6},"engine":"native Rust","fact_receipt":{"base_sha256":"d8c4e2251180ccbcea4e87c7c1bf8a8098bf6f856be25a2c88f63ef6401eedca","cell_id":"498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010","output_sha256":"4f2c5e8890711f5e5768a2585eefbd30f6753bb1466a0d03b34c80cf9d26c4fd","quarantine_sha256":"d99be8647e4a9cd8b26e4ce2c76d088e37b880b989ffe7c1c7bd1ce49ed02a3c","review_sha256":"780d82f8c09339455f5c8a768ff854541b2fd7e009feee684a818a0eea634fa4","source_sha256":"ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686","status":"ADMITTED_FIXTURE"},"host":"Linux-7.0.0-1020-azure-x86_64-with-glibc2.39","model":"synthetic fixture, NOT LLM","negative":[{"case":"wrong_op","reason":"source semantic mismatch"},{"case":"wrong_concept","reason":"rule concepts"},{"case":"forged_source","reason":"proposal shape"},{"case":"wrong_value","reason":"rule fields"},{"case":"wrong_fact","reason":"source semantic mismatch"},{"case":"bad_shape","reason":"proposal shape"},{"case":"duplicate_json","reason":"duplicate key"},{"case":"macro","reason":"rule fields"},{"case":"training_only_rule","reason":"counterexample (7, 2, {'cache_hit': False, 'events': [], 'goal': ['power', 'held0', '?v'], 'learned': None, 'matches': [], 'proof': [], 'reason': '', 'route': 'inverted', 'solver': 'horn', 'status': 'UNKNOWN', 'work': 71}, '49/2')"}],"total":64}
+2026-12-10T18:04:46.0613479Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T18:04:46.0613715Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T18:04:46.0613984Z [36;1mSet-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-013-R1')[0m
+2026-12-10T18:04:46.0614327Z [36;1mpython -B run_model_linux.py '../BCE-011-D/target/release/bce-native-runtime'[0m
+2026-12-10T18:04:46.0614585Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T18:04:46.0644454Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-10T18:04:46.0644656Z ##[endgroup]
+2026-12-10T18:04:47.3132112Z BCE_DOWNLOAD {"url": "https://github.com/ggml-org/llama.cpp/releases/download/b12646/llama-b12646-bin-ubuntu-x64.tar.gz", "bytes": 23297063, "sha256": "4f430ba722c4d13954981fe845768ebb84a9b712bc6da0cca23f36b05ab77738"}
+2026-12-10T18:05:06.3656923Z BCE_DOWNLOAD {"url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf", "bytes": 2497280256, "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"}
+2026-12-10T18:05:06.3658691Z BCE_LLAMA_COMMAND ["/tmp/tmphlrnug05/llama/llama-b12646/llama-server", "--model", "/tmp/tmphlrnug05/model.gguf", "--host", "127.0.0.1", "--port", "52587", "--threads", "2", "--ctx-size", "1024", "--parallel", "1", "--n-gpu-layers", "0", "--alias", "qwen3-4b"]
+2026-12-10T18:05:06.3726855Z version: 1.0.0-dev (build 12646, commit f4f6f2e7d)
+2026-12-10T18:05:06.3727327Z built with GNU 11.4.0 for Linux x86_64
+2026-12-10T18:05:08.9381395Z BCE_RECOVERY_EXTRACTION {"raw_unmodified":true,"schema":{"anyOf":[{"additionalProperties":false,"properties":{"entity":{"type":"string"},"kind":{"const":"fact"},"left":{"const":""},"op":{"const":""},"predicate":{"enum":["voltage","resistance","current","power"]},"right":{"const":""},"value":{"type":"string"}},"required":["kind","predicate","left","right","op","entity","value"],"type":"object"},{"additionalProperties":false,"properties":{"entity":{"const":""},"kind":{"const":"rule"},"left":{"enum":["voltage","resistance","current","power"]},"op":{"enum":["mul","div","add"]},"predicate":{"enum":["voltage","resistance","current","power"]},"right":{"enum":["voltage","resistance","current","power"]},"value":{"const":""}},"required":["kind","predicate","left","right","op","entity","value"],"type":"object"}]},"system":"Extract exactly ONE fact or rule from the given text, no tools. Return seven string fields: kind,predicate,left,right,op,entity,value. A fact has a specific entity and exact rational value; left,right,op MUST be empty strings. A general rule has output predicate, two input predicates and operation mul/div/add; entity and value MUST be empty strings, never names of quantities. Predicates: voltage,resistance,current,power. Example fact: \"resistance of c9 is 5\" => {\"kind\":\"fact\",\"predicate\":\"resistance\",\"left\":\"\",\"right\":\"\",\"op\":\"\",\"entity\":\"c9\",\"value\":\"5\"}. Example rule: \"voltage equals resistance times current\" => {\"kind\":\"rule\",\"predicate\":\"voltage\",\"left\":\"resistance\",\"right\":\"current\",\"op\":\"mul\",\"entity\":\"\",\"value\":\"\"}. Extract the actual given text, not the examples; do not invent facts."}
+2026-12-10T18:05:08.9396391Z BCE_TRANSFER_START {"arms":["unlearned_bce","learned_bce","llm_full_context"],"cases":8,"host":"Linux-7.0.0-1020-azure-x86_64-with-glibc2.39","model":"qwen3-4b","scope":"trusted synthetic source, independently specified semantics, pre-authorized disposable fixture only"}
+2026-12-10T18:05:24.2440676Z BCE_TRANSFER_LEARN {"admitted":true,"calls":[{"content":"{\"entity\":\"\",\"kind\":\"rule\",\"left\":\"voltage\",\"op\":\"mul\",\"predicate\":\"power\",\"right\":\"current\",\"value\":\"\"}","elapsed_ms":8411.485736000002,"status":"OK","usage":{"completion_tokens":28,"prompt_tokens":214,"total_tokens":242}}],"elapsed_ms":11105.69427600001,"quarantine_sha256":"cbfb5948ea57a32aa3757443fd91746efce7d704076982d3aaa12e2ad97fabba","raw":"{\"entity\":\"\",\"kind\":\"rule\",\"left\":\"voltage\",\"op\":\"mul\",\"predicate\":\"power\",\"right\":\"current\",\"value\":\"\"}","receipt":{"base_sha256":"2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93","cell_id":"7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","output_sha256":"f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba","quarantine_sha256":"cbfb5948ea57a32aa3757443fd91746efce7d704076982d3aaa12e2ad97fabba","review_sha256":"6387922339efd71f4307d7f817312e30161cdccdc18eaf5a44bcbd5f30ba32e6","source_sha256":"57d04095418e3399cc7a2b1e600e13699fff300e5be41f7c3be70abc88b04258","status":"ADMITTED_FIXTURE"},"review_sha256":"6387922339efd71f4307d7f817312e30161cdccdc18eaf5a44bcbd5f30ba32e6","source":"power-v1","tokens":242,"validation":{"cell_id":"7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","checks":[{"actual":"49/2","entity":"held0","expected":"49/2"},{"actual":"576/5","entity":"held1","expected":"576/5"},{"actual":"0","entity":"held2","expected":"0"},{"actual":"81/2","entity":"held3","expected":"81/2"},{"actual":"1183","entity":"held4","expected":"1183"},{"actual":"15129/11","entity":"held5","expected":"15129/11"},{"actual":"1/8","entity":"held6","expected":"1/8"},{"actual":"9/2","entity":"held7","expected":"9/2"},{"actual":"UNKNOWN","entity":"missing","expected":"UNKNOWN"}],"old_cells_preserved":6,"source_sha256":"2d6ed14e4fe49dcf2e2320b0f76be4e3dd2e482ea8b92d15e26d67bf9a2dfb93"}}
+2026-12-10T18:05:27.8969481Z BCE_TRANSFER_LEARN {"admitted":true,"calls":[{"content":"{\"entity\":\"c0\",\"kind\":\"fact\",\"left\":\"\",\"op\":\"\",\"predicate\":\"voltage\",\"right\":\"\",\"value\":\"24\"}","elapsed_ms":3563.817417999999,"status":"OK","usage":{"completion_tokens":27,"prompt_tokens":212,"total_tokens":239}}],"elapsed_ms":3654.6458100000054,"quarantine_sha256":"538b81c2b36841593c1db9b26ba2bd0ee4df937ddb06afabeaa23a14c4e31643","raw":"{\"entity\":\"c0\",\"kind\":\"fact\",\"left\":\"\",\"op\":\"\",\"predicate\":\"voltage\",\"right\":\"\",\"value\":\"24\"}","receipt":{"base_sha256":"f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba","cell_id":"498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010","output_sha256":"8ef416161058c7cba4063ec55dff009c872a509907603e6273b5f889679f7548","quarantine_sha256":"538b81c2b36841593c1db9b26ba2bd0ee4df937ddb06afabeaa23a14c4e31643","review_sha256":"80727afca5d39c1cbc5fb68f06f02af36d0ada06cac8ac8de835c0341a03267f","source_sha256":"ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686","status":"ADMITTED_FIXTURE"},"review_sha256":"80727afca5d39c1cbc5fb68f06f02af36d0ada06cac8ac8de835c0341a03267f","source":"voltage-c0","tokens":239,"validation":{"cell_id":"498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010","checks":[{"actual":"24","entity":"c0","expected":"24"}],"old_cells_preserved":7,"source_sha256":"f174be7328de59deded74d7c385bf650b7a485971b5a8a1592ef62616c6120ba"}}
+2026-12-10T18:05:27.9936236Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":0,"correct":false,"elapsed_ms":16.746890999996822,"gold":"144/5","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test0?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:28.0102652Z BCE_TRANSFER_ROW {"answer":"144/5","arm":"learned_bce","calls":[],"case":0,"correct":true,"elapsed_ms":16.6427229999897,"gold":"144/5","normalized":"144/5","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","7a0701c8cbd5fcabf4998af240ea3c0854d30efb604435227bbc76e0e3f96e05","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","86d01053d0fb5795c6066ec0c850db739a35d65f57f9995ce834957cd153a95e"],"question":"What is the power of test0?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:31.2960275Z BCE_TRANSFER_ROW {"answer":"96","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"96\"}","elapsed_ms":3284.5565220000026,"status":"OK","usage":{"completion_tokens":8,"prompt_tokens":95,"total_tokens":103}}],"case":0,"correct":false,"elapsed_ms":3284.6267079999907,"gold":"144/5","normalized":"96","proof_ids":[],"question":"What is the power of test0?","reason":null,"status":"MODEL_UNVERIFIED","tokens":103,"verified":false}
+2026-12-10T18:05:31.3844929Z BCE_TRANSFER_ROW {"answer":"10000/7","arm":"learned_bce","calls":[],"case":1,"correct":true,"elapsed_ms":17.33113700001354,"gold":"10000/7","normalized":"10000/7","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","9d45b6cd609feb78246b1c5fd8b4f8535fc55f412052874032c21b54a0e41a40","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","05efaca7359e34bacf54b475db7d69adcb4cc411c0e761f4703d57410063b364"],"question":"What is the power of test1?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:33.9794590Z BCE_TRANSFER_ROW {"answer":"10000/7","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"10000/7\"}","elapsed_ms":2594.8749359999965,"status":"OK","usage":{"completion_tokens":13,"prompt_tokens":96,"total_tokens":109}}],"case":1,"correct":true,"elapsed_ms":2594.9383720000014,"gold":"10000/7","normalized":"10000/7","proof_ids":[],"question":"What is the power of test1?","reason":null,"status":"MODEL_UNVERIFIED","tokens":109,"verified":false}
+2026-12-10T18:05:33.9973245Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":1,"correct":false,"elapsed_ms":18.143420999990667,"gold":"10000/7","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test1?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:35.9404183Z BCE_TRANSFER_ROW {"answer":"0","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"0\"}","elapsed_ms":1874.6660170000098,"status":"OK","usage":{"completion_tokens":7,"prompt_tokens":94,"total_tokens":101}}],"case":2,"correct":true,"elapsed_ms":1874.7260979999965,"gold":"0","normalized":"0","proof_ids":[],"question":"What is the power of test2?","reason":null,"status":"MODEL_UNVERIFIED","tokens":101,"verified":false}
+2026-12-10T18:05:35.9582492Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":2,"correct":false,"elapsed_ms":18.12368299999889,"gold":"0","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test2?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:35.9752810Z BCE_TRANSFER_ROW {"answer":"0","arm":"learned_bce","calls":[],"case":2,"correct":true,"elapsed_ms":17.82311699997763,"gold":"0","normalized":"0","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","c9862428bfb4a8f5507b780fb49816fafbc9c93889736fd6e088b50537479ed1","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","58aa05fb341334a23f6fb377df15d23f288ec86ec53cccab01f22d87b0c32768"],"question":"What is the power of test2?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:36.0597676Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":3,"correct":false,"elapsed_ms":16.547543000001497,"gold":"9/4","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test3?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:36.0765249Z BCE_TRANSFER_ROW {"answer":"9/4","arm":"learned_bce","calls":[],"case":3,"correct":true,"elapsed_ms":16.69391499999051,"gold":"9/4","normalized":"9/4","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","3e8deee348b12e0a4e04f675f0eace23ea4be1109e3df30391f73f3991747a96","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","7b6596d5d5cb0b3ac791ad3a66351b58b588f183d788b1ad613ce0e68ff048aa"],"question":"What is the power of test3?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:38.3842772Z BCE_TRANSFER_ROW {"answer":"1.125","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"1.125\"}","elapsed_ms":2307.503409999981,"status":"OK","usage":{"completion_tokens":11,"prompt_tokens":94,"total_tokens":105}}],"case":3,"correct":false,"elapsed_ms":2307.572223999983,"gold":"9/4","normalized":"9/8","proof_ids":[],"question":"What is the power of test3?","reason":null,"status":"MODEL_UNVERIFIED","tokens":105,"verified":false}
+2026-12-10T18:05:38.4699542Z BCE_TRANSFER_ROW {"answer":"625/2","arm":"learned_bce","calls":[],"case":4,"correct":true,"elapsed_ms":16.986118999994915,"gold":"625/2","normalized":"625/2","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","a07a4a68a85bb59ae0f4621bde20184f1663594e0c8d71d2964e2eadbf4809ed","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","bb44cf6e83d08277cfc4b955e43aeafcf514f2c6b0235c913310f04f38103853"],"question":"What is the power of test4?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:41.0617538Z BCE_TRANSFER_ROW {"answer":"25*25/2","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"25*25/2\"}","elapsed_ms":2591.6559659999903,"status":"OK","usage":{"completion_tokens":13,"prompt_tokens":95,"total_tokens":108}}],"case":4,"correct":false,"elapsed_ms":2591.722627999985,"gold":"625/2","normalized":"25*25/2","proof_ids":[],"question":"What is the power of test4?","reason":null,"status":"MODEL_UNVERIFIED","tokens":108,"verified":false}
+2026-12-10T18:05:41.0809964Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":4,"correct":false,"elapsed_ms":19.33689200001254,"gold":"625/2","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test4?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:43.5094606Z BCE_TRANSFER_ROW {"answer":"121/3","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"121/3\"}","elapsed_ms":2363.4540239999924,"status":"OK","usage":{"completion_tokens":11,"prompt_tokens":95,"total_tokens":106}}],"case":5,"correct":true,"elapsed_ms":2363.5161690000077,"gold":"121/3","normalized":"121/3","proof_ids":[],"question":"What is the power of test5?","reason":null,"status":"MODEL_UNVERIFIED","tokens":106,"verified":false}
+2026-12-10T18:05:43.5313738Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":5,"correct":false,"elapsed_ms":21.96809400001598,"gold":"121/3","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test5?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:43.5492050Z BCE_TRANSFER_ROW {"answer":"121/3","arm":"learned_bce","calls":[],"case":5,"correct":true,"elapsed_ms":18.060286999997288,"gold":"121/3","normalized":"121/3","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","a22414f9c0986aa2612879006eb8a5c7912ea20872879e552ad742a5a33ff776","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","108168322f26c76742d17829f58c1091052052962f21f03d8a66d5619660dca8"],"question":"What is the power of test5?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:43.6003313Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":6,"correct":true,"elapsed_ms":16.60638199999198,"gold":"UNKNOWN","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test6?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:43.6170259Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"learned_bce","calls":[],"case":6,"correct":true,"elapsed_ms":16.595967000000655,"gold":"UNKNOWN","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test6?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:45.2834807Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"llm_full_context","calls":[{"content":"{\"answer\":\"UNKNOWN\"}","elapsed_ms":1665.977010000006,"status":"OK","usage":{"completion_tokens":6,"prompt_tokens":93,"total_tokens":99}}],"case":6,"correct":true,"elapsed_ms":1666.0111219999862,"gold":"UNKNOWN","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of test6?","reason":null,"status":"MODEL_UNVERIFIED","tokens":99,"verified":false}
+2026-12-10T18:05:45.3035919Z BCE_TRANSFER_ROW {"answer":"144","arm":"learned_bce","calls":[],"case":7,"correct":true,"elapsed_ms":20.217768000009073,"gold":"144","normalized":"144","proof_ids":["7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7","498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010","0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379","c82acc62b27eba4235dea5b67e9b54edfec7a0d91895f73bb4b271156a2753ba"],"question":"What is the power of c0?","reason":null,"status":"OK","tokens":0,"verified":true}
+2026-12-10T18:05:47.5274909Z BCE_TRANSFER_ROW {"answer":"144","arm":"llm_full_context","calls":[{"content":"{\"answer\": \"144\"}","elapsed_ms":2222.5506629999927,"status":"OK","usage":{"completion_tokens":9,"prompt_tokens":95,"total_tokens":104}}],"case":7,"correct":true,"elapsed_ms":2222.6100629999905,"gold":"144","normalized":"144","proof_ids":[],"question":"What is the power of c0?","reason":null,"status":"MODEL_UNVERIFIED","tokens":104,"verified":false}
+2026-12-10T18:05:47.5453600Z BCE_TRANSFER_ROW {"answer":"UNKNOWN","arm":"unlearned_bce","calls":[],"case":7,"correct":false,"elapsed_ms":19.111831000003576,"gold":"144","normalized":"UNKNOWN","proof_ids":[],"question":"What is the power of c0?","reason":null,"status":"SOLVER_STATUS","tokens":0,"verified":false}
+2026-12-10T18:05:47.5504489Z BCE_TRANSFER_SUMMARY {"admitted_sources":["power-v1","voltage-c0"],"bridge_peak_process_bytes":25714688,"complete":true,"learning_elapsed_ms":14760.340086000015,"learning_tokens":481,"model_peak_process_bytes":4600643584,"note":"Synthetic bounded domain; admission requires independently authored source contract; no unrestricted learning or proof of general intelligence.","summary":{"learned_bce":{"attempted":8,"correct":8,"incorrect_verified":0,"median_ms":17.158628000004228,"tokens":0,"verified":7},"llm_full_context":{"attempted":8,"correct":5,"incorrect_verified":0,"median_ms":2335.5441964999955,"tokens":835,"verified":0},"unlearned_bce":{"attempted":8,"correct":1,"incorrect_verified":0,"median_ms":18.13355199999478,"tokens":0,"verified":0}},"vram_bytes":null}
+2026-12-10T18:05:47.8263215Z BCE_LLAMA_SERVER_LOG_BEGIN
+2026-12-10T18:05:47.8263957Z 0.00.006.703 I srv  llama_server: initializing ...
+2026-12-10T18:05:47.8264338Z 0.00.006.721 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+2026-12-10T18:05:47.8264793Z 0.00.007.826 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-12-10T18:05:47.8265388Z 0.00.009.242 I srv    load_model: loading model '/tmp/tmphlrnug05/model.gguf'
+2026-12-10T18:05:47.8265998Z 0.00.194.926 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+2026-12-10T18:05:47.8266572Z 0.01.812.665 I cmn          init: llama threadpool init, n_threads = 2
+2026-12-10T18:05:47.8267021Z 0.02.148.882 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1024, kv_unified = 'false'
+2026-12-10T18:05:47.8267411Z 0.02.153.175 I srv  server_run_i: model loaded
+2026-12-10T18:05:47.8267835Z 0.02.153.266 I srv  server_on_li: listening on http://127.0.0.1:52587
+2026-12-10T18:05:47.8272633Z 0.06.759.404 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-10T18:05:47.8273215Z 0.06.759.669 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-12-10T18:05:47.8273929Z 0.15.167.093 I slot print_timing: id  0 | task 0 | prompt eval time =    5514.05 ms /   214 tokens (   25.77 ms per token,    38.81 tokens per second)
+2026-12-10T18:05:47.8274803Z 0.15.167.102 I slot print_timing: id  0 | task 0 |        eval time =    2893.31 ms /    28 tokens (  107.16 ms per token,     9.33 tokens per second)
+2026-12-10T18:05:47.8275511Z 0.15.167.103 I slot print_timing: id  0 | task 0 |       total time =    8407.36 ms /   242 tokens
+2026-12-10T18:05:47.8276089Z 0.15.167.110 I slot print_timing: id  0 | task 0 |    graphs reused =         27
+2026-12-10T18:05:47.8276710Z 0.15.167.110 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8277971Z 0.15.168.631 I slot      release: id  0 | task 0 | stop processing: n_tokens = 241, truncated = 0
+2026-12-10T18:05:47.8278757Z 0.17.864.758 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.906 (> 0.100 thold), f_keep = 0.797
+2026-12-10T18:05:47.8279434Z 0.17.865.094 I slot launch_slot_: id  0 | task 29 | processing task, is_child = 0
+2026-12-10T18:05:47.8280179Z 0.21.425.115 I slot print_timing: id  0 | task 29 | prompt eval time =     670.97 ms /    20 tokens (   33.55 ms per token,    29.81 tokens per second)
+2026-12-10T18:05:47.8280991Z 0.21.425.123 I slot print_timing: id  0 | task 29 |        eval time =    2888.99 ms /    27 tokens (  111.12 ms per token,     9.00 tokens per second)
+2026-12-10T18:05:47.8281960Z 0.21.425.123 I slot print_timing: id  0 | task 29 |       total time =    3559.97 ms /    47 tokens
+2026-12-10T18:05:47.8282560Z 0.21.425.125 I slot print_timing: id  0 | task 29 |    graphs reused =         52
+2026-12-10T18:05:47.8283197Z 0.21.425.125 I slot print_timing: id  0 | task 29 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8283844Z 0.21.425.547 I slot      release: id  0 | task 29 | stop processing: n_tokens = 238, truncated = 0
+2026-12-10T18:05:47.8284466Z 0.21.632.039 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 238, t_last = 128609872
+2026-12-10T18:05:47.8285055Z 0.21.645.397 I slot launch_slot_: id  0 | task 57 | processing task, is_child = 0
+2026-12-10T18:05:47.8285742Z 0.24.913.253 I slot print_timing: id  0 | task 57 | prompt eval time =    2487.05 ms /    92 tokens (   27.03 ms per token,    36.99 tokens per second)
+2026-12-10T18:05:47.8286555Z 0.24.913.261 I slot print_timing: id  0 | task 57 |        eval time =     780.73 ms /     8 tokens (  111.53 ms per token,     8.97 tokens per second)
+2026-12-10T18:05:47.8287254Z 0.24.913.262 I slot print_timing: id  0 | task 57 |       total time =    3267.79 ms /   100 tokens
+2026-12-10T18:05:47.8287822Z 0.24.913.264 I slot print_timing: id  0 | task 57 |    graphs reused =         58
+2026-12-10T18:05:47.8288443Z 0.24.913.264 I slot print_timing: id  0 | task 57 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8289288Z 0.24.913.302 I slot      release: id  0 | task 57 | stop processing: n_tokens = 102, truncated = 0
+2026-12-10T18:05:47.8290115Z 0.25.006.099 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.552 (> 0.100 thold), f_keep = 0.520
+2026-12-10T18:05:47.8290773Z 0.25.006.323 I slot launch_slot_: id  0 | task 66 | processing task, is_child = 0
+2026-12-10T18:05:47.8291454Z 0.27.598.552 I slot print_timing: id  0 | task 66 | prompt eval time =    1336.65 ms /    43 tokens (   31.08 ms per token,    32.17 tokens per second)
+2026-12-10T18:05:47.8292375Z 0.27.598.558 I slot print_timing: id  0 | task 66 |        eval time =    1255.54 ms /    13 tokens (  104.63 ms per token,     9.56 tokens per second)
+2026-12-10T18:05:47.8293122Z 0.27.598.559 I slot print_timing: id  0 | task 66 |       total time =    2592.19 ms /    56 tokens
+2026-12-10T18:05:47.8293683Z 0.27.598.561 I slot print_timing: id  0 | task 66 |    graphs reused =         69
+2026-12-10T18:05:47.8294302Z 0.27.598.561 I slot print_timing: id  0 | task 66 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8294950Z 0.27.598.595 I slot      release: id  0 | task 66 | stop processing: n_tokens = 108, truncated = 0
+2026-12-10T18:05:47.8295637Z 0.27.686.136 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.564 (> 0.100 thold), f_keep = 0.491
+2026-12-10T18:05:47.8296297Z 0.27.692.265 I slot launch_slot_: id  0 | task 80 | processing task, is_child = 0
+2026-12-10T18:05:47.8296980Z 0.29.558.178 I slot print_timing: id  0 | task 80 | prompt eval time =    1240.81 ms /    41 tokens (   30.26 ms per token,    33.04 tokens per second)
+2026-12-10T18:05:47.8297998Z 0.29.558.186 I slot print_timing: id  0 | task 80 |        eval time =     625.07 ms /     7 tokens (  104.18 ms per token,     9.60 tokens per second)
+2026-12-10T18:05:47.8298695Z 0.29.558.187 I slot print_timing: id  0 | task 80 |       total time =    1865.87 ms /    48 tokens
+2026-12-10T18:05:47.8299259Z 0.29.558.189 I slot print_timing: id  0 | task 80 |    graphs reused =         74
+2026-12-10T18:05:47.8299903Z 0.29.558.189 I slot print_timing: id  0 | task 80 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8300556Z 0.29.558.223 I slot      release: id  0 | task 80 | stop processing: n_tokens = 100, truncated = 0
+2026-12-10T18:05:47.8301244Z 0.29.698.287 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.564 (> 0.100 thold), f_keep = 0.530
+2026-12-10T18:05:47.8302243Z 0.29.698.480 I slot launch_slot_: id  0 | task 88 | processing task, is_child = 0
+2026-12-10T18:05:47.8302930Z 0.32.002.847 I slot print_timing: id  0 | task 88 | prompt eval time =    1220.22 ms /    41 tokens (   29.76 ms per token,    33.60 tokens per second)
+2026-12-10T18:05:47.8303737Z 0.32.002.855 I slot print_timing: id  0 | task 88 |        eval time =    1084.12 ms /    11 tokens (  108.41 ms per token,     9.22 tokens per second)
+2026-12-10T18:05:47.8304448Z 0.32.002.856 I slot print_timing: id  0 | task 88 |       total time =    2304.34 ms /    52 tokens
+2026-12-10T18:05:47.8305010Z 0.32.002.857 I slot print_timing: id  0 | task 88 |    graphs reused =         83
+2026-12-10T18:05:47.8305627Z 0.32.002.858 I slot print_timing: id  0 | task 88 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8306276Z 0.32.002.892 I slot      release: id  0 | task 88 | stop processing: n_tokens = 104, truncated = 0
+2026-12-10T18:05:47.8306972Z 0.32.091.759 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.558 (> 0.100 thold), f_keep = 0.510
+2026-12-10T18:05:47.8307640Z 0.32.091.948 I slot launch_slot_: id  0 | task 100 | processing task, is_child = 0
+2026-12-10T18:05:47.8308332Z 0.34.680.911 I slot print_timing: id  0 | task 100 | prompt eval time =    1265.78 ms /    42 tokens (   30.14 ms per token,    33.18 tokens per second)
+2026-12-10T18:05:47.8309147Z 0.34.680.917 I slot print_timing: id  0 | task 100 |        eval time =    1323.15 ms /    13 tokens (  110.26 ms per token,     9.07 tokens per second)
+2026-12-10T18:05:47.8309859Z 0.34.680.918 I slot print_timing: id  0 | task 100 |       total time =    2588.93 ms /    55 tokens
+2026-12-10T18:05:47.8310432Z 0.34.680.920 I slot print_timing: id  0 | task 100 |    graphs reused =         94
+2026-12-10T18:05:47.8311064Z 0.34.680.920 I slot print_timing: id  0 | task 100 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8311726Z 0.34.681.614 I slot      release: id  0 | task 100 | stop processing: n_tokens = 107, truncated = 0
+2026-12-10T18:05:47.8312547Z 0.34.767.155 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.558 (> 0.100 thold), f_keep = 0.495
+2026-12-10T18:05:47.8313207Z 0.34.773.247 I slot launch_slot_: id  0 | task 114 | processing task, is_child = 0
+2026-12-10T18:05:47.8313896Z 0.37.128.380 I slot print_timing: id  0 | task 114 | prompt eval time =    1292.20 ms /    42 tokens (   30.77 ms per token,    32.50 tokens per second)
+2026-12-10T18:05:47.8314719Z 0.37.128.386 I slot print_timing: id  0 | task 114 |        eval time =    1062.89 ms /    11 tokens (  106.29 ms per token,     9.41 tokens per second)
+2026-12-10T18:05:47.8315421Z 0.37.128.387 I slot print_timing: id  0 | task 114 |       total time =    2355.09 ms /    53 tokens
+2026-12-10T18:05:47.8315991Z 0.37.128.388 I slot print_timing: id  0 | task 114 |    graphs reused =        103
+2026-12-10T18:05:47.8316620Z 0.37.128.389 I slot print_timing: id  0 | task 114 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8317465Z 0.37.128.795 I slot      release: id  0 | task 114 | stop processing: n_tokens = 105, truncated = 0
+2026-12-10T18:05:47.8318161Z 0.37.238.661 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.570 (> 0.100 thold), f_keep = 0.505
+2026-12-10T18:05:47.8318823Z 0.37.238.861 I slot launch_slot_: id  0 | task 126 | processing task, is_child = 0
+2026-12-10T18:05:47.8319511Z 0.38.901.160 I slot print_timing: id  0 | task 126 | prompt eval time =    1164.23 ms /    40 tokens (   29.11 ms per token,    34.36 tokens per second)
+2026-12-10T18:05:47.8320409Z 0.38.901.168 I slot print_timing: id  0 | task 126 |        eval time =     498.03 ms /     6 tokens (   99.61 ms per token,    10.04 tokens per second)
+2026-12-10T18:05:47.8321226Z 0.38.901.169 I slot print_timing: id  0 | task 126 |       total time =    1662.26 ms /    46 tokens
+2026-12-10T18:05:47.8321806Z 0.38.901.171 I slot print_timing: id  0 | task 126 |    graphs reused =        107
+2026-12-10T18:05:47.8322548Z 0.38.901.171 I slot print_timing: id  0 | task 126 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8323210Z 0.38.901.207 I slot      release: id  0 | task 126 | stop processing: n_tokens = 98, truncated = 0
+2026-12-10T18:05:47.8323900Z 0.38.925.383 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.547 (> 0.100 thold), f_keep = 0.531
+2026-12-10T18:05:47.8324561Z 0.38.925.574 I slot launch_slot_: id  0 | task 133 | processing task, is_child = 0
+2026-12-10T18:05:47.8325254Z 0.41.144.787 I slot print_timing: id  0 | task 133 | prompt eval time =    1358.08 ms /    43 tokens (   31.58 ms per token,    31.66 tokens per second)
+2026-12-10T18:05:47.8326071Z 0.41.144.796 I slot print_timing: id  0 | task 133 |        eval time =     861.10 ms /     9 tokens (  107.64 ms per token,     9.29 tokens per second)
+2026-12-10T18:05:47.8326771Z 0.41.144.797 I slot print_timing: id  0 | task 133 |       total time =    2219.18 ms /    52 tokens
+2026-12-10T18:05:47.8327338Z 0.41.144.799 I slot print_timing: id  0 | task 133 |    graphs reused =        114
+2026-12-10T18:05:47.8327969Z 0.41.144.799 I slot print_timing: id  0 | task 133 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-10T18:05:47.8328631Z 0.41.144.831 I slot      release: id  0 | task 133 | stop processing: n_tokens = 103, truncated = 0
+2026-12-10T18:05:47.8329191Z 0.41.182.508 I srv    operator(): operator(): cleaning up before exit...
+2026-12-10T18:05:47.8329555Z 
+2026-12-10T18:05:47.8329771Z BCE_LLAMA_SERVER_LOG_END
+2026-12-10T18:05:48.2295183Z Post job cleanup.
+2026-12-10T18:05:48.2944167Z [command]/usr/bin/git version
+2026-12-10T18:05:48.3002679Z git version 2.56.1
+2026-12-10T18:05:48.3062071Z Temporarily overriding HOME='/home/runner/work/_temp/e82933ae-1519-43ed-9cb9-449b59d08508' before making global git config changes
+2026-12-10T18:05:48.3062785Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T18:05:48.3063353Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-10T18:05:48.3116851Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T18:05:48.3183793Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T18:05:48.3499473Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T18:05:48.3587622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T18:05:48.4064791Z Cleaning up orphan processes
+2026-12-10T18:05:48.4302716Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
