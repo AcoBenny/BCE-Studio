@@ -19,7 +19,7 @@ def snapshot(c):
     seq=c.db.execute("select seq from sqlite_sequence where name='cell'").fetchone()
     return {'schema':c.schema,'sequence':seq[0] if seq else 0,'cells':[{'slot':n,'id':r,'body':json.loads(v),'active':bool(on)} for n,r,v,on in c.db.execute('select slot,id,body,active from cell order by slot')]}
 class Child:
-    def __init__(self,exe,p,sc):self.p=subprocess.Popen([str(exe),str(p),canon(sc)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1)
+    def __init__(self,exe,p,sc):self.p=subprocess.Popen(([str(exe)] if not isinstance(exe,list) else exe)+[str(p),canon(sc)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',bufsize=1)
     def __enter__(self):return self
     def __exit__(self,*a):
         if self.p.poll() is None:
@@ -178,6 +178,44 @@ def benchmark(exe,root):
             before=phase();t=time.perf_counter();rid=c.fact(*add);c.revoke(digest(fact(*drop)));py_mut=(time.perf_counter()-t)*1000;t=time.perf_counter();ck('bench_add',n.ok('add',body=fact(*add))['id'],rid);n.ok('revoke',id=digest(fact(*drop)));rust_mut=(time.perf_counter()-t)*1000;direct.add(add);direct.revoke(drop);after=phase()
             out[dom]={'facts':len(fs),'goals':len(goals),'before':before,'after':after,'python_ingest_ms':py_ingest,'rust_import_ms':rust_ingest,'python_reopen_ms':py_open,'python_mutation_ms':py_mut,'rust_mutation_ipc_ms':rust_mut,'rust_peak_process_bytes':peak(n.p.pid),'python_driver_peak_process_bytes':peak(os.getpid()),'note':'Python driver peak is cumulative across tests and includes harness. Rust peak is child process. Not matched isolated memory.'};c.close()
     return out
+def python_worker(path,schema):
+    c=Runtime(Path(path),json.loads(schema))
+    try:
+        for line in sys.stdin:
+            v=json.loads(line);op=v['op']
+            if op=='snapshot':r=snapshot(c)
+            elif op=='bench':
+                times=[];answers=[]
+                for _ in range(3):
+                    t=time.perf_counter();a=[sig(c.query(g,budget=1_000_000,trace=False)) for g in v['goals']];times.append((time.perf_counter()-t)*1000);answers.append(a)
+                r={'ms':times,'results':answers}
+            elif op=='query':r=c.query(v['goal'],budget=v.get('budget',1_000_000),trace=v.get('trace',False))
+            else:raise ValueError(op)
+            print(canon({'status':'OK','value':r}),flush=True)
+    finally:c.close()
+
+def matched_process(exe,root):
+    """Fresh separate native and Python workers, same populated DB bytes, queries, no trace.
+    Peak RSS / working set includes process startup + engine, not parent or total machine.
+    No equal OS cap claim; identical input and work ceilings, proof-producing queries.
+    """
+    out={};worker=[sys.executable,'-B',str(Path(__file__).resolve()),'--python-worker']
+    for dom in ('software','access','circuits'):
+        sc,fs,rs,goals,_,_=fixtures(dom);p=root/(dom+'matched.db');c=Runtime(p,sc)
+        for a in fs:c.fact(*a)
+        for h,b,g in rs:c.rule(h,b,g)
+        snap=snapshot(c);c.close();before=hashlib.sha256(p.read_bytes()).hexdigest();arms={};answers={}
+        for name,bin in [('python',worker),('rust',exe)]:
+            t=time.perf_counter()
+            with Child(bin,p,sc) as n:
+                ck('matched_same_snapshot',n.ok('snapshot'),snap);startup=(time.perf_counter()-t)*1000
+                t=time.perf_counter();r=n.ok('bench',goals=goals);elapsed=(time.perf_counter()-t)*1000;answers[name]=r['results'];mem=peak(n.p.pid)
+                arms[name]={'batch_ms':r['ms'],'cold_ms':r['ms'][0],'warm_median_ms':statistics.median(r['ms'][1:]),'open_snapshot_ipc_ms':startup,'total_bench_request_ms':elapsed,'peak_process_bytes':mem,'memory_kind':'VmHWM bytes' if os.name!='nt' else 'PeakWorkingSetSize bytes'}
+                ck('matched_peak_observed',isinstance(mem,int) and mem>0)
+            ck('matched_db_unchanged',hashlib.sha256(p.read_bytes()).hexdigest(),before)
+        ck('matched_all_answers',answers['python'],answers['rust']);ck('matched_direct',answers['rust'][0],[Direct(dom,fs).query(g) for g in goals]);out[dom]=arms
+    return out
+
 def oracle():
     # Exercise exact guard proof checker against known Python output, with seed and frozen fixture.
     with tempfile.TemporaryDirectory() as td:
@@ -190,8 +228,9 @@ def oracle():
     print('BCE_ORACLE',json.dumps({'seed':SEED,'checks':dict(counts),'total':sum(counts.values())}),flush=True)
 def main(exe):
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td);graph_tests(exe,root);learning_tests(exe,root);access_mutations(exe,root);bench=benchmark(exe,root)
-    print('BCE_REASONING_RESULTS',json.dumps({'seed':SEED,'checks':dict(counts),'total':sum(counts.values()),'samples':samples,'benchmarks':bench,'host':platform.platform(),'python':sys.version},sort_keys=True),flush=True)
+        root=Path(td);graph_tests(exe,root);learning_tests(exe,root);access_mutations(exe,root);bench=benchmark(exe,root);matched=matched_process(exe,root)
+    print('BCE_REASONING_RESULTS',json.dumps({'seed':SEED,'checks':dict(counts),'total':sum(counts.values()),'samples':samples,'benchmarks':bench,'matched_process_benchmarks':matched,'host':platform.platform(),'python':sys.version},sort_keys=True),flush=True)
 if __name__=='__main__':
     if len(sys.argv)==1:oracle()
+    elif sys.argv[1]=='--python-worker':python_worker(*sys.argv[2:])
     else:main(Path(sys.argv[1]).resolve())
