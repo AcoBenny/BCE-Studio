@@ -32,3 +32,6 @@ BCE-006: Fractal Executable Memory / Cognitive Instruction Set.
 
 ## Known negative evidence
 HDC overload, exact fallback dependency, native arithmetic beats interpreted gates, quadtree not isolated, sparse-vs-full-scan baseline weak, sharding not equal-memory, no trained language or visual encoder, no semantic or real-time hardware validation. No proof of novelty or general intelligence.
+
+## Continuation after BCE-005 (2026-12-10)
+Read [BCE-007_CHECKPOINT.md](BCE-007_CHECKPOINT.md) for the latest BCE-006/007 findings, Genesis proposal, RCN/CRI design and exact archive-transfer limitations. Historical BCE-005 checkpoint above is unchanged.
