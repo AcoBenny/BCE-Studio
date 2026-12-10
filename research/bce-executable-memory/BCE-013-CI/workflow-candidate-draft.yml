@@ -1,0 +1,45 @@
+name: BCE-013 cognitive compiler
+on:
+  push:
+    branches: [research/bce-013-candidate]
+    paths: ['.github/workflows/bce-013-compiler.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce013-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            cap: 14
+          - os: windows-2022
+            cap: 10
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.cap }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact frozen source and native compiler fixtures
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-013')
+          python -B restore_frozen.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B ci_build.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Actual Qwen3 4B CPU transfer pilot
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location (Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory/BCE-013')
+          python -B run_model_linux.py '../BCE-011-D/target/release/bce-native-runtime'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
