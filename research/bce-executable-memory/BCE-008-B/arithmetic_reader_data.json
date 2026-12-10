@@ -1,0 +1,400 @@
+{
+  "format": "BCE-008-B-reader-1",
+  "run": {
+    "status": "OK",
+    "reason": "",
+    "goal": [
+      "power",
+      "c0",
+      "?p"
+    ],
+    "work": 46,
+    "events": [
+      {
+        "event": "spark",
+        "cell": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "atom": [
+          "voltage",
+          "c0",
+          "24"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "atom": [
+          "resistance",
+          "c0",
+          "6"
+        ],
+        "parents": []
+      },
+      {
+        "event": "spark",
+        "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "atom": [
+          "current",
+          "c0",
+          "4"
+        ],
+        "parents": [
+          [
+            "voltage",
+            "c0",
+            "24"
+          ],
+          [
+            "resistance",
+            "c0",
+            "6"
+          ]
+        ]
+      },
+      {
+        "event": "spark",
+        "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "atom": [
+          "power",
+          "c0",
+          "96"
+        ],
+        "parents": [
+          [
+            "voltage",
+            "c0",
+            "24"
+          ],
+          [
+            "current",
+            "c0",
+            "4"
+          ]
+        ]
+      },
+      {
+        "event": "consolidated",
+        "cell": "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+        "dependencies": [
+          "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+          "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+        ]
+      }
+    ],
+    "proof": [
+      {
+        "atom": [
+          "power",
+          "c0",
+          "96"
+        ],
+        "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "parents": [
+          [
+            "voltage",
+            "c0",
+            "24"
+          ],
+          [
+            "current",
+            "c0",
+            "4"
+          ]
+        ]
+      },
+      {
+        "atom": [
+          "voltage",
+          "c0",
+          "24"
+        ],
+        "cell": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+        "parents": []
+      },
+      {
+        "atom": [
+          "current",
+          "c0",
+          "4"
+        ],
+        "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "parents": [
+          [
+            "voltage",
+            "c0",
+            "24"
+          ],
+          [
+            "resistance",
+            "c0",
+            "6"
+          ]
+        ]
+      },
+      {
+        "atom": [
+          "resistance",
+          "c0",
+          "6"
+        ],
+        "cell": "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "parents": []
+      }
+    ],
+    "matches": [
+      [
+        "power",
+        "c0",
+        "96"
+      ]
+    ],
+    "learned": "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+  },
+  "cells": [
+    {
+      "id": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hex": "0x0",
+      "clues": [
+        "in:resistance",
+        "in:voltage",
+        "kind:rule",
+        "out:current"
+      ],
+      "body": {
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "resistance",
+            "?c",
+            "?r"
+          ]
+        ],
+        "guards": [
+          [
+            "calc",
+            "div",
+            "I",
+            "?u",
+            "?r",
+            "?i"
+          ]
+        ],
+        "head": [
+          "current",
+          "?c",
+          "?i"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "producers": [
+        "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010"
+      ]
+    },
+    {
+      "id": "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "hex": "0x3",
+      "clues": [
+        "kind:fact",
+        "out:resistance",
+        "value:6",
+        "value:c0"
+      ],
+      "body": {
+        "atom": [
+          "resistance",
+          "c0",
+          "6"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+      ],
+      "producers": []
+    },
+    {
+      "id": "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+      "address": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hex": "0x4",
+      "clues": [
+        "in:resistance",
+        "in:voltage",
+        "kind:macro",
+        "out:power"
+      ],
+      "body": {
+        "at": 1,
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "voltage",
+            "?c",
+            "?fresh0"
+          ],
+          [
+            "resistance",
+            "?c",
+            "?fresh1"
+          ]
+        ],
+        "deps": [
+          "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+          "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+        ],
+        "guards": [
+          [
+            "calc",
+            "div",
+            "I",
+            "?fresh0",
+            "?fresh1",
+            "?i"
+          ],
+          [
+            "calc",
+            "mul",
+            "P",
+            "?u",
+            "?i",
+            "?p"
+          ]
+        ],
+        "head": [
+          "power",
+          "?c",
+          "?p"
+        ],
+        "kind": "macro"
+      },
+      "links": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "consumers": [],
+      "producers": [
+        "3c3b5e4970f568cca1e1e6d5de01b7eb0b3cc542689d1f79601f292280cd79f6",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010"
+      ]
+    },
+    {
+      "id": "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "hex": "0x2",
+      "clues": [
+        "kind:fact",
+        "out:voltage",
+        "value:24",
+        "value:c0"
+      ],
+      "body": {
+        "atom": [
+          "voltage",
+          "c0",
+          "24"
+        ],
+        "kind": "fact"
+      },
+      "links": [],
+      "consumers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+        "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+      ],
+      "producers": []
+    },
+    {
+      "id": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+      "address": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "hex": "0x1",
+      "clues": [
+        "in:current",
+        "in:voltage",
+        "kind:rule",
+        "out:power"
+      ],
+      "body": {
+        "body": [
+          [
+            "voltage",
+            "?c",
+            "?u"
+          ],
+          [
+            "current",
+            "?c",
+            "?i"
+          ]
+        ],
+        "guards": [
+          [
+            "calc",
+            "mul",
+            "P",
+            "?u",
+            "?i",
+            "?p"
+          ]
+        ],
+        "head": [
+          "power",
+          "?c",
+          "?p"
+        ],
+        "kind": "rule"
+      },
+      "links": [],
+      "consumers": [],
+      "producers": [
+        "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "498c12efe33ad12f08f33bb8ab463eece5a7001af177f69542027dc22afb8010"
+      ]
+    }
+  ]
+}

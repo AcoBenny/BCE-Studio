@@ -1,0 +1,70 @@
+{
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "cells": 2048,
+  "queries": 180,
+  "ingestion_ms": 8216.957,
+  "reopen_ms": 84.891,
+  "reopen_python_peak_bytes": 4935055,
+  "sqlite_file_bytes": 454656,
+  "posting_build_ms": 3.379,
+  "posting_python_peak_bytes": 972796,
+  "combined_build_ms": 20.327,
+  "combined_python_peak_bytes": 2730714,
+  "search": {
+    "flat": {
+      "median_ms": 378.9862,
+      "rounds_ms": [
+        363.7857,
+        363.2128,
+        378.9862,
+        387.0849,
+        385.5429
+      ],
+      "query_python_peak_bytes": 392928
+    },
+    "inverted": {
+      "median_ms": 8.3341,
+      "rounds_ms": [
+        8.2963,
+        9.0429,
+        8.3341,
+        8.0947,
+        8.3731
+      ],
+      "query_python_peak_bytes": 488072
+    },
+    "tree": {
+      "median_ms": 113.654,
+      "rounds_ms": [
+        115.5235,
+        108.0355,
+        109.9755,
+        115.2075,
+        113.654
+      ],
+      "query_python_peak_bytes": 851560
+    }
+  },
+  "graph": {
+    "nodes": 30,
+    "edges": 41,
+    "queries": 80,
+    "bfs": {
+      "median_ms": 0.1603,
+      "rounds_ms": [
+        0.1766,
+        0.1603,
+        0.1476
+      ]
+    },
+    "core": {
+      "median_ms": 223.8384,
+      "rounds_ms": [
+        218.9477,
+        227.3446,
+        223.8384
+      ]
+    }
+  }
+}

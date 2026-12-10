@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "loopback",
+    "origin_rejected",
+    "mutation_rejected",
+    "request_size",
+    "api_ok",
+    "api_has_real_proof",
+    "api_arithmetic",
+    "desktop_width",
+    "replay_only",
+    "event_readable",
+    "zoom",
+    "cell_inspection",
+    "mobile_width",
+    "no_browser_errors",
+    "api_unknown",
+    "unknown_rendered"
+  ],
+  "total": 16,
+  "browser_mode": "set_content + real JSON packet; loopback navigation blocked",
+  "live_http_api": "tested separately"
+}

@@ -1,0 +1,168 @@
+{
+  "first_trace": {
+    "status": "OK",
+    "value": "96",
+    "unit": "W",
+    "work": 18,
+    "trace": [
+      {
+        "event": "clue",
+        "path": [],
+        "pass": true
+      },
+      {
+        "event": "clue",
+        "path": [
+          0
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [
+          1
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [
+          2
+        ],
+        "pass": true
+      },
+      {
+        "event": "clue",
+        "path": [
+          2,
+          0
+        ],
+        "pass": true
+      },
+      {
+        "event": "clue",
+        "path": [
+          3
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [],
+        "pass": true
+      },
+      {
+        "event": "clue",
+        "path": [
+          0
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [
+          1
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [
+          2
+        ],
+        "pass": false
+      },
+      {
+        "event": "clue",
+        "path": [
+          3
+        ],
+        "pass": true
+      },
+      {
+        "event": "clue",
+        "path": [
+          3,
+          0
+        ],
+        "pass": true
+      },
+      {
+        "event": "spark",
+        "rule": "ca2e0a3cf6a74fc41adff458c2ee85c0032c79625f6ac18563986bcf25edaf1a",
+        "inputs": [
+          "U",
+          "R"
+        ],
+        "out": "I",
+        "value": "4"
+      },
+      {
+        "event": "spark",
+        "rule": "72d25744444b6f6aebc3b1949fbcce69ffa9f46ac53d711d1b12439bcf8435dc",
+        "inputs": [
+          "U",
+          "I"
+        ],
+        "out": "P",
+        "value": "96"
+      },
+      {
+        "event": "consolidated",
+        "key": "b221ee4a8cf59d6cd26d1c6c895247e1195a6cb064128a2d483a8ba1206a04cc",
+        "rules": 2
+      }
+    ],
+    "cache_hit": false
+  },
+  "restart_trace": {
+    "status": "OK",
+    "value": "180",
+    "unit": "W",
+    "work": 2,
+    "trace": [
+      {
+        "event": "macro_hit",
+        "key": "b221ee4a8cf59d6cd26d1c6c895247e1195a6cb064128a2d483a8ba1206a04cc"
+      },
+      {
+        "event": "spark",
+        "rule": "ca2e0a3cf6a74fc41adff458c2ee85c0032c79625f6ac18563986bcf25edaf1a",
+        "inputs": [
+          "U",
+          "R"
+        ],
+        "out": "I",
+        "value": "6"
+      },
+      {
+        "event": "spark",
+        "rule": "72d25744444b6f6aebc3b1949fbcce69ffa9f46ac53d711d1b12439bcf8435dc",
+        "inputs": [
+          "U",
+          "I"
+        ],
+        "out": "P",
+        "value": "180"
+      }
+    ],
+    "cache_hit": true
+  },
+  "checks": {
+    "first_derivation": 1,
+    "restart": 1,
+    "heldout_electrical": 500,
+    "heldout_geometry": 200,
+    "guards": 9,
+    "registration_reject": 3,
+    "corrupt_cache": 1,
+    "cycle": 1,
+    "revocation": 1,
+    "revocation_after_restart": 1,
+    "unrelated_survives": 1,
+    "exact_clue": 300
+  },
+  "total": 1019,
+  "python": "3.13.5",
+  "sqlite": "3.46.1"
+}
