@@ -1,0 +1,724 @@
+{
+  "runtime": {
+    "checks": {
+      "actual_crash_exit": 4,
+      "api_version": 1,
+      "batch_complete": 33,
+      "batch_results": 1,
+      "batch_work": 33,
+      "bounded_answer": 1,
+      "bounded_ok": 1,
+      "bounded_source_unchanged": 1,
+      "budget_abort": 1,
+      "cpu_nonzero": 1,
+      "cpu_not_wall": 1,
+      "cpu_signal": 1,
+      "direct_answers": 9,
+      "direct_oracle": 3,
+      "external_batch_hold": 1,
+      "file_denied": 1,
+      "file_exit": 1,
+      "file_size": 1,
+      "invalid_or_mutation_rejected": 11,
+      "matched_answers": 27,
+      "memory_denied_exit": 1,
+      "no_crash_reply": 4,
+      "no_partial": 11,
+      "output_reason": 1,
+      "peak_observed": 9,
+      "probe_hold": 4,
+      "probe_no_response": 4,
+      "proof_valid": 6,
+      "python_answers": 9,
+      "python_recovery": 4,
+      "read_db_unchanged": 9,
+      "read_only": 1,
+      "recovered_truth": 4,
+      "snapshot": 1,
+      "stable_slots": 4,
+      "tree_actual_clue": 24,
+      "tree_no_cache": 24,
+      "tree_parity": 24,
+      "tree_proof": 24,
+      "tree_route": 24,
+      "wall_reason": 1
+    },
+    "details": {
+      "access": {
+        "direct_ms": [
+          0.2458709999899611,
+          0.13000699999565768,
+          0.12207499999306037
+        ],
+        "goals": 72,
+        "native": {
+          "batch": {
+            "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+            "median_ms": 4.95884500000443,
+            "ms": [
+              15.84711700000696,
+              4.95884500000443,
+              4.9299209999986715
+            ],
+            "peak_process_bytes": 7299072
+          },
+          "single": {
+            "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+            "median_ms": 8.16652299999987,
+            "ms": [
+              17.28508899999781,
+              8.16652299999987,
+              7.199090000000297
+            ],
+            "peak_process_bytes": 7147520
+          },
+          "tree": {
+            "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+            "median_ms": 352.99683300000595,
+            "ms": [
+              355.8627439999924,
+              352.99683300000595,
+              352.64357399999824
+            ],
+            "peak_process_bytes": 11862016
+          }
+        },
+        "note": "native times include IPC; no aggregate or equal OS memory claim",
+        "python_inprocess_ms": [
+          14.06789299998934,
+          3.8148760000069615,
+          3.7557659999976067
+        ]
+      },
+      "bounded": {
+        "elapsed_ms": 16.026,
+        "limits": {
+          "as_bytes": 268435456,
+          "cpu_s": 5,
+          "enforcement": "rlimit bootstrap before exec",
+          "file_bytes": 8388608,
+          "platform": "linux"
+        },
+        "response": {
+          "status": "OK",
+          "value": {
+            "complete": true,
+            "results": [
+              {
+                "cache_hit": false,
+                "events": [
+                  {
+                    "bindings": {
+                      "reach": "a"
+                    },
+                    "event": "demand_plan"
+                  },
+                  {
+                    "edge": "edge",
+                    "event": "solver_dispatch",
+                    "rule_cells": [
+                      "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+                      "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f"
+                    ],
+                    "solver": "indexed_bfs"
+                  },
+                  {
+                    "atom": [
+                      "edge",
+                      "a",
+                      "b"
+                    ],
+                    "cell": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+                    "event": "spark",
+                    "parents": []
+                  },
+                  {
+                    "atom": [
+                      "reach",
+                      "a",
+                      "b"
+                    ],
+                    "cell": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+                    "event": "spark",
+                    "parents": [
+                      [
+                        "edge",
+                        "a",
+                        "b"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "edge",
+                      "b",
+                      "c"
+                    ],
+                    "cell": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+                    "event": "spark",
+                    "parents": []
+                  },
+                  {
+                    "atom": [
+                      "reach",
+                      "a",
+                      "c"
+                    ],
+                    "cell": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+                    "event": "spark",
+                    "parents": [
+                      [
+                        "reach",
+                        "a",
+                        "b"
+                      ],
+                      [
+                        "edge",
+                        "b",
+                        "c"
+                      ]
+                    ]
+                  }
+                ],
+                "goal": [
+                  "reach",
+                  "a",
+                  "c"
+                ],
+                "learned": null,
+                "matches": [
+                  [
+                    "reach",
+                    "a",
+                    "c"
+                  ]
+                ],
+                "proof": [
+                  {
+                    "atom": [
+                      "reach",
+                      "a",
+                      "c"
+                    ],
+                    "cell": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+                    "parents": [
+                      [
+                        "reach",
+                        "a",
+                        "b"
+                      ],
+                      [
+                        "edge",
+                        "b",
+                        "c"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "reach",
+                      "a",
+                      "b"
+                    ],
+                    "cell": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+                    "parents": [
+                      [
+                        "edge",
+                        "a",
+                        "b"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "edge",
+                      "a",
+                      "b"
+                    ],
+                    "cell": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+                    "parents": []
+                  },
+                  {
+                    "atom": [
+                      "edge",
+                      "b",
+                      "c"
+                    ],
+                    "cell": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+                    "parents": []
+                  }
+                ],
+                "reason": "",
+                "route": "inverted",
+                "solver": "indexed_bfs",
+                "status": "OK",
+                "work": 28
+              },
+              {
+                "cache_hit": false,
+                "events": [
+                  {
+                    "bindings": {},
+                    "event": "demand_plan"
+                  },
+                  {
+                    "count": 1,
+                    "event": "indexed_candidates",
+                    "predicate": "power"
+                  },
+                  {
+                    "count": 0,
+                    "event": "indexed_candidates",
+                    "predicate": "!power"
+                  },
+                  {
+                    "count": 1,
+                    "event": "indexed_candidates",
+                    "predicate": "voltage"
+                  },
+                  {
+                    "atom": [
+                      "voltage",
+                      "c1",
+                      "30"
+                    ],
+                    "cell": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+                    "event": "spark",
+                    "parents": []
+                  },
+                  {
+                    "count": 1,
+                    "event": "indexed_candidates",
+                    "predicate": "current"
+                  },
+                  {
+                    "count": 0,
+                    "event": "indexed_candidates",
+                    "predicate": "!voltage"
+                  },
+                  {
+                    "count": 0,
+                    "event": "indexed_candidates",
+                    "predicate": "!current"
+                  },
+                  {
+                    "count": 1,
+                    "event": "indexed_candidates",
+                    "predicate": "resistance"
+                  },
+                  {
+                    "atom": [
+                      "resistance",
+                      "c1",
+                      "5"
+                    ],
+                    "cell": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+                    "event": "spark",
+                    "parents": []
+                  },
+                  {
+                    "count": 0,
+                    "event": "indexed_candidates",
+                    "predicate": "!resistance"
+                  },
+                  {
+                    "atom": [
+                      "current",
+                      "c1",
+                      "6"
+                    ],
+                    "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+                    "event": "spark",
+                    "parents": [
+                      [
+                        "voltage",
+                        "c1",
+                        "30"
+                      ],
+                      [
+                        "resistance",
+                        "c1",
+                        "5"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "power",
+                      "c1",
+                      "180"
+                    ],
+                    "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+                    "event": "spark",
+                    "parents": [
+                      [
+                        "voltage",
+                        "c1",
+                        "30"
+                      ],
+                      [
+                        "current",
+                        "c1",
+                        "6"
+                      ]
+                    ]
+                  }
+                ],
+                "goal": [
+                  "power",
+                  "c1",
+                  "?p"
+                ],
+                "learned": null,
+                "matches": [
+                  [
+                    "power",
+                    "c1",
+                    "180"
+                  ]
+                ],
+                "proof": [
+                  {
+                    "atom": [
+                      "power",
+                      "c1",
+                      "180"
+                    ],
+                    "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+                    "parents": [
+                      [
+                        "voltage",
+                        "c1",
+                        "30"
+                      ],
+                      [
+                        "current",
+                        "c1",
+                        "6"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "voltage",
+                      "c1",
+                      "30"
+                    ],
+                    "cell": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+                    "parents": []
+                  },
+                  {
+                    "atom": [
+                      "current",
+                      "c1",
+                      "6"
+                    ],
+                    "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+                    "parents": [
+                      [
+                        "voltage",
+                        "c1",
+                        "30"
+                      ],
+                      [
+                        "resistance",
+                        "c1",
+                        "5"
+                      ]
+                    ]
+                  },
+                  {
+                    "atom": [
+                      "resistance",
+                      "c1",
+                      "5"
+                    ],
+                    "cell": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+                    "parents": []
+                  }
+                ],
+                "reason": "",
+                "route": "inverted",
+                "solver": "horn",
+                "status": "OK",
+                "work": 52
+              }
+            ],
+            "work": 80
+          }
+        },
+        "returncode": 0,
+        "status": "OK"
+      },
+      "circuits": {
+        "direct_ms": [
+          0.33894199999906505,
+          0.3310110000001032,
+          0.3202940000051058
+        ],
+        "goals": 33,
+        "native": {
+          "batch": {
+            "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+            "median_ms": 2.067685000000097,
+            "ms": [
+              29.067193000003044,
+              2.067685000000097,
+              1.956145999997716
+            ],
+            "peak_process_bytes": 6672384
+          },
+          "single": {
+            "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+            "median_ms": 3.036720000011428,
+            "ms": [
+              31.764529000000152,
+              3.036720000011428,
+              2.905181000002699
+            ],
+            "peak_process_bytes": 6557696
+          },
+          "tree": {
+            "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+            "median_ms": 39.007036000000994,
+            "ms": [
+              40.295984000010776,
+              39.007036000000994,
+              38.51094500001295
+            ],
+            "peak_process_bytes": 6836224
+          }
+        },
+        "note": "native times include IPC; no aggregate or equal OS memory claim",
+        "python_inprocess_ms": [
+          69.4204030000094,
+          1.7197089999996251,
+          1.629963999988604
+        ]
+      },
+      "probes": {
+        "cpu": {
+          "elapsed_ms": 1015.542,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 1,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": -9,
+          "status": "HOLD"
+        },
+        "file": {
+          "elapsed_ms": 15.788,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 65536,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": 20,
+          "status": "HOLD"
+        },
+        "memory": {
+          "elapsed_ms": 17.966,
+          "limits": {
+            "as_bytes": 134217728,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": 19,
+          "status": "HOLD"
+        },
+        "output": {
+          "elapsed_ms": 15.963,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "output cap",
+          "returncode": -9,
+          "status": "HOLD"
+        },
+        "wall": {
+          "elapsed_ms": 250.491,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "wall timeout",
+          "returncode": -9,
+          "status": "HOLD"
+        }
+      },
+      "software": {
+        "direct_ms": [
+          0.5682989999939991,
+          0.5069270000035431,
+          0.4826199999996561
+        ],
+        "goals": 48,
+        "native": {
+          "batch": {
+            "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+            "median_ms": 8.111921000008238,
+            "ms": [
+              14.806863999993425,
+              8.111921000008238,
+              7.983667000004857
+            ],
+            "peak_process_bytes": 7892992
+          },
+          "single": {
+            "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+            "median_ms": 10.7137730000062,
+            "ms": [
+              16.813306999992506,
+              10.600465999999642,
+              10.7137730000062
+            ],
+            "peak_process_bytes": 7065600
+          },
+          "tree": {
+            "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+            "median_ms": 461.448211000004,
+            "ms": [
+              467.7213730000034,
+              453.8648249999966,
+              461.448211000004
+            ],
+            "peak_process_bytes": 15953920
+          }
+        },
+        "note": "native times include IPC; no aggregate or equal OS memory claim",
+        "python_inprocess_ms": [
+          7.161053000004358,
+          5.39727800000378,
+          5.25264899999911
+        ]
+      }
+    },
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "prior_solver_checks": {
+      "alternate_initial": 1,
+      "alternate_survives": 1,
+      "bfs_oracle": 720,
+      "bfs_route": 80,
+      "differential": 1030,
+      "disjoint_hit": 1,
+      "explicit_refutation": 1,
+      "external_cache_hold": 1,
+      "forced_uncached_budget_hold": 10,
+      "fresh_unknown_low_budget": 1,
+      "granular_retained_nonzero": 1,
+      "guard_preserved": 1,
+      "horn_route": 80,
+      "id": 230,
+      "learn_ok": 1,
+      "learn_proof": 1,
+      "learned_id": 1,
+      "macro_inactive": 1,
+      "native_macro": 1,
+      "no_alternate": 1,
+      "no_stale": 1,
+      "proof_valid": 1030,
+      "quantity_clean": 1,
+      "quantity_conflict": 1,
+      "quantity_conflict_resolved": 1,
+      "refutation_invalidated": 1,
+      "remote_conflict": 1,
+      "restart_learned_active": 1,
+      "revocation": 35,
+      "revoke_repair": 1,
+      "same_snapshot": 10,
+      "signed_fallback": 10,
+      "small_budget_cached_parity": 10,
+      "small_budget_no_answer": 10,
+      "snapshot_learn": 1,
+      "subsumption": 640,
+      "third_producer_fallback": 10,
+      "unknown_invalidated": 1,
+      "unknown_repaired": 1
+    },
+    "prior_total": 3930,
+    "total": 326
+  },
+  "reader": {
+    "checks": [
+      "loopback",
+      "origin",
+      "mutation",
+      "too_big",
+      "actual_math",
+      "proof",
+      "no_fake_cache",
+      "tree",
+      "unknown",
+      "matrix",
+      "live_matrix",
+      "csp",
+      "live_native_math",
+      "live_rcn",
+      "live_mobile",
+      "no_page_errors"
+    ],
+    "total": 16,
+    "browser": "PASS"
+  },
+  "regression": {
+    "checks": {
+      "id": 230,
+      "differential": 1030,
+      "proof_valid": 1030,
+      "bfs_route": 80,
+      "bfs_oracle": 720,
+      "subsumption": 640,
+      "horn_route": 80,
+      "small_budget_cached_parity": 10,
+      "small_budget_no_answer": 10,
+      "forced_uncached_budget_hold": 10,
+      "signed_fallback": 10,
+      "revocation": 35,
+      "third_producer_fallback": 10,
+      "same_snapshot": 10,
+      "learn_ok": 1,
+      "learn_proof": 1,
+      "learned_id": 1,
+      "native_macro": 1,
+      "snapshot_learn": 1,
+      "restart_learned_active": 1,
+      "guard_preserved": 1,
+      "macro_inactive": 1,
+      "no_stale": 1,
+      "external_cache_hold": 1,
+      "disjoint_hit": 1,
+      "unknown_invalidated": 1,
+      "unknown_repaired": 1,
+      "revoke_repair": 1,
+      "remote_conflict": 1,
+      "granular_retained_nonzero": 1,
+      "alternate_initial": 1,
+      "alternate_survives": 1,
+      "no_alternate": 1,
+      "explicit_refutation": 1,
+      "refutation_invalidated": 1,
+      "fresh_unknown_low_budget": 1,
+      "quantity_clean": 1,
+      "quantity_conflict": 1,
+      "quantity_conflict_resolved": 1
+    },
+    "total": 3930
+  }
+}

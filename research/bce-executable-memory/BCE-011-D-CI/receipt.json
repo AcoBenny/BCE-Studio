@@ -1,0 +1,465 @@
+{
+  "source_commit": "7b651aafa9a945b84f02d19485a28eae21a8b28f",
+  "run_id": 48594802321,
+  "host_results": {
+    "linux": {
+      "job_id": 149324321111,
+      "run_id": 48594802321,
+      "commit": "7b651aafa9a945b84f02d19485a28eae21a8b28f",
+      "conclusion": "success",
+      "lock_sha256": "bdbf853a8a18c38539c6b28eb692de90eebbec36ca42f03d8f047ccc08a867d6",
+      "binary_sha256": "3ed337b0698b622277cec39ec5c1dd33d4e9d9bcf5cf00224a7c0a0a49fe9ee6",
+      "raw_log_blob": "b4fef7e67bbed1f19f0dca917b20a987078a29ec",
+      "regression": 3930,
+      "new_checks": 326,
+      "unit_tests": 3,
+      "reader_checks": 16,
+      "browser": "PASS",
+      "benchmarks": {
+        "software": {
+          "goals": 48,
+          "arms": {
+            "batch": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 8.111921000008238,
+              "ms": [
+                14.806863999993425,
+                8.111921000008238,
+                7.983667000004857
+              ],
+              "peak_process_bytes": 7892992
+            },
+            "single": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 10.7137730000062,
+              "ms": [
+                16.813306999992506,
+                10.600465999999642,
+                10.7137730000062
+              ],
+              "peak_process_bytes": 7065600
+            },
+            "tree": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 461.448211000004,
+              "ms": [
+                467.7213730000034,
+                453.8648249999966,
+                461.448211000004
+              ],
+              "peak_process_bytes": 15953920
+            }
+          },
+          "python_inprocess_ms": [
+            7.161053000004358,
+            5.39727800000378,
+            5.25264899999911
+          ],
+          "direct_ms": [
+            0.5682989999939991,
+            0.5069270000035431,
+            0.4826199999996561
+          ]
+        },
+        "access": {
+          "goals": 72,
+          "arms": {
+            "batch": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 4.95884500000443,
+              "ms": [
+                15.84711700000696,
+                4.95884500000443,
+                4.9299209999986715
+              ],
+              "peak_process_bytes": 7299072
+            },
+            "single": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 8.16652299999987,
+              "ms": [
+                17.28508899999781,
+                8.16652299999987,
+                7.199090000000297
+              ],
+              "peak_process_bytes": 7147520
+            },
+            "tree": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 352.99683300000595,
+              "ms": [
+                355.8627439999924,
+                352.99683300000595,
+                352.64357399999824
+              ],
+              "peak_process_bytes": 11862016
+            }
+          },
+          "python_inprocess_ms": [
+            14.06789299998934,
+            3.8148760000069615,
+            3.7557659999976067
+          ],
+          "direct_ms": [
+            0.2458709999899611,
+            0.13000699999565768,
+            0.12207499999306037
+          ]
+        },
+        "circuits": {
+          "goals": 33,
+          "arms": {
+            "batch": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 2.067685000000097,
+              "ms": [
+                29.067193000003044,
+                2.067685000000097,
+                1.956145999997716
+              ],
+              "peak_process_bytes": 6672384
+            },
+            "single": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 3.036720000011428,
+              "ms": [
+                31.764529000000152,
+                3.036720000011428,
+                2.905181000002699
+              ],
+              "peak_process_bytes": 6557696
+            },
+            "tree": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 39.007036000000994,
+              "ms": [
+                40.295984000010776,
+                39.007036000000994,
+                38.51094500001295
+              ],
+              "peak_process_bytes": 6836224
+            }
+          },
+          "python_inprocess_ms": [
+            69.4204030000094,
+            1.7197089999996251,
+            1.629963999988604
+          ],
+          "direct_ms": [
+            0.33894199999906505,
+            0.3310110000001032,
+            0.3202940000051058
+          ]
+        }
+      },
+      "probes": {
+        "cpu": {
+          "elapsed_ms": 1015.542,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 1,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": -9,
+          "status": "HOLD"
+        },
+        "file": {
+          "elapsed_ms": 15.788,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 65536,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": 20,
+          "status": "HOLD"
+        },
+        "memory": {
+          "elapsed_ms": 17.966,
+          "limits": {
+            "as_bytes": 134217728,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "worker exit",
+          "returncode": 19,
+          "status": "HOLD"
+        },
+        "output": {
+          "elapsed_ms": 15.963,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "output cap",
+          "returncode": -9,
+          "status": "HOLD"
+        },
+        "wall": {
+          "elapsed_ms": 250.491,
+          "limits": {
+            "as_bytes": 268435456,
+            "cpu_s": 5,
+            "enforcement": "rlimit bootstrap before exec",
+            "file_bytes": 8388608,
+            "platform": "linux"
+          },
+          "reason": "wall timeout",
+          "returncode": -9,
+          "status": "HOLD"
+        }
+      }
+    },
+    "windows": {
+      "job_id": 149324322184,
+      "run_id": 48594802321,
+      "commit": "7b651aafa9a945b84f02d19485a28eae21a8b28f",
+      "conclusion": "success",
+      "lock_sha256": "bdbf853a8a18c38539c6b28eb692de90eebbec36ca42f03d8f047ccc08a867d6",
+      "binary_sha256": "dd791af18eb3fb1b04b101236c4816e13952a145bdc3182c554bc2018e852e65",
+      "raw_log_blob": "155d9f5756d7c020ee7676c7fef0cc363dc7a19f",
+      "regression": 3930,
+      "new_checks": 324,
+      "unit_tests": 3,
+      "reader_checks": 16,
+      "browser": "PASS",
+      "benchmarks": {
+        "software": {
+          "goals": 48,
+          "arms": {
+            "batch": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 14.035499999977219,
+              "ms": [
+                24.00189999991653,
+                14.035499999977219,
+                13.677499999971587
+              ],
+              "peak_process_bytes": 7421952
+            },
+            "single": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 17.960599999923943,
+              "ms": [
+                27.428500000041822,
+                17.77100000003884,
+                17.960599999923943
+              ],
+              "peak_process_bytes": 6606848
+            },
+            "tree": {
+              "answer_sha256": "1690064b28e71ba5ee2857ef1c52cf05945cacb5eb5ec4b8f5473545eb067f12",
+              "median_ms": 836.5938999999116,
+              "ms": [
+                849.5146999999861,
+                827.7372000000014,
+                836.5938999999116
+              ],
+              "peak_process_bytes": 14880768
+            }
+          },
+          "python_inprocess_ms": [
+            9.718899999938913,
+            7.7277000000322005,
+            7.619599999998172
+          ],
+          "direct_ms": [
+            0.6811000000652712,
+            0.617099999999482,
+            0.6084999999984575
+          ]
+        },
+        "access": {
+          "goals": 72,
+          "arms": {
+            "batch": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 10.933100000102058,
+              "ms": [
+                27.096400000004905,
+                10.933100000102058,
+                10.573899999940295
+              ],
+              "peak_process_bytes": 6852608
+            },
+            "single": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 16.662099999962265,
+              "ms": [
+                33.01870000007057,
+                16.662099999962265,
+                16.55319999997573
+              ],
+              "peak_process_bytes": 6467584
+            },
+            "tree": {
+              "answer_sha256": "ec7308f43a1cbb9475ddd0c3f0144ce6b2a68d3fac0eb56824a90fdf1f63d1a7",
+              "median_ms": 680.6518999999298,
+              "ms": [
+                691.3719000000356,
+                680.6518999999298,
+                675.4271999999446
+              ],
+              "peak_process_bytes": 11530240
+            }
+          },
+          "python_inprocess_ms": [
+            19.798700000023928,
+            6.803200000035758,
+            6.618099999968763
+          ],
+          "direct_ms": [
+            0.26489999993373203,
+            0.1571999999896434,
+            0.15159999998104468
+          ]
+        },
+        "circuits": {
+          "goals": 33,
+          "arms": {
+            "batch": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 4.9191000000519125,
+              "ms": [
+                51.70450000002802,
+                4.9191000000519125,
+                4.67710000009447
+              ],
+              "peak_process_bytes": 5730304
+            },
+            "single": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 7.356300000083138,
+              "ms": [
+                55.36030000007486,
+                7.356300000083138,
+                7.166999999981272
+              ],
+              "peak_process_bytes": 5627904
+            },
+            "tree": {
+              "answer_sha256": "0c572c910d09335e62a57948e6fb06a9d1f8488933f32dce7e61ac03ad84a2ad",
+              "median_ms": 76.28569999997126,
+              "ms": [
+                81.60090000001219,
+                76.28569999997126,
+                75.73439999998755
+              ],
+              "peak_process_bytes": 6393856
+            }
+          },
+          "python_inprocess_ms": [
+            79.09370000004401,
+            3.0267000000776534,
+            3.1264999998938947
+          ],
+          "direct_ms": [
+            0.4305000001068038,
+            0.40710000007493363,
+            0.40939999996680854
+          ]
+        }
+      },
+      "probes": {
+        "cpu": {
+          "elapsed_ms": 1016,
+          "job_active_processes": 0,
+          "job_kernel_cpu_s": 0,
+          "job_terminated_processes": 0,
+          "job_total_processes": 1,
+          "job_user_cpu_s": 1.015625,
+          "limits": {
+            "active_processes": 1,
+            "commit_bytes": 268435456,
+            "flags": 8974,
+            "observed": true,
+            "platform": "win32",
+            "user_cpu_s": 1
+          },
+          "reason": "cpu budget",
+          "returncode": 1,
+          "status": "HOLD"
+        },
+        "file": {
+          "reason": "Windows OS per-file cap not equivalent",
+          "status": "NOT_RUN"
+        },
+        "memory": {
+          "elapsed_ms": 0,
+          "job_active_processes": 0,
+          "job_kernel_cpu_s": 0,
+          "job_terminated_processes": 0,
+          "job_total_processes": 1,
+          "job_user_cpu_s": 0,
+          "limits": {
+            "active_processes": 1,
+            "commit_bytes": 134217728,
+            "flags": 8974,
+            "observed": true,
+            "platform": "win32",
+            "user_cpu_s": 5
+          },
+          "reason": "worker exit",
+          "returncode": 19,
+          "status": "HOLD"
+        },
+        "output": {
+          "elapsed_ms": 0,
+          "job_active_processes": 0,
+          "job_kernel_cpu_s": 0,
+          "job_terminated_processes": 0,
+          "job_total_processes": 1,
+          "job_user_cpu_s": 0,
+          "limits": {
+            "active_processes": 1,
+            "commit_bytes": 268435456,
+            "flags": 8974,
+            "observed": true,
+            "platform": "win32",
+            "user_cpu_s": 5
+          },
+          "reason": "output cap",
+          "returncode": 1,
+          "status": "HOLD"
+        },
+        "wall": {
+          "elapsed_ms": 250,
+          "job_active_processes": 0,
+          "job_kernel_cpu_s": 0,
+          "job_terminated_processes": 0,
+          "job_total_processes": 1,
+          "job_user_cpu_s": 0,
+          "limits": {
+            "active_processes": 1,
+            "commit_bytes": 268435456,
+            "flags": 8974,
+            "observed": true,
+            "platform": "win32",
+            "user_cpu_s": 5
+          },
+          "reason": "wall timeout",
+          "returncode": 1,
+          "status": "HOLD"
+        }
+      }
+    }
+  },
+  "cross_platform_answer_hashes": "all 3 domains x 3 arms identical",
+  "budget": {
+    "batch_ceiling_usd": 0.424,
+    "cumulative_reserved_usd": 1.704,
+    "estimated_remaining_usd": 9.296,
+    "actual_billing": "unknown"
+  },
+  "qualification": "HOLD; implementer fixture evidence, not independent"
+}
