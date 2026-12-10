@@ -1,0 +1,41 @@
+{
+  "candidate": "7a69c5fc16cd6036e29e4d41feca063603288d34",
+  "run": 48573860869,
+  "job": 149248927251,
+  "job_conclusion": "success",
+  "observation": {
+    "platform": "win32",
+    "checks": [
+      "loopback",
+      "origin",
+      "mutation",
+      "size",
+      "probe_denied",
+      "snapshot_real",
+      "arithmetic",
+      "proof",
+      "no_fake_cache",
+      "hdc",
+      "hdc_no_authority",
+      "bfs",
+      "unknown",
+      "live_initial",
+      "csp_preserved",
+      "live_arithmetic",
+      "live_no_fake_cache",
+      "live_desktop_width",
+      "live_mobile_width",
+      "no_page_errors"
+    ],
+    "total": 20,
+    "browser_status": "PASS",
+    "blocker": null
+  },
+  "source_candidate": "1dd586930ec6276755ba81b5275edc569d3e08e8",
+  "reproduction_zip_sha256": "ef7e8baa7830f70395e5f442083599ebbaa127468ffae6b732fb126cc48b564f",
+  "local_manifest_entries": 67,
+  "estimated_current_batch_compute_ceiling_usd": 0.22,
+  "estimated_cumulative_compute_ceiling_usd": 0.38,
+  "actual_billing": "UNOBSERVED",
+  "independent_qualification": "HOLD"
+}
