@@ -1,0 +1,4 @@
+//! Disposable native process fixture, not a runtime API.
+#![forbid(unsafe_code)]
+use std::{io::{self,Read,Write},time::Duration};
+fn main(){let mut b=[0];io::stdin().read_exact(&mut b).unwrap();assert_eq!(b[0],b'G');let args:Vec<_>=std::env::args().collect();match args.get(1).map(String::as_str){Some("cpu")=>{let mut n=1u64;loop{n=std::hint::black_box(n.wrapping_mul(3).wrapping_add(1));}},Some("memory")=>{let mut v=Vec::<u8>::new();if v.try_reserve_exact(512*1024*1024).is_err(){eprintln!("allocation denied");std::process::exit(19)}v.resize(512*1024*1024,1);std::hint::black_box(v);},Some("wall")=>std::thread::sleep(Duration::from_secs(30)),Some("output")=>{let mut out=io::stdout().lock();let block=[b'x';65536];for _ in 0..256{if out.write_all(&block).is_err(){break}}},Some("file")=>{let mut f=std::fs::File::create(&args[2]).unwrap();let block=[0u8;65536];for _ in 0..16{if f.write_all(&block).is_err(){std::process::exit(20)}}},_=>std::process::exit(2)}}
