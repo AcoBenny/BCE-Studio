@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/bce012/BCE-012/test_bridge.py", line 87, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else None)
+                            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/bce012/BCE-012/test_bridge.py", line 56, in run
+    ck('intent',B.intent(question),goal);s.reply({'goals':goal});r=B.bridge(question,native,s.client);ck('stub_goal_answer',r['answer'],answer);ck('stub_goal_verified',r['verified'],answer!='UNKNOWN');ck('stub_usage_not_invented',r['model_calls'][0]['usage'],None);r2=B.bridge(question,native);ck('direct_answer',r2['answer'],answer);ck('direct_no_model',r2['model_calls'],[]);observ.append({'question':question,'answer':answer,'direct_ms':r2['elapsed_ms'],'stub_ms':r['elapsed_ms']})
+                                                                                                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/bce012/BCE-012/test_bridge.py", line 14, in ck
+    if a!=b:raise AssertionError((name,a,b))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('stub_goal_answer', None, '180')
