@@ -1,0 +1,91 @@
+{
+  "run": 48598786723,
+  "job": 149338811993,
+  "source": "1be8ab96d5b32dd72981653169f265c84d9ee927",
+  "result": {
+    "cases": [
+      {
+        "answer": "180",
+        "direct_ms": 14.999999999986358,
+        "question": "What is the power of c1?",
+        "stub_ms": 187.99999999998818
+      },
+      {
+        "answer": "6",
+        "direct_ms": 0,
+        "question": "Care este curentul circuitului c1?",
+        "stub_ms": 16.000000000019554
+      },
+      {
+        "answer": "YES",
+        "direct_ms": 16.000000000019554,
+        "question": "Can a reach c?",
+        "stub_ms": 14.999999999986358
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 15.000000000043201,
+        "question": "Poate c ajunge la a?",
+        "stub_ms": 15.99999999996271
+      },
+      {
+        "answer": "30",
+        "direct_ms": 15.99999999996271,
+        "question": "What is the voltage of c1?",
+        "stub_ms": 0
+      },
+      {
+        "answer": "5",
+        "direct_ms": 16.000000000019554,
+        "question": "Care este rezistența lui c1?",
+        "stub_ms": 14.999999999986358
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 0,
+        "question": "What is the power of c2?",
+        "stub_ms": 14.999999999986358
+      },
+      {
+        "answer": "UNKNOWN",
+        "direct_ms": 15.99999999996271,
+        "question": "Can a reach z?",
+        "stub_ms": 16.000000000019554
+      }
+    ],
+    "checks": {
+      "bad_proposal_hold": 15,
+      "budget_hold": 1,
+      "corrupt_hold": 1,
+      "direct_answer": 8,
+      "direct_no_model": 8,
+      "explicit_confirmation": 1,
+      "fallback_calls": 1,
+      "fallback_not_truth": 1,
+      "fallback_unverified": 1,
+      "forged_proof_rejected": 8,
+      "freeform_confirmation": 1,
+      "http_error": 1,
+      "intent": 8,
+      "invalid_envelope_no_accept": 5,
+      "invalid_model_envelope": 5,
+      "live_sidecar_hold": 1,
+      "model_request_path": 1,
+      "no_answer": 15,
+      "no_false_verified": 15,
+      "no_freeform_claim": 1,
+      "permuted_premises": 1,
+      "queue_empty": 1,
+      "real_proof": 1,
+      "source_unchanged": 1,
+      "stub_goal_answer": 8,
+      "stub_goal_verified": 8,
+      "stub_usage_not_invented": 8,
+      "truncation": 1
+    },
+    "engine": "native Rust",
+    "host": "Windows-2022Server-10.0.20348-SP0",
+    "model": "synthetic HTTP fixture, NOT LLM",
+    "total": 127
+  }
+}
