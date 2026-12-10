@@ -4,10 +4,10 @@ Frozen C proof checker and graph/mutation suites reused without editing source.
 import collections,hashlib,json,os,platform,random,statistics,subprocess,sys,tempfile,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
+from supervisor import bounded
+from serve import seed,SC
 sys.path.insert(0,str(HERE.parent/'BCE-011-C'))
 import test_reasoning as C
-from supervisor import bounded
-from serve import seed,SC, FIX
 checks=collections.Counter();details={}
 def ck(k,a,b=True):
     if a!=b:raise AssertionError((k,str(a)[:1200],str(b)[:1200]))

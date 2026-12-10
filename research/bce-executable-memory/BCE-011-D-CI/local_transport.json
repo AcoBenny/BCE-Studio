@@ -1,0 +1,63 @@
+{
+  "scope": "Linux transport fixture with Python child, not native Rust",
+  "checks": 3,
+  "results": {
+    "echo_256": {
+      "status": "HOLD",
+      "reason": "worker exit",
+      "returncode": -9,
+      "limits": {
+        "as_bytes": 268435456,
+        "cpu_s": 5,
+        "file_bytes": 8388608,
+        "platform": "linux",
+        "enforcement": "rlimit bootstrap before exec"
+      },
+      "elapsed_ms": 4941.693
+    },
+    "echo_768": {
+      "status": "OK",
+      "response": {
+        "status": "OK",
+        "value": {
+          "op": "test"
+        }
+      },
+      "returncode": 0,
+      "limits": {
+        "as_bytes": 805306368,
+        "cpu_s": 5,
+        "file_bytes": 8388608,
+        "platform": "linux",
+        "enforcement": "rlimit bootstrap before exec"
+      },
+      "elapsed_ms": 1675.523
+    },
+    "wall": {
+      "status": "HOLD",
+      "reason": "wall timeout",
+      "returncode": -9,
+      "limits": {
+        "as_bytes": 805306368,
+        "cpu_s": 5,
+        "file_bytes": 8388608,
+        "platform": "linux",
+        "enforcement": "rlimit bootstrap before exec"
+      },
+      "elapsed_ms": 252.146
+    },
+    "output": {
+      "status": "HOLD",
+      "reason": "output cap",
+      "returncode": -9,
+      "limits": {
+        "as_bytes": 805306368,
+        "cpu_s": 5,
+        "file_bytes": 8388608,
+        "platform": "linux",
+        "enforcement": "rlimit bootstrap before exec"
+      },
+      "elapsed_ms": 1486.909
+    }
+  }
+}
