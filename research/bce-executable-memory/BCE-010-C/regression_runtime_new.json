@@ -1,0 +1,264 @@
+{
+  "seed": 90091,
+  "checks": {
+    "wildcard_differential": 96,
+    "wildcard_oracle": 96,
+    "wildcard_provenance": 96,
+    "dispatch": 96,
+    "ground_differential": 768,
+    "ground_oracle": 768,
+    "ground_provenance": 768,
+    "table_subsumption": 768,
+    "mutation_differential": 24,
+    "mutation_provenance": 24,
+    "mutation_revoke": 12,
+    "opposition_fallback": 12,
+    "new_producer_fallback": 12,
+    "explicit_tree": 12,
+    "budget_hold": 12,
+    "access_initial": 1,
+    "granular_positive_retained": 1,
+    "granular_missing_invalidated": 1,
+    "granular_counter": 1,
+    "negative_cache_repaired": 1,
+    "same_predicate_positive_preserved": 1,
+    "granular_revoke_retained": 1,
+    "revoked_answer": 1,
+    "unbound_join_invalidates": 1,
+    "new_match": 1,
+    "negative_broad_invalidates": 1,
+    "recover_after_negation": 1,
+    "mutation_stream": 480,
+    "live_proof_cells": 480,
+    "watch_integrity": 1,
+    "ablation_subsumed": 1,
+    "ablation_copy_integrity": 1,
+    "ablation_invalidation": 1,
+    "bounded_success": 1,
+    "observed_limits": 1,
+    "source_unchanged": 1,
+    "bounded_work_hold": 1,
+    "wall_enforced": 1,
+    "cpu_enforced": 1,
+    "address_space_enforced": 1,
+    "file_limit_enforced": 1,
+    "output_cap": 1,
+    "output_source_unchanged": 1,
+    "request_cap": 1,
+    "invalid_limit": 1,
+    "source_still_unchanged": 1,
+    "crash_fixture_exit": 1,
+    "rollback_reopen": 1
+  },
+  "total": 4555,
+  "samples": {
+    "granular_metrics": {
+      "invalidated": 375,
+      "queries": 494,
+      "misses": 391,
+      "hits": 103,
+      "granular_retained": 416
+    },
+    "limits": {
+      "success": {
+        "status": "OK",
+        "result": {
+          "status": "OK",
+          "reason": "",
+          "goal": [
+            "reach",
+            "a",
+            "b"
+          ],
+          "work": 5,
+          "events": [],
+          "proof": [
+            {
+              "atom": [
+                "reach",
+                "a",
+                "b"
+              ],
+              "cell": "1e119fbbcbce6cb2e995f08976b9ad3a559de7297a5df35339b422da028f35d6",
+              "parents": [
+                [
+                  "edge",
+                  "a",
+                  "b"
+                ]
+              ]
+            },
+            {
+              "atom": [
+                "edge",
+                "a",
+                "b"
+              ],
+              "cell": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+              "parents": []
+            }
+          ],
+          "matches": [
+            [
+              "reach",
+              "a",
+              "b"
+            ]
+          ],
+          "learned": null,
+          "solver": "indexed_bfs",
+          "cache_hit": false,
+          "route": "inverted"
+        },
+        "limits": {
+          "address_space": [
+            805306368,
+            805306368
+          ],
+          "cpu_seconds": [
+            5,
+            5
+          ],
+          "file_bytes": [
+            8388608,
+            8388608
+          ],
+          "core_bytes": [
+            0,
+            0
+          ]
+        },
+        "rss_kib": 100752,
+        "cpu_s": 1.568174,
+        "elapsed_ms": 1321.716
+      },
+      "low_budget": {
+        "status": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "reason": "budget exhausted",
+          "goal": [
+            "reach",
+            "a",
+            "b"
+          ],
+          "work": 1,
+          "events": [],
+          "proof": [],
+          "matches": [],
+          "learned": null,
+          "solver": "indexed_bfs",
+          "cache_hit": false,
+          "route": "inverted"
+        },
+        "limits": {
+          "address_space": [
+            805306368,
+            805306368
+          ],
+          "cpu_seconds": [
+            5,
+            5
+          ],
+          "file_bytes": [
+            8388608,
+            8388608
+          ],
+          "core_bytes": [
+            0,
+            0
+          ]
+        },
+        "rss_kib": 100880,
+        "cpu_s": 1.3338780000000001,
+        "elapsed_ms": 1233.431
+      },
+      "wall": {
+        "status": "HOLD",
+        "reason": "wall timeout",
+        "elapsed_ms": 101.646
+      },
+      "cpu": {
+        "status": "HOLD",
+        "reason": "worker exit",
+        "returncode": -9,
+        "elapsed_ms": 2976.6
+      },
+      "memory": {
+        "status": "HOLD",
+        "reason": "MemoryError",
+        "limits": {
+          "address_space": [
+            805306368,
+            805306368
+          ],
+          "cpu_seconds": [
+            5,
+            5
+          ],
+          "file_bytes": [
+            8388608,
+            8388608
+          ],
+          "core_bytes": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": 972.069
+      },
+      "file": {
+        "status": "HOLD",
+        "reason": "EFBIG",
+        "limits": {
+          "address_space": [
+            805306368,
+            805306368
+          ],
+          "cpu_seconds": [
+            5,
+            5
+          ],
+          "file_bytes": [
+            65536,
+            65536
+          ],
+          "core_bytes": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": 1032.654
+      },
+      "invalid": {
+        "status": "HOLD",
+        "reason": "invalid envelope"
+      },
+      "output": {
+        "status": "HOLD",
+        "reason": "output limit",
+        "limits": {
+          "address_space": [
+            805306368,
+            805306368
+          ],
+          "cpu_seconds": [
+            5,
+            5
+          ],
+          "file_bytes": [
+            8388608,
+            8388608
+          ],
+          "core_bytes": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": 1022.327
+      },
+      "crash_exit": 17
+    }
+  },
+  "python": "3.13.5"
+}

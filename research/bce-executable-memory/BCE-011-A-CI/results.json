@@ -1,0 +1,527 @@
+{
+  "candidate": "1dd586930ec6276755ba81b5275edc569d3e08e8",
+  "run_id": 48572622344,
+  "linux_job": 149244500489,
+  "windows_job": 149244499847,
+  "linux": {
+    "host": {
+      "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "cpu_count": 2
+    },
+    "dependency_metadata": [
+      {
+        "license": "Apache-2.0 OR MIT",
+        "name": "autocfg",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.5.1"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "block-buffer",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.4"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "cfg-if",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.5"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "cpufeatures",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.17"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "crypto-common",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.7"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "digest",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.7"
+      },
+      {
+        "license": "MIT",
+        "name": "generic-array",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.14.7"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.19"
+      },
+      {
+        "license": "Apache-2.0 OR MIT",
+        "name": "keccak",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.6"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "libc",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.191"
+      },
+      {
+        "license": "Unlicense OR MIT",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.4"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-bigint",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.4.6"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-integer",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.47"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-rational",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.4.2"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-traits",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.19"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "proc-macro2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.107"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "quote",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.47"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.157"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "sha2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.9"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "sha3",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.8"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.10"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "typenum",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.20.1"
+      },
+      {
+        "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+        "name": "unicode-ident",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.27"
+      },
+      {
+        "license": "MIT/Apache-2.0",
+        "name": "version_check",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.9.5"
+      },
+      {
+        "license": "MIT",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.23"
+      }
+    ],
+    "lock_sha256": "2751e89a415735e69a2f1bb6ff1b43e2720d360cfdba5801d691d2e37b3f08a3",
+    "binary_sha256": "0dff7e9ef2dd16f83d82abf1efbb257d0204323260c63862fcba472a3b45a2f7",
+    "differential": {
+      "expected_sha256": "82575eb9a43f9949f078ed479967d7b0e0e60bba7329790d691adefc6c6587cc",
+      "failures": [],
+      "fixture_sha256": "cfd8ed288f5ee65b1141edc701ff00dcd86a085e80f0690db87298ce3c3dd535",
+      "groups": {
+        "address": 16384,
+        "address_boundary": 5,
+        "calc": 600,
+        "calc_boundary": 6,
+        "canonical": 261,
+        "cell_boundary": 10,
+        "cell_fact": 750,
+        "cell_rule": 9,
+        "hdc_bound": 3,
+        "hdc_bundle": 221,
+        "hdc_distance": 300,
+        "hdc_vector": 206,
+        "policy_macro": 1,
+        "policy_non_dsl_float": 1,
+        "quantity": 500,
+        "quantity_boundary": 63,
+        "slot": 16384,
+        "slot_boundary": 5
+      },
+      "passed": 35709,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "seed": 11001,
+      "total": 35709,
+      "transport_ms": 45.41645399999794
+    },
+    "benchmark": {
+      "checksums": [
+        134219504,
+        134219504,
+        134219504,
+        134219504,
+        134219504
+      ],
+      "pairs": 262144,
+      "python_int_payload_est_bytes": 681148,
+      "python_median_ms": 54.810653000004095,
+      "python_ms": [
+        46.74522700000239,
+        57.21482299999536,
+        55.53564999999594,
+        54.751584999998215,
+        54.810653000004095
+      ],
+      "python_setup_ms": 7.785961000003283,
+      "ratio": 13.746721492384115,
+      "rounds": 5,
+      "rust_cli_e2e_ms": 29.51807899999892,
+      "rust_median_ms": 3.98718,
+      "rust_ms": [
+        3.999719,
+        3.979448,
+        3.9819319999999996,
+        4.012137,
+        3.98718
+      ],
+      "rust_setup_ms": 6.2422379999999995,
+      "rust_vector_payload_bytes": 532480,
+      "scope": "distance only; precomputed vectors; no full BCE or RSS claim"
+    },
+    "cpu_probe": {
+      "status": "HOLD",
+      "reason": "worker exit",
+      "returncode": -9,
+      "transport_fault": false
+    },
+    "job_conclusion": "success",
+    "unit_tests": 4,
+    "hardening": 92,
+    "api": 13
+  },
+  "windows": {
+    "host": {
+      "os": "Windows-2022Server-10.0.20348-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "cpu_count": 2
+    },
+    "dependency_metadata": [
+      {
+        "license": "Apache-2.0 OR MIT",
+        "name": "autocfg",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.5.1"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "block-buffer",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.4"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "cfg-if",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.5"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "cpufeatures",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.17"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "crypto-common",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.7"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "digest",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.7"
+      },
+      {
+        "license": "MIT",
+        "name": "generic-array",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.14.7"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.19"
+      },
+      {
+        "license": "Apache-2.0 OR MIT",
+        "name": "keccak",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.6"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "libc",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.191"
+      },
+      {
+        "license": "Unlicense OR MIT",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.4"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-bigint",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.4.6"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-integer",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.1.47"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-rational",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.4.2"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "num-traits",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.19"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "proc-macro2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.107"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "quote",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.47"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.230"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.157"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "sha2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.9"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "sha3",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.10.8"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.10"
+      },
+      {
+        "license": "MIT OR Apache-2.0",
+        "name": "typenum",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.20.1"
+      },
+      {
+        "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+        "name": "unicode-ident",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.27"
+      },
+      {
+        "license": "MIT/Apache-2.0",
+        "name": "version_check",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.9.5"
+      },
+      {
+        "license": "MIT",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.23"
+      }
+    ],
+    "lock_sha256": "2751e89a415735e69a2f1bb6ff1b43e2720d360cfdba5801d691d2e37b3f08a3",
+    "binary_sha256": "618ad03f2310131ab7dbd1db640ffcd7674344e435fa3d459084344ded78cd2b",
+    "differential": {
+      "expected_sha256": "82575eb9a43f9949f078ed479967d7b0e0e60bba7329790d691adefc6c6587cc",
+      "failures": [],
+      "fixture_sha256": "cfd8ed288f5ee65b1141edc701ff00dcd86a085e80f0690db87298ce3c3dd535",
+      "groups": {
+        "address": 16384,
+        "address_boundary": 5,
+        "calc": 600,
+        "calc_boundary": 6,
+        "canonical": 261,
+        "cell_boundary": 10,
+        "cell_fact": 750,
+        "cell_rule": 9,
+        "hdc_bound": 3,
+        "hdc_bundle": 221,
+        "hdc_distance": 300,
+        "hdc_vector": 206,
+        "policy_macro": 1,
+        "policy_non_dsl_float": 1,
+        "quantity": 500,
+        "quantity_boundary": 63,
+        "slot": 16384,
+        "slot_boundary": 5
+      },
+      "passed": 35709,
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "seed": 11001,
+      "total": 35709,
+      "transport_ms": 164.3588999999963
+    },
+    "benchmark": {
+      "checksums": [
+        134219504,
+        134219504,
+        134219504,
+        134219504,
+        134219504
+      ],
+      "pairs": 262144,
+      "python_int_payload_est_bytes": 681148,
+      "python_median_ms": 59.45410000001061,
+      "python_ms": [
+        80.39610000000152,
+        59.45410000001061,
+        48.73180000001298,
+        49.88890000001334,
+        60.47390000000519
+      ],
+      "python_setup_ms": 12.715899999989233,
+      "ratio": 18.70566951925831,
+      "rounds": 5,
+      "rust_cli_e2e_ms": 27.720799999997325,
+      "rust_median_ms": 3.1784,
+      "rust_ms": [
+        3.1784,
+        3.9975999999999994,
+        3.3141,
+        3.1716,
+        3.1749
+      ],
+      "rust_setup_ms": 4.4031,
+      "rust_vector_payload_bytes": 532480,
+      "scope": "distance only; precomputed vectors; no full BCE or RSS claim"
+    },
+    "cpu_probe": {
+      "status": "HOLD",
+      "reason": "cpu budget",
+      "returncode": 1,
+      "job_user_cpu_s": 1,
+      "job_kernel_cpu_s": 0.015625,
+      "job_total_processes": 1,
+      "job_active_processes": 0,
+      "job_terminated_processes": 0
+    },
+    "job_conclusion": "failure",
+    "unit_tests": 4,
+    "hardening": 92,
+    "api": 13,
+    "live_browser": "HOLD; initial page loaded, Playwright string evaluation blocked by CSP; connection aborted while test exited"
+  },
+  "lock_reconstructed_sha256": "2751e89a415735e69a2f1bb6ff1b43e2720d360cfdba5801d691d2e37b3f08a3",
+  "lock_blob": "97338d3a3f799dc4f55ce0b2a5507beb6c980c5d",
+  "local_reference_regression": 4555,
+  "qualifies": false
+}
