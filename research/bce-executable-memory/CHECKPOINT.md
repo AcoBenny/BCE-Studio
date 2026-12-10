@@ -35,3 +35,6 @@ HDC overload, exact fallback dependency, native arithmetic beats interpreted gat
 
 ## Continuation after BCE-005 (2026-12-10)
 Read [BCE-007_CHECKPOINT.md](BCE-007_CHECKPOINT.md) for the latest BCE-006/007 findings, Genesis proposal, RCN/CRI design and exact archive-transfer limitations. Historical BCE-005 checkpoint above is unchanged.
+
+## Continuation after BCE-007: BCE-008-A (2026-12-10)
+Read [BCE-008/README.md](BCE-008/README.md) for the new tested integrated reference spike, DRP/ARD decisions, exact benchmark, source and manifests. 1019/1019 fixture checks; two deterministic runs; persistent rule-plan reuse, not general intelligence. Previous original archives recovered locally and all 13 inner hashes verified; complete ZIP transfer still open. Next BCE-008-B: stable sparse cell identities, persistent indexed graph, dependency-specific invalidation and real reader integration. Combined downloadable archive SHA-256 f7b1b9c5a595c71bb5df57174ac28adce2b179efb6b63267c56e81688c4329b4. No production integration or qualification. Historical entries above remain unchanged.
