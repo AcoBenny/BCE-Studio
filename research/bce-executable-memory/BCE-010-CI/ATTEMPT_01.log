@@ -1,0 +1,139 @@
+﻿2026-12-10T14:18:19.7781315Z Current runner version: '2.338.2'
+2026-12-10T14:18:19.7817420Z ##[group]Runner Image Provisioner
+2026-12-10T14:18:19.7818770Z Hosted Compute Agent
+2026-12-10T14:18:19.7819677Z Version: 20261111.635
+2026-12-10T14:18:19.7820685Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:18:19.7821832Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:18:19.7823059Z Worker ID: {ca136daf-794e-4bea-aaec-20fbdfd9dde1}
+2026-12-10T14:18:19.7824247Z Region: eastus
+2026-12-10T14:18:19.7825090Z Cloud: Azure
+2026-12-10T14:18:19.7825873Z ##[endgroup]
+2026-12-10T14:18:19.7828085Z ##[group]Operating System
+2026-12-10T14:18:19.7829124Z Microsoft Windows Server 2022
+2026-12-10T14:18:19.7830372Z 10.0.20348
+2026-12-10T14:18:19.7831323Z Datacenter
+2026-12-10T14:18:19.7832273Z ##[endgroup]
+2026-12-10T14:18:19.7833125Z ##[group]Runner Image
+2026-12-10T14:18:19.7834119Z Image: windows-2022
+2026-12-10T14:18:19.7835020Z Version: 20261129.381.1
+2026-12-10T14:18:19.7837527Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-10T14:18:19.7840265Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-10T14:18:19.7841907Z ##[endgroup]
+2026-12-10T14:18:19.7843708Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:18:19.7846783Z Contents: read
+2026-12-10T14:18:19.7847739Z Metadata: read
+2026-12-10T14:18:19.7848578Z ##[endgroup]
+2026-12-10T14:18:19.7851431Z Secret source: Actions
+2026-12-10T14:18:19.7852903Z Cache mode: write
+2026-12-10T14:18:19.7854105Z Prepare workflow directory
+2026-12-10T14:18:19.8387072Z Prepare all required actions
+2026-12-10T14:18:19.8489426Z Getting action download info
+2026-12-10T14:18:20.1348336Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-10T14:18:20.3928567Z Complete job name: windows-native
+2026-12-10T14:18:20.5595572Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-10T14:18:20.5596798Z with:
+2026-12-10T14:18:20.5597222Z   persist-credentials: false
+2026-12-10T14:18:20.5597725Z   repository: AcoBenny/JARVIS
+2026-12-10T14:18:20.5601415Z   token: ***
+2026-12-10T14:18:20.5601817Z   ssh-strict: true
+2026-12-10T14:18:20.5602228Z   ssh-user: git
+2026-12-10T14:18:20.5602615Z   clean: true
+2026-12-10T14:18:20.5603022Z   sparse-checkout-cone-mode: true
+2026-12-10T14:18:20.5603514Z   fetch-depth: 1
+2026-12-10T14:18:20.5603905Z   fetch-tags: false
+2026-12-10T14:18:20.5604314Z   show-progress: true
+2026-12-10T14:18:20.5604720Z   lfs: false
+2026-12-10T14:18:20.5605096Z   submodules: false
+2026-12-10T14:18:20.5605512Z   set-safe-directory: true
+2026-12-10T14:18:20.5606161Z ##[endgroup]
+2026-12-10T14:18:22.5659176Z Syncing repository: AcoBenny/JARVIS
+2026-12-10T14:18:22.5662740Z ##[group]Getting Git version info
+2026-12-10T14:18:22.5664436Z Working directory is 'D:\a\JARVIS\JARVIS'
+2026-12-10T14:18:22.5666956Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T14:18:22.5669208Z git version 2.56.1.windows.1
+2026-12-10T14:18:22.5674250Z ##[endgroup]
+2026-12-10T14:18:22.5682361Z Temporarily overriding HOME='D:\a\_temp\f1f5633c-097a-4b94-b360-a7651b945edc' before making global git config changes
+2026-12-10T14:18:22.5686501Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:18:22.5690207Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\JARVIS\JARVIS
+2026-12-10T14:18:22.5695183Z Deleting the contents of 'D:\a\JARVIS\JARVIS'
+2026-12-10T14:18:22.5698197Z ##[group]Initializing the repository
+2026-12-10T14:18:22.5700501Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\JARVIS\JARVIS
+2026-12-10T14:18:22.5703424Z Initialized empty Git repository in D:/a/JARVIS/JARVIS/.git/
+2026-12-10T14:18:22.5708702Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-10T14:18:22.5714192Z ##[endgroup]
+2026-12-10T14:18:22.5719938Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:18:22.5722529Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-10T14:18:22.5727583Z ##[endgroup]
+2026-12-10T14:18:22.5731883Z ##[group]Setting up auth
+2026-12-10T14:18:22.5734988Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:18:22.5743970Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T14:18:22.6710763Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:18:22.7073187Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T14:18:23.2440921Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-10T14:18:23.2732496Z ##[endgroup]
+2026-12-10T14:18:23.2733884Z ##[group]Fetching the repository
+2026-12-10T14:18:23.2755486Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +59c62e1f076cae1a95884c8f43de9f33c8ca6295:refs/remotes/origin/research/bce-executable-memory
+2026-12-10T14:18:24.2320366Z From https://github.com/AcoBenny/JARVIS
+2026-12-10T14:18:24.2338579Z  * [new ref]         59c62e1f076cae1a95884c8f43de9f33c8ca6295 -> origin/research/bce-executable-memory
+2026-12-10T14:18:24.2357751Z ##[endgroup]
+2026-12-10T14:18:24.2358927Z ##[group]Determining the checkout info
+2026-12-10T14:18:24.2390323Z ##[endgroup]
+2026-12-10T14:18:24.2407373Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-10T14:18:24.2842058Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-10T14:18:24.3127517Z ##[group]Checking out the ref
+2026-12-10T14:18:24.3136728Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/bce-executable-memory refs/remotes/origin/research/bce-executable-memory
+2026-12-10T14:18:24.3914521Z Switched to a new branch 'research/bce-executable-memory'
+2026-12-10T14:18:24.3978801Z branch 'research/bce-executable-memory' set up to track 'origin/research/bce-executable-memory'.
+2026-12-10T14:18:24.4010295Z ##[endgroup]
+2026-12-10T14:18:24.4411173Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-10T14:18:24.4707393Z 59c62e1f076cae1a95884c8f43de9f33c8ca6295
+2026-12-10T14:18:24.4793826Z ##[group]Removing auth
+2026-12-10T14:18:24.4796421Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:18:24.5238538Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T14:18:25.0064089Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:18:25.0319702Z http.https://github.com/.extraheader
+2026-12-10T14:18:25.0359524Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:18:25.0779701Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T14:18:25.5840264Z ##[endgroup]
+2026-12-10T14:18:25.6224044Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-10T14:18:25.6224523Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-10T14:18:25.6225670Z [36;1m$root = Join-Path $env:GITHUB_WORKSPACE 'research/bce-executable-memory'[0m
+2026-12-10T14:18:25.6226126Z [36;1m$env:PYTHONPATH = Join-Path $root 'BCE-009'[0m
+2026-12-10T14:18:25.6226460Z [36;1mSet-Location (Join-Path $root 'BCE-010')[0m
+2026-12-10T14:18:25.6226768Z [36;1mpython --version[0m
+2026-12-10T14:18:25.6227039Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T14:18:25.6227647Z [36;1mpython -B -c "import sys, platform; print(platform.platform()); assert sys.platform == 'win32' and sys.version_info >= (3,12)"[0m
+2026-12-10T14:18:25.6228257Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T14:18:25.6228572Z [36;1mpython -B test_hardening.py[0m
+2026-12-10T14:18:25.6228858Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T14:18:25.6229202Z [36;1mpython -B test_reader_live.py[0m
+2026-12-10T14:18:25.6229519Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-10T14:18:25.6397592Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-10T14:18:25.6398000Z ##[endgroup]
+2026-12-10T14:18:26.1604137Z Python 3.12.10
+2026-12-10T14:18:26.8827173Z Windows-2022Server-10.0.20348-SP0
+2026-12-10T14:18:35.1622819Z Traceback (most recent call last):
+2026-12-10T14:18:35.1628331Z   File "D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-010\test_hardening.py", line 90, in <module>
+2026-12-10T14:18:35.1629687Z     else:main()
+2026-12-10T14:18:35.1704333Z          ^^^^^^
+2026-12-10T14:18:35.1705311Z   File "D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-010\test_hardening.py", line 74, in main
+2026-12-10T14:18:35.1849420Z     check('cpu_exit_not_wall',evidence['probe_cpu']['reason']=='worker exit')
+2026-12-10T14:18:35.1851052Z   File "D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-010\test_hardening.py", line 38, in <lambda>
+2026-12-10T14:18:35.1865319Z     checks=Counter();evidence={};check=lambda n,v:(checks.update([n]) if v else (_ for _ in ()).throw(AssertionError(n)))
+2026-12-10T14:18:35.1903818Z                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T14:18:35.1908309Z   File "D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-010\test_hardening.py", line 38, in <genexpr>
+2026-12-10T14:18:35.1910698Z     checks=Counter();evidence={};check=lambda n,v:(checks.update([n]) if v else (_ for _ in ()).throw(AssertionError(n)))
+2026-12-10T14:18:35.1911965Z AssertionError: cpu_exit_not_wall
+2026-12-10T14:18:35.2846997Z ##[error]Process completed with exit code 1.
+2026-12-10T14:18:35.3088998Z Post job cleanup.
+2026-12-10T14:18:35.5337751Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T14:18:35.5766680Z git version 2.56.1.windows.1
+2026-12-10T14:18:35.5909717Z Temporarily overriding HOME='D:\a\_temp\89c0bb09-b18f-4095-bf44-83fa63594211' before making global git config changes
+2026-12-10T14:18:35.5911028Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:18:35.5914109Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\JARVIS\JARVIS
+2026-12-10T14:18:35.6361323Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:18:35.6816206Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T14:18:36.1990002Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:18:36.2279320Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T14:18:36.8132764Z Cleaning up orphan processes
+2026-12-10T14:18:36.8401351Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

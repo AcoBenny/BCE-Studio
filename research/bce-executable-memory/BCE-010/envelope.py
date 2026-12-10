@@ -13,7 +13,7 @@ def run(payload,*,memory=768*1024**2,cpu=5,wall=10,output=1024**2,file_limit=8*1
     try: raw=json.dumps(payload,allow_nan=False,separators=(',',':')).encode()
     except (ValueError,TypeError,RecursionError):return hold('request encoding')
     if len(raw)>MAX_REQUEST:return hold('request bytes')
-    p=None;release=None;observed={};chunks=bytearray();overflow=threading.Event();fault=threading.Event();start=time.monotonic()
+    p=None;release=None;observed={};accounting=None;chunks=bytearray();overflow=threading.Event();fault=threading.Event();start=time.monotonic()
     def reader():
         try:
             while True:
@@ -30,18 +30,23 @@ def run(payload,*,memory=768*1024**2,cpu=5,wall=10,output=1024**2,file_limit=8*1
         p=subprocess.Popen([sys.executable,'-B',str(Path(__file__).with_name('packet_worker.py')),str(memory),str(cpu),str(file_limit),str(output)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
         if sys.platform=='win32':
             from winjob import assign
-            release,observed=assign(p.pid,memory,cpu)
+            release,observed,accounting=assign(p.pid,memory,cpu)
         # On Windows no request is released until Job Object assignment + readback.
         a=threading.Thread(target=reader,daemon=True);b=threading.Thread(target=writer,daemon=True);a.start();b.start()
         try:p.wait(timeout=max(0.001,wall-(time.monotonic()-start)))
-        except subprocess.TimeoutExpired:p.kill();p.wait();return hold('wall timeout')
+        except subprocess.TimeoutExpired:
+            p.kill();p.wait();a.join(1);b.join(1)
+            return hold('wall timeout',returncode=p.returncode,**(accounting() if accounting else {}))
         a.join(1);b.join(1)
-        if overflow.is_set():return hold('output limit')
-        if a.is_alive() or b.is_alive() or fault.is_set():return hold('transport failure')
-        if p.returncode:return hold('worker exit',returncode=p.returncode)
+        stats=accounting() if accounting else {}
+        if overflow.is_set():return hold('output limit',returncode=p.returncode,**stats)
+        # A kernel-terminated worker can close a pipe before reader/writer finish.
+        # Never accept the result; retain the exit and distinguish it from timeout.
+        if p.returncode:return hold('worker exit',returncode=p.returncode,transport_fault=fault.is_set(),**stats)
+        if a.is_alive() or b.is_alive() or fault.is_set():return hold('transport failure',**stats)
         r=json.loads(chunks)
         if not isinstance(r,dict) or r.get('status') not in ('OK','HOLD','UNKNOWN','REFUTED','CONFLICT','CANDIDATES'):return hold('invalid worker envelope')
-        if observed:r['limits']=observed;r['file_cap']='not OS-enforced on Windows'
+        if observed:r['limits']=observed;r['file_cap']='not OS-enforced on Windows';r.update(stats)
         r['elapsed_ms']=round((time.monotonic()-start)*1000,3);return r
     except (OSError,ValueError,TypeError,ImportError,RuntimeError) as exc:return hold('envelope setup/output',detail=type(exc).__name__)
     finally:

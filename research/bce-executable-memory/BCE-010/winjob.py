@@ -13,6 +13,9 @@ class IO(C.Structure):
 class Extended(C.Structure):
     _fields_=[('BasicLimitInformation',Basic),('IoInfo',IO),('ProcessMemoryLimit',C.c_size_t),('JobMemoryLimit',C.c_size_t),('PeakProcessMemoryUsed',C.c_size_t),('PeakJobMemoryUsed',C.c_size_t)]
 
+class Accounting(C.Structure):
+    _fields_=[(k,C.c_int64) for k in ('TotalUserTime','TotalKernelTime','ThisPeriodTotalUserTime','ThisPeriodTotalKernelTime')]+[(k,W.DWORD) for k in ('TotalPageFaultCount','TotalProcesses','ActiveProcesses','TotalTerminatedProcesses')]
+
 def assign(pid,memory,cpu):
     if sys.platform!='win32': raise OSError('Windows only')
     k=C.WinDLL('kernel32',use_last_error=True)
@@ -42,6 +45,10 @@ def assign(pid,memory,cpu):
         if not getinfo(job,9,C.byref(observed),C.sizeof(observed),None):raise C.WinError(C.get_last_error())
         ob=observed.BasicLimitInformation
         if (ob.LimitFlags & b.LimitFlags)!=b.LimitFlags or ob.ActiveProcessLimit!=1 or observed.ProcessMemoryLimit!=memory or observed.JobMemoryLimit!=memory or ob.PerJobUserTimeLimit!=cpu*10_000_000 or ob.PerProcessUserTimeLimit!=cpu*10_000_000:raise OSError('job limit readback mismatch')
-        return lambda:close(job),{'commit_bytes':memory,'user_cpu_s':cpu,'active_processes':1,'flags':ob.LimitFlags,'platform':'win32','observed':True}
+        def accounting():
+            info=Accounting()
+            if not getinfo(job,1,C.byref(info),C.sizeof(info),None):return {'accounting_error':C.get_last_error()}
+            return {'job_user_cpu_s':info.TotalUserTime/10_000_000,'job_kernel_cpu_s':info.TotalKernelTime/10_000_000,'job_total_processes':info.TotalProcesses,'job_active_processes':info.ActiveProcesses,'job_terminated_processes':info.TotalTerminatedProcesses}
+        return lambda:close(job),{'commit_bytes':memory,'user_cpu_s':cpu,'active_processes':1,'flags':ob.LimitFlags,'platform':'win32','observed':True},accounting
     except BaseException:
         close(job);raise

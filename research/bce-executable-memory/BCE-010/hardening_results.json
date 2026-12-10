@@ -46,11 +46,13 @@
   "evidence": {
     "probe_output": {
       "status": "HOLD",
-      "reason": "output limit"
+      "reason": "output limit",
+      "returncode": -9
     },
     "probe_wall": {
       "status": "HOLD",
-      "reason": "wall timeout"
+      "reason": "wall timeout",
+      "returncode": -9
     },
     "probe_memory": {
       "status": "HOLD",
@@ -73,12 +75,13 @@
           0
         ]
       },
-      "elapsed_ms": 923.57
+      "elapsed_ms": 920.361
     },
     "probe_cpu": {
       "status": "HOLD",
       "reason": "worker exit",
-      "returncode": -9
+      "returncode": -9,
+      "transport_fault": false
     },
     "probe_file": {
       "status": "HOLD",
@@ -101,7 +104,7 @@
           0
         ]
       },
-      "elapsed_ms": 870.72
+      "elapsed_ms": 920.208
     },
     "observed_limits": {
       "address_space": [
@@ -121,6 +124,6 @@
         0
       ]
     },
-    "worker_elapsed_ms": 1322.736
+    "worker_elapsed_ms": 1027.988
   }
 }

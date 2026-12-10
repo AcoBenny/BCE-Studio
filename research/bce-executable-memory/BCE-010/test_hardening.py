@@ -69,9 +69,10 @@ def main():
         before=hashlib.sha256(p.read_bytes()).hexdigest();check('external_digest_matches',verified_file(p,before))
         payload={'path':str(p),'schema':S,'goal':['reach','a','b']}
         good=run(payload);check('bounded_real_packet',good['status']=='OK' and good['packet']['run']['matches']==[['reach','a','b']]);check('bounded_actual_events',any(x['event']=='spark' for x in good['packet']['run']['events']));check('bounded_source_unchanged',verified_file(p,before));check('observed_limits',bool(good.get('limits')))
-        for mode,kw in [('probe_output',{'output':1024}),('probe_wall',{'wall':.15}),('probe_memory',{}),('probe_cpu',{'cpu':1,'wall':5})]:
-            v=run({'mode':mode},**kw);evidence[mode]=v;check(mode,v['status']=='HOLD' and 'packet' not in v)
+        for mode,kw in [('probe_output',{'output':1024}),('probe_wall',{'wall':.15}),('probe_memory',{}),('probe_cpu',{'cpu':1,'wall':15})]:
+            v=run({'mode':mode},**kw);evidence[mode]=v;print(mode,json.dumps(v),file=sys.stderr,flush=True);check(mode,v['status']=='HOLD' and 'packet' not in v)
         check('cpu_exit_not_wall',evidence['probe_cpu']['reason']=='worker exit')
+        if sys.platform=='win32':check('cpu_job_accounting',evidence['probe_cpu'].get('job_user_cpu_s',0)>=0.9 and evidence['probe_cpu'].get('job_active_processes')==0)
         check('memory_denial',evidence['probe_memory']['reason'] in ('MemoryError','worker exit'))
         if sys.platform=='linux':
             v=run({'mode':'probe_file'},file_limit=65536,output=4096);evidence['probe_file']=v;check('linux_file_limit',v['status']=='HOLD' and v['reason']=='EFBIG')
