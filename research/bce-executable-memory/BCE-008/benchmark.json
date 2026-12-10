@@ -1,0 +1,51 @@
+{
+  "cases_per_arm": 500,
+  "rounds": 5,
+  "python": "3.13.5",
+  "setup_excluded": true,
+  "arms": {
+    "native": {
+      "median_ms": 0.2384,
+      "all_ms": [
+        0.5604,
+        0.3082,
+        0.2384,
+        0.1915,
+        0.191
+      ],
+      "work": null,
+      "cache_hits": null,
+      "python_peak_alloc_bytes": 43664
+    },
+    "planner": {
+      "median_ms": 82.4141,
+      "all_ms": [
+        183.7134,
+        71.2045,
+        75.4796,
+        112.5475,
+        82.4141
+      ],
+      "work": 7000,
+      "cache_hits": 0,
+      "python_peak_alloc_bytes": 1838215
+    },
+    "macro": {
+      "median_ms": 81.5488,
+      "all_ms": [
+        85.8306,
+        81.5488,
+        76.0016,
+        80.2415,
+        87.635
+      ],
+      "work": 1000,
+      "cache_hits": 500,
+      "python_peak_alloc_bytes": 990337
+    }
+  },
+  "db_bytes": {
+    "planner": 28672,
+    "macro": 28672
+  }
+}
