@@ -1,0 +1,32 @@
+test_bad_receipt (__main__.Adapter.test_bad_receipt) ... ok
+test_group_and_logical_cap (__main__.Adapter.test_group_and_logical_cap) ... ok
+test_macro_gate (__main__.Adapter.test_macro_gate) ... ok
+test_no_replay (__main__.Adapter.test_no_replay) ... BCE022_R2_SESSION {"logical": 32, "ops": ["add_batch"], "receipt": {"reason": "wall timeout", "status": "HOLD"}}
+ok
+test_size_and_elapsed (__main__.Adapter.test_size_and_elapsed) ... ok
+test_no_private_payload (__main__.Transport.test_no_private_payload) ... ok
+test_partial_and_exit (__main__.Transport.test_partial_and_exit) ... ok
+test_stderr_cap (__main__.Transport.test_stderr_cap) ... ok
+test_timeout (__main__.Transport.test_timeout) ... FAIL
+test_valid (__main__.Transport.test_valid) ... ok
+
+======================================================================
+FAIL: test_timeout (__main__.Transport.test_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/bce022-r2/BCE-022-R2/test_r2.py", line 26, in test_timeout
+    r=self.call([{'mode':'sleep'}],wall=.3);self.assertEqual(r['status'],'HOLD');self.assertEqual(r['reason'],'wall timeout');self.assertNotIn('values',r);self.assertEqual([x['phase'] for x in r['diagnostic']],['handle_begin'])
+                                                                                                                                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['handle_begin']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'handle_begin'
+
+- []
++ ['handle_begin']
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.292s
+
+FAILED (failures=1)

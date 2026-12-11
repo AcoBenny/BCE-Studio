@@ -1,0 +1,69 @@
+{
+  "benchmark_arms": [
+    "single",
+    "grouped_r1",
+    "bulk_fixed",
+    "bulk_adaptive"
+  ],
+  "benchmark_occupancies": [
+    0,
+    256,
+    768,
+    992
+  ],
+  "cargo": null,
+  "ci_jobs": 0,
+  "generated": {
+    "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+    "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+    "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+    "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+    "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+    "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+    "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+    "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+    "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+    "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+    "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+    "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+    "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+    "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+  },
+  "historical_entries_byte_identical": 164,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "independent": "HOLD",
+  "local_test_methods": 11,
+  "native": "NOT_RUN",
+  "native_checks_prepared": 11,
+  "parent": "7c9ec8e21ba17398bf0b9556dd0bd30515b779ed",
+  "prior_package_sha256": "7dfd6a782f6696c5cae13c52c128ad401cd66bbbf2bb1c88b5ec2bed88a4de73",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "raw_sha256": {
+    "native_missing.log": "e4335462874d639f4e038b126795b4e3f0bd03f4618c2f6f69c054bdccba8d28",
+    "port_test.log": "bd85dd6e0841bf5bb7d2313edb0822f29535bf1a6a5edbef90dc11579d5abede",
+    "reference_run.json": "5986e3ccfd6abe54b864e4caefd7140e685786f60c9f67792c2967d48b983ede",
+    "reference_run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sqlite_micro.json": "6d9b2d27a1d028f0b9ae1abcb15171c469f26b3023c311e70fcdf9d531378624",
+    "test_attempt1.log": "b6074e5bb694194f61fcf57ee064c8f9dfcb6ad3592474203765fb1542051abf",
+    "test_r2.log": "cc1daf2ecea7833c2d913726b59bf8cd08289c0602182e59b7961b77ce6c854f"
+  },
+  "reference_base_unchanged": true,
+  "reference_capacity": 1024,
+  "reference_export_import": 1024,
+  "reference_median_ms": 5.488969501129759,
+  "reference_port_suites": 6,
+  "reference_publication_failure_isolated": true,
+  "reference_transfer_cases": 12,
+  "rustc": null,
+  "scope": "GUIDED/MIXED_HOST implementer reference and local SQLite mechanism only",
+  "sqlite_micro": {
+    "median_ms": {
+      "1": 1080.572017999657,
+      "32": 37.58970600028988
+    },
+    "same_rows": 1024,
+    "scope": "Local SQLite transaction microbenchmark only; no native Rust or Windows inference",
+    "speedup": 28.746487615288185
+  },
+  "windows": "HOLD"
+}
