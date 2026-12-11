@@ -47,8 +47,10 @@ def hardlinks(work):
         source.write_bytes(b"BCE host prerequisite")
         try:
             os.link(source, alias)
-        except PermissionError:
-            return False
+        except OSError as exc:
+            if getattr(exc, "winerror", None) in (1, 5, 50):
+                return False
+            raise
         return source.samefile(alias)
 
 
@@ -68,8 +70,9 @@ def configure_msvc(delivery, env):
     if not developer.is_file():
         return None
     script = delivery.work / "msvc-environment.cmd"
-    wanted = ("PATH", "INCLUDE", "LIB", "LIBPATH", "VCToolsInstallDir",
-              "WindowsSdkDir", "WindowsSDKVersion", "UniversalCRTSdkDir", "UCRTVersion")
+    wanted = ("PATH", "INCLUDE", "LIB", "LIBPATH", "VCToolsInstallDir", "VSINSTALLDIR",
+              "WindowsSdkDir", "WindowsSDKVersion", "UniversalCRTSdkDir", "UCRTVersion",
+              "VSCMD_ARG_TGT_ARCH", "VSCMD_ARG_HOST_ARCH")
     script.write_text(
         '@echo off\ncall "%BCE_VSDEV%" -no_logo -arch=x64 -host_arch=x64 >nul\n'
         'if errorlevel 1 exit /b 1\n' + "\n".join(f"set {name}" for name in wanted) + "\nexit /b 0\n",
@@ -133,6 +136,11 @@ def build(args, delivery, checks):
 
     dumpbin = configure_msvc(delivery, env)
     checks["msvc_x64_sdk"] = "PASS" if dumpbin else "HOLD"
+    if dumpbin:
+        versions = {"msvc_version": Path(env.get("VCTOOLSINSTALLDIR", "")).name,
+                    "windows_sdk": env["WINDOWSSDKVERSION"].strip("\\/")}
+        checks.update({name: version for name, version in versions.items()
+                       if re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,4}", version)})
     py("frozen-source", "BCE-013/restore_frozen.py")
     py("generated-r21", "-c", GENERATE)
     for fixture in FIXTURES:
@@ -149,7 +157,12 @@ def build(args, delivery, checks):
         py("defender-fixtures", "BCE-SDM-002/test_defender_trust.py")
     else:
         delivery.record("defender-fixtures", "HOLD")
-    py("defender-discovery", "BCE-SDM-002/test_defender_trust.py", "--discover-only")
+    discovery, _ = py("defender-discovery", "BCE-SDM-002/test_defender_trust.py", "--discover-only")
+    for line in discovery.read_text(encoding="utf-8").splitlines():
+        if line.startswith("BCE_SDM_AMSI_DISCOVERY "):
+            provider = json.loads(line.split(" ", 1)[1])
+            if provider["view"] == 64:
+                checks["defender_discovery_64"] = provider["status"]
 
     sysroot = locate_rust(args)
     checks["rust_1_100_1"] = "HOLD"
@@ -200,14 +213,16 @@ def build(args, delivery, checks):
         return "READY"
     if not dumpbin:
         raise Hold("MSVC x64 or the Windows SDK is unavailable")
-    env.update(RUSTFLAGS="-C target-feature=+crt-static", CARGO_NET_OFFLINE="true")
+    target_dir = delivery.work / "target"
+    env.update(RUSTFLAGS="-C target-feature=+crt-static", CARGO_NET_OFFLINE="true",
+               CARGO_TARGET_DIR=str(target_dir))
     log, _ = delivery.command("rust-static-crt", [rustc, "--print", "cfg", "--target", TARGET,
                               "-C", "target-feature=+crt-static"], env=env)
     if 'target_feature="crt-static"' not in log.read_text(encoding="utf-8").splitlines():
         raise RuntimeError("Static CRT feature was not observed")
     delivery.command("native-build", [cargo, "build", "--manifest-path", manifest, "--target", TARGET,
                      "--locked", "--offline", "--release"], cwd=research, env=env, timeout=900)
-    engine = manifest.parent / "target" / TARGET / "release" / "bce-native-runtime.exe"
+    engine = target_dir / TARGET / "release" / "bce-native-runtime.exe"
     pe_args = ["BCE-023-B/portability_gate.py", "--python-zip", python_zip, "--system32", system32]
     built_pe = delivery.work / "build-pe.json"
     py("engine-pe", *pe_args, "--engine", engine, "--out", built_pe)
@@ -234,25 +249,48 @@ def build(args, delivery, checks):
     py("packaged-pe", *pe_args, "--payload", payload, "--out", packaged_pe)
     if json.loads(packaged_pe.read_text(encoding="utf-8"))["engine"]["sha256"] != checks["engine_sha256"]:
         raise RuntimeError("Packaged engine differs from the inspected engine")
+    checksum = archive.with_suffix(".zip.sha256")
+    staged_sha = sha256(archive)
+    if checksum.read_text(encoding="ascii").split()[0] != staged_sha:
+        raise RuntimeError("ZIP digest differs from its manifest")
+    checks["staged_zip_sha256"] = staged_sha
+    clean = dict(env, PATH=os.pathsep.join((str(system32), env["SYSTEMROOT"])))
+    embedded = payload / "runtime/python.exe"
+    tests = [
+        ("installed-lifecycle", [sys.executable, "-B", research / "BCE-SDM-002/sdm_entry.py",
+                                 "qualify", "--payload", payload], research, clean, 600),
+        ("packaged-native-qa", [embedded, "-B", "-I", "-S", research / "BCE-023-B/packaged_qa.py",
+                                "--app", payload / "app"], payload, clean, 600),
+        ("packaged-manifest", [embedded, "-B", "-I", "-S", payload / "package.py", "verify"],
+         payload, clean, 180),
+    ]
+    if checks["hardlink"] == "PASS":
+        tests.append(("sdm-preflight", [sys.executable, "-B", research / "BCE-SDM-002/qualify_sdm.py",
+                     "--kit", kit, "--zip", archive], research, env, 900))
+    else:
+        delivery.record("sdm-preflight", "HOLD")
+        tests.append(("sdm-healthy", [power, "-NoLogo", "-NoProfile", "-NonInteractive", "-File", kit / "SDM.ps1",
+                     "-Mode", "Preflight", "-Hosted", "-Payload", payload,
+                     "-ManifestSha", sha256(payload / "manifest.json")], kit, env, 300))
+    logs = {}
+    failed = []
+    for name, command, folder, test_env, timeout in tests:
+        try:
+            logs[name], _ = delivery.command(name, command, cwd=folder, env=test_env, timeout=timeout)
+        except RuntimeError:
+            failed.append(name)
+    if failed:
+        raise RuntimeError("Qualification failed in: " + ", ".join(failed))
+    if sha256(archive) != staged_sha:
+        raise RuntimeError("ZIP changed during core qualification")
     if checks["hardlink"] != "PASS":
         raise Hold("Local kit staged privately. Mandatory Windows hardlink qualification is unavailable")
-    preflight_log, _ = py("sdm-preflight", "BCE-SDM-002/qualify_sdm.py",
-                          "--kit", kit, "--zip", archive, timeout=900)
-    clean = dict(env, PATH=os.pathsep.join((str(system32), env["SYSTEMROOT"])))
-    lifecycle_log, _ = py("installed-lifecycle", "BCE-SDM-002/sdm_entry.py", "qualify",
-                          "--payload", payload, env=clean, timeout=600)
-    embedded = payload / "runtime/python.exe"
-    delivery.command("packaged-native-qa", [embedded, "-B", "-I", "-S", research / "BCE-023-B/packaged_qa.py",
-                     "--app", payload / "app"], cwd=payload, env=clean, timeout=600)
-    delivery.command("packaged-manifest", [embedded, "-B", "-I", "-S", payload / "package.py", "verify"],
-                     cwd=payload, env=clean)
     _, code = py("defender-process-receipts", "BCE-SDM-002/test_defender_trust.py", "--native",
-                 preflight_log, lifecycle_log, allowed=(0, 2), timeout=300)
+                 logs["sdm-preflight"], logs["installed-lifecycle"], allowed=(0, 2), timeout=300)
     if code == 2:
         raise Hold("Core QA passed. Defender provenance was not observed in the required processes")
-    checksum = archive.with_suffix(".zip.sha256")
-    if checksum.read_text(encoding="ascii").split()[0] != sha256(archive):
-        raise RuntimeError("ZIP digest differs from its manifest")
+    if checksum.read_text(encoding="ascii").split()[0] != staged_sha or sha256(archive) != staged_sha:
+        raise RuntimeError("ZIP or sidecar changed during Defender qualification")
     delivery.verify_tracked()
     result = delivery.publish([archive, checksum, notices / "license_receipt.json", packaged_pe], 64 * 1024**2)
     print(f"Qualified personal-use kit: {result}", flush=True)

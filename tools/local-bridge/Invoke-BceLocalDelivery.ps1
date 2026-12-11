@@ -64,6 +64,20 @@ if (!$python -and $AllowInstall) {
 }
 if (!$python) { throw 'A local Python 3.12+ installation is required.' }
 
+if (!(Find-Application 'node.exe')) {
+    try {
+        $codexRuntime = Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*' -ErrorAction Stop |
+            Sort-Object Version -Descending | Select-Object -First 1
+        if ($codexRuntime) {
+            $nodeDirectory = Join-Path $codexRuntime.InstallLocation 'dependencies/node/bin'
+            if (Test-Path -LiteralPath (Join-Path $nodeDirectory 'node.exe') -PathType Leaf) {
+                $env:Path = "$nodeDirectory;$env:Path"
+            }
+        }
+    } catch {
+        Write-Verbose 'The installed Codex runtime could not be enumerated from this process.'
+    }
+}
 if (!(Find-Application 'node.exe') -and $AllowInstall) {
     Install-FreePackage 'OpenJS.NodeJS.LTS'
 }
