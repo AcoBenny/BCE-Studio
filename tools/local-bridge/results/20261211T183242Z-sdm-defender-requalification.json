@@ -1,0 +1,32 @@
+{
+  "checkpoint": "64d923f97e736f50085937f34ae554e79135cceb",
+  "zip_sha256": "388bb36f2bf2b0e6b84e4e5a71335e64f58d229830018bc8a0437bbfbee23eaa",
+  "status": "HOLD",
+  "delivery": "HOLD",
+  "checks": {
+    "exact_source_and_zip": "PASS",
+    "package_manifest": "PASS",
+    "hardlink": {
+      "status": "HOLD",
+      "winerror": 5
+    },
+    "windows_powershell_policy": "UNKNOWN",
+    "sdm_original": {
+      "exit": 1,
+      "result": "WINDOWS_POWERSHELL_POLICY"
+    },
+    "installed_lifecycle": "PASS",
+    "pwsh7_healthy": "PASS",
+    "pwsh7_missing_runtime": "PASS",
+    "pwsh7_wrong_zip_digest": "PASS",
+    "pwsh7_recovery": "PASS",
+    "recovery_preserved_original": true,
+    "pwsh7_extra_dll": "PASS",
+    "pwsh7_wrong_manifest": "PASS",
+    "defender": {
+      "exit": 2,
+      "process_coverage": "NOT_OBSERVED",
+      "unsigned_fixture_rejected": true
+    }
+  }
+}
