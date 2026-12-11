@@ -1,5 +1,5 @@
-# INERT SDM-004 + R2 TEMPLATE. Activate only with exact parent and separate owner CI approval. Public binary artifact requires explicit admission.
-name: BCE Studio 0.7 R2-SDM Defender-qualified Windows candidate
+# INERT SDM-006 + R2 TEMPLATE. Activate only with exact parent and separate owner CI approval. Public binary artifact requires explicit admission.
+name: BCE Studio 0.7 R2-SDM process-bound Defender qualification
 on:
   push:
     branches: [research/bce-sdm-002]
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.before == 'a0d3163e5e992b433f0936c118a5ee4fe2d2daea' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.before == '3071d5217f001233bd588392e72f87555381d3f7' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 15
     defaults:
@@ -72,7 +72,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B BCE-SDM-002/test_defender_trust.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B BCE-SDM-002/test_defender_trust.py --native
+          python -B BCE-SDM-002/test_defender_trust.py --discover-only
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B BCE-023-B/test_release_gate.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -161,7 +161,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $kit = Join-Path $env:RUNNER_TEMP 'bce023-extracted'
           $zip = Join-Path $env:RUNNER_TEMP 'bce023-delivery/BCE-Studio-0.7-Windows-x64.zip'
-          python -B BCE-SDM-002/qualify_sdm.py --kit $kit --zip $zip
+          python -B BCE-SDM-002/qualify_sdm.py --kit $kit --zip $zip | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP 'bce-sdm-process.log')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Qualify exact installed and distributed runtime
         timeout-minutes: 6
@@ -173,7 +173,7 @@ jobs:
           $python = Join-Path $payload 'runtime/python.exe'
           $app = Join-Path $payload 'app'
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-          & $hostPython -B BCE-SDM-002/sdm_entry.py qualify --payload $payload
+          & $hostPython -B BCE-SDM-002/sdm_entry.py qualify --payload $payload | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP 'bce-sdm-lifecycle.log')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $qa = (Resolve-Path BCE-023-B/packaged_qa.py).Path
           Push-Location -LiteralPath $payload
@@ -187,6 +187,17 @@ jobs:
           $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ((Get-Content "$zip.sha256").Split(' ')[0] -ne $sha) { throw 'Delivery changed during qualification' }
           if ((Get-ChildItem -LiteralPath $dist -File | Measure-Object Length -Sum).Sum -gt 64MB) { throw 'Artifact size cap' }
+          Write-Output "BCE_SDM_CORE_QUALIFICATION_PASS_SHA256 $sha"
+      - name: Qualify Defender evidence from actual packaged process receipts
+        timeout-minutes: 3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -B BCE-SDM-002/test_defender_trust.py --native (Join-Path $env:RUNNER_TEMP 'bce-sdm-process.log') (Join-Path $env:RUNNER_TEMP 'bce-sdm-lifecycle.log')
+          if ($LASTEXITCODE -eq 2) { throw 'BCE_SDM_COMPATIBILITY_HOLD: core qualification passed; Defender not observed in tested processes' }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $zip = Join-Path $env:RUNNER_TEMP 'bce023-delivery/BCE-Studio-0.7-Windows-x64.zip'
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content "$zip.sha256").Split(' ')[0] -ne $sha) { throw 'Delivery changed during qualification' }
           Write-Output "BCE023_DELIVERY_SHA256 $sha"
       - name: Retain candidate only with explicit public artifact admission
         if: success() && 'NO_PUBLIC_ARTIFACT' == 'OWNER_APPROVED_PUBLIC_CANDIDATE'
