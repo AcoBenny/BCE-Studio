@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-11",
+  "base": "c8e86d1f43358514d911753e6a90b72f7f214104",
+  "run": 48611653523,
+  "jobs": [
+    {
+      "id": 149385322686,
+      "name": "native (windows-2022, 10)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149385322993,
+      "name": "native (ubuntu-24.04, 14)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "raw_blobs": {
+    "linux": "bb7b947550175ed4327a71db94b8310dc65e0f27",
+    "windows": "a14aef4836c2b3278a0828772ab7ffb084426e22",
+    "receipt": "c4af146c9546dd5ee656602fbf8cdcce78ac219d"
+  },
+  "result": {
+    "native": {
+      "linux": {
+        "bridge": 127,
+        "compiler": 64,
+        "accounting_fixture_runs": 2,
+        "accounting_transitions": 0
+      },
+      "windows": {
+        "bridge": 127,
+        "compiler": 64,
+        "accounting_fixture_runs": 2,
+        "accounting_transitions": 0
+      }
+    },
+    "stats": {
+      "unlearned_bce": {
+        "attempted": 8,
+        "correct": 1,
+        "verified": 0,
+        "incorrect_verified": 0,
+        "tokens": 0,
+        "median_ms": 18.13355199999478
+      },
+      "learned_bce": {
+        "attempted": 8,
+        "correct": 8,
+        "verified": 7,
+        "incorrect_verified": 0,
+        "tokens": 0,
+        "median_ms": 17.158628000004228
+      },
+      "llm_full_context": {
+        "attempted": 8,
+        "correct": 5,
+        "verified": 0,
+        "incorrect_verified": 0,
+        "tokens": 835,
+        "median_ms": 2335.5441964999955
+      }
+    },
+    "learning_tokens": 481,
+    "learning_seconds": 14.760340086000015,
+    "learning_plus_query_tokens": 481,
+    "full_context_tokens": 835,
+    "verified_zero_query_model_calls": 7,
+    "scope": "recomputed historical logs; not new native/model run or independent qualification"
+  },
+  "negative_tests": [
+    {
+      "name": "deleted raw row",
+      "rejected": true,
+      "reason": "raw cardinality"
+    },
+    {
+      "name": "edited receipt gold",
+      "rejected": true,
+      "reason": "receipt differs from raw"
+    },
+    {
+      "name": "duplicate case raw+receipt",
+      "rejected": true,
+      "reason": "duplicate arm/case"
+    },
+    {
+      "name": "missing proof raw+receipt",
+      "rejected": true,
+      "reason": "missing learned proof"
+    },
+    {
+      "name": "native source marker removed",
+      "rejected": true,
+      "reason": "source count windows"
+    },
+    {
+      "name": "admission altered",
+      "rejected": true,
+      "reason": "receipt differs from raw"
+    }
+  ],
+  "limitations": [
+    "No new Windows or LLM execution. Root cause of initial Windows failure unconfirmed. R1 accounting transition not observed.",
+    "Eight cases, one domain, one fact and one rule; fixed synthetic source catalog and fixture authorization, not open learning.",
+    "Exact output scoring retained; expression 25*25/2 is mathematically equivalent but violates original format. No equal-quality general token savings claim.",
+    "Same assistant review, not independent. GUIDED/MIXED_HOST; no cost or promotion."
+  ]
+}
