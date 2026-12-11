@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "project": "BCE-Studio",
+  "checkpoint": "64d923f97e736f50085937f34ae554e79135cceb",
+  "run_id": "20261211T174258Z-fefde463",
+  "status": "HOLD",
+  "checks": {
+    "interactive_browser": "NOT_RUN",
+    "public_binary": "OUT_OF_SCOPE",
+    "windows_build": 26300,
+    "host_python": "3.14.0",
+    "hardlink": "HOLD",
+    "msvc_x64_sdk": "HOLD",
+    "rust_1_100_1": "PASS",
+    "locked_crates": 39
+  },
+  "steps": [
+    {
+      "step": "git-local-snapshot",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.53
+    },
+    {
+      "step": "git-local-init",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.35
+    },
+    {
+      "step": "git-local-import",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.6
+    },
+    {
+      "step": "git-local-eol",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.26
+    },
+    {
+      "step": "git-local-paths",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.27
+    },
+    {
+      "step": "git-checkout",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.5
+    },
+    {
+      "step": "git-source-identity",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.26
+    },
+    {
+      "step": "git-tracked-files",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.3
+    },
+    {
+      "step": "msvc-discovery",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "step": "frozen-source",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 29.99
+    },
+    {
+      "step": "generated-r21",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.33
+    },
+    {
+      "step": "test-portability-gate",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.08
+    },
+    {
+      "step": "test-runtime-probe",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.31
+    },
+    {
+      "step": "test-portability-entry",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.34
+    },
+    {
+      "step": "test-sdm-entry",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.43
+    },
+    {
+      "step": "test-release-gate",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.93
+    },
+    {
+      "step": "test-package",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.39
+    },
+    {
+      "step": "derived-portability",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.15
+    },
+    {
+      "step": "derived-sdm",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.18
+    },
+    {
+      "step": "theme",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.25
+    },
+    {
+      "step": "powershell-parser",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.93
+    },
+    {
+      "step": "defender-fixtures",
+      "status": "HOLD"
+    },
+    {
+      "step": "defender-discovery",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.38
+    },
+    {
+      "step": "rust-identity",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.15
+    },
+    {
+      "step": "embedded-python-pe",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.41
+    },
+    {
+      "step": "cargo-cache",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.58
+    },
+    {
+      "step": "license-receipt",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.02
+    }
+  ],
+  "artifacts": []
+}
