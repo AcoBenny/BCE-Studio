@@ -1,0 +1,179 @@
+# INERT R2 TEMPLATE. Replace the existing active workflow only after new owner budget approval and exact parent substitution.
+name: BCE-023 C-R2 Windows standalone candidate
+on:
+  push:
+    branches: [research/bce-013-candidate]
+    paths: ['.github/workflows/bce-023-windows-package.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce023-windows-package-once
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event.before == '__AUTHORIZED_PARENT__' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1-x86_64-pc-windows-msvc'
+      CARGO_NET_RETRY: '0'
+      CARGO_HTTP_TIMEOUT: '30'
+      CARGO_TERM_COLOR: never
+      PYTHON_ZIP_SHA: '52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964'
+      PYTHON_ZIP_URL: 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Select exact Rust toolchain and preflight installed notices
+        timeout-minutes: 3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $listed = rustup toolchain list
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $names = @($listed | ForEach-Object { ($_ -split '\s+')[0] })
+          if ($env:RUSTUP_TOOLCHAIN -notin $names) {
+            rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --no-self-update
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $sysroot = (rustc --print sysroot).Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "import sys,json,pathlib; sys.path.insert(0,'BCE-023-B'); import release_gate as R; p=pathlib.Path(sys.argv[1]); print('BCE023_R1_RUST '+json.dumps(R.rust_identity(p),sort_keys=True)); print('BCE023_R1_NOTICES '+json.dumps(R.rust_notices(p)[0],sort_keys=True))" "$sysroot"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify frozen sources and packaging fixtures
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -B BCE-013/restore_frozen.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "import sys,json,pathlib; sys.path.insert(0,'BCE-022-R2.1'); import prepare_r21; actual=prepare_r21.build(); expected=json.loads(pathlib.Path('BCE-022-R2.1/generated.json').read_text()); print('BCE023_GENERATED '+json.dumps(actual,sort_keys=True)); sys.exit(0 if actual==expected else 1)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/test_portability_gate.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/test_runtime_probe.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/test_portability_entry.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/portability_entry.py check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/test_release_gate.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023/test_package.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node BCE-023/test_theme.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -VV
+          rustc -Vv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $cargoHome = Join-Path $env:RUNNER_TEMP 'bce023-cargo'
+          if (Test-Path $cargoHome) { throw 'Cargo staging path exists' }
+          "CARGO_HOME=$cargoHome" >> $env:GITHUB_ENV
+      - name: Verify official runtime and exact dependency notices
+        timeout-minutes: 3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $inputs = Join-Path $env:RUNNER_TEMP 'bce023-inputs'
+          New-Item -ItemType Directory $inputs | Out-Null
+          Invoke-WebRequest -Uri $env:PYTHON_ZIP_URL -OutFile (Join-Path $inputs 'python.zip') -TimeoutSec 60
+          if ((Get-FileHash (Join-Path $inputs 'python.zip') -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:PYTHON_ZIP_SHA) { throw 'Official Python digest mismatch' }
+          python -B BCE-023-B/portability_gate.py --python-zip (Join-Path $inputs 'python.zip') --system32 (Join-Path $env:SystemRoot 'System32')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo fetch --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sysroot = (rustc --print sysroot).Trim()
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-023-B/release_gate.py --lock BCE-022-R2/native/BCE-011-D/Cargo.lock --cache (Join-Path $env:CARGO_HOME 'registry/cache') --sysroot $sysroot --python-zip (Join-Path $inputs 'python.zip') --out (Join-Path $inputs 'notices')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Locked offline native build and dependency inspection
+        timeout-minutes: 4
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Test-Path Env:CARGO_ENCODED_RUSTFLAGS) { throw 'Unexpected encoded Rust flags' }
+          $env:RUSTFLAGS = '-C target-feature=+crt-static'
+          $cfg = rustc --print cfg --target x86_64-pc-windows-msvc -C target-feature=+crt-static
+          if ($LASTEXITCODE -ne 0 -or 'target_feature="crt-static"' -notin $cfg) { throw 'Static CRT feature unavailable' }
+          Write-Output 'BCE023_R2_CRT_STATIC requested and compiler cfg observed; final PE required'
+          cargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --target x86_64-pc-windows-msvc --locked --offline --release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $engine = (Resolve-Path BCE-022-R2/native/BCE-011-D/target/x86_64-pc-windows-msvc/release/bce-native-runtime.exe).Path
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vs) { throw 'VS toolchain path unavailable' }
+          $dumpbin = Get-ChildItem (Join-Path $vs 'VC/Tools/MSVC/*/bin/Hostx64/x64/dumpbin.exe') | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $dumpbin) { throw 'Dependency inspection unavailable' }
+          $deps = & $dumpbin.FullName /DEPENDENTS $engine
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $deps | Write-Output
+          $inputs = Join-Path $env:RUNNER_TEMP 'bce023-inputs'
+          $pe = Join-Path $inputs 'pe-build.json'
+          python -B BCE-023-B/portability_gate.py --python-zip (Join-Path $inputs 'python.zip') --system32 (Join-Path $env:SystemRoot 'System32') --engine $engine --out $pe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $receipt = Get-Content -LiteralPath $pe -Raw | ConvertFrom-Json
+          $dlls = @($deps | ForEach-Object { if ($_ -match '^\s+([A-Za-z0-9_.-]+\.dll)\s*$') { $Matches[1].ToLowerInvariant() } } | Sort-Object -Unique)
+          $expected = @(@($receipt.engine.imports) + @($receipt.engine.delay) | Sort-Object -Unique)
+          if ($dlls.Count -eq 0 -or $expected.Count -eq 0 -or (Compare-Object -ReferenceObject $expected -DifferenceObject $dlls)) { throw 'PE and dumpbin dependency disagreement' }
+          Get-FileHash $engine -Algorithm SHA256
+      - name: Assemble verified offline ZIP
+        timeout-minutes: 1
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $inputs = Join-Path $env:RUNNER_TEMP 'bce023-inputs'
+          $dist = Join-Path $env:RUNNER_TEMP 'bce023-delivery'
+          New-Item -ItemType Directory $dist | Out-Null
+          $engine = (Resolve-Path BCE-022-R2/native/BCE-011-D/target/x86_64-pc-windows-msvc/release/bce-native-runtime.exe).Path
+          $notices = Join-Path $inputs 'notices/THIRD_PARTY_NOTICES.txt'
+          $zip = Join-Path $dist 'BCE-Studio-0.7-Windows-x64.zip'
+          python -B BCE-023-B/portability_entry.py build --python-zip (Join-Path $inputs 'python.zip') --python-sha256 $env:PYTHON_ZIP_SHA --engine $engine --engine-sha256 ((Get-FileHash $engine -Algorithm SHA256).Hash.ToLowerInvariant()) --notices $notices --notices-sha256 ((Get-FileHash $notices -Algorithm SHA256).Hash.ToLowerInvariant()) --out $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $inputs 'notices/license_receipt.json') $dist
+          if ((Get-Item $zip).Length -gt 60MB) { throw 'Delivery size exceeds budget' }
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'bce023-extracted')
+          $payload = Join-Path $env:RUNNER_TEMP 'bce023-extracted/payload'
+          $pe = Join-Path $dist 'portability_receipt.json'
+          python -B BCE-023-B/portability_gate.py --python-zip (Join-Path $inputs 'python.zip') --system32 (Join-Path $env:SystemRoot 'System32') --payload $payload --out $pe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $built = Get-Content -LiteralPath (Join-Path $inputs 'pe-build.json') -Raw | ConvertFrom-Json
+          $packed = Get-Content -LiteralPath $pe -Raw | ConvertFrom-Json
+          if ($built.engine.sha256 -ne $packed.engine.sha256) { throw 'Packaged engine differs from inspected build' }
+      - name: Qualify exact installed and distributed runtime
+        timeout-minutes: 6
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hostPython = (Get-Command python).Source
+          $payload = Join-Path $env:RUNNER_TEMP 'bce023-extracted/payload'
+          $dist = Join-Path $env:RUNNER_TEMP 'bce023-delivery'
+          $python = Join-Path $payload 'runtime/python.exe'
+          $app = Join-Path $payload 'app'
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          & $hostPython -B BCE-023-B/portability_entry.py qualify --payload $payload
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $qa = (Resolve-Path BCE-023-B/packaged_qa.py).Path
+          Push-Location -LiteralPath $payload
+          try {
+            & $python -B -I -S $qa --app $app
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & $python -B -I -S (Join-Path $payload 'package.py') verify
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+          $zip = Join-Path $dist 'BCE-Studio-0.7-Windows-x64.zip'
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content "$zip.sha256").Split(' ')[0] -ne $sha) { throw 'Delivery changed during qualification' }
+          if ((Get-ChildItem -LiteralPath $dist -File | Measure-Object Length -Sum).Sum -gt 64MB) { throw 'Artifact size cap' }
+          Write-Output "BCE023_DELIVERY_SHA256 $sha"
+      - name: Retain only successfully qualified private candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BCE-Studio-0.7-Windows-x64-candidate
+          path: ${{ runner.temp }}/bce023-delivery/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
