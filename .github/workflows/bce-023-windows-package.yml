@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.before == '3071d5217f001233bd588392e72f87555381d3f7' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.before == '7bc88c9b90b87860c1e82fb3656e5f604290c220' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 15
     defaults:
