@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "base": "60c1fa81011fcb8063f46d8e9bfa182a04e77008",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "archive_sha256": "ed3368cca6fe3c8fcde2f884ac8c13163c2341f519867b9b714586d835de7720",
+  "manifest_entries_verified": 119,
+  "tested_code_git_blob": "b2e32e0a38909214cfdc8fa19dd3183739023fdf",
+  "tested_code_sha256": "bfa1b88aa9b8a2644b98c61113e311fc6dfb3a7af36cc1fa69a85a52e125ba16",
+  "raw_local_json_sha256": "bb5514a0f4dcbfaa80a1f2f4d70603eda1e42081bee507c54cb23d037acd7cc8",
+  "raw_local_json_bytes": 56066,
+  "local_receipt_git_blob": "3531021cd7a5244a52a1173a4f8ff23675f0c651",
+  "engine": "frozen Python oracle",
+  "model": "synthetic fixture proposals; real Qwen NOT_RUN",
+  "rows": 144,
+  "arms": {
+    "unlearned": {
+      "attempted": 48,
+      "correct": 12,
+      "verified": 0,
+      "incorrect_verified": 0,
+      "median_ms": 1.436208499995928
+    },
+    "power_only": {
+      "attempted": 48,
+      "correct": 24,
+      "verified": 6,
+      "incorrect_verified": 0,
+      "median_ms": 1.671422499995856
+    },
+    "learned": {
+      "attempted": 48,
+      "correct": 48,
+      "verified": 30,
+      "incorrect_verified": 0,
+      "median_ms": 2.1852640000048495
+    }
+  },
+  "admissions": 4,
+  "distinct_rules": 3,
+  "admission_checks": 28,
+  "composed_proofs": 12,
+  "query_model_calls": 0,
+  "negative_controls": {
+    "grant_replay": 4,
+    "wrong_semantics": 2,
+    "invalid_resistance": 6
+  },
+  "frozen_compiler_regression": 64,
+  "rule_ids": {
+    "power": "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+    "current": "6219680a225e9b17eb63f95e0dec83b3ed5ab6430acf38475c5ad730c30439b9",
+    "voltage": "844c648439ff8b6063fe934a44ea47d01ffc77a759b6904db749fb9c9593cae9"
+  },
+  "first_failure": "genesis.Hold: domain guard: R; test accidentally used nonpositive resistance for voltage source; corrected order only, no guard relaxation",
+  "native": "NOT_RUN",
+  "independent": "HOLD",
+  "windows": "NOT_RUN",
+  "budget_remaining_estimate": 8.628
+}
