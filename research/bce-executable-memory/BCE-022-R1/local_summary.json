@@ -1,0 +1,51 @@
+{
+  "adapter_mock_suites": 4,
+  "ci_jobs": 0,
+  "frozen_pins": 29,
+  "generated_git_blobs": {
+    "cognition_r1.py": "87904a0caf3fd85953c96d7591685ba160d8489b",
+    "imagination_r1.py": "f70e509869d2c09dca93220e4e2b356d35e7c3d3",
+    "plasticity_r1.py": "82cdf62fbe11ebae5de5fb11a56fe469ca8c892a",
+    "qualify_r1.py": "415cdac8ca7aa456d1340c13c7652ee28c5b757b",
+    "test_port_r1.py": "c4f9c214c1cbb8058143f6e9f3e04b0ee340cbaf"
+  },
+  "historical_package_entries": 140,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "independent": "HOLD",
+  "linux_native_r1": "NOT_RUN",
+  "native_benchmark": "NOT_RUN",
+  "parent": "fb7138fce044f38deedefb23f1afa3aa4b50b17c",
+  "planned_native_worker_sessions_per_benchmark_trial": {
+    "grouped": 3,
+    "single": 45
+  },
+  "port_suites": 6,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "raw_sha256": {
+    "adapter_attempt1.log": "5f08a5d53711489d2360e0a87b077eaf382b45e0298595de291821beb33a8e81",
+    "adapter_test.log": "13f7f5b90c7842af49b5882a97f471ef8e195ffb878bfb2e1564e4e494dbefcd",
+    "port_test.log": "3c6787d1757ac7a110d0b4d1ffdb36c843ebcc46180d1cd91cec5cf8cc0b6c05",
+    "red.log": "b74888d158e23756af245fb9141b474bfbd4376041389b0d63212d1f29d81a25",
+    "reference_run.json": "8d0d7febbf2299e4788b9d9b90c7d11ee5e280873fbf57344e601c9ccbe9601c",
+    "reference_run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.log": "23d871552e841b658f715b21e0061e85c4f1193c52a6bf9c5729375f5094f60e",
+    "test_attempt1.log": "168986dc39b101f9cd51ca5f3da8adc7466bff48a9a060171077e053949964b4"
+  },
+  "reference_base_unchanged": true,
+  "reference_capacity": 1024,
+  "reference_imported": 1024,
+  "reference_lifecycle_ms": 8897.253889999774,
+  "reference_median_ms": 5.9807239995279815,
+  "reference_publication_failure_isolated": true,
+  "reference_scenarios": [
+    "OK",
+    "UNKNOWN",
+    "CONFLICT",
+    "HOLD"
+  ],
+  "reference_transfer_cases": 12,
+  "same_pid_frames": 32,
+  "scope": "GUIDED/MIXED_HOST; implementer local reference and actual subprocess fixture; synthetic accounting and adapter observations; native R1 NOT_RUN",
+  "transport_suites": 6,
+  "windows_native": "NOT_RUN"
+}

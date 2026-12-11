@@ -1,0 +1,23 @@
+test_caps (__main__.SessionTests.test_caps) ... ok
+test_no_partial_results (__main__.SessionTests.test_no_partial_results) ... ok
+test_pack (__main__.SessionTests.test_pack) ... ok
+test_settle (__main__.SessionTests.test_settle) ... ok
+test_timeout (__main__.SessionTests.test_timeout) ... ok
+test_valid (__main__.SessionTests.test_valid) ... FAIL
+
+======================================================================
+FAIL: test_valid (__main__.SessionTests.test_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/bce022-r1/BCE-022-R1/test_session.py", line 22, in test_valid
+    r=self.call([{'n':i} for i in range(32)]);self.assertEqual(r['status'],'OK',r);self.assertEqual([x['n'] for x in r['values']],list(range(32)))
+                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'HOLD' != 'OK'
+- HOLD
++ OK
+ : {'status': 'HOLD', 'reason': 'worker exit', 'returncode': -9, 'limits': {'as_bytes': 268435456, 'cpu_s': 5, 'file_bytes': 8388608, 'platform': 'linux', 'enforcement': 'rlimit bootstrap before exec'}, 'elapsed_ms': 4809.439566999572, 'frames': 32, 'accounting_samples': []}
+
+----------------------------------------------------------------------
+Ran 6 tests in 33.609s
+
+FAILED (failures=1)

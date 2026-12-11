@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/bce022-r1/BCE-022-R1/test_adapter.py", line 6, in <module>
+    from adapter_r1 import NativeRuntime,S,Hold
+  File "/mnt/data/bce022-r1/BCE-022-R1/adapter_r1.py", line 7, in <module>
+    from native_adapter import NativeRuntime as Original, S, B, Hold
+  File "/mnt/data/bce022-r1/BCE-022/native_adapter.py", line 7, in <module>
+    import studio as S
+ModuleNotFoundError: No module named 'studio'
