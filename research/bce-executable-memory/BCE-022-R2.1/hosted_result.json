@@ -1,0 +1,2843 @@
+{
+  "scope": "Implementer log readback; GUIDED/MIXED_HOST, not independent review. Exact reported source identities and within-run binary hashes compared, ordered controls, crash exit codes/phase markers, clean SQLite backup receipts, expected cell/sequence counts and terminal job outcomes verified. Snapshot equality and source byte isolation are assertions executed by native test harness, not independently reconstructed from DB files. No binary downloaded or hashed independently.",
+  "run_id": 48762228760,
+  "source_commit": "2b01d127457403e91efc26e7ad9cb15be65d3280",
+  "preflight": "a1be6012be1c6d315c557c1dcf6ebe7fe18e84a4",
+  "jobs": [
+    {
+      "id": 149904801442,
+      "name": "native (windows-2022)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48762228760,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify frozen and derived identities",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Corrected adapter fixture tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Bounded SQLite recovery fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Locked unchanged R2 native build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Eleven native controls and both crash phases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 149904802101,
+      "name": "native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48762228760,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify frozen and derived identities",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Corrected adapter fixture tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Bounded SQLite recovery fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Locked unchanged R2 native build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Eleven native controls and both crash phases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ],
+  "results": {
+    "Windows": {
+      "job_id": 149904801442,
+      "host": {
+        "exe_sha256": "2f553ac2f5103192570496ee9236ccc6deb74ff787ab1f9ab47596a71ec05358",
+        "host": "Windows-2022Server-10.0.20348-SP0",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+      },
+      "generated": {
+        "derived": {
+          "native_checks_r21.py": "78be989f5f05862ac7f128452a6731a40fb3b002",
+          "test_adapter_r21.py": "c0c18a5ff784a241224b6d875ecbfdac54ddff8b"
+        },
+        "frozen_r2": {
+          "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+          "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+          "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+          "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+          "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+          "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+          "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+          "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+          "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+          "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+          "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+          "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+          "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+          "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+        }
+      },
+      "checks": [
+        {
+          "name": "invalid_tail",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 44,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "raw_macro",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 16.000000000019554,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 16.000000000019554,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 16.000000000019554,
+              "stdout_bytes": 60,
+              "stdout_done_ms": 16.000000000019554,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.015625,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "empty",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 41,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "count_cap",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 41,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "read_only",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 47,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "fixture_authority",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 48,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "revoked_tail",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_bytes": 61,
+              "stdout_done_ms": 0,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "sql_abort",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 376,
+            "elapsed_ms": 14.999999999986358,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 14.999999999986358,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 14.999999999986358,
+              "stdout_bytes": 37,
+              "stdout_done_ms": 14.999999999986358,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.015625,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "normal_duplicate",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_rows_written"
+              },
+              {
+                "arrival_ms": 14.999999999986358,
+                "phase": "bulk_commit_begin"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "bulk_commit_end"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "bulk_refresh_begin"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "bulk_refresh_end"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 62.00000000001182,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 529,
+            "elapsed_ms": 62.00000000001182,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 62.00000000001182,
+              "spawn_done_ms": 14.999999999986358,
+              "stderr_eof_ms": 62.00000000001182,
+              "stdout_bytes": 449,
+              "stdout_done_ms": 62.00000000001182,
+              "stdout_frames": 1,
+              "write_begin_ms": 14.999999999986358,
+              "write_done_ms": 14.999999999986358
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "returncode": 0,
+            "status": "OK"
+          }
+        },
+        {
+          "name": "precommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_rows_written"
+              }
+            ],
+            "diagnostic_bytes": 271,
+            "elapsed_ms": 0,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 0,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 0,
+              "stdout_done_ms": 0,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "worker exit",
+            "returncode": 17,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "postcommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [
+              {
+                "arrival_ms": 0,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_rows_written"
+              },
+              {
+                "arrival_ms": 0,
+                "phase": "bulk_commit_begin"
+              },
+              {
+                "arrival_ms": 31.00000000000591,
+                "phase": "bulk_commit_end"
+              }
+            ],
+            "diagnostic_bytes": 331,
+            "elapsed_ms": 31.00000000000591,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 31.00000000000591,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 31.00000000000591,
+              "stdout_done_ms": 31.00000000000591,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "worker exit",
+            "returncode": 23,
+            "status": "HOLD"
+          }
+        }
+      ],
+      "recovery": [
+        {
+          "phase": "precommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 62.99999999998818,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 62.99999999998818,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 62.99999999998818,
+              "stdout_bytes": 201,
+              "stdout_done_ms": 62.99999999998818,
+              "stdout_frames": 1,
+              "write_begin_ms": 0,
+              "write_done_ms": 0
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.015625,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.015625,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {
+                  "-journal": 12824
+                },
+                "after_target": {},
+                "before": {
+                  "-journal": 12824
+                },
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.49.1",
+                "target_bytes": 36864
+              }
+            ]
+          }
+        },
+        {
+          "phase": "postcommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.03125,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.03125
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.03125,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.03125
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 93.99999999999409,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 93.99999999999409,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 78.00000000003138,
+              "stdout_bytes": 167,
+              "stdout_done_ms": 78.00000000003138,
+              "stdout_frames": 1,
+              "write_begin_ms": 16.000000000019554,
+              "write_done_ms": 16.000000000019554
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.03125,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.03125,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {},
+                "after_target": {},
+                "before": {},
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.49.1",
+                "target_bytes": 36864
+              }
+            ]
+          }
+        }
+      ],
+      "crash": [
+        {
+          "cells": 8,
+          "phase": "precommit",
+          "sequence": 8
+        },
+        {
+          "cells": 12,
+          "phase": "postcommit",
+          "sequence": 12
+        }
+      ],
+      "final": {
+        "count": 11,
+        "exe_sha256": "2f553ac2f5103192570496ee9236ccc6deb74ff787ab1f9ab47596a71ec05358",
+        "status": "PASS_IN_SCOPE",
+        "tests": [
+          "invalid_tail",
+          "raw_macro",
+          "empty",
+          "count_cap",
+          "read_only",
+          "fixture_authority",
+          "revoked_tail",
+          "sql_abort",
+          "normal_duplicate",
+          "precommit",
+          "postcommit"
+        ]
+      },
+      "local": [
+        {
+          "phase": "precommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.046875,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.046875,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.015625
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 78.00000000000296,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 78.00000000000296,
+              "spawn_done_ms": 0,
+              "stderr_eof_ms": 78.00000000000296,
+              "stdout_bytes": 198,
+              "stdout_done_ms": 78.00000000000296,
+              "stdout_frames": 1,
+              "write_begin_ms": 31.00000000000591,
+              "write_done_ms": 31.00000000000591
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.046875,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.015625,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {
+                  "-journal": 4616
+                },
+                "after_target": {},
+                "before": {
+                  "-journal": 4616
+                },
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.49.1",
+                "target_bytes": 8192
+              }
+            ]
+          }
+        },
+        {
+          "phase": "postcommit",
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.03125
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.03125
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 78.00000000000296,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 78.00000000000296,
+              "spawn_done_ms": 16.000000000019554,
+              "stderr_eof_ms": 78.00000000000296,
+              "stdout_bytes": 166,
+              "stdout_done_ms": 78.00000000000296,
+              "stdout_frames": 1,
+              "write_begin_ms": 16.000000000019554,
+              "write_done_ms": 16.000000000019554
+            },
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.015625,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.03125,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {},
+                "after_target": {},
+                "before": {},
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.49.1",
+                "target_bytes": 8192
+              }
+            ]
+          }
+        }
+      ],
+      "verified": {
+        "source_match": true,
+        "prior_source_match": true,
+        "binary_within_run": true,
+        "binary_matches_r2": false,
+        "all_controls": true,
+        "negative_receipts": true,
+        "positive_receipt": true,
+        "crash_exit_codes": true,
+        "crash_phase_markers": true,
+        "exact_crash_counts": true,
+        "clean_recovery": true,
+        "local_crash_receipts": true,
+        "fixture_tests": true,
+        "job_success": true
+      },
+      "prior_binary_sha256": "3e7bb1b926c6086234e28c2858136ec29fa934f6981a74f328fc57c3c10ccb85",
+      "prior_parity": "PASS",
+      "prior_capacity": 1024,
+      "prior_benchmark_rows": 32
+    },
+    "Linux": {
+      "job_id": 149904802101,
+      "host": {
+        "exe_sha256": "75960c9cd6a8ebc7602c568c6591548ce60fe01ad2b17f9098c6fe4cb2c19669",
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "generated": {
+        "derived": {
+          "native_checks_r21.py": "78be989f5f05862ac7f128452a6731a40fb3b002",
+          "test_adapter_r21.py": "c0c18a5ff784a241224b6d875ecbfdac54ddff8b"
+        },
+        "frozen_r2": {
+          "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+          "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+          "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+          "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+          "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+          "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+          "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+          "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+          "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+          "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+          "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+          "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+          "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+          "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+        }
+      },
+      "checks": [
+        {
+          "name": "invalid_tail",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 16.133752000001778,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.6747909999998,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.682705999997438,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.685401000003708,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.68721400000095,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.7408340000037,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.832385000000727,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.83828599999515,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.882488000007356,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.885263000006034,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.887007000008225,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.88871000000347,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 26.687281000008056,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.654080000000135,
+              "spawn_done_ms": 0.5505480000067564,
+              "stderr_eof_ms": 17.091639000000214,
+              "stdout_bytes": 44,
+              "stdout_done_ms": 17.130348999998546,
+              "stdout_frames": 1,
+              "write_begin_ms": 1.370176999998307,
+              "write_done_ms": 1.4644029999999475
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "raw_macro",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.620373000004406,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.18424500000515,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.18731099999593,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.189405000005763,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.19111800000894,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.237234000001877,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.329706000007604,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.335878000006687,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.371293999995373,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.373548000004234,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.379839999999035,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.382043999996654,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 25.99949800000445,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 25.9639610000022,
+              "spawn_done_ms": 0.48129799999685474,
+              "stderr_eof_ms": 16.608005999998454,
+              "stdout_bytes": 60,
+              "stdout_done_ms": 16.665805000002365,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.6979919999992035,
+              "write_done_ms": 0.7090929999975515
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "empty",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.637053999995487,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.195496000008802,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.199494000005643,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.220282000006137,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.22264700000642,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.263301999998703,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.269954999998504,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.309738000003904,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.31238299999893,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.318483999995692,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.321059000006244,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 26.05249700000911,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.013895000005505,
+              "spawn_done_ms": 0.5134379999987004,
+              "stderr_eof_ms": 16.53079999999818,
+              "stdout_bytes": 41,
+              "stdout_done_ms": 16.57561400000418,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.7503100000008089,
+              "write_done_ms": 0.7617109999955574
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "count_cap",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 16.506255999999553,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 17.05996900000173,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 17.068405000003395,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 17.070900000007327,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 17.07301300000097,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 17.165005000009614,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 17.172037999998224,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 17.391326000009144,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 17.39466200000095,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 17.3972770000006,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 17.40333800000826,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 26.107007999996767,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.06063199999653,
+              "spawn_done_ms": 0.5639820000027385,
+              "stderr_eof_ms": 17.47795699999699,
+              "stdout_bytes": 41,
+              "stdout_done_ms": 17.51281399999982,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.7771200000092904,
+              "write_done_ms": 0.7900540000065348
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "read_only",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 18.329927999999995,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 18.8519929999984,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 18.861110000003123,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 18.863414000009016,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 18.865387000005285,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 18.871289000003344,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 18.873192000000927,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 18.914679000005208,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 18.917074000000866,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 18.923396000005255,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 18.925640000006183,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 26.17059700000368,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.114663000001315,
+              "spawn_done_ms": 0.6225510000064105,
+              "stderr_eof_ms": 19.132034999998382,
+              "stdout_bytes": 47,
+              "stdout_done_ms": 19.187115999997673,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.855907000001821,
+              "write_done_ms": 0.8678789999976289
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "fixture_authority",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.723175000005085,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.543796999997085,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.546953000002418,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.54889600000331,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.550829999999905,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.55297400000677,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.554948000006675,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.556680999997297,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.558423999995853,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.560709000003726,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.562681999999995,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 254,
+            "elapsed_ms": 26.056854000003682,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.024954999996908,
+              "spawn_done_ms": 0.527364000006969,
+              "stderr_eof_ms": 16.567000000009102,
+              "stdout_bytes": 48,
+              "stdout_done_ms": 16.498921999996696,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.7619210000058274,
+              "write_done_ms": 0.7743740000023536
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "revoked_tail",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.689322000000061,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.210834999995427,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.21832899999731,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.22040299999128,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.22225599999183,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.279482999991046,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.373008000002187,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.37571300000218,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.408142999992492,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.410597999993115,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.416868999996836,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.418942999990804,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 287,
+            "elapsed_ms": 25.94405399999289,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 25.91561100000206,
+              "spawn_done_ms": 0.4459119999893346,
+              "stderr_eof_ms": 16.612022999993314,
+              "stdout_bytes": 61,
+              "stdout_done_ms": 16.665821999993113,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.6325199999963615,
+              "write_done_ms": 0.6436110000009876
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "sql_abort",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.721153000001209,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.286468000004106,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.29409200000964,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.296535999998696,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.29859000000522,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.352800999996475,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.433973000005153,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 16.436588000004804,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 16.46465999999691,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 16.72936399999969,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 16.732640000000742,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 16.743540999996753,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 16.75497200000109,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.795647999998664,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.798303000001624,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 376,
+            "elapsed_ms": 26.066264000007777,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.00881700000457,
+              "spawn_done_ms": 0.538465000005317,
+              "stderr_eof_ms": 16.996282000008023,
+              "stdout_bytes": 37,
+              "stdout_done_ms": 17.048017000007576,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.7496790000089959,
+              "write_done_ms": 0.7622020000042085
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "native rejection",
+            "returncode": 0,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "normal_duplicate",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.400172999989081,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 15.894054000000324,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 15.902078999999958,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 15.904542999990667,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 15.906677999993235,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 15.962942999991014,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.055724999986865,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 16.05855099998621,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 16.083787999988886,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 16.263552999987496,
+                "phase": "bulk_rows_written"
+              },
+              {
+                "arrival_ms": 16.266678999997453,
+                "phase": "bulk_commit_begin"
+              },
+              {
+                "arrival_ms": 17.418427999999153,
+                "phase": "bulk_commit_end"
+              },
+              {
+                "arrival_ms": 17.427183999998874,
+                "phase": "bulk_refresh_begin"
+              },
+              {
+                "arrival_ms": 17.554320999991546,
+                "phase": "bulk_refresh_end"
+              },
+              {
+                "arrival_ms": 17.561254000000304,
+                "phase": "handle_end"
+              },
+              {
+                "arrival_ms": 17.563247999987652,
+                "phase": "flush_begin"
+              },
+              {
+                "arrival_ms": 17.863167999990992,
+                "phase": "flush_end"
+              },
+              {
+                "arrival_ms": 17.866142999992007,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 17.868166999988944,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 17.870200999993813,
+                "phase": "exit"
+              }
+            ],
+            "diagnostic_bytes": 529,
+            "elapsed_ms": 26.097009999986653,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.057184999999095,
+              "spawn_done_ms": 0.4969469999878129,
+              "stderr_eof_ms": 17.874769999991713,
+              "stdout_bytes": 449,
+              "stdout_done_ms": 17.815507999998204,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.701919999997358,
+              "write_done_ms": 0.8177859999989323
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "returncode": 0,
+            "status": "OK"
+          }
+        },
+        {
+          "name": "precommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.801871999997275,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.37461100000337,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.38213500000063,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.384639999998285,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.38686399999756,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.441595999992842,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.522906999995257,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 16.525631999996904,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 16.55362500000024,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 16.737407999997345,
+                "phase": "bulk_rows_written"
+              }
+            ],
+            "diagnostic_bytes": 271,
+            "elapsed_ms": 26.034202999994704,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.00122100000135,
+              "spawn_done_ms": 0.5005849999974998,
+              "stderr_eof_ms": 16.953821999990737,
+              "stdout_done_ms": 16.91033999999547,
+              "write_begin_ms": 0.7370659999992313,
+              "write_done_ms": 0.7483170000028849
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "worker exit",
+            "returncode": 17,
+            "status": "HOLD"
+          }
+        },
+        {
+          "name": "postcommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [
+              {
+                "arrival_ms": 15.751948999991328,
+                "phase": "open_begin"
+              },
+              {
+                "arrival_ms": 16.29391999999541,
+                "phase": "open_end"
+              },
+              {
+                "arrival_ms": 16.30229599999211,
+                "phase": "read_begin"
+              },
+              {
+                "arrival_ms": 16.304609999991726,
+                "phase": "read_end"
+              },
+              {
+                "arrival_ms": 16.306483999997567,
+                "phase": "handle_begin"
+              },
+              {
+                "arrival_ms": 16.358530999994514,
+                "phase": "bulk_validate_begin"
+              },
+              {
+                "arrival_ms": 16.45364799999527,
+                "phase": "bulk_validate_end"
+              },
+              {
+                "arrival_ms": 16.4572049999947,
+                "phase": "bulk_begin_wait"
+              },
+              {
+                "arrival_ms": 16.4635670000024,
+                "phase": "bulk_begin_done"
+              },
+              {
+                "arrival_ms": 16.62572899999759,
+                "phase": "bulk_rows_written"
+              },
+              {
+                "arrival_ms": 16.628705000002242,
+                "phase": "bulk_commit_begin"
+              },
+              {
+                "arrival_ms": 17.923620999994228,
+                "phase": "bulk_commit_end"
+              }
+            ],
+            "diagnostic_bytes": 331,
+            "elapsed_ms": 26.262678999998457,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 26.232582999995202,
+              "spawn_done_ms": 0.7388490000010961,
+              "stderr_eof_ms": 18.176893000003247,
+              "stdout_done_ms": 18.136767999990866,
+              "write_begin_ms": 0.971301999996399,
+              "write_done_ms": 0.9822729999910962
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "reason": "worker exit",
+            "returncode": 23,
+            "status": "HOLD"
+          }
+        }
+      ],
+      "recovery": [
+        {
+          "phase": "precommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 51.557240000008164,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 51.51496100000941,
+              "spawn_done_ms": 0.8423720000081403,
+              "stderr_eof_ms": 45.063824999999724,
+              "stdout_bytes": 200,
+              "stdout_done_ms": 45.10537400000203,
+              "stdout_frames": 1,
+              "write_begin_ms": 1.0359529999988126,
+              "write_done_ms": 1.2625460000066369
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {
+                  "-journal": 12824
+                },
+                "after_target": {},
+                "before": {
+                  "-journal": 12824
+                },
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.45.1",
+                "target_bytes": 36864
+              }
+            ]
+          }
+        },
+        {
+          "phase": "postcommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 52.41969900001209,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 52.37826200000484,
+              "spawn_done_ms": 1.7791400000106705,
+              "stderr_eof_ms": 44.94713800001193,
+              "stdout_bytes": 166,
+              "stdout_done_ms": 45.002891999999406,
+              "stdout_frames": 1,
+              "write_begin_ms": 1.9690330000088352,
+              "write_done_ms": 2.062708000011071
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {},
+                "after_target": {},
+                "before": {},
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.45.1",
+                "target_bytes": 36864
+              }
+            ]
+          }
+        }
+      ],
+      "crash": [
+        {
+          "cells": 8,
+          "phase": "precommit",
+          "sequence": 8
+        },
+        {
+          "cells": 12,
+          "phase": "postcommit",
+          "sequence": 12
+        }
+      ],
+      "final": {
+        "count": 11,
+        "exe_sha256": "75960c9cd6a8ebc7602c568c6591548ce60fe01ad2b17f9098c6fe4cb2c19669",
+        "status": "PASS_IN_SCOPE",
+        "tests": [
+          "invalid_tail",
+          "raw_macro",
+          "empty",
+          "count_cap",
+          "read_only",
+          "fixture_authority",
+          "revoked_tail",
+          "sql_abort",
+          "normal_duplicate",
+          "precommit",
+          "postcommit"
+        ]
+      },
+      "local": [
+        {
+          "phase": "precommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 73.16614499999474,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 73.09907999999865,
+              "spawn_done_ms": 1.9932840000009833,
+              "stderr_eof_ms": 66.81874699999923,
+              "stdout_bytes": 197,
+              "stdout_done_ms": 66.86886899999678,
+              "stdout_frames": 1,
+              "write_begin_ms": 5.004016999997418,
+              "write_done_ms": 5.020907999998769
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {
+                  "-journal": 4616
+                },
+                "after_target": {},
+                "before": {
+                  "-journal": 4616
+                },
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.45.1",
+                "target_bytes": 8192
+              }
+            ]
+          }
+        },
+        {
+          "phase": "postcommit",
+          "receipt": {
+            "accounting_samples": [],
+            "diagnostic": [],
+            "diagnostic_bytes": 0,
+            "elapsed_ms": 51.438423000000455,
+            "frames": 1,
+            "io": {
+              "exit_seen_ms": 51.389270999997905,
+              "spawn_done_ms": 0.7101129999966815,
+              "stderr_eof_ms": 43.715641999995114,
+              "stdout_bytes": 165,
+              "stdout_done_ms": 43.764331999994965,
+              "stdout_frames": 1,
+              "write_begin_ms": 0.990435999995043,
+              "write_done_ms": 1.0893499999937717
+            },
+            "limits": {
+              "as_bytes": 268435456,
+              "cpu_s": 5,
+              "enforcement": "rlimit bootstrap before exec",
+              "file_bytes": 8388608,
+              "platform": "linux"
+            },
+            "returncode": 0,
+            "status": "OK",
+            "values": [
+              {
+                "after_source": {},
+                "after_target": {},
+                "before": {},
+                "foreign_keys": "ok",
+                "integrity": "ok",
+                "sqlite": "3.45.1",
+                "target_bytes": 8192
+              }
+            ]
+          }
+        }
+      ],
+      "verified": {
+        "source_match": true,
+        "prior_source_match": true,
+        "binary_within_run": true,
+        "binary_matches_r2": true,
+        "all_controls": true,
+        "negative_receipts": true,
+        "positive_receipt": true,
+        "crash_exit_codes": true,
+        "crash_phase_markers": true,
+        "exact_crash_counts": true,
+        "clean_recovery": true,
+        "local_crash_receipts": true,
+        "fixture_tests": true,
+        "job_success": true
+      },
+      "prior_binary_sha256": "75960c9cd6a8ebc7602c568c6591548ce60fe01ad2b17f9098c6fe4cb2c19669",
+      "prior_parity": "PASS",
+      "prior_capacity": 1024,
+      "prior_benchmark_rows": 32
+    }
+  },
+  "qualification": "Scoped focused native recovery PASS both hosts. Reuse R2 product evidence at exact source identity; Linux binary identical, Windows rebuild binary differs, do not claim exact binary continuity or packaging qualification.",
+  "prior_evidence": {
+    "run_id": 48759062298,
+    "commit": "01b1926c56a6db8818568569e215917736574f6d",
+    "source": "316c7bd52a22665b99f0e351792cef22936e43ad",
+    "full_lifecycle_parity": "PASS both hosts",
+    "benchmark_rows": 64,
+    "scope": "unchanged source, original measured binaries/hosts; no new performance measurements",
+    "windows_binary_change": "cause unconfirmed; exact final installer binary must be qualified"
+  },
+  "constraints": {
+    "retry": 0,
+    "new_ci_jobs": 0,
+    "promotion": false,
+    "physical_windows": "NOT_RUN",
+    "independent": "HOLD",
+    "live_browser": "HOLD"
+  },
+  "billing": {
+    "last_owner_available_usd": 7.13,
+    "conservative_reserved_usd": 0.816,
+    "conservative_remaining_usd": 6.314,
+    "actual_charge": null
+  }
+}

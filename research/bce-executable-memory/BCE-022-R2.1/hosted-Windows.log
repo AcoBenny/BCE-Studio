@@ -1,0 +1,296 @@
+﻿2026-12-11T10:17:34.8436118Z Current runner version: '2.338.2'
+2026-12-11T10:17:34.8462897Z ##[group]Runner Image Provisioner
+2026-12-11T10:17:34.8463800Z Hosted Compute Agent
+2026-12-11T10:17:34.8464395Z Version: 20261111.635
+2026-12-11T10:17:34.8465156Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T10:17:34.8465973Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T10:17:34.8466751Z Worker ID: {2dfdc673-d419-4317-85d2-3452a5f35c75}
+2026-12-11T10:17:34.8467558Z Region: westcentralus
+2026-12-11T10:17:34.8468164Z Cloud: Azure
+2026-12-11T10:17:34.8468742Z ##[endgroup]
+2026-12-11T10:17:34.8470104Z ##[group]Operating System
+2026-12-11T10:17:34.8470803Z Microsoft Windows Server 2022
+2026-12-11T10:17:34.8471453Z 10.0.20348
+2026-12-11T10:17:34.8471973Z Datacenter
+2026-12-11T10:17:34.8472544Z ##[endgroup]
+2026-12-11T10:17:34.8473084Z ##[group]Runner Image
+2026-12-11T10:17:34.8473708Z Image: windows-2022
+2026-12-11T10:17:34.8474293Z Version: 20261129.381.1
+2026-12-11T10:17:34.8475934Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-11T10:17:34.8477806Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-11T10:17:34.8478915Z ##[endgroup]
+2026-12-11T10:17:34.8480101Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T10:17:34.8481979Z Contents: read
+2026-12-11T10:17:34.8482621Z Metadata: read
+2026-12-11T10:17:34.8483178Z ##[endgroup]
+2026-12-11T10:17:34.8485433Z Secret source: Actions
+2026-12-11T10:17:34.8486386Z Cache mode: write
+2026-12-11T10:17:34.8487162Z Prepare workflow directory
+2026-12-11T10:17:34.8913902Z Prepare all required actions
+2026-12-11T10:17:34.8994814Z Getting action download info
+2026-12-11T10:17:35.3062467Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-11T10:17:35.5272627Z Complete job name: native (windows-2022)
+2026-12-11T10:17:35.6985679Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-11T10:17:35.6986804Z with:
+2026-12-11T10:17:35.6987153Z   persist-credentials: false
+2026-12-11T10:17:35.6987572Z   repository: AcoBenny/JARVIS
+2026-12-11T10:17:35.6991110Z   token: ***
+2026-12-11T10:17:35.6991457Z   ssh-strict: true
+2026-12-11T10:17:35.6991799Z   ssh-user: git
+2026-12-11T10:17:35.6992119Z   clean: true
+2026-12-11T10:17:35.6992461Z   sparse-checkout-cone-mode: true
+2026-12-11T10:17:35.6992875Z   fetch-depth: 1
+2026-12-11T10:17:35.6993204Z   fetch-tags: false
+2026-12-11T10:17:35.6993552Z   show-progress: true
+2026-12-11T10:17:35.6993897Z   lfs: false
+2026-12-11T10:17:35.6994222Z   submodules: false
+2026-12-11T10:17:35.6994571Z   set-safe-directory: true
+2026-12-11T10:17:35.6995110Z env:
+2026-12-11T10:17:35.6995426Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:35.6995791Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:35.6996157Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:35.6996564Z   GIT_CONFIG_COUNT: 1
+2026-12-11T10:17:35.6996931Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-11T10:17:35.6997343Z   GIT_CONFIG_VALUE_0: false
+2026-12-11T10:17:35.6997705Z ##[endgroup]
+2026-12-11T10:17:37.6074691Z Syncing repository: AcoBenny/JARVIS
+2026-12-11T10:17:37.6075815Z ##[group]Getting Git version info
+2026-12-11T10:17:37.6076156Z Working directory is 'D:\a\JARVIS\JARVIS'
+2026-12-11T10:17:37.6076582Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T10:17:37.6076880Z git version 2.56.1.windows.1
+2026-12-11T10:17:37.6077668Z ##[endgroup]
+2026-12-11T10:17:37.6080583Z Temporarily overriding HOME='D:\a\_temp\c8292587-280e-4422-a027-90b0bbe2ff18' before making global git config changes
+2026-12-11T10:17:37.6081166Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T10:17:37.6081672Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\JARVIS\JARVIS
+2026-12-11T10:17:37.6085967Z Deleting the contents of 'D:\a\JARVIS\JARVIS'
+2026-12-11T10:17:37.6086727Z ##[group]Initializing the repository
+2026-12-11T10:17:37.6089676Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\JARVIS\JARVIS
+2026-12-11T10:17:37.6090272Z Initialized empty Git repository in D:/a/JARVIS/JARVIS/.git/
+2026-12-11T10:17:37.6091595Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-11T10:17:37.6092885Z ##[endgroup]
+2026-12-11T10:17:37.6093470Z ##[group]Disabling automatic garbage collection
+2026-12-11T10:17:37.6094032Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-11T10:17:37.6095358Z ##[endgroup]
+2026-12-11T10:17:37.6095872Z ##[group]Setting up auth
+2026-12-11T10:17:37.6096448Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:17:37.6098050Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T10:17:38.2621708Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:17:38.2876016Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T10:17:38.7217393Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-11T10:17:38.7467728Z ##[endgroup]
+2026-12-11T10:17:38.7468388Z ##[group]Fetching the repository
+2026-12-11T10:17:38.7479636Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b01d127457403e91efc26e7ad9cb15be65d3280:refs/remotes/origin/research/bce-013-candidate
+2026-12-11T10:17:40.5425091Z From https://github.com/AcoBenny/JARVIS
+2026-12-11T10:17:40.5426170Z  * [new ref]         2b01d127457403e91efc26e7ad9cb15be65d3280 -> origin/research/bce-013-candidate
+2026-12-11T10:17:40.5451468Z ##[endgroup]
+2026-12-11T10:17:40.5455049Z ##[group]Determining the checkout info
+2026-12-11T10:17:40.5455833Z ##[endgroup]
+2026-12-11T10:17:40.5469965Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-11T10:17:40.5896989Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-11T10:17:40.6160854Z ##[group]Checking out the ref
+2026-12-11T10:17:40.6167394Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/bce-013-candidate refs/remotes/origin/research/bce-013-candidate
+2026-12-11T10:17:40.7374347Z Switched to a new branch 'research/bce-013-candidate'
+2026-12-11T10:17:40.7450471Z branch 'research/bce-013-candidate' set up to track 'origin/research/bce-013-candidate'.
+2026-12-11T10:17:40.7567788Z ##[endgroup]
+2026-12-11T10:17:40.8067777Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-11T10:17:40.8319846Z 2b01d127457403e91efc26e7ad9cb15be65d3280
+2026-12-11T10:17:40.8349095Z ##[group]Removing auth
+2026-12-11T10:17:40.8356752Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:17:40.8599340Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T10:17:41.3357711Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:17:41.3562170Z http.https://github.com/.extraheader
+2026-12-11T10:17:41.3592205Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T10:17:41.3833353Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T10:17:41.8958970Z ##[endgroup]
+2026-12-11T10:17:41.9249144Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-11T10:17:41.9249581Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-11T10:17:41.9249881Z [36;1mpython -B BCE-013/restore_frozen.py[0m
+2026-12-11T10:17:41.9250175Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:41.9251097Z [36;1mpython -B -c "import sys,json,pathlib; sys.path.insert(0,'BCE-022-R2.1'); import prepare_r21; actual=prepare_r21.build(); expected=json.loads(pathlib.Path('BCE-022-R2.1/generated.json').read_text()); print('BCE022_R21_GENERATED '+json.dumps(actual,sort_keys=True)); sys.exit(0 if actual==expected else 1)"[0m
+2026-12-11T10:17:41.9252025Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:41.9252261Z [36;1mpython -VV[0m
+2026-12-11T10:17:41.9252479Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:41.9252695Z [36;1mrustc -Vv[0m
+2026-12-11T10:17:41.9252926Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:41.9253153Z [36;1mcargo --version[0m
+2026-12-11T10:17:41.9253366Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:41.9401856Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T10:17:41.9402166Z env:
+2026-12-11T10:17:41.9402326Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:41.9402497Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:41.9402682Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:41.9402866Z ##[endgroup]
+2026-12-11T10:17:46.2665698Z BCE_CHECKOUT_BYTES {"restored": [], "verified": 105}
+2026-12-11T10:17:46.4030333Z BCE022_R21_GENERATED {"derived": {"native_checks_r21.py": "78be989f5f05862ac7f128452a6731a40fb3b002", "test_adapter_r21.py": "c0c18a5ff784a241224b6d875ecbfdac54ddff8b"}, "frozen_r2": {"cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de", "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58", "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba", "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba", "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530", "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915", "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5", "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404", "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec", "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848", "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7", "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9", "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6", "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"}}
+2026-12-11T10:17:46.4217179Z Python 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+2026-12-11T10:17:51.1617636Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-11T10:17:51.1618000Z binary: rustc
+2026-12-11T10:17:51.1618251Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-11T10:17:51.1618497Z commit-date: 2026-11-25
+2026-12-11T10:17:51.1618697Z host: x86_64-pc-windows-msvc
+2026-12-11T10:17:51.1618876Z release: 1.100.1
+2026-12-11T10:17:51.1619031Z LLVM version: 23.1.5
+2026-12-11T10:17:52.8605787Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-11T10:17:52.9861214Z ##[group]Run python -B BCE-022-R2.1/test_adapter_r21.py Adapter
+2026-12-11T10:17:52.9861646Z [36;1mpython -B BCE-022-R2.1/test_adapter_r21.py Adapter[0m
+2026-12-11T10:17:52.9861949Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:52.9889716Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T10:17:52.9889981Z env:
+2026-12-11T10:17:52.9890125Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:52.9890293Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:52.9890618Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:52.9890792Z ##[endgroup]
+2026-12-11T10:17:54.4429173Z test_bad_receipt (__main__.Adapter.test_bad_receipt) ... ok
+2026-12-11T10:17:54.4509929Z test_group_and_logical_cap (__main__.Adapter.test_group_and_logical_cap) ... ok
+2026-12-11T10:17:54.4520663Z test_macro_gate (__main__.Adapter.test_macro_gate) ... ok
+2026-12-11T10:17:54.4539332Z test_no_replay (__main__.Adapter.test_no_replay) ... BCE022_R2_SESSION {"logical": 32, "ops": ["add_batch"], "receipt": {"reason": "wall timeout", "status": "HOLD"}}
+2026-12-11T10:17:54.4543308Z ok
+2026-12-11T10:17:54.6367674Z test_size_and_elapsed (__main__.Adapter.test_size_and_elapsed) ... ok
+2026-12-11T10:17:54.6368279Z 
+2026-12-11T10:17:54.6368585Z ----------------------------------------------------------------------
+2026-12-11T10:17:54.6369070Z Ran 5 tests in 0.213s
+2026-12-11T10:17:54.6369336Z 
+2026-12-11T10:17:54.6369506Z OK
+2026-12-11T10:17:54.7466015Z ##[group]Run python -B -u BCE-022-R2.1/test_recovery.py
+2026-12-11T10:17:54.7466429Z [36;1mpython -B -u BCE-022-R2.1/test_recovery.py[0m
+2026-12-11T10:17:54.7466710Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:54.7495157Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T10:17:54.7495422Z env:
+2026-12-11T10:17:54.7495565Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:54.7495730Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:54.7495913Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:54.7496085Z ##[endgroup]
+2026-12-11T10:17:55.4389001Z LOCAL_R21 {"phase": "precommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.046875, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.046875, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "local_handle_released"}], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 78.00000000000296, "frames": 1, "io": {"exit_seen_ms": 78.00000000000296, "spawn_done_ms": 0.0, "stderr_eof_ms": 78.00000000000296, "stdout_bytes": 198, "stdout_done_ms": 78.00000000000296, "stdout_frames": 1, "write_begin_ms": 31.00000000000591, "write_done_ms": 31.00000000000591}, "job_active_processes": 0, "job_kernel_cpu_s": 0.046875, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "returncode": 0, "status": "OK", "values": [{"after_source": {"-journal": 4616}, "after_target": {}, "before": {"-journal": 4616}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.49.1", "target_bytes": 8192}]}}
+2026-12-11T10:17:55.5601686Z LOCAL_R21 {"phase": "postcommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125}, "phase": "local_handle_released"}], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 78.00000000000296, "frames": 1, "io": {"exit_seen_ms": 78.00000000000296, "spawn_done_ms": 16.000000000019554, "stderr_eof_ms": 78.00000000000296, "stdout_bytes": 166, "stdout_done_ms": 78.00000000000296, "stdout_frames": 1, "write_begin_ms": 16.000000000019554, "write_done_ms": 16.000000000019554}, "job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "returncode": 0, "status": "OK", "values": [{"after_source": {}, "after_target": {}, "before": {}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.49.1", "target_bytes": 8192}]}}
+2026-12-11T10:17:55.5618921Z test_crash_phases (__main__.Recovery.test_crash_phases) ... ok
+2026-12-11T10:17:55.6672998Z test_existing_destination (__main__.Recovery.test_existing_destination) ... ok
+2026-12-11T10:17:55.7118942Z test_gate_and_phase (__main__.Recovery.test_gate_and_phase) ... ok
+2026-12-11T10:17:55.8608330Z test_locked (__main__.Recovery.test_locked) ... ok
+2026-12-11T10:17:55.9687521Z test_unexpected_sidecar (__main__.Recovery.test_unexpected_sidecar) ... ok
+2026-12-11T10:17:55.9688085Z 
+2026-12-11T10:17:55.9688384Z ----------------------------------------------------------------------
+2026-12-11T10:17:55.9688892Z Ran 5 tests in 0.708s
+2026-12-11T10:17:55.9689138Z 
+2026-12-11T10:17:55.9689311Z OK
+2026-12-11T10:17:56.0683740Z ##[group]Run cargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked --release
+2026-12-11T10:17:56.0684698Z [36;1mcargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked --release[0m
+2026-12-11T10:17:56.0685430Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:56.0722436Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T10:17:56.0722723Z env:
+2026-12-11T10:17:56.0723124Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:56.0723365Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:56.0723627Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:56.0723884Z ##[endgroup]
+2026-12-11T10:17:57.8963516Z     Updating crates.io index
+2026-12-11T10:17:58.7101114Z  Downloading crates ...
+2026-12-11T10:17:58.9253632Z   Downloaded cfg-if v1.0.5
+2026-12-11T10:17:58.9628562Z   Downloaded cpufeatures v0.2.17
+2026-12-11T10:17:58.9814744Z   Downloaded block-buffer v0.10.4
+2026-12-11T10:17:59.0209921Z   Downloaded fallible-iterator v0.3.0
+2026-12-11T10:17:59.0430564Z   Downloaded find-msvc-tools v0.1.17
+2026-12-11T10:17:59.1051590Z   Downloaded fallible-streaming-iterator v0.1.9
+2026-12-11T10:17:59.1132053Z   Downloaded version_check v0.9.5
+2026-12-11T10:17:59.1293770Z   Downloaded keccak v0.1.6
+2026-12-11T10:17:59.1435104Z   Downloaded generic-array v0.14.7
+2026-12-11T10:17:59.1652526Z   Downloaded itoa v1.0.19
+2026-12-11T10:17:59.1815192Z   Downloaded crypto-common v0.1.7
+2026-12-11T10:17:59.1899467Z   Downloaded digest v0.10.7
+2026-12-11T10:17:59.2128223Z   Downloaded num-rational v0.4.2
+2026-12-11T10:17:59.2598606Z   Downloaded autocfg v1.5.1
+2026-12-11T10:18:00.2157461Z   Downloaded pkg-config v0.3.34
+2026-12-11T10:18:00.2158171Z   Downloaded zmij v1.0.23
+2026-12-11T10:18:00.2158422Z   Downloaded num-integer v0.1.47
+2026-12-11T10:18:00.2158693Z   Downloaded sha2 v0.10.9
+2026-12-11T10:18:00.2158936Z   Downloaded shlex v2.0.1
+2026-12-11T10:18:00.2159179Z   Downloaded smallvec v1.16.6
+2026-12-11T10:18:00.2159467Z   Downloaded bitflags v2.13.2
+2026-12-11T10:18:00.2159717Z   Downloaded num-traits v0.2.19
+2026-12-11T10:18:00.2159972Z   Downloaded serde_core v1.0.230
+2026-12-11T10:18:00.2160247Z   Downloaded memchr v2.8.4
+2026-12-11T10:18:00.2160516Z   Downloaded num-bigint v0.4.6
+2026-12-11T10:18:00.2160780Z   Downloaded cc v1.13.0
+2026-12-11T10:18:00.2161010Z   Downloaded typenum v1.20.1
+2026-12-11T10:18:00.2161267Z   Downloaded serde_json v1.0.157
+2026-12-11T10:18:00.2161537Z   Downloaded rusqlite v0.41.0
+2026-12-11T10:18:00.2161714Z   Downloaded vcpkg v0.2.15
+2026-12-11T10:18:02.4702698Z   Downloaded sha3 v0.10.8
+2026-12-11T10:18:02.5038487Z   Downloaded libsqlite3-sys v0.39.1
+2026-12-11T10:18:02.8357528Z    Compiling version_check v0.9.5
+2026-12-11T10:18:02.8358275Z    Compiling autocfg v1.5.1
+2026-12-11T10:18:17.1296555Z    Compiling generic-array v0.14.7
+2026-12-11T10:18:17.2271849Z    Compiling typenum v1.20.1
+2026-12-11T10:18:20.0097335Z    Compiling num-traits v0.2.19
+2026-12-11T10:18:21.2959622Z    Compiling find-msvc-tools v0.1.17
+2026-12-11T10:18:21.9781204Z    Compiling shlex v2.0.1
+2026-12-11T10:18:22.3068242Z    Compiling crypto-common v0.1.7
+2026-12-11T10:18:22.4156150Z    Compiling block-buffer v0.10.4
+2026-12-11T10:18:22.7499697Z    Compiling cc v1.13.0
+2026-12-11T10:18:24.7513432Z    Compiling zmij v1.0.23
+2026-12-11T10:18:24.8797873Z    Compiling pkg-config v0.3.34
+2026-12-11T10:18:24.9627772Z    Compiling vcpkg v0.2.15
+2026-12-11T10:18:25.3868376Z    Compiling serde_core v1.0.230
+2026-12-11T10:18:25.6747136Z    Compiling libsqlite3-sys v0.39.1
+2026-12-11T10:18:25.6857190Z    Compiling num-integer v0.1.47
+2026-12-11T10:18:26.0463536Z    Compiling digest v0.10.7
+2026-12-11T10:18:26.2481653Z    Compiling serde_json v1.0.157
+2026-12-11T10:18:26.8724039Z    Compiling num-bigint v0.4.6
+2026-12-11T10:18:46.2863363Z    Compiling cpufeatures v0.2.17
+2026-12-11T10:18:46.5286521Z    Compiling memchr v2.8.4
+2026-12-11T10:18:48.4265010Z    Compiling cfg-if v1.0.5
+2026-12-11T10:18:48.4736104Z    Compiling itoa v1.0.19
+2026-12-11T10:18:48.7248352Z    Compiling keccak v0.1.6
+2026-12-11T10:18:50.1751147Z    Compiling sha3 v0.10.8
+2026-12-11T10:18:56.7179574Z    Compiling sha2 v0.10.9
+2026-12-11T10:19:00.8702288Z    Compiling num-rational v0.4.2
+2026-12-11T10:19:00.9670811Z    Compiling fallible-streaming-iterator v0.1.9
+2026-12-11T10:19:01.0839717Z    Compiling bitflags v2.13.2
+2026-12-11T10:19:01.4895115Z    Compiling smallvec v1.16.6
+2026-12-11T10:19:01.7239507Z    Compiling fallible-iterator v0.3.0
+2026-12-11T10:19:02.1074504Z    Compiling rusqlite v0.41.0
+2026-12-11T10:19:02.7009935Z    Compiling bce-native-foundation v0.1.0 (D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-022-R2\native\BCE-011-A)
+2026-12-11T10:19:04.9155426Z    Compiling bce-native-memory v0.1.0 (D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-022-R2\native\BCE-011-B)
+2026-12-11T10:19:05.3947963Z    Compiling bce-native-runtime v0.1.0 (D:\a\JARVIS\JARVIS\research\bce-executable-memory\BCE-022-R2\native\BCE-011-D)
+2026-12-11T10:19:17.8838641Z     Finished `release` profile [optimized] target(s) in 1m 21s
+2026-12-11T10:19:17.9970280Z ##[group]Run $exe = 'BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime'
+2026-12-11T10:19:17.9971103Z [36;1m$exe = 'BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime'[0m
+2026-12-11T10:19:17.9971682Z [36;1mif ($env:RUNNER_OS -eq 'Windows') { $exe += '.exe' }[0m
+2026-12-11T10:19:17.9973011Z [36;1mpython -B -c "import hashlib,sys,platform,json,pathlib; print('BCE022_R21_HOST '+json.dumps({'host':platform.platform(),'python':sys.version,'exe_sha256':hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()},sort_keys=True))" $exe[0m
+2026-12-11T10:19:17.9974371Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:19:17.9974877Z [36;1mpython -B -u BCE-022-R2.1/native_checks_r21.py --exe $exe[0m
+2026-12-11T10:19:17.9975409Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:19:18.0020539Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-11T10:19:18.0020985Z env:
+2026-12-11T10:19:18.0021274Z   CARGO_NET_RETRY: 0
+2026-12-11T10:19:18.0021542Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:19:18.0021834Z   CARGO_TERM_COLOR: never
+2026-12-11T10:19:18.0022121Z ##[endgroup]
+2026-12-11T10:19:18.3389614Z BCE022_R21_HOST {"exe_sha256": "2f553ac2f5103192570496ee9236ccc6deb74ff787ab1f9ab47596a71ec05358", "host": "Windows-2022Server-10.0.20348-SP0", "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"}
+2026-12-11T10:19:19.1153241Z BCE022_R2_CHECK {"name": "invalid_tail", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 44, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.1167602Z BCE022_R2_CHECK {"name": "raw_macro", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 16.000000000019554, "frames": 1, "io": {"exit_seen_ms": 16.000000000019554, "spawn_done_ms": 0.0, "stderr_eof_ms": 16.000000000019554, "stdout_bytes": 60, "stdout_done_ms": 16.000000000019554, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.1178624Z BCE022_R2_CHECK {"name": "empty", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 41, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.1190185Z BCE022_R2_CHECK {"name": "count_cap", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 41, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.6343431Z BCE022_R2_CHECK {"name": "read_only", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 47, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.6368449Z BCE022_R2_CHECK {"name": "fixture_authority", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 48, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.6395334Z BCE022_R2_CHECK {"name": "revoked_tail", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_begin"}, {"arrival_ms": 0.0, "phase": "handle_end"}, {"arrival_ms": 0.0, "phase": "flush_begin"}, {"arrival_ms": 0.0, "phase": "flush_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_bytes": 61, "stdout_done_ms": 0.0, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.6408398Z BCE022_R2_CHECK {"name": "sql_abort", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 14.999999999986358, "phase": "open_begin"}, {"arrival_ms": 14.999999999986358, "phase": "open_end"}, {"arrival_ms": 14.999999999986358, "phase": "read_begin"}, {"arrival_ms": 14.999999999986358, "phase": "read_end"}, {"arrival_ms": 14.999999999986358, "phase": "handle_begin"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_validate_begin"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_validate_end"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_begin_wait"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_begin_done"}, {"arrival_ms": 14.999999999986358, "phase": "handle_end"}, {"arrival_ms": 14.999999999986358, "phase": "flush_begin"}, {"arrival_ms": 14.999999999986358, "phase": "flush_end"}, {"arrival_ms": 14.999999999986358, "phase": "read_begin"}, {"arrival_ms": 14.999999999986358, "phase": "read_end"}, {"arrival_ms": 14.999999999986358, "phase": "exit"}], "diagnostic_bytes": 376, "elapsed_ms": 14.999999999986358, "frames": 1, "io": {"exit_seen_ms": 14.999999999986358, "spawn_done_ms": 0.0, "stderr_eof_ms": 14.999999999986358, "stdout_bytes": 37, "stdout_done_ms": 14.999999999986358, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:19:19.6993781Z BCE022_R2_CHECK {"name": "normal_duplicate", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 14.999999999986358, "phase": "open_begin"}, {"arrival_ms": 14.999999999986358, "phase": "open_end"}, {"arrival_ms": 14.999999999986358, "phase": "read_begin"}, {"arrival_ms": 14.999999999986358, "phase": "read_end"}, {"arrival_ms": 14.999999999986358, "phase": "handle_begin"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_validate_begin"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_validate_end"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_begin_wait"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_begin_done"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_rows_written"}, {"arrival_ms": 14.999999999986358, "phase": "bulk_commit_begin"}, {"arrival_ms": 62.00000000001182, "phase": "bulk_commit_end"}, {"arrival_ms": 62.00000000001182, "phase": "bulk_refresh_begin"}, {"arrival_ms": 62.00000000001182, "phase": "bulk_refresh_end"}, {"arrival_ms": 62.00000000001182, "phase": "handle_end"}, {"arrival_ms": 62.00000000001182, "phase": "flush_begin"}, {"arrival_ms": 62.00000000001182, "phase": "flush_end"}, {"arrival_ms": 62.00000000001182, "phase": "read_begin"}, {"arrival_ms": 62.00000000001182, "phase": "read_end"}, {"arrival_ms": 62.00000000001182, "phase": "exit"}], "diagnostic_bytes": 529, "elapsed_ms": 62.00000000001182, "frames": 1, "io": {"exit_seen_ms": 62.00000000001182, "spawn_done_ms": 14.999999999986358, "stderr_eof_ms": 62.00000000001182, "stdout_bytes": 449, "stdout_done_ms": 62.00000000001182, "stdout_frames": 1, "write_begin_ms": 14.999999999986358, "write_done_ms": 14.999999999986358}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "returncode": 0, "status": "OK"}}
+2026-12-11T10:19:19.7382174Z BCE022_R2_CHECK {"name": "precommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_end"}, {"arrival_ms": 0.0, "phase": "bulk_begin_wait"}, {"arrival_ms": 0.0, "phase": "bulk_begin_done"}, {"arrival_ms": 0.0, "phase": "bulk_rows_written"}], "diagnostic_bytes": 271, "elapsed_ms": 0.0, "frames": 1, "io": {"exit_seen_ms": 0.0, "spawn_done_ms": 0.0, "stderr_eof_ms": 0.0, "stdout_done_ms": 0.0, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "worker exit", "returncode": 17, "status": "HOLD"}}
+2026-12-11T10:19:19.8130692Z BCE022_R21_RECOVERY {"phase": "precommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625}, "phase": "local_handle_released"}], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 62.99999999998818, "frames": 1, "io": {"exit_seen_ms": 62.99999999998818, "spawn_done_ms": 0.0, "stderr_eof_ms": 62.99999999998818, "stdout_bytes": 201, "stdout_done_ms": 62.99999999998818, "stdout_frames": 1, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.015625, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.015625, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "returncode": 0, "status": "OK", "values": [{"after_source": {"-journal": 12824}, "after_target": {}, "before": {"-journal": 12824}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.49.1", "target_bytes": 36864}]}}
+2026-12-11T10:19:19.8354204Z BCE022_R21_CRASH_PASS {"cells": 8, "phase": "precommit", "sequence": 8}
+2026-12-11T10:19:19.8842269Z BCE022_R2_CHECK {"name": "postcommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0}, "phase": "local_handle_released"}], "diagnostic": [{"arrival_ms": 0.0, "phase": "open_begin"}, {"arrival_ms": 0.0, "phase": "open_end"}, {"arrival_ms": 0.0, "phase": "read_begin"}, {"arrival_ms": 0.0, "phase": "read_end"}, {"arrival_ms": 0.0, "phase": "handle_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_begin"}, {"arrival_ms": 0.0, "phase": "bulk_validate_end"}, {"arrival_ms": 0.0, "phase": "bulk_begin_wait"}, {"arrival_ms": 0.0, "phase": "bulk_begin_done"}, {"arrival_ms": 0.0, "phase": "bulk_rows_written"}, {"arrival_ms": 0.0, "phase": "bulk_commit_begin"}, {"arrival_ms": 31.00000000000591, "phase": "bulk_commit_end"}], "diagnostic_bytes": 331, "elapsed_ms": 31.00000000000591, "frames": 1, "io": {"exit_seen_ms": 31.00000000000591, "spawn_done_ms": 0.0, "stderr_eof_ms": 31.00000000000591, "stdout_done_ms": 31.00000000000591, "write_begin_ms": 0.0, "write_done_ms": 0.0}, "job_active_processes": 0, "job_kernel_cpu_s": 0.0, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.0, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "reason": "worker exit", "returncode": 23, "status": "HOLD"}}
+2026-12-11T10:19:19.9597476Z BCE022_R21_RECOVERY {"phase": "postcommit", "receipt": {"accounting_samples": [{"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.03125, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125}, "phase": "exited_handle_open"}, {"account": {"job_active_processes": 0, "job_kernel_cpu_s": 0.03125, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125}, "phase": "local_handle_released"}], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 93.99999999999409, "frames": 1, "io": {"exit_seen_ms": 93.99999999999409, "spawn_done_ms": 0.0, "stderr_eof_ms": 78.00000000003138, "stdout_bytes": 167, "stdout_done_ms": 78.00000000003138, "stdout_frames": 1, "write_begin_ms": 16.000000000019554, "write_done_ms": 16.000000000019554}, "job_active_processes": 0, "job_kernel_cpu_s": 0.03125, "job_terminated_processes": 0, "job_total_processes": 1, "job_user_cpu_s": 0.03125, "limits": {"active_processes": 1, "commit_bytes": 268435456, "flags": 8974, "observed": true, "platform": "win32", "user_cpu_s": 5}, "returncode": 0, "status": "OK", "values": [{"after_source": {}, "after_target": {}, "before": {}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.49.1", "target_bytes": 36864}]}}
+2026-12-11T10:19:19.9823266Z BCE022_R21_CRASH_PASS {"cells": 12, "phase": "postcommit", "sequence": 12}
+2026-12-11T10:19:19.9947311Z BCE022_R2_CHECKS {"count": 11, "exe_sha256": "2f553ac2f5103192570496ee9236ccc6deb74ff787ab1f9ab47596a71ec05358", "status": "PASS_IN_SCOPE", "tests": ["invalid_tail", "raw_macro", "empty", "count_cap", "read_only", "fixture_authority", "revoked_tail", "sql_abort", "normal_duplicate", "precommit", "postcommit"]}
+2026-12-11T10:19:20.1180670Z Post job cleanup.
+2026-12-11T10:19:20.2763831Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-11T10:19:20.2998238Z git version 2.56.1.windows.1
+2026-12-11T10:19:20.3055453Z Temporarily overriding HOME='D:\a\_temp\7fe43dea-bed7-4b0e-887e-2b9f99bbf42f' before making global git config changes
+2026-12-11T10:19:20.3056430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T10:19:20.3064575Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\JARVIS\JARVIS
+2026-12-11T10:19:20.3412596Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:19:20.3774890Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-11T10:19:20.8277207Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:19:20.8528653Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-11T10:19:21.2880635Z Cleaning up orphan processes
+2026-12-11T10:19:21.3080021Z Terminate orphan process: pid (2676) (vctip)
+2026-12-11T10:19:21.3318724Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,308 @@
+﻿2026-12-11T10:17:34.9005247Z Current runner version: '2.338.2'
+2026-12-11T10:17:34.9042472Z ##[group]Runner Image Provisioner
+2026-12-11T10:17:34.9043877Z Hosted Compute Agent
+2026-12-11T10:17:34.9045068Z Version: 20261111.635
+2026-12-11T10:17:34.9046199Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T10:17:34.9047412Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T10:17:34.9049256Z Worker ID: {66d1970b-2573-4f86-96b6-c9aa00137051}
+2026-12-11T10:17:34.9050517Z Region: eastus
+2026-12-11T10:17:34.9051444Z Cloud: Azure
+2026-12-11T10:17:34.9052415Z ##[endgroup]
+2026-12-11T10:17:34.9054992Z ##[group]Operating System
+2026-12-11T10:17:34.9056239Z Ubuntu
+2026-12-11T10:17:34.9057362Z 24.04.5
+2026-12-11T10:17:34.9058351Z LTS
+2026-12-11T10:17:34.9059326Z ##[endgroup]
+2026-12-11T10:17:34.9060333Z ##[group]Runner Image
+2026-12-11T10:17:34.9061637Z Image: ubuntu-24.04
+2026-12-11T10:17:34.9062724Z Version: 20261129.29.1
+2026-12-11T10:17:34.9065270Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T10:17:34.9068105Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T10:17:34.9070232Z ##[endgroup]
+2026-12-11T10:17:34.9072374Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T10:17:34.9075771Z Contents: read
+2026-12-11T10:17:34.9076723Z Metadata: read
+2026-12-11T10:17:34.9077663Z ##[endgroup]
+2026-12-11T10:17:34.9080746Z Secret source: Actions
+2026-12-11T10:17:34.9082365Z Cache mode: write
+2026-12-11T10:17:34.9083801Z Prepare workflow directory
+2026-12-11T10:17:35.0134612Z Prepare all required actions
+2026-12-11T10:17:35.0238512Z Getting action download info
+2026-12-11T10:17:35.3291056Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-11T10:17:35.5578072Z Complete job name: native (ubuntu-24.04)
+2026-12-11T10:17:35.6567970Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-11T10:17:35.6569698Z with:
+2026-12-11T10:17:35.6570272Z   persist-credentials: false
+2026-12-11T10:17:35.6570877Z   repository: AcoBenny/JARVIS
+2026-12-11T10:17:35.6575452Z   token: ***
+2026-12-11T10:17:35.6575951Z   ssh-strict: true
+2026-12-11T10:17:35.6576436Z   ssh-user: git
+2026-12-11T10:17:35.6576907Z   clean: true
+2026-12-11T10:17:35.6577406Z   sparse-checkout-cone-mode: true
+2026-12-11T10:17:35.6577996Z   fetch-depth: 1
+2026-12-11T10:17:35.6578483Z   fetch-tags: false
+2026-12-11T10:17:35.6578983Z   show-progress: true
+2026-12-11T10:17:35.6579489Z   lfs: false
+2026-12-11T10:17:35.6579956Z   submodules: false
+2026-12-11T10:17:35.6580454Z   set-safe-directory: true
+2026-12-11T10:17:35.6581323Z env:
+2026-12-11T10:17:35.6581799Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:35.6582338Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:35.6582876Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:35.6583460Z   GIT_CONFIG_COUNT: 1
+2026-12-11T10:17:35.6583997Z   GIT_CONFIG_KEY_0: core.autocrlf
+2026-12-11T10:17:35.6584723Z   GIT_CONFIG_VALUE_0: false
+2026-12-11T10:17:35.6585276Z ##[endgroup]
+2026-12-11T10:17:36.0051500Z Syncing repository: AcoBenny/JARVIS
+2026-12-11T10:17:36.0058205Z ##[group]Getting Git version info
+2026-12-11T10:17:36.0060228Z Working directory is '/home/runner/work/JARVIS/JARVIS'
+2026-12-11T10:17:36.0063150Z [command]/usr/bin/git version
+2026-12-11T10:17:36.0115699Z git version 2.56.1
+2026-12-11T10:17:36.1437699Z ##[endgroup]
+2026-12-11T10:17:36.1450899Z Temporarily overriding HOME='/home/runner/work/_temp/9a395d5a-ff54-4fcb-bbb2-2ae7c63ac4c9' before making global git config changes
+2026-12-11T10:17:36.1457634Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T10:17:36.1462374Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-11T10:17:36.1476614Z Deleting the contents of '/home/runner/work/JARVIS/JARVIS'
+2026-12-11T10:17:36.1481078Z ##[group]Initializing the repository
+2026-12-11T10:17:36.1484369Z [command]/usr/bin/git init /home/runner/work/JARVIS/JARVIS
+2026-12-11T10:17:36.1488640Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T10:17:36.1492977Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T10:17:36.1497363Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T10:17:36.1500655Z hint: call:
+2026-12-11T10:17:36.1502451Z hint:
+2026-12-11T10:17:36.1504917Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T10:17:36.1507656Z hint:
+2026-12-11T10:17:36.1510370Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T10:17:36.1514372Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T10:17:36.1517939Z hint:
+2026-12-11T10:17:36.1519871Z hint: 	git branch -m <name>
+2026-12-11T10:17:36.1522376Z hint:
+2026-12-11T10:17:36.1526397Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T10:17:36.1547474Z Initialized empty Git repository in /home/runner/work/JARVIS/JARVIS/.git/
+2026-12-11T10:17:36.1554267Z [command]/usr/bin/git remote add origin https://github.com/AcoBenny/JARVIS
+2026-12-11T10:17:36.1560990Z ##[endgroup]
+2026-12-11T10:17:36.1564361Z ##[group]Disabling automatic garbage collection
+2026-12-11T10:17:36.1567257Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T10:17:36.1573567Z ##[endgroup]
+2026-12-11T10:17:36.1576942Z ##[group]Setting up auth
+2026-12-11T10:17:36.1580029Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:17:36.1589500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T10:17:36.1807250Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:17:36.1861743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T10:17:36.2197987Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T10:17:36.2259359Z ##[endgroup]
+2026-12-11T10:17:36.2261594Z ##[group]Fetching the repository
+2026-12-11T10:17:36.2279870Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b01d127457403e91efc26e7ad9cb15be65d3280:refs/remotes/origin/research/bce-013-candidate
+2026-12-11T10:17:37.0196665Z From https://github.com/AcoBenny/JARVIS
+2026-12-11T10:17:37.0200854Z  * [new ref]         2b01d127457403e91efc26e7ad9cb15be65d3280 -> origin/research/bce-013-candidate
+2026-12-11T10:17:37.0209794Z ##[endgroup]
+2026-12-11T10:17:37.0213227Z ##[group]Determining the checkout info
+2026-12-11T10:17:37.0216885Z ##[endgroup]
+2026-12-11T10:17:37.0218898Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T10:17:37.0289789Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T10:17:37.0340610Z ##[group]Checking out the ref
+2026-12-11T10:17:37.0345628Z [command]/usr/bin/git checkout --progress --force -B research/bce-013-candidate refs/remotes/origin/research/bce-013-candidate
+2026-12-11T10:17:37.0786750Z Switched to a new branch 'research/bce-013-candidate'
+2026-12-11T10:17:37.0796445Z branch 'research/bce-013-candidate' set up to track 'origin/research/bce-013-candidate'.
+2026-12-11T10:17:37.0810232Z ##[endgroup]
+2026-12-11T10:17:37.0880694Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T10:17:37.0920400Z 2b01d127457403e91efc26e7ad9cb15be65d3280
+2026-12-11T10:17:37.0932809Z ##[group]Removing auth
+2026-12-11T10:17:37.0939196Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:17:37.0987904Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T10:17:37.1254412Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:17:37.1294318Z http.https://github.com/.extraheader
+2026-12-11T10:17:37.1318740Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T10:17:37.1358529Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T10:17:37.1611794Z ##[endgroup]
+2026-12-11T10:17:37.1893256Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-11T10:17:37.1895075Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-11T10:17:37.1896489Z [36;1mpython -B BCE-013/restore_frozen.py[0m
+2026-12-11T10:17:37.1898014Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:37.1903252Z [36;1mpython -B -c "import sys,json,pathlib; sys.path.insert(0,'BCE-022-R2.1'); import prepare_r21; actual=prepare_r21.build(); expected=json.loads(pathlib.Path('BCE-022-R2.1/generated.json').read_text()); print('BCE022_R21_GENERATED '+json.dumps(actual,sort_keys=True)); sys.exit(0 if actual==expected else 1)"[0m
+2026-12-11T10:17:37.1908638Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:37.1910064Z [36;1mpython -VV[0m
+2026-12-11T10:17:37.1911266Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:37.1912697Z [36;1mrustc -Vv[0m
+2026-12-11T10:17:37.1913874Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:37.1915430Z [36;1mcargo --version[0m
+2026-12-11T10:17:37.1916679Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:37.1959382Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-11T10:17:37.1960642Z env:
+2026-12-11T10:17:37.1961480Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:37.1962465Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:37.1963523Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:37.1964741Z ##[endgroup]
+2026-12-11T10:17:37.9764529Z BCE_CHECKOUT_BYTES {"restored": [], "verified": 105}
+2026-12-11T10:17:38.1255994Z BCE022_R21_GENERATED {"derived": {"native_checks_r21.py": "78be989f5f05862ac7f128452a6731a40fb3b002", "test_adapter_r21.py": "c0c18a5ff784a241224b6d875ecbfdac54ddff8b"}, "frozen_r2": {"cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de", "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58", "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba", "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba", "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530", "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915", "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5", "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404", "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec", "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848", "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7", "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9", "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6", "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"}}
+2026-12-11T10:17:38.1409396Z Python 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+2026-12-11T10:17:38.2735711Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-11T10:17:38.2737663Z binary: rustc
+2026-12-11T10:17:38.2738474Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-11T10:17:38.2739442Z commit-date: 2026-11-25
+2026-12-11T10:17:38.2742855Z host: x86_64-unknown-linux-gnu
+2026-12-11T10:17:38.2743741Z release: 1.100.1
+2026-12-11T10:17:38.2754690Z LLVM version: 23.1.5
+2026-12-11T10:17:38.8007789Z cargo 1.100.1 (3acc79c0c 2026-11-05)
+2026-12-11T10:17:39.6041451Z ##[group]Run python -B BCE-022-R2.1/test_adapter_r21.py Adapter
+2026-12-11T10:17:39.6041986Z [36;1mpython -B BCE-022-R2.1/test_adapter_r21.py Adapter[0m
+2026-12-11T10:17:39.6042590Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:39.6076430Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-11T10:17:39.6076763Z env:
+2026-12-11T10:17:39.6076968Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:39.6077204Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:39.6077456Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:39.6077698Z ##[endgroup]
+2026-12-11T10:17:40.1368599Z test_bad_receipt (__main__.Adapter.test_bad_receipt) ... ok
+2026-12-11T10:17:40.1395043Z test_group_and_logical_cap (__main__.Adapter.test_group_and_logical_cap) ... ok
+2026-12-11T10:17:40.1415028Z test_macro_gate (__main__.Adapter.test_macro_gate) ... ok
+2026-12-11T10:17:40.1428325Z test_no_replay (__main__.Adapter.test_no_replay) ... BCE022_R2_SESSION {"logical": 32, "ops": ["add_batch"], "receipt": {"reason": "wall timeout", "status": "HOLD"}}
+2026-12-11T10:17:40.1429933Z ok
+2026-12-11T10:17:40.1486658Z test_size_and_elapsed (__main__.Adapter.test_size_and_elapsed) ... ok
+2026-12-11T10:17:40.1490275Z 
+2026-12-11T10:17:40.1490876Z ----------------------------------------------------------------------
+2026-12-11T10:17:40.1491791Z Ran 5 tests in 0.013s
+2026-12-11T10:17:40.1492373Z 
+2026-12-11T10:17:40.1492802Z OK
+2026-12-11T10:17:40.7924725Z ##[group]Run python -B -u BCE-022-R2.1/test_recovery.py
+2026-12-11T10:17:40.7925310Z [36;1mpython -B -u BCE-022-R2.1/test_recovery.py[0m
+2026-12-11T10:17:40.7925718Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:40.7959300Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-11T10:17:40.7959602Z env:
+2026-12-11T10:17:40.7959798Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:40.7960028Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:40.7960267Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:40.7960504Z ##[endgroup]
+2026-12-11T10:17:41.3242941Z LOCAL_R21 {"phase": "precommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 73.16614499999474, "frames": 1, "io": {"exit_seen_ms": 73.09907999999865, "spawn_done_ms": 1.9932840000009833, "stderr_eof_ms": 66.81874699999923, "stdout_bytes": 197, "stdout_done_ms": 66.86886899999678, "stdout_frames": 1, "write_begin_ms": 5.004016999997418, "write_done_ms": 5.020907999998769}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {"-journal": 4616}, "after_target": {}, "before": {"-journal": 4616}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.45.1", "target_bytes": 8192}]}}
+2026-12-11T10:17:41.4117277Z LOCAL_R21 {"phase": "postcommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 51.438423000000455, "frames": 1, "io": {"exit_seen_ms": 51.389270999997905, "spawn_done_ms": 0.7101129999966815, "stderr_eof_ms": 43.715641999995114, "stdout_bytes": 165, "stdout_done_ms": 43.764331999994965, "stdout_frames": 1, "write_begin_ms": 0.990435999995043, "write_done_ms": 1.0893499999937717}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {}, "after_target": {}, "before": {}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.45.1", "target_bytes": 8192}]}}
+2026-12-11T10:17:41.4128973Z test_crash_phases (__main__.Recovery.test_crash_phases) ... ok
+2026-12-11T10:17:41.4713610Z test_existing_destination (__main__.Recovery.test_existing_destination) ... ok
+2026-12-11T10:17:41.5314817Z test_gate_and_phase (__main__.Recovery.test_gate_and_phase) ... ok
+2026-12-11T10:17:41.5871608Z test_locked (__main__.Recovery.test_locked) ... ok
+2026-12-11T10:17:41.6317516Z test_unexpected_sidecar (__main__.Recovery.test_unexpected_sidecar) ... ok
+2026-12-11T10:17:41.6318216Z 
+2026-12-11T10:17:41.6318661Z ----------------------------------------------------------------------
+2026-12-11T10:17:41.6319363Z Ran 5 tests in 0.420s
+2026-12-11T10:17:41.6320221Z 
+2026-12-11T10:17:41.6320478Z OK
+2026-12-11T10:17:42.2608083Z ##[group]Run cargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked --release
+2026-12-11T10:17:42.2608835Z [36;1mcargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked --release[0m
+2026-12-11T10:17:42.2609364Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:17:42.2642366Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-11T10:17:42.2642675Z env:
+2026-12-11T10:17:42.2642874Z   CARGO_NET_RETRY: 0
+2026-12-11T10:17:42.2643152Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:17:42.2643391Z   CARGO_TERM_COLOR: never
+2026-12-11T10:17:42.2643626Z ##[endgroup]
+2026-12-11T10:17:43.1416563Z     Updating crates.io index
+2026-12-11T10:17:43.3797148Z  Downloading crates ...
+2026-12-11T10:17:43.4021188Z   Downloaded version_check v0.9.5
+2026-12-11T10:17:43.4044995Z   Downloaded autocfg v1.5.1
+2026-12-11T10:17:43.4078696Z   Downloaded bitflags v2.13.2
+2026-12-11T10:17:43.4166568Z   Downloaded fallible-iterator v0.3.0
+2026-12-11T10:17:43.4176488Z   Downloaded itoa v1.0.19
+2026-12-11T10:17:43.4199109Z   Downloaded block-buffer v0.10.4
+2026-12-11T10:17:43.4227449Z   Downloaded cfg-if v1.0.5
+2026-12-11T10:17:43.4256743Z   Downloaded shlex v2.0.1
+2026-12-11T10:17:43.4274940Z   Downloaded fallible-streaming-iterator v0.1.9
+2026-12-11T10:17:43.4279872Z   Downloaded crypto-common v0.1.7
+2026-12-11T10:17:43.4292661Z   Downloaded cpufeatures v0.2.17
+2026-12-11T10:17:43.4312914Z   Downloaded generic-array v0.14.7
+2026-12-11T10:17:43.4332354Z   Downloaded keccak v0.1.6
+2026-12-11T10:17:43.4349037Z   Downloaded digest v0.10.7
+2026-12-11T10:17:43.4372122Z   Downloaded num-rational v0.4.2
+2026-12-11T10:17:43.4388399Z   Downloaded zmij v1.0.23
+2026-12-11T10:17:43.4412998Z   Downloaded find-msvc-tools v0.1.17
+2026-12-11T10:17:43.4438133Z   Downloaded sha2 v0.10.9
+2026-12-11T10:17:43.4463017Z   Downloaded smallvec v1.16.6
+2026-12-11T10:17:43.4477846Z   Downloaded num-integer v0.1.47
+2026-12-11T10:17:43.4494979Z   Downloaded pkg-config v0.3.34
+2026-12-11T10:17:43.4510432Z   Downloaded serde_core v1.0.230
+2026-12-11T10:17:43.4537945Z   Downloaded num-traits v0.2.19
+2026-12-11T10:17:43.4564578Z   Downloaded cc v1.13.0
+2026-12-11T10:17:43.4609245Z   Downloaded memchr v2.8.4
+2026-12-11T10:17:43.4685058Z   Downloaded serde_json v1.0.157
+2026-12-11T10:17:43.4761358Z   Downloaded typenum v1.20.1
+2026-12-11T10:17:43.4797035Z   Downloaded num-bigint v0.4.6
+2026-12-11T10:17:43.4843610Z   Downloaded rusqlite v0.41.0
+2026-12-11T10:17:43.4914493Z   Downloaded vcpkg v0.2.15
+2026-12-11T10:17:43.5440124Z   Downloaded sha3 v0.10.8
+2026-12-11T10:17:43.5485299Z   Downloaded libsqlite3-sys v0.39.1
+2026-12-11T10:17:43.6173620Z    Compiling version_check v0.9.5
+2026-12-11T10:17:43.6185399Z    Compiling typenum v1.20.1
+2026-12-11T10:17:46.7549247Z    Compiling autocfg v1.5.1
+2026-12-11T10:17:46.7615125Z    Compiling generic-array v0.14.7
+2026-12-11T10:17:47.2422885Z    Compiling num-traits v0.2.19
+2026-12-11T10:17:48.4165763Z    Compiling find-msvc-tools v0.1.17
+2026-12-11T10:17:48.6475536Z    Compiling shlex v2.0.1
+2026-12-11T10:17:48.7741331Z    Compiling cc v1.13.0
+2026-12-11T10:17:48.9812924Z    Compiling block-buffer v0.10.4
+2026-12-11T10:17:49.0817833Z    Compiling crypto-common v0.1.7
+2026-12-11T10:17:50.3512946Z    Compiling zmij v1.0.23
+2026-12-11T10:17:50.4288730Z    Compiling serde_core v1.0.230
+2026-12-11T10:17:50.4760838Z    Compiling pkg-config v0.3.34
+2026-12-11T10:17:50.5915711Z    Compiling vcpkg v0.2.15
+2026-12-11T10:17:50.9455466Z    Compiling num-integer v0.1.47
+2026-12-11T10:17:51.1629592Z    Compiling libsqlite3-sys v0.39.1
+2026-12-11T10:17:51.3296754Z    Compiling digest v0.10.7
+2026-12-11T10:17:51.4730918Z    Compiling serde_json v1.0.157
+2026-12-11T10:17:51.7668283Z    Compiling num-bigint v0.4.6
+2026-12-11T10:18:00.1075089Z    Compiling itoa v1.0.19
+2026-12-11T10:18:00.3363143Z    Compiling memchr v2.8.4
+2026-12-11T10:18:01.6781772Z    Compiling cpufeatures v0.2.17
+2026-12-11T10:18:01.7115298Z    Compiling keccak v0.1.6
+2026-12-11T10:18:03.0785619Z    Compiling cfg-if v1.0.5
+2026-12-11T10:18:03.1152902Z    Compiling sha2 v0.10.9
+2026-12-11T10:18:05.2075330Z    Compiling sha3 v0.10.8
+2026-12-11T10:18:08.4488205Z    Compiling num-rational v0.4.2
+2026-12-11T10:18:09.9375219Z    Compiling bitflags v2.13.2
+2026-12-11T10:18:10.2543049Z    Compiling smallvec v1.16.6
+2026-12-11T10:18:10.4668931Z    Compiling fallible-streaming-iterator v0.1.9
+2026-12-11T10:18:10.5711899Z    Compiling fallible-iterator v0.3.0
+2026-12-11T10:18:10.9165914Z    Compiling bce-native-foundation v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-022-R2/native/BCE-011-A)
+2026-12-11T10:18:44.7816251Z    Compiling rusqlite v0.41.0
+2026-12-11T10:18:45.4727228Z    Compiling bce-native-memory v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-022-R2/native/BCE-011-B)
+2026-12-11T10:18:46.6838576Z    Compiling bce-native-runtime v0.1.0 (/home/runner/work/JARVIS/JARVIS/research/bce-executable-memory/BCE-022-R2/native/BCE-011-D)
+2026-12-11T10:18:55.5155887Z     Finished `release` profile [optimized] target(s) in 1m 12s
+2026-12-11T10:18:56.1908528Z ##[group]Run $exe = 'BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime'
+2026-12-11T10:18:56.1909729Z [36;1m$exe = 'BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime'[0m
+2026-12-11T10:18:56.1910553Z [36;1mif ($env:RUNNER_OS -eq 'Windows') { $exe += '.exe' }[0m
+2026-12-11T10:18:56.1912443Z [36;1mpython -B -c "import hashlib,sys,platform,json,pathlib; print('BCE022_R21_HOST '+json.dumps({'host':platform.platform(),'python':sys.version,'exe_sha256':hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()},sort_keys=True))" $exe[0m
+2026-12-11T10:18:56.1914516Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:18:56.1915264Z [36;1mpython -B -u BCE-022-R2.1/native_checks_r21.py --exe $exe[0m
+2026-12-11T10:18:56.1916011Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-11T10:18:56.1964888Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-11T10:18:56.1965405Z env:
+2026-12-11T10:18:56.1965779Z   CARGO_NET_RETRY: 0
+2026-12-11T10:18:56.1966176Z   CARGO_HTTP_TIMEOUT: 30
+2026-12-11T10:18:56.1966585Z   CARGO_TERM_COLOR: never
+2026-12-11T10:18:56.1967002Z ##[endgroup]
+2026-12-11T10:18:56.5426296Z BCE022_R21_HOST {"exe_sha256": "75960c9cd6a8ebc7602c568c6591548ce60fe01ad2b17f9098c6fe4cb2c19669", "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"}
+2026-12-11T10:18:56.8635277Z BCE022_R2_CHECK {"name": "invalid_tail", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 16.133752000001778, "phase": "open_begin"}, {"arrival_ms": 16.6747909999998, "phase": "open_end"}, {"arrival_ms": 16.682705999997438, "phase": "read_begin"}, {"arrival_ms": 16.685401000003708, "phase": "read_end"}, {"arrival_ms": 16.68721400000095, "phase": "handle_begin"}, {"arrival_ms": 16.7408340000037, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.832385000000727, "phase": "handle_end"}, {"arrival_ms": 16.83828599999515, "phase": "flush_begin"}, {"arrival_ms": 16.882488000007356, "phase": "flush_end"}, {"arrival_ms": 16.885263000006034, "phase": "read_begin"}, {"arrival_ms": 16.887007000008225, "phase": "read_end"}, {"arrival_ms": 16.88871000000347, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 26.687281000008056, "frames": 1, "io": {"exit_seen_ms": 26.654080000000135, "spawn_done_ms": 0.5505480000067564, "stderr_eof_ms": 17.091639000000214, "stdout_bytes": 44, "stdout_done_ms": 17.130348999998546, "stdout_frames": 1, "write_begin_ms": 1.370176999998307, "write_done_ms": 1.4644029999999475}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:56.9341149Z BCE022_R2_CHECK {"name": "raw_macro", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.620373000004406, "phase": "open_begin"}, {"arrival_ms": 16.18424500000515, "phase": "open_end"}, {"arrival_ms": 16.18731099999593, "phase": "read_begin"}, {"arrival_ms": 16.189405000005763, "phase": "read_end"}, {"arrival_ms": 16.19111800000894, "phase": "handle_begin"}, {"arrival_ms": 16.237234000001877, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.329706000007604, "phase": "handle_end"}, {"arrival_ms": 16.335878000006687, "phase": "flush_begin"}, {"arrival_ms": 16.371293999995373, "phase": "flush_end"}, {"arrival_ms": 16.373548000004234, "phase": "read_begin"}, {"arrival_ms": 16.379839999999035, "phase": "read_end"}, {"arrival_ms": 16.382043999996654, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 25.99949800000445, "frames": 1, "io": {"exit_seen_ms": 25.9639610000022, "spawn_done_ms": 0.48129799999685474, "stderr_eof_ms": 16.608005999998454, "stdout_bytes": 60, "stdout_done_ms": 16.665805000002365, "stdout_frames": 1, "write_begin_ms": 0.6979919999992035, "write_done_ms": 0.7090929999975515}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.0149699Z BCE022_R2_CHECK {"name": "empty", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.637053999995487, "phase": "open_begin"}, {"arrival_ms": 16.195496000008802, "phase": "open_end"}, {"arrival_ms": 16.199494000005643, "phase": "read_begin"}, {"arrival_ms": 16.220282000006137, "phase": "read_end"}, {"arrival_ms": 16.22264700000642, "phase": "handle_begin"}, {"arrival_ms": 16.263301999998703, "phase": "handle_end"}, {"arrival_ms": 16.269954999998504, "phase": "flush_begin"}, {"arrival_ms": 16.309738000003904, "phase": "flush_end"}, {"arrival_ms": 16.31238299999893, "phase": "read_begin"}, {"arrival_ms": 16.318483999995692, "phase": "read_end"}, {"arrival_ms": 16.321059000006244, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 26.05249700000911, "frames": 1, "io": {"exit_seen_ms": 26.013895000005505, "spawn_done_ms": 0.5134379999987004, "stderr_eof_ms": 16.53079999999818, "stdout_bytes": 41, "stdout_done_ms": 16.57561400000418, "stdout_frames": 1, "write_begin_ms": 0.7503100000008089, "write_done_ms": 0.7617109999955574}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.0867229Z BCE022_R2_CHECK {"name": "count_cap", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 16.506255999999553, "phase": "open_begin"}, {"arrival_ms": 17.05996900000173, "phase": "open_end"}, {"arrival_ms": 17.068405000003395, "phase": "read_begin"}, {"arrival_ms": 17.070900000007327, "phase": "read_end"}, {"arrival_ms": 17.07301300000097, "phase": "handle_begin"}, {"arrival_ms": 17.165005000009614, "phase": "handle_end"}, {"arrival_ms": 17.172037999998224, "phase": "flush_begin"}, {"arrival_ms": 17.391326000009144, "phase": "flush_end"}, {"arrival_ms": 17.39466200000095, "phase": "read_begin"}, {"arrival_ms": 17.3972770000006, "phase": "read_end"}, {"arrival_ms": 17.40333800000826, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 26.107007999996767, "frames": 1, "io": {"exit_seen_ms": 26.06063199999653, "spawn_done_ms": 0.5639820000027385, "stderr_eof_ms": 17.47795699999699, "stdout_bytes": 41, "stdout_done_ms": 17.51281399999982, "stdout_frames": 1, "write_begin_ms": 0.7771200000092904, "write_done_ms": 0.7900540000065348}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.1579772Z BCE022_R2_CHECK {"name": "read_only", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 18.329927999999995, "phase": "open_begin"}, {"arrival_ms": 18.8519929999984, "phase": "open_end"}, {"arrival_ms": 18.861110000003123, "phase": "read_begin"}, {"arrival_ms": 18.863414000009016, "phase": "read_end"}, {"arrival_ms": 18.865387000005285, "phase": "handle_begin"}, {"arrival_ms": 18.871289000003344, "phase": "handle_end"}, {"arrival_ms": 18.873192000000927, "phase": "flush_begin"}, {"arrival_ms": 18.914679000005208, "phase": "flush_end"}, {"arrival_ms": 18.917074000000866, "phase": "read_begin"}, {"arrival_ms": 18.923396000005255, "phase": "read_end"}, {"arrival_ms": 18.925640000006183, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 26.17059700000368, "frames": 1, "io": {"exit_seen_ms": 26.114663000001315, "spawn_done_ms": 0.6225510000064105, "stderr_eof_ms": 19.132034999998382, "stdout_bytes": 47, "stdout_done_ms": 19.187115999997673, "stdout_frames": 1, "write_begin_ms": 0.855907000001821, "write_done_ms": 0.8678789999976289}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.2324832Z BCE022_R2_CHECK {"name": "fixture_authority", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.723175000005085, "phase": "open_begin"}, {"arrival_ms": 16.543796999997085, "phase": "open_end"}, {"arrival_ms": 16.546953000002418, "phase": "read_begin"}, {"arrival_ms": 16.54889600000331, "phase": "read_end"}, {"arrival_ms": 16.550829999999905, "phase": "handle_begin"}, {"arrival_ms": 16.55297400000677, "phase": "handle_end"}, {"arrival_ms": 16.554948000006675, "phase": "flush_begin"}, {"arrival_ms": 16.556680999997297, "phase": "flush_end"}, {"arrival_ms": 16.558423999995853, "phase": "read_begin"}, {"arrival_ms": 16.560709000003726, "phase": "read_end"}, {"arrival_ms": 16.562681999999995, "phase": "exit"}], "diagnostic_bytes": 254, "elapsed_ms": 26.056854000003682, "frames": 1, "io": {"exit_seen_ms": 26.024954999996908, "spawn_done_ms": 0.527364000006969, "stderr_eof_ms": 16.567000000009102, "stdout_bytes": 48, "stdout_done_ms": 16.498921999996696, "stdout_frames": 1, "write_begin_ms": 0.7619210000058274, "write_done_ms": 0.7743740000023536}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.3202817Z BCE022_R2_CHECK {"name": "revoked_tail", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.689322000000061, "phase": "open_begin"}, {"arrival_ms": 16.210834999995427, "phase": "open_end"}, {"arrival_ms": 16.21832899999731, "phase": "read_begin"}, {"arrival_ms": 16.22040299999128, "phase": "read_end"}, {"arrival_ms": 16.22225599999183, "phase": "handle_begin"}, {"arrival_ms": 16.279482999991046, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.373008000002187, "phase": "handle_end"}, {"arrival_ms": 16.37571300000218, "phase": "flush_begin"}, {"arrival_ms": 16.408142999992492, "phase": "flush_end"}, {"arrival_ms": 16.410597999993115, "phase": "read_begin"}, {"arrival_ms": 16.416868999996836, "phase": "read_end"}, {"arrival_ms": 16.418942999990804, "phase": "exit"}], "diagnostic_bytes": 287, "elapsed_ms": 25.94405399999289, "frames": 1, "io": {"exit_seen_ms": 25.91561100000206, "spawn_done_ms": 0.4459119999893346, "stderr_eof_ms": 16.612022999993314, "stdout_bytes": 61, "stdout_done_ms": 16.665821999993113, "stdout_frames": 1, "write_begin_ms": 0.6325199999963615, "write_done_ms": 0.6436110000009876}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.3931191Z BCE022_R2_CHECK {"name": "sql_abort", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.721153000001209, "phase": "open_begin"}, {"arrival_ms": 16.286468000004106, "phase": "open_end"}, {"arrival_ms": 16.29409200000964, "phase": "read_begin"}, {"arrival_ms": 16.296535999998696, "phase": "read_end"}, {"arrival_ms": 16.29859000000522, "phase": "handle_begin"}, {"arrival_ms": 16.352800999996475, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.433973000005153, "phase": "bulk_validate_end"}, {"arrival_ms": 16.436588000004804, "phase": "bulk_begin_wait"}, {"arrival_ms": 16.46465999999691, "phase": "bulk_begin_done"}, {"arrival_ms": 16.72936399999969, "phase": "handle_end"}, {"arrival_ms": 16.732640000000742, "phase": "flush_begin"}, {"arrival_ms": 16.743540999996753, "phase": "flush_end"}, {"arrival_ms": 16.75497200000109, "phase": "read_begin"}, {"arrival_ms": 16.795647999998664, "phase": "read_end"}, {"arrival_ms": 16.798303000001624, "phase": "exit"}], "diagnostic_bytes": 376, "elapsed_ms": 26.066264000007777, "frames": 1, "io": {"exit_seen_ms": 26.00881700000457, "spawn_done_ms": 0.538465000005317, "stderr_eof_ms": 16.996282000008023, "stdout_bytes": 37, "stdout_done_ms": 17.048017000007576, "stdout_frames": 1, "write_begin_ms": 0.7496790000089959, "write_done_ms": 0.7622020000042085}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "native rejection", "returncode": 0, "status": "HOLD"}}
+2026-12-11T10:18:57.4384961Z BCE022_R2_CHECK {"name": "normal_duplicate", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.400172999989081, "phase": "open_begin"}, {"arrival_ms": 15.894054000000324, "phase": "open_end"}, {"arrival_ms": 15.902078999999958, "phase": "read_begin"}, {"arrival_ms": 15.904542999990667, "phase": "read_end"}, {"arrival_ms": 15.906677999993235, "phase": "handle_begin"}, {"arrival_ms": 15.962942999991014, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.055724999986865, "phase": "bulk_validate_end"}, {"arrival_ms": 16.05855099998621, "phase": "bulk_begin_wait"}, {"arrival_ms": 16.083787999988886, "phase": "bulk_begin_done"}, {"arrival_ms": 16.263552999987496, "phase": "bulk_rows_written"}, {"arrival_ms": 16.266678999997453, "phase": "bulk_commit_begin"}, {"arrival_ms": 17.418427999999153, "phase": "bulk_commit_end"}, {"arrival_ms": 17.427183999998874, "phase": "bulk_refresh_begin"}, {"arrival_ms": 17.554320999991546, "phase": "bulk_refresh_end"}, {"arrival_ms": 17.561254000000304, "phase": "handle_end"}, {"arrival_ms": 17.563247999987652, "phase": "flush_begin"}, {"arrival_ms": 17.863167999990992, "phase": "flush_end"}, {"arrival_ms": 17.866142999992007, "phase": "read_begin"}, {"arrival_ms": 17.868166999988944, "phase": "read_end"}, {"arrival_ms": 17.870200999993813, "phase": "exit"}], "diagnostic_bytes": 529, "elapsed_ms": 26.097009999986653, "frames": 1, "io": {"exit_seen_ms": 26.057184999999095, "spawn_done_ms": 0.4969469999878129, "stderr_eof_ms": 17.874769999991713, "stdout_bytes": 449, "stdout_done_ms": 17.815507999998204, "stdout_frames": 1, "write_begin_ms": 0.701919999997358, "write_done_ms": 0.8177859999989323}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK"}}
+2026-12-11T10:18:57.5099167Z BCE022_R2_CHECK {"name": "precommit", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.801871999997275, "phase": "open_begin"}, {"arrival_ms": 16.37461100000337, "phase": "open_end"}, {"arrival_ms": 16.38213500000063, "phase": "read_begin"}, {"arrival_ms": 16.384639999998285, "phase": "read_end"}, {"arrival_ms": 16.38686399999756, "phase": "handle_begin"}, {"arrival_ms": 16.441595999992842, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.522906999995257, "phase": "bulk_validate_end"}, {"arrival_ms": 16.525631999996904, "phase": "bulk_begin_wait"}, {"arrival_ms": 16.55362500000024, "phase": "bulk_begin_done"}, {"arrival_ms": 16.737407999997345, "phase": "bulk_rows_written"}], "diagnostic_bytes": 271, "elapsed_ms": 26.034202999994704, "frames": 1, "io": {"exit_seen_ms": 26.00122100000135, "spawn_done_ms": 0.5005849999974998, "stderr_eof_ms": 16.953821999990737, "stdout_done_ms": 16.91033999999547, "write_begin_ms": 0.7370659999992313, "write_done_ms": 0.7483170000028849}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "worker exit", "returncode": 17, "status": "HOLD"}}
+2026-12-11T10:18:57.5620903Z BCE022_R21_RECOVERY {"phase": "precommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 51.557240000008164, "frames": 1, "io": {"exit_seen_ms": 51.51496100000941, "spawn_done_ms": 0.8423720000081403, "stderr_eof_ms": 45.063824999999724, "stdout_bytes": 200, "stdout_done_ms": 45.10537400000203, "stdout_frames": 1, "write_begin_ms": 1.0359529999988126, "write_done_ms": 1.2625460000066369}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {"-journal": 12824}, "after_target": {}, "before": {"-journal": 12824}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.45.1", "target_bytes": 36864}]}}
+2026-12-11T10:18:57.6435790Z BCE022_R21_CRASH_PASS {"cells": 8, "phase": "precommit", "sequence": 8}
+2026-12-11T10:18:57.6704598Z BCE022_R2_CHECK {"name": "postcommit", "receipt": {"accounting_samples": [], "diagnostic": [{"arrival_ms": 15.751948999991328, "phase": "open_begin"}, {"arrival_ms": 16.29391999999541, "phase": "open_end"}, {"arrival_ms": 16.30229599999211, "phase": "read_begin"}, {"arrival_ms": 16.304609999991726, "phase": "read_end"}, {"arrival_ms": 16.306483999997567, "phase": "handle_begin"}, {"arrival_ms": 16.358530999994514, "phase": "bulk_validate_begin"}, {"arrival_ms": 16.45364799999527, "phase": "bulk_validate_end"}, {"arrival_ms": 16.4572049999947, "phase": "bulk_begin_wait"}, {"arrival_ms": 16.4635670000024, "phase": "bulk_begin_done"}, {"arrival_ms": 16.62572899999759, "phase": "bulk_rows_written"}, {"arrival_ms": 16.628705000002242, "phase": "bulk_commit_begin"}, {"arrival_ms": 17.923620999994228, "phase": "bulk_commit_end"}], "diagnostic_bytes": 331, "elapsed_ms": 26.262678999998457, "frames": 1, "io": {"exit_seen_ms": 26.232582999995202, "spawn_done_ms": 0.7388490000010961, "stderr_eof_ms": 18.176893000003247, "stdout_done_ms": 18.136767999990866, "write_begin_ms": 0.971301999996399, "write_done_ms": 0.9822729999910962}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "reason": "worker exit", "returncode": 23, "status": "HOLD"}}
+2026-12-11T10:18:57.7238794Z BCE022_R21_RECOVERY {"phase": "postcommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 52.41969900001209, "frames": 1, "io": {"exit_seen_ms": 52.37826200000484, "spawn_done_ms": 1.7791400000106705, "stderr_eof_ms": 44.94713800001193, "stdout_bytes": 166, "stdout_done_ms": 45.002891999999406, "stdout_frames": 1, "write_begin_ms": 1.9690330000088352, "write_done_ms": 2.062708000011071}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {}, "after_target": {}, "before": {}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.45.1", "target_bytes": 36864}]}}
+2026-12-11T10:18:57.8060103Z BCE022_R21_CRASH_PASS {"cells": 12, "phase": "postcommit", "sequence": 12}
+2026-12-11T10:18:57.8380903Z BCE022_R2_CHECKS {"count": 11, "exe_sha256": "75960c9cd6a8ebc7602c568c6591548ce60fe01ad2b17f9098c6fe4cb2c19669", "status": "PASS_IN_SCOPE", "tests": ["invalid_tail", "raw_macro", "empty", "count_cap", "read_only", "fixture_authority", "revoked_tail", "sql_abort", "normal_duplicate", "precommit", "postcommit"]}
+2026-12-11T10:18:58.4751840Z Post job cleanup.
+2026-12-11T10:18:58.5795206Z [command]/usr/bin/git version
+2026-12-11T10:18:58.5865066Z git version 2.56.1
+2026-12-11T10:18:58.5957564Z Temporarily overriding HOME='/home/runner/work/_temp/15de6dae-e939-4a8b-aa4d-f80e29143036' before making global git config changes
+2026-12-11T10:18:58.5972969Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T10:18:58.5995552Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/JARVIS/JARVIS
+2026-12-11T10:18:58.6038828Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T10:18:58.6077139Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T10:18:58.6551678Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T10:18:58.6654347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T10:18:58.7272969Z Cleaning up orphan processes
+2026-12-11T10:18:58.7782234Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
