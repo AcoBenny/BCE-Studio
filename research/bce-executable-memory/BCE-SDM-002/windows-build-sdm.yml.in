@@ -1,5 +1,5 @@
-# INERT SDM-002 + R2 TEMPLATE. Activate only with exact parent and separate owner CI approval. Public binary artifact requires explicit admission.
-name: BCE Studio 0.7 R2-SDM Windows candidate
+# INERT SDM-004 + R2 TEMPLATE. Activate only with exact parent and separate owner CI approval. Public binary artifact requires explicit admission.
+name: BCE Studio 0.7 R2-SDM Defender-qualified Windows candidate
 on:
   push:
     branches: [research/bce-sdm-002]
@@ -69,6 +69,10 @@ jobs:
           python -B BCE-SDM-002/test_sdm_entry.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B BCE-SDM-002/sdm_entry.py check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-SDM-002/test_defender_trust.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-SDM-002/test_defender_trust.py --native
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B BCE-023-B/test_release_gate.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -169,7 +173,7 @@ jobs:
           $python = Join-Path $payload 'runtime/python.exe'
           $app = Join-Path $payload 'app'
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-          & $hostPython -B BCE-023-B/portability_entry.py qualify --payload $payload
+          & $hostPython -B BCE-SDM-002/sdm_entry.py qualify --payload $payload
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $qa = (Resolve-Path BCE-023-B/packaged_qa.py).Path
           Push-Location -LiteralPath $payload

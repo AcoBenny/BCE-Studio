@@ -10,16 +10,35 @@ import portability_entry as R
 PINS={R2/'portability_entry.py':'df508d0b8d5ff4cdcd6fddf22b1ede18598e00a5',
       R2/'runtime_probe.py':'2a5995d34a235c92c1df715411653dda2896a1c1',
       BASE/'smoke.py':'a5ee2bc5ac8ff0b3e926e24b12a1a8dd6a3edb88',
-      HERE/'SDM.ps1':'dd0c03dbce0cecd510e90d6ff8aea707a0d0ef45'}
+      HERE/'SDM.ps1':'dd0c03dbce0cecd510e90d6ff8aea707a0d0ef45',
+      HERE/'defender_trust.py':'ffde72faf26556f396990d13a0f07bd2c80cb9aa'}
 def pinned(p):
     b=p.read_bytes()
     R.need(R.gitsha(b)==PINS[p],'SDM source identity mismatch: '+p.name)
     return b
 
+def derive_probe():
+    source=pinned(R2/'runtime_probe.py').decode()
+    source=R.replace(source,'def origin(path,runtime,windows,local):','def origin(path,runtime,windows,local,external=None):')
+    source=R.replace(source,"    need(path.is_relative_to(windows/'System32') or path.is_relative_to(windows/'WinSxS'),'Unexpected loaded module: '+str(path))",
+        "    if not (path.is_relative_to(windows/'System32') or path.is_relative_to(windows/'WinSxS')):\n        need(external is not None,'Unexpected loaded module: '+str(path))\n        return external(path)")
+    source=R.replace(source,"    for i in range(count.value//C.sizeof(W.HMODULE)):",
+        "    verified={}\n    def external(raw,path):\n        need(raw==path,'External module canonical path mismatch')\n        label,evidence=verify_defender(raw)\n        verified[path]=evidence\n        return label\n    for i in range(count.value//C.sizeof(W.HMODULE)):")
+    source=R.replace(source,"        path=Path(buf.value).resolve();rows.append({'name':path.name,'origin':origin(path,runtime,windows,local)})",
+        "        raw=Path(buf.value);path=raw.resolve()\n        label=origin(path,runtime,windows,local,lambda p:external(raw,p))\n        row={'name':path.name,'origin':label}\n        if path in verified:row['trust']=verified[path]\n        rows.append(row)")
+    derived=pinned(HERE/'defender_trust.py').decode()+'\n'+source
+    compile(derived,'runtime_probe.py','exec')
+    return derived
+
+def derive_qualifier(s):
+    s=R.derive_qualifier(s)
+    return R.replace(s,"[here.parent/'BCE-023-B/runtime_probe.py','--runtime',exe.parent,'--app',app,'--smoke',here/'smoke.py']",
+        "[dest/'sdm/runtime_probe.py','--runtime',exe.parent,'--app',app,'--smoke',dest/'sdm/smoke.py']")
+
 def attach(kit,payload):
     folder=payload/'sdm';folder.mkdir()
-    for path in (R2/'runtime_probe.py',BASE/'smoke.py'):
-        (folder/path.name).write_bytes(pinned(path))
+    (folder/'runtime_probe.py').write_bytes(derive_probe().encode('utf-8'))
+    (folder/'smoke.py').write_bytes(pinned(BASE/'smoke.py'))
     (kit/'SDM.ps1').write_bytes(pinned(HERE/'SDM.ps1'))
 
 def finish(kit,payload):
@@ -39,13 +58,19 @@ def derive(s):
     return s
 
 def main():
-    R.need(len(sys.argv)>=2 and sys.argv[1] in ('build','check'),'Expected build or check')
+    R.need(len(sys.argv)>=2 and sys.argv[1] in ('build','qualify','check'),'Expected build, qualify or check')
     mode=sys.argv.pop(1)
     for p in PINS:pinned(p)
     sources={name:R.read(name) for name in R.PINS}
-    code=compile(derive(sources['build_kit.py'].decode()),str(BASE/'build_kit.py'),'exec')
+    probe=derive_probe()
+    builder=derive(sources['build_kit.py'].decode())
+    qualifier=derive_qualifier(sources['qualify_install.py'].decode())
+    compile(builder,str(BASE/'build_kit.py'),'exec');compile(qualifier,str(BASE/'qualify_install.py'),'exec')
     if mode=='check':
-        print('BCE_SDM_DERIVED_BUILDER',hashlib.sha256(derive(sources['build_kit.py'].decode()).encode()).hexdigest(),flush=True);return
+        print('BCE_SDM_DERIVED_BUILDER',hashlib.sha256(builder.encode()).hexdigest(),flush=True)
+        print('BCE_SDM_DERIVED_PROBE',hashlib.sha256(probe.encode()).hexdigest(),flush=True)
+        print('BCE_SDM_DERIVED_QUALIFIER',hashlib.sha256(qualifier.encode()).hexdigest(),flush=True);return
     sys.path.insert(0,str(BASE))
-    exec(code,{'__file__':str(BASE/'build_kit.py'),'__name__':'__main__','attach':attach,'finish':finish})
+    name='build_kit.py' if mode=='build' else 'qualify_install.py'
+    exec(compile(builder if mode=='build' else qualifier,str(BASE/name),'exec'),{'__file__':str(BASE/name),'__name__':'__main__','attach':attach,'finish':finish})
 if __name__=='__main__':main()
