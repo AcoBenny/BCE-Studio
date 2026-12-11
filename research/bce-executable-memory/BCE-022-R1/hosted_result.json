@@ -1,0 +1,1592 @@
+{
+  "scope": "Implementer log readback; GUIDED/MIXED_HOST. Three benchmark pairs per host checked against explicit expected facts/answers, medians recomputed. Compressed evidence chunk ordering/count checked, gzip payload digest not independently recomputed. No independent certification.",
+  "run_id": 48754320093,
+  "source_commit": "6402f4fc33f46782584d6a1a9d2273307491b23a",
+  "jobs": [
+    {
+      "id": 149877735756,
+      "name": "native (windows-2022)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48754320093,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify frozen sources and toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Windows handle and Job accounting diagnostic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "R1 transport tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "R1 adapter tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Locked native tests and build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "R1 lifecycle parity and crash recovery",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8
+        },
+        {
+          "name": "Matched single vs grouped native benchmark",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 149877736400,
+      "name": "native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48754320093,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Verify frozen sources and toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Windows handle and Job accounting diagnostic",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4
+        },
+        {
+          "name": "R1 transport tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "R1 adapter tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Locked native tests and build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "R1 lifecycle parity and crash recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Matched single vs grouped native benchmark",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "results": {
+    "Windows": {
+      "job_id": 149877735756,
+      "host": {
+        "event": "host",
+        "exe_sha256": "8b583f84d4b756314f4e7cd06003492631271e30259678d343510ab71cc0b41f",
+        "generated_git_blobs": {
+          "cognition_r1.py": "87904a0caf3fd85953c96d7591685ba160d8489b",
+          "imagination_r1.py": "f70e509869d2c09dca93220e4e2b356d35e7c3d3",
+          "plasticity_r1.py": "82cdf62fbe11ebae5de5fb11a56fe469ca8c892a",
+          "qualify_r1.py": "415cdac8ca7aa456d1340c13c7652ee28c5b757b",
+          "test_port_r1.py": "c4f9c214c1cbb8058143f6e9f3e04b0ee340cbaf"
+        },
+        "host": "Windows-2022Server-10.0.20348-SP0",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+      },
+      "stages": [
+        {
+          "event": "stage_pass",
+          "result": [
+            {
+              "committed": false,
+              "phase": "precommit",
+              "receipt": {
+                "accounting_samples": [
+                  {
+                    "account": {
+                      "job_active_processes": 0,
+                      "job_kernel_cpu_s": 0,
+                      "job_terminated_processes": 0,
+                      "job_total_processes": 1,
+                      "job_user_cpu_s": 0
+                    },
+                    "phase": "exited_handle_open"
+                  },
+                  {
+                    "account": {
+                      "job_active_processes": 0,
+                      "job_kernel_cpu_s": 0,
+                      "job_terminated_processes": 0,
+                      "job_total_processes": 1,
+                      "job_user_cpu_s": 0
+                    },
+                    "phase": "local_handle_released"
+                  }
+                ],
+                "elapsed_ms": 0,
+                "frames": 1,
+                "job_active_processes": 0,
+                "job_kernel_cpu_s": 0,
+                "job_terminated_processes": 0,
+                "job_total_processes": 1,
+                "job_user_cpu_s": 0,
+                "limits": {
+                  "active_processes": 1,
+                  "commit_bytes": 268435456,
+                  "flags": 8974,
+                  "observed": true,
+                  "platform": "win32",
+                  "user_cpu_s": 5
+                },
+                "reason": "worker exit",
+                "returncode": 17,
+                "status": "HOLD"
+              }
+            },
+            {
+              "committed": true,
+              "phase": "postcommit",
+              "receipt": {
+                "accounting_samples": [
+                  {
+                    "account": {
+                      "job_active_processes": 0,
+                      "job_kernel_cpu_s": 0.015625,
+                      "job_terminated_processes": 0,
+                      "job_total_processes": 1,
+                      "job_user_cpu_s": 0
+                    },
+                    "phase": "exited_handle_open"
+                  },
+                  {
+                    "account": {
+                      "job_active_processes": 0,
+                      "job_kernel_cpu_s": 0.015625,
+                      "job_terminated_processes": 0,
+                      "job_total_processes": 1,
+                      "job_user_cpu_s": 0
+                    },
+                    "phase": "local_handle_released"
+                  }
+                ],
+                "elapsed_ms": 32.00000000001069,
+                "frames": 1,
+                "job_active_processes": 0,
+                "job_kernel_cpu_s": 0.015625,
+                "job_terminated_processes": 0,
+                "job_total_processes": 1,
+                "job_user_cpu_s": 0,
+                "limits": {
+                  "active_processes": 1,
+                  "commit_bytes": 268435456,
+                  "flags": 8974,
+                  "observed": true,
+                  "platform": "win32",
+                  "user_cpu_s": 5
+                },
+                "reason": "worker exit",
+                "returncode": 23,
+                "status": "HOLD"
+              }
+            }
+          ],
+          "stage": "recovery"
+        },
+        {
+          "event": "stage_pass",
+          "result": {
+            "base_unchanged": true,
+            "benchmark": {
+              "cold_verified_query_ms": [
+                8.064699999977165,
+                7.978700000023764,
+                8.416000000011081,
+                7.873700000004646,
+                7.858299999981,
+                8.013000000005377,
+                9.76280000000429,
+                8.488700000015115,
+                7.939499999991995,
+                7.914900000002945,
+                7.9471000000239655,
+                7.991500000002816
+              ],
+              "definition": "one end-to-end Store.query, fresh copy, proof checked; includes native process startup where applicable",
+              "median_ms": 7.98510000001329,
+              "queries": 12
+            },
+            "capacity": 1024,
+            "imported": 1024,
+            "lifecycle_ms": 96155.87519999997,
+            "publication_failure_isolated": true,
+            "reuse": {
+              "matches": [
+                [
+                  "power",
+                  "c",
+                  "48"
+                ]
+              ],
+              "status": "OK",
+              "verified": true
+            },
+            "revoked": [
+              "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+              "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+            ],
+            "scenarios": [
+              {
+                "comparison": {
+                  "added": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "base_status": "OK",
+                  "comparable_positive": true,
+                  "delta": "144",
+                  "removed": [
+                    [
+                      "power",
+                      "c",
+                      "48"
+                    ]
+                  ],
+                  "scenario_status": "OK"
+                },
+                "name": "double",
+                "result": {
+                  "matches": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "status": "OK",
+                  "verified": true
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "UNKNOWN"
+                },
+                "name": "missing",
+                "result": {
+                  "matches": [],
+                  "status": "UNKNOWN",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "CONFLICT"
+                },
+                "name": "conflict",
+                "result": {
+                  "matches": [],
+                  "status": "CONFLICT",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "HOLD"
+                },
+                "name": "guard",
+                "result": {
+                  "matches": [],
+                  "status": "HOLD",
+                  "verified": false
+                }
+              }
+            ],
+            "stale_approval_rejected": true,
+            "transfer": [
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh0",
+                    "0"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh1",
+                    "9/4"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh2",
+                    "75/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh3",
+                    "49/3"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh4",
+                    "5/12"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh5",
+                    "121/7"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh6",
+                    "32/45"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh7",
+                    "169/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh8",
+                    "16"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh9",
+                    "625/2"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh10",
+                    "2/147"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh11",
+                    "529/5"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              }
+            ]
+          },
+          "stage": "reference"
+        },
+        {
+          "event": "stage_fail",
+          "reason": "Native HOLD: wall timeout",
+          "stage": "native",
+          "type": "ValueError"
+        }
+      ],
+      "final": {
+        "event": "final",
+        "failures": [
+          {
+            "reason": "Native HOLD: wall timeout",
+            "stage": "native",
+            "type": "ValueError"
+          }
+        ],
+        "native": "HOLD",
+        "parity": "NOT_RUN",
+        "recovery": "PASS"
+      },
+      "benchmark": {
+        "reported": {
+          "exe_sha256": "8b583f84d4b756314f4e7cd06003492631271e30259678d343510ab71cc0b41f",
+          "median_ms": {
+            "grouped": {
+              "add_ms": 684.8209999999995,
+              "query_ms": 8.11820000001262,
+              "verified_total_ms": 702.733999999964
+            },
+            "single": {
+              "add_ms": 1069.6080000000165,
+              "query_ms": 69.47819999999183,
+              "verified_total_ms": 1161.9660000000067
+            }
+          },
+          "pairs": 3,
+          "parity": "PASS",
+          "scope": "Same native binary, 32 adds, 12 verified queries, final snapshot; no cross-host or general speed claim"
+        },
+        "raw_rows": [
+          {
+            "add_ms": 1791.891899999996,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 69.47819999999183,
+            "repeat": 0,
+            "verified_total_ms": 1871.602600000017,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 684.8209999999995,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 8.076000000016847,
+            "repeat": 0,
+            "verified_total_ms": 702.733999999964,
+            "worker_sessions": 3
+          },
+          {
+            "add_ms": 545.9878000000344,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 8.11820000001262,
+            "repeat": 1,
+            "verified_total_ms": 564.5769999999857,
+            "worker_sessions": 3
+          },
+          {
+            "add_ms": 820.3947999999741,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 68.78330000000688,
+            "repeat": 1,
+            "verified_total_ms": 898.939299999995,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 1069.6080000000165,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 82.98750000000155,
+            "repeat": 2,
+            "verified_total_ms": 1161.9660000000067,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 1611.1190999999963,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 9.83739999998079,
+            "repeat": 2,
+            "verified_total_ms": 1634.0549999999894,
+            "worker_sessions": 3
+          }
+        ],
+        "pair_checks": [
+          {
+            "repeat": 0,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          },
+          {
+            "repeat": 1,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          },
+          {
+            "repeat": 2,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          }
+        ],
+        "recomputed_medians": {
+          "single": {
+            "add_ms": 1069.6080000000165,
+            "query_ms": 69.47819999999183,
+            "verified_total_ms": 1161.9660000000067
+          },
+          "grouped": {
+            "add_ms": 684.8209999999995,
+            "query_ms": 8.11820000001262,
+            "verified_total_ms": 702.733999999964
+          }
+        },
+        "summary_matches": true,
+        "speedup": 1.6534933559498561,
+        "reduction_pct": 39.52198257092204
+      },
+      "diagnostic": {
+        "count": 20,
+        "by_phase": {
+          "before_exit": {
+            "1": 20
+          },
+          "signaled_handles_open": {
+            "0": 20
+          },
+          "sync_handle_closed": {
+            "0": 20
+          },
+          "after_popen_release": {
+            "0": 20
+          }
+        },
+        "errors": 0
+      },
+      "session_diagnostics": [
+        {
+          "ops": [
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add",
+            "add"
+          ],
+          "receipt": {
+            "accounting_samples": [
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.078125
+                },
+                "phase": "exited_handle_open"
+              },
+              {
+                "account": {
+                  "job_active_processes": 0,
+                  "job_kernel_cpu_s": 0.015625,
+                  "job_terminated_processes": 0,
+                  "job_total_processes": 1,
+                  "job_user_cpu_s": 0.078125
+                },
+                "phase": "local_handle_released"
+              }
+            ],
+            "elapsed_ms": 10000,
+            "frames": 32,
+            "job_active_processes": 0,
+            "job_kernel_cpu_s": 0.015625,
+            "job_terminated_processes": 0,
+            "job_total_processes": 1,
+            "job_user_cpu_s": 0.078125,
+            "limits": {
+              "active_processes": 1,
+              "commit_bytes": 268435456,
+              "flags": 8974,
+              "observed": true,
+              "platform": "win32",
+              "user_cpu_s": 5
+            },
+            "reason": "wall timeout",
+            "returncode": 1,
+            "status": "HOLD"
+          }
+        }
+      ],
+      "chunk_checks": [
+        {
+          "name": "recovery",
+          "expected": 1,
+          "observed": 1,
+          "ordered_complete": true,
+          "declared_sha256": "ca45d1382e07dbae5062fed9c24341e75a228e85d8b3fa737d7ea9eec81d46e3",
+          "declared_bytes": 1496
+        },
+        {
+          "name": "reference",
+          "expected": 23,
+          "observed": 23,
+          "ordered_complete": true,
+          "declared_sha256": "b0a36478b5fdf8ab250d2a1e79cedb526bd287df6420b31805936d89f2f101f4",
+          "declared_bytes": 165464
+        }
+      ]
+    },
+    "Linux": {
+      "job_id": 149877736400,
+      "host": {
+        "event": "host",
+        "exe_sha256": "3ed337b0698b622277cec39ec5c1dd33d4e9d9bcf5cf00224a7c0a0a49fe9ee6",
+        "generated_git_blobs": {
+          "cognition_r1.py": "87904a0caf3fd85953c96d7591685ba160d8489b",
+          "imagination_r1.py": "f70e509869d2c09dca93220e4e2b356d35e7c3d3",
+          "plasticity_r1.py": "82cdf62fbe11ebae5de5fb11a56fe469ca8c892a",
+          "qualify_r1.py": "415cdac8ca7aa456d1340c13c7652ee28c5b757b",
+          "test_port_r1.py": "c4f9c214c1cbb8058143f6e9f3e04b0ee340cbaf"
+        },
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "stages": [
+        {
+          "event": "stage_pass",
+          "result": [
+            {
+              "committed": false,
+              "phase": "precommit",
+              "receipt": {
+                "accounting_samples": [],
+                "elapsed_ms": 25.64173099999323,
+                "frames": 1,
+                "limits": {
+                  "as_bytes": 268435456,
+                  "cpu_s": 5,
+                  "enforcement": "rlimit bootstrap before exec",
+                  "file_bytes": 8388608,
+                  "platform": "linux"
+                },
+                "reason": "worker exit",
+                "returncode": 17,
+                "status": "HOLD"
+              }
+            },
+            {
+              "committed": true,
+              "phase": "postcommit",
+              "receipt": {
+                "accounting_samples": [],
+                "elapsed_ms": 25.655446000001803,
+                "frames": 1,
+                "limits": {
+                  "as_bytes": 268435456,
+                  "cpu_s": 5,
+                  "enforcement": "rlimit bootstrap before exec",
+                  "file_bytes": 8388608,
+                  "platform": "linux"
+                },
+                "reason": "worker exit",
+                "returncode": 23,
+                "status": "HOLD"
+              }
+            }
+          ],
+          "stage": "recovery"
+        },
+        {
+          "event": "stage_pass",
+          "result": {
+            "base_unchanged": true,
+            "benchmark": {
+              "cold_verified_query_ms": [
+                8.314837000000352,
+                8.202495999995563,
+                8.257569999997827,
+                8.227623999999878,
+                8.20112400000994,
+                8.240798999992194,
+                8.412887999995178,
+                8.108680999995954,
+                8.263459999994893,
+                8.118430000010335,
+                8.160368000005747,
+                8.491094000007138
+              ],
+              "definition": "one end-to-end Store.query, fresh copy, proof checked; includes native process startup where applicable",
+              "median_ms": 8.234211499996036,
+              "queries": 12
+            },
+            "capacity": 1024,
+            "imported": 1024,
+            "lifecycle_ms": 8334.913341000003,
+            "publication_failure_isolated": true,
+            "reuse": {
+              "matches": [
+                [
+                  "power",
+                  "c",
+                  "48"
+                ]
+              ],
+              "status": "OK",
+              "verified": true
+            },
+            "revoked": [
+              "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+              "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+            ],
+            "scenarios": [
+              {
+                "comparison": {
+                  "added": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "base_status": "OK",
+                  "comparable_positive": true,
+                  "delta": "144",
+                  "removed": [
+                    [
+                      "power",
+                      "c",
+                      "48"
+                    ]
+                  ],
+                  "scenario_status": "OK"
+                },
+                "name": "double",
+                "result": {
+                  "matches": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "status": "OK",
+                  "verified": true
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "UNKNOWN"
+                },
+                "name": "missing",
+                "result": {
+                  "matches": [],
+                  "status": "UNKNOWN",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "CONFLICT"
+                },
+                "name": "conflict",
+                "result": {
+                  "matches": [],
+                  "status": "CONFLICT",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "HOLD"
+                },
+                "name": "guard",
+                "result": {
+                  "matches": [],
+                  "status": "HOLD",
+                  "verified": false
+                }
+              }
+            ],
+            "stale_approval_rejected": true,
+            "transfer": [
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh0",
+                    "0"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh1",
+                    "9/4"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh2",
+                    "75/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh3",
+                    "49/3"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh4",
+                    "5/12"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh5",
+                    "121/7"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh6",
+                    "32/45"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh7",
+                    "169/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh8",
+                    "16"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh9",
+                    "625/2"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh10",
+                    "2/147"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh11",
+                    "529/5"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              }
+            ]
+          },
+          "stage": "reference"
+        },
+        {
+          "event": "stage_pass",
+          "result": {
+            "base_unchanged": true,
+            "benchmark": {
+              "cold_verified_query_ms": [
+                28.119826000008175,
+                28.39846899999543,
+                28.127994000001877,
+                28.197253000001865,
+                28.470022999997013,
+                28.478919000008318,
+                28.45766000000083,
+                28.4103019999975,
+                28.559630999993146,
+                28.551285000006033,
+                28.512461000005374,
+                28.46802999999909
+              ],
+              "definition": "one end-to-end Store.query, fresh copy, proof checked; includes native process startup where applicable",
+              "median_ms": 28.46284499999996,
+              "queries": 12
+            },
+            "capacity": 1024,
+            "imported": 1024,
+            "lifecycle_ms": 24940.551797999986,
+            "publication_failure_isolated": true,
+            "reuse": {
+              "matches": [
+                [
+                  "power",
+                  "c",
+                  "48"
+                ]
+              ],
+              "status": "OK",
+              "verified": true
+            },
+            "revoked": [
+              "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+              "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82"
+            ],
+            "scenarios": [
+              {
+                "comparison": {
+                  "added": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "base_status": "OK",
+                  "comparable_positive": true,
+                  "delta": "144",
+                  "removed": [
+                    [
+                      "power",
+                      "c",
+                      "48"
+                    ]
+                  ],
+                  "scenario_status": "OK"
+                },
+                "name": "double",
+                "result": {
+                  "matches": [
+                    [
+                      "power",
+                      "c",
+                      "192"
+                    ]
+                  ],
+                  "status": "OK",
+                  "verified": true
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "UNKNOWN"
+                },
+                "name": "missing",
+                "result": {
+                  "matches": [],
+                  "status": "UNKNOWN",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "CONFLICT"
+                },
+                "name": "conflict",
+                "result": {
+                  "matches": [],
+                  "status": "CONFLICT",
+                  "verified": false
+                }
+              },
+              {
+                "comparison": {
+                  "added": [],
+                  "base_status": "OK",
+                  "comparable_positive": false,
+                  "delta": null,
+                  "removed": [],
+                  "scenario_status": "HOLD"
+                },
+                "name": "guard",
+                "result": {
+                  "matches": [],
+                  "status": "HOLD",
+                  "verified": false
+                }
+              }
+            ],
+            "stale_approval_rejected": true,
+            "transfer": [
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh0",
+                    "0"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh1",
+                    "9/4"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh2",
+                    "75/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh3",
+                    "49/3"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh4",
+                    "5/12"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh5",
+                    "121/7"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh6",
+                    "32/45"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh7",
+                    "169/8"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh8",
+                    "16"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh9",
+                    "625/2"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh10",
+                    "2/147"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              },
+              {
+                "matches": [
+                  [
+                    "power",
+                    "fresh11",
+                    "529/5"
+                  ]
+                ],
+                "status": "OK",
+                "verified": true
+              }
+            ]
+          },
+          "stage": "native"
+        }
+      ],
+      "final": {
+        "event": "final",
+        "failures": [],
+        "native": "PASS_IN_SCOPE",
+        "parity": "PASS",
+        "recovery": "PASS"
+      },
+      "benchmark": {
+        "reported": {
+          "exe_sha256": "3ed337b0698b622277cec39ec5c1dd33d4e9d9bcf5cf00224a7c0a0a49fe9ee6",
+          "median_ms": {
+            "grouped": {
+              "add_ms": 55.973688000023,
+              "query_ms": 26.19100999999091,
+              "verified_total_ms": 110.0868670000068
+            },
+            "single": {
+              "add_ms": 827.372223000026,
+              "query_ms": 310.0196900000185,
+              "verified_total_ms": 1159.3309739999995
+            }
+          },
+          "pairs": 3,
+          "parity": "PASS",
+          "scope": "Same native binary, 32 adds, 12 verified queries, final snapshot; no cross-host or general speed claim"
+        },
+        "raw_rows": [
+          {
+            "add_ms": 827.372223000026,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 304.0635110000096,
+            "repeat": 0,
+            "verified_total_ms": 1159.3309739999995,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 55.973688000023,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 26.26677099999597,
+            "repeat": 0,
+            "verified_total_ms": 110.0868670000068,
+            "worker_sessions": 3
+          },
+          {
+            "add_ms": 59.30439100001195,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 26.19100999999091,
+            "repeat": 1,
+            "verified_total_ms": 113.24125100000515,
+            "worker_sessions": 3
+          },
+          {
+            "add_ms": 828.4862399999895,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 310.0196900000185,
+            "repeat": 1,
+            "verified_total_ms": 1166.2118950000036,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 820.7699300000115,
+            "command_count": 44,
+            "mode": "single",
+            "query_ms": 310.3917339999782,
+            "repeat": 2,
+            "verified_total_ms": 1159.1204709999943,
+            "worker_sessions": 45
+          },
+          {
+            "add_ms": 52.72776600000384,
+            "command_count": 44,
+            "mode": "grouped",
+            "query_ms": 26.12086400000635,
+            "repeat": 2,
+            "verified_total_ms": 106.64844699999776,
+            "worker_sessions": 3
+          }
+        ],
+        "pair_checks": [
+          {
+            "repeat": 0,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          },
+          {
+            "repeat": 1,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          },
+          {
+            "repeat": 2,
+            "matches_equal": true,
+            "snapshots_equal": true,
+            "expected_facts": true,
+            "command_count": [
+              44,
+              44
+            ],
+            "reported_sessions": [
+              45,
+              3
+            ]
+          }
+        ],
+        "recomputed_medians": {
+          "single": {
+            "add_ms": 827.372223000026,
+            "query_ms": 310.0196900000185,
+            "verified_total_ms": 1159.3309739999995
+          },
+          "grouped": {
+            "add_ms": 55.973688000023,
+            "query_ms": 26.19100999999091,
+            "verified_total_ms": 110.0868670000068
+          }
+        },
+        "summary_matches": true,
+        "speedup": 10.531056115893714,
+        "reduction_pct": 90.50427621888011
+      },
+      "diagnostic": {
+        "count": 0,
+        "by_phase": {
+          "before_exit": {},
+          "signaled_handles_open": {},
+          "sync_handle_closed": {},
+          "after_popen_release": {}
+        },
+        "errors": 0
+      },
+      "session_diagnostics": [],
+      "chunk_checks": [
+        {
+          "name": "recovery",
+          "expected": 1,
+          "observed": 1,
+          "ordered_complete": true,
+          "declared_sha256": "148ca01c1acdde9840f19a8ecf9e9559e54352608d8eb8dd3da95cda931b953f",
+          "declared_bytes": 602
+        },
+        {
+          "name": "reference",
+          "expected": 23,
+          "observed": 23,
+          "ordered_complete": true,
+          "declared_sha256": "15d72ad5206f210b07bcf9fc71839d0c93c98a625320ec8985fcf608b0974b07",
+          "declared_bytes": 165467
+        },
+        {
+          "name": "native",
+          "expected": 23,
+          "observed": 23,
+          "ordered_complete": true,
+          "declared_sha256": "6ac0e6378c3054b2d1cfe5a15546a04925224f9800436c033496f2da39e9a0c2",
+          "declared_bytes": 165476
+        }
+      ]
+    }
+  },
+  "summary": {
+    "windows": "build/transport/adapter/recovery/benchmark PASS; full native lifecycle HOLD at capacity expansion (32 adds, 10s wall timeout, user CPU 0.078125s, kernel CPU 0.015625s, complete final accounting); no failed accounting sample in this run; underlying wait cause unknown",
+    "linux": "full lifecycle parity PASS, 1024 cells, import/export 1024, 12 exact cases, scenario and cascade/restore/recovery PASS",
+    "linux_r1_reference_ms": 8.234211499996036,
+    "linux_r1_native_ms": 28.46284499999996,
+    "linux_r1_reference_lifecycle_ms": 8334.913341000003,
+    "linux_r1_native_lifecycle_ms": 24940.551797999986,
+    "prior_linux_native_lifecycle_ms": 120319.74654600001,
+    "comparison_warning": "prior Linux runner differs; historical timing is not matched R1 speedup. Single/grouped launch counts are derived from harness, not measured instrumentation.",
+    "budget": "owner reported $7.13 available; conservative remaining $6.65 after both $0.24 reserves if neither included. Actual charge unknown."
+  },
+  "qualification": "Linux scoped PASS; Windows HOLD; no retries, new jobs, promotion or physical/independent qualification"
+}
