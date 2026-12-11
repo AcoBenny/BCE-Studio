@@ -38,23 +38,75 @@ def _programdata():
     finally:
         if out.value:ole.CoTaskMemFree(out)
 
+def registration_path(value,kind,programdata):
+    """Only supported REG_SZ/REG_EXPAND_SZ, quoted or bare; no arbitrary environment expansion."""
+    if kind not in (1,2) or not isinstance(value,str):return None,'VALUE_TYPE'
+    if not value or len(value)>32767 or any(ord(c)<32 for c in value):return None,'VALUE_INVALID'
+    if value.startswith('"') and value.endswith('"'):value=value[1:-1]
+    if '"' in value:return None,'QUOTE_OR_ARGUMENTS'
+    if kind==2:
+        value=re.sub(r'^%ProgramData%(?=\\)',lambda _:programdata,value,flags=re.I)
+    if '%' in value:return None,'UNSUPPORTED_EXPANSION'
+    if not defender_shape(value,programdata):return None,'PATH_SHAPE'
+    # PureWindowsPath removes redundant separators and dot components;
+    # reject those lexical aliases rather than trusting normalization.
+    if any(x in ('.','..','') for x in value[3:].split('\\')) or '/' in value:return None,'PATH_ALIAS'
+    return value,'MATCH'
+
+def _discover(programdata,view=64,registry=None):
+    """Bounded read-only registry observation; only 64-bit machine matches authorize."""
+    if registry is None:
+        import winreg as registry
+    R=registry
+    trust_need(view in (32,64),'registry view')
+    flags=R.KEY_READ|(R.KEY_WOW64_64KEY if view==64 else R.KEY_WOW64_32KEY)
+    result=[]; reasons={}; complete=True
+    def mark(reason):
+        reasons[reason]=reasons.get(reason,0)+1
+    def error(stage,exc):
+        nonlocal complete
+        code=getattr(exc,'winerror',None)
+        if isinstance(exc,FileNotFoundError) or code in (2,3):mark(stage+'_MISSING')
+        elif isinstance(exc,PermissionError) or code==5:mark(stage+'_DENIED');complete=False
+        else:mark(stage+'_ERROR');complete=False
+    try:
+        with R.OpenKey(R.HKEY_LOCAL_MACHINE,r'SOFTWARE\Microsoft\AMSI\Providers',0,flags) as key:
+            initial=R.QueryInfoKey(key);count=initial[0]
+            if not 0<=count<=64:
+                mark('PROVIDER_COUNT_BOUND');complete=False
+            else:
+                if count==0:mark('EMPTY_PROVIDER_LIST')
+                for i in range(count):
+                    try:raw=R.EnumKey(key,i)
+                    except OSError as e:error('ENUM',e);continue
+                    try:
+                        clsid=uuid.UUID(raw)
+                        if raw.casefold() not in (str(clsid),'{'+str(clsid)+'}'):raise ValueError()
+                    except (ValueError,AttributeError,TypeError):
+                        mark('INVALID_CLSID');continue
+                    # COM machine registration is canonically braced, even if the
+                    # provider list records the UUID without braces.
+                    canonical='{'+str(clsid)+'}'
+                    try:
+                        with R.OpenKey(R.HKEY_LOCAL_MACHINE,'SOFTWARE\\Classes\\CLSID\\'+canonical+r'\InprocServer32',0,flags) as server:
+                            try:value,kind=R.QueryValueEx(server,'')
+                            except OSError as e:error('DEFAULT_VALUE',e);continue
+                    except OSError as e:error('COM_KEY',e);continue
+                    path,reason=registration_path(value,kind,programdata)
+                    mark(reason)
+                    if path is not None:result.append(path)
+                if R.QueryInfoKey(key)!=initial:mark('REGISTRY_CHANGED');complete=False
+    except OSError as e:error('PROVIDERS_KEY',e)
+    result=list(dict.fromkeys(result))
+    status='MATCH' if result and complete else 'NO_MATCH_OBSERVED' if complete else 'INCOMPLETE'
+    receipt={'view':view,'status':status,'complete':complete,'matches':len(result),'reasons':reasons}
+    return result,receipt
+
 def _registered(programdata):
-    import winreg as R
-    flags=R.KEY_READ|R.KEY_WOW64_64KEY; result=[]
-    with R.OpenKey(R.HKEY_LOCAL_MACHINE,r'SOFTWARE\Microsoft\AMSI\Providers',0,flags) as key:
-        count=R.QueryInfoKey(key)[0];trust_need(0<count<=64,'AMSI registry count')
-        for i in range(count):
-            clsid=R.EnumKey(key,i)
-            try:
-                trust_need(str(uuid.UUID(clsid)).casefold()==clsid.strip('{}').casefold(),'invalid provider id')
-                with R.OpenKey(R.HKEY_LOCAL_MACHINE,'SOFTWARE\\Classes\\CLSID\\'+clsid+r'\InprocServer32',0,flags) as server:
-                    value,kind=R.QueryValueEx(server,'')
-                if kind==R.REG_EXPAND_SZ:
-                    value=re.sub(r'^%ProgramData%(?=\\)',lambda _:programdata,value,flags=re.I)
-                if kind in (R.REG_SZ,R.REG_EXPAND_SZ) and isinstance(value,str):
-                    if len(value)>=2 and value[0]==value[-1]=='"':value=value[1:-1]
-                    if defender_shape(value,programdata):result.append(value)
-            except (OSError,ValueError):continue
+    import json
+    result,receipt=_discover(programdata,64)
+    print('BCE_SDM_AMSI_DISCOVERY '+json.dumps(receipt,sort_keys=True),flush=True)
+    trust_need(receipt['complete'],'incomplete 64-bit machine discovery')
     return result
 
 def _safe_file(path):
