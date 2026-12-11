@@ -1,0 +1,825 @@
+{
+  "engine": {
+    "bytes": 2997248,
+    "delay": [],
+    "forwarders": [],
+    "imports": [
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "kernel32.dll",
+      "ntdll.dll"
+    ],
+    "resolution": {
+      "api-ms-win-core-synch-l1-2-0.dll": "Windows API contract; loader test required",
+      "kernel32.dll": "Windows System32",
+      "ntdll.dll": "Windows System32"
+    },
+    "sha256": "303a31a584ffc08f44d47fae09c92f4d2f3c21477c72fabe89dafa59ad5ee2cc"
+  },
+  "python_zip_sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
+  "runtime": {
+    "_asyncio.pyd": {
+      "bytes": 79584,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "e0769db6f2f5aa2cdad8d2e92cfa98cbd9b69699f6b523f5073c736c73663be7"
+    },
+    "_bz2.pyd": {
+      "bytes": 88288,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "6a85fcb38e8085ea0d11c43b2507bdbb2b493ce869b6ce0cddb1c027790b8e62"
+    },
+    "_ctypes.pyd": {
+      "bytes": 143584,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "libffi-8.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "libffi-8.dll": "official Python archive",
+        "ole32.dll": "Windows System32",
+        "oleaut32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "3e934dd40386d47440609a03dc5c6562b237641a3b88ed14ea7fde38148f62e6"
+    },
+    "_decimal.pyd": {
+      "bytes": 290528,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-locale-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-math-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "f1afa71cd986fa8c2fa0baf9c06d9c2aa706c441c0b15bc7916d9be37d3646d3"
+    },
+    "_elementtree.pyd": {
+      "bytes": 146144,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "1de03f0426c753ff3f67ab2ceba79b0c26f5570e3cf9c9c3065b66ff9539552f"
+    },
+    "_hashlib.pyd": {
+      "bytes": 68832,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "libcrypto-3.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "libcrypto-3.dll": "official Python archive",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "d6c1a2850a0c82244213342c4a033428a2ce81c77c295635b6f244d95671e5b3"
+    },
+    "_lzma.pyd": {
+      "bytes": 160480,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "805b2ed6207e859d848aa5e2e5cf555aefdbebef4a4b914738b2d881abbba078"
+    },
+    "_multiprocessing.pyd": {
+      "bytes": 38624,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "fc2e984d22fdd1f988046a539b5b96fb633d007a60b9192e487b472aa6e846bb"
+    },
+    "_overlapped.pyd": {
+      "bytes": 58080,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "e6b106707d0745fa860d29371483ce97122af3fe4d3a88234e640c1c5a3132ab"
+    },
+    "_queue.pyd": {
+      "bytes": 36576,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "e2771e7aaa765480b4be7cff81d96c8ce743c11006b89ade05f2f7036065db5c"
+    },
+    "_remote_debugging.pyd": {
+      "bytes": 104672,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "acaa1edd7c324873735e456bebb05d7933acebb0d3414f5c7546e26e3d58acb5"
+    },
+    "_socket.pyd": {
+      "bytes": 88288,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "rpcrt4.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "iphlpapi.dll": "Windows System32",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "rpcrt4.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "6a0c05b2d54cf20ebe5acc0975cd485af88a681f88b83acaa8006b1e12794589"
+    },
+    "_sqlite3.pyd": {
+      "bytes": 133344,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "sqlite3.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "sqlite3.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "4d2afe883ed1903443dcf84d2284c101ab43d11f66ffb834e06450035a0585ad"
+    },
+    "_ssl.pyd": {
+      "bytes": 193248,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "crypt32.dll",
+        "kernel32.dll",
+        "libcrypto-3.dll",
+        "libssl-3.dll",
+        "python314.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "crypt32.dll": "Windows System32",
+        "kernel32.dll": "Windows System32",
+        "libcrypto-3.dll": "official Python archive",
+        "libssl-3.dll": "official Python archive",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "0c60e5bed939f140a2e121cbb06fe4ee2e5cd02ae1e0ade26ea644059f9326ce"
+    },
+    "_uuid.pyd": {
+      "bytes": 28384,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "rpcrt4.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "rpcrt4.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "6b9cbe06acffb155224e5f5c0dd02cc1761784ecbe3dcbd2cd1fb9bb95875352"
+    },
+    "_wmi.pyd": {
+      "bytes": 40160,
+      "delay": [
+        "ole32.dll"
+      ],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "oleaut32.dll",
+        "propsys.dll",
+        "python314.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "ole32.dll": "Windows System32",
+        "oleaut32.dll": "Windows System32",
+        "propsys.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "vcruntime140_1.dll": "official Python archive"
+      },
+      "sha256": "6a9bd388eac7bca294c2f4518fd818e1c99977d2969f7a62e564a78b04525b2f"
+    },
+    "_zoneinfo.pyd": {
+      "bytes": 51936,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "c34e122879b42f3b6aa3bce31b2b22241379d746e72372bc874aba3dd5d78353"
+    },
+    "_zstd.pyd": {
+      "bytes": 503008,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "4350b3d141131c0359e431a293f5b313ba7bad0374425d1a53e0bc34b2b22e31"
+    },
+    "libcrypto-3.dll": {
+      "bytes": 6060280,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "crypt32.dll",
+        "kernel32.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "advapi32.dll": "Windows System32",
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-environment-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-utility-l1-1-0.dll": "Windows API contract; loader test required",
+        "crypt32.dll": "Windows System32",
+        "kernel32.dll": "Windows System32",
+        "user32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "2e9c9fc7863e9eeb8bc5a75b6e149425fe89e55bd6215928daeedba495baa01a"
+    },
+    "libffi-8.dll": {
+      "bytes": 39696,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+    },
+    "libssl-3.dll": {
+      "bytes": 1323768,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "libcrypto-3.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-environment-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-utility-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "libcrypto-3.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "bb341d208efc9bd568ee39200c7fe590057a4ffc08f1553978e11cd740e0caa9"
+    },
+    "libtommath.dll": {
+      "bytes": 95456,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll"
+      ],
+      "resolution": {
+        "advapi32.dll": "Windows System32",
+        "api-ms-win-crt-environment-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-private-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32"
+      },
+      "sha256": "ae752c3ee3c36c5d9c299c45fca44ab1250130d6aa7908f9544a6d735c05270f"
+    },
+    "pyexpat.pyd": {
+      "bytes": 213216,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-environment-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "9f8236e40300835922004375e1994400903d706021c67d0630822d02641542a2"
+    },
+    "python.exe": {
+      "bytes": 106208,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-locale-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-math-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "fc50e7da042c5afdf66de615ddeb8aeea12bbfe098edd81b82340dbd9d8d0da6"
+    },
+    "python3.dll": {
+      "bytes": 73952,
+      "delay": [],
+      "forwarders": [
+        "python314.dll"
+      ],
+      "imports": [],
+      "resolution": {
+        "python314.dll": "official Python archive"
+      },
+      "sha256": "8077ff03aeee45e0c74e27be7444d5daab05912072446cd6a574fc7b95d81243"
+    },
+    "python314.dll": {
+      "bytes": 6824160,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-core-path-l1-1-0.dll",
+        "api-ms-win-crt-conio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-process-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "bcrypt.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "version.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "advapi32.dll": "Windows System32",
+        "api-ms-win-core-path-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-conio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-environment-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-filesystem-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-locale-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-math-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-process-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "bcrypt.dll": "Windows System32",
+        "kernel32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive",
+        "version.dll": "Windows System32",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "b197419fe856549a3615d2040de386aca089b8c4a76905079dd2fed2bad528b4"
+    },
+    "pythonw.exe": {
+      "bytes": 104672,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-locale-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-math-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "ded23cc34eed29089e009f385faa0e94eb85d3a46d19a909a48679807cf0b73f"
+    },
+    "select.pyd": {
+      "bytes": 33504,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive",
+        "ws2_32.dll": "Windows System32"
+      },
+      "sha256": "aa93f8e8ba90cddf92d27e5462794f4ee36e0b30b112167267492c08cb49d9af"
+    },
+    "sqlite3.dll": {
+      "bytes": 1584864,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-math-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-time-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-utility-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "c39b0d6e555064a36fe84a1584c770fd06aca67b754bf37747a20b2df26f602e"
+    },
+    "unicodedata.pyd": {
+      "bytes": 758496,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "c7c354a1543d76580816ecac6b078b282ab3146c7370ea8d58b274098b33a761"
+    },
+    "vcruntime140.dll": {
+      "bytes": 178616,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-convert-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-stdio-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32"
+      },
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    "vcruntime140_1.dll": {
+      "bytes": 50112,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-heap-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "api-ms-win-crt-string-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive"
+      },
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    "winsound.pyd": {
+      "bytes": 32992,
+      "delay": [],
+      "forwarders": [],
+      "imports": [
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "python314.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "winmm.dll"
+      ],
+      "resolution": {
+        "api-ms-win-crt-runtime-l1-1-0.dll": "Windows API contract; loader test required",
+        "kernel32.dll": "Windows System32",
+        "python314.dll": "official Python archive",
+        "user32.dll": "Windows System32",
+        "vcruntime140.dll": "official Python archive",
+        "winmm.dll": "Windows System32"
+      },
+      "sha256": "64742b2f1dd0d1fb1451ba291d20efd11a2ea66b86f1685e7d2bc630fdc76066"
+    }
+  },
+  "scope": "PE imports/delay imports/forwarders; not all dynamic loads or offline proof"
+}
