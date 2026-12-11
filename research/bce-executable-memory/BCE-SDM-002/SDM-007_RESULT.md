@@ -62,3 +62,9 @@ Read exact path comparison and Windows final-path API semantics; distinguish lex
 2026-12-11T14:41:42.0692278Z AssertionError: Signature rejection was not reached
 2026-12-11T14:41:42.1260895Z ##[error]Process completed with exit code 1.
 ```
+
+## Additional exact parity evidence (reconciled AGD review)
+12 parity cases passed with the same inspected native engine, 1024/1024 import. Actual log:
+```text
+2026-12-11T14:41:40.6140797Z BCE023_PARITY {"status": "PASS", "capacity": 1024, "imported": 1024, "cases": 12, "engine_sha256": "59c018bc32674bdfe5c0e74c277aa89b3028b84a70fe12bdbbdef27cf4f313b2"}
+```
