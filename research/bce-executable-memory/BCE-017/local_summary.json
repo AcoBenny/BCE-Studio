@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "parent": "8c95693c198a3467834966ce8ee9b81b1a981619",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "mode": "GUIDED/MIXED_HOST",
+  "tests": {
+    "unit": 4,
+    "http": 33,
+    "offline_render": 21,
+    "dependency_blob_matches": 8,
+    "archive_manifest": 44
+  },
+  "live_browser": "BLOCKED_BY_ADMINISTRATOR, no circumvention",
+  "native_rust": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "independent": "HOLD",
+  "model_training_or_distillation": false,
+  "model_calls": 0,
+  "ci_new_jobs": 0,
+  "budget_remaining_estimate": 8.628,
+  "archive": {
+    "name": "BCE_Studio_0.1_Portable_Candidate.zip",
+    "sha256": "951af8e38fe4d86f430e527d451279bd1228d35c3cca22ce428805ecd3aa621d",
+    "bytes": 1255178,
+    "manifest_entries": 44
+  },
+  "transport": {
+    "sha256": "9c31aaea1179fde6cacaed54e425be39c9a67318db66d421cda1b4ac3e24fc48",
+    "files": {
+      "studio.py": "9fc64f6b743d350c4d5f185b5c525e7673bdc02a",
+      "studio.html": "c5adf6245d7d390dea1b2f8094373f06638f3a52",
+      "studio.css": "499f62ed787305d538e8ee1496f18ebf0701f9eb",
+      "studio.js": "bc30c20ecb3e18b81f89940c674d239fcb71a42a",
+      "START_REFERENCE.cmd": "42e2e6cbd734083993f627da30d26604d0300571",
+      "START_NATIVE.cmd": "77b7ab27f99bda9e3a0df7ec7c9c82cb0cc58f52",
+      "test_studio.py": "390cce7069b0730341c592a24c1fe94637c95dae",
+      "test_http.py": "b07219ab53023abde989bbe20edd17991d08abd8",
+      "test_render.py": "b2c86151a2ac7a6a5749954fd55da9cd2ba687ea",
+      "test_browser.py": "68302961574981c54d73a96d014335249739162b",
+      "README.md": "8f1cc312d4270b1273637bd347f7a2a87e05d393",
+      "ROADMAP.md": "dc768a5f7c8067a319569249ccba83042c087672",
+      "unit.log": "5110869e608578baea90710263d8959b255b263f",
+      "http.log": "21971a990999b187a00f63c39067e773c68b7e65",
+      "render.log": "a6e801e391675b9bb82a837a863f0ca9bd46456d",
+      "browser_blocked.log": "0eedb0564eb12499ee8ec08e698ce61fce7ccc95",
+      "first_failure.log": "c239c73c07c86c98237b6038740d40960f49eda9",
+      "offline_observations.json": "18de0c5fa0f984a13c5e8fc7e311e05b86d46cfc"
+    }
+  },
+  "limitations": [
+    "Source package, no compiled exe or setup",
+    "Python reference proof only; live UI integration and native Windows unqualified",
+    "JSON explicit user-owned data and fixed reviewed templates only; no model conversion",
+    "256 historical cells; 64-root map; no 3D, secure erase, export or power-loss guarantee",
+    "Single trusted owner; local-only server; no claim complete isolation"
+  ],
+  "raw_evidence": "unit.log, http.log, render.log, browser_blocked.log, first_failure.log, offline_observations.json; screenshots in portable attachment"
+}
