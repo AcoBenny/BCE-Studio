@@ -1,0 +1,19 @@
+{
+  "checkpoint": "64d923f97e736f50085937f34ae554e79135cceb",
+  "zip_sha256": "388bb36f2bf2b0e6b84e4e5a71335e64f58d229830018bc8a0437bbfbee23eaa",
+  "shell": "PowerShell 7",
+  "scope": "ALTERNATE_SHELL_DIAGNOSTIC",
+  "checks": {
+    "missing_runtime_denied": true,
+    "wrong_zip_digest_denied": true,
+    "trusted_zip_recovery": true,
+    "damaged_source_preserved": true,
+    "extra_dll_denied": true,
+    "wrong_manifest_denied": true
+  },
+  "windows_powershell_5_1": "BLOCKED_BY_EXECUTION_POLICY",
+  "hardlink_case": "NOT_RUN_HERE",
+  "defender_process_coverage": "HOLD",
+  "defender_qualifier_exit": 2,
+  "unsigned_negative": "REJECTED"
+}
