@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "base": "ec45cf89833e22d34df059fe71b708699d87000b",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "base_manifest_entries": 60,
+  "capacity": {
+    "cells": 1024,
+    "roots": 4,
+    "page_count": 34,
+    "differential": 128,
+    "growth": {
+      "256": [
+        256,
+        256
+      ],
+      "288": [
+        512,
+        512
+      ],
+      "512": [
+        512,
+        512
+      ],
+      "544": [
+        1024,
+        1024
+      ],
+      "1024": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "composition": {
+    "positive": 24,
+    "negative": [
+      "Original solver not positive: UNKNOWN",
+      "Composed operation: UNKNOWN",
+      "Concrete results differ from original rules",
+      "Original solver not positive: CONFLICT",
+      "Original solver not positive: CONFLICT"
+    ],
+    "tamper_rejected": true,
+    "revoked_rejected": true,
+    "candidate_ids": [
+      "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82",
+      "082949f079954e2da8a0c4cb6a33aef086f0c36b8746b3d3dbc50c5971ca5840"
+    ]
+  },
+  "suite_count": 3,
+  "offline_render_checks": 13,
+  "regression_studio_suites": 4,
+  "regression_http_checks": 33,
+  "regression_evolution_suites": 3,
+  "regression_evolution_differential": 96,
+  "windows_native": "NOT_RUN",
+  "live_browser": "NOT_RUN (prior administrative block)",
+  "independent": "HOLD",
+  "ci_cost_new_usd": 0,
+  "source_blobs": {
+    "cognition.py": "39b483dc31ba8d43defce8180fbeb83dd3fc8257",
+    "cognition.html": "c43b2413b017483b08a865ce6f2d08900c4c854a",
+    "cognition.js": "5340fc0a6e5839a255e11f9445c1269ff3d19bec",
+    "START_REFERENCE.cmd": "506a7a514befa40d38150a0c3d2ee7d81a949291",
+    "START_NATIVE.cmd": "b10d0aa97cd0069e6bffe0fc99e7bb83c1a368ba",
+    "test_cognition.py": "26fb803ef135e016fa08cd14c9cd256dc88388cb",
+    "test_render.py": "26a14de7f531345e4fcf63451885d0e359700e22",
+    "README.md": "7d801c8bb90b83b6f75e4d895c38d8721f28f58a",
+    "ROADMAP.md": "40978e585b5e58d363dc112c8416870cba79a008"
+  },
+  "log_sha256": {
+    "first_failure.log": "339c63aab0910499f6c99fa80a0e46ed17558d2e85c4aac09bfef041ea155acc",
+    "conflict_failure.log": "b0e2d4969a30db95fb496c195e95b02dd095943c59e15d4a93f061b06b372ab4",
+    "test.log": "9ca0093127dc50620e3aeb400619443e506a1e3f740eae3d74712e38d888c37e",
+    "render.log": "388edab7848916276c696a685335ba4d4a5dbecdd3cc0ced5db9f3ce7d90566d",
+    "regression_studio.log": "3b7b0e7219066641b7189c9f7badd10456e4e34c12ad7522cc79502ba7df1a44",
+    "regression_http.log": "7b4e22bc521eebe9a0abb6e0f04f16ff28d11a4b9712ba1f6231cc31d9d692ea",
+    "regression_evolution.log": "8c6c95a044d763d38fd0167229f82d748c4897f1d4f61e3edf123d8e86cb3981"
+  }
+}

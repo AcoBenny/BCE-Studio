@@ -1,0 +1,18 @@
+test_capacity (__main__.Test.test_capacity) ... CAPACITY {"cells": 1024, "roots": 4, "page_count": 34, "differential": 128, "growth": {"256": [256, 256], "288": [512, 512], "512": [512, 512], "544": [1024, 1024], "1024": [1024, 1024]}}
+ok
+test_composition (__main__.Test.test_composition) ... FAIL
+test_http (__main__.Test.test_http) ... ok
+
+======================================================================
+FAIL: test_composition (__main__.Test.test_composition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/bce019-work/BCE-019/test_cognition.py", line 55, in test_composition
+    result=s.execute(rid,candidate['id'],goal);self.assertTrue(result['verified'],result);self.assertEqual(result['matches'],gold);self.assertEqual(result['dependencies'],candidate['macro']['deps']);self.assertIn(candidate['id'],[x['cell'] for x in result['proof']]);self.assertEqual(set(result['fact_sources']),{x['cell'] for x in result['proof'] if x['cell']!=candidate['id']});rows.append(result)
+                                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'revision': 'f8eb9fc5cd4c1a90a7b89b17930b64e9cc638c43fac2c131e41348bd12c50f91', 'candidate': '47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82', 'dependencies': ['b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0', '0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379'], 'sources': ['owned explicit rules', 'owned explicit rules'], 'macro': {'kind': 'macro', 'head': ['power', '?c', '?p'], 'body': [['voltage', '?c', '?u'], ['voltage', '?c', '?fresh0'], ['resistance', '?c', '?fresh1']], 'guards': [['calc', 'div', 'I', '?fresh0', '?fresh1', '?i'], ['calc', 'mul', 'P', '?u', '?i', '?p']], 'deps': ['b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0', '0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379'], 'at': 1}, 'original_matches': [], 'baseline_status': 'CONFLICT', 'status': 'HOLD', 'verified': False, 'matches': [], 'proof': [], 'reason': 'Original solver not positive: CONFLICT'}
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.037s
+
+FAILED (failures=1)
