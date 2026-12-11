@@ -1,0 +1,900 @@
+{
+  "state": {
+    "active": 8,
+    "capacity": 256,
+    "cells": [
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          "kind": "fact"
+        },
+        "id": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+        "root": 0,
+        "slot": 1,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "resistance",
+            "c1",
+            "5"
+          ],
+          "kind": "fact"
+        },
+        "id": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "root": 0,
+        "slot": 2,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "edge",
+            "a",
+            "b"
+          ],
+          "kind": "fact"
+        },
+        "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+        "root": 0,
+        "slot": 3,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "edge",
+            "b",
+            "c"
+          ],
+          "kind": "fact"
+        },
+        "id": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+        "root": 0,
+        "slot": 4,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "voltage",
+              "?c",
+              "?u"
+            ],
+            [
+              "resistance",
+              "?c",
+              "?r"
+            ]
+          ],
+          "guards": [
+            [
+              "calc",
+              "div",
+              "I",
+              "?u",
+              "?r",
+              "?i"
+            ]
+          ],
+          "head": [
+            "current",
+            "?c",
+            "?i"
+          ],
+          "kind": "rule"
+        },
+        "id": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "root": 0,
+        "slot": 5,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "voltage",
+              "?c",
+              "?u"
+            ],
+            [
+              "current",
+              "?c",
+              "?i"
+            ]
+          ],
+          "guards": [
+            [
+              "calc",
+              "mul",
+              "P",
+              "?u",
+              "?i",
+              "?p"
+            ]
+          ],
+          "head": [
+            "power",
+            "?c",
+            "?p"
+          ],
+          "kind": "rule"
+        },
+        "id": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "root": 0,
+        "slot": 6,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "edge",
+              "?x",
+              "?y"
+            ]
+          ],
+          "guards": [],
+          "head": [
+            "reach",
+            "?x",
+            "?y"
+          ],
+          "kind": "rule"
+        },
+        "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+        "root": 0,
+        "slot": 7,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "reach",
+              "?x",
+              "?y"
+            ],
+            [
+              "edge",
+              "?y",
+              "?z"
+            ]
+          ],
+          "guards": [],
+          "head": [
+            "reach",
+            "?x",
+            "?z"
+          ],
+          "kind": "rule"
+        },
+        "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+        "root": 0,
+        "slot": 8,
+        "source": "User-owned application QA data <literal text>"
+      }
+    ],
+    "db_bytes": 36864,
+    "engine": "Python reference",
+    "host": "Linux",
+    "last": {
+      "elapsed_ms": 1.612,
+      "engine": "Python reference",
+      "op": "add"
+    },
+    "native_qualified": false,
+    "parent": "fb3b04fec423e118168a7ae9145219e418a68e6497a6449b185b3aaf4441214f",
+    "revision": "bb405e2ce2d149ab14829951fefe052b8477c471441d91884b0b0027fb88aa0a",
+    "roots": [
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rules": [
+      "ohm-current",
+      "electrical-power",
+      "reach-direct",
+      "reach-recursive"
+    ],
+    "total": 8
+  },
+  "query": {
+    "diagnostic": {
+      "elapsed_ms": 1.011,
+      "engine": "Python reference",
+      "op": "query"
+    },
+    "events": [
+      {
+        "binding": null,
+        "count": 1,
+        "event": "indexed_candidates",
+        "predicate": "power"
+      },
+      {
+        "binding": null,
+        "count": 0,
+        "event": "indexed_candidates",
+        "predicate": "!power"
+      },
+      {
+        "binding": null,
+        "count": 1,
+        "event": "indexed_candidates",
+        "predicate": "voltage"
+      },
+      {
+        "atom": [
+          "voltage",
+          "c1",
+          "30"
+        ],
+        "cell": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+        "event": "spark",
+        "parents": []
+      },
+      {
+        "binding": null,
+        "count": 1,
+        "event": "indexed_candidates",
+        "predicate": "current"
+      },
+      {
+        "binding": null,
+        "count": 0,
+        "event": "indexed_candidates",
+        "predicate": "!voltage"
+      },
+      {
+        "binding": null,
+        "count": 0,
+        "event": "indexed_candidates",
+        "predicate": "!current"
+      },
+      {
+        "binding": null,
+        "count": 1,
+        "event": "indexed_candidates",
+        "predicate": "resistance"
+      },
+      {
+        "atom": [
+          "resistance",
+          "c1",
+          "5"
+        ],
+        "cell": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "event": "spark",
+        "parents": []
+      },
+      {
+        "binding": null,
+        "count": 0,
+        "event": "indexed_candidates",
+        "predicate": "!resistance"
+      },
+      {
+        "atom": [
+          "current",
+          "c1",
+          "6"
+        ],
+        "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "event": "spark",
+        "parents": [
+          [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          [
+            "resistance",
+            "c1",
+            "5"
+          ]
+        ]
+      },
+      {
+        "atom": [
+          "power",
+          "c1",
+          "180"
+        ],
+        "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "event": "spark",
+        "parents": [
+          [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          [
+            "current",
+            "c1",
+            "6"
+          ]
+        ]
+      }
+    ],
+    "matches": [
+      [
+        "power",
+        "c1",
+        "180"
+      ]
+    ],
+    "proof": [
+      {
+        "atom": [
+          "power",
+          "c1",
+          "180"
+        ],
+        "cell": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "parents": [
+          [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          [
+            "current",
+            "c1",
+            "6"
+          ]
+        ],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "voltage",
+          "c1",
+          "30"
+        ],
+        "cell": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+        "parents": [],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "current",
+          "c1",
+          "6"
+        ],
+        "cell": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "parents": [
+          [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          [
+            "resistance",
+            "c1",
+            "5"
+          ]
+        ],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "resistance",
+          "c1",
+          "5"
+        ],
+        "cell": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "parents": [],
+        "source": "User-owned application QA data <literal text>"
+      }
+    ],
+    "reason": "",
+    "revision": "bb405e2ce2d149ab14829951fefe052b8477c471441d91884b0b0027fb88aa0a",
+    "status": "OK",
+    "verified": true,
+    "work": 55
+  },
+  "reach": {
+    "diagnostic": {
+      "elapsed_ms": 0.793,
+      "engine": "Python reference",
+      "op": "query"
+    },
+    "events": [
+      {
+        "edge": "edge",
+        "event": "solver_dispatch",
+        "predicate": "reach",
+        "rule_cells": [
+          "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+          "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f"
+        ],
+        "solver": "indexed_bfs"
+      },
+      {
+        "bindings": {
+          "reach": "a"
+        },
+        "event": "demand_plan"
+      },
+      {
+        "atom": [
+          "edge",
+          "a",
+          "b"
+        ],
+        "cell": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+        "event": "spark",
+        "parents": []
+      },
+      {
+        "atom": [
+          "reach",
+          "a",
+          "b"
+        ],
+        "cell": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+        "event": "spark",
+        "parents": [
+          [
+            "edge",
+            "a",
+            "b"
+          ]
+        ]
+      },
+      {
+        "atom": [
+          "edge",
+          "b",
+          "c"
+        ],
+        "cell": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+        "event": "spark",
+        "parents": []
+      },
+      {
+        "atom": [
+          "reach",
+          "a",
+          "c"
+        ],
+        "cell": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+        "event": "spark",
+        "parents": [
+          [
+            "reach",
+            "a",
+            "b"
+          ],
+          [
+            "edge",
+            "b",
+            "c"
+          ]
+        ]
+      }
+    ],
+    "matches": [
+      [
+        "reach",
+        "a",
+        "c"
+      ]
+    ],
+    "proof": [
+      {
+        "atom": [
+          "reach",
+          "a",
+          "c"
+        ],
+        "cell": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+        "parents": [
+          [
+            "reach",
+            "a",
+            "b"
+          ],
+          [
+            "edge",
+            "b",
+            "c"
+          ]
+        ],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "reach",
+          "a",
+          "b"
+        ],
+        "cell": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+        "parents": [
+          [
+            "edge",
+            "a",
+            "b"
+          ]
+        ],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "edge",
+          "a",
+          "b"
+        ],
+        "cell": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+        "parents": [],
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "atom": [
+          "edge",
+          "b",
+          "c"
+        ],
+        "cell": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+        "parents": [],
+        "source": "User-owned application QA data <literal text>"
+      }
+    ],
+    "reason": "",
+    "revision": "bb405e2ce2d149ab14829951fefe052b8477c471441d91884b0b0027fb88aa0a",
+    "status": "OK",
+    "verified": true,
+    "work": 9
+  },
+  "after_revoke": {
+    "active": 7,
+    "capacity": 256,
+    "cells": [
+      {
+        "active": false,
+        "body": {
+          "atom": [
+            "voltage",
+            "c1",
+            "30"
+          ],
+          "kind": "fact"
+        },
+        "id": "d8f48e86be078be751f9f8921cfe1f92a99f8d127e9fcc3d65e67f42ea377fb6",
+        "root": 0,
+        "slot": 1,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "resistance",
+            "c1",
+            "5"
+          ],
+          "kind": "fact"
+        },
+        "id": "4eb89e26cfde504e01ae50aca28de640873046eb1f7db38116f831eba72faada",
+        "root": 0,
+        "slot": 2,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "edge",
+            "a",
+            "b"
+          ],
+          "kind": "fact"
+        },
+        "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+        "root": 0,
+        "slot": 3,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "atom": [
+            "edge",
+            "b",
+            "c"
+          ],
+          "kind": "fact"
+        },
+        "id": "99a818555968c4e0b44b5cb2cc20d7ae82df73c81bf1d447e18c39ae87092ed3",
+        "root": 0,
+        "slot": 4,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "voltage",
+              "?c",
+              "?u"
+            ],
+            [
+              "resistance",
+              "?c",
+              "?r"
+            ]
+          ],
+          "guards": [
+            [
+              "calc",
+              "div",
+              "I",
+              "?u",
+              "?r",
+              "?i"
+            ]
+          ],
+          "head": [
+            "current",
+            "?c",
+            "?i"
+          ],
+          "kind": "rule"
+        },
+        "id": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379",
+        "root": 0,
+        "slot": 5,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "voltage",
+              "?c",
+              "?u"
+            ],
+            [
+              "current",
+              "?c",
+              "?i"
+            ]
+          ],
+          "guards": [
+            [
+              "calc",
+              "mul",
+              "P",
+              "?u",
+              "?i",
+              "?p"
+            ]
+          ],
+          "head": [
+            "power",
+            "?c",
+            "?p"
+          ],
+          "kind": "rule"
+        },
+        "id": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0",
+        "root": 0,
+        "slot": 6,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "edge",
+              "?x",
+              "?y"
+            ]
+          ],
+          "guards": [],
+          "head": [
+            "reach",
+            "?x",
+            "?y"
+          ],
+          "kind": "rule"
+        },
+        "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+        "root": 0,
+        "slot": 7,
+        "source": "User-owned application QA data <literal text>"
+      },
+      {
+        "active": true,
+        "body": {
+          "body": [
+            [
+              "reach",
+              "?x",
+              "?y"
+            ],
+            [
+              "edge",
+              "?y",
+              "?z"
+            ]
+          ],
+          "guards": [],
+          "head": [
+            "reach",
+            "?x",
+            "?z"
+          ],
+          "kind": "rule"
+        },
+        "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+        "root": 0,
+        "slot": 8,
+        "source": "User-owned application QA data <literal text>"
+      }
+    ],
+    "db_bytes": 36864,
+    "engine": "Python reference",
+    "host": "Linux",
+    "last": {
+      "elapsed_ms": 0.749,
+      "engine": "Python reference",
+      "op": "query"
+    },
+    "native_qualified": false,
+    "parent": "bb405e2ce2d149ab14829951fefe052b8477c471441d91884b0b0027fb88aa0a",
+    "revision": "f7e0eab81c3f7049845bed54e7c2f81f47053884efe9df46af86f381e23aa4f4",
+    "roots": [
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rules": [
+      "ohm-current",
+      "electrical-power",
+      "reach-direct",
+      "reach-recursive"
+    ],
+    "total": 8
+  }
+}

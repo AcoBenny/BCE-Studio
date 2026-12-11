@@ -1,0 +1,18 @@
+test_capacity (__main__.Test.test_capacity) ... CAPACITY {"cells": 1024, "macro_overflow_held": true, "export_import": 1024, "over_limit_bundle_rejected": true}
+ok
+test_export_import (__main__.Test.test_export_import) ... EXPORT {"cells": 12, "macros": 2, "tamper_rejected": true, "missing_dep_rejected": true}
+ok
+test_http (__main__.Test.test_http) ... ok
+test_lifecycle (__main__.Test.test_lifecycle) ... FRESH_PROCESS {"verified": true, "matches": [["power", "new", "49/2"]]}
+RESTART {"macro": "47989c8e7c8ac2792175295e29ef3ddd355a64bb73e046ddb72ff14dd016da82", "matches": [["power", "new", "49/2"]], "normal_query_macro_used": true}
+CASCADE {"removed": 2, "restored": true}
+ok
+test_negative_and_isolation (__main__.Test.test_negative_and_isolation) ... ISOLATION {"hypothesis": "192", "base": "48", "conflict": "HOLD"}
+ok
+test_transfer_and_fact_revision (__main__.Test.test_transfer_and_fact_revision) ... TRANSFER {"new_entities": 12, "exact": 12, "removed_fact_invalidates_answer": true, "unrelated_entity_verified": true}
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.751s
+
+OK
