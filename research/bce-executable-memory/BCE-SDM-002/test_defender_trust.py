@@ -1,5 +1,5 @@
 """Policy and explicit hosted native signature tests; no AV changes, no fake module loading."""
-import argparse, os, shutil, tempfile, unittest
+import argparse, os, shutil, stat, tempfile, unittest
 from pathlib import Path, PureWindowsPath
 import defender_trust as T
 import sdm_entry as S
@@ -101,6 +101,73 @@ class Policy(unittest.TestCase):
             write(a,[base])
             with self.assertRaises(ValueError):observed_receipts((a,b))
 
+    @unittest.skipUnless(os.name=='nt','Windows fixture identity requires native Windows')
+    def test_native_fixture_identity(self):
+        parent=fixture_directory(Path(os.environ.get('RUNNER_TEMP') or tempfile.gettempdir()))
+        with tempfile.TemporaryDirectory(prefix='bce-defender-path-',dir=parent) as td:
+            root=fixture_directory(Path(td))
+            candidate=root/'identity.dll'
+            with candidate.open('xb') as f:f.write(b'path identity fixture')
+            actual=fixture_file(candidate,root,'PREFLIGHT')
+            self.assertTrue(candidate.samefile(actual))
+            self.assertEqual(actual.parent,root)
+            alias=root/'hardlink.dll'
+            os.link(actual,alias)
+            try:
+                with self.assertRaises(ValueError):fixture_file(actual,root,'HARDLINK')
+            finally:alias.unlink()
+            self.assertTrue(actual.samefile(fixture_file(actual,root,'PREFLIGHT_AFTER')))
+
+def fixture_need(ok,reason):
+    if not ok:raise ValueError('BCE_SDM_FIXTURE_PATH_HOLD '+reason)
+
+def fixture_directory(path):
+    """Only for trusted test staging; not an alternative production trust policy."""
+    import re
+    def check(p):
+        fixture_need(p.is_absolute() and re.fullmatch(r'[A-Za-z]:',p.drive) is not None,'NOT_LOCAL_DOS_PATH')
+        for q in (p,*p.parents):
+            st=q.lstat()
+            fixture_need(stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode)
+                         and not getattr(st,'st_file_attributes',0)&0x400,'DIRECTORY_REPARSE_OR_TYPE')
+    raw=Path(path).absolute()
+    check(raw)
+    canonical=raw.resolve(strict=True)
+    check(canonical)
+    fixture_need(raw.samefile(canonical),'DIRECTORY_IDENTITY_MISMATCH')
+    return canonical
+
+def fixture_file(path,root,label):
+    """Canonicalize our own disposable file, then require native handle/path agreement."""
+    import ctypes as C, msvcrt, json
+    from ctypes import wintypes as W
+    raw=Path(path)
+    fixture_need(raw.parent==root and raw.name not in ('.','..'),'OUTSIDE_TEST_STAGE')
+    # Preserve the original checker before and after normalization, including links.
+    T._safe_file(raw)
+    canonical=raw.resolve(strict=True)
+    fixture_need(canonical.parent==root and canonical.name==raw.name,'CANONICAL_STAGE_MISMATCH')
+    T._safe_file(canonical)
+    fixture_need(raw.samefile(canonical),'FILE_IDENTITY_MISMATCH')
+    k=C.WinDLL('kernel32',winmode=0x800,use_last_error=True)
+    final=k.GetFinalPathNameByHandleW
+    final.argtypes=[W.HANDLE,W.LPWSTR,W.DWORD,W.DWORD];final.restype=W.DWORD
+    buf=C.create_unicode_buffer(32768)
+    with canonical.open('rb') as f:
+        fixture_need(os.path.samestat(os.fstat(f.fileno()),canonical.stat()),'OPEN_FILE_IDENTITY_MISMATCH')
+        n=final(msvcrt.get_osfhandle(f.fileno()),buf,len(buf),0)
+        prefix=0<n<len(buf) and buf.value.startswith('\\\\?\\')
+        matched=prefix and PureWindowsPath(buf.value[4:])==PureWindowsPath(canonical)
+        receipt={'label':label,'api_length':n,'capacity':len(buf),
+                 'winerror':C.get_last_error() if n==0 else None,
+                 'dos_prefix':bool(prefix),'normalized_match':bool(matched),
+                 'spelling_changed':str(raw)!=str(canonical),'same_file':True}
+        print('BCE_SDM_FIXTURE_PATH '+json.dumps(receipt,sort_keys=True),flush=True)
+        fixture_need(0<n<len(buf),'FINAL_PATH_API_OR_LENGTH')
+        fixture_need(prefix,'FINAL_PATH_PREFIX')
+        fixture_need(matched,'FINAL_PATH_MISMATCH')
+    return canonical
+
 def diagnostics():
     import json
     root=T._programdata()
@@ -154,9 +221,16 @@ def native(logs):
     if os.name!='nt':raise RuntimeError('Native Windows required')
     hashes=observed_receipts(logs)
     diagnostics()
-    with tempfile.TemporaryDirectory(prefix='bce-defender-fixture-') as td:
-        fake=Path(td)/'MpOAV.dll';fake.write_bytes(b'unsigned test fixture')
-        negative(fake,'UNSIGNED')
+    # Both receipt files were created by this exact runner workflow, in RUNNER_TEMP.
+    # Choose the canonical receipt directory, rather than a potentially aliased TEMP.
+    parent=fixture_directory(Path(logs[0]).absolute().parent)
+    fixture_need(fixture_directory(Path(logs[1]).absolute().parent)==parent,'RECEIPT_STAGE_MISMATCH')
+    with tempfile.TemporaryDirectory(prefix='bce-defender-fixture-',dir=parent) as td:
+        stage=fixture_directory(Path(td))
+        fixture_need(stage.parent==parent,'TEMP_STAGE_MISMATCH')
+        unsigned=stage/'unsigned-MpOAV.dll'
+        with unsigned.open('xb') as f:f.write(b'unsigned test fixture')
+        negative(fixture_file(unsigned,stage,'UNSIGNED'),'UNSIGNED')
         if not hashes:
             print('BCE_SDM_DEFENDER_PROCESS_COVERAGE NOT_OBSERVED; core runtime QA complete; Defender compatibility HOLD',flush=True)
             return 2
@@ -171,7 +245,11 @@ def native(logs):
                 continue
             digest=receipt['sha256']
             if digest not in hashes or digest in verified:continue
-            shutil.copyfile(good,fake)
+            fake=stage/('tamper-'+digest+'.dll')
+            # Exclusive creation; never overwrite another file or a link.
+            with good.open('rb') as src, fake.open('xb') as dst:
+                shutil.copyfileobj(src,dst,length=65536)
+            fake=fixture_file(fake,stage,'TAMPER_BEFORE')
             with fake.open('rb') as f:
                 if hashlib.file_digest(f,'sha256').hexdigest()!=digest:raise ValueError('Tamper fixture identity mismatch')
             # Keep the PE format and signature directory intact: alter a signed
@@ -191,7 +269,7 @@ def native(logs):
                     if row[:8].rstrip(b'\x00')==b'.text' and size>0 and offset>0 and offset+size<=fake.stat().st_size:target=offset
                 if target is None:raise ValueError('Signed code section not found')
                 f.seek(target);first=f.read(1);f.seek(target);f.write(bytes([first[0]^1]))
-            negative(fake,'TAMPER')
+            negative(fixture_file(fake,stage,'TAMPER_AFTER'),'TAMPER')
             verified.add(digest)
             print('BCE_SDM_DEFENDER_NATIVE '+json.dumps({'module':good.name,'classification':label,'trust':receipt},sort_keys=True),flush=True)
         if verified!=hashes:raise ValueError('DEFENDER_TRUST_HOLD observed module digest not requalified')
