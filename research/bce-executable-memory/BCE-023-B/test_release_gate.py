@@ -2,6 +2,7 @@ import hashlib,io,tarfile,tempfile,unittest,sys
 from pathlib import Path
 import release_gate as R
 import packaged_qa as Q
+from test_rust_notices import RustNotices
 class Gate(unittest.TestCase):
  def test_licenses(self):
   for s in ('MIT','MIT/Apache-2.0','(MIT OR Apache-2.0) AND Unicode-3.0','BSD-3-Clause'):
