@@ -1,0 +1,10 @@
+# Focused R2.1 qualification (prepared, not executed)
+
+Frozen parent 01b1926c56a6db8818568569e215917736574f6d. Run from research/bce-executable-memory. No existing workflow activation or retry. This is a proposed test plan, not authorization.
+
+1. Restore frozen inputs with python -B BCE-013/restore_frozen.py, run python -B BCE-022-R2.1/prepare_r21.py and compare parsed output against BCE-022-R2.1/generated.json; all 14 R2 identities and 2 derived test identities must match. Record host, rustc -Vv, cargo --version and Python version.
+2. Run python -B BCE-022-R2.1/test_adapter_r21.py Adapter and python -B BCE-022-R2.1/test_recovery.py separately. Require all five test methods in each, both crash receipts, strict sidecar check and destination integrity. Keep failure receipts; do not suppress cleanup errors.
+3. Build the unchanged candidate via cargo build --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml --locked --release. Record actual binary SHA-256. Run python -B -u BCE-022-R2.1/native_checks_r21.py --exe BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime (append .exe on Windows). Require all 11 controls and both BCE022_R21_CRASH_PASS receipts, exact 8/12 cell snapshots and sequences, verified clean recovered copies, unchanged authoritative fixture base and no unexpected sidecar. A failure is HOLD, not a reason to remove journals or replay writes. Native runner exits on first failed assertion: later unexecuted tests remain NOT_RUN.
+4. Save actual raw logs and parsed receipts with binary/source/host identity. No broad lifecycle or benchmark rerun because product code is identical; if identities differ, HOLD rather than silently substitute prior evidence. Review original R2 evidence and require both hosts for scoped recovery gate. Independent review, physical Windows and browser remain separate.
+
+Proposed budget: one pair, 6min each; estimated $0.096 total using prior standard rates; explicit owner authorization and current rate verification before dispatch. No deployment, release, main change, new dependency or automatic retry.

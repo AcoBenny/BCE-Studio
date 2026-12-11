@@ -1,0 +1,12 @@
+test_crash_phases (__main__.Recovery.test_crash_phases) ... LOCAL_R21 {"phase": "precommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 820.7322040016152, "frames": 1, "io": {"exit_seen_ms": 820.66985000165, "spawn_done_ms": 0.6801160016038921, "stderr_eof_ms": 813.2307089999813, "stdout_bytes": 197, "stdout_done_ms": 813.2874440016167, "stdout_frames": 1, "write_begin_ms": 1.2200060009490699, "write_done_ms": 1.2512330013123574}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {"-journal": 4616}, "after_target": {}, "before": {"-journal": 4616}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.46.1", "target_bytes": 8192}]}}
+LOCAL_R21 {"phase": "postcommit", "receipt": {"accounting_samples": [], "diagnostic": [], "diagnostic_bytes": 0, "elapsed_ms": 733.7043009993067, "frames": 1, "io": {"exit_seen_ms": 733.6682669993024, "spawn_done_ms": 0.36414899841474835, "stderr_eof_ms": 733.1104699987918, "stdout_bytes": 165, "stdout_done_ms": 733.0624579990399, "stdout_frames": 1, "write_begin_ms": 0.7932459993753582, "write_done_ms": 0.8011979989532847}, "limits": {"as_bytes": 268435456, "cpu_s": 5, "enforcement": "rlimit bootstrap before exec", "file_bytes": 8388608, "platform": "linux"}, "returncode": 0, "status": "OK", "values": [{"after_source": {}, "after_target": {}, "before": {}, "foreign_keys": "ok", "integrity": "ok", "sqlite": "3.46.1", "target_bytes": 8192}]}}
+ok
+test_existing_destination (__main__.Recovery.test_existing_destination) ... ok
+test_gate_and_phase (__main__.Recovery.test_gate_and_phase) ... ok
+test_locked (__main__.Recovery.test_locked) ... ok
+test_unexpected_sidecar (__main__.Recovery.test_unexpected_sidecar) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.927s
+
+OK
