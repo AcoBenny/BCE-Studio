@@ -1,0 +1,62 @@
+# INACTIVE DRAFT. Owner must explicitly authorize activation and run.
+name: BCE-016 native and real-model qualification
+on:
+  push:
+    branches: [research/bce-013-candidate]
+    paths: ['.github/workflows/bce-016-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.ref == 'refs/heads/research/bce-013-candidate'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            cap: 14
+          - os: windows-2022
+            cap: 12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ matrix.cap }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Frozen source and native regressions
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location research/bce-executable-memory
+          python -B BCE-013/restore_frozen.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-013-R1/ci_build.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Native composition
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location research/bce-executable-memory
+          $exe = 'BCE-011-D/target/release/bce-native-runtime'
+          if ($env:RUNNER_OS -eq 'Windows') { $exe += '.exe' }
+          python -B BCE-016/native_entry.py --exe $exe --fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Windows handle-lifetime observations
+        if: runner.os == 'Windows'
+        run: |
+          Set-Location research/bce-executable-memory
+          $fail = 0
+          for ($i=0; $i -lt 20; $i++) {
+            Write-Output "BCE_PROBE_ITERATION $i"
+            python -B BCE-014/windows_handle_probe.py
+            if ($LASTEXITCODE -ne 0) { $fail++ }
+          }
+          Write-Output "BCE_PROBE_FAILURES $fail"
+          if ($fail -ne 0) { exit 1 }
+      - name: Pinned Qwen3 real transfer on Linux CPU
+        if: runner.os == 'Linux'
+        run: |
+          Set-Location research/bce-executable-memory
+          python -B BCE-016/launch_linux.py --exe BCE-011-D/target/release/bce-native-runtime --download
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
