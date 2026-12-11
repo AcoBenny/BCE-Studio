@@ -1,0 +1,111 @@
+{
+  "arithmetic_branches": [
+    {
+      "delta": "144",
+      "matches": [
+        [
+          "power",
+          "c",
+          "192"
+        ]
+      ],
+      "name": "double",
+      "status": "OK"
+    },
+    {
+      "delta": "-30",
+      "matches": [
+        [
+          "power",
+          "c",
+          "18"
+        ]
+      ],
+      "name": "two_steps",
+      "status": "OK"
+    },
+    {
+      "delta": null,
+      "matches": [],
+      "name": "missing",
+      "status": "UNKNOWN"
+    },
+    {
+      "delta": "0",
+      "matches": [
+        [
+          "power",
+          "c",
+          "48"
+        ]
+      ],
+      "name": "unchanged",
+      "status": "OK"
+    }
+  ],
+  "base_unchanged": true,
+  "capacity": {
+    "base_unchanged": true,
+    "cells": 1024,
+    "statuses": [
+      "HOLD",
+      "UNKNOWN",
+      "HOLD"
+    ]
+  },
+  "ci_jobs": 0,
+  "cost": "0 additional CI, billing not queried",
+  "four_step": {
+    "base_unchanged": true,
+    "status": "OK",
+    "steps": 4
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "live_browser": "NOT_RUN; offline render only",
+  "log_sha256": {
+    "first_failure.log": "2e3ce4facb4cf032ac319a7dd097f52626cc8accf8e338db55b05a84779203e5",
+    "first_http_failure.log": "45f89b249e9e660a4aedb2990a74c9eae540eeaaa6a810078f5dfb731f04101d",
+    "regression_cognition.log": "9ceb1f66e64819dc58bb6b33b623e83ab2c2bf4214569018067cbfa34ca5ca28",
+    "regression_evolution.log": "fc081b7706c5fd8a339a231345da864c7ac7743c71bf76dabce59019c7b1f631",
+    "regression_http.log": "7b4e22bc521eebe9a0abb6e0f04f16ff28d11a4b9712ba1f6231cc31d9d692ea",
+    "regression_studio.log": "9249d17a26dbbd24f5c45919155e2d9465c41ce5d44f1f79888271d4f624955f",
+    "render.log": "4c741bf1e5109900b804ce24e0efc881e072ef9bd1715c0a40a8db46f076f961",
+    "test.log": "c4800ef6f49a586d886457acd54d2e32284111cffb220f877fb13df4c9a9e2d7"
+  },
+  "native": "NOT_RUN",
+  "negative_branches": [
+    {
+      "name": "conflict",
+      "reason": "inconsistent quantity for one object",
+      "status": "CONFLICT"
+    },
+    {
+      "name": "duplicate",
+      "reason": "Duplicate or revoked identity",
+      "status": "HOLD"
+    },
+    {
+      "name": "revoked",
+      "reason": "Duplicate or revoked identity",
+      "status": "HOLD"
+    }
+  ],
+  "new_suites": 6,
+  "offline_render_checks": 12,
+  "oracle": {
+    "exact": 8,
+    "tamper_rejected": 8
+  },
+  "parent": "9bc815631e97e844c225772c06d6209351282d94",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "regression_http_checks": 33,
+  "regression_suites": {
+    "BCE-017": 4,
+    "BCE-018": 3,
+    "BCE-019": 3
+  },
+  "scope": "implementer reference-only, not independent",
+  "screenshot_sha256": "2ac1504341fe0662af655893937abc4d85398c942adcf3875137cc49cc74b6e6",
+  "sqlite": "3.46.1",
+  "windows": "NOT_RUN"
+}
