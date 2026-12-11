@@ -1,0 +1,52 @@
+{
+  "adapter_negative_controls": 5,
+  "cascade_count": 2,
+  "ci_jobs": 0,
+  "cost": "0 additional CI, billing not queried",
+  "generated_git_blobs": {
+    "cognition22.py": "4ca610cd6a933bdca5dbd10c0b51ee0ae78c6645",
+    "imagination22.py": "d5c615737f7df3df2c9710dc9c2ef116c0869953",
+    "plasticity22.py": "53a825e02d102b0be1e044acc8e823b81c1d130d",
+    "test_port22.py": "444bfc17c4b5a1163388a696c6082d496e9c1640"
+  },
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "live_browser": "NOT_RUN",
+  "native_candidate_cap_source": 1024,
+  "native_capacity": "NOT_RUN",
+  "native_compile": "NOT_RUN: cargo/rustc unavailable",
+  "native_crash": "NOT_RUN",
+  "native_missing_exe_exit_code": 1,
+  "native_parity": "NOT_RUN",
+  "parent": "6658ba88febdadfc1b8d5b76aeab40c3edc6557c",
+  "pins_checked": 22,
+  "prior_regression_suites": 16,
+  "publication_failure_isolated": true,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "raw_sha256": {
+    "native_missing.log": "7a98e89f79c46f3786ea6f3552e6b71f6dbe71ace8d4c5d6690e60a9c903f900",
+    "port_regression.log": "a5f7c82c4fbf480dbe215beb2462450b5c27a9133f5828e40646a009c4feaa32",
+    "reference_run.json": "790c4d7fc46c852e71b07787a7d97f37b609960cc48bb7d439df57c81837d950",
+    "reference_run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "regression_017.log": "049b11f390a45899c3b808712aaace3f85ddd039dcd8daad36ea0637eb16cb16",
+    "regression_018.log": "1fd1838e84fd999f03c8b220b1a0319193a89e440fa9ea2f932149d2f7659e8f",
+    "regression_019.log": "155874a97c18f6e2e38e0a07ae1432bfee769d5a958da0d951e5ab2e0051d1be",
+    "regression_020.log": "0bdaa7f874260b1156819d23c1d911a4f849b9af6fc44f2b440434e564db1f12",
+    "regression_http.log": "7b4e22bc521eebe9a0abb6e0f04f16ff28d11a4b9712ba1f6231cc31d9d692ea"
+  },
+  "reference_base_unchanged": true,
+  "reference_capacity": 1024,
+  "reference_export_import": 1024,
+  "reference_lifecycle_ms": 9378.305808999357,
+  "reference_port_suites": 6,
+  "reference_transfer_cases": 12,
+  "reference_verified_cold_query_median_ms": 5.637192499762023,
+  "regression_http_checks": 33,
+  "scenario_statuses": [
+    "OK",
+    "UNKNOWN",
+    "CONFLICT",
+    "HOLD"
+  ],
+  "scope": "GUIDED/MIXED_HOST; implementer reference evidence; native and independent HOLD",
+  "windows_physical": "NOT_RUN"
+}
