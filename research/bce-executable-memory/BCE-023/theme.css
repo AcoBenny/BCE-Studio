@@ -1,0 +1,7 @@
+
+/* BCE Studio 0.7 candidate: theme overlay, no external assets. */
+header{flex-wrap:wrap;gap:8px;min-height:54px;padding:8px 14px}header a{color:var(--accent);font-size:12px}header .theme-switch{font-size:12px;padding:5px 9px}.layout{min-height:calc(100vh - 55px)}.glass,.cards article{backdrop-filter:blur(12px)}
+:root[data-theme=black]{--bg:#000;--glass:#0b0b0b;--line:#333;--ink:#f4f4f4;--muted:#b7b7b7;--accent:#8bd5ff;--glow:#111}
+:root[data-theme=black] body,:root[data-theme=black] header,:root[data-theme=black] nav{background:#000}
+:root[data-theme=black] .glass,:root[data-theme=black] .cards article,:root[data-theme=black] input,:root[data-theme=black] textarea,:root[data-theme=black] button,:root[data-theme=black] .steps span{background:#0b0b0b}
+:root[data-theme=black] nav button[aria-current=page],:root[data-theme=black] button.primary,:root[data-theme=black] .matrix .on{background:#142538;border-color:#76b9f4}
