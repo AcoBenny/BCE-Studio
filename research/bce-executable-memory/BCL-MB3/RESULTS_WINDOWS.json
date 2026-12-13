@@ -1,0 +1,2425 @@
+{
+  "status": "PASS_WINDOWS_NATIVE_LAB_IN_SCOPE",
+  "source_checkpoint": "9ae0498a8ccda8fde73f04d59ff64093a8913909",
+  "branch": "research/bce-cognitive-lab",
+  "observed_utc": "2026-12-13T10:53:19+00:00",
+  "host": "Windows-11-10.0.26300-SP0",
+  "mb2_checkpoint": "5d272ab3306261d10f61c6257dc13e223606752f",
+  "frozen_blobs": {
+    "BCL-MB2/CHECKPOINT.md": "10419ccb25baa91adca6b3da1da1ee57c00040e9",
+    "BCL-MB2/diagnose_qwen.py": "67228fa8415adc262e81280ff9e8dcf054e0cf87",
+    "BCL-MB2/native_registry.py": "007b56ab5c6c1b16e7fe0230a96dfd0911da19b9",
+    "BCE-013/compiler.py": "0fad3372893a769ac3f06d0eed6f18bfd8332673",
+    "BCE-016/qualify.py": "78afe9d5f5dd364bebe59e987e38c54e991abcaa"
+  },
+  "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+  "engine_reused_from_verified_mb2_run": true,
+  "generated_r2_git_blobs": {
+    "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+    "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+    "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+    "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+    "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+    "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+    "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+    "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+    "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+    "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+    "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+    "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+    "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+    "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+  },
+  "tested_source_sha256": {
+    "catalog.py": "809a1cf42406c7a571a6555c281bd99029fcd72b067776cb5e63c8c4c4102b95",
+    "normalizer.py": "8fe4afbaade5f8b12a966d340d6808b4fee5c53950961616f9bfe2d63d8e51dc",
+    "coordinator.py": "0ac7935bc8084089e95f3b6f410a18cb323244c1bfc31ba257020c72b34c935a",
+    "test_mb3.py": "d7198e80e51a9cab7bc165b0127795449c880bbe0f901127d7d1d4537c65767f",
+    "transfer.py": "80f362561a2801e41e9ee12b7c7fad7a78de25410e86603387f2201b6d54d677",
+    "qwen.py": "7973b90904677062c31381688a73f7f7917af3ff28e5d5d6358d174bdb95c58d"
+  },
+  "qualification_runner_sha256": "6a6cd787d6983809da7d48a978c3cd4102d9294f933f3eb3229242e5a14f8099",
+  "execution": [
+    {
+      "step": "git-local-snapshot",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.61,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "git-local-init",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.37,
+      "log_sha256": "ed43d3dadd99f97a9a63eba229fec1553d17ddcf35b24a251ddc8f65303243fb"
+    },
+    {
+      "step": "git-local-import",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.62,
+      "log_sha256": "ecd9ce1e6742976df5f0b8f4a06b7279c141ec6e598f3796b9c2ec73986e3dd6"
+    },
+    {
+      "step": "git-local-eol",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.28,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "git-local-paths",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.29,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "git-checkout",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.56,
+      "log_sha256": "f435ef587d24d1e42f0a3e6f13eae5a700ea81eb0db571608143a4f305be0061"
+    },
+    {
+      "step": "git-source-identity",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.28,
+      "log_sha256": "433e511de2837499b6af5717a395816ef6bedd2f25103aefe34f0cf69947e2c3"
+    },
+    {
+      "step": "git-tracked-files",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.97,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "r2-generate",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.49,
+      "log_sha256": "f9700a2c14a343d828ed3b05aa8dc20e058604bfd0e2053c6583da3202bea5be"
+    },
+    {
+      "step": "mb3-controls",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 61.74,
+      "log_sha256": "cc65ee199578644a60ad003809161f39d027555451b159be9ff2ae57620e978a"
+    },
+    {
+      "step": "visible-transfer",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 41.47,
+      "log_sha256": "2bec57101c89da7024cf2ff26c2aa07ccc1aea5c11e03b6e5a4391815731607a"
+    }
+  ],
+  "controls": {
+    "total_unique_methods": 70,
+    "groups": {
+      "Lifecycle": 11,
+      "Normalization": 42,
+      "Policy": 1,
+      "Routing": 16
+    },
+    "solver_policy_fixture_states": 8,
+    "visible_novel_transfer_cases": 12,
+    "fixture_and_model_controls_use_separate_receipts": true
+  },
+  "defects": [
+    {
+      "issue": "Inherited native Store query omitted the MB3 budget and used the engine default of 100000",
+      "fixed_limit": 20000,
+      "red_log_sha256": "4b3c4515f3b82d77f7f8e5ff576e5762280e1066ec03f91ab94ec69049226f76",
+      "post_fix": "forwarding regression passed; all visible observations were rerun"
+    },
+    {
+      "issue": "An explicit current for the original goal could conceal the missing reviewed Ohm rule required by the held-out power oracle",
+      "red_log_sha256": "5faaeb10838e6b1c767030014606e262383a7847b83b6bf8a76566d8a965e5ff",
+      "post_fix": "missing prerequisite reported; supporting active rule bound to applicable power reviews"
+    }
+  ],
+  "visible_transfer": {
+    "status": "PASS_VISIBLE",
+    "unique_cases": 12,
+    "families": {
+      "arithmetic": 6,
+      "graph": 6
+    },
+    "rows": [
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.10590000601951033
+      },
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 272.48069999041036
+      },
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 287.09640000306536
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.05610000516753644
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 309.16280001110863
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 297.6177000091411
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.04999998782295734
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 317.6631999958772
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 298.1547999952454
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.06620000931434333
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 281.2450000055833
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 278.6959999939427
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.05459999374579638
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 282.7658000023803
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 277.66789999441244
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.07470000127796084
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 277.3792000079993
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 306.1911999975564
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.030399998649954796
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 28,
+        "proof_nodes": 4,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 281.09699999913573
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 196,
+        "proof_nodes": 3,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 291.7158000054769
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.024300010409206152
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 35,
+        "proof_nodes": 6,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 298.22409999906085
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 204,
+        "proof_nodes": 5,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 297.2738999960711
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.023999993572942913
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 42,
+        "proof_nodes": 8,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 287.66889999678824
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 211,
+        "proof_nodes": 7,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 281.6568999987794
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.011800002539530396
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 15,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 295.64850000315346
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 180,
+        "proof_nodes": 0,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 284.67100000125356
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.017300000763498247
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 35,
+        "proof_nodes": 6,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 297.31249999895226
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 204,
+        "proof_nodes": 5,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 345.98820000246633
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.014299992471933365
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 20,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 337.08860000479035
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "first_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 185,
+        "proof_nodes": 0,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 342.84549999574665
+      },
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.09849999332800508
+      },
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 317.22360001003835
+      },
+      {
+        "case": 1,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_0",
+            "0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 311.1452000011923
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.060999998822808266
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 285.64010000263806
+      },
+      {
+        "case": 2,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_1",
+            "9/4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 321.58350000099745
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.09919999865815043
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 297.68950000288896
+      },
+      {
+        "case": 3,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_2",
+            "75/8"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 303.1007000099635
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.06379999103955925
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 292.5108000054024
+      },
+      {
+        "case": 4,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_3",
+            "49/3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 281.0989999998128
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.05059999239165336
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 303.4210999903735
+      },
+      {
+        "case": 5,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_4",
+            "5/12"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 301.9222000002628
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.06310000026132911
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "OK",
+        "actual": [],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": false,
+        "equivalent": false,
+        "verified": false,
+        "work": 4,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 300.0073000002885
+      },
+      {
+        "case": 6,
+        "family": "arithmetic",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "expected_value": [
+          [
+            "power",
+            "transfer_5",
+            "121/7"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 331,
+        "proof_nodes": 4,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 282.542500004638
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.017400001524947584
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 28,
+        "proof_nodes": 4,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 289.5194000011543
+      },
+      {
+        "case": 7,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g0_0",
+            "g0_2"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 196,
+        "proof_nodes": 3,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 284.4965999975102
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.01579998934175819
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 35,
+        "proof_nodes": 6,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 287.32940000190865
+      },
+      {
+        "case": 8,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g1_0",
+            "g1_3"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 204,
+        "proof_nodes": 5,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 344.9302000080934
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.025200002710334957
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 42,
+        "proof_nodes": 8,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 335.3493999893544
+      },
+      {
+        "case": 9,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g2_0",
+            "g2_4"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 211,
+        "proof_nodes": 7,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 345.3868000069633
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.015400000847876072
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 15,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 339.75480000663083
+      },
+      {
+        "case": 10,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 180,
+        "proof_nodes": 0,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 340.15640000870917
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.020099992980249226
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 35,
+        "proof_nodes": 6,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 322.6524000056088
+      },
+      {
+        "case": 11,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "OK",
+        "expected": "OK",
+        "actual": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "expected_value": [
+          [
+            "reach",
+            "g4_0",
+            "g4_0"
+          ]
+        ],
+        "exact": true,
+        "equivalent": true,
+        "verified": true,
+        "work": 204,
+        "proof_nodes": 5,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 308.3156999928178
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "specialized_oracle",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": null,
+        "proof_nodes": null,
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 0.014300007023848593
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "unlearned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 20,
+        "proof_nodes": 0,
+        "revision": "7fd4d39c85aa305015fc5c332b14841a7291e96eff7514ffbcb3a32a33f0b9ff",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 297.81270000967197
+      },
+      {
+        "case": 12,
+        "family": "graph",
+        "arm": "learned",
+        "phase": "repeat_query",
+        "status": "UNKNOWN",
+        "expected": "UNKNOWN",
+        "actual": [],
+        "expected_value": [],
+        "exact": true,
+        "equivalent": true,
+        "verified": false,
+        "work": 185,
+        "proof_nodes": 0,
+        "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+        "model_calls": 0,
+        "query_tokens": 0,
+        "ms": 330.29030000034254
+      }
+    ],
+    "summary": {
+      "first_query": {
+        "specialized_oracle": {
+          "cases": 12,
+          "exact": 12,
+          "verified_positive": 0,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "OK": 10,
+            "UNKNOWN": 2
+          },
+          "p50_ms": 0.0402,
+          "p95_nearest_rank_ms": 0.1059
+        },
+        "unlearned": {
+          "cases": 12,
+          "exact": 6,
+          "verified_positive": 4,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "UNKNOWN": 8,
+            "OK": 4
+          },
+          "p50_ms": 291.6587,
+          "p95_nearest_rank_ms": 337.0886
+        },
+        "learned": {
+          "cases": 12,
+          "exact": 12,
+          "verified_positive": 10,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "OK": 10,
+            "UNKNOWN": 2
+          },
+          "p50_ms": 294.4949,
+          "p95_nearest_rank_ms": 345.9882
+        }
+      },
+      "repeat_query": {
+        "specialized_oracle": {
+          "cases": 12,
+          "exact": 12,
+          "verified_positive": 0,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "OK": 10,
+            "UNKNOWN": 2
+          },
+          "p50_ms": 0.0379,
+          "p95_nearest_rank_ms": 0.0992
+        },
+        "unlearned": {
+          "cases": 12,
+          "exact": 6,
+          "verified_positive": 4,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "UNKNOWN": 8,
+            "OK": 4
+          },
+          "p50_ms": 298.91,
+          "p95_nearest_rank_ms": 339.7548
+        },
+        "learned": {
+          "cases": 12,
+          "exact": 12,
+          "verified_positive": 10,
+          "correct_abstentions": 2,
+          "false_verified": 0,
+          "observed_statuses": {
+            "OK": 10,
+            "UNKNOWN": 2
+          },
+          "p50_ms": 309.7304,
+          "p95_nearest_rank_ms": 345.3868
+        }
+      }
+    },
+    "model_only": {
+      "status": "NOT_RUN",
+      "reason": "One targeted diagnostic, no paired model arm"
+    },
+    "hybrid": {
+      "status": "PASS_SINGLE_REVIEWED_FACT",
+      "acquisition": {
+        "calls": 1,
+        "tokens": 255,
+        "elapsed_ms": 15914.625
+      },
+      "verified": true,
+      "matches": [
+        [
+          "voltage",
+          "c0",
+          "24"
+        ]
+      ],
+      "revision": "555f549c2f6269ff2de1beba589ca887d4bc88645f5da928987a110f6d7e234c",
+      "query_model_calls": 0
+    },
+    "rule_acquisition": {
+      "calls": 0,
+      "tokens": 0,
+      "elapsed_ms": 9195.691
+    },
+    "before_compression": {
+      "revision": "2146dc4025c2dc6cb43be1435069e4d4eaccee3699e36f2441599e64a22dc559",
+      "db_bytes": 36864,
+      "manifest_bytes": 4423,
+      "history_bytes": 156649,
+      "cells": 8,
+      "active_rules": 4,
+      "active_macros": 0,
+      "ledger_records": 2
+    },
+    "after_compression": {
+      "revision": "ad92f190efc87d025f23c70c683b0be5d1871d2473dd52f0f9f8068cf076cd74",
+      "db_bytes": 36864,
+      "manifest_bytes": 10883,
+      "history_bytes": 340184,
+      "cells": 10,
+      "active_rules": 4,
+      "active_macros": 2,
+      "ledger_records": 6
+    },
+    "after_transfer": {
+      "revision": "0f2690744ae878b81f3d599aad9a75d2ec88b6f19d561f2d5524df7cb1b97d3f",
+      "db_bytes": 45056,
+      "manifest_bytes": 16496,
+      "history_bytes": 502204,
+      "cells": 39,
+      "active_rules": 4,
+      "active_macros": 2,
+      "ledger_records": 8
+    },
+    "macros": {
+      "power": {
+        "cell_id": "9e11cf86ea145167be8b06c104d7c7c4787ab3d34d1aead22bc7fcbb76c1ec8e",
+        "dependency_ids": [
+          "7222eb24cd1859fad165a34a01452fe242360f1b9a4e04b65a03c674dd9316a7",
+          "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+        ],
+        "byte_count": 370,
+        "witness_nodes": 3,
+        "acquisition_ms": 3534.275
+      },
+      "reach": {
+        "cell_id": "082949f079954e2da8a0c4cb6a33aef086f0c36b8746b3d3dbc50c5971ca5840",
+        "dependency_ids": [
+          "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+          "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1"
+        ],
+        "byte_count": 252,
+        "witness_nodes": 3,
+        "acquisition_ms": 3408.118
+      }
+    },
+    "macro_transfer": {
+      "power": [
+        [
+          "power",
+          "transfer_1",
+          "9/4"
+        ]
+      ],
+      "graph": [
+        [
+          "reach",
+          "g0_0",
+          "g0_2"
+        ]
+      ],
+      "power_proof_sha256": "a0a8ad2767f551a812b9dc64a302f33905299971d6f33625d7f6f243588bb1fc",
+      "graph_proof_sha256": "0e61f0a15d333803c2375e55c77673d056f912971ee0d3ce9e6905b6b380a161"
+    }
+  },
+  "qwen_local": {
+    "model": "qwen3:4b",
+    "weights_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+    "device": "CPU",
+    "status": "PASS_DIAGNOSTIC",
+    "public_scope": "one trusted synthetic BCE-013 source; no learning admission",
+    "attempts": [
+      {
+        "num_predict": 256,
+        "elapsed_ms": 15914.625,
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 199,
+        "eval_count": 56,
+        "load_duration": 5949580700,
+        "prompt_eval_duration": 5019198000,
+        "eval_duration": 4900666000,
+        "total_duration": 15911693900,
+        "raw_sha256": "bbf46e418bd37fe78a3515d2706c3d76e0d6a6ac4fdf3fec409ea5d9a6d37cd8"
+      }
+    ],
+    "memory_before": {
+      "physical_bytes": 16890978304,
+      "available_bytes": 2937364480
+    },
+    "model_manifest_sha256": "31d9857b5705086d352d4d6db04e86c5d0f6a2b5d59a4dc7ce5cdb271ccf9141",
+    "ollama_version": "0.40.18",
+    "cloud_disabled": true,
+    "ps_before": [],
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "model_details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "source_sha256": "ee9cacf70ed81b164de39eef9835d41f7b9c4fdff9f93bf22ca6dc42c022c686",
+    "contract_sha256": "68454498d2b5286de897cb9b1e30853eee1593456537ec2ce013dfb1d21d9df5",
+    "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+    "think_false_requested": true,
+    "ps_after": [
+      {
+        "name": "qwen3:4b",
+        "digest": "31d9857b5705086d352d4d6db04e86c5d0f6a2b5d59a4dc7ce5cdb271ccf9141",
+        "size_vram": 0,
+        "size": 2882021620
+      }
+    ],
+    "canonical_sha256": "68454498d2b5286de897cb9b1e30853eee1593456537ec2ce013dfb1d21d9df5",
+    "independently_verified": [
+      {
+        "entity": "c0",
+        "expected": "24",
+        "actual": "24"
+      }
+    ],
+    "proposal_sha256": "bbf46e418bd37fe78a3515d2706c3d76e0d6a6ac4fdf3fec409ea5d9a6d37cd8",
+    "source_fixture_unchanged": true,
+    "admitted_by_diagnostic": false,
+    "raw_local_response_sha256": "ca4b7b3a6df2d3a44db0be2c1b6f9107b506d79c4bf378c4026266ee49a1663b",
+    "server_local_log_sha256": "41dbbc39e84b01adf4b0ab4e3d49223235d21d032e38fddfed76185533cfcc2b",
+    "admission_evidence": {
+      "status": "PASS_SINGLE_REVIEWED_FACT",
+      "acquisition": {
+        "calls": 1,
+        "tokens": 255,
+        "elapsed_ms": 15914.625
+      },
+      "verified": true,
+      "matches": [
+        [
+          "voltage",
+          "c0",
+          "24"
+        ]
+      ],
+      "revision": "555f549c2f6269ff2de1beba589ca887d4bc88645f5da928987a110f6d7e234c",
+      "query_model_calls": 0
+    }
+  },
+  "independent_120_case_corpus": {
+    "status": "NOT_RUN",
+    "reason": "No reviewer-held corpus supplied"
+  },
+  "browser_native_bundle_import_physical_recovery": {
+    "status": "HOLD",
+    "reason": "Outside scoped MB3 experiment; existing MB2 evidence retained"
+  }
+}
