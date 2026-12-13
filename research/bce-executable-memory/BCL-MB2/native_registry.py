@@ -13,6 +13,7 @@ import compiler as C
 need=S.need
 digest=S.digest
 sys.path.insert(0,str(ROOT/'BCE-022-R2'))
+sys.path.insert(0,str(ROOT/'BCE-022'))
 from adapter_r2 import NativeRuntime, check_snapshot
 from session_r2 import pack
 from contextlib import closing
@@ -169,7 +170,7 @@ class Store(P.Store):
             if row['status']=='VALID':
                 cid=row['cell_id']
                 require_new_cell(m,cid)
-                need(self.state()['total']<P.C.MAX_REFERENCE,'Workspace capacity reached')
+                need(self.state()['total']<self.state()['capacity_max'],'Workspace capacity reached')
                 need(FixedRuntime(self.native_exe,stage,S.SC).add(row['body'])==cid,'Cell identity mismatch')
                 need(P.validate_snapshot(stage)=={**old,cid:row['body']},'Unexpected active delta')
                 sources[cid]='BCL reviewed '+source+'; '+row['source_sha256']
@@ -178,6 +179,54 @@ class Store(P.Store):
             row={**row,'authorization_digest':approval}
             row['id']=digest(row)
             return self.publish(stage,sources,rid,[*m.get('learning',[]),row])
+
+    def clues(self,revision,predicate):
+        # Reuse structural candidate discovery, not reference execution.
+        rid,db,m=self.open();need(revision==rid and predicate in S.SC,'Stale revision or predicate')
+        cells=P.validate_snapshot(db)
+        candidates=[]
+        rules=[(k,v) for k,v in sorted(cells.items()) if v['kind']=='rule']
+        attempts=0
+        for a,outer in rules:
+            if outer['head'][0]!=predicate:continue
+            for b,inner in rules:
+                if a==b:continue
+                for at,atom in enumerate(outer['body']):
+                    if atom[0]!=inner['head'][0]:continue
+                    attempts+=1
+                    need(attempts<=128,'Composition candidate budget')
+                    try:macro=P.C.unfold(a,outer,b,inner,at)
+                    except (ValueError,P.Hold):continue
+                    cid=digest(macro)
+                    candidates.append({'id':cid,'macro':macro,'sources':{k:m['sources'][k] for k in macro['deps']}})
+                    if len(candidates)>=16:return {'candidates':candidates}
+        return {'candidates':candidates}
+
+    def execute(self,revision,candidate,goal):
+        rid,db,m=self.open();need(revision==rid,'Stale revision')
+        baseline=self.query(goal)
+        item=next((x for x in self.clues(rid,goal[0])['candidates'] if x['id']==candidate),None)
+        need(item is not None,'Unknown candidate')
+        macro=item['macro'];cells=P.validate_snapshot(db);P.macro_check(macro,cells)
+        result={'revision':rid,'candidate':candidate,'macro':macro,'dependencies':macro['deps'],'sources':item['sources'],'matches':[],'proof':[],'verified':False,'status':'HOLD'}
+        if baseline['status']!='OK':return {**result,'reason':'Baseline not positive'}
+        facts={k:v for k,v in cells.items() if v['kind']=='fact' and v['atom'][0] in {a[0] for a in macro['body']}}
+        rule={k:v for k,v in macro.items() if k not in ('deps','at')};rule['kind']='rule';rule_id=digest(rule)
+        with tempfile.TemporaryDirectory() as td:
+            stage=Path(td)/'compose.db'
+            runtime=FixedRuntime(self.native_exe,stage,S.SC)
+            runtime.add_many([(v,k) for k,v in facts.items()])
+            runtime.add(rule)
+            row=runtime.query(goal)
+        if row['status']!='OK':return {**result,'reason':'Composed operation not positive'}
+        B.verify(row,goal,{**facts,rule_id:rule})
+        roots={B.canon(x['atom']):x['cell'] for x in row['proof']}
+        need(all(roots.get(B.canon(a))==rule_id for a in row['matches']),'Composed rule not used')
+        need(sorted(map(B.canon,row['matches']))==sorted(map(B.canon,baseline['matches'])),'Composition mismatch')
+        for pr in row['proof']:
+            if pr['cell']==rule_id:pr['cell']=candidate
+        B.verify(row,goal,{**facts,candidate:macro});need(self.open()[0]==rid,'Revision changed')
+        return {**result,'status':'OK','verified':True,'matches':row['matches'],'proof':row['proof'],'reason':'Native concrete agreement'}
 
     def consolidate(self,revision,candidate,goal,approval,confirm):
         # Reuse original exact structural composition, but include the learning
