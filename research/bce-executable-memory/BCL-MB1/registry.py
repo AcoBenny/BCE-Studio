@@ -24,13 +24,24 @@ class Store(P.Store):
         need((path/'BCL-LAB').is_file() and (path/'BCL-LAB').read_bytes()==b'BCL-MB1\n','Explicit lab workspace required')
         super().__init__(path,None)
 
-    def open(self):
-        rid,db,m=super().open()
-        ledger=m.get('learning',[])
+    def revision(self,rid):
+        # BCE-018's exact three-field schema rejects BCL manifests.
+        need(type(rid) is str and S.HEX.fullmatch(rid),'Invalid revision ID')
+        d=self.path/('rev-'+rid); mf=d/'manifest.json'; db=d/'store.db'
+        need(d.is_dir() and not d.is_symlink() and mf.is_file() and not mf.is_symlink() and mf.stat().st_size<=MAX_MANIFEST,'Invalid revision directory')
+        m=B.strict(mf.read_bytes(),MAX_MANIFEST)
+        need(type(m) is dict and set(m)=={'db_sha256','sources','parent','learning'} and digest(m)==rid and m['db_sha256']==B.sha(B.file_state(db)),'Revision integrity failure')
+        need(set(B.read_cells(db,S.SC))<=set(m['sources']),'Missing provenance')
+        ledger=m['learning']
         need(type(ledger) is list and len(ledger)<=MAX_RECORDS,'Registry capacity/shape')
         for row in ledger:
             need(type(row) is dict and row.get('status') in ('VALID','INVALID','INSUFICIENT','REVOKED'),'Registry status')
             need(row.get('format')==FORMAT and row.get('id')==digest({k:v for k,v in row.items() if k!='id'}),'Registry record integrity')
+        return db,m
+
+    def open(self):
+        rid=(self.path/'CURRENT').read_text(encoding='ascii').strip()
+        db,m=self.revision(rid)
         return rid,db,m
 
     def publish(self,db,sources,parent,learning=None):
