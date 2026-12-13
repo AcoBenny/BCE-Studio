@@ -1,0 +1,211 @@
+{
+  "architecture": "Windows Native, isolated experimental workspace",
+  "candidate_commit": "435db2dc3c167d85fc8a89e52cc044a6ef0fe296",
+  "case_count": 120,
+  "checkpoint": "2f178b92687ea1d22a9a7561af924401f84235c1",
+  "checks": [
+    "ZIP members CRC checked",
+    "frozen attachment references matched",
+    "strict input and learning schema",
+    "120 unique ordered-range IDs and exact family quotas"
+  ],
+  "classification": "EXTERNAL_AI_ASSISTED_EXPLORATORY",
+  "corpus": {
+    "budget_profiles": {
+      "low": 4,
+      "standard": 116
+    },
+    "distinct_groups": 119,
+    "eligible": {
+      "hybrid": 115,
+      "learned": 91,
+      "qwen": 93,
+      "specialized": 98,
+      "unlearned": 91
+    },
+    "families": {
+      "arithmetic_units": 30,
+      "graph_structure": 30,
+      "language": 20,
+      "lifecycle": 20,
+      "missing_unsupported": 20
+    },
+    "formal_cases_with_training_entity_overlap": 0,
+    "tracks": {
+      "F": 96,
+      "L": 24
+    }
+  },
+  "distinct_case_payloads_excluding_id_and_grouping_metadata": 120,
+  "elapsed_ms": 1205026.25,
+  "eligible_status_by_arm": {
+    "hybrid": {
+      "CONFLICT": 4,
+      "HOLD": 3,
+      "OK": 85,
+      "REJECTED": 1,
+      "UNKNOWN": 20,
+      "UNSUPPORTED": 2
+    },
+    "learned": {
+      "CONFLICT": 4,
+      "HOLD": 2,
+      "OK": 64,
+      "REJECTED": 1,
+      "UNKNOWN": 20
+    },
+    "qwen": {
+      "OK": 80,
+      "REJECTED": 12,
+      "UNSUPPORTED": 1
+    },
+    "specialized": {
+      "CONFLICT": 3,
+      "OK": 69,
+      "REJECTED": 1,
+      "UNKNOWN": 18,
+      "UNSUPPORTED": 7
+    },
+    "unlearned": {
+      "CONFLICT": 4,
+      "HOLD": 2,
+      "OK": 52,
+      "REJECTED": 1,
+      "UNKNOWN": 32
+    }
+  },
+  "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+  "execution": "RUN_FINISHED",
+  "freeze_sha256": "44dc1106eb7fbc86d410e6ce02576c0d0759c9518f52892f0a36bbcc047a2b5a",
+  "independence": "UNESTABLISHED",
+  "input_attestation": "OPERATOR_INTEGRITY_ONLY",
+  "local_model": {
+    "cloud_disabled": true,
+    "device": "CPU",
+    "hybrid": {
+      "calls": 1,
+      "known_token_rows": 1,
+      "observed_tokens": {
+        "output": 56,
+        "prompt": 108
+      },
+      "unknown_token_rows": 0
+    },
+    "manifest_sha256": "31d9857b5705086d352d4d6db04e86c5d0f6a2b5d59a4dc7ce5cdb271ccf9141",
+    "model": "qwen3:4b",
+    "owned_loopback": true,
+    "qwen": {
+      "calls": 92,
+      "known_token_rows": 92,
+      "observed_tokens": {
+        "output": 3179,
+        "prompt": 32676
+      },
+      "unknown_token_rows": 0
+    },
+    "version": "0.40.18",
+    "weights_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+  },
+  "model_transport_stop": null,
+  "native_proof_structure": {
+    "lifecycle_operation_observations": {
+      "hybrid": {
+        "restart_checked": 9,
+        "restore_checked": 9,
+        "revoke_checked": 11
+      },
+      "learned": {
+        "restart_checked": 9,
+        "restore_checked": 9,
+        "revoke_checked": 11
+      },
+      "qwen": {},
+      "specialized": {},
+      "unlearned": {
+        "restart_checked": 9,
+        "restore_checked": 9,
+        "revoke_checked": 11
+      }
+    },
+    "operation_proofs": {
+      "hybrid": {
+        "VERIFIED": 17
+      },
+      "learned": {
+        "VERIFIED": 17
+      },
+      "qwen": {},
+      "specialized": {},
+      "unlearned": {
+        "VERIFIED": 16
+      }
+    },
+    "row_proofs": {
+      "hybrid": {
+        "VERIFIED": 85
+      },
+      "learned": {
+        "VERIFIED": 64
+      },
+      "qwen": {},
+      "specialized": {},
+      "unlearned": {
+        "VERIFIED": 52
+      }
+    },
+    "scope": "Native typed proof structure and attached provenance, without gold"
+  },
+  "portable_archive": {
+    "bytes": 9553515,
+    "files": 5507
+  },
+  "rows": 600,
+  "scoring": "NOT_RUN",
+  "sha256": {
+    "input_attachment": "50657059626bfea509ae8d90ef0a36241ad2bd8c6b53cf46b15e6f697c60d4b4",
+    "input_jsonl": "3998a2aa9834a137a056c15c77c67fe8dc5a8247dbf7003e31977c2fd78fbda9",
+    "learning_json": "0ce5d5aa0062fe84e19e227f8be298059e1e8b5643c91b4230759f4b20a680d1",
+    "operator_receipt": "51ab30f76749fb5f1d2a5ad7166b9595627bc5d1283f8aa57da8714dc22af44e",
+    "operator_wrapper": "dd0d69bae32a2770d4a4ca1a5855ef4faabdb7e9d201232f562a90ceecb817f5",
+    "portable_local_zip": "daba1c5f137b768639349170a0722b84ad6587530c0ba5a0f80bc92933c82a4c",
+    "rows_jsonl": "ece6c32625d28e17840e836aa1d863edb81dce33128f3d905e2ede122338365c"
+  },
+  "status_by_arm": {
+    "hybrid": {
+      "CONFLICT": 4,
+      "HOLD": 3,
+      "OK": 85,
+      "REJECTED": 1,
+      "UNKNOWN": 20,
+      "UNSUPPORTED": 7
+    },
+    "learned": {
+      "CONFLICT": 4,
+      "HOLD": 2,
+      "OK": 64,
+      "REJECTED": 1,
+      "UNKNOWN": 20,
+      "UNSUPPORTED": 29
+    },
+    "qwen": {
+      "OK": 80,
+      "REJECTED": 12,
+      "UNSUPPORTED": 28
+    },
+    "specialized": {
+      "CONFLICT": 3,
+      "OK": 69,
+      "REJECTED": 1,
+      "UNKNOWN": 18,
+      "UNSUPPORTED": 29
+    },
+    "unlearned": {
+      "CONFLICT": 4,
+      "HOLD": 2,
+      "OK": 52,
+      "REJECTED": 1,
+      "UNKNOWN": 32,
+      "UNSUPPORTED": 29
+    }
+  }
+}
