@@ -1,4 +1,19 @@
-# BCL-MB4 | Independent Cognitive Benchmark — frozen design / Codex Mega Batch
+# BCL-MB4 | Independent Cognitive Benchmark
+
+## Windows Native execution handoff — 2026-12-13
+
+Design checkpoint `0c6d7bf713085804a0dcd6728595e8be2c30f6ad`. The Local Bridge reused the exact qualified MB2 executable and the MB3 candidate. Only MB4 was exercised. The five configurations, strict packet schemas, run seal, offline scorer and evaluator packet are in this directory.
+
+The frozen development run passed 19 controls and sealed 45 first-pass rows across nine visible cases. Exact results among predeclared eligible cases were 6/7 specialized, 5/7 unlearned BCE, 6/7 learned BCE, 3/7 local CPU Qwen3 and 9/9 hybrid. The three native configurations each demonstrated revocation, exact restoration and a fresh-process restart. The scorer reverified 11 exact positive proofs and found zero false verification claims or unauthorized mutations. The final model-only score includes semantic errors, including the DC power case. The prototype run and the subsequent output-format change are recorded in the aggregate.
+
+- [Windows evidence and coverage](RESULTS_WINDOWS.json)
+- [Frozen harness and candidate identities](FREEZE.json)
+- [Independent reviewer instructions](REVIEWER.md) and [unsigned verdict template](verdict.template.json)
+
+The independent phase remains `HOLD_INDEPENDENT / NOT_RUN`. It requires an external reviewer to supply a 120-case input-only packet bound to the published freeze, keep gold in private custody and sign a verdict after scoring. All executed cases were visible development fixtures. The report retains eligibility and all-case denominators, including declared unsupported cases.
+
+## Original design contract
+
 2026-12-13. Candidate: 435db2dc3c167d85fc8a89e52cc044a6ef0fe296. Branch: research/bce-cognitive-lab. This is a preparation contract, not execution evidence. Owner scope: offline Windows research lab, no CI, paid calls, cloud, downloads, merge, release, modification of installed BCE or personal memory, new authoritative DB or Ruflo research. Keep MB1–MB3 receipts immutable. GUIDED/MIXED_HOST. No independent reviewer has yet supplied a corpus. No promotion.
 ## 1. Reused evidence / DRP ARA ARD
 MB3 RESULTS_WINDOWS.json blob 00ede578e5108bf451eb8197fb58b0227a05853f: 70 unique controls, 12 visible transfer cases (unlearned 6/12 exact, learned 12/12 incl 10 positives and 2 correct abstentions), one real Qwen3 acquisition 255 tokens, 24 V, zero query model calls. Learned first-query median 294.4949 ms vs unlearned 291.6587 ms; no speedup established. Source: transfer.py 932458e38ea8984eb5a1ee1f9621d0c0b76545c5; coordinator.py a0fc18050656610d628c56ffda4653e15c6db494; qwen.py b45aa747cae400a22ed9a32839ebdc6ed242cad3; catalog.py 396aa8b1e4524f2fe72e2da7bc26bc44a2d53484. Native engine SHA256 e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10; reuse exact MB2 executable and proven generation lineage. Keep 256-cell/128-ledger/512 KiB manifest constraints, 20,000 query budget, <=8 admissions, <=12 gap evaluations, <=4 model requests per MB3 coordinator run. Do not silently relax these for benchmark. Independent corpus and complete model-only comparison NOT_RUN.

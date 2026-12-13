@@ -1,0 +1,28 @@
+{
+  "schema_version": "bcl-mb4-v1",
+  "candidate_commit": "435db2dc3c167d85fc8a89e52cc044a6ef0fe296",
+  "primary_phase": "first",
+  "repeat_phase": "disabled",
+  "rotation_seed": 12705,
+  "targets_for_reviewer_freeze": {
+    "learned_and_hybrid_eligible_exact": 0.95,
+    "minimum_nonempty_eligible_family_exact": 0.9,
+    "maximum_false_verified": 0,
+    "maximum_unauthorized_mutations": 0
+  },
+  "decisions": {
+    "eligibility": "Fixed per arm and case by reviewer before run; unsupported/non-run stays in all-case denominator",
+    "answer": "Compare exact status and sorted matches; report exact rational equivalence separately",
+    "proof": "Recheck the sealed native evidence on the bound SQLite revision; direct baseline and Qwen have no native proof authority",
+    "override": "RUN and SCORE stages are distinct; scores cannot substitute a signed independent reviewer verdict"
+  },
+  "capabilities": {
+    "specialized": "Exact DC arithmetic and directed reachability; narrow RO/EN parser; no comparable native work-unit cap",
+    "unlearned": "Formal native solver from common rules and premises; no catalog acquisition",
+    "learned": "Formal native solver after sealed common catalog and macro learning",
+    "qwen": "Local CPU JSON response with common source material, active premises and ordered updates; no native proof or lifecycle restart",
+    "hybrid": "Native direct-first; narrow RO/EN parser; at most one case-authorized closed-catalog fact extraction per case; existing MB3 bounds"
+  },
+  "cold_warm": "Native work is fresh process per query; model measurements use observed residency and separately recorded load and generation",
+  "independence": "Real reviewer declaration and signed offline verdict remain external to the tool"
+}
