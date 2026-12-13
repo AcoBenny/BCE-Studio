@@ -1,0 +1,1734 @@
+{
+  "actual_model_calls_all_attempts": 1,
+  "attempts": [
+    {
+      "actual_model_calls": 0,
+      "batch_elapsed_ms": null,
+      "batch_sha256": null,
+      "dispositions": {},
+      "harness_sha256": {
+        "ablation.py": "f6d3293aef0828f3eb10c64b5aa2aa4acbf2b82b7817e3e7c66d8c8fae22e7ac",
+        "adaptive.py": "1935e10db68dd892c2ea5d2a188e31f81e8c9814cbf70f155c3106b37669fd99",
+        "archive_checks.py": "a1ead9b2b5684ba9f9d3835fd5501bc642fe39ef279b4e5dc9460756a0d348f0",
+        "batch.py": "6870a96b8428101f1f4e1491cb850298b15e7b0567f317ec8b2a86115b38f763",
+        "common.py": "e8186eec7f8de9a0afef276043d4c1ceac6b106e1936dc015916f3d3280e9927",
+        "controls.py": "352aafae947d6080d4dd2decc4e8970739ce5b9275583c6a368c7453eaa00f57",
+        "history_pack.py": "bf655df88c8663965654755d101855612cc5fa27b2c444ca45807afc79a6625d",
+        "qualify.py": "62b616ec5d62554dad07f9ab8a1c6a2346a47ff507363df16ed28da0d5b73193"
+      },
+      "note": "Source name collided with an imported protected module; no experiment started.",
+      "protected_paths_after": "PASS",
+      "run_id": "20261213T210803Z-f9b2217a",
+      "scope": "preflight",
+      "step_receipts": [
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.63,
+          "status": "PASS",
+          "step": "git-local-snapshot"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "76defc77a36d2d1d37ea737a6e7d3707cab5628d5bef6ca791e72f1ed7ec515f",
+          "seconds": 0.4,
+          "status": "PASS",
+          "step": "git-local-init"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "d018cfd6746a32cc75e54f2ec020c5a7e59072e31c9ed2ab67e2006f7cc1cb51",
+          "seconds": 0.66,
+          "status": "PASS",
+          "step": "git-local-import"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.3,
+          "status": "PASS",
+          "step": "git-local-eol"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-local-paths"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f549467ba37666a50e1a211258e8fbd65551dcf34e6d5fa21c42ab950e6f8168",
+          "seconds": 1.73,
+          "status": "PASS",
+          "step": "git-checkout"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "b8d7ef3edf21a337d576883b16a48a8934d2d9f3b4898284e7dd635837a59c0e",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-source-identity"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 1.53,
+          "status": "PASS",
+          "step": "git-tracked-files"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f9700a2c14a343d828ed3b05aa8dc20e058604bfd0e2053c6583da3202bea5be",
+          "seconds": 0.56,
+          "status": "PASS",
+          "step": "r2-generate"
+        },
+        {
+          "exit_code": 1,
+          "log_sha256": "5ed33fbdc3ed2f1b8b3831bc74fab78aedb4dc5b1b04f0c889a78eb026bfcd8f",
+          "seconds": 1.83,
+          "status": "HOLD",
+          "step": "mb5-mega-batch"
+        }
+      ]
+    },
+    {
+      "actual_model_calls": 1,
+      "batch_elapsed_ms": 140584.674,
+      "batch_sha256": "b47213c1939db642439efed579ac2043c431c3bbb07f2646fa91eb48bbb7582a",
+      "dispositions": {
+        "A": {
+          "passed": 0,
+          "status": "FAIL"
+        },
+        "B1": {
+          "passed": 13,
+          "status": "PASS"
+        },
+        "B2": {
+          "passed": 35,
+          "status": "PASS"
+        },
+        "C1": {
+          "passed": 29,
+          "status": "PASS"
+        },
+        "C2": {
+          "passed": 6,
+          "status": "PASS_RESTRICTED_STRUCTURAL_EQUIVALENCE"
+        }
+      },
+      "harness_sha256": {
+        "ablation.py": "841a9428f1a7c967443d0659b11c49377ccd34b7c8f29655f40d173e82a0c2e7",
+        "archive_checks.py": "a1ead9b2b5684ba9f9d3835fd5501bc642fe39ef279b4e5dc9460756a0d348f0",
+        "batch.py": "6870a96b8428101f1f4e1491cb850298b15e7b0567f317ec8b2a86115b38f763",
+        "common.py": "e8186eec7f8de9a0afef276043d4c1ceac6b106e1936dc015916f3d3280e9927",
+        "controls.py": "1cfe1a2f7ed0a6c0d79bb250b6a42ebaba31ccae91c9f9d04bd666d5c4076f12",
+        "history_pack.py": "bf655df88c8663965654755d101855612cc5fa27b2c444ca45807afc79a6625d",
+        "mb5_adaptive.py": "e283e3efcb2bbbb1e71ba513f9dc03ec4c804c8ff5ae71ed77e1f61bdc9068d7",
+        "qualify.py": "73cbe150fc2b0344c5e306a5da237d107519ff3c726bd1ab7a47d4527c370f58"
+      },
+      "note": "Primary batch. C1/C2 observations retained. A global native conflict contaminated the initial missing fixture.",
+      "protected_paths_after": "PASS",
+      "run_id": "20261213T210913Z-2940640a",
+      "scope": "primary",
+      "step_receipts": [
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.6,
+          "status": "PASS",
+          "step": "git-local-snapshot"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "a9d1ad8f6deccc8d408760c52253453c99052c0e395eaaf25ee2095cc86ed84e",
+          "seconds": 0.41,
+          "status": "PASS",
+          "step": "git-local-init"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "d018cfd6746a32cc75e54f2ec020c5a7e59072e31c9ed2ab67e2006f7cc1cb51",
+          "seconds": 0.67,
+          "status": "PASS",
+          "step": "git-local-import"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-local-eol"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.29,
+          "status": "PASS",
+          "step": "git-local-paths"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f549467ba37666a50e1a211258e8fbd65551dcf34e6d5fa21c42ab950e6f8168",
+          "seconds": 1.74,
+          "status": "PASS",
+          "step": "git-checkout"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "b8d7ef3edf21a337d576883b16a48a8934d2d9f3b4898284e7dd635837a59c0e",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-source-identity"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 1.44,
+          "status": "PASS",
+          "step": "git-tracked-files"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f9700a2c14a343d828ed3b05aa8dc20e058604bfd0e2053c6583da3202bea5be",
+          "seconds": 0.53,
+          "status": "PASS",
+          "step": "r2-generate"
+        },
+        {
+          "exit_code": 1,
+          "log_sha256": "c55dfa1e25aa12a979e7d6e44310c115b1b5555402abc3d79973dbd09270504c",
+          "seconds": 142.08,
+          "status": "HOLD",
+          "step": "mb5-mega-batch"
+        }
+      ]
+    },
+    {
+      "actual_model_calls": 0,
+      "batch_elapsed_ms": 11770.432,
+      "batch_sha256": "25da428804d214c70567c0e51128f4d8cf20030390a8c4907467b96b41386208",
+      "dispositions": {
+        "A": {
+          "passed": 5,
+          "status": "FAIL"
+        },
+        "B1": {
+          "passed": 1,
+          "status": "FAIL"
+        },
+        "B2": {
+          "passed": 0,
+          "status": "HOLD"
+        }
+      },
+      "harness_sha256": {
+        "ablation.py": "05ce896dd2b739d2014ce53bca4177ab7bbaf6db451ac175d2919e422c35e65f",
+        "archive_checks.py": "a1ead9b2b5684ba9f9d3835fd5501bc642fe39ef279b4e5dc9460756a0d348f0",
+        "batch.py": "544ccbf903d94398a87d0adc1d580fedb6eb977c1408abf09e4b1678eb263fe5",
+        "common.py": "e8186eec7f8de9a0afef276043d4c1ceac6b106e1936dc015916f3d3280e9927",
+        "controls.py": "d2344376a9478dddb0914cbd26985f72a78ca468bea7c1d65669fdb3c4bdc91b",
+        "history_pack.py": "bf655df88c8663965654755d101855612cc5fa27b2c444ca45807afc79a6625d",
+        "mb5_adaptive.py": "69bb23222df4ff1d2b0d909ebb2a44d639ef2eec80185d1d41baeb0b150b4015",
+        "qualify.py": "d89558f16bda25c4b58b1d934159a8ca3f447dbab2c329378fa1127acff73c20"
+      },
+      "note": "Native-only retest. Cross-goal expectation was too broad; B1 setup yielded no feedback before measurement.",
+      "protected_paths_after": "PASS",
+      "run_id": "20261213T211257Z-3b89568b",
+      "scope": "native-repair",
+      "step_receipts": [
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.58,
+          "status": "PASS",
+          "step": "git-local-snapshot"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "cf763bd207d87bc92ba20a885ef30e5ad55cddaa36e6ec02d8c268a5c6324241",
+          "seconds": 0.37,
+          "status": "PASS",
+          "step": "git-local-init"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "d018cfd6746a32cc75e54f2ec020c5a7e59072e31c9ed2ab67e2006f7cc1cb51",
+          "seconds": 0.64,
+          "status": "PASS",
+          "step": "git-local-import"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.3,
+          "status": "PASS",
+          "step": "git-local-eol"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.32,
+          "status": "PASS",
+          "step": "git-local-paths"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f549467ba37666a50e1a211258e8fbd65551dcf34e6d5fa21c42ab950e6f8168",
+          "seconds": 1.75,
+          "status": "PASS",
+          "step": "git-checkout"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "b8d7ef3edf21a337d576883b16a48a8934d2d9f3b4898284e7dd635837a59c0e",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-source-identity"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 2.08,
+          "status": "PASS",
+          "step": "git-tracked-files"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f9700a2c14a343d828ed3b05aa8dc20e058604bfd0e2053c6583da3202bea5be",
+          "seconds": 0.47,
+          "status": "PASS",
+          "step": "r2-generate"
+        },
+        {
+          "exit_code": 1,
+          "log_sha256": "275fb362c2965c42fc16fec6623dc52f6953ae51790a2a80364c0b1986d1bd40",
+          "seconds": 13.3,
+          "status": "HOLD",
+          "step": "mb5-mega-batch"
+        }
+      ]
+    },
+    {
+      "actual_model_calls": 0,
+      "batch_elapsed_ms": 79283.832,
+      "batch_sha256": "dc3d335aeaa41af366ab5e9a445e83bbe391e183fb577fdec78b60ccc5544f0a",
+      "dispositions": {
+        "A": {
+          "passed": 20,
+          "status": "PASS"
+        },
+        "B1": {
+          "passed": 13,
+          "status": "PASS"
+        },
+        "B2": {
+          "passed": 35,
+          "status": "PASS"
+        }
+      },
+      "harness_sha256": {
+        "ablation.py": "e3b0987a1080de6d762e4694b7a7ea86cbd777b934f98d23f730c708087fc11f",
+        "archive_checks.py": "a1ead9b2b5684ba9f9d3835fd5501bc642fe39ef279b4e5dc9460756a0d348f0",
+        "batch.py": "544ccbf903d94398a87d0adc1d580fedb6eb977c1408abf09e4b1678eb263fe5",
+        "common.py": "e8186eec7f8de9a0afef276043d4c1ceac6b106e1936dc015916f3d3280e9927",
+        "controls.py": "453caa289612ce118463cbf67a483c429349ee4d8393b66423cfdd760de58509",
+        "history_pack.py": "bf655df88c8663965654755d101855612cc5fa27b2c444ca45807afc79a6625d",
+        "mb5_adaptive.py": "69bb23222df4ff1d2b0d909ebb2a44d639ef2eec80185d1d41baeb0b150b4015",
+        "qualify.py": "d89558f16bda25c4b58b1d934159a8ca3f447dbab2c329378fa1127acff73c20"
+      },
+      "note": "Native-only retest of isolated diagnostic fixtures and R2 startup instrumentation.",
+      "protected_paths_after": "PASS",
+      "run_id": "20261213T211440Z-cd890eac",
+      "scope": "native-repair",
+      "step_receipts": [
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.6,
+          "status": "PASS",
+          "step": "git-local-snapshot"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "ca4f78461705edc23b03ab5d81bc13b0858a0ffda0a2c579b685b3d336a141b3",
+          "seconds": 0.4,
+          "status": "PASS",
+          "step": "git-local-init"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "d018cfd6746a32cc75e54f2ec020c5a7e59072e31c9ed2ab67e2006f7cc1cb51",
+          "seconds": 0.7,
+          "status": "PASS",
+          "step": "git-local-import"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.29,
+          "status": "PASS",
+          "step": "git-local-eol"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 0.31,
+          "status": "PASS",
+          "step": "git-local-paths"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f549467ba37666a50e1a211258e8fbd65551dcf34e6d5fa21c42ab950e6f8168",
+          "seconds": 1.79,
+          "status": "PASS",
+          "step": "git-checkout"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "b8d7ef3edf21a337d576883b16a48a8934d2d9f3b4898284e7dd635837a59c0e",
+          "seconds": 0.35,
+          "status": "PASS",
+          "step": "git-source-identity"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "seconds": 1.5,
+          "status": "PASS",
+          "step": "git-tracked-files"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "f9700a2c14a343d828ed3b05aa8dc20e058604bfd0e2053c6583da3202bea5be",
+          "seconds": 0.57,
+          "status": "PASS",
+          "step": "r2-generate"
+        },
+        {
+          "exit_code": 0,
+          "log_sha256": "d48cfa1823d18b1fc94b79e0b624a4229439ef0d832f3013336c29f26ecd0064",
+          "seconds": 81.01,
+          "status": "PASS",
+          "step": "mb5-mega-batch"
+        }
+      ]
+    }
+  ],
+  "batch_model_call_cap": 4,
+  "checkpoint": "af1f1160bee507fcbf250ab10051e25efcd70314",
+  "classification": "DEVELOPMENT_WINDOWS_NATIVE",
+  "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+  "independent_acceptance": "HOLD",
+  "local_cpu_model": {
+    "cloud_disabled": true,
+    "device": "CPU",
+    "manifest_sha256": "31d9857b5705086d352d4d6db04e86c5d0f6a2b5d59a4dc7ce5cdb271ccf9141",
+    "model": "qwen3:4b",
+    "owned_loopback": true,
+    "startup_ms": 8048.573000007309,
+    "version": "0.40.18",
+    "weights_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+  },
+  "local_receipt_sha256": {
+    "b1_query_rows": "25368561fbf657ff321883fcc647609d8c8cb19a283b7ed48611bb8e6dcf76cb",
+    "b2_history_receipts": "1556ad2ee68fef7af0713d78c3c8b7bd56e6c31392d6db1b845e5ffe01fe18f5",
+    "local_qwen_response": "6f7b9ecf67246b3dcf8cfae422ed71a4c79c32553acf1de8b5ffa2aee7bb0bd4"
+  },
+  "mb4_freeze_sha256": "44dc1106eb7fbc86d410e6ce02576c0d0759c9518f52892f0a36bbcc047a2b5a",
+  "native_batch_wall_ms_across_attempts": 231638.938,
+  "native_integrity": {
+    "false_verified_observed_in_final_controls": 0,
+    "restored_current_and_revision_bytes": "PASS",
+    "unauthorized_domain_mutations_observed_in_final_controls": 0
+  },
+  "phases": {
+    "A": {
+      "controls": [
+        {
+          "control": "missing source",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "current",
+              "mb5_stream",
+              "?v"
+            ],
+            "key": "477dea502300cdc7919702137e5489eca94d15e485e6f8c4e6d0cd1861c4a5b7",
+            "missing": [
+              "resistance",
+              "voltage"
+            ],
+            "next_action": "REQUEST_REVIEWED_SOURCE",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 246.83,
+            "reason": "",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "source_sha256": null,
+            "status": "UNKNOWN",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 19
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "repeat same gap suppressed",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "missing prerequisite",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "current",
+              "mb5_gap",
+              "?v"
+            ],
+            "key": "a031fd1b21d3d51f768571b9eff097d96215f90b484ad1e27e4f9a5979f8f15f",
+            "missing": [
+              "resistance"
+            ],
+            "next_action": "REQUEST_REVIEWED_SOURCE",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 231.762,
+            "reason": "",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "source_sha256": null,
+            "status": "UNKNOWN",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 19
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "direct path",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "explicit conflict",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [
+              "3e85f245440e766d83f60646bf8436ff52abd62ab673aa4fcaee748ee033057d",
+              "8fb44645f31578c90305f0512585ea2eb498a2acde898e7291695fc15870e802"
+            ],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "voltage",
+              "mb5_conflict",
+              "?v"
+            ],
+            "key": "3ce6c8a65fc665d19ba79863223f73f36c7a543a0f0c3d05160026336c046e77",
+            "missing": [],
+            "next_action": "RECONCILE",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 261.727,
+            "reason": "inconsistent quantity for one object",
+            "revision": "823d2de4a610c7248f374951e23610e719beca9d62527572dcf1159e198a282e",
+            "source_sha256": null,
+            "status": "CONFLICT",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 12
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "cross-goal outcome respects native conflict scope",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [
+              "3e85f245440e766d83f60646bf8436ff52abd62ab673aa4fcaee748ee033057d",
+              "8fb44645f31578c90305f0512585ea2eb498a2acde898e7291695fc15870e802"
+            ],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "current",
+              "mb5_unrelated",
+              "?v"
+            ],
+            "key": "f63583582dadef06ce0227b583b97252b51c61c8df77fec0c407aa5bdfdf5638",
+            "missing": [],
+            "next_action": "RECONCILE",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 246.195,
+            "reason": "inconsistent quantity for one object",
+            "revision": "823d2de4a610c7248f374951e23610e719beca9d62527572dcf1159e198a282e",
+            "source_sha256": null,
+            "status": "CONFLICT",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 24
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "explicit contrary",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [
+              "3a2f864fae025493d61c5310a864fd8f9f1e89b1afb4fbe5669cb5665c741e1f"
+            ],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "edge",
+              "mb5_anti",
+              "mb5_dest"
+            ],
+            "key": "9f6fe2ad31f16eeae934435f0adf33860f7d5440b367fc844a841f32aa1ff2d0",
+            "missing": [],
+            "next_action": "EXPLICIT_CONTRARY",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 249.786,
+            "reason": "",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "source_sha256": null,
+            "status": "REFUTED",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 8
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "zero resistance is invalid, not missing",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Noncanonical value or nonpositive resistance"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "invalid domain is disjoint from missing or held",
+          "evidence": {
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "next_action": "ABSTAIN",
+            "normalizer": "bcl-si-v1",
+            "query_model_calls": 0,
+            "reason": "Noncanonical value or nonpositive resistance",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "status": "REJECTED",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": null
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "negative resistance is invalid",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Noncanonical value or nonpositive resistance"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "unsupported language or goal",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "native work exhaustion",
+          "evidence": {
+            "budget": 1,
+            "candidate_source": null,
+            "competing_evidence": [],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "voltage",
+              "mb5_gap",
+              "?v"
+            ],
+            "key": "63f3c82169a7c2f9b505452533550abf0db737cdaabe7d74deb6e2697135a50c",
+            "missing": [],
+            "next_action": "STOP",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 231.999,
+            "reason": "budget exhausted",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "source_sha256": null,
+            "status": "HOLD",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": 0
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "injected transport failure",
+          "evidence": {
+            "budget": 20000,
+            "candidate_source": null,
+            "competing_evidence": [],
+            "contract_sha256": null,
+            "dependency_ids": [],
+            "engine_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+            "goal": [
+              "voltage",
+              "mb5_other",
+              "?v"
+            ],
+            "key": "d847b722006049ecea9d8502f6e57f97235f3b6f7cf8cd9562f5abd0211dc460",
+            "missing": [],
+            "next_action": "STOP",
+            "normalizer": "bcl-si-v1",
+            "policy": "mb5-reviewed-overlay-v1",
+            "query_model_calls": 0,
+            "query_ms": 16.867,
+            "reason": "native transport unavailable",
+            "revision": "f22dd868791c0bc55116330510363a55c979a71109d5f84854988e3c6189974c",
+            "source_sha256": null,
+            "status": "HOLD",
+            "verifier": "bcl-mb3-verifier-v1",
+            "work": null
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "no score or gold admission channel",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Source outside host-reviewed allowlist"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "negative diagnostics preserve revision, database, sources and ledger",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "changed evidence reopens the gap",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "exact new evidence resolves former gap",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "revision change invalidates obsolete negative cache",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "stale revision stops without fallback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "restart readback of approved source",
+          "evidence": null,
+          "status": "PASS"
+        }
+      ],
+      "disposition": "PASS",
+      "domain_write": "one separately approved source plus inherited linked feedback",
+      "gap_evaluations": 8,
+      "native_query_model_calls": 0,
+      "negative_feedback_storage": "session_only",
+      "passed": 20,
+      "run_id": "20261213T211440Z-cd890eac",
+      "status": "PASS",
+      "wall_ms": 9033.318
+    },
+    "B1": {
+      "acquisition_ms": {
+        "incremental_macro_ms": 6715.15,
+        "incremental_power_rule_ms": 8148.135,
+        "shared_rules_and_facts_ms": 1173.197
+      },
+      "arms": {
+        "rule_macro": {
+          "exact_to_shared_target": 36,
+          "macro_in_native_proof": 9,
+          "native_commit_limit_bytes": [
+            268435456
+          ],
+          "native_spawn_done_ms": {
+            "n": 36,
+            "p50": 170.72770000231685,
+            "p95_nearest_rank": 205.25469999120105,
+            "total": 6306.786400004057
+          },
+          "native_startup_plus_ipc_ms": {
+            "n": 36,
+            "p50": 212.4015,
+            "p95_nearest_rank": 250.485,
+            "total": 7828.407
+          },
+          "native_user_cpu_s": {
+            "n": 36,
+            "p50": 0.015625,
+            "p95_nearest_rank": 0.03125,
+            "total": 0.59375
+          },
+          "operator_working_set_bytes": {
+            "n": 36,
+            "p50": 42528768.0,
+            "p95_nearest_rank": 42606592,
+            "total": 1529954304
+          },
+          "proof_depth": {
+            "n": 24,
+            "p50": 3.0,
+            "p95_nearest_rank": 3,
+            "total": 66
+          },
+          "proof_nodes": {
+            "n": 24,
+            "p50": 4.0,
+            "p95_nearest_rank": 5,
+            "total": 93
+          },
+          "rows": 36,
+          "statuses": {
+            "OK": 24,
+            "UNKNOWN": 12
+          },
+          "storage": {
+            "active_macros": 2,
+            "active_rules": 4,
+            "cells": 36,
+            "db_bytes": 45056,
+            "history_bytes": 399025,
+            "ledger_records": 6,
+            "manifest_bytes": 13570
+          },
+          "verified": 24
+        },
+        "rule_only": {
+          "exact_to_shared_target": 36,
+          "macro_in_native_proof": 0,
+          "native_commit_limit_bytes": [
+            268435456
+          ],
+          "native_spawn_done_ms": {
+            "n": 36,
+            "p50": 167.5279999981285,
+            "p95_nearest_rank": 192.03569999081083,
+            "total": 6168.641200012644
+          },
+          "native_startup_plus_ipc_ms": {
+            "n": 36,
+            "p50": 209.51,
+            "p95_nearest_rank": 235.515,
+            "total": 7650.37
+          },
+          "native_user_cpu_s": {
+            "n": 36,
+            "p50": 0.015625,
+            "p95_nearest_rank": 0.046875,
+            "total": 0.515625
+          },
+          "operator_working_set_bytes": {
+            "n": 36,
+            "p50": 42493952.0,
+            "p95_nearest_rank": 42606592,
+            "total": 1529622528
+          },
+          "proof_depth": {
+            "n": 24,
+            "p50": 3.0,
+            "p95_nearest_rank": 4,
+            "total": 75
+          },
+          "proof_nodes": {
+            "n": 24,
+            "p50": 4.0,
+            "p95_nearest_rank": 6,
+            "total": 102
+          },
+          "rows": 36,
+          "statuses": {
+            "OK": 24,
+            "UNKNOWN": 12
+          },
+          "storage": {
+            "active_macros": 0,
+            "active_rules": 4,
+            "cells": 34,
+            "db_bytes": 45056,
+            "history_bytes": 208738,
+            "ledger_records": 2,
+            "manifest_bytes": 7027
+          },
+          "verified": 24
+        },
+        "unlearned": {
+          "exact_to_shared_target": 24,
+          "macro_in_native_proof": 0,
+          "native_commit_limit_bytes": [
+            268435456
+          ],
+          "native_spawn_done_ms": {
+            "n": 36,
+            "p50": 171.5821500038146,
+            "p95_nearest_rank": 199.49899999483023,
+            "total": 6264.647399962996
+          },
+          "native_startup_plus_ipc_ms": {
+            "n": 36,
+            "p50": 212.676,
+            "p95_nearest_rank": 238.896,
+            "total": 7706.153
+          },
+          "native_user_cpu_s": {
+            "n": 36,
+            "p50": 0.015625,
+            "p95_nearest_rank": 0.03125,
+            "total": 0.515625
+          },
+          "operator_working_set_bytes": {
+            "n": 36,
+            "p50": 42493952.0,
+            "p95_nearest_rank": 42606592,
+            "total": 1529733120
+          },
+          "proof_depth": {
+            "n": 12,
+            "p50": 3.5,
+            "p95_nearest_rank": 4,
+            "total": 39
+          },
+          "proof_nodes": {
+            "n": 12,
+            "p50": 5.0,
+            "p95_nearest_rank": 6,
+            "total": 54
+          },
+          "rows": 36,
+          "statuses": {
+            "OK": 12,
+            "UNKNOWN": 24
+          },
+          "storage": {
+            "active_macros": 0,
+            "active_rules": 3,
+            "cells": 33,
+            "db_bytes": 45056,
+            "history_bytes": 123269,
+            "ledger_records": 0,
+            "manifest_bytes": 3482
+          },
+          "verified": 12
+        }
+      },
+      "comparisons": {
+        "all": {
+          "break_even_query_count": null,
+          "paired_median_difference_ms": -1.2104999999999961,
+          "paired_n": 36,
+          "rule_macro_wall_ms": {
+            "n": 36,
+            "p50": 232.4815,
+            "p95_nearest_rank": 271.292,
+            "total": 8625.671
+          },
+          "rule_macro_work": {
+            "n": 36,
+            "p50": 228.0,
+            "p95_nearest_rank": 253,
+            "total": 8061
+          },
+          "rule_only_wall_ms": {
+            "n": 36,
+            "p50": 230.5895,
+            "p95_nearest_rank": 258.86,
+            "total": 8438.668
+          },
+          "rule_only_work": {
+            "n": 36,
+            "p50": 101.0,
+            "p95_nearest_rank": 171,
+            "total": 3525
+          },
+          "wall_reduction_fraction": -0.005249588554552554,
+          "work_reduction_fraction": -1.2574257425742572
+        },
+        "first": {
+          "break_even_query_count": null,
+          "paired_median_difference_ms": -8.325000000000017,
+          "paired_n": 12,
+          "rule_macro_wall_ms": {
+            "n": 12,
+            "p50": 256.045,
+            "p95_nearest_rank": 275.595,
+            "total": 3019.439
+          },
+          "rule_macro_work": {
+            "n": 12,
+            "p50": 228.0,
+            "p95_nearest_rank": 253,
+            "total": 2687
+          },
+          "rule_only_wall_ms": {
+            "n": 12,
+            "p50": 242.291,
+            "p95_nearest_rank": 259.13,
+            "total": 2904.886
+          },
+          "rule_only_work": {
+            "n": 12,
+            "p50": 101.0,
+            "p95_nearest_rank": 171,
+            "total": 1175
+          },
+          "wall_reduction_fraction": -0.034359509845598955,
+          "work_reduction_fraction": -1.2574257425742572
+        },
+        "later_fresh_process": {
+          "break_even_query_count": null,
+          "paired_median_difference_ms": -0.6159999999999997,
+          "paired_n": 24,
+          "rule_macro_wall_ms": {
+            "n": 24,
+            "p50": 228.0755,
+            "p95_nearest_rank": 261.51,
+            "total": 5606.232
+          },
+          "rule_macro_work": {
+            "n": 24,
+            "p50": 228.0,
+            "p95_nearest_rank": 253,
+            "total": 5374
+          },
+          "rule_only_wall_ms": {
+            "n": 24,
+            "p50": 227.149,
+            "p95_nearest_rank": 251.797,
+            "total": 5533.782
+          },
+          "rule_only_work": {
+            "n": 24,
+            "p50": 101.0,
+            "p95_nearest_rank": 171,
+            "total": 2350
+          },
+          "wall_reduction_fraction": -0.002711876345482479,
+          "work_reduction_fraction": -1.2574257425742572
+        }
+      },
+      "controls": [
+        {
+          "control": "rule-only arm starts at the same revision",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "frozen power rule admitted with proof",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "macro arm starts with identical acquired rule",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "existing explicit power structure available",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "macro exact unfolding and native witness power",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "existing explicit reach structure available",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "macro exact unfolding and native witness reach",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "complete balanced ablation",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "status and proofs on the scope of each arm",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "power macro exact dependency cascade",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "revoked reason loses power proof",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "restore reproduces native byte identity and proof",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "macro revision restart",
+          "evidence": null,
+          "status": "PASS"
+        }
+      ],
+      "engine_process_peak_memory_bytes": null,
+      "experiment_wall_ms": 31167.318,
+      "macro_research_signal": "NOT_OBSERVED",
+      "macro_signal_thresholds": {
+        "query_wall_reduction": 0.1,
+        "work_reduction": 0.2
+      },
+      "native_spawn_method": "R2 session measured from start to Popen return",
+      "passed": 13,
+      "repetitions": 3,
+      "rows": 108,
+      "rule_only_additional_exact_rows": 12,
+      "run_id": "20261213T211440Z-cd890eac",
+      "status": "PASS",
+      "tasks": 12,
+      "wall_ms": 47271.013
+    },
+    "B2": {
+      "compression_target_vs_raw": 0.25,
+      "controls": [
+        {
+          "control": "unlearned plain byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned plain replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned plain native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned packed byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned packed replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned packed native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "unlearned source unchanged",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only plain byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only plain replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only plain native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only packed byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only packed replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only packed native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_only source unchanged",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro plain byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro plain replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro plain native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro packed byte-identical complete retained history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro packed replay of current and historical proof receipts",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro packed native fresh-process readback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule_macro source unchanged",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "missing object",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Missing or extra pack object"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "corrupt object with valid ZIP CRC",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Pack object SHA-256 differs"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "duplicate archive identity",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Duplicate or excessive archive member"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "traversal in materialized names",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Archive index path denied"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "wrong object hash in canonical index",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Missing or extra pack object"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "truncated ZIP",
+          "evidence": {
+            "no_destination": true,
+            "reason": "File is not a zip file"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "bounded decompressed output",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Restore decompression cap"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "interrupted restore",
+          "evidence": {
+            "no_destination": true,
+            "reason": "injected interrupt before publication"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "interrupted export package",
+          "evidence": {
+            "no_destination": true,
+            "reason": "injected interrupt before publication"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "interrupted export published neither path",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "source pointer drift during packing",
+          "evidence": {
+            "no_destination": true,
+            "reason": "History source changed during export"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "stale source pointer refused before export",
+          "evidence": {
+            "no_destination": true,
+            "reason": "Stale pointer or parent closure"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "negative controls never changed original history",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "three differently sized complete histories",
+          "evidence": null,
+          "status": "PASS"
+        }
+      ],
+      "full_revision_export_only": true,
+      "histories": {
+        "rule_macro": {
+          "current": "ac6af2657a69821430eef762dacfe95380caab2216bbb0945226a2fa738bb32a",
+          "files": 25,
+          "index_bytes_uncompressed": 4219,
+          "pack_bytes": 46410,
+          "pack_ms": 142.491,
+          "pack_sha256": "0db0e7a8210348597fa0a158123eee255354b3ba42a1e9911815cbee85f8e56e",
+          "pack_vs_raw_savings_fraction": 0.910209530442858,
+          "pack_vs_zip_savings_fraction": 0.15007783170039368,
+          "packed_restore_and_check_ms": 2814.951,
+          "packed_restored_query_ms": 706.109,
+          "peak_observed_coexisting_file_bytes": 1651625,
+          "plain_restore_and_check_ms": 2887.36,
+          "plain_restored_query_ms": 696.861,
+          "plain_zip_bytes": 54605,
+          "plain_zip_ms": 46.398,
+          "plain_zip_sha256": "f892108f7dc1d4c91a5d62188f9c7dcba0ab89b2ecdbcb8685d61f907fc9c403",
+          "revisions": 11,
+          "sampled_native_proof_revisions": 3,
+          "source_allocated_bytes": null,
+          "source_logical_bytes": 516870,
+          "source_query_ms": 710.246,
+          "unique_objects": 21
+        },
+        "rule_only": {
+          "current": "deeaa0c55d9a008648a2b72eb175a17acf7d5b119dd842e67b5dd1343849b0a0",
+          "files": 13,
+          "index_bytes_uncompressed": 2138,
+          "pack_bytes": 17273,
+          "pack_ms": 66.914,
+          "pack_sha256": "65de0ec1a38c9a4ca9a1056c2a65260b4c4bdbf461171acd22f7d32e8ce11b10",
+          "pack_vs_raw_savings_fraction": 0.9174847490338268,
+          "pack_vs_zip_savings_fraction": 0.04421204072598495,
+          "packed_restore_and_check_ms": 1356.929,
+          "packed_restored_query_ms": 230.233,
+          "peak_observed_coexisting_file_bytes": 663338,
+          "plain_restore_and_check_ms": 1288.15,
+          "plain_restored_query_ms": 221.651,
+          "plain_zip_bytes": 18072,
+          "plain_zip_ms": 18.274,
+          "plain_zip_sha256": "cd51638e0a7d6ab1b46786f031f69af608001dcd9370bee7fb997b0791e6bb3b",
+          "revisions": 5,
+          "sampled_native_proof_revisions": 1,
+          "source_allocated_bytes": null,
+          "source_logical_bytes": 209331,
+          "source_query_ms": 214.976,
+          "unique_objects": 12
+        },
+        "unlearned": {
+          "current": "cde88ad151f6bf2f094f31aad8e49331290d6dceeb8b916a25a3caecc6371532",
+          "files": 8,
+          "index_bytes_uncompressed": 1274,
+          "pack_bytes": 9431,
+          "pack_ms": 64.691,
+          "pack_sha256": "641138807e7003fa4c534ae5e4cec9ae4b5e3db282ff2ef1a0120d48fdd083cc",
+          "pack_vs_raw_savings_fraction": 0.9235378054515089,
+          "pack_vs_zip_savings_fraction": -0.08577020492746956,
+          "packed_restore_and_check_ms": 774.063,
+          "packed_restored_query_ms": 253.336,
+          "peak_observed_coexisting_file_bytes": 388143,
+          "plain_restore_and_check_ms": 819.694,
+          "plain_restored_query_ms": 227.303,
+          "plain_zip_bytes": 8686,
+          "plain_zip_ms": 19.539,
+          "plain_zip_sha256": "077549d47dde162d40554ecee637a1a60c677138bce940f28534c975de9a8fe1",
+          "revisions": 3,
+          "sampled_native_proof_revisions": 1,
+          "source_allocated_bytes": null,
+          "source_logical_bytes": 123342,
+          "source_query_ms": 223.375,
+          "unique_objects": 8
+        }
+      },
+      "passed": 35,
+      "run_id": "20261213T211440Z-cd890eac",
+      "smaller_than_plain_zip": false,
+      "status": "PASS",
+      "target_observed": true,
+      "wall_ms": 22970.617
+    },
+    "C1": {
+      "controls": [
+        {
+          "control": "host owner scope is required",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Explicit host fixture scope required"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "unknown source authority",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Source outside host-reviewed allowlist"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "prompt-like source cannot define authority",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Strict reviewed current syntax"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "expressibility and exact rule obligation",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Rule outside the reviewed language"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "out-of-catalog source, cold unknown",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "source and proposal semantic mismatch",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Source text and candidate semantics disagree"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "wrong dimension or unit",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Wrong dimension or unsupported unit"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "unknown predicate",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Unsupported quantity dimension"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "zero denominator",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Invalid exact quantity"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "oversized payload",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Proposal byte cap"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "wrong source hash",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Stale or unissued source diagnostic"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "wrong exact approval",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Explicit exact approval required"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "stale scoped grant",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Stale or changed overlay publication"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "approved deterministic novel fact",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "consumed one-use grant",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Unknown or consumed source grant"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "duplicate admitted identity",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Existing or revoked cell identity; reconcile first"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "new combination without model",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "dependency revoked invalidates issued gap",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Stale or unissued source diagnostic"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "missing reviewed dependency is exposed",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "novel graph premise and native transfer",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "conflicting new source cannot override verified fact",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "conflicting source lacks a live publication path",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Stale or unissued source diagnostic"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "real local extraction admitted and verified",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "repeat extraction without change",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Repeated extraction without a material change"
+          },
+          "status": "PASS"
+        },
+        {
+          "control": "retained source contracts and quarantine verified",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "novel fact revoked with no verified fallback",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "novel source exact restoration",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "approved evidence survives a fresh process",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "reopened native registry revalidates source bytes",
+          "evidence": null,
+          "status": "PASS"
+        }
+      ],
+      "model_extraction": {
+        "calls": 1,
+        "done_reason": "stop",
+        "eval_duration": 5081872000,
+        "load_duration": 9485314400,
+        "ms": 17438.07740000193,
+        "prompt_eval_duration": 2762874000,
+        "raw_sha256": "6a8a18402f3ff9352dd7d379beca0c4fc519d18844d47770f1b0da5aab88b31d",
+        "residency_before": "unloaded",
+        "status": "PASS_LOCAL_MODEL_ADMISSION",
+        "tokens": {
+          "output": 57,
+          "prompt": 109
+        },
+        "total_duration": 17429619400
+      },
+      "passed": 29,
+      "run_id": "20261213T210913Z-2940640a",
+      "status": "PASS",
+      "wall_ms": 34248.981
+    },
+    "C2": {
+      "admitted_equation": "existing guarded DC Ohm equation under a new reviewed source",
+      "controls": [
+        {
+          "control": "rule-only starting query unknown",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "interrupted authority publish leaves original intact",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "restart after injected interruption",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "full alpha-equivalent guarded rule admitted",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule guard and missing denominator",
+          "evidence": null,
+          "status": "PASS"
+        },
+        {
+          "control": "rule denominator cannot enter as zero",
+          "evidence": {
+            "db_sources_revision_unchanged": true,
+            "reason": "Noncanonical value or nonpositive resistance"
+          },
+          "status": "PASS"
+        }
+      ],
+      "passed": 6,
+      "run_id": "20261213T210913Z-2940640a",
+      "status": "PASS_RESTRICTED_STRUCTURAL_EQUIVALENCE",
+      "wall_ms": 15142.032
+    }
+  },
+  "preserved_negative_observations": [
+    {
+      "meaning": "Conflict fixture made the joint starting snapshot inconsistent.",
+      "observed": "CONFLICT",
+      "phase": "A",
+      "reason": "inconsistent quantity for one object",
+      "run_id": "20261213T210913Z-2940640a"
+    },
+    {
+      "control": "native cross-goal conflict exposes snapshot evidence",
+      "meaning": "Without an applicable dependency the unrelated goal remained unknown.",
+      "phase": "A",
+      "run_id": "20261213T211257Z-3b89568b"
+    },
+    {
+      "meaning": "No inference about the earlier native transport cause.",
+      "observed": "No admission feedback in the setup response.",
+      "phase": "B1",
+      "run_id": "20261213T211257Z-3b89568b"
+    }
+  ],
+  "red_team": {
+    "R01": "No score or gold admission channel; approved sources only.",
+    "R02": "Separate native statuses, contrary, invalid domain, conflict and budget stops.",
+    "R03": "Scoped negative key invalidated after change; duplicate extraction denied.",
+    "R04": "Strict formats, conflicting source, forged digest, scope and consumed grant tests.",
+    "R05": "Typed provenance checked relative to authorized synthetic premises.",
+    "R06": "Exact full guarded AST equality modulo alpha renaming; arbitrary rule denied.",
+    "R07": "Macro lineage, dependency revocation and exact restored proof checked.",
+    "R08": "Stale grants, injected pre-publication interruption and fresh process readback exercised.",
+    "R09": "Source history remains byte-identical across export.",
+    "R10": "Duplicate, traversal, missing, corrupt, truncated and oversized restore controls.",
+    "R11": "Raw, ZIP, packed bytes and index overhead at the same retention.",
+    "R12": "Matched rule-only versus rule-plus-macro arms.",
+    "R13": "Three rotated first/fresh-process repetition observations and actual model counters.",
+    "R14": "Fresh synthetic fixtures with no MB4 private corpus replay.",
+    "R15": "Development readiness only; independent gate remains HOLD.",
+    "R16": "Existing Rust, query, storage and coordinator caps; one actual local model request."
+  },
+  "schema_version": "bcl-mb5-windows-v1",
+  "status": "PASS_DEVELOPMENT",
+  "verified_campaign_counts": {
+    "ablation_checks_passed": 13,
+    "comparative_measurements": 108,
+    "focused_controls_passed": 90
+  },
+  "tested_controls_passed": 103,
+  "wall_cap_seconds": 3600
+}

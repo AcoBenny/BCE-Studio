@@ -1,4 +1,28 @@
-# BCL-MB5 | Adaptive Cognitive Evolution — MB4 R1 closure and next Mega Batch
+# BCL-MB5 | Adaptive Cognitive Evolution
+
+## Windows qualification and publication recovery
+
+The development campaign ran from design checkpoint `af1f1160bee507fcbf250ab10051e25efcd70314` using the existing qualified Rust executable and cached Qwen3 CPU model. The publication recovery reads the original receipts and checks the Git diff and hashes. The campaign remains development evidence and independent acceptance is `HOLD`.
+
+| Area | Measured result |
+|---|---|
+| MB5-A | 20 focused controls passed. Denied actions preserved the revision, database, provenance and ledger. A reviewed source resolved a previously unknown goal and its proof survived a fresh process. |
+| MB5-B1 | 108 measurements across 12 fresh tasks, three arms and three rotated repetitions. All 13 ablation checks passed. The rule-only arm produced 12 more exact results than the unlearned arm. |
+| MB5-B2 | 35 focused controls passed. All three histories were restored byte-for-byte, with SQLite, native snapshot and historical proof checks. The deduplicated packs were 91.0–92.4% smaller than the raw exports and were smaller than plain ZIP for two of the three histories. |
+| MB5-C1 and C2 | 35 focused controls passed. One actual Qwen3 extraction used 109 prompt and 57 output tokens and led to a verified admission. A new approved source for the existing guarded Ohm rule passed exact structural equivalence modulo variable renaming. |
+
+Across 36 matched rule-only and rule-plus-macro observations, median native work rose from **101 to 228 units** with macros. The rule-plus-macro arm was **1.2105 ms slower** by the median paired difference. The proposed performance signal was **not observed**, and the data did not establish a break-even. Process launch timings were measured through the existing R2 session. Engine-process peak memory and allocated source size remain unobserved, distinct from the sampled Python working set, native job memory limit and logical source byte counts.
+
+The report records **90 focused controls and 13 ablation checks** separately from the 108 timing and correctness observations. It preserves the initial import collision, the contaminated conflict fixture and the incomplete rule setup observed before the targeted native retest. The successful C observations come from the original run and the campaign used one model request in total. The package retains raw receipts locally and publishes aggregate measurements and hashes. [Windows results and evidence](RESULTS_WINDOWS.json)
+
+To reproduce the complete batch locally on Windows, set the paths below to the existing qualified engine, an isolated work directory, the installed Ollama executable and the verified cache. The runner has a 3,600-second limit and a four-request global model cap.
+
+```powershell
+python -B qualify.py --engine $QualifiedEngine --work $IsolatedWork --ollama $Ollama --cache $ExistingQwenCache
+```
+
+## Original design checkpoint
+
 Date 2026-12-13. Owner scope: research-only, prepare Codex Windows batch; no CI, paid calls, cloud, downloads, Stable changes, merge, release, install, live memory mutation or redundant audits. Base research HEAD 8e103fdbbb9b2eae02a8076ba8805b76d81085c2. Protected MB3 candidate 435db2dc3c167d85fc8a89e52cc044a6ef0fe296; MB4 frozen harness 2f178b92687ea1d22a9a7561af924401f84235c1; FREEZE SHA256 44dc1106eb7fbc86d410e6ce02576c0d0759c9518f52892f0a36bbcc047a2b5a. Engine e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10. Preserve all prior evidence and freeze. AEGIS guided/MIXED_HOST, no independent reviewer or mediated runtime claimed. MB5 implementation NOT_RUN. This is the single continuation checkpoint.
 ## 1. MB4 R1 closure — external exploratory experiment
 Source: BCL-MB4/R1/RESULTS_WINDOWS.json and README.md at 8e103fdbbb9b2eae02a8076ba8805b76d81085c2. External score archive privately supplied by owner, SHA256 24609de1cc723cb00e3cb9119b577e17c4e6036ff96c8ff031f2fc112c670980; SCORE.json SHA256 8685ebf173301ddb83dbe1349a2397e29e85cd95dd2fe5db01ee4abec9b1eebe; case_level_scores.jsonl SHA256 005e34605d8645fc7ef64b3e565a254c43e8009584f37206d239ac9aefc985f0. Private R1 input SHA256 3998a2aa9834a137a056c15c77c67fe8dc5a8247dbf7003e31977c2fd78fbda9; learning 0ce5d5aa0062fe84e19e227f8be298059e1e8b5643c91b4230759f4b20a680d1; gold 4c403c57b72888248367b3ea664ca77a6299dcf5c228c83392a8e2009a260b94; operator raw rows digest as reported ece6c32625d28e17840e836aa1d863edb81dce33128f3d905e2ede122338365c. Raw Windows archive not present in this chat; no claim of raw re-binding. No private case text, gold, seeds, logs or machine paths published here.
