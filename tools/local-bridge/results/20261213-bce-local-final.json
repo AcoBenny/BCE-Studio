@@ -1,0 +1,99 @@
+{
+  "project": "BCE-Studio",
+  "source_checkpoint": "64d923f97e736f50085937f34ae554e79135cceb",
+  "pilot_branch": "research/aegis-codex-local-bridge",
+  "status": "PASS_LOCAL_OWNER_WINDOWS_X64_PINNED_PANDA",
+  "observed_at_utc": "2026-12-13T05:36:13Z",
+  "compilation": {
+    "evidence": "20261211T180631Z-38a7cfdd.json",
+    "native_build": "PASS",
+    "rust": "1.100.1-x86_64-pc-windows-msvc",
+    "msvc": "14.52.37025",
+    "sdk": "10.0.28000.0",
+    "engine_sha256": "2ce434962cc30b5cb1e82ee317acff7a5cedfce6ae52f8597503f94aec40fea2",
+    "embedded_python_sha256": "fc50e7da042c5afdf66de615ddeb8aeea12bbfe098edd81b82340dbd9d8d0da6",
+    "installed_manifest_sha256": "42f5de8d23e48aa907cd88ea3108050d7ad47450395ecfeb63ce88a0e804ab20"
+  },
+  "antivirus_and_installer": {
+    "qualified_intermediate_sha256": "90d1b46afc360c8c5b08ad8ed92fdd4d467e859b1d248ebbf07d642a0a2a6a1f",
+    "checks": {
+      "variant_integrity": "PASS",
+      "identical_original_engine_and_runtime": true,
+      "powershell": "7.7.0",
+      "package_manifest": "PASS",
+      "launcher_preflight": "PASS",
+      "healthy": "PASS",
+      "runtime_missing": "PASS",
+      "zip_digest_invalid": "PASS",
+      "recover": "PASS",
+      "original_damaged_copy_preserved": true,
+      "reject_extra_dll": "PASS",
+      "reject_hardlink": "PASS",
+      "reject_manifest_digest": "PASS",
+      "installed_lifecycle": "PASS",
+      "antivirus_process_trust": "PASS"
+    },
+    "provider": {
+      "file": "PSINOAV.dll",
+      "registration": "HKLM x64 AMSI provider and COM InprocServer32",
+      "clsid": "{00000000-F5E7-4174-8CF2-988A26C370F2}",
+      "publisher": "Microsoft Windows Hardware Compatibility Publisher",
+      "sha256": "0207e6af09d5f50864ffe57a24d84ab6b651c57ba0c9aca6140fc09df724b65b",
+      "authenticode": 0,
+      "cache_only": true,
+      "live_revocation_checked": false
+    },
+    "repaired_install": {
+      "status": "PASS",
+      "exit_code": 0,
+      "powershell_discovery": "codex-registration",
+      "loopback_page": "HTTP_200"
+    }
+  },
+  "restart": {
+    "status": "PASS",
+    "engine": "Rust native",
+    "http_ui": 200,
+    "distinct_processes": true,
+    "graceful_exits": 2,
+    "writer_lock_released": true,
+    "saved_revision_and_db_unchanged": true,
+    "reimported": false,
+    "value_w": 48,
+    "proof_verified_and_reproduced": true,
+    "proof_nodes": 4,
+    "demo_proof": {
+      "atom": [
+        "power",
+        "c1",
+        "48"
+      ],
+      "parents": [
+        [
+          "current",
+          "c1",
+          "4"
+        ],
+        [
+          "voltage",
+          "c1",
+          "12"
+        ]
+      ],
+      "source": "Exemplu sintetic BCE Studio"
+    }
+  },
+  "delivery": {
+    "filename": "BCE-Studio-0.7-Windows-x64-PS7-Panda-Bootstrap.zip",
+    "sha256": "3f7c982a463b7fe02e722ee16daa5c18dba4c7de3d23d72edc0302722ed649b4",
+    "bytes": 14825165,
+    "package_changes_from_intermediate": [
+      "INSTALL.cmd"
+    ],
+    "regenerated_identical": true,
+    "sha256_sidecar_verified_in_downloads": true,
+    "destination": "Downloads",
+    "installed_engine": "%LOCALAPPDATA%/BCEStudio/app-0.7-candidate/app/engine.exe",
+    "installed_launcher": "%LOCALAPPDATA%/BCEStudio/app-0.7-candidate/START.cmd"
+  }
+}

@@ -1,6 +1,16 @@
 # BCE-Studio | Execuția locală Windows
 
-**Stare pilot** — HOLD pentru livrarea calificată. Sursă verificată `64d923f97e736f50085937f34ae554e79135cceb`. Windows 11 x64, build 26300. Executarea a pornit într-un checkout separat al aceleiași revizii. Calificarea istorică SDM-009 rămâne aplicabilă propriului build.
+**Stare la 13 decembrie 2026** — PASS pentru uz local pe laptop, cu Windows 11 x64 și configurația Panda calificată. Sursa completă a buildului este `64d923f97e736f50085937f34ae554e79135cceb`. [Rezultatul final](results/20261213-bce-local-final.json) consemnează observațiile și identificatorii artefactelor. Ramura pilotului este `research/aegis-codex-local-bridge`.
+
+- Motorul compilat Rust x64 este identic cu cel instalat în `%LOCALAPPDATA%\BCEStudio\app-0.7-candidate\app\engine.exe`. Lansatorul instalat este `START.cmd` din directorul pachetului. Manifestul și runtime-ul instalat corespund pachetului calificat.
+- Raportul PowerShell 7.7.0 cu Panda AMSI x64 a trecut preflight, instalare, lifecycle, recuperare și respingerea fișierelor suplimentare, hardlinkurilor și manifestelor incorecte. Regula admite numai `PSINOAV.dll` cu înregistrarea nativă, calea, semnatarul și SHA-256 fixate. Verificarea Authenticode a folosit datele disponibile offline. Protecțiile antivirus au rămas active.
+- Repararea versiunii finale a schimbat doar `INSTALL.cmd` față de pachetul Panda calificat. Lansatorul caută PowerShell 7 în locația standard sau în înregistrarea curentă Codex, validează semnătura Microsoft și hashul SDM, apoi rulează instalatorul cu politica existentă. Instalarea observată a folosit înregistrarea Codex și a furnizat HTTP 200 pentru interfața locală.
+- Două procese native diferite au deschis memoria instalată și s-au oprit curat. Interogarea `["power","c1","?v"]` a dat 48 W în ambele procese. Dovada verificată a avut patru noduri, cu 12 V și 4 A ca părinți direcți. Revizia și hashul bazei de date au coincis la fiecare oprire. Proba a folosit interfața și API-ul loopback fără reimport și cu deschiderea automată a browserului oprită pentru test.
+- ZIP-ul final `BCE-Studio-0.7-Windows-x64-PS7-Panda-Bootstrap.zip` a fost regenerat și copiat cu fișierul `.zip.sha256` în Downloads. Citirea de control a confirmat SHA-256 `3f7c982a463b7fe02e722ee16daa5c18dba4c7de3d23d72edc0302722ed649b4`. Calificarea se aplică acestui pachet și acestei configurații locale.
+
+## Dovezi din etapele anterioare
+
+Execuția a pornit într-un checkout separat al sursei congelate, pe Windows 11 x64, build 26300. Calificarea istorică SDM-009 rămâne aplicabilă propriului build. Observațiile HOLD de mai jos descriu probele inițiale.
 
 - 105 bloburi congelate verificate, 0 restaurate. Rezultatul generatorului R2.1 a corespuns inventarului congelat. Derivarea SDM și parserul PowerShell au trecut.
 - Fixture-uri Python din etapa rulată, 52 trecute din 54, 2 sărite din cauza creării de symlink. Patru verificări DOM Node au trecut. Rularea separată a suitei Defender a înregistrat 12 cazuri reușite și o eroare în cazul care cere crearea unui hardlink. Detectarea preflight Defender a ieșit cu cod 0. Dovada Defender în procesele pachetului rămâne obligatorie.
@@ -11,4 +21,4 @@
 - Sandbox-ul a refuzat hardlinkul cu `WinError 5`. Încercarea SDM cu PowerShell 5.1 a ieșit cu cod 1 la politica de execuție, înainte de verificarea payloadului. Inventarul local AMSI x64 a fost citit, cu `NO_MATCH_OBSERVED` pentru schema Defender admisă. Dovada Defender în procesele pachetului și preflight-ul integral rămân obligatorii. ZIP-ul de test este păstrat în staging local.
 - Diagnostic suplimentar cu PowerShell 7 și același ZIP: preflight sănătos, recuperare din ZIP de încredere cu păstrarea sursei deteriorate, refuzul runtime-ului lipsă, al hashului ZIP greșit, al DLL-ului suplimentar și al manifestului greșit. Verificarea nativă a respins fișierul nesemnat prin WinVerifyTrust. Niciunul dintre procesele sănătos, recuperat și instalat nu a furnizat dovada pozitivă Defender având proveniența cerută. Rezultatul Defender al verificatorului congelat este HOLD, cod 2.
 
-La reluare, verifică probele SDM și hardlink în sesiunea normală Windows ca utilizator standard. Rulează pilotul de la checkpoint-ul exact, conservă testele originale și publică o dovadă nouă pentru rezultatele observate.
+Rezultatul final folosește probele ulterioare din sesiunea Windows standard și verificarea locală de persistență. Fluxul și comanda de continuitate se află în [README](README.md).

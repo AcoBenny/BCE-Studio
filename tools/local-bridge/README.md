@@ -30,6 +30,21 @@ Launcherul caută Git, Python, Node.js, MSVC și SDK. Runnerul caută Rust 1.100
 
 ## Raportare pe GitHub
 
+Checkpoint-ul și raportul pentru candidatul privat din decembrie 2026 se află în [CHECKPOINT.md](CHECKPOINT.md) și [rezultatul final](results/20261213-bce-local-final.json).
+
+### Regenerarea pachetului final și verificarea persistenței
+
+Pentru a reproduce exact pachetul calificat, folosește arhiva intermediară locală `BCE-Studio-0.7-Windows-x64-PS7-Panda.zip`. Scriptul verifică hashul acesteia și codul inclus al [regulii Panda](bce_panda_rule.py), schimbă doar `INSTALL.cmd` și verifică hashul rezultatului. Directorul de staging trebuie să fie nou. Arhivele rămân pe laptop.
+
+```powershell
+python -B .\tools\local-bridge\prepare_bce_final.py "$HOME\Downloads\<folder-panda>\BCE-Studio-0.7-Windows-x64-PS7-Panda.zip" .\bce-final-stage
+python -B .\tools\local-bridge\verify_bce_restart.py
+```
+
+Închide BCE cu Ctrl+C în consola lui înaintea verificării. Testul deschide de două ori aplicația instalată și folosește demo-ul deja salvat. În ambele porniri verifică interfața loopback, rezultatul de 48 W și dovada asociată. După fiecare oprire verifică eliberarea lockului și identitatea datelor salvate. Copiază ZIP-ul și fișierul `.zip.sha256` în Downloads după PASS și verifică hashul copiei. Pentru a folosi aplicația instalată, rulează `%LOCALAPPDATA%\BCEStudio\app-0.7-candidate\START.cmd`.
+
+### Publicarea raportului
+
 După fiecare rulare, Codex citește `result.public.json` și confirmă SHA-ul sursei, starea, probele și eventualele hashuri ale pachetului. Publică numai receipt-ul revizuit și un rezultat scurt pe ramura pilotului, verificând mai întâi head-ul și apoi commitul rezultat. Un raport public poate conține versiuni de toolchain, nume de etape, statusuri, timpi și hashuri. Jurnalele brute, căile utilizatorului, credențialele, datele de lucru și fișierele de distribuție rămân locale. Orice confirmare de pornire interactivă trebuie să provină dintr-o observație efectivă.
 
 ## Reutilizare pentru JARVIS, SPARK și ANRE Trainer
