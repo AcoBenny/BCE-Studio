@@ -74,6 +74,7 @@ class Store(P.Store):
     def publish(self,db,sources,parent,learning=None):
         # Full native snapshot check on disposable copy before publication.
         check_snapshot(self.native_exe,db,S.SC)
+        P.validate_snapshot(db)
         return self._publish(db,sources,parent,learning)
 
     def revision(self,rid):
@@ -272,6 +273,9 @@ class Store(P.Store):
             need(removed==p['removed'],'Cascade mismatch')
             need(P.validate_snapshot(stage)=={k:v for k,v in old.items() if k not in removed},'Cascade delta mismatch')
             return self.publish(stage,m['sources'],rid)
+
+    def bundle_preview(self,*args,**kwargs):
+        raise ValueError('Native bundle preview not qualified')
 
     def bundle_import(self,*args,**kwargs):
         raise ValueError('Native bundle import not qualified')
