@@ -1,12 +1,44 @@
-# BCL-MB2 | Windows qualification preparation
-Base 05471e55b80fe61e6c33a200b290c33c3f6c9c2e (MB1 PASS_REFERENCE_ONLY). Intermediate 8e5f639b70747037ad361a062d784d6974f192ea. No CI, merge, costs, release, or installed application changes. GUIDED/MIXED_HOST.
+# BCL-MB2 | Windows native qualification
+
+13 December 2026. **PASS for the scoped Windows native lab.** Qualification started from clean checkpoint `0cdca6336ec51932bdc2397427cc053b5c791a83` on `research/bce-cognitive-lab`. The reference evidence is [MB1](../BCL-MB1/RESULTS_WINDOWS.json) at `05471e55b80fe61e6c33a200b290c33c3f6c9c2e`. [The MB2 receipt](RESULTS_WINDOWS.json) records the source and build identities, test results, runtime failures and raw log hashes. Test workspaces and raw logs stay local.
+
 ## Implementation
-native_registry.py uses R2 NativeRuntime/transport, fixed groups <=32 subject to original byte and logical budgets, native add/compose/revoke/query, native snapshot plus reference structural verification before existing revision publication. No reference execution fallback intended. Native bundle preview/import explicitly refused. Reference validation remains Python. Current inherited native capacity 256; do not claim 1024 parity for MB2. Test source test_native.py includes negative DB byte equality, rule admission, macro proof in fresh process, cascade and restore, 65-cell bulk grouping and no-fallback controls. New code NOT_RUN. Verify all inherited call signatures and generated session imports during qualification; fix confirmed defects, no gate relaxation.
+
+`native_registry.py` uses the R2 transport for native add, compose, revoke and query. Native snapshots are compared with Python's structural verifier before publication to the existing revision store. The fixed bulk path preserves the transport byte and logical budgets, with a maximum group of 32. The 65-cell probe used groups of 32, 32 and 1 and read all 65 cells back. The MB2 registry's address limit is 256 cells. Native bundle import and preview return explicit refusals.
+
+- A macro preview at the 256-cell ceiling previously inherited the 1,024-cell reference guard. The native preview now enforces the same slot limit as rule admission. The regression checks refusal and unchanged CURRENT and database bytes at 256 cells.
+- A rejected native transport call previously propagated an internal HOLD exception outside the inherited Store rejection path. The adapter now returns through the existing exception contract and retains operation timing. The forced-failure control verifies refusal, with no second execution path or revision change.
+- The final native suite passed all five tests. A fresh process reopened the exact admitted revision and reproduced the verified 48 W macro proof. Tests covered VALID admission, byte-for-byte isolation of INVALID and INSUFICIENT, cascade revocation and restoration of the same proof.
+
 ## R2.1 recovery
-MB1 used legacy hosted_runner.py, whose crash fixture probes a closed snapshot before safe journal recovery. Reuse existing BCE-022-R2.1/prepare_r21.py and generated native_checks_r21.py, which invokes bounded recovery_fixture.py for controlled precommit/postcommit fixtures. No new recovery mechanism. Run generator in disposable checkout and compare frozen pins, then run generated test_adapter_r21.py and native_checks_r21.py --exe <trusted R2>. Compare precommit to original and postcommit to expected committed snapshot. Verify original base byte equality, integrity, foreign keys, no residual sidecar on recovered copy. Never remove journal manually, weaken file_state, or apply fixture recovery to installed workspace. Root cause of prior writable reopen HOLD still unknown; preserve failure logs. If R2.1 fails, report exact step and sidecar receipt, do not blind retry.
+
+Offline R2 compilation used the cached Cargo inputs and the pinned generator. All frozen R2 and both derived R2.1 identities matched. The generated adapter suite and recovery fixture suite each passed five tests. Eleven native controls passed, including SQLite integrity and foreign-key checks, exact recovered snapshot identity, original base byte equality and absence of sidecars on both recovered copies.
+
+Precommit recovery yielded 8 cells with sequence 8. The 12,824-byte journal was still present beside the original crash fixture after the SQLite backup. Postcommit recovery yielded 12 cells with sequence 12. The R2.1 results qualify recovery of these disposable fixtures. The cause of the MB1 writable-reopen residue and physical power-loss recovery remain open.
+
 ## Qwen3
-MB1 CUDA timeouts and CPU incomplete output (96 completion tokens) are distinct failures. Do not infer root cause. Use existing local Ollama qwen3:4b only, no pull/cloud/download. Check actual model digest, version, current available memory, /api/ps and local supported parameters. On loopback only, use trusted synthetic BCE-013 source, strict JSON schema format, stream false, think false only if supported, bounded num_predict 256 then at most one materially changed 512 trial if truncated; retain same source and expected contract, record done_reason, prompt/eval counts, elapsed, load/eval time and device; reject incomplete/invalid output, never admit on schema alone. Timeouts HOLD, no automatic retry. No fabricated zero token receipts. Pass only if complete strict proposal matches independently trusted semantics and existing verifier. No changes to installed model configuration.
+
+The local Ollama 0.40.18 diagnostic reused the cached `qwen3:4b` Q4_K_M weights in a separate CPU process on loopback. Cloud mode was disabled. The native chat endpoint received an explicit JSON schema, `think:false` after capability discovery, and a 256-token limit. The request completed with `done_reason=stop`, 150 prompt tokens and 50 generated tokens in 15.812 s, including 6.246 s of model loading. The response put the unit in the canonical numeric field. BCE-013 rejected the quantity, leaving the diagnostic at HOLD. The completed response did not meet the condition for a 512-token follow-up. [Ollama chat parameters](https://docs.ollama.com/api/chat)
+
+## Visible benchmark and reproduction
+
+The matched benchmark passed all 32 visible trials. Four arms ran twice at each initial occupancy. Each trial added 32 cells and checked 12 exact queries. `bulk_fixed` used two adapter sessions in each trial. The legacy benchmark has a wider address range than the MB2 registry. Both runs used the pinned generator, with distinct executable hashes. Measurements are descriptive.
+
+| Initial occupancy | MB1 `bulk_fixed` median | MB2 `bulk_fixed` median |
+|---:|---:|---:|
+| 0 | 2,355 ms | 1,047 ms |
+| 256 | 2,387 ms | 1,105 ms |
+| 768 | 2,351 ms | 1,414 ms |
+| 992 | 2,664 ms | 1,422 ms |
+
+Run these commands from the root of a distinct experimental checkout with a new scratch directory outside the installed BCE tree. The first command uses the Local Bridge and existing offline toolchain. The second uses model assets already present on the laptop.
+
+```powershell
+python -B .\research\bce-executable-memory\BCL-MB2\qualify_mb2.py <offline-toolchain-cache> <native-scratch-root>
+python -B .\research\bce-executable-memory\BCL-MB2\diagnose_qwen.py <ollama-exe> <existing-model-cache> <model-scratch-root>
+```
+
 ## Independent 120-case protocol
 Reviewer other than implementer prepares private immutable corpus and independent expected answers before evaluation, publishes only SHA256 and family counts until candidate frozen. 30 typed arithmetic and units, 30 structural composition/graphs, 20 RO/EN paraphrases, 20 contradiction/revocation/restore, 20 missing/unsupported/budget. Distinguish structural split from mere numeric change. Same facts and goals for specialized direct baseline, unlearned BCE, existing learned BCE, local LLM and MB2 hybrid; mark unsupported arms explicitly. Record case ID, expected/actual status and value, proof validity, acquisition/query tokens and calls, latency incl startup/IPC, RAM where observed, disk growth, source revision and failures. Zero false verified and unauthorized mutations, scoped regressions, restart proof and revision equality; separate correct abstentions from verified answers. Report p50/p95 and total costs only on comparable quality. Reviewer-held corpus absent: NOT_RUN, no independent certification.
-## Codex execution
-Use existing offline toolchain and exact R2 build inputs via MB1 Local Bridge. Separate checkout and scratch workspace outside installed BCEStudio and all personal memory. Run python -B BCE-022-R2/prepare_r2.py then python -B BCL-MB2/test_native.py --exe <trusted R2 executable> from research/bce-executable-memory. Run R2.1 commands above and fixed-bulk matched benchmark with existing benchmark_r2.py, compare original MB1 medians without claiming universal speedup. Run targeted Qwen3 probe only if already local. Preserve MB1 results unchanged. Report actual tests, hashes, raw local logs (redacted public receipts), remaining HOLD and commit readback. No paid operation or new installation. No promotion or native integration into live Studio. Independent review, physical recovery beyond fixtures, browser and model qualification remain HOLD until actual evidence.
+
+Publication stays on the research branch. Browser integration, broader model qualification and physical recovery remain open.

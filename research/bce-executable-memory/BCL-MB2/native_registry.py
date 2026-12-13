@@ -1,7 +1,7 @@
 """Experimental BCE revision-bound learning registry. Trusted local operator only.
 No new database, no live installation access, no model authority.
 """
-import json, os, re, tempfile, shutil, sys
+import json, os, sqlite3, tempfile, shutil, sys, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'BCE-021'))
@@ -16,8 +16,6 @@ sys.path.insert(0,str(ROOT/'BCE-022-R2'))
 sys.path.insert(0,str(ROOT/'BCE-022'))
 from adapter_r2 import NativeRuntime, check_snapshot
 from session_r2 import pack
-from contextlib import closing
-import sqlite3
 
 class FixedRuntime(NativeRuntime):
     """Fixed 32-body upper bound; transport byte caps still take precedence."""
@@ -68,8 +66,19 @@ class Store(P.Store):
         S.Store.__init__(self,path,self.native_exe)
 
     def call(self,db,req,write=False):
-        runtime=FixedRuntime(self.native_exe,db,S.SC)
-        return runtime.request(req,write)
+        started=time.monotonic()
+        try:
+            return FixedRuntime(self.native_exe,db,S.SC).request(req,write)
+        except (S.Hold,B.Rejected,sqlite3.Error) as exc:
+            # Keep the inherited Store rejection contract without a second execution path.
+            raise ValueError(str(exc)) from exc
+        finally:
+            self.last={'op':req['op'],'elapsed_ms':round((time.monotonic()-started)*1000,3),'engine':self.engine}
+
+    def _require_free_slot(self):
+        state=self.state()
+        highest_slot=max((row['slot'] for row in state['cells']),default=0)
+        need(highest_slot<state['capacity_max'],'Workspace capacity reached')
 
     def publish(self,db,sources,parent,learning=None):
         # Full native snapshot check on disposable copy before publication.
@@ -171,7 +180,7 @@ class Store(P.Store):
             if row['status']=='VALID':
                 cid=row['cell_id']
                 require_new_cell(m,cid)
-                need(self.state()['total']<self.state()['capacity_max'],'Workspace capacity reached')
+                self._require_free_slot()
                 need(FixedRuntime(self.native_exe,stage,S.SC).add(row['body'])==cid,'Cell identity mismatch')
                 need(P.validate_snapshot(stage)=={**old,cid:row['body']},'Unexpected active delta')
                 sources[cid]='BCL reviewed '+source+'; '+row['source_sha256']
@@ -228,6 +237,10 @@ class Store(P.Store):
             if pr['cell']==rule_id:pr['cell']=candidate
         B.verify(row,goal,{**facts,candidate:macro});need(self.open()[0]==rid,'Revision changed')
         return {**result,'status':'OK','verified':True,'matches':row['matches'],'proof':row['proof'],'reason':'Native concrete agreement'}
+
+    def consolidate_preview(self,revision,candidate,goal):
+        self._require_free_slot()
+        return super().consolidate_preview(revision,candidate,goal)
 
     def consolidate(self,revision,candidate,goal,approval,confirm):
         # Reuse original exact structural composition, but include the learning

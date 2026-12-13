@@ -31,15 +31,23 @@ class NativeTests(unittest.TestCase):
                 self.assertTrue(witness['verified'])
             script="import sys,json;from native_registry import Store;from pathlib import Path; s=Store(Path(sys.argv[1]),Path(sys.argv[2])); r=s.reuse(s.open()[0],sys.argv[3],['power','c1','?v']); print(json.dumps(r));s.close()"
             run=subprocess.run([sys.executable,'-B','-c',script,str(p),str(EXE),cid],cwd=Path(__file__).parent,capture_output=True,text=True,check=True,timeout=120)
-            self.assertEqual(json.loads(run.stdout)['proof'],witness['proof'])
+            fresh=json.loads(run.stdout)
+            self.assertEqual(fresh['revision'],rid)
+            self.assertEqual(fresh['proof'],witness['proof'])
+            self.assertEqual(fresh['matches'],[['power','c1','48']])
+            self.assertTrue(fresh['verified'])
             with Store(p,EXE) as s:
                 self.assertEqual(s.open()[0],rid)
                 dep=pr['dependencies'][1]
                 cascade=s.cascade_preview(rid,dep)
                 revoked=s.cascade(rid,dep,cascade['digest'],True)
                 self.assertEqual(s.registry()['records'][-1]['effective_status'],'REVOKED')
+                self.assertFalse(s.query(goal)['verified'])
+                with self.assertRaises(ValueError):s.reuse(revoked,cid,goal)
                 s.restore(rid,s.restore_preview(rid)['digest'])
-                self.assertTrue(s.reuse(s.open()[0],cid,goal)['verified'])
+                recovered=s.reuse(s.open()[0],cid,goal)
+                self.assertTrue(recovered['verified'])
+                self.assertEqual(recovered['proof'],witness['proof'])
                 self.assertIn(revoked,[x['revision'] for x in s.history()])
 
     def test_fixed_bulk(self):
@@ -65,9 +73,44 @@ class NativeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):s.bundle_preview({})
                 with self.assertRaises(ValueError):s.bundle_import({})
 
+    def test_native_capacity_refuses_macro_preview_without_mutation(self):
+        with tempfile.TemporaryDirectory() as td, Store(initialize_lab(Path(td)/'lab'), EXE) as s:
+            data={'source':'synthetic capacity premises','rules':['ohm-current','electrical-power'],
+                  'facts':[['voltage','c1','12'],['resistance','c1','3']]}
+            s.commit(data,s.preview(data)['digest'])
+            for first in range(0,252,32):
+                data={'source':'synthetic capacity fixtures',
+                      'facts':[['edge',f'cap{i}','end'] for i in range(first,min(first+32,252))]}
+                s.commit(data,s.preview(data)['digest'])
+            rid,db,_=s.open()
+            before=B.file_state(db)
+            self.assertEqual(s.state()['total'],256)
+            goal=['power','c1','?v']
+            self.assertTrue(s.query(goal)['verified'])
+            cid=s.clues(rid,'power')['candidates'][0]['id']
+            with self.assertRaisesRegex(ValueError,'capacity'):
+                s.consolidate_preview(rid,cid,goal)
+            self.assertEqual(s.open()[0],rid)
+            self.assertEqual(B.file_state(s.open()[1]),before)
+
+    def test_transport_failure_refuses_query_without_fallback(self):
+        with tempfile.TemporaryDirectory() as td, Store(initialize_lab(Path(td)/'lab'), EXE) as s:
+            data={'source':'synthetic fallback control','facts':[['voltage','c1','12']]}
+            rid=s.commit(data,s.preview(data)['digest'])
+            self.assertTrue(s.query(['voltage','c1','?v'])['verified'])
+            before=B.file_state(s.open()[1])
+            with patch.object(FixedRuntime,'request',side_effect=S.Hold('test transport unavailable')):
+                with self.assertRaisesRegex(ValueError,'test transport unavailable'):
+                    s.query(['voltage','c1','?v'])
+            self.assertEqual(s.last['op'],'query')
+            self.assertEqual(s.last['engine'],'Rust native')
+            self.assertEqual(s.open()[0],rid)
+            self.assertEqual(B.file_state(s.open()[1]),before)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--exe',type=Path,required=True)
+    parser.add_argument('tests',nargs='*')
     args=parser.parse_args(); EXE=args.exe.resolve()
     if not EXE.is_file():parser.error('Existing trusted R2 executable required')
-    unittest.main(argv=[sys.argv[0]],verbosity=2)
+    unittest.main(argv=[sys.argv[0],*args.tests],verbosity=2)
