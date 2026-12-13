@@ -42,6 +42,21 @@ class RegistryTests(unittest.TestCase):
                 self.assertEqual(s.registry()['records'][-1]['effective_status'],'REVOKED')
                 self.assertFalse(s.query(['voltage','c0','?v'])['verified'])
 
+    def test_history_restore_preserves_learning(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=initialize_lab(Path(d)/'lab')
+            with Store(p) as s:
+                first=s.open()[0]
+                raw=json.dumps(C.SOURCES['voltage-c0']['proposal'])
+                preview=s.preview_proposal('voltage-c0',raw)
+                s.commit_proposal('voltage-c0',raw,preview['approval'],True)
+                self.assertEqual(len(s.history()),2)
+                restore=s.restore_preview(first)
+                s.restore(first,restore['digest'])
+                self.assertEqual(len(s.history()),3)
+                self.assertEqual(s.registry()['records'][0]['effective_status'],'REVOKED')
+                self.assertFalse(s.query(['voltage','c0','?v'])['verified'])
+
     def test_stale_preview_and_lab_boundary(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(ValueError):Store(Path(d))
