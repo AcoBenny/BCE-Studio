@@ -16,6 +16,14 @@ MAX_RECORDS=128
 MAX_MANIFEST=524288
 FORMAT='bcl-learning-v1'
 
+def require_new_cell(manifest, cell_id):
+    previously_admitted = any(
+        row['status'] == 'VALID' and row.get('cell_id') == cell_id
+        for row in manifest['learning']
+    )
+    need(cell_id not in manifest['sources'] and not previously_admitted,
+         'Existing or revoked identity; reconcile first')
+
 class Store(P.Store):
     """Reference-only isolated workspace. All writes use inherited writer lock."""
     def __init__(self,path,exe=None):
@@ -96,6 +104,10 @@ class Store(P.Store):
             else:
                 if proposal!=C.SOURCES[source]['proposal']:
                     record.update(status='INVALID',reason='Contradicts independently specified source contract')
+                elif body['kind']=='rule' and digest(S.RULES['ohm-current']) not in B.read_cells(db,S.SC):
+                    # The frozen arithmetic oracle derives current on its held-out
+                    # circuits from independently seeded voltage and resistance.
+                    record['reason']='Missing active Ohm current rule for the scoped oracle'
                 else:
                     # Reuse frozen compiler's held-out oracle; infrastructure errors propagate.
                     proof=C.exercise(C.Backend(),db,body)
@@ -113,7 +125,7 @@ class Store(P.Store):
             stage=Path(td)/'store.db';shutil.copyfile(base,stage)
             if row['status']=='VALID':
                 cid=row['cell_id']
-                need(cid not in sources,'Existing or revoked identity; reconcile first')
+                require_new_cell(m,cid)
                 need(self.state()['total']<P.C.MAX_REFERENCE,'Workspace capacity reached')
                 need(C.Backend().add(stage,row['body'])==cid,'Cell identity mismatch')
                 need(P.validate_snapshot(stage)=={**old,cid:row['body']},'Unexpected active delta')
@@ -131,6 +143,7 @@ class Store(P.Store):
         p=self.consolidate_preview(revision,candidate,goal)
         need(approval==p['digest'],'Stale composition approval')
         rid,base,m=self.open();need(rid==revision,'Stale revision')
+        require_new_cell(m,candidate)
         old=P.validate_snapshot(base);macro=p['macro']
         P.macro_check(macro,old)
         with tempfile.TemporaryDirectory(dir=self.path) as td:

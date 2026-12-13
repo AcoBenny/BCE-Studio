@@ -141,7 +141,9 @@ class OwnerSession:
             need(sha(B.file_state(base))==review['base_sha256'],'source changed: reconcile')
             data=B.file_state(tmp);need(rid==review['validation']['cell_id'],'identity mismatch')
             with tmp.open('r+b') as f:os.fsync(f.fileno())
-            # Same-filesystem exclusive hardlink: no replace of source/existing output. Directory fsync not portable.
-            os.link(tmp,dest)
+            # The staged file is on the destination volume. Windows rename
+            # refuses existing destinations, including a late competing write.
+            if os.name=='nt':os.rename(tmp,dest)
+            else:os.link(tmp,dest)
         need(sha(B.file_state(dest))==sha(data),'published output mismatch: reconcile')
         return {'status':'ADMITTED_FIXTURE','cell_id':rid,'base_sha256':sha(before),'output_sha256':sha(data),'review_sha256':digest,'source_sha256':review['source_sha256'],'quarantine_sha256':qid}
