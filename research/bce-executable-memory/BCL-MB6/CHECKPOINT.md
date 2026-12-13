@@ -1,4 +1,28 @@
 # BCL-MB6 | Adaptive Cognitive Optimizer
+
+## Windows qualification handoff
+
+Execution starts from `f608af8b29af45ebb9954d47ce2a2ff5aafba6bb` on the research branch. The Local Bridge uses the existing R2 executable and verifies both the protected Rust source and generated Rust blob. The earlier MB1–MB5 evidence and the MB4 freeze remain part of the lineage. Independent acceptance remains `HOLD`.
+
+The evaluator uses fresh synthetic training and development cases. The native session adapter verifies the canonical revision before and after each bounded read-only session, checks each positive proof against the exact cells and sources, and joins the output against the declared status and matches. Retained raw evidence stays local. [Windows results and evidence](RESULTS_WINDOWS.json)
+
+| Area | Measured disposition |
+|---|---|
+| MB6-0 | Five targeted controls passed. Exact retained MB5 source hashes and the protected dependency hashes bound C1/C2. The changed conflict and contrary paths were checked natively. The retained model response and its admission were rebound to the original source and receipt with zero new inference. |
+| MB6-A | Twenty-one controls passed. Across three repeated groups with 60 queries per arm, the median fell from 278.71 to 17.07 ms per query and native processes fell from 60 to 3. Cache-off grouping took 17.02 ms per query. Cache-on work fell from 5,568 to 3,570 units, with 18 exact and 6 subsumption hits. |
+| MB6-B | Nine calibration tasks and 36 matched held-out observations. The adaptive policy retained `auto` for all 36 and produced no demonstrated route-selection benefit. |
+| MB6-C | The rule-only graph selected `indexed_bfs` in all six traced cases. Adding the graph macro switched all six to Horn. Charged work rose from 579 to 6,435 units on automatic routing and from 4,671 to 6,435 when both routes were forced to Horn. The arithmetic macro raised work from 2,688 to 3,456. Both candidates were rejected on cost, with no demonstrated break-even and zero admissions to the original workspace. |
+
+The Mega Batch completed in approximately **135 seconds** with **50 passing controls**. The report separates wall time, process launch, proof checking and native charged work. Timing is descriptive for this development host and workload. Native peak process memory was unavailable.
+
+To reproduce the batch on Windows, set the exact qualified executable, a separate local scratch directory and the retained MB5 C-run folder. Use the existing offline Python and Git. The command stages a detached checkpoint and generates the pinned R2 source fixtures without compiling an executable.
+
+```powershell
+python -B qualify.py --engine $QualifiedRustEngine --work $IsolatedScratch --prior-c $RetainedMB5CRun
+```
+
+## Original design contract
+
 Date 2026-12-13. Owner scope: design and next local Codex Windows research batch; no CI, costs, downloads, cloud, Stable/installed BCE changes, merge, release, JARVIS integration or redundant audits. Research branch research/bce-cognitive-lab, base 86c5495f86b9dd2e2308bba9f3751c4211eb36b8. Preserve MB1-MB5 and MB4 frozen candidate/harness, including negative findings. Reuse qualified R2 Rust executable SHA256 e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10; no Rust rebuild required for the proposed batch. GUIDED/MIXED_HOST; no independent qualification claimed. MB6 execution NOT_RUN.
 ## 1. Evidence and targeted lineage disposition (MB6-0)
 Read MB5 RESULTS_WINDOWS.json blob 35b73379ea094eba94186e747d28968ed1b37560 and CHECKPOINT.md at exact base. Campaign reports 90 focused controls + 13 ablation checks, 108 observations (12 tasks ×3 arms ×3 repetitions), not 103 unique end-to-end trials. Final A20/B1-13/B2-35 from 20261213T211440Z-cd890eac; C1-29/C2-6 from 20261213T210913Z-2940640a. One actual Qwen3 CPU request (109+57=166 tokens), restricted source admission, not unrestricted learning. Historical negative runs preserved. Independent acceptance HOLD.
