@@ -1,0 +1,43 @@
+{
+  "base": "70c6d9052770c3df6c763cb98bfd3438c3d195b4",
+  "status": "HOTFIX_CANDIDATE_NATIVE_NOT_RUN",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "source": {
+    "managed_winjob.py": {
+      "sha256": "61c738bfedc08a41e665d2a282806511fc3d41ec339504ff3f78859a30df6914",
+      "blob": "f00718cf0224be542d3c6b10bbe327fba6a703e8",
+      "bytes": 4382
+    },
+    "gguf_manager.py": {
+      "sha256": "b06f3bfe522237c54813c2c25972404e403262580bff092d8687bec77e0c8be0",
+      "blob": "bb73a51582a97eb49955d29ec3a8d98074c9dc04",
+      "bytes": 27560
+    },
+    "test_job_readback.py": {
+      "sha256": "787b7ce7bab6adb2e58b299956e552b91f2116260d1447bad47039243a1627cf",
+      "blob": "6b4ebaf9de85ced9f1f062bd803e8b9a60a9621d",
+      "bytes": 2606
+    },
+    "JOBFIX_README.txt": {
+      "sha256": "6856f8636e987040033b0c1f57e6a422ecd70d046e6751fea99ff5e592a3416b",
+      "blob": "9cc905ff1e0986922709030c1c9ae71ded58e6cb",
+      "bytes": 1490
+    },
+    "JOBFIX-tests.log": {
+      "sha256": "cb10a05db7effedf1e9b0227041dcaa30178cb4ac03bf2340befd99d941aefac",
+      "blob": "f4d20aabded9da814757fd98d90db34fe0f55e55",
+      "bytes": 4856
+    }
+  },
+  "tests": {
+    "new_pass": 7,
+    "regression_pass": 46,
+    "total_pass": 53,
+    "scope": "portable fixture tests; no Windows or real inference"
+  },
+  "hypothesis": "page alignment; exact mismatching native field unknown",
+  "native_engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+  "ci": 0,
+  "builds": 0,
+  "gpu_admission": false
+}
