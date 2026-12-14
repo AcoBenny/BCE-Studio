@@ -28,13 +28,14 @@ class Index:
     """Observation equivalence ONLY. Keep every generated expression, including
     nonminimal intermediate nodes; refine on a new observed x. No pruning."""
     def __init__(self,val,charge):
-        self.val=val;self.charge=charge;self.members=set();self.groups={};self.events=[]
+        self.val=val;self.charge=charge;self.members=set();self.groups={};self.events=[];self.indexed_labels=0
     def add(self,terms,obs):
         for e in terms:
             if e in self.members:continue
             self.charge('index_member')
             k=(e[0],tuple(self.val(e,r['x']) for r in obs))
             self.groups.setdefault(k,set()).add(e);self.members.add(e)
+        self.indexed_labels=len(obs)
     def refine(self,obs):
         new={};splits=0
         for group in self.groups.values():
@@ -46,10 +47,10 @@ class Index:
             splits+=max(0,len(sub)-1)
             for k,v in sub.items():new.setdefault(k,set()).update(v)
         W.need(sum(map(len,new.values()))==len(self.members),'index member loss')
-        self.groups=new;self.events.append({'labels':len(obs),'splits':splits,'members':len(self.members),'classes':len(new)})
+        self.groups=new;self.indexed_labels=len(obs);self.events.append({'labels':len(obs),'splits':splits,'members':len(self.members),'classes':len(new)})
     def receipt(self):
         return {'members':len(self.members),'classes':len(self.groups),'refinements':self.events,
-                'membership_sha256':W.digest(sorted(sorted(v) for v in self.groups.values()))}
+                'indexed_labels':self.indexed_labels,'membership_sha256':W.digest(sorted(sorted(v) for v in self.groups.values()))}
 def learn(req):
     start=time.perf_counter();cpu=time.process_time();tracemalloc.start()
     W.need(set(req)=={'types','out','observations','pool','arm','prior','macros','work_cap'},'request fields')
@@ -90,7 +91,10 @@ def learn(req):
         return all(all(W.parse(v,t)[0]=='OK' and abs(Fraction(v).numerator)<=16 and Fraction(v).denominator<=16 for v,t in zip(x,types))
                    for x in [r['x'] for r in obs]+pool)
     def groups(es):
-        return {W.signature(e,box()) for e in es}
+        domain=box();out=set()
+        for e in es:
+            charge('semantic_signature');out.add(W.signature(e,domain))
+        return out
     def query(es,force=False):
         if len(obs)>=4 or not pool:return es,False
         scores=[]
@@ -176,7 +180,10 @@ def learn(req):
             for n in range(5):
                 if n:grow(n)
                 es=[e for e in levels[n] if e[0]==out]
-                if arm=='frequency':es.sort(key=lambda e:(-sum(req['prior'].get(x[1],0) for x in W.nodes(e)),e))
+                if arm=='frequency':
+                    def rank(e):
+                        charge('rank');return (-sum(req['prior'].get(x[1],0) for x in W.nodes(e)),e)
+                    es.sort(key=rank)
                 es=[e for e in es if consistent(e)]
                 if finish(es):break
                 if n==1 and len(obs)<4:
@@ -188,9 +195,12 @@ def learn(req):
                         raise exc
     except Budget as exc:
         status='BUDGET_HOLD_'+str(exc);candidate=None;survivors=[];complete=False;guided=False
-    _,heap=tracemalloc.get_traced_memory();tracemalloc.stop()
-    # Partial index receipt when a budget interrupted addition/refinement.
+    # A HOLD can interrupt index construction or refinement. Never mark it complete.
     index_receipt=index.receipt() if arm!='no_index' else None
+    if index_receipt is not None:
+        index_receipt['complete']=not status.startswith('BUDGET_HOLD') and status!='CONFLICTING_OBSERVATIONS' and index.members==universe and index.indexed_labels==len(obs)
+        if candidate is not None:W.need(index_receipt['complete'],'incomplete indexed candidate')
+    _,heap=tracemalloc.get_traced_memory();tracemalloc.stop()
     return {'status':status,'candidate':candidate,'survivors':survivors,'complete_minimal_stratum':complete,
             'guided':guided,'authority':False,'counts':dict(C),'labels':len(obs),'observations':obs,'selected':selected,
             'rounds':rounds,'first_consistent_work':first,'index':index_receipt,'unique_terms':len(universe),

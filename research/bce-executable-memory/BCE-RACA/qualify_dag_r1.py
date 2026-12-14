@@ -76,6 +76,7 @@ def worker_call(path,task,schema,arm,prior,macros,cap):
         e=W.tup(raw);W.validate(e,req['types'])
         need(e[0]==req['out'] and all(W.rendered(W.evaluate(e,r['x']))==r['y'] for r in result['observations']),'survivor consistency')
     if result['candidate'] is not None:
+        if arm!='no_index':need(result['index']['complete'] and result['index']['members']==result['unique_terms'],'complete index receipt')
         need(result['candidate'] in result['survivors'],'candidate provenance')
         need(result['status'] in ('PROVISIONAL_GUIDED','PROVISIONAL_MINIMAL','PROVISIONAL_CLASS'),'candidate status')
         need(result['guided'] != result['complete_minimal_stratum'],'guided vs complete')
@@ -88,6 +89,11 @@ def worker_call(path,task,schema,arm,prior,macros,cap):
 def load_state(path,expected,binding):
     s=json.loads(path.read_bytes());need(W.digest(s)==expected and s['binding']==binding and s['authority'] is False,'state binding/hash')
     need(all(len(s[k])<=16 for k in ('literal','raca')),'library cap')
+    freq=Counter()
+    for row in s['training']:
+        for n in W.nodes(W.tup(row['expression'])):freq[n[1]]+=1
+    lit,_=L.fit(s['training'],'literal');mac,_=L.fit(s['training'],'anti')
+    need(W.key(dict(freq))==W.key(s['prior']) and W.key(lit)==W.key(s['literal']) and W.key(mac)==W.key(s['raca']),'state reconstruction')
     return s
 def controls(data):
     a=('L','input',0);b=('W','input',1);c=('H','input',2)
@@ -103,7 +109,21 @@ def controls(data):
     signed=('X','input',0);other=('Y','input',1)
     unsafe=W.node('L','add',signed,other);need(W.poly(unsafe) is None,'guard proof')
     need(W.evaluate(unsafe,['-1','-1'])[0]=='GUARD','guard negative')
-    return ['intermediate-index-split','repeated-hole-identity','guard-refusal']+D.focused_controls()
+    # Synthetic positive fit/expansion controls only: not real training receipts.
+    # Four distinct typed root structures with the same two-node division motif.
+    u=('U','input',0);v=('U','input',1);r=('R','input',2);amp=('I','input',3)
+    q=W.node('I','div',W.node('U','add',u,v),r)
+    roots=[q,W.node('P','mul',q,u),W.node('I','add',q,amp),W.node('U','mul',q,r)]
+    rows=[{'task':'synthetic_'+str(i),'split':'train','expression':e,'source_matched':True,'authority':False} for i,e in enumerate(roots)]
+    for mode in ('literal','anti'):
+        lib,_=L.fit(rows,mode);need(bool(lib),'synthetic library empty '+mode)
+        need(any(e==q for m in lib for e in L.expand(W.tup(m['body']),[u,v,r,amp],mode=='literal')),'synthetic expansion '+mode)
+        dup,_=L.fit([dict(rows[0],task='seed_'+str(i)) for i in range(5)],mode)
+        need(not dup,'duplicate seed inflation')
+        try:L.fit([dict(rows[0],split='test')],mode)
+        except ValueError:pass
+        else:raise ValueError('holdout contamination accepted')
+    return ['intermediate-index-split','repeated-hole-identity','guard-refusal','synthetic-literal-fit-expansion','synthetic-anti-fit-expansion','duplicate-support-refusal','holdout-fit-refusal']+D.focused_controls()
 def run(exe,sha,work,emit):
     start=time.perf_counter();work.mkdir();data=read();schema=data['schema']
     arithmetic=sum(D.separate_oracle(t,schema) for t in data['tasks'])
@@ -114,14 +134,23 @@ def run(exe,sha,work,emit):
     binding={'fixture_sha256':Q.file_sha(FIXTURE),'worker_sha256':Q.file_sha(worker),'library_sha256':Q.file_sha(path/'dag_r1_library.py'),
              'base_worker_sha256':Q.file_sha(path/'dag_worker.py'),'engine_sha256':sha,'split':'r1-train-only-v1'}
     records=[];training=[];prior={};state=None;native_work=0;native_ms=0;native_success=0;native_hold=0;fit_receipt=None
+    # Bound entire campaign independently of individual task caps; if exhausted,
+    # retain already emitted receipts and fail closed (no retry).
+    def campaign_limit():
+        if time.perf_counter()-start>700:raise RuntimeError('campaign wall ceiling; partial evidence only')
     for phase in ('train','test','retention'):
+        campaign_limit()
         if phase=='test':
             t0=time.perf_counter();cpu=time.process_time()
             freq=Counter()
             for row in training:
                 for n in W.nodes(W.tup(row['expression'])):freq[n[1]]+=1
-            prior=dict(freq);lit,lf=L.fit(training,'literal');mac,mf=L.fit(training,'anti')
-            fit_receipt={'literal':lf,'raca':mf,'wall_ms':(time.perf_counter()-t0)*1000,'cpu_ms':(time.process_time()-cpu)*1000,'controller_peak_rss_bytes':R.peak_rss()}
+            prior=dict(freq);freq_cost={'wall_ms':(time.perf_counter()-t0)*1000,'cpu_ms':(time.process_time()-cpu)*1000}
+            t1=time.perf_counter();c1=time.process_time();lit,lf=L.fit(training,'literal')
+            lf.update(wall_ms=(time.perf_counter()-t1)*1000,cpu_ms=(time.process_time()-c1)*1000)
+            t1=time.perf_counter();c1=time.process_time();mac,mf=L.fit(training,'anti')
+            mf.update(wall_ms=(time.perf_counter()-t1)*1000,cpu_ms=(time.process_time()-c1)*1000)
+            fit_receipt={'frequency':freq_cost,'literal':lf,'raca':mf,'wall_ms':(time.perf_counter()-t0)*1000,'cpu_ms':(time.process_time()-cpu)*1000,'controller_peak_rss_bytes':R.peak_rss()}
             state={'binding':binding,'authority':False,'training':training,'prior':prior,'literal':lit,'raca':mac}
             expected=W.digest(state);state_path=work/'state.json';state_path.write_text(W.key(state),encoding='utf-8')
             need(state_path.stat().st_size<=W.CAPS['state_bytes'],'state cap')
@@ -136,7 +165,7 @@ def run(exe,sha,work,emit):
             t0=time.perf_counter()
             child=subprocess.run([sys.executable,'-B',__file__,'--reload',str(state_path),expected,W.key(binding)],capture_output=True,text=True,timeout=30)
             need(child.returncode==0 and json.loads(child.stdout)==json.loads(W.key(state)),'state restart')
-            state=json.loads(child.stdout)
+            state=json.loads(child.stdout);prior=state['prior']
             emit('RACA_D10R1_RELOAD',{'phase':phase,'state_sha256':expected,'wall_ms':(time.perf_counter()-t0)*1000,'status':'PASS'})
         for task in (t for t in data['tasks'] if t['split']==phase):
             arms=[]
@@ -144,6 +173,7 @@ def run(exe,sha,work,emit):
             # checkpoints. Training cost included separately and amortized.
             choices=[('dag',100000)] if phase=='train' else [(a,c) for c in R.WORK_CAPS for a in R.ARMS]
             for arm,cap in choices:
+                campaign_limit()
                 m=state[arm] if state is not None and arm in ('literal','raca') else []
                 r=worker_call(worker,task,schema,arm,prior if arm=='frequency' else {},m,cap);arms.append(r)
             target=None if task['kind']=='invalid' else D.authority(task,schema)
@@ -187,6 +217,7 @@ def run(exe,sha,work,emit):
                       'exact_graph_candidate':sum(r['exact_graph_candidate'] for r in normal),'guided':sum(r['guided'] for r in normal),
                       'correct':sum(r['holdout']['correct'] for r in normal),'coverage':sum(r['holdout']['coverage'] for r in normal),
                       'negative_abstain':sum(r['candidate'] is None for r in neg),'negative_total':len(neg),
+                      'normal_work':sum((r['counts'] or {}).get('work',0) for r in normal),'normal_wall_ms':sum(r['process_wall_ms'] for r in normal),
                       'work':sum((r['counts'] or {}).get('work',0) for r in rr),'unknown_work':sum(r['counts'] is None for r in rr),
                       'labels':sum(r['labels'] for r in rr),'wall_ms':sum(r['process_wall_ms'] for r in rr),'cpu_ms':sum(r.get('cpu_ms',0) for r in rr),
                       'peak_rss_bytes':max((r.get('peak_rss_bytes') or 0 for r in rr),default=0),'missing_rss':sum(r.get('peak_rss_bytes') is None for r in rr),
