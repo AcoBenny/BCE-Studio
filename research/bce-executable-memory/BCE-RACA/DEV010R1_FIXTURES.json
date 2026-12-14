@@ -5975,10 +5975,10 @@
       "initial": [
         {
           "x": [
-            "2",
+            "1/2",
             "2"
           ],
-          "y": "16"
+          "y": "4"
         },
         {
           "x": [
@@ -11180,10 +11180,10 @@
         },
         {
           "x": [
-            "-2/3",
+            "1",
             "1"
           ],
-          "y": "-4/3"
+          "y": "2"
         }
       ],
       "holdout": [
@@ -11787,5 +11787,40 @@
         }
       ]
     }
-  ]
+  ],
+  "preflight_amendment": {
+    "reason": "Cross-phase vector overlap detected before candidate implementation; explicit deterministic repair of normal evaluation/retention values only, original corpus preserved at previous freeze. Controls intentionally outside this split rule.",
+    "changes": [
+      {
+        "id": "r1_503_geometry_test0",
+        "section": "initial",
+        "index": 0,
+        "old_x": [
+          "2",
+          "2"
+        ],
+        "old_y": "16",
+        "new_x": [
+          "1/2",
+          "2"
+        ],
+        "new_y": "4"
+      },
+      {
+        "id": "r1_607_abstract_test0",
+        "section": "pool",
+        "index": 5,
+        "old_x": [
+          "-2/3",
+          "1"
+        ],
+        "old_y": "-4/3",
+        "new_x": [
+          "1",
+          "1"
+        ],
+        "new_y": "2"
+      }
+    ]
+  }
 }

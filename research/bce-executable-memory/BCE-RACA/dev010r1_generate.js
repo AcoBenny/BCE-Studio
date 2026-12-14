@@ -30,4 +30,42 @@ function corpus(schema){
  }
  return {format:"raca-dev010r1-corpus-v1",seeds:[401,503,607],scope:"81 new tasks: 36 train,18 normal test,18 control,9 retention; three fixed families and three value seeds; separate retention values; no independent family holdout",limits:{generation:100000,candidates:4096,evaluations:16384,labels:4,distinct_ops:4,unfolded_ops:8,input_count:4,wall_seconds:10,state_bytes:1048576},work_caps:[4096,16384,100000],schema,tasks};
 }
-console.log(JSON.stringify(corpus(schema),null,2));
+function disjoint(data){
+ const train=new Map(),test=new Map(),changes=[];
+ const pos=new Set(["R","L","W","H"]);const gcd=(a,b)=>b===0n?(a<0n?-a:a):gcd(b,a%b);
+ const f=(a,b=1n)=>{if(!b)return null;if(b<0n){a=-a;b=-b}const g=gcd(a,b);return[a/g,b/g]};
+ const parse=x=>x===null?null:f(...x.split("/").map(BigInt));const str=x=>x===null?null:x[1]===1n?String(x[0]):`${x[0]}/${x[1]}`;
+ const op=(t,o,a,b)=>{if(!a||!b)return null;const v=o==="add"?f(a[0]*b[1]+b[0]*a[1],a[1]*b[1]):o==="mul"?f(a[0]*b[0],a[1]*b[1]):f(a[0]*b[1],a[1]*b[0]);return v&&pos.has(t)&&v[0]<=0n?null:v};
+ const rows=t=>["initial","pool","holdout"].flatMap(k=>t[k].map((r,i)=>({r,k,i})));
+ // Contract is ordered input types, not literal predicate names: avoid renamed aliases leaking vectors.
+ const role=t=>JSON.stringify(t.roles.map(x=>data.schema[x][1]));
+ for(const t of data.tasks.filter(t=>t.split==="train")){
+   const k=role(t);if(!train.has(k))train.set(k,new Set());for(const {r} of rows(t))train.get(k).add(JSON.stringify(r.x));
+ }
+ for(const phase of ["test","retention"]){
+   for(const t of data.tasks.filter(t=>t.split===phase&&t.kind==="normal")){
+    const k=role(t),blocked=new Set([...(train.get(k)||[]),...(phase==="retention"?test.get(k)||[]:[])]);
+    const used=new Set(rows(t).map(({r})=>JSON.stringify(r.x)));
+    for(const {r,k:section,i} of rows(t)){
+      const old=JSON.stringify(r.x);
+      if(blocked.has(old)){
+        let replacement=null;
+        const oldx=r.x.slice();
+        for(let j=1;j<=16&&!replacement;j++)for(let den=1;den<=16&&!replacement;den++){
+          const x=oldx.slice();x[0]=str(f(BigInt(j),BigInt(den)));
+          const kx=JSON.stringify(x);if(!blocked.has(kx)&&!used.has(kx))replacement=x;
+        }
+        if(!replacement)throw Error("no disjoint vector");
+        const env=Object.fromEntries(t.roles.map((p,i)=>[p,parse(replacement[i])]));
+        for(const [p,o,l,r] of t.rules)env[p]=op(data.schema[p][1],o,env[l],env[r]);
+        const oldy=r.y;r.x=replacement;r.y=str(env[t.root]);used.add(JSON.stringify(replacement));
+        changes.push({id:t.id,section,index:i,old_x:oldx,old_y:oldy,new_x:r.x,new_y:r.y});
+      }
+    }
+    if(phase==="test"){if(!test.has(k))test.set(k,new Set());for(const {r} of rows(t))test.get(k).add(JSON.stringify(r.x))}
+   }
+ }
+ data.preflight_amendment={reason:"Cross-phase vector overlap detected before candidate implementation; explicit deterministic repair of normal evaluation/retention values only, original corpus preserved at previous freeze. Controls intentionally outside this split rule.",changes};
+ return data;
+}
+console.log(JSON.stringify(disjoint(corpus(schema)),null,2));
