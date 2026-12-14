@@ -164,7 +164,7 @@ def route(lab, proposal, root, roles, entities, plan_folder, link_id=None):
                 'backend': 'native-cpu', 'peak_ram_bytes': None, 'vram_bytes': None}}
 
 
-def demo(engine, work):
+def demo(engine, work, *, route_fn=route):
     """Independently specified source fixture, not rules emitted by learner."""
     need(os.name == 'nt' and sha(engine) == ENGINE, 'exact Windows engine required')
     need(not work.exists() and work.parent.is_dir() and not work.is_relative_to(HERE.parent)
@@ -187,7 +187,7 @@ def demo(engine, work):
             Q.seed(lab, facts, ('ohm-current','electrical-power'))
             Q.fixture_body(lab, Q.C.rule(['current2','?c','?v'], [['power','?c','?p'],['voltage2','?c','?u']],
                                          [['calc','div','I','?p','?u','?v']]))
-            result = route(lab, proposal, 'current2', ['voltage','resistance','voltage2'],
+            result = route_fn(lab, proposal, 'current2', ['voltage','resistance','voltage2'],
                            ['bus_a','bus_zero','bus_a'], folder)
     (work/'result.json').write_bytes(R.canonical(result))
     return result

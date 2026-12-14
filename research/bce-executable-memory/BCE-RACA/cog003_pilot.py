@@ -31,7 +31,7 @@ def write(path, data):
         f.write(F.canonical(data))
 
 
-def pilot(args):
+def pilot(args, *, make_model=None, native_runner=None):
     import cog002_native_bridge as B
     C.need(os.name == 'nt' and B.sha(args.engine) == B.ENGINE, 'retained Windows engine required')
     work = args.work.resolve()
@@ -41,7 +41,7 @@ def pilot(args):
     C.need(re.fullmatch('[a-f0-9]{64}', args.model_sha256) is not None and 1 <= args.context <= 131072,
            'explicit model identity and context')
     # The model identity metadata is owner-declared, not remotely attested.
-    model = C.LocalModel(args.port, args.model, args.timeout)
+    model = C.LocalModel(args.port, args.model, args.timeout) if make_model is None else make_model(args)
     req = F.request(QUESTIONS, 'EN')
     work.mkdir()
     report = {'status':'HOLD','independent':'HOLD','native':'NOT_RUN','model_attempts':0,
@@ -63,7 +63,7 @@ def pilot(args):
         C.need(approved['status']=='READY' and approved['goals']==EXPECTED_GOALS, 'fixture mapping differs')
         t=time.monotonic()
         # Executes the one still-pending COG-002 Windows demo, not training or a historical replay.
-        native=B.demo(args.engine.resolve(),work/'native')
+        native=(B.demo if native_runner is None else native_runner)(args.engine.resolve(),work/'native')
         report['native']=native['status']
         rendered=C.render(native,approved['goals'])
         native_ms=(time.monotonic()-t)*1000
