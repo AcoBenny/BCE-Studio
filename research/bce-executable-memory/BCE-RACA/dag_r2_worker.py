@@ -125,7 +125,7 @@ def learn(req):
         # Compose library bodies over leaves and one-op terms, then try one
         # primitive wrapper. Unlike DEV010 this is an actual separate proposal
         # route, not a seed inserted into the same exhaustive enumeration.
-        terms=leaves+[e for t in sorted(goal.reachable[1]) for e in goal.terms(t,1)];proposals=set()
+        terms=leaves+[e for t in sorted(goal.reach(1)) for e in goal.terms(t,1)];proposals=set()
         for raw in req['macros']:
             p=W.tup(raw['body'])
             W.need(raw['mode']==('literal' if arm.startswith('literal_') else 'anti'),'library mode')

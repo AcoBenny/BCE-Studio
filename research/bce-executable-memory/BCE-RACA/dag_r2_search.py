@@ -8,22 +8,38 @@ class Goal:
         self.types=tuple(types);self.charge=charge;self.add_terms=add_terms;self.val=val
         self.memo={};self.partitions={};self.events=[];self.skipped_products=0
         self.reachable=[set(types)]
-        for n in range(1,5):
+        self.by_dim=defaultdict(list)
+        for t,dim in sorted(W.DIM.items()):self.by_dim[dim].append(t)
+    def reach(self,n):
+        # Conservative reachability for at most n distinct operations. A child
+        # can cost <= n-1 even if the two child DAGs share nodes. Never exclude
+        # a reachable type based on summed tree cost.
+        while len(self.reachable)<=n:
             old=self.reachable[-1];new=set(old)
             for a in sorted(old):
                 for b in sorted(old):
                     for op in W.OPS:
                         self.charge('grammar');new.update(W.legal_outputs(a,b,op))
             self.reachable.append(new)
+        return self.reachable[n]
     def productions(self,t,n):
+        target=W.DIM[t]
         for i in range(n):
             for j in range(n):
                 if i+j<n-1:continue # union cannot exceed sum
-                for a in sorted(self.reachable[i]):
-                    for b in sorted(self.reachable[j]):
-                        for op in W.OPS:
-                            self.charge('production')
-                            if t in W.legal_outputs(a,b,op):yield i,j,a,b,op
+                left=self.reach(i);right=self.reach(j)
+                for a in sorted(left):
+                    ad=W.DIM[a]
+                    for op in W.OPS:
+                        self.charge('production_probe')
+                        if op=='add':
+                            if ad!=target:continue
+                            bd=target
+                        elif op=='mul':bd=tuple(x-y for x,y in zip(target,ad))
+                        else:bd=tuple(x-y for x,y in zip(ad,target))
+                        for b in self.by_dim.get(bd,()):
+                            self.charge('production_type')
+                            if b in right:yield i,j,a,b,op
     def terms(self,t,n):
         key=(t,n)
         if key in self.memo:self.charge('memo_hit');return self.memo[key]
