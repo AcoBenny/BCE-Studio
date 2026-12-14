@@ -1,0 +1,66 @@
+name: COG-001 Windows Native Delivery
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/cog001-native-delivery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cog001-native-delivery-once
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '29c955135f6b6a9d56ecab64a11fb8961c11e4ae' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Preflight exact COG-001 port
+        run: |
+          if ((git hash-object "BCE-RACA/cognitive_frames.py").Trim() -ne "f4238cf7906686ed938fa147f41e2f2f8d7774fb") { throw "converter pin mismatch" }
+          if ((git hash-object "BCE-RACA/cognitive_port.py").Trim() -ne "960922f927988e42ee8224f2335d162167a3136a") { throw "port pin mismatch" }
+          python -B -m py_compile BCE-RACA/cognitive_frames.py BCE-RACA/cognitive_port.py BCE-RACA/cog001_delivery_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: One locked native build
+        id: build
+        run: |
+          python -B BCE-RACA/cog001_delivery_ci.py build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain native executable before demonstration
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: COG-001-RACA-Windows-x64
+          path: ${{ runner.temp }}/cog001-native/delivery/*
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 7
+      - name: One functional flow compile persist reopen reuse
+        id: demo
+        timeout-minutes: 3
+        run: |
+          python -B BCE-RACA/cog001_delivery_ci.py demo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain demonstration receipt
+        if: always() && steps.demo.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: COG-001-functional-receipt
+          path: ${{ runner.temp }}/cog001-native/report/*
+          if-no-files-found: warn
+          compression-level: 6
+          retention-days: 7
