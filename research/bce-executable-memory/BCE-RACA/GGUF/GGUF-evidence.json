@@ -1,0 +1,65 @@
+{
+  "base": "bff0ba6c7f9a33efd791f056d06066c0f2e0321d",
+  "status": "SOURCE_CANDIDATE_PORTABLE_TESTS_PASS",
+  "host": "Linux Python 3.13.5",
+  "source": {
+    "gguf_manager.py": {
+      "sha256": "92a1918c5fad0e097961ceb848a24691746e40cb9e16b6ef17e22b7207a47654",
+      "blob": "92ba80464f3c63a89969fdaada6e4a952cc9df70",
+      "bytes": 21714
+    },
+    "gguf_shell.py": {
+      "sha256": "334a53ae1cdab3ca4c6294573452a2f14c7dd73994326f7a50444fba4045aa32",
+      "blob": "96e3256a349520488dcaa64addfbdef28e293d8b",
+      "bytes": 4702
+    },
+    "gguf.html": {
+      "sha256": "a6d6f61ceb367607e5009e2b7f49d5759d9ef68b84334b4ab6c33c1172cf9a6b",
+      "blob": "d7ef4f3049767045192d5622d9e515ebc793e48f",
+      "bytes": 6186
+    },
+    "gguf.js": {
+      "sha256": "0c64f0cff00bcc2e60413f828a85054be5c6b8e4c35b99a80b53b76fc29f7238",
+      "blob": "2fc38cb67eb97caa6411d5738cd53c8182b2bd14",
+      "bytes": 10663
+    },
+    "test_gguf.py": {
+      "sha256": "810714e5024a18ee05c037f1a1150cb0e233660982c3aec3e7316a831f3af896",
+      "blob": "72081d3e25f950be321eb511e9cefa69e15dfe8d",
+      "bytes": 11228
+    },
+    "START_BCE.cmd": {
+      "sha256": "14a7154ea0ac67ab5e87f2ebf1c71b02d4463c53d3f3500291ff0fe2285c07b4",
+      "blob": "4a133789101cae049e31ee39e666f25f66f8d195",
+      "bytes": 1062
+    },
+    "GGUF_README.txt": {
+      "sha256": "18c5333cb1e636a50e0dce4f00ad1dcd6f9c40931c2c884450c0a56e58e1ec46",
+      "blob": "c1b023991dc33260764857285f08e9812088f940",
+      "bytes": 3701
+    }
+  },
+  "focused_tests": {
+    "passed": 18,
+    "failed": 0,
+    "suite": "test_gguf.py",
+    "scope": "synthetic GGUF/PE headers, mock Windows child, real loopback HTTP fixture; no real inference"
+  },
+  "prior_ux_tests": {
+    "passed": 14,
+    "failed": 0,
+    "scope": "existing portable UX suite, unchanged"
+  },
+  "syntax": "Python and Node JS PASS; HTML 55 unique IDs, 51 JS ID references resolved",
+  "original_ux_zip_sha256": "8f2c24e4caa2947e6dd26a49105006f1fd42c6aca5fad9bef85302ec65c14dc3",
+  "native_engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+  "real_windows": "NOT_RUN",
+  "real_llama_cpp": "NOT_RUN",
+  "real_gguf_inference": "NOT_RUN",
+  "gpu_vram": "HOLD_UNADMITTED",
+  "independent": "HOLD",
+  "ci": 0,
+  "native_builds": 0,
+  "paid_operations": 0,
+  "runtime_included": false
+}
