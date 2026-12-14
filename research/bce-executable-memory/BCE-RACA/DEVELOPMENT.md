@@ -1,0 +1,32 @@
+# RACA-MB1 | Development contract
+Base afe13a8a14288dfbc5336fdbbbb732a80ff2e4d6; branch research/bce-raca. Candidate path BCE-RACA only. Owner authorized documentation checkpoint; actual Rust implementation and native qualification NOT_RUN as of this checkpoint.
+
+## One Mega Batch (proposed)
+R01 reuse RCN/inverted index and bounded recursive DAG derived from immutable snapshot.
+R02 exact structural hashing/normalization, shared symbols, reversible expansion; compile only verified typed plan when cost justifies it.
+R03 predictive cost-aware router with native auto default, no redundant answer cache.
+R04 structural plasticity for derived data only, dormancy/eviction/rebuild and revision invalidation.
+R05 finite forward/reverse/cross/counterfactual/compression/developmental replay.
+R06 source-bound acquisition adapter using MB5/6 existing normalizer and admission, deterministic fixture inputs first; zero model calls in initial qualification.
+R07 incremental assimilation/split/merge/refine/abstract of provisional concepts, differences and explicit exceptions; counterexample-guided revision.
+R08 bounded curiosity and structural transfer; compare active, random, novelty and classic decision-tree baselines.
+R09 matched native/offline Windows development campaign and causal ablations.
+
+## Baselines / acceptance
+B0 exact BCE-MB6 with native sessions/cache; B1 candidate disabled; strong classical inverted index and native indexed_bfs/Horn routes, classical bidirectional BFS for eligible ground reachability; exact memorization and classical trees on same acquisition examples; active vs random with equal acquisition and compute budgets. Ablate symbols, hierarchy, prediction, replay, curiosity and developmental transfer individually. Predeclare seeds, corpus, thresholds and budgets; disjoint train/calibration/held-out entities AND structures; evaluator-controlled fresh corpus for independent acceptance. Include graph cycles/direction/nonreflexivity, multi-premise typed guards, contradictions, unknowns, exception cases, OOD parity, distractors, source revoke/restore, repeated and unique queries, adversarial orders, cold/warm, sparse/dense and memory-pressure cases. Keep native initial MB6 caps (256 cells, 128 learning records, 20k group work, 32 frames, 64 KiB request, 1 MiB output, 256 MiB worker, CPU 5s/wall 10s); separate larger synthetic scaling tests. No automatic retries or splitting to circumvent budget.
+Correctness: zero invalid proofs, unauthorized mutations, stale accepted results; exact complete status/matches with adequate budget. HOLD separately counted under exhausted budget. Proposed performance signal >=20% total charged work reduction or >=10% paired total wall reduction, no >10% p95 regression in predeclared workload, report all strata and failures; no improvement => NO_BENEFIT. Measure preprocessing, lookup, expansion, verification, acquisition, replay, memory, rebuild/invalidation, total wall, p50/p95, sample count, coverage, learning curves, area under learning curve, examples to fixed target, retention after restructuring, false consensus, transfer with/without shared prior structures, cost of active scoring and break-even. Claim acceleration only when measured; no fitting exponential curves without comparing alternatives.
+## Evidence / source map
+Native source pins and historical results are in BCL-MB6/CHECKPOINT.md and RESULTS_WINDOWS.json. R2 generated source blob 857bb6914226bfcea29f32f5897f5251894842ec; protected BCE-011-D lib blob b6302a577d9eb5ac9e375b6a78316feec4df802a; BCE-011-B lib blob 69f2cf24a50f4dae0eb21e09830adaf2f9cdba01. Existing RCN counts/descend and inverted index, proof/cache/route guard, source admission and revocation are reused. Do not bypass graph dispatch by adding macros. Prior evidence inherited within its scope only; independent gate HOLD.
+Latest exploratory source/results preserved byte-for-byte; source uses NumPy and sklearn, not a required Rust dependency. Run with an existing compatible Python environment: python evidence/RACA_development_experiment.py. Original stdout retained, no execution in this documentation transaction. Seed 20261214; 40 in-class targets plus 20 parity worlds (not necessarily unique target functions), 16 held-out configs per world, paired acquisition pools. Scoring counts only hypothesis-example evaluations for active selection, not full runtime; abstain is counted as noncorrect in reported accuracy. Tree on active-selected examples is not independently active tree acquisition. No independent review.
+SHA256 source ed28ab2992ffe9ee68b302b528ca90b69d447383ba4e74375fa2660e20448172
+SHA256 stdout 63bff34311077a7e510c7bcb5404fc66156dd296f901f725e139afc1c7b4e421
+## Research references (design inspiration; not dependencies)
+- Fisher, Knowledge acquisition via incremental conceptual clustering (1987); COBWEB implementations https://github.com/cmaclell/concept_formation and https://github.com/Teachable-AI-Lab/cobweb
+- Mandler, early conceptual development; Smith et al., learning to learn words; McMurray, vocabulary spurt and parallel learning. No universal developmental order or exponential human learning claim.
+- Lake, Salakhutdinov, Tenenbaum, Human-level concept learning through probabilistic program induction; DreamCoder https://github.com/ellisk42/ec
+- Popper https://github.com/logic-and-learning-lab/Popper ; Stitch https://github.com/mlb2251/stitch ; FCApy https://github.com/EgorDudyrev/FCApy
+- SEQUITUR, Nevill-Manning & Witten (1997); Minimum Description Length; hierarchical reinforcement learning options.
+- Oudeyer, Kaplan & Hafner, Intrinsic motivation systems for autonomous mental development; Mattar & Daw, Prioritized memory access explains planning and hippocampal replay (2018).
+- Directed ALT, contraction hierarchies https://github.com/RoutingKit/RoutingKit ; Datafrog https://github.com/rust-lang/datafrog
+- Neural Sheaf Diffusion https://github.com/twitter-research/neural-sheaf-diffusion ; TorchHD https://github.com/hyperdimensional-computing/torchhd ; egglog https://github.com/egraphs-good/egglog . Reserve only; no install or copied code.
+- Local source acquisition: https://huggingface.co/Qwen/Qwen3-4B ; https://github.com/ggml-org/llama.cpp ; https://www.wikidata.org/wiki/Wikidata:Licensing ; https://www.w3.org/TR/shacl/ ; https://openai.com/policies/usage-policies/ . Verify specific artifacts, licenses and policies before use. Source list is a continuity map, not a new verification of every external reference.
