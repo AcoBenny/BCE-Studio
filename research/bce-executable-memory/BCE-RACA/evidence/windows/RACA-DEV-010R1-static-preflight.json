@@ -1,0 +1,41 @@
+{
+  "format": "raca-dev010r1-static-preflight-v1",
+  "date": "2026-12-14",
+  "source_commit": "b012a46ff63ddfd5990c54a4e0752c65166173a4",
+  "fixture_blob": "2c01319c5d91e3c27658d9e40afd1e4b21e05462",
+  "method": "Readback of exact repository corpus; separate JavaScript BigInt rational arithmetic and dimension/dependency checks, cross-phase typed-vector comparison, workflow and protected-head readback. This is static corpus qualification, not Python/Windows execution, independent review, native proof or performance evidence.",
+  "results": {
+    "tasks": 81,
+    "unique_ids": 81,
+    "dimension_valid_tasks": 75,
+    "intentionally_invalid_tasks": 6,
+    "arithmetic_checks": 1044,
+    "box16_vectors": 1134,
+    "unexpected_within_task_duplicate_vectors": 0,
+    "cross_phase_normal_typed_vector_overlaps": 0,
+    "errors": [],
+    "candidate_fixture_pin_match": true,
+    "original_native_id_diagnosis": {
+      "invalid_ids_and_hold": 6,
+      "valid_ids_and_success": 33
+    },
+    "workflow_runs_by_prior_r1_commit": {
+      "963a849": 0,
+      "e3274b7": 0,
+      "aa6cf64": 0,
+      "b097ea0": 0,
+      "b012a46": 0
+    },
+    "protected_heads": {
+      "main": "ed771ef68af63988c58a8f45103aea4f5c361e4c",
+      "research/bce-cognitive-lab": "afe13a8a14288dfbc5336fdbbbb732a80ff2e4d6"
+    }
+  },
+  "limitations": [
+    "Python/native execution not run; raw source transfer to local sandbox unavailable",
+    "real macro admission/transfer, memory and retention not measured",
+    "same-author corpus and no independent family holdout",
+    "711 planned arm-task records subject to global campaign wall ceiling",
+    "no active workflow or CI authorization"
+  ]
+}
