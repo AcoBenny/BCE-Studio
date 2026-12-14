@@ -1,0 +1,58 @@
+{
+  "format": "raca-dev010r2-static-and-reference-preflight-v1",
+  "source": "91802252cdecc90eb1db87416bd20f47f0e9ce45",
+  "fixture_blob": "6bb2b986cdba07001254d5d38c89325138107e5c",
+  "method": "Exact GitHub readback corpus, separately written JS BigInt arithmetic/dimension/dependency and structural checks; inverse dimension rule exhaustive algebra check and new small grammar reference model. Not executing Python candidate or Windows/native. Raw GitHub local DNS blocked; alternate web raw retrieval inaccessible; no CI.",
+  "results": {
+    "tasks": 90,
+    "perPhase": {
+      "train:normal": 45,
+      "test:normal": 18,
+      "test:conflicting": 9,
+      "test:invalid": 9,
+      "retention:normal": 9
+    },
+    "arithmetic": 1125,
+    "box_vectors": 1260,
+    "dimension_valid": 81,
+    "intended_invalid": 9,
+    "normal_unique_typed_vectors": 1008,
+    "unexpected_overlap": 0,
+    "maximum_distinct_ops": 4,
+    "maximum_unfolded_ops": 7,
+    "maximum_inputs": 4,
+    "support": {
+      "electrical": {
+        "train": 5,
+        "test": 2,
+        "retention": 1,
+        "max_two_op_support": 5,
+        "net_gain": 2
+      },
+      "geometry": {
+        "train": 5,
+        "test": 2,
+        "retention": 1,
+        "max_two_op_support": 5,
+        "net_gain": 2
+      },
+      "abstract": {
+        "train": 5,
+        "test": 2,
+        "retention": 1,
+        "max_two_op_support": 5,
+        "net_gain": 2
+      }
+    },
+    "inverse_production_checks": 5184,
+    "reference_model_buckets": 24,
+    "reference_model_terms": 13,
+    "errors": []
+  },
+  "limitations": [
+    "Reference model is not runtime test of repository Python code",
+    "No measurements of actual candidate cost/RSS/transfer",
+    "Native witness and nonempty library not yet demonstrated",
+    "same-author fixed families; no independent qualification"
+  ]
+}

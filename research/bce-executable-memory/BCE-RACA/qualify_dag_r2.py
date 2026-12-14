@@ -38,6 +38,11 @@ def read():
             need(not seen.get(k,set())&v,'cross-phase value overlap')
             current.setdefault(k,set()).update(v)
         for k,v in current.items():seen.setdefault(k,set()).update(v)
+    # Structural split uses canonical typed alpha-renamed expression, not task ID.
+    for family in {t['family'] for t in tasks}:
+        shapes={phase:{W.key(W.pattern(D.authority(t,d['schema']))) for t in tasks if t['family']==family and t['split']==phase and t['kind']=='normal'} for phase in ('train','test','retention')}
+        need([len(shapes[k]) for k in ('train','test','retention')]==[5,2,1],'structural support')
+        need(not shapes['train']&shapes['test'] and not shapes['train']&shapes['retention'] and not shapes['test']&shapes['retention'],'structural overlap')
     return d
 def worker_call(path,task,schema,arm,prior,macros,cap):
     req={'types':[schema[p][1] for p in task['roles']],'out':schema[task['root']][1],
@@ -198,9 +203,11 @@ def run(exe,sha,work,emit):
         if phase in ('test','retention'):
             t0=time.perf_counter()
             child=subprocess.run([sys.executable,'-B',__file__,'--reload',str(state_path),expected,W.key(binding)],capture_output=True,text=True,timeout=30)
-            need(child.returncode==0 and json.loads(child.stdout)==json.loads(W.key(state)),'state restart')
-            state=json.loads(child.stdout)
-            receipt={'phase':phase,'state_sha256':expected,'wall_ms':(time.perf_counter()-t0)*1000,'status':'PASS'}
+            need(child.returncode==0,'state restart')
+            restored=json.loads(child.stdout)
+            need(restored['state']==json.loads(W.key(state)),'state reconstruction mismatch')
+            state=restored['state']
+            receipt={'phase':phase,'state_sha256':expected,'wall_ms':(time.perf_counter()-t0)*1000,'reload_cpu_ms':restored['cpu_ms'],'reload_peak_rss_bytes':restored['peak_rss_bytes'],'status':'PASS'}
             reloads.append(receipt);emit('RACA_D10R2_RELOAD',receipt)
         for task in (t for t in data['tasks'] if t['split']==phase):
             arms=[]
@@ -213,8 +220,14 @@ def run(exe,sha,work,emit):
             types=[schema[p][1] for p in task['roles']]
             domain=P.box([r['x'] for k in ('initial','pool','holdout') for r in task[k]],types)
             for r in arms:
+                ev_start=time.perf_counter();ev_cpu=time.process_time()
                 e=W.tup(r['candidate']) if r['candidate'] is not None else None
-                preds=[] if e is None else [W.rendered(W.evaluate(e,s['x'])) for s in task['holdout']]
+                eval_nodes=Counter()
+                def independent_eval(z,x):
+                    eval_nodes['holdout_node']+=1
+                    return W.parse(x[z[2]],z[0]) if z[1]=='input' else W.operate(z[0],z[1],independent_eval(z[2],x),independent_eval(z[3],x))
+                preds=[] if e is None else [W.rendered(independent_eval(e,s['x'])) for s in task['holdout']]
+                r['holdout_work']=dict(eval_nodes);r['holdout_wall_ms']=(time.perf_counter()-ev_start)*1000;r['holdout_cpu_ms']=(time.process_time()-ev_cpu)*1000
                 r['holdout']={'coverage':len(preds),'correct':sum(v==s['y'] for v,s in zip(preds,task['holdout'])),'predictions':preds}
                 verification=Counter();t0=time.perf_counter()
                 r['semantic_match']=bool(e is not None and target is not None and P.equivalent(e,target,types,domain,lambda k:verification.update([k])) and r['holdout']['correct']==6)
@@ -267,6 +280,7 @@ def run(exe,sha,work,emit):
                       'normal_work':sum((r['counts'] or {}).get('work',0) for r in normal),'labels':sum(r['labels'] for r in rr),
                       'wall_ms':sum(r['process_wall_ms'] for r in rr),'cpu_ms':sum(r.get('cpu_ms',0) for r in rr),
                       'verification_ms':sum(r['verification_ms'] for r in rr),'verification_work':sum(sum(r['verification_work'].values()) for r in rr),
+                      'holdout_work':sum(sum(r['holdout_work'].values()) for r in rr),'holdout_wall_ms':sum(r['holdout_wall_ms'] for r in rr),'holdout_cpu_ms':sum(r['holdout_cpu_ms'] for r in rr),
                       'peak_rss_bytes':max((r.get('peak_rss_bytes') or 0 for r in rr),default=0),'missing_rss':sum(r.get('peak_rss_bytes') is None for r in rr),
                       'peak_python_bytes':max((r.get('peak_python_bytes') or 0 for r in rr),default=0),
                       'macro_expansions':sum((r['counts'] or {}).get('macro_expansion',0) for r in rr),
@@ -284,4 +298,6 @@ def run(exe,sha,work,emit):
        'limits':['same-author fixed families','supervised source extraction not autonomous learning','guided proposals not complete','lossless demanded buckets only','primitive work proxy, fit/native/reload separately charged','no independent qualification']}
 if __name__=='__main__':
     need(len(sys.argv)==5 and sys.argv[1]=='--reload','reload args')
-    print(W.key(load_state(Path(sys.argv[2]),sys.argv[3],json.loads(sys.argv[4]))))
+    t0=time.process_time()
+    s=load_state(Path(sys.argv[2]),sys.argv[3],json.loads(sys.argv[4]))
+    print(W.key({'state':s,'cpu_ms':(time.process_time()-t0)*1000,'peak_rss_bytes':R.peak_rss()}))
