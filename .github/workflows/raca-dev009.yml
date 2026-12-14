@@ -1,0 +1,36 @@
+name: RACA DEV009 Autonomous Hypothesis Induction
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/raca-dev009.yml']
+permissions:
+  contents: read
+concurrency:
+  group: raca-dev009-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1259a0c5819c751b90ea2167208fe280a6564fc4' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Pinned DEV006 runtime and observation-only induction
+        run: |
+          python -B BCE-RACA/qualify_induction_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
