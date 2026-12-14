@@ -1,0 +1,46 @@
+name: RACA DEV010R1 Windows Qualification
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/raca-dev010r1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: raca-dev010r1-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'ae536ab42b5ae9d1d8de264915342e4e462ac91b' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Preflight exact R1 source and syntax
+        run: |
+          if ((git hash-object "BCE-RACA/dag_worker.py").Trim() -ne "99062802e020de97a39a4a6e005b37c8bbfedd0c") { throw "R1 source pin mismatch: dag_worker.py" }
+          if ((git hash-object "BCE-RACA/dag_r1_worker.py").Trim() -ne "220b48e4805a48a963d3e7fc7fd84184781ed219") { throw "R1 source pin mismatch: dag_r1_worker.py" }
+          if ((git hash-object "BCE-RACA/dag_r1_library.py").Trim() -ne "8dd5a1ab7c6015b545b3fd8378b18daee3234754") { throw "R1 source pin mismatch: dag_r1_library.py" }
+          if ((git hash-object "BCE-RACA/qualify_dag_r1.py").Trim() -ne "36dfcef428c7723e6311434bc2e323fe13973280") { throw "R1 source pin mismatch: qualify_dag_r1.py" }
+          if ((git hash-object "BCE-RACA/qualify_dag_r1_ci.py").Trim() -ne "33b1e721a98c59ed4f51bc0db6d023aff01e049b") { throw "R1 source pin mismatch: qualify_dag_r1_ci.py" }
+          if ((git hash-object "BCE-RACA/DEV010R1_FIXTURES.json").Trim() -ne "2c01319c5d91e3c27658d9e40afd1e4b21e05462") { throw "R1 source pin mismatch: DEV010R1_FIXTURES.json" }
+          python -B -m py_compile BCE-RACA/dag_worker.py BCE-RACA/dag_r1_worker.py BCE-RACA/dag_r1_library.py BCE-RACA/qualify_dag_r1.py BCE-RACA/qualify_dag_r1_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: One pinned native build and R1 comparative campaign
+        run: |
+          python -B BCE-RACA/qualify_dag_r1_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
