@@ -1,0 +1,760 @@
+{
+  "version": "DEV008-v1",
+  "seed": 20261214,
+  "schema": {
+    "voltage": [
+      "obj",
+      "U"
+    ],
+    "resistance": [
+      "obj",
+      "R"
+    ],
+    "current": [
+      "obj",
+      "I"
+    ],
+    "power": [
+      "obj",
+      "P"
+    ],
+    "potential": [
+      "obj",
+      "U"
+    ],
+    "load": [
+      "obj",
+      "R"
+    ],
+    "amps": [
+      "obj",
+      "I"
+    ],
+    "watts": [
+      "obj",
+      "P"
+    ],
+    "length": [
+      "obj",
+      "L"
+    ],
+    "width": [
+      "obj",
+      "W"
+    ],
+    "height": [
+      "obj",
+      "H"
+    ],
+    "area": [
+      "obj",
+      "AREA"
+    ],
+    "volume": [
+      "obj",
+      "VOL"
+    ],
+    "length_alt": [
+      "obj",
+      "L"
+    ],
+    "edge": [
+      "obj",
+      "obj"
+    ],
+    "reach": [
+      "obj",
+      "obj"
+    ]
+  },
+  "train": [
+    {
+      "id": "t_div",
+      "root": "current",
+      "rules": [
+        [
+          "current",
+          "div",
+          "voltage",
+          "resistance"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "9",
+          "-7",
+          "0",
+          "3/2",
+          "12",
+          "1"
+        ],
+        "resistance": [
+          "3",
+          "2",
+          "4",
+          "1/2",
+          "5",
+          "3"
+        ]
+      },
+      "expected": [
+        "3",
+        "-7/2",
+        "0",
+        "3",
+        "12/5",
+        null
+      ]
+    },
+    {
+      "id": "t_mul",
+      "root": "power",
+      "rules": [
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "current": [
+          "2",
+          "3",
+          "-4",
+          "1/3",
+          "-5",
+          "2"
+        ]
+      },
+      "expected": [
+        "12",
+        "-6",
+        "0",
+        "1/2",
+        "-20",
+        null
+      ]
+    },
+    {
+      "id": "t_voltage",
+      "root": "voltage",
+      "rules": [
+        [
+          "voltage",
+          "mul",
+          "current",
+          "resistance"
+        ]
+      ],
+      "inputs": {
+        "current": [
+          "3",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "resistance": [
+          "4",
+          "3",
+          "2",
+          "1/3",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "12",
+        "-6",
+        "0",
+        "1/2",
+        "20",
+        null
+      ]
+    },
+    {
+      "id": "t_chain",
+      "root": "power",
+      "rules": [
+        [
+          "current",
+          "div",
+          "voltage",
+          "resistance"
+        ],
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "resistance": [
+          "2",
+          "3",
+          "4",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "18",
+        "4/3",
+        "0",
+        "9/2",
+        "16/5",
+        null
+      ]
+    },
+    {
+      "id": "t_resistance",
+      "root": "resistance",
+      "rules": [
+        [
+          "resistance",
+          "div",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "current": [
+          "2",
+          "3",
+          "4",
+          "1/2",
+          "0",
+          "2"
+        ]
+      },
+      "expected": [
+        "3",
+        null,
+        null,
+        "3",
+        null,
+        null
+      ]
+    }
+  ],
+  "test": [
+    {
+      "id": "rename_chain",
+      "root": "watts",
+      "rules": [
+        [
+          "amps",
+          "div",
+          "potential",
+          "load"
+        ],
+        [
+          "watts",
+          "mul",
+          "potential",
+          "amps"
+        ]
+      ],
+      "rename": true,
+      "reorder": true,
+      "inputs": {
+        "potential": [
+          "8",
+          "-3",
+          "0",
+          "5/2",
+          "7",
+          "1"
+        ],
+        "load": [
+          "2",
+          "2",
+          "3",
+          "1/2",
+          "4",
+          "2"
+        ]
+      },
+      "expected": [
+        "32",
+        "9/2",
+        "0",
+        "25/2",
+        "49/4",
+        null
+      ],
+      "target": "same-typed-renamed"
+    },
+    {
+      "id": "reordered",
+      "root": "power",
+      "rules": [
+        [
+          "current",
+          "div",
+          "voltage",
+          "resistance"
+        ],
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "rename": true,
+      "reorder": true,
+      "inputs": {
+        "voltage": [
+          "10",
+          "-4",
+          "0",
+          "7/2",
+          "8",
+          "1"
+        ],
+        "resistance": [
+          "2",
+          "3",
+          "4",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "50",
+        "16/3",
+        "0",
+        "49/2",
+        "64/5",
+        null
+      ],
+      "target": "same-typed-reordered"
+    },
+    {
+      "id": "reverse_dependency",
+      "root": "power",
+      "rules": [
+        [
+          "voltage",
+          "mul",
+          "current",
+          "resistance"
+        ],
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "current": [
+          "2",
+          "-3",
+          "0",
+          "5/2",
+          "4",
+          "1"
+        ],
+        "resistance": [
+          "3",
+          "2",
+          "4",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "12",
+        "18",
+        "0",
+        "25/8",
+        "80",
+        null
+      ],
+      "target": "new-composition"
+    },
+    {
+      "id": "geo_area",
+      "root": "area",
+      "rules": [
+        [
+          "area",
+          "mul",
+          "length",
+          "width"
+        ]
+      ],
+      "inputs": {
+        "length": [
+          "3",
+          "2",
+          "4",
+          "5/2",
+          "7",
+          "1"
+        ],
+        "width": [
+          "4",
+          "3",
+          "2",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "12",
+        "6",
+        "8",
+        "5/4",
+        "35",
+        null
+      ],
+      "target": "cross-domain-single"
+    },
+    {
+      "id": "geo_volume",
+      "root": "volume",
+      "rules": [
+        [
+          "area",
+          "mul",
+          "length",
+          "width"
+        ],
+        [
+          "volume",
+          "mul",
+          "area",
+          "height"
+        ]
+      ],
+      "inputs": {
+        "length": [
+          "3",
+          "2",
+          "4",
+          "5/2",
+          "7",
+          "1"
+        ],
+        "width": [
+          "4",
+          "3",
+          "2",
+          "1/2",
+          "5",
+          "2"
+        ],
+        "height": [
+          "2",
+          "4",
+          "3",
+          "2",
+          "1/5",
+          "2"
+        ]
+      },
+      "expected": [
+        "24",
+        "24",
+        "24",
+        "5/2",
+        "7",
+        null
+      ],
+      "target": "cross-domain-new-topology"
+    },
+    {
+      "id": "geo_inverse",
+      "root": "length",
+      "rules": [
+        [
+          "length",
+          "div",
+          "area",
+          "width"
+        ]
+      ],
+      "inputs": {
+        "area": [
+          "12",
+          "6",
+          "0",
+          "5/4",
+          "-35",
+          "1"
+        ],
+        "width": [
+          "4",
+          "3",
+          "2",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        "3",
+        "2",
+        null,
+        "5/2",
+        null,
+        null
+      ],
+      "target": "cross-domain-guard"
+    },
+    {
+      "id": "geo_alias",
+      "root": "area",
+      "rules": [
+        [
+          "area",
+          "mul",
+          "length",
+          "length_alt"
+        ]
+      ],
+      "alias": true,
+      "inputs": {
+        "length": [
+          "3",
+          "2",
+          "4",
+          "5/2",
+          "7",
+          "1"
+        ],
+        "length_alt": [
+          "3",
+          "4",
+          "4",
+          "5/2",
+          "8",
+          "2"
+        ]
+      },
+      "expected": [
+        "9",
+        null,
+        "16",
+        "25/4",
+        null,
+        null
+      ],
+      "target": "shared-variable-rejection"
+    },
+    {
+      "id": "duplicate_input",
+      "root": "power",
+      "rules": [
+        [
+          "current",
+          "div",
+          "voltage",
+          "resistance"
+        ],
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "resistance": [
+          "2",
+          "3",
+          "4",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "mutation": "duplicate",
+      "target": "global-conflict"
+    },
+    {
+      "id": "contrary",
+      "root": "power",
+      "rules": [
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "current": [
+          "2",
+          "3",
+          "-4",
+          "1/3",
+          "-5",
+          "2"
+        ]
+      },
+      "mutation": "contrary",
+      "target": "explicit-contrary"
+    },
+    {
+      "id": "alternative",
+      "root": "power",
+      "rules": [
+        [
+          "power",
+          "mul",
+          "voltage",
+          "current"
+        ],
+        [
+          "power",
+          "mul",
+          "current",
+          "voltage"
+        ]
+      ],
+      "inputs": {
+        "voltage": [
+          "6",
+          "-2",
+          "0",
+          "3/2",
+          "4",
+          "1"
+        ],
+        "current": [
+          "2",
+          "3",
+          "-4",
+          "1/3",
+          "-5",
+          "2"
+        ]
+      },
+      "expected": [
+        "12",
+        "-6",
+        "0",
+        "1/2",
+        "-20",
+        null
+      ],
+      "target": "alternative-derivation"
+    },
+    {
+      "id": "cycle",
+      "root": "current",
+      "rules": [
+        [
+          "current",
+          "div",
+          "voltage",
+          "resistance"
+        ],
+        [
+          "voltage",
+          "mul",
+          "current",
+          "resistance"
+        ]
+      ],
+      "inputs": {
+        "resistance": [
+          "2",
+          "3",
+          "4",
+          "1/2",
+          "5",
+          "2"
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "target": "cycle"
+    }
+  ],
+  "negative_metadata": [
+    {
+      "id": "dimension",
+      "root": "area",
+      "rules": [
+        [
+          "area",
+          "mul",
+          "voltage",
+          "current"
+        ]
+      ],
+      "reason": "dimension mismatch"
+    },
+    {
+      "id": "direction",
+      "root": "current",
+      "rules": [
+        [
+          "current",
+          "div",
+          "resistance",
+          "voltage"
+        ]
+      ],
+      "reason": "dimension mismatch"
+    }
+  ]
+}

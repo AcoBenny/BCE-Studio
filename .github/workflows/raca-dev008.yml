@@ -1,0 +1,36 @@
+name: RACA DEV008 Autonomous Structural Abstraction
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/raca-dev008.yml']
+permissions:
+  contents: read
+concurrency:
+  group: raca-dev008-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '5ee6ea82060b2650c543e0d8b6c7b4f165309b60' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Pinned DEV006 runtime and typed structural transfer
+        run: |
+          python -B BCE-RACA/qualify_abstraction_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
