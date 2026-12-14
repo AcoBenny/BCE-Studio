@@ -1,0 +1,65 @@
+{
+  "status": "PASS_PORTABLE_BOUNDARY_TESTS / PHYSICAL_HOLD",
+  "base": "222902a02fba39cc211f1aabec52ea82d82ece5e",
+  "source_manifest_blob": "83478c285234a055728d36708e2c4bf5a1357840",
+  "host": "Linux Python 3.13.5",
+  "source": {
+    "mb1_bootstrap.py": {
+      "blob": "d83706025f2fe2ca8ef271b0a2a0a6bbe632a250",
+      "sha256": "7b3e2983578bc437497261d5f11580c04d8dca4b6b573b7025b6ce7f624f5d63",
+      "bytes": 10698
+    },
+    "mb1_dashboard.py": {
+      "blob": "521dc7b9f8ee82f4e639836b5764f6d4b9cdbf5a",
+      "sha256": "aba9cda960c30d3e3101c37bc956100e80ceb5bba481add9f3070986043c0399",
+      "bytes": 22514
+    },
+    "mb1_worker.py": {
+      "blob": "fd92031d614d315d47a57c969305f075443a9b5b",
+      "sha256": "e601d959d2e972633a8302f61f7d272349ac4d115d9e183f5e9258aa59938213",
+      "bytes": 1129
+    },
+    "START_BCE.cmd": {
+      "blob": "a8a327c7fd13d913c376f8bc963b80a86b8e9e60",
+      "sha256": "835a50ff3d6c99d9a2bb2b9940d4a6f19caa733cabdf79a3b41e10e3b2b7a6cf",
+      "bytes": 1065
+    },
+    "test_mb1.py": {
+      "blob": "79b58e7cbe8c388f874ae86fb57c8a775a4adc07",
+      "sha256": "2ff2f43113ab87b2d10ce2ad4c71f5a2e37873171314d3f60bfa9386a2a58625",
+      "bytes": 8405
+    },
+    "README.txt": {
+      "blob": "f60ccbb3ffaac977d896f2cafbc547d2b05dddbf",
+      "sha256": "caa7e78fb6704beff1e4ae13cec351bed616a20637ac72997cf6844e8658aa8f",
+      "bytes": 3982
+    }
+  },
+  "test_results": {
+    "unittest": {
+      "passed": 16,
+      "failed": 0,
+      "scope": "staging fixture and actual loopback HTTP/child prompt protocol with synthetic product only"
+    },
+    "python_syntax": "PASS",
+    "javascript_syntax": "PASS",
+    "browser": "BLOCKED_BY_ADMINISTRATOR (Chromium navigation to localhost denied; NOT_QUALIFIED)"
+  },
+  "engine": {
+    "artifact_id": 16762955728,
+    "artifact_zip_sha256": "61aeee1a7f1d17f99f0e7efdfa8472898579b63a5624bb1b383a4a0ad9495575",
+    "archive_crc": "PASS",
+    "exe_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+    "exe_bytes": 2951680,
+    "pe_arch": "AMD64",
+    "native_calls_this_turn": 0
+  },
+  "full_source_staging": "NOT_RUN: source archive connector/web download unavailable",
+  "windows": "NOT_RUN",
+  "real_llm": "NOT_RUN",
+  "gpu_vram_ssd": "NOT_RUN",
+  "independent": "HOLD",
+  "ci_dispatches": 0,
+  "native_builds": 0,
+  "paid_operations": 0
+}
