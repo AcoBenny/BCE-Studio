@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-14",
+  "base": "e3294554ac3e79d839604069312f5c21029efcd8",
+  "status": "PASS_SOURCE_MAPPING",
+  "bridge_git_blob": "3c4001aea2fe07c4f0fed4850417f585a87789e0",
+  "engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "host": "Linux x86_64",
+  "source_sections": {
+    "dag_worker": {
+      "full": "99062802e020de97a39a4a6e005b37c8bbfedd0c",
+      "used": "7ec75e9c1ac2f10404b790bb648476a97e80a518",
+      "matched": true
+    },
+    "abstraction": {
+      "full": "46870f6d841db25270a43c36a6e7fc60d9237072",
+      "used": "2720017709c4f74f901f9f57f706226f13b34f40",
+      "matched": true
+    },
+    "structural_header": {
+      "full": "e36619ca1f9078d5954c9662a3f8647d6a585575",
+      "used": "c2dc54c300f073017fd6dab8c6a263fcf924d069",
+      "matched": true
+    }
+  },
+  "source_graph": {
+    "nodes": [
+      {
+        "args": [],
+        "op": "input",
+        "type": "U"
+      },
+      {
+        "args": [],
+        "op": "input",
+        "type": "R"
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "op": "div",
+        "type": "I"
+      },
+      {
+        "args": [
+          0,
+          2
+        ],
+        "op": "mul",
+        "type": "P"
+      },
+      {
+        "args": [],
+        "op": "input",
+        "type": "U"
+      },
+      {
+        "args": [
+          3,
+          4
+        ],
+        "op": "div",
+        "type": "I"
+      }
+    ],
+    "roles": {
+      "0": "voltage",
+      "1": "resistance",
+      "2": "current",
+      "3": "power",
+      "4": "voltage2",
+      "5": "current2"
+    },
+    "root": 5,
+    "rule_ids": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "actual": [
+    "I",
+    "div",
+    [
+      "P",
+      "mul",
+      [
+        "I",
+        "div",
+        [
+          "U",
+          "input",
+          0
+        ],
+        [
+          "R",
+          "input",
+          1
+        ]
+      ],
+      [
+        "U",
+        "input",
+        0
+      ]
+    ],
+    [
+      "U",
+      "input",
+      2
+    ]
+  ],
+  "role_swap_different": true,
+  "duplicate_role_refused": true,
+  "portable_positive": "8",
+  "portable_zero": "ZERO",
+  "syntax": "PASS py_compile",
+  "native_calls": 0,
+  "model_calls": 0,
+  "scope": "source graph extraction and bridge mapping only; no native execution, no historical induction replay",
+  "independent": "HOLD"
+}
