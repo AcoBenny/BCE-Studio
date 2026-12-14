@@ -1,0 +1,267 @@
+{
+  "format": "cog001-delivery-recovery-v1",
+  "date": "2026-12-14",
+  "source_commit": "8502a3784d25a7683bb70d040a15b0f9f7240394",
+  "run_id": 49304651998,
+  "job_id": 151705757180,
+  "attempt": 1,
+  "status": "PASS_DEMO",
+  "run_created": "2026-12-14T14:06:08Z",
+  "run_updated": "2026-12-14T14:07:43Z",
+  "build": {
+    "bytes": 2951680,
+    "engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+    "format": "cog001-build-v1",
+    "historical_r1_sha256": "d3c92c6406dd7fe2a13ed9fd8c187ea63e3651e42870859b5330473df44e125f",
+    "native_source_blobs": {
+      "executable.rs": "62bf8ae12df72d92a6db2b3c7ab788c1191084a8",
+      "lib.rs": "924f2b535b7b0084ac177b732667fc64e2a1cb7f",
+      "main.rs": "e6c1682291166f0c1ba92ffc1c373e7bc7fc2fa5",
+      "raca.rs": "891632991de6e295573cda8596f9dfb1f6ac3a56"
+    },
+    "port_blobs": {
+      "cognitive_frames.py": "f4238cf7906686ed938fa147f41e2f2f8d7774fb",
+      "cognitive_port.py": "960922f927988e42ee8224f2335d162167a3136a"
+    },
+    "run_id": "49304651998",
+    "source_commit": "8502a3784d25a7683bb70d040a15b0f9f7240394",
+    "status": "BUILT_NOT_YET_DEMONSTRATED",
+    "toolchain": "1.100.1-x86_64-pc-windows-msvc"
+  },
+  "demo": {
+    "elapsed_ms": 10391,
+    "engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+    "first_cost": {
+      "allocated_work_cap": 20000,
+      "charged_work": 73,
+      "compile_work": 19,
+      "elapsed_ms": 31,
+      "evidence_bytes": 3746,
+      "logical_goals": 3,
+      "model_calls": 0,
+      "model_tokens": null,
+      "native_calls": 1,
+      "native_session_ms": 16.000000000019554,
+      "packet_bytes": 606,
+      "unique_goals": 2
+    },
+    "first_results": [
+      {
+        "evidence_ref": "ca78b6c7e62400a80e5f39b1f9b6b613d9c50b3263f85f2a3093376dab1c926c",
+        "goal": [
+          "power",
+          "pump",
+          "?v"
+        ],
+        "matches": [
+          [
+            "power",
+            "pump",
+            "48"
+          ]
+        ],
+        "status": "OK",
+        "verified": true
+      },
+      {
+        "evidence_ref": "78003a946c05cd0228222375bb9bc5b5e7866c3c458472ee52904f5b4ac7e7d6",
+        "goal": [
+          "power",
+          "fan",
+          "?v"
+        ],
+        "matches": [
+          [
+            "power",
+            "fan",
+            "27"
+          ]
+        ],
+        "status": "OK",
+        "verified": true
+      }
+    ],
+    "independent": "HOLD",
+    "recertified": true,
+    "reuse_cost": {
+      "allocated_work_cap": 20000,
+      "charged_work": 45,
+      "compile_work": 18,
+      "elapsed_ms": 31,
+      "evidence_bytes": 1900,
+      "logical_goals": 1,
+      "model_calls": 0,
+      "model_tokens": null,
+      "native_calls": 1,
+      "native_session_ms": 15.000000000043201,
+      "packet_bytes": 431,
+      "unique_goals": 1
+    },
+    "reuse_results": [
+      {
+        "evidence_ref": "2e683b61828e4c10073528bf9f1080f5c346d2a8c78e18a6919b4ef5d70631aa",
+        "goal": [
+          "power",
+          "heater",
+          "?v"
+        ],
+        "matches": [
+          [
+            "power",
+            "heater",
+            "45"
+          ]
+        ],
+        "status": "OK",
+        "verified": true
+      }
+    ],
+    "same_revision": true,
+    "scope": "source-derived plan, same revision, new entity; not autonomous induction",
+    "slots": [
+      0,
+      0,
+      1
+    ],
+    "source_commit": "8502a3784d25a7683bb70d040a15b0f9f7240394",
+    "status": "PASS_DEMO",
+    "symbol_id": "ad05706aa99c0ada568900369bb8925255e784c95cbdedda879d948105d99cf6"
+  },
+  "step_receipts": [
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "restore-frozen",
+        "returncode": 0,
+        "seconds": 3.14
+      }
+    },
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "r2-generate",
+        "returncode": 0,
+        "seconds": 0.11
+      }
+    },
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "toolchain",
+        "returncode": 0,
+        "seconds": 2.391
+      }
+    },
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "rust-version",
+        "returncode": 0,
+        "seconds": 0.047
+      }
+    },
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "locked-fetch",
+        "returncode": 0,
+        "seconds": 4.203
+      }
+    },
+    {
+      "kind": "RACA_EXEC_PINS",
+      "data": {
+        "executable.rs": "62bf8ae12df72d92a6db2b3c7ab788c1191084a8",
+        "lib.rs": "924f2b535b7b0084ac177b732667fc64e2a1cb7f",
+        "main.rs": "e6c1682291166f0c1ba92ffc1c373e7bc7fc2fa5",
+        "raca.rs": "891632991de6e295573cda8596f9dfb1f6ac3a56"
+      }
+    },
+    {
+      "kind": "RACA_STEP_END",
+      "data": {
+        "name": "candidate-build",
+        "returncode": 0,
+        "seconds": 45.547
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16762955728,
+      "name": "COG-001-RACA-Windows-x64",
+      "bytes": 1485860,
+      "sha256": "sha256:61aeee1a7f1d17f99f0e7efdfa8472898579b63a5624bb1b383a4a0ad9495575",
+      "expires_at": "2026-12-21T14:07:27Z"
+    },
+    {
+      "id": 16760561406,
+      "name": "COG-001-functional-receipt",
+      "bytes": 4369,
+      "sha256": "sha256:afd06d6965566eb7d887b2af3e53374769980927f796b0b89be6b94375965b58",
+      "expires_at": "2026-12-21T14:07:39Z"
+    }
+  ],
+  "download_verification": {
+    "host": "sandbox Linux, actual downloaded ZIP bytes; not Windows reexecution",
+    "zip_sha256": {
+      "engine": "61aeee1a7f1d17f99f0e7efdfa8472898579b63a5624bb1b383a4a0ad9495575",
+      "receipt": "afd06d6965566eb7d887b2af3e53374769980927f796b0b89be6b94375965b58"
+    },
+    "crc": "PASS both",
+    "exe_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+    "exe_bytes": 2951680,
+    "pe_machine": "0x8664 AMD64",
+    "pe_imports": [
+      "KERNEL32.dll",
+      "ntdll.dll",
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "VCRUNTIME140.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll"
+    ],
+    "build_receipt_sha256": "7a4d2c398853030b13973dc8c852c77f457ce0782402e238a31095136bf9787e",
+    "demo_result_sha256": "654fcf43b53b6ab8c229f80bb05fe87365a488a31ce7cbfcba80efc1b4de7508",
+    "summary_sha256": "8b9e986b1470daebafa389780f7552837d4a36adc146e70918aa65526e311a4b",
+    "persisted_plan_sha256": "ad05706aa99c0ada568900369bb8925255e784c95cbdedda879d948105d99cf6",
+    "persisted_plan_bytes": 1227,
+    "descriptor_symbol_sha256": "442bd48462bea294ce4b4c4249a9e99dcf8d45fd4e5cebf0b3d6288f858a5f82",
+    "revision": "7d3c6a4b4bc5aa328e2e438e3ffcef52a5da307e5864c41ccca7b79461f93234",
+    "proof_record_digest_checks": 3,
+    "proof_digest_checks": 3,
+    "proof_rule_dependency_checks": 3,
+    "proof_nodes_each": 4,
+    "packet_evidence_size_checks": 2,
+    "work_accounting_checks": 2,
+    "scope": "Artifact reconciliation, not independent proof replay; original native receipt verifier provided exact semantic verification."
+  },
+  "cost": {
+    "native_charged_work": 118,
+    "compile_work": 37,
+    "grouped_native_query_sessions": 2,
+    "logical_goals": 4,
+    "unique_goals_across_sessions": 3,
+    "model_calls": 0,
+    "model_tokens": null,
+    "compute_billing": "public standard expected included, invoice not observed",
+    "new_recovery_ci": 0
+  },
+  "limitations": [
+    "Source-derived plan on same immutable revision, new entity; not autonomous induction or new structural transfer.",
+    "Lab closed/reopened within Python process; not a new Python process.",
+    "Plan recertification costs 18 native work; no demonstrated speedup or token savings without baseline.",
+    "Native CPU only; peak RAM/VRAM unavailable. 256 MiB native process limit not measured usage.",
+    "PE imports VCRUNTIME140.dll/UCRT; not a standalone UI or dependency-free delivery. Physical laptop startup not verified.",
+    "Independent acceptance HOLD."
+  ],
+  "protectedHeads": {
+    "main": "ed771ef68af63988c58a8f45103aea4f5c361e4c",
+    "research/bce-cognitive-lab": "afe13a8a14288dfbc5336fdbbbb732a80ff2e4d6"
+  }
+}
