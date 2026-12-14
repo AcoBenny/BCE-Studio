@@ -65,7 +65,9 @@ class Goal:
                         for a,b,r in zip(va,vb,obs):
                             self.charge('index_operation')
                             if W.rendered(W.operate(t,op,a,b))!=r['y']:match=False;break
-                        if match:pairs.append((aa,bb))
+                        if match:
+                            if len(pairs)>=W.CAPS['candidates']:raise OverflowError('compatible index pair cap')
+                            pairs.append((aa,bb))
                         else:self.skipped_products+=len(aa)*len(bb)
             else:pairs=[(left,right)]
             for aa,bb in pairs:

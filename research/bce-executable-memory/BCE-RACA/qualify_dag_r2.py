@@ -70,10 +70,11 @@ def worker_call(path,task,schema,arm,prior,macros,cap):
     except queue.Empty:
         result={'status':'BUDGET_HOLD_process','candidate':None,'survivors':[],'authority':False,
                 'counts':None,'labels':2+len(selected),'selected':selected,'observations':task['initial']+selected,
-                'complete_minimal_stratum':False,'guided':False,'peak_rss_bytes':None,'peak_python_bytes':None,'work_cap':cap}
+                'complete_minimal_stratum':False,'guided':False,'macro_used':[],'peak_rss_bytes':None,'peak_python_bytes':None,'work_cap':cap}
     finally:
         if proc.poll() is None:proc.kill();proc.wait()
     need(result['authority'] is False and result['labels']<=4 and result['work_cap']==cap,'authority/labels/work')
+    need(bool(result['macro_used'])==result['guided'] and set(result['macro_used'])<={W.digest(m) for m in req['macros']},'actual macro lineage')
     need(result['observations']==task['initial']+selected,'observation provenance')
     if result['counts'] is not None:need(result['counts'].get('work',0)<=cap,'work cap')
     for raw in result['survivors']:
@@ -107,7 +108,7 @@ def load_state(path,expected,binding):
     need(set(s['training'])==set(TRACKS) and set(s['libraries'])==set(LIBS),'track schema')
     for track in TRACKS:
         for row in s['training'][track]:
-            need(row['track']==track and row['split']=='train' and row['authority'] is False,'track provenance')
+            need(row['track']==track and row['split']=='train' and row['authority'] is False and row['origin']==('strict-autonomous-match' if track=='auto' else 'native-source-evaluator') and row['proofs'],'track provenance')
     libraries,_=fit_tracks(s['training'])
     need(W.key(libraries)==W.key(s['libraries']),'state reconstruction')
     return s
@@ -146,7 +147,14 @@ def controls():
     need(lazy=={e for e in plain if all(W.rendered(W.evaluate(e,r['x']))==r['y'] for r in obs)},'lossless root filter')
     obs.append({'x':['8','2'],'y':'4'})
     need(set(g.root('I',1,obs,True))=={e for e in plain if all(W.rendered(W.evaluate(e,r['x']))==r['y'] for r in obs)},'refined root filter')
-    return ['positive-denominator-cancellation','signed-zero-refusal','domain-box-refusal','intermediate-guard-refusal','goal-vs-exhaustive-small-grammar','lazy-root-match','lazy-refinement']
+    # A same-value observation class must split when a new label distinguishes its members.
+    a=('U','input',0);b=('U','input',1)
+    gg=G.Goal(['U','U'],charge,lambda es:None,W.evaluate)
+    oo=[{'x':['2','2'],'y':'2'}];bucket=gg.terms('U',0)
+    need(len(gg.partition(('U',0),bucket,oo))==1,'lazy split initial')
+    oo.append({'x':['2','3'],'y':'2'})
+    need(len(gg.partition(('U',0),bucket,oo))==2,'lazy split refined')
+    return ['positive-denominator-cancellation','signed-zero-refusal','domain-box-refusal','intermediate-guard-refusal','goal-vs-exhaustive-small-grammar','lazy-root-match','lazy-refinement','lazy-distinguishing-split']
 def witnessed(n):
     if not n['plan']['compiled']:return None
     ids=set(n['graph']['rule_ids'])
@@ -262,6 +270,7 @@ def run(exe,sha,work,emit):
                       'peak_rss_bytes':max((r.get('peak_rss_bytes') or 0 for r in rr),default=0),'missing_rss':sum(r.get('peak_rss_bytes') is None for r in rr),
                       'peak_python_bytes':max((r.get('peak_python_bytes') or 0 for r in rr),default=0),
                       'macro_expansions':sum((r['counts'] or {}).get('macro_expansion',0) for r in rr),
+                      'macro_used_tasks':sum(bool(r['macro_used']) for r in rr),'semantic_macro_used_tasks':sum(bool(r['macro_used']) and r['semantic_match'] for r in normal),
                       'index_skipped_products':sum((r.get('index') or {}).get('skipped_root_products',0) for r in rr),
                       'holds':sum(r['status'].startswith('BUDGET_HOLD') for r in rr)}
     train=[r for r in records if r['split']=='train']

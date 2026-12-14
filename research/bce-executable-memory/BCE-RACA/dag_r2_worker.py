@@ -44,7 +44,7 @@ def learn(req):
         charge('evaluation')
         r=W.parse(x[e[2]],e[0]) if e[1]=='input' else W.operate(e[0],e[1],val(e[2],x),val(e[3],x))
         cache[k]=r;return r
-    goal=None
+    goal=None;macro_lineage=defaultdict(set)
     lazy=arm not in ('no_index','goal_plain')
     def add_terms(terms):
         # Macro expansion can introduce internal nodes not present in the
@@ -133,7 +133,7 @@ def learn(req):
                 charge('macro_expansion')
                 if len(W.nodes(e))>4 or W.unfolded(e)>8:continue
                 W.validate(e,types)
-                proposals.add(e)
+                proposals.add(e);macro_lineage[e].add(W.digest(raw))
                 if len(proposals)>512:raise Budget('macro_candidates')
         direct=set(proposals)
         for e in sorted(direct):
@@ -143,7 +143,8 @@ def learn(req):
                         charge('macro_wrap')
                         if out not in W.legal_outputs(left[0],right[0],o):continue
                         x=W.node(out,o,left,right)
-                        if len(W.nodes(x))<=4 and W.unfolded(x)<=8:proposals.add(x)
+                        if len(W.nodes(x))<=4 and W.unfolded(x)<=8:
+                            proposals.add(x);macro_lineage[x].update(macro_lineage[e])
                         if len(proposals)>512:raise Budget('macro_candidates')
         add_terms(sorted(proposals));C['macro_unique']=len(proposals)
         return sorted(e for e in proposals if e[0]==out)
@@ -164,9 +165,11 @@ def learn(req):
     except (Budget,OverflowError) as exc:
         status='BUDGET_HOLD_'+str(exc);candidate=None;survivors=[];complete=False;guided=False
     index_receipt=goal.receipt(obs) if goal is not None else None
+    used=sorted(macro_lineage[candidate]) if guided and candidate is not None else []
+    if guided:W.need(bool(used),'macro guided without lineage')
     _,heap=tracemalloc.get_traced_memory();tracemalloc.stop()
     return {'status':status,'candidate':candidate,'survivors':survivors,'complete_minimal_stratum':complete,
-            'guided':guided,'authority':False,'counts':dict(C),'labels':len(obs),'observations':obs,'selected':selected,
+            'guided':guided,'macro_used':used,'authority':False,'counts':dict(C),'labels':len(obs),'observations':obs,'selected':selected,
             'rounds':rounds,'first_consistent_work':first,'index':index_receipt,'unique_terms':len(universe),
             'peak_rss_bytes':peak_rss(),'peak_python_bytes':heap,'wall_ms':(time.perf_counter()-start)*1000,
             'cpu_ms':(time.process_time()-cpu)*1000,'work_cap':cap}
