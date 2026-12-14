@@ -258,3 +258,7 @@ HOTFIX_CANDIDATE / 53 portable tests PASS / native NOT_RUN. Parent 70c6d9052770c
 
 ## BCE Report Center Hotfix | 2026-12-15
 REPORT_UX_HOTFIX_CANDIDATE / 60 portable Python tests + JS fixture PASS / Windows UX NOT_RUN. Parent 3ef155b723f8f5f638383a9e70ea9890b986fa22. Owner actual admission shows native_launch=true, loading exit code 1, no READY; prior Job gate passed; loader cause unknown. Separate metadata-cpu ValueError HOLD. New visible open-folder/copy-path/copy-JSON/copy-log actions for reports, previous-session recovery without reactivation and stable text selection/clipboard fallback. Runtime, native engine and resource gates unchanged. Raw owner files not published. See REPORTS_RESULTS.md, REPORTS/REPORTS_README.txt and REPORTS/REPORTS-evidence.json. Next retrieve previous llama-local.log, no blind retry, no CI/cost/rebuild/inference/promotion.
+
+
+## BCE Startup Diagnostic Hotfix | 2026-12-15
+CAPTURE_CANDIDATE / 65 Python tests + 2 JS fixtures PASS / Windows capture & actual download NOT_RUN. Parent 56595582798b164a1145a80e5f6991097600b652. Owner reports no clipboard content; not proof log absent. New standard-stream capture with explicit Win32 handle allowlist, same suspended Job launch/limits, bounded diagnostic JSON download independent of clipboard, explicit missing/empty log states. See CAPTURE_RESULTS.md and CAPTURE/CAPTURE-evidence.json. Prior native exit 1 reason and Lab metadata error still HOLD. No CI/cost/build/inference/promotion. Next one diagnostic retrieval, one owner activation only if prior logs unavailable.

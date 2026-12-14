@@ -1,0 +1,64 @@
+{
+  "base": "56595582798b164a1145a80e5f6991097600b652",
+  "status": "CAPTURE_CANDIDATE_NATIVE_NOT_RUN",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "source": {
+    "startup_capture.py": {
+      "sha256": "b44cccbe9ee53483fa58ed49a7b707ab8a536294a48f4147471b53b22a9f77fd",
+      "blob": "63c572ddc9b62f9d72ea09509f348b2e6abbd4dc",
+      "bytes": 3380
+    },
+    "gguf_manager.py": {
+      "sha256": "2d4b5936fbf81e6553ad57af6ddff6221e2daaf29300c0a16b2c83170b58ba47",
+      "blob": "4f7bd0d2082dae7ba96c66f92445878ac467e374",
+      "bytes": 27890
+    },
+    "report_tools.py": {
+      "sha256": "9d31013e0084ebadb29284d4a1b334223fef2fd0519792d1dfdecb7b63ec4c70",
+      "blob": "90386394e5d83f4147af4c2ad44a1c2370bd0d2c",
+      "bytes": 5903
+    },
+    "gguf.html": {
+      "sha256": "6ae44cd74847584381d69de28750e889e2e6bcf2a269f6fef1644dca4a44ee8f",
+      "blob": "aec3928289dbb1b4a40934d0180d5936688fadc3",
+      "bytes": 9478
+    },
+    "reports.js": {
+      "sha256": "89157aae2df2c231d3fe4a46bcc6d91384043f079b52ec4f8a7fa0b9a59789d6",
+      "blob": "4398678dc10cb95e5b3e77cd313b6312c3b78d0f",
+      "bytes": 2760
+    },
+    "test_startup_capture.py": {
+      "sha256": "4e09b2b3ff54981960099a0b1ad48c73ebe30a7b98c91d5c8f2daa90bbdc0533",
+      "blob": "ff4c7484df778ebf441f58b48a067b51bfb1e7b5",
+      "bytes": 2674
+    },
+    "test_capture_ui.js": {
+      "sha256": "5d58f27b4ae5be7cf8721e57be55263247893c30b0c82681b257462b97fa6b5f",
+      "blob": "ed2972e794a23007a5b8362ae08af49c9a867dfc",
+      "bytes": 949
+    },
+    "CAPTURE-tests.log": {
+      "sha256": "828db427c70692836b3d364104b8c76b856b7f003c0cb426ddf59e4767d1fef5",
+      "blob": "3ff6bff5ccde62f9d639a884b9fac95eab9f6a33",
+      "bytes": 6143
+    },
+    "CAPTURE_README.txt": {
+      "sha256": "84b9be29cc4378516502b646e69b057e10e49b22a51d91281d3fd155d791717f",
+      "blob": "fa146e609b588f55c7178eb1da404b9c5d2bd66d",
+      "bytes": 1447
+    }
+  },
+  "tests": {
+    "new_python_pass": 5,
+    "regression_python_pass": 60,
+    "total_python_pass": 65,
+    "js_fixture_scripts_pass": 2
+  },
+  "native_windows_capture": "NOT_RUN",
+  "browser_download": "NOT_RUN",
+  "llama_exit1_cause": "UNKNOWN",
+  "ci": 0,
+  "builds": 0,
+  "inference": 0
+}
