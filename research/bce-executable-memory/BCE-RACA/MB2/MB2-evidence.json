@@ -1,0 +1,41 @@
+{
+  "status": "PHYSICAL_PREPARATION_ONLY",
+  "parent": "c2001a310e371d8bad936ff2447cc90d0dcfe2ac",
+  "host": "Linux Python 3.13.5",
+  "mb1_zip_sha256": "2ddea8c3e793678a56a8d1f0117ff9c6933a4984f537a7075e6779e1761d7aaf",
+  "mb1_crc": "PASS",
+  "mb1_members_sha256_verified": 11,
+  "new_source": {
+    "mb2_qualify.py": {
+      "sha256": "8c468022628a0432319aa8442f058cf37f5dac482fc98cd9d3a3b02b47621757",
+      "blob": "69afa712e08886d9eb33de510ecde02cf69099d1"
+    },
+    "START_QUALIFICATION.cmd": {
+      "sha256": "4c0075473e1c72682ac0d022b870cff74b11b6b326a4cdde7eedeac3140177c6",
+      "blob": "53b91e7d32e217b34cd3b4a9dea00a59c192219f"
+    },
+    "test_mb2.py": {
+      "sha256": "df51ca6fd0bb2acd1da1d0ea967b0ca1b7c310d49b7e17f7265fd3a8ae5b094e",
+      "blob": "0abc30995f11f4f411bc42cbe06e3d301887060a"
+    },
+    "MB2_README.txt": {
+      "sha256": "f22ad760aca22d67ec8934d6b53c61b66873f2178a09920160e4daaadeae070e",
+      "blob": "23d50e96df434fd546111e7e763d1ee01039aab9"
+    }
+  },
+  "checks": {
+    "new_boundary_fixtures_passed": 9,
+    "failed": 0,
+    "python_syntax": "PASS",
+    "non_windows_gate": "HOLD exit 2",
+    "scope": "single operation and report collector fixtures; stub renderer, no native proof or real model"
+  },
+  "windows": "NOT_RUN",
+  "native": "NOT_RUN",
+  "model": "NOT_RUN",
+  "gpu_vram_ssd": "NOT_RUN",
+  "independent": "HOLD",
+  "ci": 0,
+  "rebuilds": 0,
+  "paid_operations": 0
+}
