@@ -1,0 +1,2879 @@
+[
+  {
+    "arm": "anti",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 17.0695,
+        "work": 368
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 179,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.6117,
+        "work": 731
+      }
+    ],
+    "id": "geo_volume",
+    "local": null,
+    "persist_ms": 0.874,
+    "prediction": {
+      "checks": 7,
+      "reason": "no template",
+      "transfer": false
+    },
+    "record_bytes": 8845,
+    "restart": true,
+    "restart_ms": 353.8423,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 376.9726,
+    "work": 1099
+  },
+  {
+    "arm": "composed_anti",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 17.1711,
+        "work": 92
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 32,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 14,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.403,
+        "work": 139
+      }
+    ],
+    "id": "geo_volume",
+    "local": {
+      "authority": false,
+      "binding": {
+        "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+        "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+        "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+        "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "policy": "raca-executable-v1",
+        "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+        "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+        "verifier": "bcl-mb3-verifier-v1"
+      },
+      "descriptor": {
+        "format": "raca-plan-v1",
+        "root": "volume",
+        "steps": [
+          {
+            "predicate": "length",
+            "rule": null
+          },
+          {
+            "predicate": "width",
+            "rule": null
+          },
+          {
+            "predicate": "area",
+            "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+          },
+          {
+            "predicate": "height",
+            "rule": null
+          },
+          {
+            "predicate": "volume",
+            "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+          }
+        ]
+      },
+      "fold_id": null,
+      "format": "raca-derived-v1",
+      "kind": "executable-plan",
+      "symbol": "41f947a55e90716961da994c12e3290705acfa729140137289e5d3d9e3c11e15"
+    },
+    "persist_ms": 1.1354,
+    "prediction": {
+      "checks": 19,
+      "reason": "composed template",
+      "templates": [
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80",
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80"
+      ],
+      "transfer": true
+    },
+    "record_bytes": 18492,
+    "restart": true,
+    "restart_ms": 347.1368,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 371.2,
+    "work": 231
+  },
+  {
+    "arm": "raca",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 17.5332,
+        "work": 92
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 32,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 14,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.8349,
+        "work": 139
+      }
+    ],
+    "id": "geo_volume",
+    "local": {
+      "authority": false,
+      "binding": {
+        "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+        "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+        "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+        "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "policy": "raca-executable-v1",
+        "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+        "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+        "verifier": "bcl-mb3-verifier-v1"
+      },
+      "descriptor": {
+        "format": "raca-plan-v1",
+        "root": "volume",
+        "steps": [
+          {
+            "predicate": "length",
+            "rule": null
+          },
+          {
+            "predicate": "width",
+            "rule": null
+          },
+          {
+            "predicate": "area",
+            "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+          },
+          {
+            "predicate": "height",
+            "rule": null
+          },
+          {
+            "predicate": "volume",
+            "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+          }
+        ]
+      },
+      "fold_id": null,
+      "format": "raca-derived-v1",
+      "kind": "executable-plan",
+      "symbol": "41f947a55e90716961da994c12e3290705acfa729140137289e5d3d9e3c11e15"
+    },
+    "persist_ms": 0.5147,
+    "prediction": {
+      "checks": 19,
+      "reason": "composed template",
+      "templates": [
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80",
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80"
+      ],
+      "transfer": true
+    },
+    "record_bytes": 18492,
+    "restart": true,
+    "restart_ms": 347.28,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 371.1198,
+    "work": 231
+  },
+  {
+    "arm": "no_refine",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 16.8417,
+        "work": 92
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 32,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 14,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 25.8711,
+        "work": 139
+      }
+    ],
+    "id": "geo_volume",
+    "local": {
+      "authority": false,
+      "binding": {
+        "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+        "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+        "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+        "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "policy": "raca-executable-v1",
+        "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+        "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+        "verifier": "bcl-mb3-verifier-v1"
+      },
+      "descriptor": {
+        "format": "raca-plan-v1",
+        "root": "volume",
+        "steps": [
+          {
+            "predicate": "length",
+            "rule": null
+          },
+          {
+            "predicate": "width",
+            "rule": null
+          },
+          {
+            "predicate": "area",
+            "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+          },
+          {
+            "predicate": "height",
+            "rule": null
+          },
+          {
+            "predicate": "volume",
+            "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+          }
+        ]
+      },
+      "fold_id": null,
+      "format": "raca-derived-v1",
+      "kind": "executable-plan",
+      "symbol": "41f947a55e90716961da994c12e3290705acfa729140137289e5d3d9e3c11e15"
+    },
+    "persist_ms": 0.4993,
+    "prediction": {
+      "checks": 19,
+      "reason": "composed template",
+      "templates": [
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80",
+        "548a6907720b3add0be3eba76fe235a2c8eac4ac6528162c6af2e1f9cb0ceb80"
+      ],
+      "transfer": true
+    },
+    "record_bytes": 18492,
+    "restart": true,
+    "restart_ms": 373.0347,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 395.9481,
+    "work": 231
+  },
+  {
+    "arm": "no_transfer",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 20.0535,
+        "work": 368
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 179,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.7963,
+        "work": 731
+      }
+    ],
+    "id": "geo_volume",
+    "local": null,
+    "persist_ms": 1.1321,
+    "prediction": {
+      "checks": 5,
+      "reason": "no template",
+      "transfer": false
+    },
+    "record_bytes": 8574,
+    "restart": true,
+    "restart_ms": 353.2744,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 380.928,
+    "work": 1099
+  },
+  {
+    "arm": "direct",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 17.4533,
+        "work": 368
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 179,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.2241,
+        "work": 731
+      }
+    ],
+    "id": "geo_volume",
+    "local": null,
+    "persist_ms": 0.6035,
+    "prediction": {
+      "checks": 0,
+      "reason": "native baseline",
+      "transfer": null
+    },
+    "record_bytes": 924,
+    "restart": true,
+    "restart_ms": 350.2595,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 373.9451,
+    "work": 1099
+  },
+  {
+    "arm": "indexed",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 52,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 52,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 16.6546,
+        "work": 134
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 32,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 52,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 52,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 52,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 28,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.0662,
+        "work": 216
+      }
+    ],
+    "id": "geo_volume",
+    "local": null,
+    "persist_ms": 0.1962,
+    "prediction": {
+      "checks": 0,
+      "reason": "native baseline",
+      "transfer": null
+    },
+    "record_bytes": 924,
+    "restart": true,
+    "restart_ms": 344.2067,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 366.6853,
+    "work": 350
+  },
+  {
+    "arm": "ondemand",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 16.7994,
+        "work": 92
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 32,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "volume",
+          "steps": [
+            {
+              "predicate": "length",
+              "rule": null
+            },
+            {
+              "predicate": "width",
+              "rule": null
+            },
+            {
+              "predicate": "area",
+              "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+            },
+            {
+              "predicate": "height",
+              "rule": null
+            },
+            {
+              "predicate": "volume",
+              "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 31,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 14,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.4617,
+        "work": 139
+      }
+    ],
+    "id": "geo_volume",
+    "local": {
+      "authority": false,
+      "binding": {
+        "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+        "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+        "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+        "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "policy": "raca-executable-v1",
+        "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+        "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+        "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+        "verifier": "bcl-mb3-verifier-v1"
+      },
+      "descriptor": {
+        "format": "raca-plan-v1",
+        "root": "volume",
+        "steps": [
+          {
+            "predicate": "length",
+            "rule": null
+          },
+          {
+            "predicate": "width",
+            "rule": null
+          },
+          {
+            "predicate": "area",
+            "rule": "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08"
+          },
+          {
+            "predicate": "height",
+            "rule": null
+          },
+          {
+            "predicate": "volume",
+            "rule": "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+          }
+        ]
+      },
+      "fold_id": null,
+      "format": "raca-derived-v1",
+      "kind": "executable-plan",
+      "symbol": "41f947a55e90716961da994c12e3290705acfa729140137289e5d3d9e3c11e15"
+    },
+    "persist_ms": 0.8546,
+    "prediction": {
+      "checks": 0,
+      "reason": "native baseline",
+      "transfer": null
+    },
+    "record_bytes": 2175,
+    "restart": true,
+    "restart_ms": 347.4866,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 370.7112,
+    "work": 231
+  },
+  {
+    "arm": "canonical",
+    "graph": {
+      "nodes": [
+        {
+          "args": [],
+          "op": "input",
+          "type": "L"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "W"
+        },
+        {
+          "args": [
+            0,
+            1
+          ],
+          "op": "mul",
+          "type": "AREA"
+        },
+        {
+          "args": [],
+          "op": "input",
+          "type": "H"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "op": "mul",
+          "type": "VOL"
+        }
+      ],
+      "roles": {
+        "0": "length",
+        "1": "width",
+        "2": "area",
+        "3": "height",
+        "4": "volume"
+      },
+      "root": 4,
+      "rule_ids": [
+        "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+        "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625"
+      ]
+    },
+    "graph_rejection": null,
+    "groups": [
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_0",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "10fc4c977e98e66f675adb28e265808433c0bf1dce1fc9e662f2e01c0f73fc5b",
+              "6a7cb98e3dd89d4576b12b77d0e76482d058646c59cd6e3d9d7e66b3e432a2b7",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9d0b823daa3dfec88a6aef670256e5958322979a2583ee793b0560b09dd64a7f"
+            ],
+            "proof_sha256": "c1348925f89af82633dd023442170ee1a7bff30e877d2489c8f40b9bf46b093b",
+            "proof_sources_sha256": "28adbcb6578cdedd3c71256e8fc9beba45ea7611ace03cc671e1f98549106290",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_1",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_1",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "15b64f2274530c6cab5af7d1ce53933aee5cf0957c43cab6f2e43dbd232f858f",
+              "6b8280de8fad5881020083b0c813935d3755ccab9a782794cd9b3088592aa5cf",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "e7c343df065fc0145038f6d596123dbeef72bde11da747c72ad58ecbe9b6f075"
+            ],
+            "proof_sha256": "bcd60a8e3c45f4a178ffeaf895080ac3655c4faa637d49fedb032375d30aa340",
+            "proof_sources_sha256": "19ba896057541dc59cc69bec00d9f1ed26c91b9e3004ecb4f2d02c11f4bd8b48",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 17.2545,
+        "work": 368
+      },
+      {
+        "binding": {
+          "cells_sha256": "f08fb7dad5dd60d87d55ddf5e86ec439b625fc75e110b7465b252a96f99e3862",
+          "db_sha256": "e4e327cc857de145f0c5c7326417990a0c7b265d62ce6cbc5850949f5b98092b",
+          "engine_sha256": "664f1ba730683d11f1e771b99a78b421fabc339d8e6a23b89789a1f4341415bd",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "policy": "raca-executable-v1",
+          "revision": "e51ce8e103cbf56696f6a2b8d2c843c699314f5ad6da057ca209550dd4e62553",
+          "schema_sha256": "b829c542a084b308d9c5ac54b37988e588b9bd9dd3f332f5b868a97483745d54",
+          "sources_sha256": "ca60905da0800bc75df05cb66abf258699c33fa1851559af754ceccb014dcb55",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_2",
+                "24"
+              ]
+            ],
+            "proof_cells": [
+              "084a421a9540365d564a9a8a60630658a4e6bac907a56dc1d7f1833f3209a7a6",
+              "10ee266dfea2a9459b322d53898c1302db4300373407565d42256ef608fa275d",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "f20c3eb5dda005f5e27d8cfbc012ca48e6bd72a47f9362182813fd8fd3c60bff"
+            ],
+            "proof_sha256": "f0c79a05a3be366ec7aea0d88e7f2dc03de10c006da4e4da6f996a2940300818",
+            "proof_sources_sha256": "862808ddbf83c032ce26da27edb823bffaea405cbac8627140f61e409f34a533",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_3",
+                "5/2"
+              ]
+            ],
+            "proof_cells": [
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "9dea2835b5a2041827bb48ebdbb2d8ebafd222b652ba6dbe624081bc2bf54424",
+              "a364b221b7726626bf22820a10a1e9a81d464896a5f05f16642483672e3eeaf9",
+              "b49967c38901116b9bb7aa11af77d3588e2d3e2df33264bd39de2d6123a998cf"
+            ],
+            "proof_sha256": "058e5b020a161d611b312626cdd5c8eb7cb5afdbd4bb624bf44339738603d89c",
+            "proof_sources_sha256": "80379851d9a70532f594a4955cfcbc1776f5015a5776bf57780980c96592fad1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 184,
+            "goal": [
+              "volume",
+              "d8_geo_volume_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "volume",
+                "d8_geo_volume_4",
+                "7"
+              ]
+            ],
+            "proof_cells": [
+              "0e9624c09eaa344238126990a27ad457fe839e631cbbc066ab081d053502be5c",
+              "28dab7304a51ebde0524e2e9f9515ccbc1fa3fb16f437d884c9ad490fae17327",
+              "78b000ef056d30377b31bffc932a3998278b68049fb694571dfd6b2cccce8d08",
+              "790b4fbb726f8fadd8a2dc1c2f8a6f999776e122e6a61f001b0c1a2405df6625",
+              "b624441ac50c69447fb8905a90f80cebcb4d34c0423405aca46754ccedaf4a1f"
+            ],
+            "proof_sha256": "afe4ae1c419d0e52531962e39cdcf82e8360b25c1e6b474b6ff81366d22c2cd8",
+            "proof_sources_sha256": "411a288d3506654de78a7efe1bf18797c0fdbf4f48e395fd7197e7a666079930",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 179,
+            "goal": [
+              "volume",
+              "d8_geo_volume_5",
+              "?v"
+            ],
+            "matches": [],
+            "proof_cells": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.3102,
+        "work": 731
+      }
+    ],
+    "id": "geo_volume",
+    "local": null,
+    "persist_ms": 0.3726,
+    "prediction": {
+      "checks": 5,
+      "reason": "no template",
+      "transfer": false
+    },
+    "record_bytes": 8574,
+    "restart": true,
+    "restart_ms": 352.0605,
+    "target": "cross-domain-new-topology",
+    "wall_ms": 375.1778,
+    "work": 1099
+  }
+]
