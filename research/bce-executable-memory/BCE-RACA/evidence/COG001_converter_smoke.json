@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "host": "sandbox Python 3.13.5",
+  "scope": "actual standalone converter Python with injected parser; no native, model or hardware",
+  "source_expected_git_blob": {
+    "frames": "f4238cf7906686ed938fa147f41e2f2f8d7774fb",
+    "port": "960922f927988e42ee8224f2335d162167a3136a"
+  },
+  "observed": {
+    "logical_goals": 3,
+    "unique_goals": 2,
+    "slots": [
+      0,
+      0,
+      1
+    ],
+    "unmapped": "NEEDS_INTERPRETATION",
+    "model_proposal": "NEEDS_APPROVAL then READY after exact approval",
+    "duplicate_key": "refused",
+    "syntax": "both ast.parse PASS"
+  },
+  "native": "NOT_RUN",
+  "independent": "HOLD"
+}

@@ -11,3 +11,7 @@ Focused RED TEAM corrections: candidate macro provenance recorded by hash of act
 Adaptive inverse production refinement: reachable-type upper bounds grow only when demanded, inverse output dimensions identify admissible right operand types for add/mul/div before enumerating terms, and each probe/type check is charged. Shared-DAG union cost still checked exactly; no tree-cost pruning. No benchmark or PASS claim from the change itself.
 
 Static/reference preflight: 1125 exact arithmetic checks, 1260 domain vectors, 1008 distinct normal typed vectors, 81 dimension-valid tasks + 9 intended invalid, no unexpected overlap. 5/2/1 alpha-normalized typed roots per family, max two-op motif support 5/5/5, positive theoretical compression potential (not learned). 5184 inverse production algebra checks; 24 new small grammar reference buckets with 13 expressions reconciled. This is JavaScript reference model, NOT Python/native execution. Direct local transfer raw GitHub DNS and alternate web raw access blocked. Runtime preflight/memory/transfer measurements remain NOT_RUN pending separate authorization. Added runtime structural split assertion, separate holdout evaluation node/wall/CPU and restart CPU/RSS measurement. No CI.
+
+
+## Owner realignment 2026-12-14
+Execution PARKED: the 990-record campaign is not the next milestone. Preserve this frozen plan and its gates. COG-001 product flow in ROADMAP.md/COG001_PLAN.md takes priority; COG-002 uses a fail-fast functional abstraction/transfer slice before any new broad qualification. No automatic dispatch or retry.
