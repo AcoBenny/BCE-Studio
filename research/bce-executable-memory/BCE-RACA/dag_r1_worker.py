@@ -72,8 +72,13 @@ def learn(req):
         cache[k]=r;return r
     index=Index(val,charge)
     def add_terms(terms):
-        fresh=[]
+        # Macro expansion can introduce internal nodes not present in the
+        # primitive frontier. Index the entire transitive expression DAG.
+        closure=set()
         for e in terms:
+            charge('closure');closure.add(e);closure.update(W.nodes(e))
+        fresh=[]
+        for e in sorted(closure):
             if e in universe:continue
             if len(universe)>=W.CAPS['candidates']:raise Budget('candidates')
             W.validate(e,types);universe.add(e);fresh.append(e)

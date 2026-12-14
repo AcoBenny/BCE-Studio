@@ -171,3 +171,5 @@ Exact BCE-017 studio.py regex 1..32 chars; all 6 native HOLD IDs 33/42, 33 succe
 
 ## DEV010R1 focused source review
 Static review delta: added explicit index completion receipt, charged signature/rank operations, separate fit costs, actual state reconstruction on reload, 700s global campaign ceiling, synthetic library fit/expansion positive and duplicate/holdout negative controls. Local raw source retrieval unavailable; no Python/native campaign or memory/retention measurements executed. Readback and static corpus/ID checks only. Native recovery, real macro admission/transfer, memory and retention remain NOT_RUN pending separate authorization.
+
+Final focused review: macro-generated intermediate subterms now enter the same typed index via transitive node closure; closure work charged. No output-class pruning based on observations. Guided candidate is provisional and not complete. No new executable checks claimed.
