@@ -1,0 +1,3851 @@
+{
+  "protocol": {
+    "worlds": 32,
+    "queriesPerArmPerWorld": 1024,
+    "capacity": 2,
+    "window": 128,
+    "threshold": 37,
+    "revisionSequence": [
+      1,
+      2,
+      3
+    ],
+    "units": "instrumented events, not elapsed time; raw oracle scoring excluded; revision 3 restores original source under new revision; classical cache-policy microbenchmark with known programs, not a developmental prediction test"
+  },
+  "summary": {
+    "hot": {
+      "direct": {
+        "total": 16387,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4097,
+          8193,
+          12290,
+          16387
+        ]
+      },
+      "lru": {
+        "total": 105230.75,
+        "builds": 186.25,
+        "hits": 837.75,
+        "evicts": 180.25,
+        "invalidated": 4,
+        "reactivated": 162.25,
+        "correct": 8192,
+        "phase": [
+          28037.25,
+          53224.75,
+          79838.63,
+          105230.75
+        ]
+      },
+      "second_touch": {
+        "total": 92808.88,
+        "builds": 157.75,
+        "hits": 838.13,
+        "evicts": 151.75,
+        "invalidated": 4,
+        "reactivated": 133.88,
+        "correct": 8192,
+        "phase": [
+          23634.13,
+          47923.63,
+          70944,
+          92808.88
+        ]
+      },
+      "cost_gate": {
+        "total": 12230.5,
+        "builds": 3,
+        "hits": 727.5,
+        "evicts": 0,
+        "invalidated": 2,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          3292.5,
+          5661.38,
+          8959.75,
+          12230.5
+        ]
+      }
+    },
+    "shift": {
+      "direct": {
+        "total": 16387,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4097,
+          8193,
+          12290,
+          16387
+        ]
+      },
+      "lru": {
+        "total": 92673.88,
+        "builds": 163.13,
+        "hits": 860.88,
+        "evicts": 157.13,
+        "invalidated": 4,
+        "reactivated": 139.13,
+        "correct": 8192,
+        "phase": [
+          22200,
+          47251.75,
+          69725.25,
+          92673.88
+        ]
+      },
+      "second_touch": {
+        "total": 79848,
+        "builds": 133.88,
+        "hits": 861.75,
+        "evicts": 127.88,
+        "invalidated": 4,
+        "reactivated": 110.13,
+        "correct": 8192,
+        "phase": [
+          18202.5,
+          42959,
+          61638.63,
+          79848
+        ]
+      },
+      "cost_gate": {
+        "total": 12846.63,
+        "builds": 4,
+        "hits": 720.88,
+        "evicts": 0,
+        "invalidated": 3,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          3195,
+          6461.75,
+          9655.5,
+          12846.63
+        ]
+      }
+    },
+    "random": {
+      "direct": {
+        "total": 16387,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4097,
+          8193,
+          12290,
+          16387
+        ]
+      },
+      "lru": {
+        "total": 420713.75,
+        "builds": 767.25,
+        "hits": 256.75,
+        "evicts": 761.25,
+        "invalidated": 4,
+        "reactivated": 743.25,
+        "correct": 8192,
+        "phase": [
+          105618.38,
+          211577.13,
+          315907.88,
+          420713.75
+        ]
+      },
+      "second_touch": {
+        "total": 412175,
+        "builds": 746,
+        "hits": 254,
+        "evicts": 740,
+        "invalidated": 4,
+        "reactivated": 722,
+        "correct": 8192,
+        "phase": [
+          102493.5,
+          209220.25,
+          310222.5,
+          412175
+        ]
+      },
+      "cost_gate": {
+        "total": 20099,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4993,
+          10113,
+          15106,
+          20099
+        ]
+      }
+    },
+    "scan": {
+      "direct": {
+        "total": 16387,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4097,
+          8193,
+          12290,
+          16387
+        ]
+      },
+      "lru": {
+        "total": 560129,
+        "builds": 1024,
+        "hits": 0,
+        "evicts": 1018,
+        "invalidated": 4,
+        "reactivated": 1000,
+        "correct": 8192,
+        "phase": [
+          140031,
+          280063,
+          420096,
+          560129
+        ]
+      },
+      "second_touch": {
+        "total": 550097,
+        "builds": 1000,
+        "hits": 0,
+        "evicts": 994,
+        "invalidated": 4,
+        "reactivated": 976,
+        "correct": 8192,
+        "phase": [
+          136431,
+          277231,
+          413664,
+          550097
+        ]
+      },
+      "cost_gate": {
+        "total": 20099,
+        "builds": 0,
+        "hits": 0,
+        "evicts": 0,
+        "invalidated": 0,
+        "reactivated": 0,
+        "correct": 8192,
+        "phase": [
+          4993,
+          10113,
+          15106,
+          20099
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "type": "hot",
+      "world": 0,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 0,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 847,
+      "builds": 177,
+      "evicts": 171,
+      "invalidated": 4,
+      "reactivated": 153,
+      "phase": [
+        27630,
+        52003,
+        75291,
+        100208
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2832,
+        "verify": 93279,
+        "lookup": 1024,
+        "policy": 1871,
+        "evict": 175,
+        "revision": 3
+      },
+      "total": 100208
+    },
+    {
+      "type": "hot",
+      "world": 0,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 847,
+      "builds": 150,
+      "evicts": 144,
+      "invalidated": 4,
+      "reactivated": 126,
+      "phase": [
+        22414,
+        46495,
+        66726,
+        88586
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2400,
+        "verify": 79050,
+        "lookup": 1024,
+        "policy": 4532,
+        "evict": 148,
+        "revision": 3
+      },
+      "total": 88586
+    },
+    {
+      "type": "hot",
+      "world": 0,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 731,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3260,
+        5650,
+        8911,
+        12185
+      ],
+      "w": {
+        "raw": 4640,
+        "apply": 734,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4153,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12185
+    },
+    {
+      "type": "hot",
+      "world": 1,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 1,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 822,
+      "builds": 202,
+      "evicts": 196,
+      "invalidated": 4,
+      "reactivated": 178,
+      "phase": [
+        24372,
+        54175,
+        87237,
+        113783
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 3232,
+        "verify": 106454,
+        "lookup": 1024,
+        "policy": 1846,
+        "evict": 200,
+        "revision": 3
+      },
+      "total": 113783
+    },
+    {
+      "type": "hot",
+      "world": 1,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 822,
+      "builds": 172,
+      "evicts": 166,
+      "invalidated": 4,
+      "reactivated": 148,
+      "phase": [
+        20785,
+        48150,
+        76539,
+        100571
+      ],
+      "w": {
+        "raw": 480,
+        "apply": 994,
+        "compile": 2752,
+        "verify": 90644,
+        "lookup": 1024,
+        "policy": 4504,
+        "evict": 170,
+        "revision": 3
+      },
+      "total": 100571
+    },
+    {
+      "type": "hot",
+      "world": 1,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 718,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3286,
+        5741,
+        9106,
+        12354
+      ],
+      "w": {
+        "raw": 4848,
+        "apply": 721,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4127,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12354
+    },
+    {
+      "type": "hot",
+      "world": 2,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 2,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 831,
+      "builds": 193,
+      "evicts": 187,
+      "invalidated": 4,
+      "reactivated": 169,
+      "phase": [
+        31974,
+        53632,
+        80721,
+        108896
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 3088,
+        "verify": 101711,
+        "lookup": 1024,
+        "policy": 1855,
+        "evict": 191,
+        "revision": 3
+      },
+      "total": 108896
+    },
+    {
+      "type": "hot",
+      "world": 2,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 827,
+      "builds": 170,
+      "evicts": 164,
+      "invalidated": 4,
+      "reactivated": 146,
+      "phase": [
+        27844,
+        49753,
+        73785,
+        99446
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2720,
+        "verify": 89590,
+        "lookup": 1024,
+        "policy": 4512,
+        "evict": 168,
+        "revision": 3
+      },
+      "total": 99446
+    },
+    {
+      "type": "hot",
+      "world": 2,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 720,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3377,
+        5663,
+        8976,
+        12328
+      ],
+      "w": {
+        "raw": 4816,
+        "apply": 723,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4131,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12328
+    },
+    {
+      "type": "hot",
+      "world": 3,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 3,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 853,
+      "builds": 171,
+      "evicts": 165,
+      "invalidated": 4,
+      "reactivated": 147,
+      "phase": [
+        24372,
+        49831,
+        74205,
+        96950
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2736,
+        "verify": 90117,
+        "lookup": 1024,
+        "policy": 1877,
+        "evict": 169,
+        "revision": 3
+      },
+      "total": 96950
+    },
+    {
+      "type": "hot",
+      "world": 3,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 853,
+      "builds": 141,
+      "evicts": 135,
+      "invalidated": 4,
+      "reactivated": 118,
+      "phase": [
+        20785,
+        45965,
+        66209,
+        83738
+      ],
+      "w": {
+        "raw": 480,
+        "apply": 994,
+        "compile": 2256,
+        "verify": 74307,
+        "lookup": 1024,
+        "policy": 4535,
+        "evict": 139,
+        "revision": 3
+      },
+      "total": 83738
+    },
+    {
+      "type": "hot",
+      "world": 3,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 738,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3286,
+        5663,
+        8911,
+        12094
+      ],
+      "w": {
+        "raw": 4528,
+        "apply": 741,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4167,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12094
+    },
+    {
+      "type": "hot",
+      "world": 4,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 4,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 819,
+      "builds": 205,
+      "evicts": 199,
+      "invalidated": 4,
+      "reactivated": 181,
+      "phase": [
+        32517,
+        58519,
+        85608,
+        115412
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 3280,
+        "verify": 108035,
+        "lookup": 1024,
+        "policy": 1843,
+        "evict": 203,
+        "revision": 3
+      },
+      "total": 115412
+    },
+    {
+      "type": "hot",
+      "world": 4,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 826,
+      "builds": 170,
+      "evicts": 164,
+      "invalidated": 4,
+      "reactivated": 146,
+      "phase": [
+        26758,
+        51925,
+        74884,
+        99459
+      ],
+      "w": {
+        "raw": 448,
+        "apply": 996,
+        "compile": 2720,
+        "verify": 89590,
+        "lookup": 1024,
+        "policy": 4510,
+        "evict": 168,
+        "revision": 3
+      },
+      "total": 99459
+    },
+    {
+      "type": "hot",
+      "world": 4,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 713,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3351,
+        5715,
+        9015,
+        12419
+      ],
+      "w": {
+        "raw": 4928,
+        "apply": 716,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4117,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12419
+    },
+    {
+      "type": "hot",
+      "world": 5,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 5,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 827,
+      "builds": 197,
+      "evicts": 191,
+      "invalidated": 4,
+      "reactivated": 173,
+      "phase": [
+        30345,
+        58519,
+        87237,
+        111068
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 3152,
+        "verify": 103819,
+        "lookup": 1024,
+        "policy": 1851,
+        "evict": 195,
+        "revision": 3
+      },
+      "total": 111068
+    },
+    {
+      "type": "hot",
+      "world": 5,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 829,
+      "builds": 168,
+      "evicts": 162,
+      "invalidated": 4,
+      "reactivated": 144,
+      "phase": [
+        26202,
+        52455,
+        78116,
+        98360
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2688,
+        "verify": 88536,
+        "lookup": 1024,
+        "policy": 4514,
+        "evict": 166,
+        "revision": 3
+      },
+      "total": 98360
+    },
+    {
+      "type": "hot",
+      "world": 5,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 721,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3312,
+        5702,
+        9093,
+        12315
+      ],
+      "w": {
+        "raw": 4800,
+        "apply": 724,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4133,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12315
+    },
+    {
+      "type": "hot",
+      "world": 6,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 6,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 855,
+      "builds": 169,
+      "evicts": 163,
+      "invalidated": 4,
+      "reactivated": 145,
+      "phase": [
+        28173,
+        46030,
+        70404,
+        95864
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2704,
+        "verify": 89063,
+        "lookup": 1024,
+        "policy": 1879,
+        "evict": 167,
+        "revision": 3
+      },
+      "total": 95864
+    },
+    {
+      "type": "hot",
+      "world": 6,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 858,
+      "builds": 137,
+      "evicts": 131,
+      "invalidated": 4,
+      "reactivated": 113,
+      "phase": [
+        23500,
+        39449,
+        60236,
+        81553
+      ],
+      "w": {
+        "raw": 464,
+        "apply": 995,
+        "compile": 2192,
+        "verify": 72199,
+        "lookup": 1024,
+        "policy": 4541,
+        "evict": 135,
+        "revision": 3
+      },
+      "total": 81553
+    },
+    {
+      "type": "hot",
+      "world": 6,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 749,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3247,
+        5468,
+        8703,
+        11951
+      ],
+      "w": {
+        "raw": 4352,
+        "apply": 752,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4189,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 11951
+    },
+    {
+      "type": "hot",
+      "world": 7,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "hot",
+      "world": 7,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 848,
+      "builds": 176,
+      "evicts": 170,
+      "invalidated": 4,
+      "reactivated": 152,
+      "phase": [
+        24915,
+        53089,
+        78006,
+        99665
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2816,
+        "verify": 92752,
+        "lookup": 1024,
+        "policy": 1872,
+        "evict": 174,
+        "revision": 3
+      },
+      "total": 99665
+    },
+    {
+      "type": "hot",
+      "world": 7,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 843,
+      "builds": 154,
+      "evicts": 148,
+      "invalidated": 4,
+      "reactivated": 130,
+      "phase": [
+        20785,
+        49197,
+        71057,
+        90758
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2464,
+        "verify": 81158,
+        "lookup": 1024,
+        "policy": 4528,
+        "evict": 152,
+        "revision": 3
+      },
+      "total": 90758
+    },
+    {
+      "type": "hot",
+      "world": 7,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 730,
+      "builds": 3,
+      "evicts": 0,
+      "invalidated": 2,
+      "reactivated": 0,
+      "phase": [
+        3221,
+        5689,
+        8963,
+        12198
+      ],
+      "w": {
+        "raw": 4656,
+        "apply": 733,
+        "compile": 48,
+        "verify": 1581,
+        "lookup": 1024,
+        "policy": 4151,
+        "evict": 2,
+        "revision": 3
+      },
+      "total": 12198
+    },
+    {
+      "type": "shift",
+      "world": 0,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 0,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 863,
+      "builds": 161,
+      "evicts": 155,
+      "invalidated": 4,
+      "reactivated": 137,
+      "phase": [
+        18942,
+        41686,
+        64974,
+        91520
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2576,
+        "verify": 84847,
+        "lookup": 1024,
+        "policy": 1887,
+        "evict": 159,
+        "revision": 3
+      },
+      "total": 91520
+    },
+    {
+      "type": "shift",
+      "world": 0,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 863,
+      "builds": 132,
+      "evicts": 126,
+      "invalidated": 4,
+      "reactivated": 108,
+      "phase": [
+        14812,
+        36191,
+        55879,
+        78838
+      ],
+      "w": {
+        "raw": 464,
+        "apply": 995,
+        "compile": 2112,
+        "verify": 69564,
+        "lookup": 1024,
+        "policy": 4546,
+        "evict": 130,
+        "revision": 3
+      },
+      "total": 78838
+    },
+    {
+      "type": "shift",
+      "world": 0,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 722,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3156,
+        6413,
+        9571,
+        12832
+      ],
+      "w": {
+        "raw": 4768,
+        "apply": 726,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4136,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12832
+    },
+    {
+      "type": "shift",
+      "world": 1,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 1,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 876,
+      "builds": 148,
+      "evicts": 142,
+      "invalidated": 4,
+      "reactivated": 124,
+      "phase": [
+        21114,
+        42772,
+        62802,
+        84461
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2368,
+        "verify": 77996,
+        "lookup": 1024,
+        "policy": 1900,
+        "evict": 146,
+        "revision": 3
+      },
+      "total": 84461
+    },
+    {
+      "type": "shift",
+      "world": 1,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 877,
+      "builds": 116,
+      "evicts": 110,
+      "invalidated": 4,
+      "reactivated": 92,
+      "phase": [
+        15911,
+        37277,
+        54263,
+        70176
+      ],
+      "w": {
+        "raw": 496,
+        "apply": 993,
+        "compile": 1856,
+        "verify": 61132,
+        "lookup": 1024,
+        "policy": 4558,
+        "evict": 114,
+        "revision": 3
+      },
+      "total": 70176
+    },
+    {
+      "type": "shift",
+      "world": 1,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 735,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3143,
+        6309,
+        9467,
+        12663
+      ],
+      "w": {
+        "raw": 4560,
+        "apply": 739,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4162,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12663
+    },
+    {
+      "type": "shift",
+      "world": 2,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 2,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 847,
+      "builds": 177,
+      "evicts": 171,
+      "invalidated": 4,
+      "reactivated": 153,
+      "phase": [
+        27087,
+        57433,
+        79092,
+        100208
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2832,
+        "verify": 93279,
+        "lookup": 1024,
+        "policy": 1871,
+        "evict": 175,
+        "revision": 3
+      },
+      "total": 100208
+    },
+    {
+      "type": "shift",
+      "world": 2,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 852,
+      "builds": 143,
+      "evicts": 137,
+      "invalidated": 4,
+      "reactivated": 120,
+      "phase": [
+        24030,
+        52998,
+        71057,
+        84811
+      ],
+      "w": {
+        "raw": 464,
+        "apply": 995,
+        "compile": 2288,
+        "verify": 75361,
+        "lookup": 1024,
+        "policy": 4535,
+        "evict": 141,
+        "revision": 3
+      },
+      "total": 84811
+    },
+    {
+      "type": "shift",
+      "world": 2,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 710,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3299,
+        6621,
+        9818,
+        12988
+      ],
+      "w": {
+        "raw": 4960,
+        "apply": 714,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4112,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12988
+    },
+    {
+      "type": "shift",
+      "world": 3,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 3,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 857,
+      "builds": 167,
+      "evicts": 161,
+      "invalidated": 4,
+      "reactivated": 143,
+      "phase": [
+        21657,
+        46573,
+        69861,
+        94778
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2672,
+        "verify": 88009,
+        "lookup": 1024,
+        "policy": 1881,
+        "evict": 165,
+        "revision": 3
+      },
+      "total": 94778
+    },
+    {
+      "type": "shift",
+      "world": 3,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 856,
+      "builds": 140,
+      "evicts": 134,
+      "invalidated": 4,
+      "reactivated": 116,
+      "phase": [
+        18057,
+        43224,
+        62925,
+        83169
+      ],
+      "w": {
+        "raw": 448,
+        "apply": 996,
+        "compile": 2240,
+        "verify": 73780,
+        "lookup": 1024,
+        "policy": 4540,
+        "evict": 138,
+        "revision": 3
+      },
+      "total": 83169
+    },
+    {
+      "type": "shift",
+      "world": 3,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 718,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3208,
+        6491,
+        9714,
+        12884
+      ],
+      "w": {
+        "raw": 4832,
+        "apply": 722,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4128,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12884
+    },
+    {
+      "type": "shift",
+      "world": 4,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 4,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 854,
+      "builds": 170,
+      "evicts": 164,
+      "invalidated": 4,
+      "reactivated": 146,
+      "phase": [
+        21657,
+        42772,
+        70947,
+        96407
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2720,
+        "verify": 89590,
+        "lookup": 1024,
+        "policy": 1878,
+        "evict": 168,
+        "revision": 3
+      },
+      "total": 96407
+    },
+    {
+      "type": "shift",
+      "world": 4,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 854,
+      "builds": 143,
+      "evicts": 137,
+      "invalidated": 4,
+      "reactivated": 119,
+      "phase": [
+        18070,
+        38893,
+        63468,
+        84785
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2288,
+        "verify": 75361,
+        "lookup": 1024,
+        "policy": 4539,
+        "evict": 141,
+        "revision": 3
+      },
+      "total": 84785
+    },
+    {
+      "type": "shift",
+      "world": 4,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 718,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3156,
+        6348,
+        9662,
+        12884
+      ],
+      "w": {
+        "raw": 4832,
+        "apply": 722,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4128,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12884
+    },
+    {
+      "type": "shift",
+      "world": 5,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 5,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 870,
+      "builds": 154,
+      "evicts": 148,
+      "invalidated": 4,
+      "reactivated": 130,
+      "phase": [
+        21657,
+        49288,
+        68775,
+        87719
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2464,
+        "verify": 81158,
+        "lookup": 1024,
+        "policy": 1894,
+        "evict": 152,
+        "revision": 3
+      },
+      "total": 87719
+    },
+    {
+      "type": "shift",
+      "world": 5,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 874,
+      "builds": 121,
+      "evicts": 115,
+      "invalidated": 4,
+      "reactivated": 98,
+      "phase": [
+        17514,
+        44853,
+        59137,
+        72865
+      ],
+      "w": {
+        "raw": 464,
+        "apply": 995,
+        "compile": 1936,
+        "verify": 63767,
+        "lookup": 1024,
+        "policy": 4557,
+        "evict": 119,
+        "revision": 3
+      },
+      "total": 72865
+    },
+    {
+      "type": "shift",
+      "world": 5,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 732,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3195,
+        6491,
+        9623,
+        12702
+      ],
+      "w": {
+        "raw": 4608,
+        "apply": 736,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4156,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12702
+    },
+    {
+      "type": "shift",
+      "world": 6,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 6,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 864,
+      "builds": 160,
+      "evicts": 154,
+      "invalidated": 4,
+      "reactivated": 136,
+      "phase": [
+        26001,
+        48202,
+        69318,
+        90977
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2560,
+        "verify": 84320,
+        "lookup": 1024,
+        "policy": 1888,
+        "evict": 158,
+        "revision": 3
+      },
+      "total": 90977
+    },
+    {
+      "type": "shift",
+      "world": 6,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 863,
+      "builds": 134,
+      "evicts": 128,
+      "invalidated": 4,
+      "reactivated": 110,
+      "phase": [
+        21328,
+        43767,
+        61826,
+        79898
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2144,
+        "verify": 70618,
+        "lookup": 1024,
+        "policy": 4548,
+        "evict": 132,
+        "revision": 3
+      },
+      "total": 79898
+    },
+    {
+      "type": "shift",
+      "world": 6,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 720,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3260,
+        6452,
+        9623,
+        12858
+      ],
+      "w": {
+        "raw": 4800,
+        "apply": 724,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4132,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12858
+    },
+    {
+      "type": "shift",
+      "world": 7,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "shift",
+      "world": 7,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 856,
+      "builds": 168,
+      "evicts": 162,
+      "invalidated": 4,
+      "reactivated": 144,
+      "phase": [
+        19485,
+        49288,
+        72033,
+        95321
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 2688,
+        "verify": 88536,
+        "lookup": 1024,
+        "policy": 1880,
+        "evict": 166,
+        "revision": 3
+      },
+      "total": 95321
+    },
+    {
+      "type": "shift",
+      "world": 7,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 855,
+      "builds": 142,
+      "evicts": 136,
+      "invalidated": 4,
+      "reactivated": 118,
+      "phase": [
+        15898,
+        46469,
+        64554,
+        84242
+      ],
+      "w": {
+        "raw": 432,
+        "apply": 997,
+        "compile": 2272,
+        "verify": 74834,
+        "lookup": 1024,
+        "policy": 4540,
+        "evict": 140,
+        "revision": 3
+      },
+      "total": 84242
+    },
+    {
+      "type": "shift",
+      "world": 7,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 712,
+      "builds": 4,
+      "evicts": 0,
+      "invalidated": 3,
+      "reactivated": 0,
+      "phase": [
+        3143,
+        6569,
+        9766,
+        12962
+      ],
+      "w": {
+        "raw": 4928,
+        "apply": 716,
+        "compile": 64,
+        "verify": 2108,
+        "lookup": 1024,
+        "policy": 4116,
+        "evict": 3,
+        "revision": 3
+      },
+      "total": 12962
+    },
+    {
+      "type": "random",
+      "world": 0,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 0,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 243,
+      "builds": 781,
+      "evicts": 775,
+      "invalidated": 4,
+      "reactivated": 757,
+      "phase": [
+        101478,
+        212731,
+        321813,
+        428180
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12496,
+        "verify": 411587,
+        "lookup": 1024,
+        "policy": 1267,
+        "evict": 779,
+        "revision": 3
+      },
+      "total": 428180
+    },
+    {
+      "type": "random",
+      "world": 0,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 241,
+      "builds": 759,
+      "evicts": 753,
+      "invalidated": 4,
+      "reactivated": 735,
+      "phase": [
+        98421,
+        210442,
+        315924,
+        419234
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 12144,
+        "verify": 399993,
+        "lookup": 1024,
+        "policy": 3929,
+        "evict": 757,
+        "revision": 3
+      },
+      "total": 419234
+    },
+    {
+      "type": "random",
+      "world": 0,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 1,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 1,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 263,
+      "builds": 761,
+      "evicts": 755,
+      "invalidated": 4,
+      "reactivated": 737,
+      "phase": [
+        112338,
+        220876,
+        321813,
+        417320
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12176,
+        "verify": 401047,
+        "lookup": 1024,
+        "policy": 1287,
+        "evict": 759,
+        "revision": 3
+      },
+      "total": 417320
+    },
+    {
+      "type": "random",
+      "world": 1,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 263,
+      "builds": 737,
+      "evicts": 731,
+      "invalidated": 4,
+      "reactivated": 713,
+      "phase": [
+        108195,
+        217501,
+        314838,
+        407288
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 11792,
+        "verify": 388399,
+        "lookup": 1024,
+        "policy": 3951,
+        "evict": 735,
+        "revision": 3
+      },
+      "total": 407288
+    },
+    {
+      "type": "random",
+      "world": 1,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 2,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 2,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 268,
+      "builds": 756,
+      "evicts": 750,
+      "invalidated": 4,
+      "reactivated": 732,
+      "phase": [
+        99306,
+        202414,
+        309867,
+        414605
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12096,
+        "verify": 398412,
+        "lookup": 1024,
+        "policy": 1292,
+        "evict": 754,
+        "revision": 3
+      },
+      "total": 414605
+    },
+    {
+      "type": "random",
+      "world": 2,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 268,
+      "builds": 732,
+      "evicts": 726,
+      "invalidated": 4,
+      "reactivated": 708,
+      "phase": [
+        96249,
+        200125,
+        303978,
+        404573
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 11712,
+        "verify": 385764,
+        "lookup": 1024,
+        "policy": 3956,
+        "evict": 730,
+        "revision": 3
+      },
+      "total": 404573
+    },
+    {
+      "type": "random",
+      "world": 2,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 3,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 3,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 250,
+      "builds": 774,
+      "evicts": 768,
+      "invalidated": 4,
+      "reactivated": 750,
+      "phase": [
+        106365,
+        216532,
+        319641,
+        424379
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12384,
+        "verify": 407898,
+        "lookup": 1024,
+        "policy": 1274,
+        "evict": 772,
+        "revision": 3
+      },
+      "total": 424379
+    },
+    {
+      "type": "random",
+      "world": 3,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 245,
+      "builds": 755,
+      "evicts": 749,
+      "invalidated": 4,
+      "reactivated": 731,
+      "phase": [
+        103851,
+        214786,
+        315381,
+        417062
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 12080,
+        "verify": 397885,
+        "lookup": 1024,
+        "policy": 3933,
+        "evict": 753,
+        "revision": 3
+      },
+      "total": 417062
+    },
+    {
+      "type": "random",
+      "world": 3,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 4,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 4,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 244,
+      "builds": 780,
+      "evicts": 774,
+      "invalidated": 4,
+      "reactivated": 756,
+      "phase": [
+        104193,
+        210559,
+        320184,
+        427637
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12480,
+        "verify": 411060,
+        "lookup": 1024,
+        "policy": 1268,
+        "evict": 778,
+        "revision": 3
+      },
+      "total": 427637
+    },
+    {
+      "type": "random",
+      "world": 4,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 242,
+      "builds": 758,
+      "evicts": 752,
+      "invalidated": 4,
+      "reactivated": 734,
+      "phase": [
+        100593,
+        207727,
+        313752,
+        418691
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 12128,
+        "verify": 399466,
+        "lookup": 1024,
+        "policy": 3930,
+        "evict": 756,
+        "revision": 3
+      },
+      "total": 418691
+    },
+    {
+      "type": "random",
+      "world": 4,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 5,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 5,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 269,
+      "builds": 755,
+      "evicts": 749,
+      "invalidated": 4,
+      "reactivated": 731,
+      "phase": [
+        105279,
+        205129,
+        309867,
+        414062
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12080,
+        "verify": 397885,
+        "lookup": 1024,
+        "policy": 1293,
+        "evict": 753,
+        "revision": 3
+      },
+      "total": 414062
+    },
+    {
+      "type": "random",
+      "world": 5,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 263,
+      "builds": 737,
+      "evicts": 731,
+      "invalidated": 4,
+      "reactivated": 713,
+      "phase": [
+        102765,
+        203383,
+        305607,
+        407288
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 11792,
+        "verify": 388399,
+        "lookup": 1024,
+        "policy": 3951,
+        "evict": 735,
+        "revision": 3
+      },
+      "total": 407288
+    },
+    {
+      "type": "random",
+      "world": 5,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 6,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 6,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 262,
+      "builds": 762,
+      "evicts": 756,
+      "invalidated": 4,
+      "reactivated": 738,
+      "phase": [
+        108537,
+        211645,
+        312039,
+        417863
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12192,
+        "verify": 401574,
+        "lookup": 1024,
+        "policy": 1286,
+        "evict": 760,
+        "revision": 3
+      },
+      "total": 417863
+    },
+    {
+      "type": "random",
+      "world": 6,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 256,
+      "builds": 744,
+      "evicts": 738,
+      "invalidated": 4,
+      "reactivated": 720,
+      "phase": [
+        106566,
+        210442,
+        306693,
+        411089
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 11904,
+        "verify": 392088,
+        "lookup": 1024,
+        "policy": 3944,
+        "evict": 742,
+        "revision": 3
+      },
+      "total": 411089
+    },
+    {
+      "type": "random",
+      "world": 6,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "random",
+      "world": 7,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "random",
+      "world": 7,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 255,
+      "builds": 769,
+      "evicts": 763,
+      "invalidated": 4,
+      "reactivated": 745,
+      "phase": [
+        107451,
+        212731,
+        312039,
+        421664
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 12304,
+        "verify": 405263,
+        "lookup": 1024,
+        "policy": 1279,
+        "evict": 767,
+        "revision": 3
+      },
+      "total": 421664
+    },
+    {
+      "type": "random",
+      "world": 7,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 254,
+      "builds": 746,
+      "evicts": 740,
+      "invalidated": 4,
+      "reactivated": 722,
+      "phase": [
+        103308,
+        209356,
+        305607,
+        412175
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 11936,
+        "verify": 393142,
+        "lookup": 1024,
+        "policy": 3942,
+        "evict": 744,
+        "revision": 3
+      },
+      "total": 412175
+    },
+    {
+      "type": "random",
+      "world": 7,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 0,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 0,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 0,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 0,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 1,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 1,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 1,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 1,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 2,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 2,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 2,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 2,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 3,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 3,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 3,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 3,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 4,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 4,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 4,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 4,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 5,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 5,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 5,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 5,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 6,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 6,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 6,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 6,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    },
+    {
+      "type": "scan",
+      "world": 7,
+      "policy": "direct",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4097,
+        8193,
+        12290,
+        16387
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 0,
+        "policy": 0,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 16387
+    },
+    {
+      "type": "scan",
+      "world": 7,
+      "policy": "lru",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1024,
+      "evicts": 1018,
+      "invalidated": 4,
+      "reactivated": 1000,
+      "phase": [
+        140031,
+        280063,
+        420096,
+        560129
+      ],
+      "w": {
+        "raw": 0,
+        "apply": 1024,
+        "compile": 16384,
+        "verify": 539648,
+        "lookup": 1024,
+        "policy": 1024,
+        "evict": 1022,
+        "revision": 3
+      },
+      "total": 560129
+    },
+    {
+      "type": "scan",
+      "world": 7,
+      "policy": "second_touch",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 1000,
+      "evicts": 994,
+      "invalidated": 4,
+      "reactivated": 976,
+      "phase": [
+        136431,
+        277231,
+        413664,
+        550097
+      ],
+      "w": {
+        "raw": 384,
+        "apply": 1000,
+        "compile": 16000,
+        "verify": 527000,
+        "lookup": 1024,
+        "policy": 3688,
+        "evict": 998,
+        "revision": 3
+      },
+      "total": 550097
+    },
+    {
+      "type": "scan",
+      "world": 7,
+      "policy": "cost_gate",
+      "correct": 1024,
+      "hit": 0,
+      "builds": 0,
+      "evicts": 0,
+      "invalidated": 0,
+      "reactivated": 0,
+      "phase": [
+        4993,
+        10113,
+        15106,
+        20099
+      ],
+      "w": {
+        "raw": 16384,
+        "apply": 0,
+        "compile": 0,
+        "verify": 0,
+        "lookup": 1024,
+        "policy": 2688,
+        "evict": 0,
+        "revision": 3
+      },
+      "total": 20099
+    }
+  ]
+}

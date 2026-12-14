@@ -1,0 +1,8833 @@
+{
+  "protocol": {
+    "M": 31,
+    "D": 7,
+    "stages": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "families": [
+      "structured",
+      "exceptions",
+      "unstructured"
+    ],
+    "seeds": 8,
+    "worlds": 24,
+    "train": 64,
+    "heldout": 32,
+    "seed": "20261214+1009*family+37*world",
+    "units": "counts of explicitly instrumented fit/scan/compose/verify/replay/route/exec/prune events; not CPU cycles, elapsed time or native BCE work; no evaluator scoring charged; training trace source common; tree fit repeated from scratch each checkpoint; grammar dictionary representation slots exclude compiled coefficients, metadata and source bytes"
+  },
+  "controls": {
+    "reconstruction": 587,
+    "retention": 1440,
+    "revision": 96,
+    "noninvertible": 24,
+    "counterfactual": 24,
+    "authority": 24
+  },
+  "summary": {
+    "structured": {
+      "4": {
+        "accuracy": 44.53,
+        "retention": 100,
+        "oldRetention": null,
+        "depth": 1.63,
+        "rawSlots": 42,
+        "foldSlots": 27.25,
+        "symbols": 5,
+        "fit": 43.38,
+        "compile": 1425.38,
+        "fold": 8465.88,
+        "unique": [
+          628.13,
+          1573.5,
+          8813
+        ],
+        "repeated": [
+          37467.38,
+          8172.75,
+          27949.25
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 16638.63
+      },
+      "8": {
+        "accuracy": 82.42,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 2,
+        "rawSlots": 62,
+        "foldSlots": 35,
+        "symbols": 6,
+        "fit": 126.25,
+        "compile": 2104.13,
+        "fold": 12042.25,
+        "unique": [
+          732.13,
+          2356.25,
+          12452.63
+        ],
+        "repeated": [
+          38902.25,
+          10286.38,
+          30352.5
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 22328.63
+      },
+      "16": {
+        "accuracy": 100,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 2,
+        "rawSlots": 64,
+        "foldSlots": 35.75,
+        "symbols": 6,
+        "fit": 256,
+        "compile": 2172,
+        "fold": 12279.88,
+        "unique": [
+          864,
+          2556,
+          12822.13
+        ],
+        "repeated": [
+          39168,
+          10620,
+          30855.88
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 22899.88
+      },
+      "32": {
+        "accuracy": 100,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 2,
+        "rawSlots": 64,
+        "foldSlots": 35.75,
+        "symbols": 6,
+        "fit": 512,
+        "compile": 2172,
+        "fold": 12279.88,
+        "unique": [
+          1120,
+          2812,
+          13078.13
+        ],
+        "repeated": [
+          39424,
+          10876,
+          31111.88
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 23155.88
+      },
+      "64": {
+        "accuracy": 100,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 2,
+        "rawSlots": 64,
+        "foldSlots": 35.75,
+        "symbols": 6,
+        "fit": 1024,
+        "compile": 2172,
+        "fold": 12279.88,
+        "unique": [
+          1632,
+          3324,
+          13590.13
+        ],
+        "repeated": [
+          39936,
+          11388,
+          31623.88
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 23667.88
+      }
+    },
+    "exceptions": {
+      "4": {
+        "accuracy": 39.84,
+        "retention": 100,
+        "oldRetention": null,
+        "depth": 2.38,
+        "rawSlots": 56,
+        "foldSlots": 32.63,
+        "symbols": 6,
+        "fit": 58.88,
+        "compile": 1900.5,
+        "fold": 11462.38,
+        "unique": [
+          655.5,
+          2076,
+          11795.63
+        ],
+        "repeated": [
+          38242.88,
+          9423.38,
+          29081.25
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 20885.75
+      },
+      "8": {
+        "accuracy": 48.44,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 2.75,
+        "rawSlots": 70,
+        "foldSlots": 37.75,
+        "symbols": 6,
+        "fit": 131.75,
+        "compile": 2375.63,
+        "fold": 13563.63,
+        "unique": [
+          739.38,
+          2635,
+          13979.38
+        ],
+        "repeated": [
+          39019.75,
+          10675.38,
+          31871.38
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 24239
+      },
+      "16": {
+        "accuracy": 67.97,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 3.25,
+        "rawSlots": 80,
+        "foldSlots": 41.5,
+        "symbols": 6,
+        "fit": 315.75,
+        "compile": 2715,
+        "fold": 15141,
+        "unique": [
+          942.75,
+          3177.75,
+          15760
+        ],
+        "repeated": [
+          40443.75,
+          12438.75,
+          34864.75
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 27579.75
+      },
+      "32": {
+        "accuracy": 82.42,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 4.13,
+        "rawSlots": 80,
+        "foldSlots": 41.5,
+        "symbols": 6,
+        "fit": 692.38,
+        "compile": 2715,
+        "fold": 15141,
+        "unique": [
+          1335.5,
+          3570.5,
+          16153.5
+        ],
+        "repeated": [
+          41852.38,
+          13847.38,
+          36321.38
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 28988.38
+      },
+      "64": {
+        "accuracy": 99.61,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 4.13,
+        "rawSlots": 80,
+        "foldSlots": 41.5,
+        "symbols": 6,
+        "fit": 1527.5,
+        "compile": 2715,
+        "fold": 15141,
+        "unique": [
+          2184.5,
+          4419.5,
+          17002.63
+        ],
+        "repeated": [
+          43575.5,
+          15570.5,
+          38052.5
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 30711.5
+      }
+    },
+    "unstructured": {
+      "4": {
+        "accuracy": 14.06,
+        "retention": 100,
+        "oldRetention": null,
+        "depth": 2,
+        "rawSlots": 49,
+        "foldSlots": 48.88,
+        "symbols": 0.13,
+        "fit": 58.75,
+        "compile": 1676.5,
+        "fold": 2334.25,
+        "unique": [
+          594.63,
+          1855.13,
+          2924.88
+        ],
+        "repeated": [
+          34354.75,
+          9407.25,
+          36433
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 11741.5
+      },
+      "8": {
+        "accuracy": 11.72,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 3.75,
+        "rawSlots": 78.75,
+        "foldSlots": 77.88,
+        "symbols": 0.75,
+        "fit": 163,
+        "compile": 2694.38,
+        "fold": 9327,
+        "unique": [
+          721.13,
+          2999.5,
+          10035.25
+        ],
+        "repeated": [
+          35883,
+          11953.38,
+          44386
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 21280.38
+      },
+      "16": {
+        "accuracy": 13.67,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 5.38,
+        "rawSlots": 98,
+        "foldSlots": 96.75,
+        "symbols": 1.13,
+        "fit": 407.38,
+        "compile": 3353,
+        "fold": 16740.88,
+        "unique": [
+          992.13,
+          3929.13,
+          17721.63
+        ],
+        "repeated": [
+          37831.38,
+          14560.38,
+          53844.25
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 31301.25
+      },
+      "32": {
+        "accuracy": 10.94,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 6.63,
+        "rawSlots": 110.25,
+        "foldSlots": 108.25,
+        "symbols": 1.88,
+        "fit": 971.63,
+        "compile": 3772.13,
+        "fold": 26502.75,
+        "unique": [
+          1591.13,
+          4947.25,
+          28073.63
+        ],
+        "repeated": [
+          40619.63,
+          17767.75,
+          65826.38
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 44270.5
+      },
+      "64": {
+        "accuracy": 12.89,
+        "retention": 100,
+        "oldRetention": 100,
+        "depth": 7,
+        "rawSlots": 112,
+        "foldSlots": 109.75,
+        "symbols": 2,
+        "fit": 2135.5,
+        "compile": 3832,
+        "fold": 28186.75,
+        "unique": [
+          2784.13,
+          6200.13,
+          30948
+        ],
+        "repeated": [
+          43647.5,
+          20855.5,
+          70370.25
+        ],
+        "chosen": {
+          "raw": 0,
+          "compiled": 8,
+          "folded": 0
+        },
+        "adaptiveObservedTotal": 49042.25
+      }
+    }
+  },
+  "firstEx": {
+    "world": 0,
+    "original": [
+      {
+        "id": 0,
+        "seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          7,
+          8,
+          1,
+          2,
+          3,
+          4,
+          12,
+          10
+        ]
+      },
+      {
+        "id": 1,
+        "seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          8,
+          9,
+          1,
+          2,
+          3,
+          4,
+          1,
+          9
+        ]
+      },
+      {
+        "id": 2,
+        "seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          9,
+          8,
+          1,
+          2,
+          3,
+          4,
+          11,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          7,
+          9,
+          1,
+          2,
+          3,
+          4,
+          10,
+          6
+        ]
+      },
+      {
+        "id": 7,
+        "seq": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          1,
+          2,
+          0,
+          3,
+          1,
+          2,
+          3,
+          4,
+          15,
+          14
+        ]
+      }
+    ],
+    "compressed": [
+      {
+        "id": 0,
+        "seq": [
+          21,
+          7,
+          8,
+          18,
+          12,
+          10
+        ]
+      },
+      {
+        "id": 1,
+        "seq": [
+          21,
+          8,
+          9,
+          18,
+          1,
+          9
+        ]
+      },
+      {
+        "id": 2,
+        "seq": [
+          21,
+          9,
+          8,
+          18,
+          11,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "seq": [
+          21,
+          7,
+          9,
+          18,
+          10,
+          6
+        ]
+      },
+      {
+        "id": 7,
+        "seq": [
+          21,
+          0,
+          3,
+          18,
+          15,
+          14
+        ]
+      }
+    ],
+    "definitions": [
+      [
+        16,
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        17,
+        [
+          16,
+          3
+        ]
+      ],
+      [
+        18,
+        [
+          17,
+          4
+        ]
+      ],
+      [
+        19,
+        [
+          18,
+          5
+        ]
+      ],
+      [
+        20,
+        [
+          19,
+          6
+        ]
+      ],
+      [
+        21,
+        [
+          20,
+          16
+        ]
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "family": "structured",
+      "world": 0,
+      "n": 4,
+      "known": 2,
+      "depth": 1,
+      "testCorrect": 12,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 32,
+      "foldSlots": 24,
+      "symbols": 3,
+      "fitW": {
+        "fit": 36,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 32,
+        "verify": 1054,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 1312,
+        "compose": 3,
+        "verify": 372,
+        "replay": 2915,
+        "route": 0,
+        "exec": 0,
+        "prune": 27
+      },
+      "fitCost": 36,
+      "compileCost": 1086,
+      "foldCost": 4629,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 13,
+          "raw": 576,
+          "compiled": 96,
+          "folded": 352
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 810,
+          "raw": 36864,
+          "compiled": 6144,
+          "folded": 22528
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 11895
+    },
+    {
+      "family": "structured",
+      "world": 0,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 21,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5212,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12144,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 23,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1369,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22636
+    },
+    {
+      "family": "structured",
+      "world": 0,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5212,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12144,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22764
+    },
+    {
+      "family": "structured",
+      "world": 0,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5212,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12144,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23020
+    },
+    {
+      "family": "structured",
+      "world": 0,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5212,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12144,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23532
+    },
+    {
+      "family": "structured",
+      "world": 1,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 15,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 57,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3531,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 57,
+      "compileCost": 1629,
+      "foldCost": 10441,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 15,
+          "raw": 592,
+          "compiled": 112,
+          "folded": 272
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 995,
+          "raw": 37888,
+          "compiled": 7168,
+          "folded": 17408
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19295
+    },
+    {
+      "family": "structured",
+      "world": 1,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 24,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 25,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1553,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22888
+    },
+    {
+      "family": "structured",
+      "world": 1,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23016
+    },
+    {
+      "family": "structured",
+      "world": 1,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23272
+    },
+    {
+      "family": "structured",
+      "world": 1,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23784
+    },
+    {
+      "family": "structured",
+      "world": 2,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 28,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 29,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3078,
+        "compose": 6,
+        "verify": 1023,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 35
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 9956,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 28,
+          "raw": 595,
+          "compiled": 115,
+          "folded": 267
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1800,
+          "raw": 38080,
+          "compiled": 7360,
+          "folded": 17088
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 18995
+    },
+    {
+      "family": "structured",
+      "world": 2,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5117,
+        "compose": 6,
+        "verify": 1023,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12017,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22509
+    },
+    {
+      "family": "structured",
+      "world": 2,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5117,
+        "compose": 6,
+        "verify": 1023,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12017,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22637
+    },
+    {
+      "family": "structured",
+      "world": 2,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5117,
+        "compose": 6,
+        "verify": 1023,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12017,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22893
+    },
+    {
+      "family": "structured",
+      "world": 2,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5117,
+        "compose": 6,
+        "verify": 1023,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12017,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23405
+    },
+    {
+      "family": "structured",
+      "world": 3,
+      "n": 4,
+      "known": 1,
+      "depth": 0,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 16,
+      "foldSlots": 15,
+      "symbols": 1,
+      "fitW": {
+        "fit": 4,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 16,
+        "verify": 527,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 273,
+        "compose": 1,
+        "verify": 93,
+        "replay": 977,
+        "route": 0,
+        "exec": 0,
+        "prune": 16
+      },
+      "fitCost": 4,
+      "compileCost": 543,
+      "foldCost": 1360,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 544,
+          "compiled": 64,
+          "folded": 448
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 418,
+          "raw": 34816,
+          "compiled": 4096,
+          "folded": 28672
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 6003
+    },
+    {
+      "family": "structured",
+      "world": 3,
+      "n": 8,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 23,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 48,
+      "foldSlots": 29,
+      "symbols": 6,
+      "fitW": {
+        "fit": 114,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3348,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 35
+      },
+      "fitCost": 114,
+      "compileCost": 1629,
+      "foldCost": 10257,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 23,
+          "raw": 591,
+          "compiled": 111,
+          "folded": 265
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1490,
+          "raw": 37824,
+          "compiled": 7104,
+          "folded": 16960
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19104
+    },
+    {
+      "family": "structured",
+      "world": 3,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5227,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12158,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 282
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18048
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22778
+    },
+    {
+      "family": "structured",
+      "world": 3,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5227,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12158,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 282
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18048
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23034
+    },
+    {
+      "family": "structured",
+      "world": 3,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5227,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12158,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 282
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18048
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23546
+    },
+    {
+      "family": "structured",
+      "world": 4,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 26,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3342,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10252,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 26,
+          "raw": 594,
+          "compiled": 114,
+          "folded": 274
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1664,
+          "raw": 38016,
+          "compiled": 7296,
+          "folded": 17536
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19227
+    },
+    {
+      "family": "structured",
+      "world": 4,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22888
+    },
+    {
+      "family": "structured",
+      "world": 4,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23016
+    },
+    {
+      "family": "structured",
+      "world": 4,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23272
+    },
+    {
+      "family": "structured",
+      "world": 4,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23784
+    },
+    {
+      "family": "structured",
+      "world": 5,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3531,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10441,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 7,
+          "raw": 595,
+          "compiled": 115,
+          "folded": 275
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 435,
+          "raw": 38080,
+          "compiled": 7360,
+          "folded": 17600
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19480
+    },
+    {
+      "family": "structured",
+      "world": 5,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 22,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 23,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1429,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22888
+    },
+    {
+      "family": "structured",
+      "world": 5,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23016
+    },
+    {
+      "family": "structured",
+      "world": 5,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23272
+    },
+    {
+      "family": "structured",
+      "world": 5,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23784
+    },
+    {
+      "family": "structured",
+      "world": 6,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 8,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3486,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 10,
+          "raw": 591,
+          "compiled": 111,
+          "folded": 271
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 564,
+          "raw": 37824,
+          "compiled": 7104,
+          "folded": 17344
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19179
+    },
+    {
+      "family": "structured",
+      "world": 6,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5404,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12336,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22828
+    },
+    {
+      "family": "structured",
+      "world": 6,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5404,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12336,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22956
+    },
+    {
+      "family": "structured",
+      "world": 6,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5404,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12336,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23212
+    },
+    {
+      "family": "structured",
+      "world": 6,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5404,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12336,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23724
+    },
+    {
+      "family": "structured",
+      "world": 7,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 13,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3342,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10252,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 14,
+          "raw": 591,
+          "compiled": 111,
+          "folded": 271
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 872,
+          "raw": 37824,
+          "compiled": 7104,
+          "folded": 17344
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19035
+    },
+    {
+      "family": "structured",
+      "world": 7,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 25,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 25,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1615,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22888
+    },
+    {
+      "family": "structured",
+      "world": 7,
+      "n": 16,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 256,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 256,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23016
+    },
+    {
+      "family": "structured",
+      "world": 7,
+      "n": 32,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 512,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 512,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23272
+    },
+    {
+      "family": "structured",
+      "world": 7,
+      "n": 64,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1024,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5464,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 1024,
+      "compileCost": 2172,
+      "foldCost": 12396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23784
+    },
+    {
+      "family": "exceptions",
+      "world": 0,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 10,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3531,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10441,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 10,
+          "raw": 594,
+          "compiled": 114,
+          "folded": 274
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 685,
+          "raw": 38016,
+          "compiled": 7296,
+          "folded": 17536
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19416
+    },
+    {
+      "family": "exceptions",
+      "world": 0,
+      "n": 8,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 15,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 119,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5968,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 119,
+      "compileCost": 2172,
+      "foldCost": 12900,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 15,
+          "raw": 599,
+          "compiled": 119,
+          "folded": 279
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 995,
+          "raw": 38336,
+          "compiled": 7616,
+          "folded": 17856
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22807
+    },
+    {
+      "family": "exceptions",
+      "world": 0,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 17,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 298,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 298,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 17,
+          "raw": 621,
+          "compiled": 141,
+          "folded": 301
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1119,
+          "raw": 39744,
+          "compiled": 9024,
+          "folded": 19264
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27396
+    },
+    {
+      "family": "exceptions",
+      "world": 0,
+      "n": 32,
+      "known": 5,
+      "depth": 5,
+      "testCorrect": 26,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 767,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 767,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 26,
+          "raw": 664,
+          "compiled": 184,
+          "folded": 344
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1676,
+          "raw": 42496,
+          "compiled": 11776,
+          "folded": 22016
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30617
+    },
+    {
+      "family": "exceptions",
+      "world": 0,
+      "n": 64,
+      "known": 5,
+      "depth": 5,
+      "testCorrect": 31,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1550,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 1550,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 31,
+          "raw": 665,
+          "compiled": 185,
+          "folded": 345
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1986,
+          "raw": 42560,
+          "compiled": 11840,
+          "folded": 22080
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 31464
+    },
+    {
+      "family": "exceptions",
+      "world": 1,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 10,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 29,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3348,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 35
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10257,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 11,
+          "raw": 591,
+          "compiled": 111,
+          "folded": 263
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 685,
+          "raw": 37824,
+          "compiled": 7104,
+          "folded": 16832
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19040
+    },
+    {
+      "family": "exceptions",
+      "world": 1,
+      "n": 8,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 13,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 112,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5725,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 112,
+      "compileCost": 2172,
+      "foldCost": 12656,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 14,
+          "raw": 602,
+          "compiled": 122,
+          "folded": 277
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 871,
+          "raw": 38528,
+          "compiled": 7808,
+          "folded": 17728
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22748
+    },
+    {
+      "family": "exceptions",
+      "world": 1,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 21,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 310,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 310,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 21,
+          "raw": 623,
+          "compiled": 143,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1366,
+          "raw": 39872,
+          "compiled": 9152,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27238
+    },
+    {
+      "family": "exceptions",
+      "world": 1,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 21,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 699,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 699,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 21,
+          "raw": 641,
+          "compiled": 161,
+          "folded": 315
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1366,
+          "raw": 41024,
+          "compiled": 10304,
+          "folded": 20160
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28779
+    },
+    {
+      "family": "exceptions",
+      "world": 1,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1538,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 1538,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 661,
+          "compiled": 181,
+          "folded": 335
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 42304,
+          "compiled": 11584,
+          "folded": 21440
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30898
+    },
+    {
+      "family": "exceptions",
+      "world": 2,
+      "n": 4,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 11,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 69,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5716,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 69,
+      "compileCost": 2172,
+      "foldCost": 12648,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 12,
+          "raw": 594,
+          "compiled": 114,
+          "folded": 274
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 748,
+          "raw": 38016,
+          "compiled": 7296,
+          "folded": 17536
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22185
+    },
+    {
+      "family": "exceptions",
+      "world": 2,
+      "n": 8,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 13,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 137,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 137,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 13,
+          "raw": 610,
+          "compiled": 130,
+          "folded": 290
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 871,
+          "raw": 39040,
+          "compiled": 8320,
+          "folded": 18560
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 26531
+    },
+    {
+      "family": "exceptions",
+      "world": 2,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 24,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 310,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 310,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 24,
+          "raw": 625,
+          "compiled": 145,
+          "folded": 305
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1552,
+          "raw": 40000,
+          "compiled": 9280,
+          "folded": 19520
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27664
+    },
+    {
+      "family": "exceptions",
+      "world": 2,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 26,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 648,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 648,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 26,
+          "raw": 637,
+          "compiled": 157,
+          "folded": 317
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1676,
+          "raw": 40768,
+          "compiled": 10048,
+          "folded": 20288
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28770
+    },
+    {
+      "family": "exceptions",
+      "world": 2,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1337,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8405,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 1337,
+      "compileCost": 2715,
+      "foldCost": 15359,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 645,
+          "compiled": 165,
+          "folded": 325
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 41280,
+          "compiled": 10560,
+          "folded": 20800
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 29971
+    },
+    {
+      "family": "exceptions",
+      "world": 3,
+      "n": 4,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 11,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 69,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5908,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 69,
+      "compileCost": 2172,
+      "foldCost": 12840,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 12,
+          "raw": 599,
+          "compiled": 119,
+          "folded": 279
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 747,
+          "raw": 38336,
+          "compiled": 7616,
+          "folded": 17856
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22697
+    },
+    {
+      "family": "exceptions",
+      "world": 3,
+      "n": 8,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 18,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 140,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8330,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 140,
+      "compileCost": 2715,
+      "foldCost": 15284,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 18,
+          "raw": 616,
+          "compiled": 136,
+          "folded": 296
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1180,
+          "raw": 39424,
+          "compiled": 8704,
+          "folded": 18944
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 26843
+    },
+    {
+      "family": "exceptions",
+      "world": 3,
+      "n": 16,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 25,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 354,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8330,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 354,
+      "compileCost": 2715,
+      "foldCost": 15284,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 25,
+          "raw": 640,
+          "compiled": 160,
+          "folded": 320
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1614,
+          "raw": 40960,
+          "compiled": 10240,
+          "folded": 20480
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28593
+    },
+    {
+      "family": "exceptions",
+      "world": 3,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 28,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 729,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8330,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 729,
+      "compileCost": 2715,
+      "foldCost": 15284,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 28,
+          "raw": 640,
+          "compiled": 160,
+          "folded": 320
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1800,
+          "raw": 40960,
+          "compiled": 10240,
+          "folded": 20480
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28968
+    },
+    {
+      "family": "exceptions",
+      "world": 3,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1553,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8330,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 1553,
+      "compileCost": 2715,
+      "foldCost": 15284,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 658,
+          "compiled": 178,
+          "folded": 338
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 42112,
+          "compiled": 11392,
+          "folded": 21632
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30944
+    },
+    {
+      "family": "exceptions",
+      "world": 4,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 17,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3486,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10396,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 17,
+          "raw": 590,
+          "compiled": 110,
+          "folded": 270
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1118,
+          "raw": 37760,
+          "compiled": 7040,
+          "folded": 17280
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19115
+    },
+    {
+      "family": "exceptions",
+      "world": 4,
+      "n": 8,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 24,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 150,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8033,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 150,
+      "compileCost": 2715,
+      "foldCost": 14986,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 24,
+          "raw": 604,
+          "compiled": 124,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1552,
+          "raw": 38656,
+          "compiled": 7936,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 25787
+    },
+    {
+      "family": "exceptions",
+      "world": 4,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 25,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 310,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8033,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 310,
+      "compileCost": 2715,
+      "foldCost": 14986,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 25,
+          "raw": 622,
+          "compiled": 142,
+          "folded": 298
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1614,
+          "raw": 39808,
+          "compiled": 9088,
+          "folded": 19072
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27099
+    },
+    {
+      "family": "exceptions",
+      "world": 4,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 31,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 642,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8033,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 642,
+      "compileCost": 2715,
+      "foldCost": 14986,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 31,
+          "raw": 633,
+          "compiled": 153,
+          "folded": 307
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1986,
+          "raw": 40512,
+          "compiled": 9792,
+          "folded": 19648
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28135
+    },
+    {
+      "family": "exceptions",
+      "world": 4,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1558,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8033,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 1558,
+      "compileCost": 2715,
+      "foldCost": 14986,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 657,
+          "compiled": 177,
+          "folded": 332
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 42048,
+          "compiled": 11328,
+          "folded": 21248
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30587
+    },
+    {
+      "family": "exceptions",
+      "world": 5,
+      "n": 4,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 20,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 69,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5407,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 69,
+      "compileCost": 2172,
+      "foldCost": 12338,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 20,
+          "raw": 602,
+          "compiled": 122,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1304,
+          "raw": 38528,
+          "compiled": 7808,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22387
+    },
+    {
+      "family": "exceptions",
+      "world": 5,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 12,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5407,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12338,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 12,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 282
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 810,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18048
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22830
+    },
+    {
+      "family": "exceptions",
+      "world": 5,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 22,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 310,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8021,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 310,
+      "compileCost": 2715,
+      "foldCost": 14974,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 22,
+          "raw": 622,
+          "compiled": 142,
+          "folded": 296
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1428,
+          "raw": 39808,
+          "compiled": 9088,
+          "folded": 18944
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27087
+    },
+    {
+      "family": "exceptions",
+      "world": 5,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 29,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 665,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8021,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 665,
+      "compileCost": 2715,
+      "foldCost": 14974,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 29,
+          "raw": 638,
+          "compiled": 158,
+          "folded": 310
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1862,
+          "raw": 40832,
+          "compiled": 10112,
+          "folded": 19840
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28466
+    },
+    {
+      "family": "exceptions",
+      "world": 5,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1558,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8021,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 1558,
+      "compileCost": 2715,
+      "foldCost": 14974,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 657,
+          "compiled": 177,
+          "folded": 329
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 42048,
+          "compiled": 11328,
+          "folded": 21056
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30575
+    },
+    {
+      "family": "exceptions",
+      "world": 6,
+      "n": 4,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 13,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 64,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5407,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 64,
+      "compileCost": 2172,
+      "foldCost": 12338,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 13,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 870,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22766
+    },
+    {
+      "family": "exceptions",
+      "world": 6,
+      "n": 8,
+      "known": 4,
+      "depth": 3,
+      "testCorrect": 16,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 35,
+      "symbols": 6,
+      "fitW": {
+        "fit": 140,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5407,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 41
+      },
+      "fitCost": 140,
+      "compileCost": 2172,
+      "foldCost": 12338,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 17,
+          "raw": 614,
+          "compiled": 134,
+          "folded": 280
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1058,
+          "raw": 39296,
+          "compiled": 8576,
+          "folded": 17920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23226
+    },
+    {
+      "family": "exceptions",
+      "world": 6,
+      "n": 16,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 19,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 348,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 348,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 21,
+          "raw": 642,
+          "compiled": 162,
+          "folded": 317
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1245,
+          "raw": 41088,
+          "compiled": 10368,
+          "folded": 20288
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28492
+    },
+    {
+      "family": "exceptions",
+      "world": 6,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 25,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 759,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 759,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 26,
+          "raw": 654,
+          "compiled": 174,
+          "folded": 330
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1616,
+          "raw": 41856,
+          "compiled": 11136,
+          "folded": 21120
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 29671
+    },
+    {
+      "family": "exceptions",
+      "world": 6,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 41,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1563,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8108,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 47
+      },
+      "fitCost": 1563,
+      "compileCost": 2715,
+      "foldCost": 15061,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 656,
+          "compiled": 176,
+          "folded": 332
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 41984,
+          "compiled": 11264,
+          "folded": 21248
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30603
+    },
+    {
+      "family": "exceptions",
+      "world": 7,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 10,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 48,
+      "foldSlots": 30,
+      "symbols": 6,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 48,
+        "verify": 1581,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3531,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5814,
+        "route": 0,
+        "exec": 0,
+        "prune": 36
+      },
+      "fitCost": 50,
+      "compileCost": 1629,
+      "foldCost": 10441,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 11,
+          "raw": 595,
+          "compiled": 115,
+          "folded": 275
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 686,
+          "raw": 38080,
+          "compiled": 7360,
+          "folded": 17600
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19480
+    },
+    {
+      "family": "exceptions",
+      "world": 7,
+      "n": 8,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 13,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 64,
+      "foldSlots": 36,
+      "symbols": 6,
+      "fitW": {
+        "fit": 128,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 64,
+        "verify": 2108,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5716,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5830,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 128,
+      "compileCost": 2172,
+      "foldCost": 12648,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 13,
+          "raw": 608,
+          "compiled": 128,
+          "folded": 288
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 870,
+          "raw": 38912,
+          "compiled": 8192,
+          "folded": 18432
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 23140
+    },
+    {
+      "family": "exceptions",
+      "world": 7,
+      "n": 16,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 21,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 286,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8090,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 286,
+      "compileCost": 2715,
+      "foldCost": 15044,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 21,
+          "raw": 621,
+          "compiled": 141,
+          "folded": 301
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1366,
+          "raw": 39744,
+          "compiled": 9024,
+          "folded": 19264
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27069
+    },
+    {
+      "family": "exceptions",
+      "world": 7,
+      "n": 32,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 25,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 630,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8090,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 630,
+      "compileCost": 2715,
+      "foldCost": 15044,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 25,
+          "raw": 638,
+          "compiled": 158,
+          "folded": 318
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 1614,
+          "raw": 40832,
+          "compiled": 10112,
+          "folded": 20352
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 28501
+    },
+    {
+      "family": "exceptions",
+      "world": 7,
+      "n": 64,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 32,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 80,
+      "foldSlots": 42,
+      "symbols": 6,
+      "fitW": {
+        "fit": 1563,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 80,
+        "verify": 2635,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 8090,
+        "compose": 6,
+        "verify": 1054,
+        "replay": 5846,
+        "route": 0,
+        "exec": 0,
+        "prune": 48
+      },
+      "fitCost": 1563,
+      "compileCost": 2715,
+      "foldCost": 15044,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 32,
+          "raw": 657,
+          "compiled": 177,
+          "folded": 337
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 2048,
+          "raw": 42048,
+          "compiled": 11328,
+          "folded": 21568
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30650
+    },
+    {
+      "family": "unstructured",
+      "world": 0,
+      "n": 4,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 56,
+      "foldSlots": 56,
+      "symbols": 0,
+      "fitW": {
+        "fit": 64,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 56,
+        "verify": 1860,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 2500,
+        "compose": 0,
+        "verify": 0,
+        "replay": 56,
+        "route": 0,
+        "exec": 0,
+        "prune": 56
+      },
+      "fitCost": 64,
+      "compileCost": 1916,
+      "foldCost": 2612,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 544,
+          "compiled": 128,
+          "folded": 544
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 169,
+          "raw": 34816,
+          "compiled": 8192,
+          "folded": 34816
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 12784
+    },
+    {
+      "family": "unstructured",
+      "world": 0,
+      "n": 8,
+      "known": 6,
+      "depth": 5,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 84,
+      "foldSlots": 83,
+      "symbols": 1,
+      "fitW": {
+        "fit": 187,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 84,
+        "verify": 2790,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 10575,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1045,
+        "route": 0,
+        "exec": 0,
+        "prune": 84
+      },
+      "fitCost": 187,
+      "compileCost": 2874,
+      "foldCost": 11798,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 564,
+          "compiled": 148,
+          "folded": 551
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 292,
+          "raw": 36096,
+          "compiled": 9472,
+          "folded": 35264
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 24331
+    },
+    {
+      "family": "unstructured",
+      "world": 0,
+      "n": 16,
+      "known": 7,
+      "depth": 4,
+      "testCorrect": 3,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 400,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 14071,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 400,
+      "compileCost": 3353,
+      "foldCost": 15322,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 591,
+          "compiled": 175,
+          "folded": 582
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 226,
+          "raw": 37824,
+          "compiled": 11200,
+          "folded": 37248
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30275
+    },
+    {
+      "family": "unstructured",
+      "world": 0,
+      "n": 32,
+      "known": 8,
+      "depth": 6,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 111,
+      "symbols": 1,
+      "fitW": {
+        "fit": 926,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 17651,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1073,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 926,
+      "compileCost": 3832,
+      "foldCost": 18930,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 612,
+          "compiled": 196,
+          "folded": 607
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 346,
+          "raw": 39168,
+          "compiled": 12544,
+          "folded": 38848
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 36232
+    },
+    {
+      "family": "unstructured",
+      "world": 0,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 3,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 111,
+      "symbols": 1,
+      "fitW": {
+        "fit": 2138,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 17651,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1073,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2138,
+      "compileCost": 3832,
+      "foldCost": 18930,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 654,
+          "compiled": 238,
+          "folded": 643
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 232,
+          "raw": 41856,
+          "compiled": 15232,
+          "folded": 41152
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 40132
+    },
+    {
+      "family": "unstructured",
+      "world": 1,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 42,
+      "foldSlots": 42,
+      "symbols": 0,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 42,
+        "verify": 1395,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 1446,
+        "compose": 0,
+        "verify": 0,
+        "replay": 42,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 50,
+      "compileCost": 1437,
+      "foldCost": 1530,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 2,
+          "raw": 528,
+          "compiled": 112,
+          "folded": 528
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 181,
+          "raw": 33792,
+          "compiled": 7168,
+          "folded": 33792
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 10185
+    },
+    {
+      "family": "unstructured",
+      "world": 1,
+      "n": 8,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 1,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 70,
+      "foldSlots": 69,
+      "symbols": 1,
+      "fitW": {
+        "fit": 135,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 70,
+        "verify": 2325,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 7186,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1031,
+        "route": 0,
+        "exec": 0,
+        "prune": 70
+      },
+      "fitCost": 135,
+      "compileCost": 2395,
+      "foldCost": 8381,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 1,
+          "raw": 539,
+          "compiled": 123,
+          "folded": 523
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 118,
+          "raw": 34496,
+          "compiled": 7872,
+          "folded": 33472
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 18783
+    },
+    {
+      "family": "unstructured",
+      "world": 1,
+      "n": 16,
+      "known": 6,
+      "depth": 6,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 84,
+      "foldSlots": 83,
+      "symbols": 1,
+      "fitW": {
+        "fit": 417,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 84,
+        "verify": 2790,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 10110,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1045,
+        "route": 0,
+        "exec": 0,
+        "prune": 84
+      },
+      "fitCost": 417,
+      "compileCost": 2874,
+      "foldCost": 11333,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 7,
+          "raw": 577,
+          "compiled": 161,
+          "folded": 558
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 419,
+          "raw": 36928,
+          "compiled": 10304,
+          "folded": 35712
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 24928
+    },
+    {
+      "family": "unstructured",
+      "world": 1,
+      "n": 32,
+      "known": 7,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 981,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 13619,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 981,
+      "compileCost": 3353,
+      "foldCost": 14870,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 622,
+          "compiled": 206,
+          "folded": 604
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 308,
+          "raw": 39808,
+          "compiled": 13184,
+          "folded": 38656
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 32388
+    },
+    {
+      "family": "unstructured",
+      "world": 1,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2116,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26009,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 111
+      },
+      "fitCost": 2116,
+      "compileCost": 3832,
+      "foldCost": 28342,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 648,
+          "compiled": 232,
+          "folded": 620
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 299,
+          "raw": 41472,
+          "compiled": 14848,
+          "folded": 39680
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 49138
+    },
+    {
+      "family": "unstructured",
+      "world": 2,
+      "n": 4,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 9,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 56,
+      "foldSlots": 56,
+      "symbols": 0,
+      "fitW": {
+        "fit": 64,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 56,
+        "verify": 1860,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 2605,
+        "compose": 0,
+        "verify": 0,
+        "replay": 56,
+        "route": 0,
+        "exec": 0,
+        "prune": 56
+      },
+      "fitCost": 64,
+      "compileCost": 1916,
+      "foldCost": 2717,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 9,
+          "raw": 544,
+          "compiled": 128,
+          "folded": 544
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 618,
+          "raw": 34816,
+          "compiled": 8192,
+          "folded": 34816
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 12889
+    },
+    {
+      "family": "unstructured",
+      "world": 2,
+      "n": 8,
+      "known": 6,
+      "depth": 3,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 84,
+      "foldSlots": 83,
+      "symbols": 1,
+      "fitW": {
+        "fit": 152,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 84,
+        "verify": 2790,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 11036,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1045,
+        "route": 0,
+        "exec": 0,
+        "prune": 84
+      },
+      "fitCost": 152,
+      "compileCost": 2874,
+      "foldCost": 12259,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 562,
+          "compiled": 146,
+          "folded": 548
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 311,
+          "raw": 35968,
+          "compiled": 9344,
+          "folded": 35072
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 24629
+    },
+    {
+      "family": "unstructured",
+      "world": 2,
+      "n": 16,
+      "known": 7,
+      "depth": 6,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 410,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 14522,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 410,
+      "compileCost": 3353,
+      "foldCost": 15773,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 7,
+          "raw": 583,
+          "compiled": 167,
+          "folded": 575
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 436,
+          "raw": 37312,
+          "compiled": 10688,
+          "folded": 36800
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 30224
+    },
+    {
+      "family": "unstructured",
+      "world": 2,
+      "n": 32,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 994,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 27310,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 994,
+      "compileCost": 3832,
+      "foldCost": 29644,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 619,
+          "compiled": 203,
+          "folded": 600
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 183,
+          "raw": 39616,
+          "compiled": 12992,
+          "folded": 38400
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 47462
+    },
+    {
+      "family": "unstructured",
+      "world": 2,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2138,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 27310,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2138,
+      "compileCost": 3832,
+      "foldCost": 29644,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 641,
+          "compiled": 225,
+          "folded": 618
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 369,
+          "raw": 41024,
+          "compiled": 14400,
+          "folded": 39552
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 50014
+    },
+    {
+      "family": "unstructured",
+      "world": 3,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 42,
+      "foldSlots": 42,
+      "symbols": 0,
+      "fitW": {
+        "fit": 57,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 42,
+        "verify": 1395,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 1446,
+        "compose": 0,
+        "verify": 0,
+        "replay": 42,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 57,
+      "compileCost": 1437,
+      "foldCost": 1530,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 527,
+          "compiled": 111,
+          "folded": 527
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 358,
+          "raw": 33728,
+          "compiled": 7104,
+          "folded": 33728
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 10128
+    },
+    {
+      "family": "unstructured",
+      "world": 3,
+      "n": 8,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 3,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 70,
+      "foldSlots": 70,
+      "symbols": 0,
+      "fitW": {
+        "fit": 140,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 70,
+        "verify": 2325,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3645,
+        "compose": 0,
+        "verify": 0,
+        "replay": 70,
+        "route": 0,
+        "exec": 0,
+        "prune": 70
+      },
+      "fitCost": 140,
+      "compileCost": 2395,
+      "foldCost": 3785,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 553,
+          "compiled": 137,
+          "folded": 553
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 230,
+          "raw": 35392,
+          "compiled": 8768,
+          "folded": 35392
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 15088
+    },
+    {
+      "family": "unstructured",
+      "world": 3,
+      "n": 16,
+      "known": 6,
+      "depth": 5,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 84,
+      "foldSlots": 84,
+      "symbols": 0,
+      "fitW": {
+        "fit": 402,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 84,
+        "verify": 2790,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 5076,
+        "compose": 0,
+        "verify": 0,
+        "replay": 84,
+        "route": 0,
+        "exec": 0,
+        "prune": 84
+      },
+      "fitCost": 402,
+      "compileCost": 2874,
+      "foldCost": 5244,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 2,
+          "raw": 594,
+          "compiled": 178,
+          "folded": 594
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 166,
+          "raw": 38016,
+          "compiled": 11392,
+          "folded": 38016
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19912
+    },
+    {
+      "family": "unstructured",
+      "world": 3,
+      "n": 32,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 982,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 25088,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 982,
+      "compileCost": 3832,
+      "foldCost": 27422,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 2,
+          "raw": 628,
+          "compiled": 212,
+          "folded": 611
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 171,
+          "raw": 40192,
+          "compiled": 13568,
+          "folded": 39104
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 45804
+    },
+    {
+      "family": "unstructured",
+      "world": 3,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 3,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2129,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 25088,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2129,
+      "compileCost": 3832,
+      "foldCost": 27422,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 649,
+          "compiled": 233,
+          "folded": 631
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 236,
+          "raw": 41536,
+          "compiled": 14912,
+          "folded": 40384
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 48295
+    },
+    {
+      "family": "unstructured",
+      "world": 4,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 42,
+      "foldSlots": 42,
+      "symbols": 0,
+      "fitW": {
+        "fit": 50,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 42,
+        "verify": 1395,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 1485,
+        "compose": 0,
+        "verify": 0,
+        "replay": 42,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 50,
+      "compileCost": 1437,
+      "foldCost": 1569,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 530,
+          "compiled": 114,
+          "folded": 530
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 373,
+          "raw": 33920,
+          "compiled": 7296,
+          "folded": 33920
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 10352
+    },
+    {
+      "family": "unstructured",
+      "world": 4,
+      "n": 8,
+      "known": 5,
+      "depth": 3,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 70,
+      "foldSlots": 70,
+      "symbols": 0,
+      "fitW": {
+        "fit": 158,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 70,
+        "verify": 2325,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 3775,
+        "compose": 0,
+        "verify": 0,
+        "replay": 70,
+        "route": 0,
+        "exec": 0,
+        "prune": 70
+      },
+      "fitCost": 158,
+      "compileCost": 2395,
+      "foldCost": 3915,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 2,
+          "raw": 559,
+          "compiled": 143,
+          "folded": 559
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 172,
+          "raw": 35776,
+          "compiled": 9152,
+          "folded": 35776
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 15620
+    },
+    {
+      "family": "unstructured",
+      "world": 4,
+      "n": 16,
+      "known": 7,
+      "depth": 5,
+      "testCorrect": 1,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 395,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 13713,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 395,
+      "compileCost": 3353,
+      "foldCost": 14964,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 1,
+          "raw": 585,
+          "compiled": 169,
+          "folded": 582
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 120,
+          "raw": 37440,
+          "compiled": 10816,
+          "folded": 37248
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 29528
+    },
+    {
+      "family": "unstructured",
+      "world": 4,
+      "n": 32,
+      "known": 8,
+      "depth": 6,
+      "testCorrect": 3,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 3,
+      "fitW": {
+        "fit": 995,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 34085,
+        "compose": 3,
+        "verify": 279,
+        "replay": 2995,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 995,
+      "compileCost": 3832,
+      "foldCost": 37474,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 3,
+          "raw": 623,
+          "compiled": 207,
+          "folded": 600
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 240,
+          "raw": 39872,
+          "compiled": 13248,
+          "folded": 38400
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 55549
+    },
+    {
+      "family": "unstructured",
+      "world": 4,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 2,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 3,
+      "fitW": {
+        "fit": 2155,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 34085,
+        "compose": 3,
+        "verify": 279,
+        "replay": 2995,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2155,
+      "compileCost": 3832,
+      "foldCost": 37474,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 2,
+          "raw": 643,
+          "compiled": 227,
+          "folded": 609
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 179,
+          "raw": 41152,
+          "compiled": 14528,
+          "folded": 38976
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 57989
+    },
+    {
+      "family": "unstructured",
+      "world": 5,
+      "n": 4,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 56,
+      "foldSlots": 56,
+      "symbols": 0,
+      "fitW": {
+        "fit": 64,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 56,
+        "verify": 1860,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 2292,
+        "compose": 0,
+        "verify": 0,
+        "replay": 56,
+        "route": 0,
+        "exec": 0,
+        "prune": 56
+      },
+      "fitCost": 64,
+      "compileCost": 1916,
+      "foldCost": 2404,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 544,
+          "compiled": 128,
+          "folded": 544
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 361,
+          "raw": 34816,
+          "compiled": 8192,
+          "folded": 34816
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 12576
+    },
+    {
+      "family": "unstructured",
+      "world": 5,
+      "n": 8,
+      "known": 6,
+      "depth": 4,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 84,
+      "foldSlots": 83,
+      "symbols": 1,
+      "fitW": {
+        "fit": 184,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 84,
+        "verify": 2790,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 9426,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1045,
+        "route": 0,
+        "exec": 0,
+        "prune": 84
+      },
+      "fitCost": 184,
+      "compileCost": 2874,
+      "foldCost": 10649,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 560,
+          "compiled": 144,
+          "folded": 542
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 348,
+          "raw": 35840,
+          "compiled": 9216,
+          "folded": 34688
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 22923
+    },
+    {
+      "family": "unstructured",
+      "world": 5,
+      "n": 16,
+      "known": 7,
+      "depth": 6,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 409,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 12460,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 409,
+      "compileCost": 3353,
+      "foldCost": 13711,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 572,
+          "compiled": 156,
+          "folded": 564
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 283,
+          "raw": 36608,
+          "compiled": 9984,
+          "folded": 36096
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 27457
+    },
+    {
+      "family": "unstructured",
+      "world": 5,
+      "n": 32,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 987,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 23768,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 987,
+      "compileCost": 3832,
+      "foldCost": 26102,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 608,
+          "compiled": 192,
+          "folded": 583
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 282,
+          "raw": 38912,
+          "compiled": 12288,
+          "folded": 37312
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 43209
+    },
+    {
+      "family": "unstructured",
+      "world": 5,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2134,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 23768,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2134,
+      "compileCost": 3832,
+      "foldCost": 26102,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 652,
+          "compiled": 236,
+          "folded": 632
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 280,
+          "raw": 41728,
+          "compiled": 15104,
+          "folded": 40448
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 47172
+    },
+    {
+      "family": "unstructured",
+      "world": 6,
+      "n": 4,
+      "known": 4,
+      "depth": 2,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 56,
+      "foldSlots": 56,
+      "symbols": 0,
+      "fitW": {
+        "fit": 64,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 56,
+        "verify": 1860,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 2500,
+        "compose": 0,
+        "verify": 0,
+        "replay": 56,
+        "route": 0,
+        "exec": 0,
+        "prune": 56
+      },
+      "fitCost": 64,
+      "compileCost": 1916,
+      "foldCost": 2612,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 544,
+          "compiled": 128,
+          "folded": 544
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 297,
+          "raw": 34816,
+          "compiled": 8192,
+          "folded": 34816
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 12784
+    },
+    {
+      "family": "unstructured",
+      "world": 6,
+      "n": 8,
+      "known": 7,
+      "depth": 4,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 98,
+      "foldSlots": 97,
+      "symbols": 1,
+      "fitW": {
+        "fit": 180,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 98,
+        "verify": 3255,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 14250,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1059,
+        "route": 0,
+        "exec": 0,
+        "prune": 98
+      },
+      "fitCost": 180,
+      "compileCost": 3353,
+      "foldCost": 15501,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 572,
+          "compiled": 156,
+          "folded": 561
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 414,
+          "raw": 36608,
+          "compiled": 9984,
+          "folded": 35904
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 29018
+    },
+    {
+      "family": "unstructured",
+      "world": 6,
+      "n": 16,
+      "known": 8,
+      "depth": 6,
+      "testCorrect": 7,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 408,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26701,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 408,
+      "compileCost": 3832,
+      "foldCost": 29035,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 7,
+          "raw": 579,
+          "compiled": 163,
+          "folded": 562
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 478,
+          "raw": 37056,
+          "compiled": 10432,
+          "folded": 35968
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 43707
+    },
+    {
+      "family": "unstructured",
+      "world": 6,
+      "n": 32,
+      "known": 8,
+      "depth": 6,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 941,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26701,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 941,
+      "compileCost": 3832,
+      "foldCost": 29035,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 614,
+          "compiled": 198,
+          "folded": 594
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 302,
+          "raw": 39296,
+          "compiled": 12672,
+          "folded": 38016
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 46480
+    },
+    {
+      "family": "unstructured",
+      "world": 6,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 110,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2105,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26701,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 112
+      },
+      "fitCost": 2105,
+      "compileCost": 3832,
+      "foldCost": 29035,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 645,
+          "compiled": 229,
+          "folded": 620
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 289,
+          "raw": 41280,
+          "compiled": 14656,
+          "folded": 39680
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 49628
+    },
+    {
+      "family": "unstructured",
+      "world": 7,
+      "n": 4,
+      "known": 3,
+      "depth": 2,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 4,
+      "old": 0,
+      "oldN": 0,
+      "rawSlots": 42,
+      "foldSlots": 41,
+      "symbols": 1,
+      "fitW": {
+        "fit": 57,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 42,
+        "verify": 1395,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 2561,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1003,
+        "route": 0,
+        "exec": 0,
+        "prune": 42
+      },
+      "fitCost": 57,
+      "compileCost": 1437,
+      "foldCost": 3700,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 5,
+          "raw": 526,
+          "compiled": 110,
+          "folded": 494
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 352,
+          "raw": 33664,
+          "compiled": 7040,
+          "folded": 31616
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 12234
+    },
+    {
+      "family": "unstructured",
+      "world": 7,
+      "n": 8,
+      "known": 5,
+      "depth": 4,
+      "testCorrect": 5,
+      "testN": 32,
+      "retained": 8,
+      "old": 4,
+      "oldN": 4,
+      "rawSlots": 70,
+      "foldSlots": 68,
+      "symbols": 1,
+      "fitW": {
+        "fit": 168,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 70,
+        "verify": 2325,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 7134,
+        "compose": 1,
+        "verify": 93,
+        "replay": 1031,
+        "route": 0,
+        "exec": 0,
+        "prune": 69
+      },
+      "fitCost": 168,
+      "compileCost": 2395,
+      "foldCost": 8328,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 6,
+          "raw": 556,
+          "compiled": 140,
+          "folded": 525
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 419,
+          "raw": 35584,
+          "compiled": 8960,
+          "folded": 33600
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 19851
+    },
+    {
+      "family": "unstructured",
+      "world": 7,
+      "n": 16,
+      "known": 8,
+      "depth": 5,
+      "testCorrect": 6,
+      "testN": 32,
+      "retained": 16,
+      "old": 8,
+      "oldN": 8,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 2,
+      "fitW": {
+        "fit": 418,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26212,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 111
+      },
+      "fitCost": 418,
+      "compileCost": 3832,
+      "foldCost": 28545,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 8,
+          "raw": 597,
+          "compiled": 181,
+          "folded": 570
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 481,
+          "raw": 38208,
+          "compiled": 11584,
+          "folded": 36480
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 44379
+    },
+    {
+      "family": "unstructured",
+      "world": 7,
+      "n": 32,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 4,
+      "testN": 32,
+      "retained": 32,
+      "old": 16,
+      "oldN": 16,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 2,
+      "fitW": {
+        "fit": 967,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26212,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 111
+      },
+      "fitCost": 967,
+      "compileCost": 3832,
+      "foldCost": 28545,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 4,
+          "raw": 630,
+          "compiled": 214,
+          "folded": 595
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 286,
+          "raw": 40320,
+          "compiled": 13696,
+          "folded": 38080
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 47040
+    },
+    {
+      "family": "unstructured",
+      "world": 7,
+      "n": 64,
+      "known": 8,
+      "depth": 7,
+      "testCorrect": 8,
+      "testN": 32,
+      "retained": 64,
+      "old": 32,
+      "oldN": 32,
+      "rawSlots": 112,
+      "foldSlots": 109,
+      "symbols": 2,
+      "fitW": {
+        "fit": 2169,
+        "scan": 0,
+        "compose": 0,
+        "verify": 0,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "cmpW": {
+        "fit": 0,
+        "scan": 0,
+        "compose": 112,
+        "verify": 3720,
+        "replay": 0,
+        "route": 0,
+        "exec": 0,
+        "prune": 0
+      },
+      "foldW": {
+        "fit": 0,
+        "scan": 26212,
+        "compose": 2,
+        "verify": 186,
+        "replay": 2034,
+        "route": 0,
+        "exec": 0,
+        "prune": 111
+      },
+      "fitCost": 2169,
+      "compileCost": 3832,
+      "foldCost": 28545,
+      "query": {
+        "1": {
+          "n": 32,
+          "agreement": 32,
+          "outputCorrect": 8,
+          "raw": 657,
+          "compiled": 241,
+          "folded": 633
+        },
+        "64": {
+          "n": 2048,
+          "agreement": 2048,
+          "outputCorrect": 544,
+          "raw": 42048,
+          "compiled": 15424,
+          "folded": 40512
+        }
+      },
+      "chosen": "compiled",
+      "observedTotal": 49970
+    }
+  ]
+}
