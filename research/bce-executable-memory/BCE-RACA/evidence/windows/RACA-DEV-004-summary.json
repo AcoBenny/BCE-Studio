@@ -1,0 +1,415 @@
+{
+  "status": "PASS_DEVELOPMENT_SEMANTICS",
+  "performance": "NO_BENEFIT",
+  "run": 49257423166,
+  "job": 151542537971,
+  "source_commit": "89408e055ce9d04bce8889b75288c38a96ebc0f4",
+  "log_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/49257423166/job/151542537971",
+  "baseline": {
+    "classification": "R2_SOURCE_REBUILD_NOT_HISTORICAL_MB6",
+    "historical_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+    "sha256": "5e1f08f4415de64bfeaa6a6d977a2fa7c48ed2a681a38b933c3d0a5e443a47bb"
+  },
+  "candidate": {
+    "sha256": "2b968e4757ea660581f8c34017f9f11d2db370acf65d9c68f0c9bc3ae3506298"
+  },
+  "source_pins": {
+    "lib.rs": "323601e1912962027a09eb3f17ec6e40f4dd521d",
+    "main.rs": "b667aa1d9d9eb5025de3a3f2e8bd5cd354617321",
+    "raca.rs": "891632991de6e295573cda8596f9dfb1f6ac3a56"
+  },
+  "generated_r2": {
+    "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+    "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+    "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+    "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+    "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+    "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+    "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+    "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+    "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+    "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+    "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+    "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+    "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+    "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+  },
+  "steps": [
+    {
+      "name": "restore-frozen",
+      "returncode": 0,
+      "seconds": 3
+    },
+    {
+      "name": "r2-generate",
+      "returncode": 0,
+      "seconds": 0.11
+    },
+    {
+      "name": "toolchain",
+      "returncode": 0,
+      "seconds": 1.875
+    },
+    {
+      "name": "rust-version",
+      "returncode": 0,
+      "seconds": 0.031
+    },
+    {
+      "name": "locked-fetch",
+      "returncode": 0,
+      "seconds": 3.406
+    },
+    {
+      "name": "baseline-build",
+      "returncode": 0,
+      "seconds": 47.532
+    },
+    {
+      "name": "candidate-build",
+      "returncode": 0,
+      "seconds": 7.313
+    },
+    {
+      "name": "raca-unit",
+      "returncode": 0,
+      "seconds": 1.031
+    }
+  ],
+  "summary": {
+    "baseline_sha256": "5e1f08f4415de64bfeaa6a6d977a2fa7c48ed2a681a38b933c3d0a5e443a47bb",
+    "candidate_sha256": "2b968e4757ea660581f8c34017f9f11d2db370acf65d9c68f0c9bc3ae3506298",
+    "classification": "R2_SOURCE_REBUILD_NOT_HISTORICAL_MB6",
+    "commit": "89408e055ce9d04bce8889b75288c38a96ebc0f4",
+    "controls": [
+      "structural_previews",
+      "unsupported_previews",
+      "revision",
+      "same_process_refresh",
+      "conflict",
+      "contrary"
+    ],
+    "elapsed_ms": 2047,
+    "historical_sha256": "e705dd71898e18f2469b4b1479d35e385ab91e5fb2801660a71c2356633d6b10",
+    "independent_acceptance": "HOLD",
+    "performance": "NO_BENEFIT",
+    "raw_result_sha256": "d64c7779df12df2b27beba054ad1727a1cc3971f176eff5dfcfdae54a5992b23",
+    "reason": null,
+    "status": "PASS_DEVELOPMENT_SEMANTICS",
+    "workloads": {
+      "hot": {
+        "disabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            31,
+            32,
+            31
+          ],
+          "work": 438
+        },
+        "disabled_vs_mb6": {
+          "baseline_work": 438,
+          "benefit_signal": false,
+          "candidate_work": 438,
+          "p95_regression": 0.032258064516129004,
+          "paired_wall_reduction": 0,
+          "work_reduction": 0
+        },
+        "enabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            31,
+            15,
+            32
+          ],
+          "work": 522
+        },
+        "enabled_vs_mb6": {
+          "baseline_work": 438,
+          "benefit_signal": false,
+          "candidate_work": 522,
+          "p95_regression": 0.032258064516129004,
+          "paired_wall_reduction": 0,
+          "work_reduction": -0.19178082191780832
+        },
+        "mb6": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            31,
+            31,
+            31
+          ],
+          "work": 438
+        }
+      },
+      "mixed": {
+        "disabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 42,
+            "REFUTED": 0,
+            "UNKNOWN": 18
+          },
+          "wall_ms": [
+            47,
+            32,
+            47
+          ],
+          "work": 3570
+        },
+        "disabled_vs_mb6": {
+          "baseline_work": 3570,
+          "benefit_signal": false,
+          "candidate_work": 3570,
+          "p95_regression": 0.46875,
+          "paired_wall_reduction": -0.4838709677419355,
+          "work_reduction": 0
+        },
+        "enabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 42,
+            "REFUTED": 0,
+            "UNKNOWN": 18
+          },
+          "wall_ms": [
+            31,
+            31,
+            31
+          ],
+          "work": 3564
+        },
+        "enabled_vs_mb6": {
+          "baseline_work": 3570,
+          "benefit_signal": false,
+          "candidate_work": 3564,
+          "p95_regression": -0.03125,
+          "paired_wall_reduction": 0,
+          "work_reduction": 0.001680672268907557
+        },
+        "mb6": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 42,
+            "REFUTED": 0,
+            "UNKNOWN": 18
+          },
+          "wall_ms": [
+            31,
+            31,
+            32
+          ],
+          "work": 3570
+        }
+      },
+      "shift": {
+        "disabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            32,
+            31,
+            31
+          ],
+          "work": 516
+        },
+        "disabled_vs_mb6": {
+          "baseline_work": 516,
+          "benefit_signal": false,
+          "candidate_work": 516,
+          "p95_regression": 0,
+          "paired_wall_reduction": 0,
+          "work_reduction": 0
+        },
+        "enabled": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            31,
+            31,
+            31
+          ],
+          "work": 684
+        },
+        "enabled_vs_mb6": {
+          "baseline_work": 516,
+          "benefit_signal": false,
+          "candidate_work": 684,
+          "p95_regression": -0.03125,
+          "paired_wall_reduction": 0,
+          "work_reduction": -0.3255813953488371
+        },
+        "mb6": {
+          "groups": 3,
+          "queries": 60,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 60,
+            "REFUTED": 0,
+            "UNKNOWN": 0
+          },
+          "wall_ms": [
+            31,
+            32,
+            31
+          ],
+          "work": 516
+        }
+      },
+      "unique": {
+        "disabled": {
+          "groups": 3,
+          "queries": 36,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 27,
+            "REFUTED": 0,
+            "UNKNOWN": 9
+          },
+          "wall_ms": [
+            31,
+            31,
+            31
+          ],
+          "work": 3267
+        },
+        "disabled_vs_mb6": {
+          "baseline_work": 3267,
+          "benefit_signal": false,
+          "candidate_work": 3267,
+          "p95_regression": 0,
+          "paired_wall_reduction": 0,
+          "work_reduction": 0
+        },
+        "enabled": {
+          "groups": 3,
+          "queries": 36,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 27,
+            "REFUTED": 0,
+            "UNKNOWN": 9
+          },
+          "wall_ms": [
+            32,
+            31,
+            32
+          ],
+          "work": 3273
+        },
+        "enabled_vs_mb6": {
+          "baseline_work": 3267,
+          "benefit_signal": false,
+          "candidate_work": 3273,
+          "p95_regression": 0.032258064516129004,
+          "paired_wall_reduction": -0.03225806451612903,
+          "work_reduction": -0.0018365472910928382
+        },
+        "mb6": {
+          "groups": 3,
+          "queries": 36,
+          "statuses": {
+            "CONFLICT": 0,
+            "HOLD": 0,
+            "OK": 27,
+            "REFUTED": 0,
+            "UNKNOWN": 9
+          },
+          "wall_ms": [
+            31,
+            31,
+            31
+          ],
+          "work": 3267
+        }
+      }
+    }
+  },
+  "checks": {
+    "oracle_row_count": 648,
+    "distinct_goals": 14,
+    "issues": [],
+    "source_pins_match": true,
+    "totals": {
+      "mb6": {
+        "queries": 216,
+        "ok": 189,
+        "unknown": 27,
+        "work": 7791,
+        "hits": 135
+      },
+      "disabled": {
+        "queries": 216,
+        "ok": 189,
+        "unknown": 27,
+        "work": 7791,
+        "hits": 135
+      },
+      "enabled": {
+        "queries": 216,
+        "ok": 189,
+        "unknown": 27,
+        "work": 8043,
+        "hits": 126
+      }
+    }
+  },
+  "limitations": [
+    "Binary hashes and raw-result hash are runner-reported; binary/raw JSON artifacts not retained, so not independently recomputed.",
+    "Only 14 distinct query goals; three matched repetitions in four lanes.",
+    "Preview and lifecycle results are harness PASS labels, not raw receipts in log.",
+    "No actual peak memory measurement. Independent acceptance HOLD.",
+    "No timing advantage; disabled mixed p95 +46.875%, three timing groups and coarse timing; investigate only if needed for promotion.",
+    "No paid artifacts or premium runner; actual account billing unavailable."
+  ]
+}
