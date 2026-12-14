@@ -1,0 +1,90 @@
+{
+  "base": "7ade437ce43cabac83ca37aedfa2286a402fc9f8",
+  "status": "SOURCE_CANDIDATE_PORTABLE_TESTS_PASS",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "source": {
+    "adaptive_profile.py": {
+      "sha256": "5a3d901441073bc61dfa486be9870551d30153fb192eba5ed4eb96b6faf5ecc0",
+      "blob": "183e71622d64a0fb8dbc82b7ca2232ab4de4b7fd",
+      "bytes": 10599
+    },
+    "gguf_manager.py": {
+      "sha256": "45b5cc9e6d53fbef688f0204dc70ecbf92e261abeea3cdf27272823a783f4e07",
+      "blob": "62fc8f680e06970a73120ef31f87ee6c66330251",
+      "bytes": 27445
+    },
+    "gguf_shell.py": {
+      "sha256": "f49f1972cdfa39480e2ca510349562bc459461c0d59319919ce3e6ac3ec9f333",
+      "blob": "983977552e696ccfc0a42e24b7c126a4706909be",
+      "bytes": 4743
+    },
+    "gguf.html": {
+      "sha256": "5887e5358525727404fdff39944029a46f3c1943cef2d8600b68041ef8e4dde2",
+      "blob": "47eafc0d051ea064896fcdda2c938dbf8af8b539",
+      "bytes": 6536
+    },
+    "gguf.js": {
+      "sha256": "0ea836cdcd6517bcdfb54d97b91abcfa99d976838abb0085caf3c8817b384f6f",
+      "blob": "7e509750e97abd4e9fab873a029d24f86a71fb82",
+      "bytes": 11767
+    },
+    "adaptive.css": {
+      "sha256": "4ba7ab108fecf488b46c2ea0e6616fac3fe769c2107dda8772567223ddaf58b8",
+      "blob": "e1df946a28c24d0c82cc4b42fb50f6e394eda6e1",
+      "bytes": 5102
+    },
+    "test_adaptive.py": {
+      "sha256": "df5cae70159777ecefe4f69bb551b8746f38e83dabd368da1600c5997c1b766d",
+      "blob": "581e0fd0d001197bc22b6b7c7bea4a2346ad9b8f",
+      "bytes": 8181
+    },
+    "ADAPTIVE_README.txt": {
+      "sha256": "2082af26cbbca2d66c6390de6737532b21f1cf4b5c63bed3db9ed6868f2da1b9",
+      "blob": "1514309530c2155f689a5068a71f5a41e1a363dc",
+      "bytes": 3283
+    },
+    "ADAPTIVE_QUALIFICATION.md": {
+      "sha256": "72b425ea5dc8a455e7b643cf6ff6230ca4a90c507ec64ea42cdd56e51d5984a4",
+      "blob": "71a96850005e0c70fb8c0d3725b5f0624354be4b",
+      "bytes": 5298
+    }
+  },
+  "prior_archive_sha256": "29b631414ca4e3311930506b4a026d5efb0b59b8b2e124cbe5da5fa113db6f3a",
+  "native_engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+  "tests": {
+    "new": 14,
+    "prior_GGUF": 18,
+    "prior_UX": 14,
+    "total": 46,
+    "pass": 46,
+    "test_log_sha256": "93aa36b8fe512a67c2a8e6984cf2e00097096d2437ded70df8ba1fb40520d2ee",
+    "python_syntax": "PASS",
+    "node_syntax": "PASS",
+    "html_ids": 60,
+    "js_literal_refs": 56
+  },
+  "owner_observation": {
+    "ram_free_gib_displayed": 7.7,
+    "commit_free_gib_displayed": 13.15,
+    "gpu_global_free_mib_displayed": 8018,
+    "gguf_size_gib_displayed": 2.65,
+    "native_launch": "NOT_RUN"
+  },
+  "synthetic_geometry_screen": {
+    "old": "HOLD",
+    "new": "CPU_PLANNED",
+    "context": 2048,
+    "resident_estimate_bytes": 4200176025,
+    "job_commit_limit_bytes": 4889820265,
+    "actual_owner_gguf_metadata": "UNKNOWN"
+  },
+  "windows_native": "NOT_RUN",
+  "actual_inference": "NOT_RUN",
+  "cuda": "HOLD_UNADMITTED",
+  "hybrid": "HOLD_UNADMITTED",
+  "browser_visual": "NOT_RUN",
+  "independent": "HOLD",
+  "ci_dispatches": 0,
+  "native_builds": 0,
+  "paid_operations": 0
+}
