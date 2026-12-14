@@ -1,0 +1,75 @@
+{
+  "base": "3ef155b723f8f5f638383a9e70ea9890b986fa22",
+  "status": "REPORT_UX_HOTFIX_CANDIDATE",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.13.5",
+  "source": {
+    "report_tools.py": {
+      "sha256": "c16e620177f52e66b877ec47c938399981eb560b244c0c610c95e3227fe9c8bd",
+      "blob": "eedca0d543688836a7cb3eec81a50a9a1023ce6a",
+      "bytes": 5302
+    },
+    "reports.js": {
+      "sha256": "560ad5cb389b18c2f353b9a54cd2c85d09f45145a7f8a64bc3484c3eba5559b1",
+      "blob": "f2f2590b374275f75ab5a9679289e2278e42a208",
+      "bytes": 2247
+    },
+    "gguf_shell.py": {
+      "sha256": "4322102a36b4a44293b235ccc8172c57c15e627426e6472e73097a42a27afafd",
+      "blob": "87d9f275a11a35cc4b9c7257e7ecdc22c9c7a167",
+      "bytes": 4802
+    },
+    "gguf.html": {
+      "sha256": "722e0bd31cd504af01993df87d59527c569c8ed031bb3d5b094de055b9a0c6b0",
+      "blob": "6ae5b049c913f5642e4d0685920d726d38ee3775",
+      "bytes": 9234
+    },
+    "gguf.js": {
+      "sha256": "614197cf4336279360daa2b04a32bb680d7519db46a5750a3681ff18dd1cc7e3",
+      "blob": "29117a57c74b685b6f2da6d312cae353efa5e630",
+      "bytes": 11794
+    },
+    "adaptive.css": {
+      "sha256": "a00f5c01225b44483b2439da6364626113ef89556d41cbf5ad52c8394da415f7",
+      "blob": "eae6afc6eecfc44f890d9b4b7e5509b974297b29",
+      "bytes": 5555
+    },
+    "test_reports.py": {
+      "sha256": "39878d119201a4dae372065b24c735d5b271772b4994beb0cc389921b6fb9cbe",
+      "blob": "aac17b0275ee7a954d285880de32bbc1b8114029",
+      "bytes": 5001
+    },
+    "test_reports_ui.js": {
+      "sha256": "0062a467ec9e5aab49a679ce91ec29f748eb79bd4ffd3230cd4b29a3fcf26ddc",
+      "blob": "ee7e0847943734a6d5552b729d41ebd128719877",
+      "bytes": 1615
+    },
+    "REPORTS_README.txt": {
+      "sha256": "61310c80e697e488a1e80200784f02eea35fe13fc6cbfcd1ff153ed7b7ffe0be",
+      "blob": "ed8ea4b5496f67dd87cf2a8598bb446d8d52329c",
+      "bytes": 1875
+    },
+    "REPORTS-tests.log": {
+      "sha256": "dc9440cc755243f20c2cb19616345ed53e2efb7e8fcd873f41c8178477b37c29",
+      "blob": "be7784263935623ce69b5285d2f4d18b1b997d0d",
+      "bytes": 5550
+    }
+  },
+  "tests": {
+    "new_python_pass": 7,
+    "regression_pass": 53,
+    "total_python_pass": 60,
+    "js_fixture": "PASS",
+    "scope": "portable fixture; no Windows Explorer or real browser clipboard or inference"
+  },
+  "owner_observation": {
+    "native_launch": true,
+    "phase": "loading",
+    "exit_code": 1,
+    "ready": false,
+    "developer_lab": "HOLD_ADAPTER ValueError; inner message unknown"
+  },
+  "native_engine_sha256": "ad91342a74b87eda0cc9df2a3be487fee9cb6ab3880238b29513288a3a8feea6",
+  "ci": 0,
+  "builds": 0,
+  "gpu_admission": false
+}
