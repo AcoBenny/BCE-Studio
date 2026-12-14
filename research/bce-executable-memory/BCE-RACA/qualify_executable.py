@@ -70,13 +70,19 @@ def seed(lab,facts,rules=()):
 def fixture():
     facts=[]; train=[]; test=[]
     # Distinct signed/fractional values; missing inputs and an exact guard
-    # rejection for >128 digit output. All labels frozen by rational oracle.
+    # rejection for >128-character output. Inputs must pass the Studio 64-character admission cap.
+    # The intermediate current remains representable. All labels frozen by rational oracle.
     for i in range(16):
         e=f'd6_power_{i}'
         v=Fraction((-1 if i%2 else 1)*(i+1),i%4+1)
         if i==4:v=Fraction(0)
-        if i==15:v=Fraction(10**80)
+        if i==15:v=Fraction(10**62)
         r=Fraction(i%5+1,i%3+1)
+        if i==15:
+            r=Fraction(1,10**60)
+            need(len(str(v))<=64 and len(str(r))<=64
+                 and len(str(v/r))<=128 and len(str(v*v/r))>128,
+                 'Guard rejection fixture must pass fact admission and reject only final output')
         if i!=13:facts.append(['voltage',e,str(v)])
         if i!=14:facts.append(['resistance',e,str(r)])
         value=v*v/r if i not in (13,14,15) else None
