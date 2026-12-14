@@ -1,0 +1,5600 @@
+[
+  {
+    "arm": "direct",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 0,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_0_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_2",
+                "16/9"
+              ]
+            ],
+            "proof_sha256": "d2f6c5c97e373570461003419141362644608a29997123aff8d4e62cd06ca2b2",
+            "proof_sources_sha256": "62550d2fafa72b94dda26550b21fa39c26ac58346775796930928dc6f80dae00",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_0_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "8b3003879b18ee9aa956c9600f7db7cb425f103388015cb16c017ce4fea94e7e",
+            "proof_sources_sha256": "231751bdaeb2b07cacd8489c1f0550757241150836d6aad4704ad93c2f085957",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 25.075,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_0_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_4",
+                "72/5"
+              ]
+            ],
+            "proof_sha256": "f663e8cb1d0c5e1885232d78800745aa13bf367cf91c0bd5fa893ac5d3203d3e",
+            "proof_sources_sha256": "0715d2c5054f8896bcf408ae11794c2edc209c8c8dccc6d18993f288c556f2c7",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_0_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_5",
+                "147/4"
+              ]
+            ],
+            "proof_sha256": "87279423ba2cdf69b5d638773200dce3958a62da33712bc4e3ce5610ece8500b",
+            "proof_sources_sha256": "0bd8b11528ebc607c21dc0cbaebffbb8a3c2790a80b3fae19a492befafe41443",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 25.7313,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_0_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_6",
+                "32/9"
+              ]
+            ],
+            "proof_sha256": "1bfea36e3838d502c823162aeab216d8aac59feb3c6ba0bcf6a3e36ccab297df",
+            "proof_sources_sha256": "28939c62d3263db673c6c9de6a8e94056e0aafbb8290e7f8b520e1b19129812c",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_0_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 24.288,
+        "work": 491
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_0_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_0_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.4629,
+        "work": 486
+      }
+    ],
+    "query_work": 1969,
+    "record_bytes": 0,
+    "records": 0,
+    "remaining": 18031,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 1969,
+    "wall_ms": 106.7476
+  },
+  {
+    "arm": "indexed",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 0,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_0_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_2",
+                "16/9"
+              ]
+            ],
+            "proof_sha256": "d2f6c5c97e373570461003419141362644608a29997123aff8d4e62cd06ca2b2",
+            "proof_sources_sha256": "62550d2fafa72b94dda26550b21fa39c26ac58346775796930928dc6f80dae00",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_0_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "8b3003879b18ee9aa956c9600f7db7cb425f103388015cb16c017ce4fea94e7e",
+            "proof_sources_sha256": "231751bdaeb2b07cacd8489c1f0550757241150836d6aad4704ad93c2f085957",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.6049,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_0_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_4",
+                "72/5"
+              ]
+            ],
+            "proof_sha256": "f663e8cb1d0c5e1885232d78800745aa13bf367cf91c0bd5fa893ac5d3203d3e",
+            "proof_sources_sha256": "0715d2c5054f8896bcf408ae11794c2edc209c8c8dccc6d18993f288c556f2c7",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_0_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_5",
+                "147/4"
+              ]
+            ],
+            "proof_sha256": "87279423ba2cdf69b5d638773200dce3958a62da33712bc4e3ce5610ece8500b",
+            "proof_sources_sha256": "0bd8b11528ebc607c21dc0cbaebffbb8a3c2790a80b3fae19a492befafe41443",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.2821,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_0_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_6",
+                "32/9"
+              ]
+            ],
+            "proof_sha256": "1bfea36e3838d502c823162aeab216d8aac59feb3c6ba0bcf6a3e36ccab297df",
+            "proof_sources_sha256": "28939c62d3263db673c6c9de6a8e94056e0aafbb8290e7f8b520e1b19129812c",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 21,
+            "goal": [
+              "power",
+              "d7_hot_0_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.7214,
+        "work": 99
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 20,
+            "goal": [
+              "power",
+              "d7_hot_0_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 38,
+            "goal": [
+              "power",
+              "d7_hot_0_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.5349,
+        "work": 89
+      }
+    ],
+    "query_work": 438,
+    "record_bytes": 0,
+    "records": 0,
+    "remaining": 19562,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 438,
+    "wall_ms": 102.1301
+  },
+  {
+    "arm": "ondemand",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 0,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_2",
+                "16/9"
+              ]
+            ],
+            "proof_sha256": "d2f6c5c97e373570461003419141362644608a29997123aff8d4e62cd06ca2b2",
+            "proof_sources_sha256": "62550d2fafa72b94dda26550b21fa39c26ac58346775796930928dc6f80dae00",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "8b3003879b18ee9aa956c9600f7db7cb425f103388015cb16c017ce4fea94e7e",
+            "proof_sources_sha256": "231751bdaeb2b07cacd8489c1f0550757241150836d6aad4704ad93c2f085957",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.0064,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_4",
+                "72/5"
+              ]
+            ],
+            "proof_sha256": "f663e8cb1d0c5e1885232d78800745aa13bf367cf91c0bd5fa893ac5d3203d3e",
+            "proof_sources_sha256": "0715d2c5054f8896bcf408ae11794c2edc209c8c8dccc6d18993f288c556f2c7",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_5",
+                "147/4"
+              ]
+            ],
+            "proof_sha256": "87279423ba2cdf69b5d638773200dce3958a62da33712bc4e3ce5610ece8500b",
+            "proof_sources_sha256": "0bd8b11528ebc607c21dc0cbaebffbb8a3c2790a80b3fae19a492befafe41443",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.875,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_6",
+                "32/9"
+              ]
+            ],
+            "proof_sha256": "1bfea36e3838d502c823162aeab216d8aac59feb3c6ba0bcf6a3e36ccab297df",
+            "proof_sources_sha256": "28939c62d3263db673c6c9de6a8e94056e0aafbb8290e7f8b520e1b19129812c",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_0_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.9825,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_0_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_0_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.0787,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 1,
+    "remaining": 19700,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 300,
+    "wall_ms": 103.3173
+  },
+  {
+    "arm": "uniform",
+    "decision": {
+      "reason": "uniform",
+      "root": "current"
+    },
+    "episode": 0,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_2",
+                "16/9"
+              ]
+            ],
+            "proof_sha256": "d2f6c5c97e373570461003419141362644608a29997123aff8d4e62cd06ca2b2",
+            "proof_sources_sha256": "62550d2fafa72b94dda26550b21fa39c26ac58346775796930928dc6f80dae00",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "8b3003879b18ee9aa956c9600f7db7cb425f103388015cb16c017ce4fea94e7e",
+            "proof_sources_sha256": "231751bdaeb2b07cacd8489c1f0550757241150836d6aad4704ad93c2f085957",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.2905,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_4",
+                "72/5"
+              ]
+            ],
+            "proof_sha256": "f663e8cb1d0c5e1885232d78800745aa13bf367cf91c0bd5fa893ac5d3203d3e",
+            "proof_sources_sha256": "0715d2c5054f8896bcf408ae11794c2edc209c8c8dccc6d18993f288c556f2c7",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_5",
+                "147/4"
+              ]
+            ],
+            "proof_sha256": "87279423ba2cdf69b5d638773200dce3958a62da33712bc4e3ce5610ece8500b",
+            "proof_sources_sha256": "0bd8b11528ebc607c21dc0cbaebffbb8a3c2790a80b3fae19a492befafe41443",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.1764,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_6",
+                "32/9"
+              ]
+            ],
+            "proof_sha256": "1bfea36e3838d502c823162aeab216d8aac59feb3c6ba0bcf6a3e36ccab297df",
+            "proof_sources_sha256": "28939c62d3263db673c6c9de6a8e94056e0aafbb8290e7f8b520e1b19129812c",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_0_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.3792,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_0_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_0_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.7215,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 2,
+    "remaining": 19485,
+    "replay": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 171,
+            "goal": [
+              "current",
+              "d7_hot_0_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_0_0",
+                "2"
+              ]
+            ],
+            "proof_sha256": "341328c1bb8740c2d6282d1df89713454eed37da026119659e4bcdb4fc358546",
+            "proof_sources_sha256": "71f417e4051841a0bcaea742a5eb00d453c59a24d3948e95bee4ff2427895a0e",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 28.9544,
+        "work": 171
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 25,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "current",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "current",
+              "d7_hot_0_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_0_0",
+                "2"
+              ]
+            ],
+            "proof_sha256": "341328c1bb8740c2d6282d1df89713454eed37da026119659e4bcdb4fc358546",
+            "proof_sources_sha256": "71f417e4051841a0bcaea742a5eb00d453c59a24d3948e95bee4ff2427895a0e",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 22.8277,
+        "work": 44
+      }
+    ],
+    "replay_work": 215,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 515,
+    "wall_ms": 153.7183
+  },
+  {
+    "arm": "adaptive",
+    "decision": {
+      "reason": "one bounded cold exploration",
+      "root": "current"
+    },
+    "episode": 0,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_2",
+                "16/9"
+              ]
+            ],
+            "proof_sha256": "d2f6c5c97e373570461003419141362644608a29997123aff8d4e62cd06ca2b2",
+            "proof_sources_sha256": "62550d2fafa72b94dda26550b21fa39c26ac58346775796930928dc6f80dae00",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "8b3003879b18ee9aa956c9600f7db7cb425f103388015cb16c017ce4fea94e7e",
+            "proof_sources_sha256": "231751bdaeb2b07cacd8489c1f0550757241150836d6aad4704ad93c2f085957",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.0749,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_4",
+                "72/5"
+              ]
+            ],
+            "proof_sha256": "f663e8cb1d0c5e1885232d78800745aa13bf367cf91c0bd5fa893ac5d3203d3e",
+            "proof_sources_sha256": "0715d2c5054f8896bcf408ae11794c2edc209c8c8dccc6d18993f288c556f2c7",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_5",
+                "147/4"
+              ]
+            ],
+            "proof_sha256": "87279423ba2cdf69b5d638773200dce3958a62da33712bc4e3ce5610ece8500b",
+            "proof_sources_sha256": "0bd8b11528ebc607c21dc0cbaebffbb8a3c2790a80b3fae19a492befafe41443",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.0997,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_0_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_0_6",
+                "32/9"
+              ]
+            ],
+            "proof_sha256": "1bfea36e3838d502c823162aeab216d8aac59feb3c6ba0bcf6a3e36ccab297df",
+            "proof_sources_sha256": "28939c62d3263db673c6c9de6a8e94056e0aafbb8290e7f8b520e1b19129812c",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_0_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.7959,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_0_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_0_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.0923,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 2,
+    "remaining": 19485,
+    "replay": [
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 171,
+            "goal": [
+              "current",
+              "d7_hot_0_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_0_0",
+                "2"
+              ]
+            ],
+            "proof_sha256": "341328c1bb8740c2d6282d1df89713454eed37da026119659e4bcdb4fc358546",
+            "proof_sources_sha256": "71f417e4051841a0bcaea742a5eb00d453c59a24d3948e95bee4ff2427895a0e",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.9915,
+        "work": 171
+      },
+      {
+        "binding": {
+          "cells_sha256": "3fe65f3cc31727d6e94accb4142bff2a96a32bd86bc5343897b6c592df9507e6",
+          "db_sha256": "777dab57051b693a4fd1547b850d361bf08be8a17a6cc7f9e06905a56d6f6d9d",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "policy": "raca-executable-v1",
+          "revision": "9a9a5fd35c0f3cb9c4f23dbd485fb1bde5b9df799796717b147e1e22e207f40e",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "d40b942908f30631f250d4cfe0b41b41b34502c437c16bc32cd2f426fada8d4c",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 25,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "current",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "current",
+              "d7_hot_0_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_0_0",
+                "2"
+              ]
+            ],
+            "proof_sha256": "341328c1bb8740c2d6282d1df89713454eed37da026119659e4bcdb4fc358546",
+            "proof_sources_sha256": "71f417e4051841a0bcaea742a5eb00d453c59a24d3948e95bee4ff2427895a0e",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 22.7977,
+        "work": 44
+      }
+    ],
+    "replay_work": 215,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 515,
+    "wall_ms": 149.0475
+  },
+  {
+    "arm": "indexed",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 1,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_1_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_2",
+                "25/9"
+              ]
+            ],
+            "proof_sha256": "a5a2934eba731c28ebb49137e8a60bef74d672835ee224f2b99a8066d8052ee8",
+            "proof_sources_sha256": "b44d27340dc57c216a3a78d741a8a49af8ea25f0a9959b3a49abcbdd0973052b",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_1_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "d0d33b6239f75f6c626dc5f1eed9089fca28fd85dc4823d5d212959c7ae2c815",
+            "proof_sources_sha256": "4919757a4732964e2727581443ef7a7efd53388bf7933601d9663467b4c272c6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.3478,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_1_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_4",
+                "98/5"
+              ]
+            ],
+            "proof_sha256": "38b495ecaed9ac0e46728bb4fb50b324e7a01ba28394dcc4d7f48cebe8746804",
+            "proof_sources_sha256": "bfe622b3c674bfb2b5152b32782d929c683ca1f27f5824c9af5231c77b9e8775",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_1_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_5",
+                "48"
+              ]
+            ],
+            "proof_sha256": "37b68bb98f611df4f4de10d56e5edf236598a31df8d77c3f8513c0e895197fbc",
+            "proof_sources_sha256": "65e9a9988512acfb3d9f76eedee9a16cd2bac0d4e69cc8000c98e003937502d6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.9223,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_1_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_6",
+                "9/2"
+              ]
+            ],
+            "proof_sha256": "f96956136b0374c24c18c53b52c4737e2bd94df3a5104f297c8c3bbcc6c1039b",
+            "proof_sources_sha256": "6f0b98f0079590e8cca826a8e936586eaad22aea02556fa982ba05a074e61b19",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 21,
+            "goal": [
+              "power",
+              "d7_hot_1_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.4435,
+        "work": 99
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 20,
+            "goal": [
+              "power",
+              "d7_hot_1_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 38,
+            "goal": [
+              "power",
+              "d7_hot_1_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.6016,
+        "work": 89
+      }
+    ],
+    "query_work": 438,
+    "record_bytes": 0,
+    "records": 0,
+    "remaining": 19562,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 438,
+    "wall_ms": 102.3398
+  },
+  {
+    "arm": "ondemand",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 1,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_2",
+                "25/9"
+              ]
+            ],
+            "proof_sha256": "a5a2934eba731c28ebb49137e8a60bef74d672835ee224f2b99a8066d8052ee8",
+            "proof_sources_sha256": "b44d27340dc57c216a3a78d741a8a49af8ea25f0a9959b3a49abcbdd0973052b",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "d0d33b6239f75f6c626dc5f1eed9089fca28fd85dc4823d5d212959c7ae2c815",
+            "proof_sources_sha256": "4919757a4732964e2727581443ef7a7efd53388bf7933601d9663467b4c272c6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.5236,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_4",
+                "98/5"
+              ]
+            ],
+            "proof_sha256": "38b495ecaed9ac0e46728bb4fb50b324e7a01ba28394dcc4d7f48cebe8746804",
+            "proof_sources_sha256": "bfe622b3c674bfb2b5152b32782d929c683ca1f27f5824c9af5231c77b9e8775",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_5",
+                "48"
+              ]
+            ],
+            "proof_sha256": "37b68bb98f611df4f4de10d56e5edf236598a31df8d77c3f8513c0e895197fbc",
+            "proof_sources_sha256": "65e9a9988512acfb3d9f76eedee9a16cd2bac0d4e69cc8000c98e003937502d6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.2805,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_6",
+                "9/2"
+              ]
+            ],
+            "proof_sha256": "f96956136b0374c24c18c53b52c4737e2bd94df3a5104f297c8c3bbcc6c1039b",
+            "proof_sources_sha256": "6f0b98f0079590e8cca826a8e936586eaad22aea02556fa982ba05a074e61b19",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_1_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.9088,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_1_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_1_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.9402,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 1,
+    "remaining": 19700,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 300,
+    "wall_ms": 100.722
+  },
+  {
+    "arm": "uniform",
+    "decision": {
+      "reason": "uniform",
+      "root": "power"
+    },
+    "episode": 1,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_2",
+                "25/9"
+              ]
+            ],
+            "proof_sha256": "a5a2934eba731c28ebb49137e8a60bef74d672835ee224f2b99a8066d8052ee8",
+            "proof_sources_sha256": "b44d27340dc57c216a3a78d741a8a49af8ea25f0a9959b3a49abcbdd0973052b",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "d0d33b6239f75f6c626dc5f1eed9089fca28fd85dc4823d5d212959c7ae2c815",
+            "proof_sources_sha256": "4919757a4732964e2727581443ef7a7efd53388bf7933601d9663467b4c272c6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.4776,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_4",
+                "98/5"
+              ]
+            ],
+            "proof_sha256": "38b495ecaed9ac0e46728bb4fb50b324e7a01ba28394dcc4d7f48cebe8746804",
+            "proof_sources_sha256": "bfe622b3c674bfb2b5152b32782d929c683ca1f27f5824c9af5231c77b9e8775",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_5",
+                "48"
+              ]
+            ],
+            "proof_sha256": "37b68bb98f611df4f4de10d56e5edf236598a31df8d77c3f8513c0e895197fbc",
+            "proof_sources_sha256": "65e9a9988512acfb3d9f76eedee9a16cd2bac0d4e69cc8000c98e003937502d6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.554,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_6",
+                "9/2"
+              ]
+            ],
+            "proof_sha256": "f96956136b0374c24c18c53b52c4737e2bd94df3a5104f297c8c3bbcc6c1039b",
+            "proof_sources_sha256": "6f0b98f0079590e8cca826a8e936586eaad22aea02556fa982ba05a074e61b19",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_1_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.8926,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_1_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_1_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.6013,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 1,
+    "remaining": 19395,
+    "replay": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_0",
+                "9"
+              ]
+            ],
+            "proof_sha256": "85f92adfb47dd89365eaa3b80c9e5335c3f500c4f2ba455c6adf49da00d815b0",
+            "proof_sources_sha256": "e94dc1f9af3c0235ce341ce5d78cb40f9a6e3b9dab8d009bac0110071c280cd8",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.7983,
+        "work": 248
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 30,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_0",
+                "9"
+              ]
+            ],
+            "proof_sha256": "85f92adfb47dd89365eaa3b80c9e5335c3f500c4f2ba455c6adf49da00d815b0",
+            "proof_sources_sha256": "e94dc1f9af3c0235ce341ce5d78cb40f9a6e3b9dab8d009bac0110071c280cd8",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 27.9258,
+        "work": 57
+      }
+    ],
+    "replay_work": 305,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 605,
+    "wall_ms": 153.6323
+  },
+  {
+    "arm": "adaptive",
+    "decision": {
+      "candidates": [
+        {
+          "net": -75,
+          "predicted_cost": 75,
+          "predicted_saving": 0,
+          "root": "power"
+        }
+      ],
+      "reason": "no positive forecast"
+    },
+    "episode": 1,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_2",
+                "25/9"
+              ]
+            ],
+            "proof_sha256": "a5a2934eba731c28ebb49137e8a60bef74d672835ee224f2b99a8066d8052ee8",
+            "proof_sources_sha256": "b44d27340dc57c216a3a78d741a8a49af8ea25f0a9959b3a49abcbdd0973052b",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "d0d33b6239f75f6c626dc5f1eed9089fca28fd85dc4823d5d212959c7ae2c815",
+            "proof_sources_sha256": "4919757a4732964e2727581443ef7a7efd53388bf7933601d9663467b4c272c6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.4339,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_4",
+                "98/5"
+              ]
+            ],
+            "proof_sha256": "38b495ecaed9ac0e46728bb4fb50b324e7a01ba28394dcc4d7f48cebe8746804",
+            "proof_sources_sha256": "bfe622b3c674bfb2b5152b32782d929c683ca1f27f5824c9af5231c77b9e8775",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_5",
+                "48"
+              ]
+            ],
+            "proof_sha256": "37b68bb98f611df4f4de10d56e5edf236598a31df8d77c3f8513c0e895197fbc",
+            "proof_sources_sha256": "65e9a9988512acfb3d9f76eedee9a16cd2bac0d4e69cc8000c98e003937502d6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.4567,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_1_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_6",
+                "9/2"
+              ]
+            ],
+            "proof_sha256": "f96956136b0374c24c18c53b52c4737e2bd94df3a5104f297c8c3bbcc6c1039b",
+            "proof_sources_sha256": "6f0b98f0079590e8cca826a8e936586eaad22aea02556fa982ba05a074e61b19",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_1_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 23.2271,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_1_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_1_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.87,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 0,
+    "records": 1,
+    "remaining": 19700,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 300,
+    "wall_ms": 101.1293
+  },
+  {
+    "arm": "direct",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 1,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 0,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_2",
+                "25/9"
+              ]
+            ],
+            "proof_sha256": "a5a2934eba731c28ebb49137e8a60bef74d672835ee224f2b99a8066d8052ee8",
+            "proof_sources_sha256": "b44d27340dc57c216a3a78d741a8a49af8ea25f0a9959b3a49abcbdd0973052b",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "d0d33b6239f75f6c626dc5f1eed9089fca28fd85dc4823d5d212959c7ae2c815",
+            "proof_sources_sha256": "4919757a4732964e2727581443ef7a7efd53388bf7933601d9663467b4c272c6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.7141,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_4",
+                "98/5"
+              ]
+            ],
+            "proof_sha256": "38b495ecaed9ac0e46728bb4fb50b324e7a01ba28394dcc4d7f48cebe8746804",
+            "proof_sources_sha256": "bfe622b3c674bfb2b5152b32782d929c683ca1f27f5824c9af5231c77b9e8775",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_5",
+                "48"
+              ]
+            ],
+            "proof_sha256": "37b68bb98f611df4f4de10d56e5edf236598a31df8d77c3f8513c0e895197fbc",
+            "proof_sources_sha256": "65e9a9988512acfb3d9f76eedee9a16cd2bac0d4e69cc8000c98e003937502d6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.493,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_1_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_1_6",
+                "9/2"
+              ]
+            ],
+            "proof_sha256": "f96956136b0374c24c18c53b52c4737e2bd94df3a5104f297c8c3bbcc6c1039b",
+            "proof_sources_sha256": "6f0b98f0079590e8cca826a8e936586eaad22aea02556fa982ba05a074e61b19",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_1_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 24.228,
+        "work": 491
+      },
+      {
+        "binding": {
+          "cells_sha256": "0d6735195826dd1bfe180f84f4596ff08f79e2807aef9170297eab341c2ffe84",
+          "db_sha256": "04cd504ef473c0935befdfff92bd66a0e3b027da370ec37b164c40c332bc5b8b",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "policy": "raca-executable-v1",
+          "revision": "2a49aace4c50f1cfadfd6bfd7308db3dd9698019ffb7f5e418cfa0f396f0dae8",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "89b1cd91d3c83228d369e7a3d2466bf15b33f7f2d09d22c56d812a7643aa5e16",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_1_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_1_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 25.018,
+        "work": 486
+      }
+    ],
+    "query_work": 1969,
+    "record_bytes": 0,
+    "records": 0,
+    "remaining": 18031,
+    "replay": [],
+    "replay_work": 0,
+    "restart": false,
+    "restart_ms": 0,
+    "total_work": 1969,
+    "wall_ms": 106.4238
+  },
+  {
+    "arm": "ondemand",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 2,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 1.2611,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_2",
+                "4"
+              ]
+            ],
+            "proof_sha256": "6d78727386746d4942f16bfac4a157459ced574e4f74c43784571aae1c1f0978",
+            "proof_sources_sha256": "9f338e8b5ff582bfea93d53cab66c786212c9b87972b5487802cf64558622bcc",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "98ee802b39f1f90933d1683c3aeabf212a87282586a04bf52ec98b50fab70fb5",
+            "proof_sources_sha256": "49dc22d6f4d0b2ee85353311762990be9f7a51a1e4122cc550f5130d86d75fb1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.6738,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_4",
+                "128/5"
+              ]
+            ],
+            "proof_sha256": "9d266e63bcd9a6eee4abd1fcb425cc08ad9c286a4e5241600cbc774b8e50e4bc",
+            "proof_sources_sha256": "4a2072347fc1f26c2b422e0c9f736b0e567af86d93f75a7d7992c3cc1a57b453",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_5",
+                "243/4"
+              ]
+            ],
+            "proof_sha256": "51709abca6ab6d055809db4b4d73c930219749ff8037982e61b9a09b7e92c316",
+            "proof_sources_sha256": "0c3150ec93c52f7b1f4ecaf4fcf8df2d6530630b92d6a7412b4fce7049b3aeb6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 22.8669,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_6",
+                "50/9"
+              ]
+            ],
+            "proof_sha256": "d158dc82e2255aff3ecfd96b96c1571c8561dc81519ff930e669d38f9a2e175d",
+            "proof_sources_sha256": "02e29a18d979ed42568689a1592ccb65cf409093bfc1d36da0c4f4885a12f3a9",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_2_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.4303,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_2_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_2_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 32.3539,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 3028,
+    "records": 1,
+    "remaining": 19700,
+    "replay": [],
+    "replay_work": 0,
+    "restart": true,
+    "restart_ms": 511.6637,
+    "total_work": 300,
+    "wall_ms": 590.153
+  },
+  {
+    "arm": "uniform",
+    "decision": {
+      "reason": "uniform",
+      "root": "current"
+    },
+    "episode": 2,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 1.1802,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_2",
+                "4"
+              ]
+            ],
+            "proof_sha256": "6d78727386746d4942f16bfac4a157459ced574e4f74c43784571aae1c1f0978",
+            "proof_sources_sha256": "9f338e8b5ff582bfea93d53cab66c786212c9b87972b5487802cf64558622bcc",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "98ee802b39f1f90933d1683c3aeabf212a87282586a04bf52ec98b50fab70fb5",
+            "proof_sources_sha256": "49dc22d6f4d0b2ee85353311762990be9f7a51a1e4122cc550f5130d86d75fb1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.5305,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_4",
+                "128/5"
+              ]
+            ],
+            "proof_sha256": "9d266e63bcd9a6eee4abd1fcb425cc08ad9c286a4e5241600cbc774b8e50e4bc",
+            "proof_sources_sha256": "4a2072347fc1f26c2b422e0c9f736b0e567af86d93f75a7d7992c3cc1a57b453",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_5",
+                "243/4"
+              ]
+            ],
+            "proof_sha256": "51709abca6ab6d055809db4b4d73c930219749ff8037982e61b9a09b7e92c316",
+            "proof_sources_sha256": "0c3150ec93c52f7b1f4ecaf4fcf8df2d6530630b92d6a7412b4fce7049b3aeb6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 22.6705,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_6",
+                "50/9"
+              ]
+            ],
+            "proof_sha256": "d158dc82e2255aff3ecfd96b96c1571c8561dc81519ff930e669d38f9a2e175d",
+            "proof_sources_sha256": "02e29a18d979ed42568689a1592ccb65cf409093bfc1d36da0c4f4885a12f3a9",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_2_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.5557,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_2_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_2_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 32.3352,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 4178,
+    "records": 2,
+    "remaining": 19485,
+    "replay": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 171,
+            "goal": [
+              "current",
+              "d7_hot_2_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_2_0",
+                "4"
+              ]
+            ],
+            "proof_sha256": "74b79c6d34c8e91f0fb4af3229e51e1fe4d125ec2092da4adcb2dbcc9dc2d6bd",
+            "proof_sources_sha256": "2d402af83b4eb3ecabf48434fa7c63e52aa2d511f10dbf7da0d41a7699f8ea20",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.745,
+        "work": 171
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 25,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "current",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "current",
+              "d7_hot_2_0",
+              "?v"
+            ],
+            "matches": [
+              [
+                "current",
+                "d7_hot_2_0",
+                "4"
+              ]
+            ],
+            "proof_sha256": "74b79c6d34c8e91f0fb4af3229e51e1fe4d125ec2092da4adcb2dbcc9dc2d6bd",
+            "proof_sources_sha256": "2d402af83b4eb3ecabf48434fa7c63e52aa2d511f10dbf7da0d41a7699f8ea20",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.3751,
+        "work": 44
+      }
+    ],
+    "replay_work": 215,
+    "restart": true,
+    "restart_ms": 486.3248,
+    "total_work": 515,
+    "wall_ms": 612.1153
+  },
+  {
+    "arm": "adaptive",
+    "decision": {
+      "candidates": [
+        {
+          "net": -75,
+          "predicted_cost": 75,
+          "predicted_saving": 0,
+          "root": "power"
+        }
+      ],
+      "reason": "no positive forecast"
+    },
+    "episode": 2,
+    "history": {
+      "power": {
+        "groups": 4,
+        "mean_overhead": 0,
+        "mean_probe_upper": 75,
+        "negative": 0,
+        "observations": 4
+      }
+    },
+    "lane": "hot",
+    "persist_ms": 1.226,
+    "prediction": {
+      "power": true
+    },
+    "prefixes": 4,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_2",
+                "4"
+              ]
+            ],
+            "proof_sha256": "6d78727386746d4942f16bfac4a157459ced574e4f74c43784571aae1c1f0978",
+            "proof_sources_sha256": "9f338e8b5ff582bfea93d53cab66c786212c9b87972b5487802cf64558622bcc",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "98ee802b39f1f90933d1683c3aeabf212a87282586a04bf52ec98b50fab70fb5",
+            "proof_sources_sha256": "49dc22d6f4d0b2ee85353311762990be9f7a51a1e4122cc550f5130d86d75fb1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.78,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_4",
+                "128/5"
+              ]
+            ],
+            "proof_sha256": "9d266e63bcd9a6eee4abd1fcb425cc08ad9c286a4e5241600cbc774b8e50e4bc",
+            "proof_sources_sha256": "4a2072347fc1f26c2b422e0c9f736b0e567af86d93f75a7d7992c3cc1a57b453",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_5",
+                "243/4"
+              ]
+            ],
+            "proof_sha256": "51709abca6ab6d055809db4b4d73c930219749ff8037982e61b9a09b7e92c316",
+            "proof_sources_sha256": "0c3150ec93c52f7b1f4ecaf4fcf8df2d6530630b92d6a7412b4fce7049b3aeb6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 23.4916,
+        "work": 85
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 27,
+            "goal": [
+              "power",
+              "d7_hot_2_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_6",
+                "50/9"
+              ]
+            ],
+            "proof_sha256": "d158dc82e2255aff3ecfd96b96c1571c8561dc81519ff930e669d38f9a2e175d",
+            "proof_sources_sha256": "02e29a18d979ed42568689a1592ccb65cf409093bfc1d36da0c4f4885a12f3a9",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 12,
+            "goal": [
+              "power",
+              "d7_hot_2_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 22.9946,
+        "work": 70
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "plan",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 10,
+            "goal": [
+              "power",
+              "d7_hot_2_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 19,
+            "goal": [
+              "power",
+              "d7_hot_2_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 31.7466,
+        "work": 60
+      }
+    ],
+    "query_work": 300,
+    "record_bytes": 3119,
+    "records": 1,
+    "remaining": 19700,
+    "replay": [],
+    "replay_work": 0,
+    "restart": true,
+    "restart_ms": 486.9903,
+    "total_work": 300,
+    "wall_ms": 566.9622
+  },
+  {
+    "arm": "direct",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 2,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 1.1417,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_2_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_2",
+                "4"
+              ]
+            ],
+            "proof_sha256": "6d78727386746d4942f16bfac4a157459ced574e4f74c43784571aae1c1f0978",
+            "proof_sources_sha256": "9f338e8b5ff582bfea93d53cab66c786212c9b87972b5487802cf64558622bcc",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_2_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "98ee802b39f1f90933d1683c3aeabf212a87282586a04bf52ec98b50fab70fb5",
+            "proof_sources_sha256": "49dc22d6f4d0b2ee85353311762990be9f7a51a1e4122cc550f5130d86d75fb1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 24.5698,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_2_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_4",
+                "128/5"
+              ]
+            ],
+            "proof_sha256": "9d266e63bcd9a6eee4abd1fcb425cc08ad9c286a4e5241600cbc774b8e50e4bc",
+            "proof_sources_sha256": "4a2072347fc1f26c2b422e0c9f736b0e567af86d93f75a7d7992c3cc1a57b453",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_2_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_5",
+                "243/4"
+              ]
+            ],
+            "proof_sha256": "51709abca6ab6d055809db4b4d73c930219749ff8037982e61b9a09b7e92c316",
+            "proof_sources_sha256": "0c3150ec93c52f7b1f4ecaf4fcf8df2d6530630b92d6a7412b4fce7049b3aeb6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 25.4153,
+        "work": 496
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 248,
+            "goal": [
+              "power",
+              "d7_hot_2_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_6",
+                "50/9"
+              ]
+            ],
+            "proof_sha256": "d158dc82e2255aff3ecfd96b96c1571c8561dc81519ff930e669d38f9a2e175d",
+            "proof_sources_sha256": "02e29a18d979ed42568689a1592ccb65cf409093bfc1d36da0c4f4885a12f3a9",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_2_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 24.5611,
+        "work": 491
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 0,
+        "compiled": false,
+        "complete": true,
+        "descriptor": null,
+        "fallback_reason": null,
+        "mode": "direct",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_2_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 243,
+            "goal": [
+              "power",
+              "d7_hot_2_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 33.1032,
+        "work": 486
+      }
+    ],
+    "query_work": 1969,
+    "record_bytes": 885,
+    "records": 0,
+    "remaining": 18031,
+    "replay": [],
+    "replay_work": 0,
+    "restart": true,
+    "restart_ms": 480.8371,
+    "total_work": 1969,
+    "wall_ms": 564.9788
+  },
+  {
+    "arm": "indexed",
+    "decision": {
+      "reason": "no-replay-baseline"
+    },
+    "episode": 2,
+    "history": {},
+    "lane": "hot",
+    "persist_ms": 0.3497,
+    "prediction": {},
+    "prefixes": 0,
+    "queries": [
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_2_2",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_2",
+                "4"
+              ]
+            ],
+            "proof_sha256": "6d78727386746d4942f16bfac4a157459ced574e4f74c43784571aae1c1f0978",
+            "proof_sources_sha256": "9f338e8b5ff582bfea93d53cab66c786212c9b87972b5487802cf64558622bcc",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_2_3",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_3",
+                "0"
+              ]
+            ],
+            "proof_sha256": "98ee802b39f1f90933d1683c3aeabf212a87282586a04bf52ec98b50fab70fb5",
+            "proof_sources_sha256": "49dc22d6f4d0b2ee85353311762990be9f7a51a1e4122cc550f5130d86d75fb1",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 26.4422,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_2_4",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_4",
+                "128/5"
+              ]
+            ],
+            "proof_sha256": "9d266e63bcd9a6eee4abd1fcb425cc08ad9c286a4e5241600cbc774b8e50e4bc",
+            "proof_sources_sha256": "4a2072347fc1f26c2b422e0c9f736b0e567af86d93f75a7d7992c3cc1a57b453",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_2_5",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_5",
+                "243/4"
+              ]
+            ],
+            "proof_sha256": "51709abca6ab6d055809db4b4d73c930219749ff8037982e61b9a09b7e92c316",
+            "proof_sources_sha256": "0c3150ec93c52f7b1f4ecaf4fcf8df2d6530630b92d6a7412b4fce7049b3aeb6",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          }
+        ],
+        "wall_ms": 26.3745,
+        "work": 125
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 47,
+            "goal": [
+              "power",
+              "d7_hot_2_6",
+              "?v"
+            ],
+            "matches": [
+              [
+                "power",
+                "d7_hot_2_6",
+                "50/9"
+              ]
+            ],
+            "proof_sha256": "d158dc82e2255aff3ecfd96b96c1571c8561dc81519ff930e669d38f9a2e175d",
+            "proof_sources_sha256": "02e29a18d979ed42568689a1592ccb65cf409093bfc1d36da0c4f4885a12f3a9",
+            "solver": "horn",
+            "status": "OK",
+            "verified": true
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 21,
+            "goal": [
+              "power",
+              "d7_hot_2_7",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 24.7311,
+        "work": 99
+      },
+      {
+        "binding": {
+          "cells_sha256": "9ef14c0cbcac53050142d8562254c2ed74353671b9ea10cb38a3fc11d6a94ebb",
+          "db_sha256": "86ec2f5a3908dc51495fc7018c9f174d512ce30f0946abd7f5f373e5c024ccba",
+          "engine_sha256": "462666a6a1e584c3b12dc4ac2ac75bd56f6c36b75eff004b1a97d4f3a0a2e1c4",
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "manifest_sha256": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "policy": "raca-executable-v1",
+          "revision": "2cf30ca167a92a74bbd7c10d746400878a1bfd37cc26b2872fa70285bb527080",
+          "schema_sha256": "5478929559133aea8933b45d0919cc8cb63b6492e4470d043689152ff5477132",
+          "sources_sha256": "ce52cf72422b981dd72b6296319c7cd2ce31e3aeb69fa13d9a893473a891442f",
+          "verifier": "bcl-mb3-verifier-v1"
+        },
+        "compile_work": 31,
+        "compiled": true,
+        "complete": true,
+        "descriptor": {
+          "format": "raca-plan-v1",
+          "root": "power",
+          "steps": [
+            {
+              "predicate": "voltage",
+              "rule": null
+            },
+            {
+              "predicate": "resistance",
+              "rule": null
+            },
+            {
+              "predicate": "current",
+              "rule": "0c6426b6b0af3f2f0a84d369834c45418929ef5ef133e300e43821c8f7ad1379"
+            },
+            {
+              "predicate": "power",
+              "rule": "b81b73101da0a39d1c904007a8887fa913b7dfc0445d2906c7d5c3ff132f77d0"
+            }
+          ]
+        },
+        "fallback_reason": null,
+        "mode": "indexed",
+        "rows": [
+          {
+            "cache_hit": false,
+            "charged_work": 20,
+            "goal": [
+              "power",
+              "d7_hot_2_8",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          },
+          {
+            "cache_hit": false,
+            "charged_work": 38,
+            "goal": [
+              "power",
+              "d7_hot_2_9",
+              "?v"
+            ],
+            "matches": [],
+            "proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "proof_sources_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "solver": "horn",
+            "status": "UNKNOWN",
+            "verified": false
+          }
+        ],
+        "wall_ms": 32.2057,
+        "work": 89
+      }
+    ],
+    "query_work": 438,
+    "record_bytes": 885,
+    "records": 0,
+    "remaining": 19562,
+    "replay": [],
+    "replay_work": 0,
+    "restart": true,
+    "restart_ms": 481.703,
+    "total_work": 438,
+    "wall_ms": 567.9734
+  }
+]
