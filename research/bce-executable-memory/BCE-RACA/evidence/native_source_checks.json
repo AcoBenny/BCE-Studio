@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_TRANSFORM_VERIFIED_PYTHON_SYNTAX_VERIFIED_NATIVE_NOT_RUN",
+  "date": "2026-12-14",
+  "parent": "9567f3d1e89322cee5647e6e769af0a3c2ccfcab",
+  "observed_host": "temporary Linux container; rustc and cargo absent; no install or download",
+  "r2_reproduced_blobs": {
+    "lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+    "main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848"
+  },
+  "unique_patch_anchors": 8,
+  "generated_candidate_blobs": {
+    "lib.rs": "323601e1912962027a09eb3f17ec6e40f4dd521d",
+    "main.rs": "b667aa1d9d9eb5025de3a3f2e8bd5cd354617321",
+    "raca.rs": "891632991de6e295573cda8596f9dfb1f6ac3a56"
+  },
+  "python_py_compile": {
+    "status": "PASS",
+    "files": {
+      "prepare_raca.py": "3f2805dc2e8fdee162e6f99e0edb8b81d39ace12",
+      "qualify_native.py": "d08492caeedc3c5ad56fbacb6b32e029b3c9f553"
+    },
+    "note": "Git blobs matched exact local syntax-checked files; imports/runtime not tested"
+  },
+  "rust_unit_tests": {
+    "authored": 3,
+    "executed": 0
+  },
+  "windows_native": "NOT_RUN",
+  "performance": "NOT_MEASURED",
+  "independent_acceptance": "HOLD",
+  "ci_requested": 0,
+  "model_calls": 0
+}

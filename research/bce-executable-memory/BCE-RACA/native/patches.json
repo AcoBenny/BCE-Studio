@@ -1,0 +1,38 @@
+{
+  "lib.rs": [
+    [
+      "type Atom=Vec<Term>;",
+      "mod raca;\ntype Atom=Vec<Term>;"
+    ],
+    [
+      "pub struct Engine{store:Store,",
+      "pub struct Engine{raca:raca::Policy,store:Store,"
+    ],
+    [
+      "Ok(Self{store,ix,schema:sc,",
+      "Ok(Self{raca:raca::Policy::default(),store,ix,schema:sc,"
+    ],
+    [
+      "pub fn metrics(&self)->R<Value>{self.fresh()?;Ok(json!({\"cache_entries\":self.cache.len(),\"cache_bytes\":self.cache_bytes,\"invalidated\":self.invalidated,\"granular_retained\":self.retained}))}",
+      "pub fn metrics(&self)->R<Value>{self.fresh()?;let mut v=json!({\"cache_entries\":self.cache.len(),\"cache_bytes\":self.cache_bytes,\"invalidated\":self.invalidated,\"granular_retained\":self.retained});if self.raca.enabled{v[\"raca\"]=self.raca.metrics();}Ok(v)}"
+    ],
+    [
+      "pub fn set_cache(&mut self,on:bool){self.cache.clear();",
+      "pub fn set_cache(&mut self,on:bool){self.raca.reset();self.cache.clear();"
+    ],
+    [
+      "fn refresh(&mut self)->R<()> {self.poisoned=true;",
+      "fn refresh(&mut self)->R<()> {self.poisoned=true;if self.raca.enabled{self.invalidated=self.invalidated.saturating_add(self.cache.len() as u64);self.cache.clear();self.cache_bytes=0;self.raca.reset();}"
+    ],
+    [
+      "if eligible{self.cache_put(key,g,r.clone(),deps,d)}Ok(r)",
+      "if eligible{let mut admit=true;if self.raca.enabled&&r[\"status\"]==\"OK\"&&!p(&g).starts_with('!')&&!g[1..].iter().any(var){admit=false;if c.work<budget{let cold=c.work;c.tick()?;r[\"work\"]=json!(c.work);let reuse=1+r[\"proof\"].as_array().ok_or(\"proof\")?.len()+r[\"matches\"].as_array().ok_or(\"matches\")?.len();let build=reuse.saturating_add(deps.len()).saturating_add(d.len());admit=self.raca.observe(&key,cold,reuse,build);if r.to_string().len()>4_000_000{return Err(\"result cap\".into())}}}if admit{self.cache_put(key,g,r.clone(),deps,d)}}Ok(r)"
+    ]
+  ],
+  "main.rs": [
+    [
+      " \"query\"=>q(e,v,write),",
+      " \"query\"=>q(e,v,write),\n \"raca_policy\"=>{fields(v,&[\"op\",\"enabled\"],&[])?;e.raca_policy(flag(v,\"enabled\",false)?)},\n \"raca_refine\"=>{fields(v,&[\"op\",\"left\",\"right\"],&[])?;e.raca_refine(s(&v[\"left\"])?,s(&v[\"right\"])?)},\n \"raca_fold\"=>{fields(v,&[\"op\",\"outer\",\"inner\",\"at\"],&[])?;e.raca_fold(s(&v[\"outer\"])?,s(&v[\"inner\"])?,usize::try_from(v[\"at\"].as_u64().ok_or(\"at\")?).map_err(|e|e.to_string())?)},"
+    ]
+  ]
+}
