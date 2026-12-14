@@ -1,0 +1,38 @@
+name: RACA DEV010 Guarded Semantic DAG Induction
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/raca-dev010.yml']
+permissions:
+  contents: read
+concurrency:
+  group: raca-dev010-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'b19e38a21b7389b08052314b8e76e8501798600c' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Pinned DEV006 runtime and DEV010 bounded campaign
+        run: |
+          python -B -m py_compile BCE-RACA/dag_worker.py BCE-RACA/qualify_dag.py BCE-RACA/qualify_dag_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B BCE-RACA/qualify_dag_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
