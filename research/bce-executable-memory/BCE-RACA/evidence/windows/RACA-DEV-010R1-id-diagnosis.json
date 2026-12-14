@@ -1,0 +1,283 @@
+{
+  "format": "raca-dev010r1-native-id-diagnosis-v1",
+  "parent": "49bf7c76f95505cffce68ae7ee68f8e4a42e5f4e",
+  "original_run": 49282509679,
+  "validator": "BCE-017/studio.py lines 19,31-32, ID = [a-z0-9_]{1,32}",
+  "adapter": "qualify_induction.native_validate -> qualify_abstraction.fixture -> d8_d9_<task>_<index>",
+  "records": [
+    {
+      "task": "d10_101_electrical_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_electrical_train_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_101_electrical_train2",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_101_electrical_train2_0",
+      "length": 33,
+      "valid": false
+    },
+    {
+      "task": "d10_101_geometry_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_geometry_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_101_geometry_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_geometry_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_101_abstract_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_abstract_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_101_abstract_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_abstract_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_211_electrical_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_electrical_train_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_211_electrical_train2",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_211_electrical_train2_0",
+      "length": 33,
+      "valid": false
+    },
+    {
+      "task": "d10_211_geometry_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_geometry_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_211_geometry_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_geometry_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_211_abstract_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_abstract_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_211_abstract_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_abstract_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_307_electrical_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_electrical_train_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_307_electrical_train2",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_307_electrical_train2_0",
+      "length": 33,
+      "valid": false
+    },
+    {
+      "task": "d10_307_geometry_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_geometry_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_307_geometry_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_geometry_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_307_abstract_train",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_abstract_train_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_307_abstract_train2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_abstract_train2_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_101_electrical_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_electrical_test_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_101_electrical_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_electrical_test2_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_101_electrical_different_alias",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_101_electrical_different_alias_0",
+      "length": 42,
+      "valid": false
+    },
+    {
+      "task": "d10_101_geometry_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_geometry_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_101_geometry_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_geometry_test2_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_101_abstract_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_abstract_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_101_abstract_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_101_abstract_test2_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_211_electrical_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_electrical_test_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_211_electrical_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_electrical_test2_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_211_electrical_different_alias",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_211_electrical_different_alias_0",
+      "length": 42,
+      "valid": false
+    },
+    {
+      "task": "d10_211_geometry_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_geometry_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_211_geometry_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_geometry_test2_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_211_abstract_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_abstract_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_211_abstract_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_211_abstract_test2_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_307_electrical_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_electrical_test_0",
+      "length": 31,
+      "valid": true
+    },
+    {
+      "task": "d10_307_electrical_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_electrical_test2_0",
+      "length": 32,
+      "valid": true
+    },
+    {
+      "task": "d10_307_electrical_different_alias",
+      "status": "HOLD",
+      "entity": "d8_d9_d10_307_electrical_different_alias_0",
+      "length": 42,
+      "valid": false
+    },
+    {
+      "task": "d10_307_geometry_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_geometry_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_307_geometry_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_geometry_test2_0",
+      "length": 30,
+      "valid": true
+    },
+    {
+      "task": "d10_307_abstract_test",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_abstract_test_0",
+      "length": 29,
+      "valid": true
+    },
+    {
+      "task": "d10_307_abstract_test2",
+      "status": "EXACT_SOURCE_COMPARISON",
+      "entity": "d8_d9_d10_307_abstract_test2_0",
+      "length": 30,
+      "valid": true
+    }
+  ],
+  "verdict": "Static exact predicate: 6/6 HOLD invalid ID, 33/33 successful IDs valid. Native recovery NOT_RUN. Do not replay old suite."
+}
