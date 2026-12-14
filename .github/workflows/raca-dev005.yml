@@ -1,0 +1,36 @@
+name: RACA DEV005 Structural Developmental Learning
+on:
+  push:
+    branches: [research/bce-raca]
+    paths: ['.github/workflows/raca-dev005.yml']
+permissions:
+  contents: read
+concurrency:
+  group: raca-dev005-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '46690aeb02d9bf9c95dab742fbd988df1ae7df7f' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: research/bce-executable-memory
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          persist-credentials: false
+      - name: Pinned candidate and developmental learning comparison
+        run: |
+          python -B BCE-RACA/qualify_structural_ci.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
