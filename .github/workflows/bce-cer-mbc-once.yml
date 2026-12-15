@@ -1,0 +1,156 @@
+name: BCE CER-MBC real cumulative conversion
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-cer-mbc-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-cer-mbc-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1eedab0b34a8faa3f5319179aea8f30281595c07' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '60'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify frozen sources and protocol
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mbc" "$RUNNER_TEMP/mbc-evidence"
+          printf '%s\n' '.github/workflows/bce-cer-mbc-once.yml' 'docs/converter/CHECKPOINT.md' | sort > "$RUNNER_TEMP/mbc-allowed"
+          git diff --name-only '1eedab0b34a8faa3f5319179aea8f30281595c07' HEAD | sort > "$RUNNER_TEMP/mbc-changed"
+          diff -u "$RUNNER_TEMP/mbc-allowed" "$RUNNER_TEMP/mbc-changed"
+          cd research/bce-executable-memory
+          sha256sum -c <<'HASH'
+          c42c3776a44bcbafe1a957dad41362bab95b0cacde7091af7d602a427dcfd393  BCE-CER-MBC/source-evidence.zip
+          b8d598d126efe9fbe1d6490833e526e51de4871511f739ae453825847bc0b5cf  BCE-CER-MBA/source-evidence.zip
+          bb0bd121e658ffeda4f8820c20c1e94e1dc6a98d4eed86d3653cb75eb84646be  BCE-CER-MBB/source-evidence.zip
+          8a754d85635a05cbb850874d89dfc9f79dec3ee2a08a344f9d3e41f8bc5b4b8c  BCE-UCA-MCC-005/source-evidence.zip
+          HASH
+          unzip -q BCE-CER-MBC/source-evidence.zip bridge.py qualify.py check.py -d "$RUNNER_TEMP/mbc"
+          unzip -q BCE-CER-MBA/source-evidence.zip foundation.py -d "$RUNNER_TEMP/mbc"
+          unzip -q BCE-CER-MBB/source-evidence.zip growth.py -d "$RUNNER_TEMP/mbc"
+          unzip -q BCE-UCA-MCC-005/source-evidence.zip pipeline.py runtime.py prepare_snapshot.py -d "$RUNNER_TEMP/mbc"
+          cd "$RUNNER_TEMP/mbc"
+          sha256sum -c <<'HASH'
+          514698352dc7875a5e3bafeef1574801ee1531bf2b87c0d1e7d9944119fdff59  bridge.py
+          49f5cb3d08b9255e9201862266ef9a95939ccee722ef6c1018278385b88d70ad  qualify.py
+          5f905ee966c38ecac3c75e0d6794e0d599ca5d4cc7fb553eb43e31125ae24b10  check.py
+          be35c920d9037cf26de6cbda2e460d341d41d30918754299321e8b62981a9f79  foundation.py
+          2304d8033513e1d2bddd0f24214349906f53e895bcc574686cc4fd9ea325b28d  growth.py
+          61ee1c19d6cbe872b82f07e6d6ec1f530d680eb2d4923d9cadcbfd45ab435505  pipeline.py
+          07e5a5ad3899e06689a15426c4f24d8c30c491cfae2908a2866b51ade0871168  runtime.py
+          309014031628a00d7aeb55f38a88b5ccc4a230a816d80cd62c5b9684cc185fd3  prepare_snapshot.py
+          HASH
+          sha256sum *.py > "$RUNNER_TEMP/mbc-evidence/source-sha256.txt"
+          python3 -B qualify.py freeze "$RUNNER_TEMP/mbc-evidence/protocol.json"
+          echo "12412c7e3bd020206dac0f6e6b6dd79eff61746a621a29b745f3940ca378f85c  $RUNNER_TEMP/mbc-evidence/protocol.json" | sha256sum -c
+          python3 -B - <<'PY'
+          import bridge as b, qualify as q
+          p=q.freeze()
+          assert len(p['rows'])==48 and len(p['proposal_prompts'])==3
+          assert len({(r['n'],r['c']) for r in p['rows']})==48
+          assert all(len(r['options'])==4 and r['oracle'] in r['options'] for r in p['rows'])
+          assert b.prove(b.parse('(n+c-1)//c'))=={'ok':True,'points':1024}
+          assert not b.prove(b.parse('n//c'))['ok']
+          assert all(q.classical(n,c)==b.oracle(n,c) for n in range(64) for c in range(1,17))
+          print('MBC_FROZEN_PREFLIGHT_PASS')
+          PY
+      - name: Install pinned CPU dependencies
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/mbc-venv"
+          "$RUNNER_TEMP/mbc-venv/bin/python" -m pip install --retries 0 --timeout 45 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/mbc-venv/bin/python" -m pip install --retries 0 --timeout 45 transformers==4.49.0 huggingface-hub==0.29.3 safetensors==0.5.3 tokenizers==0.21.1 numpy==2.2.3
+          "$RUNNER_TEMP/mbc-venv/bin/python" -m pip freeze > "$RUNNER_TEMP/mbc-evidence/versions.txt"
+      - name: Verify exact historical SmolLM2 snapshot
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mbc"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mbc-evidence/download-time.txt" "$RUNNER_TEMP/mbc-venv/bin/python" prepare_snapshot.py --download-authorized --cache "$RUNNER_TEMP/mbc-cache" --manifest "$RUNNER_TEMP/mbc-evidence/model-manifest.json" > "$RUNNER_TEMP/mbc-evidence/snapshot-path.txt"
+          echo "0f73ad78ad347f5d1240c5ab8e3692ecc61bcda3e8ceb969b9dd77e6d3bb79b4  $RUNNER_TEMP/mbc-evidence/model-manifest.json" | sha256sum -c
+          snapshot=$(tail -n1 "$RUNNER_TEMP/mbc-evidence/snapshot-path.txt")
+          test -d "$snapshot"
+          echo "MBC_SNAPSHOT=$snapshot" >> "$GITHUB_ENV"
+      - name: Acquire three source programs and 48 behavioral observations
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mbc"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mbc-evidence/acquisition-time.txt" timeout 750 "$RUNNER_TEMP/mbc-venv/bin/python" -u qualify.py acquire --authorized --snapshot "$MBC_SNAPSHOT" --manifest "$RUNNER_TEMP/mbc-evidence/model-manifest.json" --protocol "$RUNNER_TEMP/mbc-evidence/protocol.json" --out "$RUNNER_TEMP/mbc-evidence/acquisition"
+      - name: Recompute and replay without neural dependencies
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mbc"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mbc-evidence/replay-time.txt" python3 -I -S -B - <<'PY'
+          import sys,os,json,time,hashlib
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()))
+          import qualify as q,bridge as b
+          e=Path(os.environ['RUNNER_TEMP'])/'mbc-evidence'
+          a=e/'acquisition'
+          p=json.loads((e/'protocol.json').read_text())
+          props=[json.loads(line) for line in (a/'proposals.jsonl').read_text().splitlines()]
+          obs=[json.loads(line) for line in (a/'observations.jsonl').read_text().splitlines()]
+          assert len(props)==3 and len(obs)==48 and [x['id'] for x in obs]==[r['id'] for r in p['rows']]
+          tree,proofs=b.select(props)
+          assert json.loads((a/'frozen.json').read_text())=={'tree':tree,'proofs':proofs}
+          t=time.monotonic()
+          receipt=json.loads((a/'receipt.json').read_text())
+          recomputed=q.evaluate(p,props,obs,'PRETRAINED_OBSERVATION')
+          assert {k:v for k,v in receipt.items() if k!='seconds'}==recomputed
+          assert receipt['production_admitted']==0
+          replay={'receipt_recomputed':True,'observations':48,'proposals':3,'candidate_present':(a/'candidate.json').is_file(),'core_gate':receipt['core_gate'],'composition_source_gate':receipt['composition_source_gate'],'production_admitted':0,'candidate_compositions':0}
+          assert replay['candidate_present']==receipt['core_gate']
+          if replay['candidate_present']:
+              raw=(a/'candidate.json').read_bytes()
+              s=q.load_candidate(a/'candidate.json',b.sha(raw),receipt)
+              query=s.query()
+              for r in p['rows']:
+                  if r['phase']!='composition':continue
+                  v=query.read(r['n'],r['c'])
+                  assert v['status']=='OK' and q.compose(r,v['count'])[0]==r['oracle']
+                  replay['candidate_compositions']+=1
+              assert replay['candidate_compositions']==12
+              s.revoke()
+              assert query.read(1,2)['status']=='HOLD' and s.query().read(1,2)['status']=='UNKNOWN'
+              s.restore()
+              assert s.query().read(1,2)['status']=='OK'
+              replay['revision_control']=True
+              replay['artifact_sha256']=b.sha(raw)
+              replay['artifact_bytes']=len(raw)
+          assert not any(x in sys.modules for x in ('torch','numpy','transformers'))
+          replay['neural_imports']=False
+          replay['seconds']=time.monotonic()-t
+          (e/'replay.json').write_text(b.canon(replay))
+          files={str(f.relative_to(e)):{'bytes':f.stat().st_size,'sha256':b.sha(f.read_bytes())} for f in e.rglob('*') if f.is_file() and f.name!='replay-time.txt'}
+          (e/'custody.json').write_text(b.canon(files))
+          print(b.canon(replay))
+          PY
+      - name: Preserve evidence and telemetry
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BCE-CER-MBC-real-conversion-evidence
+          path: ${{ runner.temp }}/mbc-evidence/
+          if-no-files-found: warn
+          retention-days: 7
