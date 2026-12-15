@@ -1,0 +1,161 @@
+name: BCE MCC-005 real SmolLM2 qualification
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mcc-005-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-mcc-005-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '3a67b73d82dfdddde221fdabf2febb4450bc4ec4' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '60'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify frozen source, protocol and protected paths
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mcc005" "$RUNNER_TEMP/mcc003" "$RUNNER_TEMP/mcc-evidence"
+          cd research/bce-executable-memory
+          git diff --exit-code '3a67b73d82dfdddde221fdabf2febb4450bc4ec4' -- BCE-009 BCE-011-A BCE-011-B BCE-011-C BCE-011-D BCE-021 BCE-UCA-MCC-003 BCE-UCA-MCC-004 BCE-UCA-MCC-005/source-evidence.zip
+          echo '8a754d85635a05cbb850874d89dfc9f79dec3ee2a08a344f9d3e41f8bc5b4b8c  BCE-UCA-MCC-005/source-evidence.zip' | sha256sum -c
+          echo '75bbeebbbb2a20542446553ea79cac5bb12b3166b630a2876684d7ad319d9acb  BCE-UCA-MCC-003/evidence.zip' | sha256sum -c
+          unzip -q BCE-UCA-MCC-005/source-evidence.zip -d "$RUNNER_TEMP/mcc005"
+          unzip -q BCE-UCA-MCC-003/evidence.zip -d "$RUNNER_TEMP/mcc003"
+          cd "$RUNNER_TEMP/mcc005"
+          python3 -B -W error::ResourceWarning test_pipeline.py "$RUNNER_TEMP/mcc003/experiment.py" 2>&1 | tee "$RUNNER_TEMP/mcc-evidence/preflight.log"
+          python3 -c 'import pipeline as p; assert p.validate(p.probes())=="aa71890265ece0856ddd1a22e3cb702ef934cd021d336b878f5ff779bbf5a99e"; print("MCC_PROTOCOL_VERIFIED",p.validate(p.probes()))'
+          sha256sum *.py | tee "$RUNNER_TEMP/mcc-evidence/source-sha256.txt"
+      - name: Install pinned CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mcc-venv"
+          "$RUNNER_TEMP/mcc-venv/bin/python" -m pip install --retries 0 --timeout 45 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/mcc-venv/bin/python" -m pip install --retries 0 --timeout 45 transformers==4.49.0 huggingface-hub==0.29.3 safetensors==0.5.3 tokenizers==0.21.1 numpy==2.2.3
+          "$RUNNER_TEMP/mcc-venv/bin/python" -m pip freeze | tee "$RUNNER_TEMP/mcc-evidence/versions.txt"
+      - name: Download exact model snapshot and verify metadata and bytes
+        run: |
+          cd "$RUNNER_TEMP/mcc005"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mcc-evidence/download-time.txt" "$RUNNER_TEMP/mcc-venv/bin/python" prepare_snapshot.py --download-authorized --cache "$RUNNER_TEMP/mcc-cache" --manifest "$RUNNER_TEMP/mcc-evidence/model-manifest.json" > "$RUNNER_TEMP/mcc-evidence/snapshot-path.txt"
+          snapshot=$(tail -n1 "$RUNNER_TEMP/mcc-evidence/snapshot-path.txt")
+          test -d "$snapshot"
+          echo "MCC_SNAPSHOT=$snapshot" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/mcc-evidence/model-manifest.json"
+          echo
+      - name: Execute frozen extraction with actual model
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          cd "$RUNNER_TEMP/mcc005"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mcc-evidence/conversion-time.txt" timeout 840 "$RUNNER_TEMP/mcc-venv/bin/python" -u - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          import pipeline as p
+          e=Path(os.environ['RUNNER_TEMP'])/'mcc-evidence'
+          class Timed(p.LocalTeacher):
+              def __call__(self,r):
+                  t=time.perf_counter()
+                  o=super().__call__(r)
+                  with (e/'calls.jsonl').open('a') as f:
+                      f.write(p.canon({'id':r['id'],'seconds':time.perf_counter()-t})+'\n')
+                  return o
+          t=time.perf_counter()
+          teacher=Timed(os.environ['MCC_SNAPSHOT'],e/'model-manifest.json')
+          result=p.compile_cells(teacher,e/'conversion','pretrained_observation')
+          print('MCC_RECEIPT',p.canon(result))
+          print('MCC_CONVERSION_TOTAL_SECONDS',time.perf_counter()-t)
+          PY
+      - name: Isolated model-free replay and actual-scope convergence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mcc-replay"
+          cp "$RUNNER_TEMP/mcc005/runtime.py" "$RUNNER_TEMP/mcc-replay/"
+          cp "$RUNNER_TEMP/mcc003/experiment.py" "$RUNNER_TEMP/mcc-replay/prior.py"
+          cd "$RUNNER_TEMP/mcc-replay"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mcc-evidence/replay-time.txt" python3 -I -S - <<'PY'
+          import json, os, sys, time, resource, itertools, collections
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()))
+          from runtime import Store, Query, Convergence, prior, filehash
+          e=Path(os.environ['RUNNER_TEMP'])/'mcc-evidence'
+          d=e/'conversion'
+          r=json.loads((d/'receipt.json').read_text())
+          p=json.loads((d/'probes.json').read_text())
+          h=json.loads((d/'heldout.json').read_text())
+          assert filehash(d/'cells.sqlite')==r['artifact_sha']
+          t=time.perf_counter()
+          with Store(d/'cells.sqlite',r['artifact_sha']) as s:
+              q=Query(s,budget=512)
+              held=[q.read(x['cell']) for x in p['heldout']]
+              covered=sum(v is not None for v in held)
+              correct=sum(v is x['oracle'] for v,x in zip(held,p['heldout']))
+              fidelity=sum(v is not None and v is h[x['id']]['free'] and v is h[x['id']]['restricted'] for v,x in zip(held,p['heldout']))
+              assert (covered,correct,fidelity)==(r['covered'],r['correct'],covered)
+              novel=[q.read(x['cell']) for x in p['screen'] if x['phase']=='test']
+              assert all(x is None for x in novel)
+              and_results=[q.conjunction(*x['cells']) for x in p['composition']]
+              assert sum(v is not None for v in and_results)==r['compound_covered']
+              assert sum(v is x['oracle'] for v,x in zip(and_results,p['composition']))==r['compound_correct']
+              rows=s.db.execute('SELECT subject,predicate,id,value FROM cell').fetchall()
+              predicates=sorted({x[1] for x in rows})
+              # All pairs of admitted predicate names with both truth assignments, plus unary probes.
+              cases=[[(a,v)] for a in predicates for v in (False,True)]
+              cases += [[(a,v),(b,w)] for a,b in itertools.combinations(predicates,2) for v,w in itertools.product((False,True),repeat=2)]
+              parity=0
+              subjects=set(s.subjects())
+              for clues in cases:
+                  qq=Query(s,budget=512);c=Convergence(qq)
+                  for name,v in clues:assert c.add(name,v)
+                  result=c.result()
+                  expected_good=set(subjects);expected_possible=set(subjects)
+                  for name,v in clues:
+                      values=collections.defaultdict(set)
+                      for subject,predicate,cid,val in rows:
+                          if predicate==name:values[subject].add(bool(val))
+                      expected_good&={k for k,vs in values.items() if vs=={v}}
+                      expected_possible-={k for k,vs in values.items() if vs=={not v}}
+                  assert result['confirmed']==sorted(expected_good) and result['possible']==sorted(expected_possible)
+                  parity+=1
+              scope='HOLD_NO_CELLS' if not rows else 'EMPIRICAL_SCOPE'
+              muted=0;ripple=0
+              if rows:
+                  subject,predicate,cid,val=rows[0];q=Query(s,budget=512)
+                  assert q.read(cid) is bool(val)
+                  assert q.mute(cid,True) and q.read(cid) is None
+                  assert Query(s).read(cid) is bool(val)
+                  assert q.reactivate(cid,True) and q.read(cid) is bool(val);muted=1
+                  previous=prior(Path('prior.py'))
+                  assert q.ripple(cid,'subject:'+subject,previous)[0]=='OK'
+                  assert q.ripple('subject:'+subject,cid,previous)[0]=='OK';ripple=2
+              assert not any(n in sys.modules for n in ('pipeline','torch','transformers','numpy'))
+              result=dict(scope=scope,covered=covered,correct=correct,fidelity=fidelity,heldout=len(held),novel_unknown=len(novel),compound_covered=r['compound_covered'],compound_correct=r['compound_correct'],convergence_parity=parity,temporary_mute_checks=muted,ripple_checks=ripple,seconds=time.perf_counter()-t,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+          (e/'replay.json').write_text(json.dumps(result,sort_keys=True))
+          print('MCC_REPLAY',json.dumps(result,sort_keys=True))
+          timings={x['id']:x['seconds'] for x in map(json.loads,(e/'calls.jsonl').read_text().splitlines())}
+          assert len(timings)==r['teacher_calls']
+          admitted_ids={x['id'] for x,v in zip(p['heldout'],held) if v is not None}
+          print('MCC_CALL_TIMES',json.dumps(dict(calls=len(timings),all_seconds=sum(timings.values()),covered_heldout_calls=len(admitted_ids),covered_heldout_seconds=sum(timings[k] for k in admitted_ids))))
+          PY
+      - name: Preserve evidence and telemetry
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BCE-UCA-MCC-005-real-evidence
+          path: ${{ runner.temp }}/mcc-evidence/
+          if-no-files-found: warn
+          retention-days: 7
