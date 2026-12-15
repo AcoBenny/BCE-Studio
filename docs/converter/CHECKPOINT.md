@@ -36,3 +36,6 @@ Pinned source: https://github.com/AcoBenny/JARVIS/tree/b64171c86a895a80a32bf38dd
 
 ## Current gate
 NEXT: UCA-003A-R1. Current actual pretrained evidence: zero admitted capabilities in the original Pythia pilot (methodology flaws, not proof of no capability). AHCL synthetic 18/35 admitted vs flat 10/35 and specialized GF(2) 25/35; forced sharing increased serialized size; no native or independent AHCL proof. No converter product qualified yet.
+
+## UCA-003A-R1 | 2026-12-15
+[Implementation and local evidence](../../research/bce-executable-memory/BCE-UCA-003A-R1/README.md) | 25/25 synthetic protocol checks PASS; 96/108 covered and96/96 correct on oracle control;12 unseen factual cases abstain. Converter source and offline replay implemented; actual pinned Pythia execution HOLD (missing weights, tokenizer, transformers, DNS resolution); native and independent NOT_RUN. Existing actual negative result retained. Next: single bounded separately authorized pretrained execution, then conditional native lowering, not Stable. No CI or spend. Original product untouched.

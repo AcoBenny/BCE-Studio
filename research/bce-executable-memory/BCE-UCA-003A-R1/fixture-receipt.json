@@ -1,0 +1,101 @@
+{
+  "evidence_kind": "synthetic_fixture",
+  "accepted_bytes": 540,
+  "accepted_sha": "788dc3e1e27a333aad729398b5a506c1c3ed0c5d2435132e7c465bb815de1bc1",
+  "candidate_row_scores": 966,
+  "correct": 96,
+  "covered": 96,
+  "facts": 12,
+  "fixture_sha": "0dcb639239ad85ee3f3fa4d4f3e70e0f8035094bbf00e22d961027b71b4c7507",
+  "frozen_sha": "713f52216006b8b2db3be09ffe889eaf671cc1b98c5838fdd9d1ea1326926a88",
+  "heldout": 108,
+  "metrics": {
+    "compose/fit": {
+      "free": 24,
+      "n": 24,
+      "restricted": 24
+    },
+    "compose/test": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "compose/validation": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "copy/fit": {
+      "free": 24,
+      "n": 24,
+      "restricted": 24
+    },
+    "copy/test": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "copy/validation": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "fact/fit": {
+      "free": 24,
+      "n": 24,
+      "restricted": 24
+    },
+    "fact/test": {
+      "free": 36,
+      "n": 36,
+      "restricted": 36
+    },
+    "fact/validation": {
+      "free": 12,
+      "n": 12,
+      "restricted": 12
+    },
+    "lookup/fit": {
+      "free": 24,
+      "n": 24,
+      "restricted": 24
+    },
+    "lookup/test": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "lookup/validation": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "sequence/fit": {
+      "free": 24,
+      "n": 24,
+      "restricted": 24
+    },
+    "sequence/test": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    },
+    "sequence/validation": {
+      "free": 18,
+      "n": 18,
+      "restricted": 18
+    }
+  },
+  "process_peak_rss_raw": 96152,
+  "programs": 4,
+  "rss_unit": "KiB",
+  "seconds": 0.004372532000019191,
+  "unit_tests": 25,
+  "unit_tests_passed": 25,
+  "unit_tests_seconds": 0.058,
+  "host": "Linux x86_64 Python 3.13.5",
+  "converter_sha256": "07388cc35309cabf1ec0395950885cc5d2400c493957adc83aebd53919d8d41f",
+  "tests_sha256": "665fa6700c1079d4e8b53b11ac072f4f42e719273fe24767436d3949c45799fa",
+  "pretrained_inference": "NOT_RUN",
+  "native": "NOT_RUN"
+}
