@@ -1,0 +1,874 @@
+{
+  "scope": "Author-run actual pretrained screen; negative result; no native conversion, no independent or physical owner qualification.",
+  "source_commit": "b56b2eeac3d4e47b90182fbdd6d4451c9d3bcb9c",
+  "run_id": 49535403562,
+  "job_id": 152510249329,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/49535403562",
+  "run_started_at": "2026-12-15T12:02:25Z",
+  "updated_at": "2026-12-15T12:03:17Z",
+  "conclusion": "success",
+  "freeze": {
+    "count": 300,
+    "fixture_sha256": "1bb5e11db916337d11b626bcd5e959c3b28eb65f98da85b07aa4313ae3a541c7",
+    "model": "EleutherAI/pythia-70m-deduped",
+    "revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+    "weight_sha": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+  },
+  "model": {
+    "download_hash_seconds": 0.7705523400000089,
+    "files": {
+      "README.md": {
+        "sha256": "0b8eff9fd326d9089f00c4984db07f89a9dac674ae3191a9bc8ae128b8a37580",
+        "size": 13677
+      },
+      "config.json": {
+        "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+        "size": 567
+      },
+      "model.safetensors": {
+        "sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd",
+        "size": 166029852
+      },
+      "special_tokens_map.json": {
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+        "size": 99
+      },
+      "tokenizer.json": {
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+        "size": 2113710
+      },
+      "tokenizer_config.json": {
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+        "size": 396
+      }
+    },
+    "path_revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c"
+  },
+  "runtime": {
+    "labels": {
+      "fact": {
+        "Beijing": 18496,
+        "Berlin": 12911,
+        "Dublin": 24523,
+        "Helsinki": 34159,
+        "Lisbon": 48104,
+        "Madrid": 21924,
+        "Moscow": 16496,
+        "Oslo": 43516,
+        "Paris": 7785,
+        "Rome": 12300,
+        "Stockholm": 38476,
+        "Tokyo": 17413
+      },
+      "numeric": {
+        "0": 470,
+        "1": 337,
+        "2": 374,
+        "3": 495,
+        "4": 577,
+        "5": 608,
+        "6": 721,
+        "7": 818,
+        "8": 854,
+        "9": 898,
+        "10": 884,
+        "11": 1903,
+        "12": 1249,
+        "13": 2145,
+        "14": 1638,
+        "15": 1458,
+        "16": 1668,
+        "17": 1722,
+        "18": 1283,
+        "19": 655
+      }
+    },
+    "layers": 6,
+    "load_seconds": 0.1527263750000003,
+    "parameters": 70426624,
+    "peak_after_load_kib": 760840,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.49.0"
+  },
+  "selection": {
+    "artifact": {
+      "facts": {},
+      "model": "EleutherAI/pythia-70m-deduped",
+      "programs": {
+        "compose": null,
+        "copy": null,
+        "lookup": null,
+        "sequence": null
+      },
+      "revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+      "version": 1,
+      "weight_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+    },
+    "candidate_scores": {
+      "compose": {
+        "first": [
+          {
+            "constrained": 4,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 4,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "indirect": [
+          {
+            "constrained": 10,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 3,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "indirect_reverse": [
+          {
+            "constrained": 5,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 5,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "reverse": [
+          {
+            "constrained": 7,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 4,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "second": [
+          {
+            "constrained": 11,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 4,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "select": [
+          {
+            "constrained": 8,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 4,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "zero": [
+          {
+            "constrained": 1,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 3,
+            "greedy": 0,
+            "n": 18
+          }
+        ]
+      },
+      "copy": {
+        "first": [
+          {
+            "constrained": 22,
+            "greedy": 22,
+            "n": 24
+          },
+          {
+            "constrained": 18,
+            "greedy": 18,
+            "n": 18
+          }
+        ],
+        "second": [
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "zero": [
+          {
+            "constrained": 3,
+            "greedy": 3,
+            "n": 24
+          },
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 18
+          }
+        ]
+      },
+      "lookup": {
+        "first": [
+          {
+            "constrained": 8,
+            "greedy": 5,
+            "n": 24
+          },
+          {
+            "constrained": 4,
+            "greedy": 3,
+            "n": 18
+          }
+        ],
+        "reverse": [
+          {
+            "constrained": 7,
+            "greedy": 5,
+            "n": 24
+          },
+          {
+            "constrained": 3,
+            "greedy": 2,
+            "n": 18
+          }
+        ],
+        "second": [
+          {
+            "constrained": 15,
+            "greedy": 13,
+            "n": 24
+          },
+          {
+            "constrained": 13,
+            "greedy": 12,
+            "n": 18
+          }
+        ],
+        "select": [
+          {
+            "constrained": 16,
+            "greedy": 13,
+            "n": 24
+          },
+          {
+            "constrained": 14,
+            "greedy": 13,
+            "n": 18
+          }
+        ],
+        "zero": [
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 1,
+            "greedy": 1,
+            "n": 18
+          }
+        ]
+      },
+      "sequence": {
+        "first": [
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 24
+          },
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 18
+          }
+        ],
+        "last": [
+          {
+            "constrained": 5,
+            "greedy": 5,
+            "n": 24
+          },
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 18
+          }
+        ],
+        "linear": [
+          {
+            "constrained": 3,
+            "greedy": 3,
+            "n": 24
+          },
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 18
+          }
+        ],
+        "minus1": [
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "minus2": [
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 24
+          },
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 18
+          }
+        ],
+        "plus1": [
+          {
+            "constrained": 14,
+            "greedy": 13,
+            "n": 24
+          },
+          {
+            "constrained": 10,
+            "greedy": 10,
+            "n": 18
+          }
+        ],
+        "plus2": [
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 24
+          },
+          {
+            "constrained": 3,
+            "greedy": 3,
+            "n": 18
+          }
+        ],
+        "second": [
+          {
+            "constrained": 6,
+            "greedy": 6,
+            "n": 24
+          },
+          {
+            "constrained": 6,
+            "greedy": 6,
+            "n": 18
+          }
+        ],
+        "zero": [
+          {
+            "constrained": 2,
+            "greedy": 2,
+            "n": 24
+          },
+          {
+            "constrained": 0,
+            "greedy": 0,
+            "n": 18
+          }
+        ]
+      }
+    },
+    "fact_candidates": {},
+    "sha256": "821872e126cd65967433214751985618716edadd77165f6333343e32910b2c84"
+  },
+  "summary": {
+    "accepted": {
+      "facts": {},
+      "model": "EleutherAI/pythia-70m-deduped",
+      "programs": {},
+      "revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c",
+      "version": 1,
+      "weight_sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+    },
+    "accepted_bytes": 215,
+    "accepted_sha256": "3c4790b5726b260a436df568adb7f6376f4b7b383f5dd7ec7e70502790e52678",
+    "acquire_seconds": 2.041800434999999,
+    "full_vocab_greedy_vs_constrained_separate": true,
+    "interventions": [
+      {
+        "constrained_changed": 7,
+        "count": 20,
+        "greedy_id_changed": 9,
+        "layer": 0,
+        "oracle": {
+          "constrained_oracle": 5,
+          "greedy_oracle": 1,
+          "total": 20,
+          "valid": 20
+        }
+      },
+      {
+        "constrained_changed": 4,
+        "count": 20,
+        "greedy_id_changed": 6,
+        "layer": 5,
+        "oracle": {
+          "constrained_oracle": 8,
+          "greedy_oracle": 3,
+          "total": 20,
+          "valid": 20
+        }
+      }
+    ],
+    "no_finetune": true,
+    "peak_rss_kib": 760840,
+    "status": "HOLD_NO_TRANSFERABLE_CAPABILITY",
+    "summary": {
+      "compose": {
+        "acquisition": {
+          "fit": {
+            "constrained_oracle": 10,
+            "greedy_oracle": 0,
+            "total": 24,
+            "valid": 24
+          },
+          "validation": {
+            "constrained_oracle": 3,
+            "greedy_oracle": 0,
+            "total": 18,
+            "valid": 18
+          }
+        },
+        "candidate": null,
+        "qualified": false,
+        "test": {
+          "constrained_oracle": 2,
+          "greedy_oracle": 0,
+          "total": 18,
+          "valid": 18
+        }
+      },
+      "copy": {
+        "acquisition": {
+          "fit": {
+            "constrained_oracle": 22,
+            "greedy_oracle": 22,
+            "total": 24,
+            "valid": 24
+          },
+          "validation": {
+            "constrained_oracle": 18,
+            "greedy_oracle": 18,
+            "total": 18,
+            "valid": 18
+          }
+        },
+        "candidate": null,
+        "qualified": false,
+        "test": {
+          "constrained_oracle": 10,
+          "greedy_oracle": 8,
+          "total": 18,
+          "valid": 18
+        }
+      },
+      "fact": {
+        "accepted_facts": 0,
+        "acquisition": {
+          "constrained_oracle": 29,
+          "greedy_oracle": 0,
+          "total": 36,
+          "valid": 36
+        },
+        "covered_constrained_fidelity": 0,
+        "covered_greedy_fidelity": 0,
+        "covered_oracle": 0,
+        "covered_test": 0,
+        "possible_facts": 12,
+        "test": {
+          "constrained_oracle": 17,
+          "greedy_oracle": 0,
+          "total": 24,
+          "valid": 24
+        }
+      },
+      "lookup": {
+        "acquisition": {
+          "fit": {
+            "constrained_oracle": 16,
+            "greedy_oracle": 13,
+            "total": 24,
+            "valid": 24
+          },
+          "validation": {
+            "constrained_oracle": 14,
+            "greedy_oracle": 13,
+            "total": 18,
+            "valid": 18
+          }
+        },
+        "candidate": null,
+        "qualified": false,
+        "test": {
+          "constrained_oracle": 7,
+          "greedy_oracle": 6,
+          "total": 18,
+          "valid": 18
+        }
+      },
+      "sequence": {
+        "acquisition": {
+          "fit": {
+            "constrained_oracle": 3,
+            "greedy_oracle": 3,
+            "total": 24,
+            "valid": 24
+          },
+          "validation": {
+            "constrained_oracle": 2,
+            "greedy_oracle": 2,
+            "total": 18,
+            "valid": 18
+          }
+        },
+        "candidate": null,
+        "qualified": false,
+        "test": {
+          "constrained_oracle": 4,
+          "greedy_oracle": 4,
+          "total": 18,
+          "valid": 18
+        }
+      }
+    },
+    "test_seconds": 1.171482157000014
+  },
+  "autonomous": {
+    "abstain": 96,
+    "accepted": 0,
+    "answers_sha256": "649a093c2f329a4b1a9e8d80acf5e8c05bd09a7c6df8226bc1b076a76279d1d5",
+    "artifact_sha256": "3c4790b5726b260a436df568adb7f6376f4b7b383f5dd7ec7e70502790e52678",
+    "correct": 0,
+    "neural_imports": false,
+    "peak_rss_kib": 15736,
+    "rows": 96,
+    "unknown_refused": true,
+    "wall_ms": 0.7177819999952817
+  },
+  "native": {
+    "status": "HOLD_NO_ACCEPTED_FACTS"
+  },
+  "posthoc_probe_audit": {
+    "sequence": {
+      "total": 60,
+      "unique_prompt_count": 60,
+      "unique_acquisition_prompts": 42,
+      "test_exact_prompt_overlap": 0,
+      "test_unique_prompts": 18,
+      "greedy_top10": [
+        [
+          " 14",
+          10
+        ],
+        [
+          " 6",
+          6
+        ],
+        [
+          " 16",
+          5
+        ],
+        [
+          " 12",
+          5
+        ],
+        [
+          " 7",
+          4
+        ],
+        [
+          " 11",
+          4
+        ],
+        [
+          " 18",
+          3
+        ],
+        [
+          " 10",
+          3
+        ],
+        [
+          " 9",
+          3
+        ],
+        [
+          " 8",
+          3
+        ]
+      ],
+      "test_by_template": [
+        {
+          "parity": 0,
+          "n": 9,
+          "greedy": 2,
+          "constrained": 2
+        },
+        {
+          "parity": 1,
+          "n": 9,
+          "greedy": 2,
+          "constrained": 2
+        }
+      ]
+    },
+    "copy": {
+      "total": 60,
+      "unique_prompt_count": 28,
+      "unique_acquisition_prompts": 20,
+      "test_exact_prompt_overlap": 9,
+      "test_unique_prompts": 13,
+      "greedy_top10": [
+        [
+          " the",
+          8
+        ],
+        [
+          " 2",
+          7
+        ],
+        [
+          " 6",
+          5
+        ],
+        [
+          " 3",
+          5
+        ],
+        [
+          " 19",
+          4
+        ],
+        [
+          " 0",
+          4
+        ],
+        [
+          " 7",
+          4
+        ],
+        [
+          " 18",
+          4
+        ],
+        [
+          " 13",
+          2
+        ],
+        [
+          " 11",
+          2
+        ]
+      ],
+      "test_by_template": [
+        {
+          "parity": 0,
+          "n": 9,
+          "greedy": 7,
+          "constrained": 7
+        },
+        {
+          "parity": 1,
+          "n": 9,
+          "greedy": 1,
+          "constrained": 3
+        }
+      ]
+    },
+    "lookup": {
+      "total": 60,
+      "unique_prompt_count": 59,
+      "unique_acquisition_prompts": 42,
+      "test_exact_prompt_overlap": 0,
+      "test_unique_prompts": 17,
+      "greedy_top10": [
+        [
+          "\n",
+          11
+        ],
+        [
+          " 2",
+          6
+        ],
+        [
+          " 9",
+          4
+        ],
+        [
+          " 7",
+          4
+        ],
+        [
+          " 1",
+          4
+        ],
+        [
+          " 10",
+          3
+        ],
+        [
+          " 8",
+          3
+        ],
+        [
+          " 19",
+          3
+        ],
+        [
+          " 6",
+          3
+        ],
+        [
+          " 15",
+          3
+        ]
+      ],
+      "test_by_template": [
+        {
+          "parity": 0,
+          "n": 9,
+          "greedy": 3,
+          "constrained": 4
+        },
+        {
+          "parity": 1,
+          "n": 9,
+          "greedy": 3,
+          "constrained": 3
+        }
+      ]
+    },
+    "compose": {
+      "total": 60,
+      "unique_prompt_count": 60,
+      "unique_acquisition_prompts": 42,
+      "test_exact_prompt_overlap": 0,
+      "test_unique_prompts": 18,
+      "greedy_top10": [
+        [
+          " X",
+          31
+        ],
+        [
+          " Y",
+          20
+        ],
+        [
+          " 1",
+          6
+        ],
+        [
+          " 14",
+          1
+        ],
+        [
+          " 16",
+          1
+        ],
+        [
+          " 20",
+          1
+        ]
+      ],
+      "test_by_template": [
+        {
+          "parity": 0,
+          "n": 9,
+          "greedy": 0,
+          "constrained": 2
+        },
+        {
+          "parity": 1,
+          "n": 9,
+          "greedy": 0,
+          "constrained": 0
+        }
+      ]
+    },
+    "fact": {
+      "total": 60,
+      "unique_prompt_count": 60,
+      "unique_acquisition_prompts": 36,
+      "test_exact_prompt_overlap": 0,
+      "test_unique_prompts": 24,
+      "greedy_top10": [
+        [
+          " the",
+          52
+        ],
+        [
+          " in",
+          7
+        ],
+        [
+          " a",
+          1
+        ]
+      ],
+      "test_by_template": null
+    }
+  },
+  "gnu_time": [
+    "2026-12-15T12:03:14.5840311Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:07.80",
+    "2026-12-15T12:03:14.5860791Z \tMaximum resident set size (kbytes): 760840",
+    "2026-12-15T12:03:14.6307982Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02",
+    "2026-12-15T12:03:14.6310221Z \tMaximum resident set size (kbytes): 15924"
+  ],
+  "dependency_versions": [
+    "2026-12-15T12:02:55.6820956Z Collecting tokenizers==0.21.1",
+    "2026-12-15T12:02:55.9403641Z Collecting numpy==2.2.3",
+    "2026-12-15T12:02:56.1759018Z Requirement already satisfied: filelock in /home/runner/work/_temp/uca003a-venv/lib/python3.12/site-packages (from transformers==4.49.0) (4.2.4)",
+    "2026-12-15T12:02:56.2241473Z Collecting packaging>=20.0 (from transformers==4.49.0)",
+    "2026-12-15T12:02:56.2796456Z Collecting pyyaml>=5.1 (from transformers==4.49.0)",
+    "2026-12-15T12:02:56.8604085Z Collecting regex!=2019.12.17 (from transformers==4.49.0)",
+    "2026-12-15T12:02:56.9047084Z Collecting requests (from transformers==4.49.0)",
+    "2026-12-15T12:02:56.9708711Z Collecting tqdm>=4.27 (from transformers==4.49.0)",
+    "2026-12-15T12:02:57.0764882Z Requirement already satisfied: fsspec>=2023.5.0 in /home/runner/work/_temp/uca003a-venv/lib/python3.12/site-packages (from huggingface-hub==0.29.3) (2026.9.0)",
+    "2026-12-15T12:02:57.0931794Z Requirement already satisfied: typing-extensions>=3.7.4.3 in /home/runner/work/_temp/uca003a-venv/lib/python3.12/site-packages (from huggingface-hub==0.29.3) (4.16.0)",
+    "2026-12-15T12:02:57.4008846Z Collecting charset_normalizer<4,>=2 (from requests->transformers==4.49.0)",
+    "2026-12-15T12:02:57.4318398Z Collecting idna<4,>=2.5 (from requests->transformers==4.49.0)",
+    "2026-12-15T12:02:57.4805721Z Collecting urllib3<3,>=1.26 (from requests->transformers==4.49.0)",
+    "2026-12-15T12:02:57.5122705Z Collecting certifi>=2023.5.7 (from requests->transformers==4.49.0)",
+    "2026-12-15T12:03:06.7154799Z huggingface-hub==0.29.3",
+    "2026-12-15T12:03:06.7156545Z numpy==2.2.3",
+    "2026-12-15T12:03:06.7157995Z safetensors==0.5.3",
+    "2026-12-15T12:03:06.7158842Z tokenizers==0.21.1",
+    "2026-12-15T12:03:06.7159136Z torch==2.6.0+cpu",
+    "2026-12-15T12:03:06.7159694Z transformers==4.49.0"
+  ]
+}
