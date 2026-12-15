@@ -1,0 +1,168 @@
+{
+  "run_id": 49543532350,
+  "job_id": 152538716790,
+  "source": "d19d131018426ba794d029a5a1878ed6b772bb8e",
+  "attempt": 1,
+  "job_seconds": 188,
+  "artifact": {
+    "id": 16882015802,
+    "size_bytes": 174505,
+    "sha256": "2ea1c201da3369b8fdecb58019e9fb04ec5da8c052c5ee9b69513c2f0f1c0ad0",
+    "crc_pass": true,
+    "expires_at": "2026-12-22T12:51:02Z"
+  },
+  "receipt": {
+    "accepted_bytes": 256,
+    "accepted_sha": "96a4da74e800575f972917c94575eaac1fc936ac955e3ffe288c0d35330a6c29",
+    "candidate_row_scores": 966,
+    "correct": 0,
+    "covered": 0,
+    "evidence_kind": "pretrained_observation",
+    "facts": 0,
+    "fixture_sha": "0dcb639239ad85ee3f3fa4d4f3e70e0f8035094bbf00e22d961027b71b4c7507",
+    "frozen_sha": "53bbebcce0847f416dac0fa83a39077585273e7942335044995ab2b0e7acaa1f",
+    "heldout": 108,
+    "metrics": {
+      "compose/fit": {
+        "free": 0,
+        "n": 24,
+        "restricted": 0
+      },
+      "compose/test": {
+        "free": 0,
+        "n": 18,
+        "restricted": 0
+      },
+      "compose/validation": {
+        "free": 0,
+        "n": 18,
+        "restricted": 1
+      },
+      "copy/fit": {
+        "free": 21,
+        "n": 24,
+        "restricted": 22
+      },
+      "copy/test": {
+        "free": 0,
+        "n": 18,
+        "restricted": 0
+      },
+      "copy/validation": {
+        "free": 0,
+        "n": 18,
+        "restricted": 3
+      },
+      "fact/fit": {
+        "free": 0,
+        "n": 24,
+        "restricted": 17
+      },
+      "fact/test": {
+        "free": 0,
+        "n": 36,
+        "restricted": 28
+      },
+      "fact/validation": {
+        "free": 0,
+        "n": 12,
+        "restricted": 10
+      },
+      "lookup/fit": {
+        "free": 10,
+        "n": 24,
+        "restricted": 10
+      },
+      "lookup/test": {
+        "free": 0,
+        "n": 18,
+        "restricted": 0
+      },
+      "lookup/validation": {
+        "free": 0,
+        "n": 18,
+        "restricted": 0
+      },
+      "sequence/fit": {
+        "free": 0,
+        "n": 24,
+        "restricted": 1
+      },
+      "sequence/test": {
+        "free": 0,
+        "n": 18,
+        "restricted": 0
+      },
+      "sequence/validation": {
+        "free": 0,
+        "n": 18,
+        "restricted": 2
+      }
+    },
+    "model_manifest": {
+      "files": {
+        "config.json": {
+          "bytes": 567,
+          "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+        },
+        "model.safetensors": {
+          "bytes": 166029852,
+          "sha256": "3da388330e4549156d76b58d6d268c63cd005e9336b4f4d2d378421e7b7a33fd"
+        },
+        "special_tokens_map.json": {
+          "bytes": 99,
+          "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+        },
+        "tokenizer.json": {
+          "bytes": 2113710,
+          "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+        },
+        "tokenizer_config.json": {
+          "bytes": 396,
+          "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        }
+      },
+      "load_and_hash_seconds": 2.119984265999989,
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.49.0"
+    },
+    "process_peak_rss_raw": 767108,
+    "programs": 0,
+    "rss_unit": "KiB",
+    "seconds": 144.59198804200003
+  },
+  "replay": {
+    "correct": 0,
+    "covered": 0,
+    "peak_rss_kib": 18524,
+    "seconds": 0.0005287540000153967,
+    "total": 108
+  },
+  "tests": {
+    "passed": 26,
+    "total": 26
+  },
+  "native": "HOLD_NO_ACCEPTED_FACTS",
+  "posthoc": {
+    "total_observations": 312,
+    "ok": 312,
+    "free_parsed": 47,
+    "free_correct": 31,
+    "restricted_correct": 94,
+    "test_free_parsed": 4,
+    "test_free_correct": 0,
+    "test_restricted_correct": 28,
+    "seen_fact_restricted_correct": 21,
+    "seen_fact_total": 24,
+    "unseen_fact_restricted_correct": 7,
+    "unseen_fact_total": 12,
+    "sequence_comma_diagnostic": {
+      "fit_correct": 0,
+      "fit_total": 24,
+      "validation_correct": 1,
+      "validation_total": 18
+    }
+  },
+  "billing": "public standard runner; expected 0 USD, invoice uninspected"
+}
