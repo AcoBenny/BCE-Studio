@@ -1,0 +1,102 @@
+{
+  "run": 49620855848,
+  "job": 152815416429,
+  "attempt": 1,
+  "runner_conclusion": "failure",
+  "failure": "NumPy int64 report serialization",
+  "acquisition": "success",
+  "local_recovery": "success",
+  "screen_pass": false,
+  "passed_strata": 20,
+  "total_strata": 90,
+  "observations": 450,
+  "known_reference": 440,
+  "unknown_reference": 10,
+  "shards": 30,
+  "raw_activation_bytes": 2073600,
+  "teacher": {
+    "free": {
+      "correct": 129,
+      "covered": 250,
+      "n": 440
+    },
+    "restricted": {
+      "correct": 279,
+      "covered": 440,
+      "n": 440
+    }
+  },
+  "test_features": {
+    "authored": {
+      "correct": 67,
+      "covered": 67,
+      "n": 67
+    },
+    "consensus": {
+      "correct": 0,
+      "covered": 0,
+      "n": 67
+    },
+    "latent": {
+      "correct": 49,
+      "covered": 67,
+      "n": 67,
+      "positive_correct": 10,
+      "positive": 21,
+      "negative_correct": 39,
+      "negative": 46
+    }
+  },
+  "test_category": {
+    "direct_latent": {
+      "correct": 51,
+      "n": 80
+    },
+    "authored_rule": {
+      "correct": 56,
+      "covered": 56,
+      "n": 80,
+      "pair_correct": 21,
+      "pair_covered": 21
+    },
+    "latent_rule": {
+      "correct": 60,
+      "covered": 80,
+      "positive_correct": 2,
+      "positive": 16,
+      "latent_agreement": 45
+    },
+    "selected_latent_prototype": {
+      "correct": 44,
+      "covered": 74,
+      "n": 80,
+      "positive_correct": 10,
+      "positive": 16,
+      "latent_agreement": 37,
+      "pair_correct": 14,
+      "pair_covered": 24
+    }
+  },
+  "models": 19,
+  "skipped_arms": 5,
+  "convergence_checks": 252,
+  "admitted": 0,
+  "acquisition_seconds": 219.21,
+  "acquisition_peak_rss_kib": 1113120,
+  "download_seconds": 5.29,
+  "job_seconds": 266,
+  "local_recovery_seconds": 1.74,
+  "local_peak_rss_kib": 100368,
+  "decoder_bytes": 134078,
+  "archive": {
+    "id": 16916739488,
+    "bytes": 1996016,
+    "sha256": "59b4bce1a026fe8f2e23ebaf4fb4cc49c066faa0a19af69aad3fdcc61a726f13"
+  },
+  "recovered_comparison_sha256": "a214925a4072979f7d7f358eb87f0071aec19b21e3838e9229a4598439bc0a2b",
+  "extra_ci": 0,
+  "new_inference": 0,
+  "expected_compute_usd": 0,
+  "invoice_verified": false,
+  "independent_review": false
+}
