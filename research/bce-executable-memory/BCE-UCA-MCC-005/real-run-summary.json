@@ -1,0 +1,74 @@
+{
+  "run": 49563571033,
+  "job": 152609610186,
+  "attempt": 1,
+  "source": "9acd4fc8383a3c620c7153e34b257fcdd959ca86",
+  "conclusion": "success",
+  "qualification": "HOLD_NO_CELLS",
+  "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "ac94f3519c88ee53e6549ef63ecdfd62a80434d9",
+    "files": 8,
+    "weight_bytes": 269060552,
+    "total_bytes": 272437573,
+    "weight_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "preflight": 15,
+  "teacher_calls": 192,
+  "screen": {
+    "n": 96,
+    "free": 45,
+    "restricted": 47
+  },
+  "heldout": {
+    "n": 64,
+    "free": 33,
+    "restricted": 37
+  },
+  "composition": {
+    "n": 32,
+    "free": 16,
+    "restricted": 16
+  },
+  "acquisition_calls": 0,
+  "admitted_kinds": 0,
+  "cells": 0,
+  "artifact_bytes": 32768,
+  "artifact_sha256": "307e8b6f13070bb1d1c34c00896dc332c5ffdbb2d099f642ffaa0fc80d15f923",
+  "covered": 0,
+  "conditional_fidelity": null,
+  "novel_unknown": 32,
+  "convergence_checks": 0,
+  "ripple_checks": 0,
+  "mute_checks": 0,
+  "conversion_peak_rss_kib": 1112488,
+  "replay_peak_rss_kib": 18780,
+  "download_seconds": 1.83,
+  "conversion_seconds": 111.9,
+  "replay_seconds": 0.04,
+  "job_seconds": 157,
+  "archive": {
+    "id": 16890498678,
+    "bytes": 20560,
+    "sha256": "907479649d7cf6becc2d59f1fbb793a4f3b289cfc3630cdc9cf0a890ca8ed933"
+  },
+  "posthoc": {
+    "free_yes": 175,
+    "free_no": 5,
+    "free_unparsed": 12,
+    "free_correct": 94,
+    "restricted_correct": 100,
+    "both_correct": 50,
+    "agreement": 93,
+    "auc": {
+      "screen": 0.5698784722222222,
+      "heldout": 0.623046875,
+      "composition": 0.5078125
+    }
+  },
+  "independent_review": false,
+  "native": "NOT_RUN",
+  "additional_ci": 0,
+  "expected_compute_usd": 0,
+  "invoice_verified": false
+}
