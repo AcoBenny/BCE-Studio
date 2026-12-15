@@ -1,0 +1,38 @@
+# BCE LLM Converter | Dedicated development track
+
+2026-12-15 | INITIALIZED / RESEARCH_IMPORTED / CONVERTER_NOT_YET_QUALIFIED
+
+## Objective
+Build an actual local, offline converter for pretrained LLMs: extract and compile verified capabilities into compact executable BCE knowledge, run converted scope independently of the source model, and measure behavioral fidelity, semantic accuracy, coverage, abstention, resource savings and full conversion cost. This is a product-development goal, not a claim that arbitrary LLMs can already be converted losslessly. Preserve unsupported behavior as explicit UNKNOWN/HOLD; no silent equivalence claims. Scope starts with bounded capabilities, then expands across families and models. Target complete model conversion where evidence supports it; partial extraction is an intermediate milestone, not final success.
+
+## Separation
+- Canonical converter development branch: `development/bce-llm-converter` in BCE-Studio. Parent `090fe17fd0dc35cd4a0e979b5f9d4f786fd7cc02` preserves UCA-002B–F and actual UCA-003A Pythia scripts, observations, results and prior negative evidence. UCA-002A is documented in imported catalog.
+- Original BCE/RACA product baseline `research/bce-raca` at `7c06d1e283819a1e4131bc5aeeff188ad817d72a` stays independent; no changes, integration, or promotion implied. Main unchanged. Research Lab at JARVIS `b64171c86a895a80a32bf38ddb94aa3d96f628b8` retained read-only as historical provenance for this track; new converter-specific documentation goes here, not JARVIS. Other Research Lab topics stay there.
+- Imported dossiers are preserved verbatim under docs/research. Scoped catalog is an excerpt, not a rewritten source. Links to original cross-project work may require the pinned source. No source deletion, no new CI or paid jobs. AHCL raw ZIP was not uploaded at source and is not included here; its documented hashes/results are not independently replayed.
+
+## Implementation roadmap
+1. UCA-003A-R1: repair actual pretrained-model experiment (same pinned Pythia); semantic and template-disjoint splits, explicit answer semantics, full-answer decoding and parsing, frozen admission criteria, honest teacher capability screening and negative controls. Preserve previous negative result. Prepare before any separately authorized inference/CI.
+2. Implement adaptive conversion pipeline: specialized/direct methods first, bounded AHCL only when justified, micro-to-macro consolidation only at full cost break-even; revision-bound proof, scope and invalidation. Reuse existing BCE primitives and ELRAM SSD-first working-set research, not a new mandatory engine.
+3. Native execution qualification on accepted scope; standalone offline package without the teacher for converted capabilities. Test accuracy, coverage, abstention, resource peaks, storage including metadata, throughput and amortized conversion costs against equivalent teacher workloads. Expand to additional domains/models only after validated initial capability. Physical Windows/NVMe validation and independent evidence remain open. No Stable promotion without owner approval.
+
+## Evidence index
+| Source path | Original Git blob SHA |
+|---|---|
+| docs/research/CKPT-RL-BCE-UCA-AHCL-001-ADAPTIVE-HIERARCHICAL-COGNITIVE-LEARNING.md | 9dda4e4845ba5bbf9910bbd8aac965a50ad3aaba |
+| docs/research/CKPT-RL-ELRAM-001-EXTREME-LOW-RAM.md | 9168d7df55a6abca6084330e5261f438e37d4aa2 |
+| docs/research/CKPT-RL-ELRAM-002-BCE-SSD-FIRST-REALIGNMENT.md | a4a0c5985010f03b34f3dafec8829037b3523576 |
+| docs/research/CKPT-RL-ELRAM-002-EXTREME-MEMORY-ARCHITECTURE.md | 5c3d9a0e5c1fab62801b8a6beec53df5cf5b021c |
+| docs/research/CKPT-RL-ELRAM-003-BCE-BACK-TO-ORIGINS.md | a08b4d74cbcab10c0e1add03abdf1d86ce021a3b |
+| docs/research/CKPT-RL-ELRAM-C0-N0-EVIDENCE-RECOVERY.md | bd72139d6f167c059470e9c1c8437c3df6afb096 |
+| docs/research/CKPT-RL-ELRAM-MASTER-RESEARCH-DOSSIER.md | 68d9758b19874c2e11edd430c8496371babc8453 |
+| docs/research/CKPT-RL-ELRAM-X-ASTRA-RESEARCH-RECONCILIATION.md | e15b5762d42d1fd72a89f97a4f0db9af31928386 |
+| docs/research/CKPT-RL-ELRAM-X1-PERSISTENT-COGNITIVE-EXECUTION.md | 34337f607166e539827fa525d87a73042dd43beb |
+| docs/research/CKPT-RL-ELRAM-X1A-STORAGE-AWARE-COGNITIVE-EXECUTION.md | 9d633cef209c6e2772ae1673e577825966d35d5d |
+| docs/research/CKPT-RL-ELRAM-X2-COGNITIVE-COMPILATION.md | f44c9791ef231d1c400f199f8f6baf5ff0796662 |
+| docs/research/CKPT-RL-ELRAM-X3-EXTREME-LOW-RAM-NEURAL-INFERENCE.md | 8dfb60c19e1a890e736d22155da41930d01855ba |
+| docs/research/RL-CONCEPT-CATALOG.md (source of excerpt) | 88f65c1f7cbce5da5b0bcd1593554d90950279e6 |
+
+Pinned source: https://github.com/AcoBenny/JARVIS/tree/b64171c86a895a80a32bf38ddb94aa3d96f628b8/docs/research
+
+## Current gate
+NEXT: UCA-003A-R1. Current actual pretrained evidence: zero admitted capabilities in the original Pythia pilot (methodology flaws, not proof of no capability). AHCL synthetic 18/35 admitted vs flat 10/35 and specialized GF(2) 25/35; forced sharing increased serialized size; no native or independent AHCL proof. No converter product qualified yet.
