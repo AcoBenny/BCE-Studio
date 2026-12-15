@@ -1,0 +1,790 @@
+{
+  "scope": "Author-run scoped native BCE-011-D, not independent/physical Windows qualification",
+  "source_commit": "3d392aab5e8c9c057d90dd5f937d3291c329690b",
+  "run_id": 49531316608,
+  "job_id": 152496063118,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/49531316608",
+  "conclusion": "success",
+  "run_started_at": "2026-12-15T11:38:29Z",
+  "updated_at": "2026-12-15T11:39:50Z",
+  "stats": {
+    "horn": {
+      "min_ms": 1.657141,
+      "median_ms": 1.7252494999999999,
+      "max_ms": 1.814466,
+      "min_rss_kib": 5288,
+      "max_rss_kib": 5624
+    },
+    "tree": {
+      "min_ms": 1.780317,
+      "median_ms": 1.871772,
+      "max_ms": 1.959775,
+      "min_rss_kib": 5392,
+      "max_rss_kib": 5676
+    }
+  },
+  "receipt": {
+    "ambiguity": {
+      "adapter_accepts": false,
+      "matches": [
+        [
+          "answer",
+          "req",
+          "b0"
+        ],
+        [
+          "answer",
+          "req",
+          "b1"
+        ]
+      ],
+      "status": "OK"
+    },
+    "cases": [
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 10,
+          "ms": 1.753339,
+          "proof_rows": 3,
+          "rss_kib": 5448,
+          "work": 39
+        },
+        "setup": {
+          "ms": 2.84253,
+          "rss_kib": 5604
+        },
+        "tokens": [
+          8,
+          16
+        ],
+        "tree": {
+          "events": 37,
+          "ms": 1.832157,
+          "proof_rows": 3,
+          "rss_kib": 5460,
+          "work": 69
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 10,
+          "ms": 1.69773,
+          "proof_rows": 3,
+          "rss_kib": 5564,
+          "work": 39
+        },
+        "setup": {
+          "ms": 2.825201,
+          "rss_kib": 5476
+        },
+        "tokens": [
+          10,
+          17
+        ],
+        "tree": {
+          "events": 37,
+          "ms": 1.787091,
+          "proof_rows": 3,
+          "rss_kib": 5472,
+          "work": 69
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 10,
+          "ms": 1.689986,
+          "proof_rows": 3,
+          "rss_kib": 5416,
+          "work": 39
+        },
+        "setup": {
+          "ms": 2.750892,
+          "rss_kib": 5556
+        },
+        "tokens": [
+          9,
+          16
+        ],
+        "tree": {
+          "events": 37,
+          "ms": 1.780317,
+          "proof_rows": 3,
+          "rss_kib": 5600,
+          "work": 69
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 10,
+          "ms": 1.695516,
+          "proof_rows": 3,
+          "rss_kib": 5504,
+          "work": 39
+        },
+        "setup": {
+          "ms": 2.769497,
+          "rss_kib": 5584
+        },
+        "tokens": [
+          7,
+          15
+        ],
+        "tree": {
+          "events": 37,
+          "ms": 1.785583,
+          "proof_rows": 3,
+          "rss_kib": 5620,
+          "work": 69
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 11,
+          "ms": 1.697978,
+          "proof_rows": 3,
+          "rss_kib": 5464,
+          "work": 44
+        },
+        "setup": {
+          "ms": 3.172748,
+          "rss_kib": 5452
+        },
+        "tokens": [
+          6,
+          4,
+          15
+        ],
+        "tree": {
+          "events": 41,
+          "ms": 1.861811,
+          "proof_rows": 3,
+          "rss_kib": 5544,
+          "work": 78
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 11,
+          "ms": 1.712999,
+          "proof_rows": 3,
+          "rss_kib": 5304,
+          "work": 44
+        },
+        "setup": {
+          "ms": 3.176234,
+          "rss_kib": 5548
+        },
+        "tokens": [
+          4,
+          0,
+          12
+        ],
+        "tree": {
+          "events": 41,
+          "ms": 1.780865,
+          "proof_rows": 3,
+          "rss_kib": 5416,
+          "work": 78
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 11,
+          "ms": 1.698961,
+          "proof_rows": 3,
+          "rss_kib": 5584,
+          "work": 44
+        },
+        "setup": {
+          "ms": 3.05347,
+          "rss_kib": 5504
+        },
+        "tokens": [
+          5,
+          11,
+          14
+        ],
+        "tree": {
+          "events": 41,
+          "ms": 1.816331,
+          "proof_rows": 3,
+          "rss_kib": 5512,
+          "work": 78
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 11,
+          "ms": 1.730692,
+          "proof_rows": 3,
+          "rss_kib": 5624,
+          "work": 44
+        },
+        "setup": {
+          "ms": 3.135435,
+          "rss_kib": 5564
+        },
+        "tokens": [
+          11,
+          9,
+          17
+        ],
+        "tree": {
+          "events": 41,
+          "ms": 1.937077,
+          "proof_rows": 3,
+          "rss_kib": 5568,
+          "work": 78
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 12,
+          "ms": 1.661907,
+          "proof_rows": 3,
+          "rss_kib": 5468,
+          "work": 49
+        },
+        "setup": {
+          "ms": 3.756894,
+          "rss_kib": 5584
+        },
+        "tokens": [
+          7,
+          8,
+          3,
+          16
+        ],
+        "tree": {
+          "events": 46,
+          "ms": 1.79985,
+          "proof_rows": 3,
+          "rss_kib": 5392,
+          "work": 88
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 12,
+          "ms": 1.665213,
+          "proof_rows": 3,
+          "rss_kib": 5532,
+          "work": 49
+        },
+        "setup": {
+          "ms": 3.593375,
+          "rss_kib": 5504
+        },
+        "tokens": [
+          8,
+          6,
+          4,
+          16
+        ],
+        "tree": {
+          "events": 46,
+          "ms": 1.959775,
+          "proof_rows": 3,
+          "rss_kib": 5524,
+          "work": 88
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 12,
+          "ms": 1.67175,
+          "proof_rows": 3,
+          "rss_kib": 5288,
+          "work": 49
+        },
+        "setup": {
+          "ms": 4.505689,
+          "rss_kib": 5356
+        },
+        "tokens": [
+          7,
+          3,
+          10,
+          13
+        ],
+        "tree": {
+          "events": 46,
+          "ms": 1.783235,
+          "proof_rows": 3,
+          "rss_kib": 5412,
+          "work": 88
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 12,
+          "ms": 1.657141,
+          "proof_rows": 3,
+          "rss_kib": 5560,
+          "work": 49
+        },
+        "setup": {
+          "ms": 3.551386,
+          "rss_kib": 5372
+        },
+        "tokens": [
+          3,
+          4,
+          1,
+          13
+        ],
+        "tree": {
+          "events": 46,
+          "ms": 1.809304,
+          "proof_rows": 3,
+          "rss_kib": 5536,
+          "work": 88
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 13,
+          "ms": 1.719807,
+          "proof_rows": 3,
+          "rss_kib": 5464,
+          "work": 54
+        },
+        "setup": {
+          "ms": 4.54639,
+          "rss_kib": 5388
+        },
+        "tokens": [
+          4,
+          8,
+          0,
+          11,
+          14
+        ],
+        "tree": {
+          "events": 48,
+          "ms": 1.87935,
+          "proof_rows": 3,
+          "rss_kib": 5528,
+          "work": 95
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 13,
+          "ms": 1.785763,
+          "proof_rows": 3,
+          "rss_kib": 5436,
+          "work": 54
+        },
+        "setup": {
+          "ms": 4.419033,
+          "rss_kib": 5552
+        },
+        "tokens": [
+          9,
+          6,
+          1,
+          10,
+          17
+        ],
+        "tree": {
+          "events": 48,
+          "ms": 1.864194,
+          "proof_rows": 3,
+          "rss_kib": 5536,
+          "work": 95
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 13,
+          "ms": 1.750785,
+          "proof_rows": 3,
+          "rss_kib": 5532,
+          "work": 54
+        },
+        "setup": {
+          "ms": 4.905492,
+          "rss_kib": 5356
+        },
+        "tokens": [
+          3,
+          11,
+          1,
+          9,
+          16
+        ],
+        "tree": {
+          "events": 48,
+          "ms": 1.936079,
+          "proof_rows": 3,
+          "rss_kib": 5676,
+          "work": 95
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 13,
+          "ms": 1.753059,
+          "proof_rows": 3,
+          "rss_kib": 5432,
+          "work": 54
+        },
+        "setup": {
+          "ms": 4.090651,
+          "rss_kib": 5460
+        },
+        "tokens": [
+          9,
+          11,
+          4,
+          7,
+          16
+        ],
+        "tree": {
+          "events": 48,
+          "ms": 1.882817,
+          "proof_rows": 3,
+          "rss_kib": 5572,
+          "work": 95
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 14,
+          "ms": 1.743973,
+          "proof_rows": 3,
+          "rss_kib": 5388,
+          "work": 59
+        },
+        "setup": {
+          "ms": 4.493869,
+          "rss_kib": 5616
+        },
+        "tokens": [
+          2,
+          8,
+          10,
+          5,
+          6,
+          17
+        ],
+        "tree": {
+          "events": 50,
+          "ms": 1.854639,
+          "proof_rows": 3,
+          "rss_kib": 5536,
+          "work": 102
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 14,
+          "ms": 1.718962,
+          "proof_rows": 3,
+          "rss_kib": 5576,
+          "work": 59
+        },
+        "setup": {
+          "ms": 4.496138,
+          "rss_kib": 5624
+        },
+        "tokens": [
+          10,
+          9,
+          2,
+          4,
+          0,
+          13
+        ],
+        "tree": {
+          "events": 50,
+          "ms": 1.896799,
+          "proof_rows": 3,
+          "rss_kib": 5572,
+          "work": 102
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 14,
+          "ms": 1.767486,
+          "proof_rows": 3,
+          "rss_kib": 5472,
+          "work": 59
+        },
+        "setup": {
+          "ms": 4.54833,
+          "rss_kib": 5384
+        },
+        "tokens": [
+          2,
+          11,
+          6,
+          4,
+          1,
+          12
+        ],
+        "tree": {
+          "events": 50,
+          "ms": 1.89497,
+          "proof_rows": 3,
+          "rss_kib": 5608,
+          "work": 102
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 14,
+          "ms": 1.765308,
+          "proof_rows": 3,
+          "rss_kib": 5304,
+          "work": 59
+        },
+        "setup": {
+          "ms": 4.526955,
+          "rss_kib": 5496
+        },
+        "tokens": [
+          2,
+          6,
+          10,
+          9,
+          1,
+          16
+        ],
+        "tree": {
+          "events": 50,
+          "ms": 1.893423,
+          "proof_rows": 3,
+          "rss_kib": 5628,
+          "work": 102
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 15,
+          "ms": 1.763799,
+          "proof_rows": 3,
+          "rss_kib": 5548,
+          "work": 64
+        },
+        "setup": {
+          "ms": 4.899747,
+          "rss_kib": 5348
+        },
+        "tokens": [
+          2,
+          8,
+          4,
+          10,
+          1,
+          7,
+          16
+        ],
+        "tree": {
+          "events": 52,
+          "ms": 1.896836,
+          "proof_rows": 3,
+          "rss_kib": 5612,
+          "work": 109
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 15,
+          "ms": 1.814466,
+          "proof_rows": 3,
+          "rss_kib": 5544,
+          "work": 64
+        },
+        "setup": {
+          "ms": 5.603369,
+          "rss_kib": 5388
+        },
+        "tokens": [
+          2,
+          9,
+          4,
+          10,
+          6,
+          1,
+          15
+        ],
+        "tree": {
+          "events": 52,
+          "ms": 1.913279,
+          "proof_rows": 3,
+          "rss_kib": 5400,
+          "work": 109
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 15,
+          "ms": 1.798312,
+          "proof_rows": 3,
+          "rss_kib": 5416,
+          "work": 64
+        },
+        "setup": {
+          "ms": 5.655772,
+          "rss_kib": 5504
+        },
+        "tokens": [
+          5,
+          6,
+          8,
+          10,
+          3,
+          1,
+          13
+        ],
+        "tree": {
+          "events": 52,
+          "ms": 1.886694,
+          "proof_rows": 3,
+          "rss_kib": 5664,
+          "work": 109
+        }
+      },
+      {
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 15,
+          "ms": 1.7675,
+          "proof_rows": 3,
+          "rss_kib": 5508,
+          "work": 64
+        },
+        "setup": {
+          "ms": 5.505779,
+          "rss_kib": 5452
+        },
+        "tokens": [
+          7,
+          4,
+          0,
+          3,
+          10,
+          9,
+          13
+        ],
+        "tree": {
+          "events": 52,
+          "ms": 1.891237,
+          "proof_rows": 3,
+          "rss_kib": 5580,
+          "work": 109
+        }
+      }
+    ],
+    "checks": {
+      "add_spark": 1,
+      "ambiguity_observed": 1,
+      "bad_input_rejected": 8,
+      "bad_program_rejected": 4,
+      "base_unchanged": 1,
+      "canonical_body": 1,
+      "exact_answer": 48,
+      "existing_proof_checker": 48,
+      "native_spark": 48,
+      "no_invented_answer": 2,
+      "payload_pin": 1,
+      "persistent_restart": 1,
+      "process_exit": 79,
+      "read_unchanged": 50,
+      "response_count": 79,
+      "route_agreement": 24,
+      "rsm_address": 1,
+      "rsm_identity": 1,
+      "singleton_gate_refuses": 1,
+      "status": 50,
+      "transport_ok": 79,
+      "tree_clue": 48
+    },
+    "engine_sha256": "5f3396b3daf17e649525a97f89208bd8ede72c8644a7f445b91588a86cdac85b",
+    "harness_peak_rss_kib": 26016,
+    "scope": "native BCE-011-D, exact query-key selector, no teacher",
+    "seed": {
+      "body": {
+        "body": [
+          [
+            "lookup",
+            "?id",
+            "?key"
+          ],
+          [
+            "record",
+            "?id",
+            "?key",
+            "?value"
+          ]
+        ],
+        "guards": [],
+        "head": [
+          "answer",
+          "?id",
+          "?value"
+        ],
+        "kind": "rule"
+      },
+      "body_bytes": 126,
+      "cells": 1,
+      "db_file_bytes": 36864,
+      "import": {
+        "ms": 4.653291,
+        "rss_kib": 5448
+      }
+    },
+    "status": "PASS_SCOPED_NATIVE_TRANSFORMER_SELECTOR",
+    "total": 576
+  }
+}
