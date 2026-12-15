@@ -1,0 +1,42 @@
+name: BCE UCA-002D native numerical qualification
+on:
+  push:
+    branches: [research/bce-uca-002d-native]
+    paths: ['.github/workflows/bce-uca-002d.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1a89f7445188dbfd09034c515cd5bb2865ea06ce' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CARGO_NET_RETRY: '0'
+      CARGO_INCREMENTAL: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+      - name: Pinned source and converter preflight
+        working-directory: research/bce-executable-memory
+        run: |
+          git diff --exit-code 7c06d1e283819a1e4131bc5aeeff188ad817d72a -- BCE-009 BCE-011-A BCE-011-B BCE-011-C BCE-011-D
+          test "$(git hash-object BCE-UCA-002B/qualify.py)" = 80518549ef70bf4947a8bda66f2b77f34e9bb748
+          test "$(git hash-object BCE-011-A/src/lib.rs)" = e092bc42f0c57fbf3b014e1de3b6154b34f96dba
+          test "$(git hash-object BCE-011-D/src/lib.rs)" = b6302a577d9eb5ac9e375b6a78316feec4df802a
+          test "$(git hash-object BCE-011-D/Cargo.lock)" = 0417f439ea9efe274543d668b67ddc465be7a3b5
+          python3 -m py_compile BCE-UCA-002D/qualify.py
+          rustc --version
+          cargo --version
+          command -v /usr/bin/time
+      - name: Build unchanged BCE-011-D native runtime once
+        working-directory: research/bce-executable-memory/BCE-011-D
+        run: cargo build --locked --release --bin bce-native-runtime
+      - name: Native numerical converter qualification
+        working-directory: research/bce-executable-memory
+        run: |
+          ldd BCE-011-D/target/release/bce-native-runtime
+          python3 -B BCE-UCA-002D/qualify.py BCE-011-D/target/release/bce-native-runtime
