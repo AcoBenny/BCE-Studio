@@ -26,6 +26,7 @@ class Protocol(unittest.TestCase):
     def test_parse_number(self): self.assertEqual(c.parse(' 42\nextra','copy'),'42')
     def test_parse_article(self): self.assertEqual(c.parse(' the city of Paris. France','fact'),'paris')
     def test_parse_truncated(self): self.assertIsNone(c.parse(' 4','copy'))
+    def test_parse_decimal_refusal(self): self.assertIsNone(c.parse(' 3.14\n','copy'))
     def test_parse_eos(self): self.assertEqual(c.parse(' 4','copy',True),'4')
     def test_parse_reject_intermediate(self): self.assertIsNone(c.parse(' X\n','compose'))
     def test_parse_reject_embedded(self): self.assertIsNone(c.parse(' answer is 42\n','copy'))

@@ -58,6 +58,7 @@ def fixtures():
 
 def parse(text,task,ended=False):
     # Only first complete answer; never search for an oracle label inside prose.
+    if task!='fact' and re.match(r'^\s*\d+\.\d',text): return None
     m=re.match(r'^\s*([^\n.!?;]+)(?:[\n.!?;]|$)',text)
     if not m or (m.end()==len(text) and text[-1:] not in '\n.!?;' and not ended): return None
     s=m.group(1).strip().lower()
@@ -155,7 +156,7 @@ def local_teacher(path):
     m=GPTNeoXForCausalLM.from_pretrained(path,local_files_only=True,use_safetensors=True,torch_dtype=torch.float32).eval()
     def observe(r):
         prefix=tok.encode(r['prompt'],add_special_tokens=False); ids=torch.tensor([prefix])
-        labels=list(FACTS.values()) if r['task']=='fact' else [str(i) for i in range(64)]
+        labels=[v.title() for v in FACTS.values()] if r['task']=='fact' else [str(i) for i in range(64)]
         with torch.inference_mode():
             gen=m.generate(ids,attention_mask=torch.ones_like(ids),do_sample=False,max_new_tokens=16,pad_token_id=tok.eos_token_id)
             tail=gen[0,len(prefix):].tolist(); ended=tok.eos_token_id in tail
@@ -170,7 +171,7 @@ def local_teacher(path):
                 for i,z in enumerate(group):
                     lp=logits[i,len(prefix)-1:len(z)-1].log_softmax(-1)
                     scores.append(float(lp.gather(1,torch.tensor(z[len(prefix):])[:,None]).sum()))
-            best=max(scores); restricted=labels[scores.index(best)] if scores.count(best)==1 else None
+            best=max(scores); restricted=labels[scores.index(best)].lower() if scores.count(best)==1 else None
         return {'free':free,'restricted':restricted,'raw':tok.decode(tail,skip_special_tokens=True),'generated_ids':tail,'candidate_scores':dict(zip(labels,scores)),'status':'OK'}
     manifest={}
     for name in ('config.json','model.safetensors','tokenizer.json','tokenizer_config.json','special_tokens_map.json'):

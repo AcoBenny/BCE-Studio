@@ -1,0 +1,114 @@
+name: BCE UCA-003A-R1 real model qualification
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-uca-003a-r1-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-uca-003a-r1-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'ec7bd402f231da9f45851f3e8ae9deb2385d8fa2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '60'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_NET_RETRY: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Preflight frozen protocol and protected source
+        working-directory: research/bce-executable-memory
+        run: |
+          git diff --exit-code 7c06d1e283819a1e4131bc5aeeff188ad817d72a -- BCE-009 BCE-011-A BCE-011-B BCE-011-C BCE-011-D
+          cd BCE-UCA-003A-R1
+          python3 -m unittest -v test_converter.py
+          python3 -c 'import converter as c; r=c.fixtures(); print("R1_FREEZE",c.sha(r),len(r))'
+          sha256sum converter.py test_converter.py
+      - name: Install pinned CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/r1-venv"
+          "$RUNNER_TEMP/r1-venv/bin/python" -m pip install --retries 0 --timeout 45 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/r1-venv/bin/python" -m pip install --retries 0 --timeout 45 transformers==4.49.0 huggingface-hub==0.29.3 safetensors==0.5.3 tokenizers==0.21.1 numpy==2.2.3
+          "$RUNNER_TEMP/r1-venv/bin/python" -m pip freeze
+      - name: Download exact snapshot and verify all historical file hashes
+        working-directory: research/bce-executable-memory/BCE-UCA-003A-R1
+        run: |
+          "$RUNNER_TEMP/r1-venv/bin/python" - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          from huggingface_hub import snapshot_download
+          import converter as c
+          manifest=json.loads(Path('../BCE-UCA-003A/receipt.json').read_text())['model']['files']
+          p=Path(snapshot_download(c.MODEL,revision=c.REV,allow_patterns=list(manifest),max_workers=2))
+          assert p.name==c.REV
+          for name,expected in manifest.items():
+              f=p/name
+              with f.open('rb') as s: actual=hashlib.file_digest(s,'sha256').hexdigest()
+              assert actual==expected['sha256'] and f.stat().st_size==expected['size'],name
+          print("R1_SNAPSHOT_VERIFIED",len(manifest))
+          with open(os.environ['GITHUB_ENV'],'a') as f: f.write('R1_SNAPSHOT='+str(p)+'\n')
+          PY
+      - name: Actual pretrained extraction with frozen gates
+        working-directory: research/bce-executable-memory/BCE-UCA-003A-R1
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          /usr/bin/time -v "$RUNNER_TEMP/r1-venv/bin/python" converter.py convert --snapshot "$R1_SNAPSHOT" --out "$RUNNER_TEMP/r1-evidence"
+      - name: Fresh standalone reference replay
+        working-directory: research/bce-executable-memory/BCE-UCA-003A-R1
+        run: |
+          mkdir -p "$RUNNER_TEMP/r1-replay"
+          cp converter.py "$RUNNER_TEMP/r1-replay/"
+          cp "$RUNNER_TEMP/r1-evidence/"{accepted,fixtures,receipt}.json "$RUNNER_TEMP/r1-replay/"
+          cd "$RUNNER_TEMP/r1-replay"
+          /usr/bin/time -v python3 -I -S - <<'PY'
+          import json,runpy,sys,resource,time
+          from pathlib import Path
+          c=runpy.run_path('converter.py'); t=time.perf_counter()
+          a=json.loads(Path('accepted.json').read_text()); receipt=json.loads(Path('receipt.json').read_text())
+          rows=[r for r in json.loads(Path('fixtures.json').read_text()) if r['phase']=='test']
+          assert c['sha'](a)==receipt['accepted_sha']
+          results=[c['evaluate'](a,r['task'],r.get('x'),r.get('country')) for r in rows]
+          assert all(y is None or y==r['oracle'] for r,y in zip(rows,results))
+          assert sum(y is not None for y in results)==receipt['covered']
+          assert c['evaluate'](a,'fact',country='Unknown') is None
+          assert c['evaluate'](a,'unsupported',[1]) is None
+          assert not any(n in sys.modules for n in ('torch','transformers','numpy'))
+          result=dict(covered=sum(y is not None for y in results),correct=sum(y==r['oracle'] for y,r in zip(results,rows)),total=len(rows),seconds=time.perf_counter()-t,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+          Path('replay.json').write_text(json.dumps(result,sort_keys=True))
+          print('R1_REPLAY',json.dumps(result,sort_keys=True))
+          PY
+          cp replay.json "$RUNNER_TEMP/r1-evidence/"
+      - name: Conditional existing native factual qualification
+        working-directory: research/bce-executable-memory
+        run: |
+          if python3 -c 'import json,os,sys;sys.exit(not bool(json.load(open(os.environ["RUNNER_TEMP"]+"/r1-evidence/accepted.json"))["facts"]))'; then
+            cp BCE-UCA-003A/native.py BCE-UCA-003A-R1/native.py
+            cp "$RUNNER_TEMP/r1-evidence/accepted.json" BCE-UCA-003A-R1/
+            cargo build --manifest-path BCE-011-D/Cargo.toml --locked --release --bin bce-native-runtime
+            python3 -B BCE-UCA-003A-R1/native.py BCE-011-D/target/release/bce-native-runtime | tee "$RUNNER_TEMP/r1-evidence/native.log"
+          else
+            echo 'R1_NATIVE HOLD_NO_ACCEPTED_FACTS; numeric program lowering not implemented in R1' | tee "$RUNNER_TEMP/r1-evidence/native.log"
+          fi
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BCE-UCA-003A-R1-evidence
+          path: ${{ runner.temp }}/r1-evidence/
+          if-no-files-found: warn
+          retention-days: 7
