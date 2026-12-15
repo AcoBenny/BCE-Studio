@@ -1,0 +1,193 @@
+{
+  "seed": 31052,
+  "fixture_sha256": "1c34cda8a5cecb627d6f330cf608f92e3a5f3bc679bc2505e37f70c90864938e",
+  "weights": [
+    9,
+    9,
+    10,
+    10,
+    5,
+    5,
+    5,
+    5
+  ],
+  "parity": 1792,
+  "lexicon_entries": 64,
+  "fit_combinations": 128,
+  "unseen_combinations": 128,
+  "archive_sha256": "48482e7797421cdbd799e4a4038bad45c78a32e57d762e5bd4b62b194ba5a5d5",
+  "archive_bytes": 7820,
+  "manifest": {
+    "experiment.py": "5d281344d850d9b90d14693731300a78cb05a06695a191c6f27b6c6623bce8f9",
+    "profile.py": "416fc37aa64bda874752590af8a8063753f16e24f3668906a647088b3296e385",
+    "receipt.json": "516c3c43f8b0fd3056db265a04d36772a3c101d8f1b9f7723fc41ed005981829",
+    "redteam.json": "5e9832a30f41e6721d45200abb57536e4be3ba29888c7b2de9b78a604601fe27",
+    "profiles.jsonl": "6f0238da4ff7e078a7bcae5fe05e23c7b935d4de2c4aa4431c2940e7767a9aa2",
+    "time.txt": "10bb890e2d8c29e5d142883b01f89de7e25c7c1835638c163109c92ce6818b02"
+  },
+  "profiles": [
+    {
+      "correct": 859,
+      "covered": 959,
+      "method": "exhaustive",
+      "n": 1792,
+      "peak_rss_kib": 98192,
+      "seconds": 0.3489501070002916,
+      "work_including_scheduler": 3014656
+    },
+    {
+      "correct": 859,
+      "covered": 959,
+      "method": "factor",
+      "n": 1792,
+      "peak_rss_kib": 97416,
+      "seconds": 0.6377587130000393,
+      "work_including_scheduler": 3014656
+    },
+    {
+      "correct": 573,
+      "covered": 576,
+      "method": "hard",
+      "n": 1792,
+      "peak_rss_kib": 97292,
+      "seconds": 0.06108566700004303,
+      "work_including_scheduler": 611646
+    },
+    {
+      "correct": 909,
+      "covered": 1280,
+      "method": "spread",
+      "n": 1792,
+      "peak_rss_kib": 97304,
+      "seconds": 0.5917540180003016,
+      "work_including_scheduler": 1769472
+    },
+    {
+      "correct": 859,
+      "covered": 959,
+      "method": "flat_adaptive",
+      "n": 1792,
+      "peak_rss_kib": 97424,
+      "seconds": 1.5981847480002216,
+      "work_including_scheduler": 15049208
+    },
+    {
+      "correct": 859,
+      "covered": 959,
+      "method": "mcc_graph",
+      "n": 1792,
+      "peak_rss_kib": 97420,
+      "seconds": 1.324262828999963,
+      "work_including_scheduler": 10068472
+    },
+    {
+      "correct": 859,
+      "covered": 959,
+      "method": "indexed",
+      "n": 1792,
+      "parity": 1792,
+      "peak_rss_kib": 97292,
+      "seconds": 0.19273815299993657,
+      "work_including_scheduler": 753664
+    }
+  ],
+  "redteam": {
+    "checks": {
+      "budget_and_safe_stop": 512,
+      "conflict_neutral": 1,
+      "cycle_no_repeat": 128,
+      "disconnected_recovery": 128,
+      "duplicate_invariance": 128,
+      "empty_refusal": 1,
+      "false_coherent_limit": 1,
+      "order_invariance": 128,
+      "score_parity": 128
+    },
+    "independent": false,
+    "total": 1155
+  },
+  "scenario_order": [
+    "clean",
+    "noise",
+    "duplicate",
+    "conflict",
+    "missing",
+    "unseen_combo",
+    "unseen_alias"
+  ],
+  "mcc_correct": [
+    256,
+    223,
+    0,
+    158,
+    0,
+    222,
+    0
+  ],
+  "mcc_covered": [
+    256,
+    229,
+    82,
+    163,
+    0,
+    229,
+    0
+  ],
+  "mcc_activations": [
+    1536,
+    1722,
+    2032,
+    1912,
+    2048,
+    1742,
+    2048
+  ],
+  "mcc_acquisition_cost": [
+    3072,
+    3816,
+    5056,
+    4576,
+    5120,
+    3896,
+    5120
+  ],
+  "mcc_candidate_evaluations": [
+    282624,
+    284220,
+    289415,
+    247773,
+    196608,
+    284462,
+    206848
+  ],
+  "mcc_scheduler_scans": [
+    1061632,
+    1065155,
+    1077657,
+    1170801,
+    1186816,
+    1065821,
+    1648640
+  ],
+  "mcc_certified_early": [
+    256,
+    163,
+    8,
+    136,
+    0,
+    153,
+    0
+  ],
+  "mcc_total": {
+    "correct": 859,
+    "covered": 959,
+    "activations": 13040,
+    "acquisition_cost": 30656,
+    "candidate_evaluations": 1791950,
+    "scheduler_scans": 8276522,
+    "certified_early": 716
+  },
+  "host": "Linux x86_64 Python 3.13.5",
+  "new_neural_inference": "NOT_RUN",
+  "native": "NOT_RUN"
+}
