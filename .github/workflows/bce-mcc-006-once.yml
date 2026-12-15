@@ -1,0 +1,116 @@
+name: BCE MCC-006 real neural qualification
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mcc-006-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-mcc-006-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'a9320b7287b8efe9520d8263225b3a52864b89fb' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_ETAG_TIMEOUT: '20'
+      HF_HUB_DOWNLOAD_TIMEOUT: '60'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify frozen source and protected paths
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mcc006" "$RUNNER_TEMP/mcc005" "$RUNNER_TEMP/mcc6-evidence"
+          cd research/bce-executable-memory
+          git diff --exit-code 'a9320b7287b8efe9520d8263225b3a52864b89fb' -- BCE-009 BCE-011-A BCE-011-B BCE-011-C BCE-011-D BCE-021 BCE-UCA-MCC-003 BCE-UCA-MCC-004 BCE-UCA-MCC-005 BCE-UCA-MCC-006
+          echo 'ff123b8aa2ddf0233141faaac669803151524562591f142c71ef577a6e1aefb6  BCE-UCA-MCC-006/evidence.zip' | sha256sum -c
+          echo '8a754d85635a05cbb850874d89dfc9f79dec3ee2a08a344f9d3e41f8bc5b4b8c  BCE-UCA-MCC-005/source-evidence.zip' | sha256sum -c
+          unzip -q BCE-UCA-MCC-006/evidence.zip -d "$RUNNER_TEMP/mcc006"
+          unzip -q BCE-UCA-MCC-005/source-evidence.zip -d "$RUNNER_TEMP/mcc005"
+          cd "$RUNNER_TEMP/mcc006"
+          sha256sum neural.py test_neural.py | tee "$RUNNER_TEMP/mcc6-evidence/source-sha256.txt"
+      - name: Install pinned CPU dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mcc6-venv"
+          "$RUNNER_TEMP/mcc6-venv/bin/python" -m pip install --retries 0 --timeout 45 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/mcc6-venv/bin/python" -m pip install --retries 0 --timeout 45 transformers==4.49.0 huggingface-hub==0.29.3 safetensors==0.5.3 tokenizers==0.21.1 numpy==2.2.3
+          "$RUNNER_TEMP/mcc6-venv/bin/python" -m pip freeze | tee "$RUNNER_TEMP/mcc6-evidence/versions.txt"
+      - name: Verify protocol and focused intervention controls
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mcc006"
+          "$RUNNER_TEMP/mcc6-venv/bin/python" -B test_neural.py 2>&1 | tee "$RUNNER_TEMP/mcc6-evidence/preflight.log"
+          "$RUNNER_TEMP/mcc6-venv/bin/python" -B neural.py protocol > "$RUNNER_TEMP/mcc6-evidence/protocol.json"
+          "$RUNNER_TEMP/mcc6-venv/bin/python" - <<'PY'
+          import neural
+          assert neural.validate(neural.probes())=='3b2728d247ce2dc5d1b5b917fe69afb2073150f523b349ade149e51f3c30e9d2'
+          print('MCC6_PROTOCOL_VERIFIED',neural.validate(neural.probes()))
+          PY
+      - name: Verify exact historical SmolLM2 snapshot
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mcc005"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mcc6-evidence/download-time.txt" "$RUNNER_TEMP/mcc6-venv/bin/python" prepare_snapshot.py --download-authorized --cache "$RUNNER_TEMP/mcc6-cache" --manifest "$RUNNER_TEMP/mcc6-evidence/model-manifest.json" > "$RUNNER_TEMP/mcc6-evidence/snapshot-path.txt"
+          echo "0f73ad78ad347f5d1240c5ab8e3692ecc61bcda3e8ceb969b9dd77e6d3bb79b4  $RUNNER_TEMP/mcc6-evidence/model-manifest.json" | sha256sum -c
+          snapshot=$(tail -n1 "$RUNNER_TEMP/mcc6-evidence/snapshot-path.txt")
+          test -d "$snapshot"
+          echo "MCC6_SNAPSHOT=$snapshot" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/mcc6-evidence/model-manifest.json"
+          echo
+      - name: Execute actual internal representation and intervention diagnostics
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mcc006"
+          /usr/bin/time -v -o "$RUNNER_TEMP/mcc6-evidence/neural-time.txt" timeout 840 "$RUNNER_TEMP/mcc6-venv/bin/python" -u neural.py probe --snapshot "$MCC6_SNAPSHOT" --manifest "$RUNNER_TEMP/mcc6-evidence/model-manifest.json" --prior "$RUNNER_TEMP/mcc005" --out "$RUNNER_TEMP/mcc6-evidence/diagnostic"
+      - name: Verify diagnostic evidence without additional model forwards
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mcc006"
+          "$RUNNER_TEMP/mcc6-venv/bin/python" - <<'PY'
+          import hashlib,json,os,numpy as np,neural
+          from pathlib import Path
+          e=Path(os.environ['RUNNER_TEMP'])/'mcc6-evidence'; d=e/'diagnostic'
+          r=json.loads((d/'receipt.json').read_text()); rows=json.loads((d/'probes.json').read_text())
+          assert neural.validate(rows)==r['protocol']
+          assert r['admitted_cells']==0 and r['status']=='HOLD_NO_AUTONOMOUS_LOWERING'
+          with np.load(d/'features.npz',allow_pickle=False) as z:
+              features={k.replace('layer_','layer:'):z[k] for k in z.files}
+          assert len(features)==5 and all(x.shape[0]==96 and np.isfinite(x).all() for x in features.values())
+          metrics,selected,models,scores=neural.assess(rows,features)
+          assert selected==r['selected_layer']
+          # Float32 storage and probe re-evaluation should agree with original precision.
+          assert metrics==r['probe_metrics']
+          assert np.allclose(models[selected][0],r['selected_fit_direction'],atol=1e-6,rtol=1e-6)
+          effects=r['interventions']; test={x['id']:x for x in rows if x['phase']=='test'}
+          assert len(effects)==32 and {x['id'] for x in effects}==set(test)
+          assert set(r['output_margins'])=={x['id'] for x in rows}
+          assert all(np.isfinite(v) for v in r['output_margins'].values())
+          assert all(np.isfinite(v) for x in effects for k,v in x.items() if k!='id')
+          assert all(abs(x['base']-x['no_op'])<=1e-4 and abs(x['base']-x['restored'])<=1e-4 for x in effects)
+          def accuracy(k):
+              return sum((x[k]>0)==test[x['id']]['oracle'] and x[k]!=0 for x in effects)
+          summary={'status':'DIAGNOSTIC_ONLY','selected_layer':selected,'metrics':metrics,'feature_shapes':{k:list(x.shape) for k,x in features.items()},'effects':r['intervention_summary'],'test_output_correct':{k:accuracy(k) for k in ('base','plus','minus','random_plus','random_minus','no_op','restored')},'zero_max_error':max(abs(x['base']-x['no_op']) for x in effects),'restore_max_error':max(abs(x['base']-x['restored']) for x in effects),'artifact_bytes':{p.name:p.stat().st_size for p in d.iterdir()},'artifact_hashes':{p.name:neural.filehash(p) for p in d.iterdir()},'admitted_cells':0}
+          (e/'verification.json').write_text(neural.canon(summary))
+          print('MCC6_VERIFIED',neural.canon(summary))
+          PY
+      - name: Preserve evidence and telemetry
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BCE-UCA-MCC-006-real-neural-evidence
+          path: ${{ runner.temp }}/mcc6-evidence/
+          if-no-files-found: warn
+          retention-days: 7
