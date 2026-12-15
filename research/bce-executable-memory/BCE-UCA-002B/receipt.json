@@ -1,0 +1,1432 @@
+{
+  "scope": "Author-run scoped native qualification, not independent review or physical Windows test",
+  "source_commit": "8de177452ed7344aa3f9e08ac6523f04706020bb",
+  "run_id": 49523614455,
+  "job_id": 152469309962,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/49523614455",
+  "run_status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-15T10:54:51Z",
+  "updated_at": "2026-12-15T10:56:10Z",
+  "prior_failure": {
+    "run_id": 49523328342,
+    "job_id": 152468298879,
+    "conclusion": "failure",
+    "reason": "Shallow checkout missing original base; exit128; build/test not run",
+    "run_started_at": "2026-12-15T10:53:14Z",
+    "updated_at": "2026-12-15T10:53:23Z"
+  },
+  "route_statistics": {
+    "horn": {
+      "min_ms": 1.894618,
+      "median_ms": 2.284563,
+      "max_ms": 4.932695,
+      "min_rss_kib": 5340,
+      "max_rss_kib": 7120,
+      "max_work": 1138
+    },
+    "tree": {
+      "min_ms": 2.140564,
+      "median_ms": 2.6160135,
+      "max_ms": 5.903865,
+      "min_rss_kib": 5508,
+      "max_rss_kib": 7676,
+      "max_work": 1686
+    }
+  },
+  "receipt": {
+    "cases": [
+      {
+        "bits": "",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 19,
+          "ms": 2.041359,
+          "proof_rows": 3,
+          "rss_kib": 5340,
+          "work": 88
+        },
+        "setup": null,
+        "tree": {
+          "events": 66,
+          "ms": 2.19169,
+          "proof_rows": 3,
+          "rss_kib": 5724,
+          "work": 137
+        }
+      },
+      {
+        "bits": "0",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 21,
+          "ms": 1.916219,
+          "proof_rows": 6,
+          "rss_kib": 5468,
+          "work": 111
+        },
+        "setup": {
+          "ms": 2.595402,
+          "rss_kib": 5468
+        },
+        "tree": {
+          "events": 78,
+          "ms": 2.167937,
+          "proof_rows": 6,
+          "rss_kib": 5536,
+          "work": 175
+        }
+      },
+      {
+        "bits": "1",
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 21,
+          "ms": 1.910215,
+          "proof_rows": 6,
+          "rss_kib": 5484,
+          "work": 111
+        },
+        "setup": {
+          "ms": 2.48984,
+          "rss_kib": 5400
+        },
+        "tree": {
+          "events": 78,
+          "ms": 2.212616,
+          "proof_rows": 6,
+          "rss_kib": 5508,
+          "work": 175
+        }
+      },
+      {
+        "bits": "00",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 23,
+          "ms": 1.981563,
+          "proof_rows": 8,
+          "rss_kib": 5592,
+          "work": 133
+        },
+        "setup": {
+          "ms": 3.092861,
+          "rss_kib": 5444
+        },
+        "tree": {
+          "events": 83,
+          "ms": 2.17002,
+          "proof_rows": 8,
+          "rss_kib": 5696,
+          "work": 205
+        }
+      },
+      {
+        "bits": "01",
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 23,
+          "ms": 1.894618,
+          "proof_rows": 9,
+          "rss_kib": 5676,
+          "work": 135
+        },
+        "setup": {
+          "ms": 3.059842,
+          "rss_kib": 5488
+        },
+        "tree": {
+          "events": 83,
+          "ms": 2.242497,
+          "proof_rows": 9,
+          "rss_kib": 5712,
+          "work": 207
+        }
+      },
+      {
+        "bits": "10",
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 23,
+          "ms": 1.969337,
+          "proof_rows": 9,
+          "rss_kib": 5636,
+          "work": 135
+        },
+        "setup": {
+          "ms": 3.080313,
+          "rss_kib": 5412
+        },
+        "tree": {
+          "events": 83,
+          "ms": 2.227077,
+          "proof_rows": 9,
+          "rss_kib": 5816,
+          "work": 207
+        }
+      },
+      {
+        "bits": "11",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 23,
+          "ms": 1.936203,
+          "proof_rows": 9,
+          "rss_kib": 5524,
+          "work": 133
+        },
+        "setup": {
+          "ms": 3.099587,
+          "rss_kib": 5504
+        },
+        "tree": {
+          "events": 83,
+          "ms": 2.140564,
+          "proof_rows": 9,
+          "rss_kib": 5692,
+          "work": 205
+        }
+      },
+      {
+        "bits": "10101",
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 29,
+          "ms": 2.117832,
+          "proof_rows": 17,
+          "rss_kib": 5496,
+          "work": 194
+        },
+        "setup": {
+          "ms": 4.772577,
+          "rss_kib": 5720
+        },
+        "tree": {
+          "events": 101,
+          "ms": 2.36415,
+          "proof_rows": 17,
+          "rss_kib": 5884,
+          "work": 293
+        }
+      },
+      {
+        "bits": "1111111111111",
+        "db_file_bytes": 36864,
+        "expected": 1,
+        "horn": {
+          "events": 45,
+          "ms": 2.451294,
+          "proof_rows": 31,
+          "rss_kib": 5764,
+          "work": 310
+        },
+        "setup": {
+          "ms": 9.257545,
+          "rss_kib": 5664
+        },
+        "tree": {
+          "events": 140,
+          "ms": 3.520459,
+          "proof_rows": 31,
+          "rss_kib": 5984,
+          "work": 472
+        }
+      },
+      {
+        "bits": "0000000000000000000000000000000",
+        "db_file_bytes": 45056,
+        "expected": 0,
+        "horn": {
+          "events": 81,
+          "ms": 3.212694,
+          "proof_rows": 66,
+          "rss_kib": 6276,
+          "work": 605
+        },
+        "setup": {
+          "ms": 20.758564,
+          "rss_kib": 5648
+        },
+        "tree": {
+          "events": 221,
+          "ms": 3.926435,
+          "proof_rows": 66,
+          "rss_kib": 6516,
+          "work": 902
+        }
+      },
+      {
+        "bits": "1111111111111111111111111111111",
+        "db_file_bytes": 45056,
+        "expected": 1,
+        "horn": {
+          "events": 81,
+          "ms": 3.377104,
+          "proof_rows": 67,
+          "rss_kib": 6264,
+          "work": 598
+        },
+        "setup": {
+          "ms": 21.362327,
+          "rss_kib": 5688
+        },
+        "tree": {
+          "events": 221,
+          "ms": 3.886872,
+          "proof_rows": 67,
+          "rss_kib": 6704,
+          "work": 895
+        }
+      },
+      {
+        "bits": "1011100010100",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 45,
+          "ms": 2.546906,
+          "proof_rows": 33,
+          "rss_kib": 5844,
+          "work": 320
+        },
+        "setup": {
+          "ms": 9.770084,
+          "rss_kib": 5668
+        },
+        "tree": {
+          "events": 140,
+          "ms": 2.867877,
+          "proof_rows": 33,
+          "rss_kib": 6132,
+          "work": 482
+        }
+      },
+      {
+        "bits": "01101110001110110",
+        "db_file_bytes": 36864,
+        "expected": 0,
+        "horn": {
+          "events": 53,
+          "ms": 2.663585,
+          "proof_rows": 41,
+          "rss_kib": 5752,
+          "work": 383
+        },
+        "setup": {
+          "ms": 11.847118,
+          "rss_kib": 5768
+        },
+        "tree": {
+          "events": 157,
+          "ms": 3.075818,
+          "proof_rows": 41,
+          "rss_kib": 6236,
+          "work": 574
+        }
+      },
+      {
+        "bits": "1000010111010011010111010011101",
+        "db_file_bytes": 45056,
+        "expected": 1,
+        "horn": {
+          "events": 81,
+          "ms": 3.319654,
+          "proof_rows": 69,
+          "rss_kib": 6220,
+          "work": 610
+        },
+        "setup": {
+          "ms": 20.930651,
+          "rss_kib": 5848
+        },
+        "tree": {
+          "events": 221,
+          "ms": 3.914666,
+          "proof_rows": 69,
+          "rss_kib": 6520,
+          "work": 907
+        }
+      },
+      {
+        "bits": "1101010101110010100001011100101011011110110000001110101110101000",
+        "db_file_bytes": 57344,
+        "expected": 1,
+        "horn": {
+          "events": 147,
+          "ms": 4.720512,
+          "proof_rows": 135,
+          "rss_kib": 6952,
+          "work": 1131
+        },
+        "setup": {
+          "ms": 45.068923,
+          "rss_kib": 6048
+        },
+        "tree": {
+          "events": 373,
+          "ms": 5.519393,
+          "proof_rows": 135,
+          "rss_kib": 7568,
+          "work": 1679
+        }
+      },
+      {
+        "bits": "1010111111010001000000001110111000101011001111000100111000111100",
+        "db_file_bytes": 57344,
+        "expected": 0,
+        "horn": {
+          "events": 147,
+          "ms": 4.932695,
+          "proof_rows": 135,
+          "rss_kib": 7120,
+          "work": 1138
+        },
+        "setup": {
+          "ms": 44.407531,
+          "rss_kib": 6204
+        },
+        "tree": {
+          "events": 373,
+          "ms": 5.903865,
+          "proof_rows": 135,
+          "rss_kib": 7676,
+          "work": 1686
+        }
+      }
+    ],
+    "checks": {
+      "bad_payload_rejected": 5,
+      "base_unchanged": 1,
+      "corrupt_store_rejected": 1,
+      "counterfactual_not_hardcoded": 1,
+      "e1_payload_hash": 1,
+      "exact_answer": 33,
+      "existing_proof_checker": 33,
+      "failed_no_output": 1,
+      "horn_solver": 33,
+      "no_invented_answer": 1,
+      "process_exit": 56,
+      "read_unchanged": 34,
+      "response_count": 55,
+      "restart_snapshot": 2,
+      "route_agreement": 16,
+      "rsm_address": 18,
+      "rsm_id_body": 18,
+      "seed_add_spark": 2,
+      "seed_body_identity": 2,
+      "seed_cell_count": 2,
+      "seed_read_unchanged": 2,
+      "spark_execution": 33,
+      "status": 34,
+      "transport_ok": 55,
+      "tree_clue": 33
+    },
+    "engine_sha256": "5f3396b3daf17e649525a97f89208bd8ede72c8644a7f445b91588a86cdac85b",
+    "harness_peak_rss_kib": 26352,
+    "host": "Linux x86_64",
+    "proof_sample": {
+      "events": [
+        {
+          "bindings": {},
+          "event": "demand_plan"
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": []
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": true,
+          "path": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "event": "clue",
+          "passed": false,
+          "path": [
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "proof": [
+        {
+          "atom": [
+            "answer",
+            "n13",
+            "b1"
+          ],
+          "cell": "bb08c5ade61a6e756c6b64585653d06e1f343b1fa87c41b893f3df6c1a162bcb",
+          "parents": [
+            [
+              "state",
+              "n13",
+              "s1"
+            ],
+            [
+              "output",
+              "s1",
+              "b1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n13",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n12",
+              "s0"
+            ],
+            [
+              "step",
+              "n12",
+              "b1",
+              "n13"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n12",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n11",
+              "s1"
+            ],
+            [
+              "step",
+              "n11",
+              "b1",
+              "n12"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n11",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n10",
+              "s0"
+            ],
+            [
+              "step",
+              "n10",
+              "b1",
+              "n11"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n10",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n9",
+              "s1"
+            ],
+            [
+              "step",
+              "n9",
+              "b1",
+              "n10"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n9",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n8",
+              "s0"
+            ],
+            [
+              "step",
+              "n8",
+              "b1",
+              "n9"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n8",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n7",
+              "s1"
+            ],
+            [
+              "step",
+              "n7",
+              "b1",
+              "n8"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n7",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n6",
+              "s0"
+            ],
+            [
+              "step",
+              "n6",
+              "b1",
+              "n7"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n6",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n5",
+              "s1"
+            ],
+            [
+              "step",
+              "n5",
+              "b1",
+              "n6"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n5",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n4",
+              "s0"
+            ],
+            [
+              "step",
+              "n4",
+              "b1",
+              "n5"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n4",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n3",
+              "s1"
+            ],
+            [
+              "step",
+              "n3",
+              "b1",
+              "n4"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n3",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ],
+            [
+              "state",
+              "n2",
+              "s0"
+            ],
+            [
+              "step",
+              "n2",
+              "b1",
+              "n3"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "transition",
+            "s0",
+            "b1",
+            "s1"
+          ],
+          "cell": "a472797dc31668990ad4954ada4cc1ae89873ab14acb63bc23e7b74694894a01",
+          "parents": []
+        },
+        {
+          "atom": [
+            "state",
+            "n2",
+            "s0"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "step",
+              "n1",
+              "b1",
+              "n2"
+            ],
+            [
+              "state",
+              "n1",
+              "s1"
+            ],
+            [
+              "transition",
+              "s1",
+              "b1",
+              "s0"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "step",
+            "n1",
+            "b1",
+            "n2"
+          ],
+          "cell": "55357a6419b6b5caf16437341aeb438c525ec767d24a0bd2316149fdc7f0724a",
+          "parents": []
+        },
+        {
+          "atom": [
+            "state",
+            "n1",
+            "s1"
+          ],
+          "cell": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+          "parents": [
+            [
+              "state",
+              "n0",
+              "s0"
+            ],
+            [
+              "step",
+              "n0",
+              "b1",
+              "n1"
+            ],
+            [
+              "transition",
+              "s0",
+              "b1",
+              "s1"
+            ]
+          ]
+        },
+        {
+          "atom": [
+            "state",
+            "n0",
+            "s0"
+          ],
+          "cell": "96208fa96b91afc74a86f58f276472ded0fe9d254277592f5e881b2665f83b0d",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n0",
+            "b1",
+            "n1"
+          ],
+          "cell": "7855936025151426220c765a3318f5bc42c9472e1e284e5a224367d6bdedc0a7",
+          "parents": []
+        },
+        {
+          "atom": [
+            "transition",
+            "s1",
+            "b1",
+            "s0"
+          ],
+          "cell": "38b2425e1a40ac15379a640d8d7c6b2a959b1b11b75336728ae7f40d3ce2c67f",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n2",
+            "b1",
+            "n3"
+          ],
+          "cell": "3be3596299afd1205e26de7be97a41d848818fbe8539aba31590d88b93acfa05",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n3",
+            "b1",
+            "n4"
+          ],
+          "cell": "1a841587b94abb4468cd62957443157aa06c0c338fa09f34240e854774a60eca",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n4",
+            "b1",
+            "n5"
+          ],
+          "cell": "9e75a1a74273d387b1acfc13a88a77211ec25ba7e48c206dbc7086a1d0533fdf",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n5",
+            "b1",
+            "n6"
+          ],
+          "cell": "4d799ff17751962b1e92cf99e8d3189193d7aa5770f0042d827957245ca0560c",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n6",
+            "b1",
+            "n7"
+          ],
+          "cell": "d805f0048c01e82b744bc7d3218c0f6d4ee513192ef3f4dfddc5e58d0c2d1116",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n7",
+            "b1",
+            "n8"
+          ],
+          "cell": "b79d084dd65c270bfbe6c3fe11708bdc81827ad73cb62575e40617ba07523eb1",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n8",
+            "b1",
+            "n9"
+          ],
+          "cell": "c7cf1dda715880ee48b2081a86c655afafb75f9ecefdded351b4e4b93a6e799a",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n9",
+            "b1",
+            "n10"
+          ],
+          "cell": "d7ca08f286807e7f84180b169ccbec886f1f52b5ff35f95e61225757333d34bf",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n10",
+            "b1",
+            "n11"
+          ],
+          "cell": "7b39df4678c91ad857b388aa744e4627851db6030fd577d932da469c513c8202",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n11",
+            "b1",
+            "n12"
+          ],
+          "cell": "00e76405b8561dc54a205fdbf4a58d2cf6fe3cf80874a561ddeda89c46b53a20",
+          "parents": []
+        },
+        {
+          "atom": [
+            "step",
+            "n12",
+            "b1",
+            "n13"
+          ],
+          "cell": "ccee8315d05d096c06ea95cf16d6df92b0170830364e7a8a767b12a2ce786143",
+          "parents": []
+        },
+        {
+          "atom": [
+            "output",
+            "s1",
+            "b1"
+          ],
+          "cell": "63b8233c9555b6d5b0d8401b46fd3d86cad114776a9a7964fedcf90269993af6",
+          "parents": []
+        }
+      ],
+      "route": "tree"
+    },
+    "seed": {
+      "body_bytes": 616,
+      "cells": 9,
+      "db_file_bytes": 36864,
+      "import": {
+        "ms": 10.403727,
+        "rss_kib": 5456
+      },
+      "snapshot": {
+        "cells": [
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "transition",
+                "s0",
+                "b0",
+                "s0"
+              ],
+              "kind": "fact"
+            },
+            "id": "a4702a24aa0faf27c236636b18ec297b7f3d430c205882ca0ae379aea9902033",
+            "slot": 1
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "transition",
+                "s0",
+                "b1",
+                "s1"
+              ],
+              "kind": "fact"
+            },
+            "id": "a472797dc31668990ad4954ada4cc1ae89873ab14acb63bc23e7b74694894a01",
+            "slot": 2
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "transition",
+                "s1",
+                "b0",
+                "s1"
+              ],
+              "kind": "fact"
+            },
+            "id": "2876d0e4506c777f6c7b8af4cfd2630cee47c24a6cea04fe6c7bd11492ec65dd",
+            "slot": 3
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "transition",
+                "s1",
+                "b1",
+                "s0"
+              ],
+              "kind": "fact"
+            },
+            "id": "38b2425e1a40ac15379a640d8d7c6b2a959b1b11b75336728ae7f40d3ce2c67f",
+            "slot": 4
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "output",
+                "s0",
+                "b0"
+              ],
+              "kind": "fact"
+            },
+            "id": "c4dc082b727339ce70843e7338ff981076b54aefc3af8cbb2201646eb1ccde67",
+            "slot": 5
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "output",
+                "s1",
+                "b1"
+              ],
+              "kind": "fact"
+            },
+            "id": "63b8233c9555b6d5b0d8401b46fd3d86cad114776a9a7964fedcf90269993af6",
+            "slot": 6
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "state",
+                "n0",
+                "s0"
+              ],
+              "kind": "fact"
+            },
+            "id": "96208fa96b91afc74a86f58f276472ded0fe9d254277592f5e881b2665f83b0d",
+            "slot": 7
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "state",
+                  "?prev",
+                  "?old"
+                ],
+                [
+                  "step",
+                  "?prev",
+                  "?bit",
+                  "?next"
+                ],
+                [
+                  "transition",
+                  "?old",
+                  "?bit",
+                  "?new"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "state",
+                "?next",
+                "?new"
+              ],
+              "kind": "rule"
+            },
+            "id": "3f4f2b3ad2a32472f874b964d9a7c8205403e625abdeec2e8526e4e9fc4689d3",
+            "slot": 8
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "state",
+                  "?node",
+                  "?s"
+                ],
+                [
+                  "output",
+                  "?s",
+                  "?value"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "answer",
+                "?node",
+                "?value"
+              ],
+              "kind": "rule"
+            },
+            "id": "bb08c5ade61a6e756c6b64585653d06e1f343b1fa87c41b893f3df6c1a162bcb",
+            "slot": 9
+          }
+        ],
+        "schema": {
+          "answer": [
+            "obj",
+            "obj"
+          ],
+          "output": [
+            "obj",
+            "obj"
+          ],
+          "state": [
+            "obj",
+            "obj"
+          ],
+          "step": [
+            "obj",
+            "obj",
+            "obj"
+          ],
+          "transition": [
+            "obj",
+            "obj",
+            "obj"
+          ]
+        },
+        "sequence": 9
+      }
+    },
+    "source": "E1 exact 8 byte artifact",
+    "source_sha256": "3ae732e1287ee3dac1328fc0ebb5c831092563c1ea3c7e4375ff0f59d8fb9978",
+    "status": "PASS_SCOPED_NATIVE_BCE",
+    "total": 472
+  }
+}
