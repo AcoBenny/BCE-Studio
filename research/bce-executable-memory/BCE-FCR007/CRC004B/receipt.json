@@ -1,0 +1,602 @@
+{
+  "checks": 53,
+  "cases": 28,
+  "rows": [
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "independent",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 7,
+      "edges": 7,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 12,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "fusion",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 7,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "shared",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 14,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 8,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "shared",
+      "fail": true,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 17,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 8,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "hybrid",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 14,
+      "aborts": 0,
+      "merge": 2,
+      "peakEntries": 8,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "hybrid",
+      "fail": true,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 17,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 8,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        1
+      ],
+      "mode": "multi",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+"
+      ],
+      "visits": 4,
+      "edges": 4,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 7,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "independent",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 7,
+      "edges": 6,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 12,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "fusion",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 7,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "shared",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 14,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 9,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "shared",
+      "fail": true,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 17,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 9,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "hybrid",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 14,
+      "aborts": 0,
+      "merge": 7,
+      "peakEntries": 9,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "hybrid",
+      "fail": true,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 17,
+      "aborts": 1,
+      "merge": 2,
+      "peakEntries": 9,
+      "statusBytes": 5,
+      "retainedJournalEntries": 3
+    },
+    {
+      "seeds": [
+        0,
+        2,
+        4
+      ],
+      "mode": "multi",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 4,
+      "edges": 3,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 7,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "independent",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 6,
+      "edges": 6,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 10,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "fusion",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 5,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "shared",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 11,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 6,
+      "statusBytes": 5,
+      "retainedJournalEntries": 2
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "shared",
+      "fail": true,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 14,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 6,
+      "statusBytes": 5,
+      "retainedJournalEntries": 2
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "hybrid",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 11,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 6,
+      "statusBytes": 5,
+      "retainedJournalEntries": 2
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "hybrid",
+      "fail": true,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 14,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 6,
+      "statusBytes": 5,
+      "retainedJournalEntries": 2
+    },
+    {
+      "seeds": [
+        0,
+        0
+      ],
+      "mode": "multi",
+      "fail": false,
+      "e": [
+        "a:+",
+        "b:+"
+      ],
+      "visits": 3,
+      "edges": 3,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 5,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "independent",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 9,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "fusion",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 9,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "shared",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 16,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 10,
+      "statusBytes": 5,
+      "retainedJournalEntries": 4
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "shared",
+      "fail": true,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 19,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 10,
+      "statusBytes": 5,
+      "retainedJournalEntries": 4
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "hybrid",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 16,
+      "aborts": 0,
+      "merge": 2,
+      "peakEntries": 10,
+      "statusBytes": 5,
+      "retainedJournalEntries": 4
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "hybrid",
+      "fail": true,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 19,
+      "aborts": 1,
+      "merge": 0,
+      "peakEntries": 10,
+      "statusBytes": 5,
+      "retainedJournalEntries": 4
+    },
+    {
+      "seeds": [
+        1,
+        4
+      ],
+      "mode": "multi",
+      "fail": false,
+      "e": [
+        "a:+",
+        "a:-",
+        "b:+",
+        "isolated"
+      ],
+      "visits": 5,
+      "edges": 4,
+      "sync": 0,
+      "aborts": 0,
+      "merge": 0,
+      "peakEntries": 9,
+      "statusBytes": 0,
+      "retainedJournalEntries": 0
+    }
+  ],
+  "limitations": "Sequential simulation, immediate fusion equivalent to multi-source traversal. Failure injected before first expansion, not arbitrary crash. Shared durable evidence journal is a recovery copy, not path-only memory in strict physical sense; counted separately. Status byte payload and peak entries, no RSS/latency. No concurrent atomicity proof."
+}
