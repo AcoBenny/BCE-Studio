@@ -30,6 +30,12 @@ def compile_fixture(path,expected):
     return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
 
 def operate(op,**kw):
+    if op=='replay':
+        import unified_converter
+        source=Path(kw['path'])
+        if source.stat().st_size>4*1024*1024:raise ValueError('artifact size')
+        result=json.loads(source.read_text(encoding='utf-8'))
+        return dict(status='experimental_operator_replay',output=unified_converter.replay(result['artifact'],kw['vector']))
     if op=='neural':
         import unified_converter
         result=unified_converter.convert(kw['path'],kw['expected'])
@@ -55,6 +61,20 @@ def smoke():
         operate('restore',archive=str(backup))
         assert operate('ask',**args)['status']=='supported'
         main(test=True, backup=backup, fixture=Path(tmp)/'sint.json')
+    return 0
+
+def neural_smoke(source,expected):
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        target=Path(tmp)/'operator.json'
+        result=operate('neural',path=source,expected=expected,target=str(target))
+        assert result['admitted_cells']==0 and result['selected'] in result['arms']
+        output=operate('replay',path=str(target),vector=[1.0]*64)
+        assert len(output['output'])==32
+        try:operate('neural',path=source,expected='0'*64,target=str(Path(tmp)/'bad.json'))
+        except ValueError:pass
+        else:raise AssertionError('bad digest accepted')
+        print('MB2_NEURAL: bounded conversion/export/replay and wrong digest PASS',json.dumps(result))
     return 0
 
 def main(test=False, backup=None, fixture=None):
@@ -131,6 +151,10 @@ def main(test=False, backup=None, fixture=None):
         target=filedialog.asksaveasfilename(defaultextension='.json')
         if target:submit('neural',path=path,expected=digest.get().strip(),target=target)
     button(compiler_tab,'Convert tensor (experimental)',neural_choose)
+    def replay_choose():
+        path=filedialog.askopenfilename(filetypes=[('Operator JSON','*.json')])
+        if path:submit('replay',path=path,vector=[1.0]*64)
+    button(compiler_tab,'Replay operator (unit vector)',replay_choose)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
@@ -184,4 +208,5 @@ def main(test=False, backup=None, fixture=None):
     root.mainloop()
 if __name__=='__main__':
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
+    if len(sys.argv)==4 and sys.argv[1]=='--neural-smoke':sys.exit(neural_smoke(sys.argv[2],sys.argv[3]))
     main()
