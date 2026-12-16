@@ -1,0 +1,32 @@
+name: MB2 source inventory
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-inventory-once.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.event.before == 'f8928cd60b948593d4e7b42a6b909d1900fb4c52' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory tracked neural sources without loading or inference
+        run: |
+          python - <<'PY'
+          import subprocess,pathlib,json,hashlib
+          paths=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          suffixes={'.safetensors','.gguf','.onnx','.pt','.pth','.npz','.npy','.bin','.tflite','.h5','.ckpt'}
+          result=[]
+          for name in paths:
+              if not name: continue
+              p=pathlib.Path(name)
+              if p.suffix.lower() not in suffixes and not any(x in p.name.lower() for x in ('weight','tensor','mcc009','neural','carrier')): continue
+              if not p.is_file(): continue
+              with p.open('rb') as f: head=f.read(128)
+              result.append(dict(path=name,bytes=p.stat().st_size,lfs=head.startswith(b'version https://git-lfs.github.com/spec/v1'),candidate=p.suffix.lower() in suffixes))
+          print(json.dumps(result,indent=2))
+          PY
