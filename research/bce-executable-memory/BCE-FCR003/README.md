@@ -1,0 +1,12 @@
+# BCE FCR-003 | Exact Weight Compiler — public development slice
+Parent 68e1a9ff10d4b06305feb3756a97960615a3c3ec. Development-only stdlib Python 3.12. I0/I1 initial exact integer adapter, not general model support. No LLM inference, model download, CI, spend, Stable promotion or MCC009 resumption.
+
+Source SINT-1 is a public constructed recurrent tensor graph (8 one-hot states, 4 symbols, indicator ReLU, affine transition and output). Compiler matches integer gate supports, verifies one-hot transitions and output bijection, emits pure WIR table and optional source-derived GF(2) coordinates via commuting involutions/free orbit and exhaustive affine checks. It does not import the oracle or verifier. WIR bounded canonical JSON validates exact types, dependency digests, graph topology, tables/guards and conservative numeric ranges, rejects unsupported fields/types and runs pure bounded operations. Unsupported partial-range refinement, richer state semantics, pretrained adapters and generic neural operations are NOT IMPLEMENTED. The independent implementation in verifier.py does not import compiler, WIR evaluator or custodian: it recomputes exact source matrix arithmetic, derivation rows, output/transition correspondence, reachable-product closure and bounded word results against independently stored public oracle. It was authored in the same session, not independently reviewed.
+
+Run public development only:
+- PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_fcr003.py
+- PYTHONDONTWRITEBYTECODE=1 python3 public_qualification.py
+- PYTHONDONTWRITEBYTECODE=1 python3 compare_baselines.py
+Public qualification executes extractor and replay in distinct temporary directories, using Python audit hooks to restrict effects and file access after imports. No oracle in extractor, no source or expected answers in replay. This is not OS-level isolation or independent blind custody. Public generator and seeds are intentionally inspectable. Do not use public results as blinded evidence. DRAFT template cannot authorize a run; no sealed custodian, private oracle commitments or independent review exist. Do not rerun previous real trials. All original criteria in FCR-002 and MBC unchanged.
+
+Results and manifests: RESULTS.md, evidence/public_summary.json, evidence/baselines_summary.json, EVIDENCE_MANIFEST.json. The ordered parts or single evidence ZIP preserve all raw records, original failed import test and later successful tests. Verify SHA-256 per part and full archive, then per member. No claim of resource win or general model-derived knowledge.

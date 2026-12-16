@@ -1,0 +1,9 @@
+LUT_A AUTHOR_PUBLIC_FIXTURE_PASS {'table': (1365, 1927)}
+LUT_A_PERM AUTHOR_PUBLIC_FIXTURE_PASS {'table': (1365, 1927)}
+LUT_B AUTHOR_PUBLIC_FIXTURE_PASS {'table': (1365, 1927)}
+LUT_B_PERM AUTHOR_PUBLIC_FIXTURE_PASS {'table': (1365, 1927)}
+STRUCT_A AUTHOR_PUBLIC_FIXTURE_PASS {'structural': (1365, 4623), 'table': (1365, 1927)}
+STRUCT_A_PERM AUTHOR_PUBLIC_FIXTURE_PASS {'structural': (1365, 4623), 'table': (1365, 1927)}
+STRUCT_B AUTHOR_PUBLIC_FIXTURE_PASS {'structural': (1365, 4624), 'table': (1365, 1927)}
+STRUCT_B_PERM AUTHOR_PUBLIC_FIXTURE_PASS {'structural': (1365, 4624), 'table': (1365, 1927)}
+NEGATIVES [] RESOURCE {'wall_seconds': 11.873297384000125, 'parent_cpu_seconds': 9.861797522, 'parent_ru_maxrss_kib': 17536, 'largest_child_ru_maxrss_kib': 17536, 'child_user_cpu_seconds': 1.845573, 'child_system_cpu_seconds': 0.153334, 'source_or_fixture_ram_native': False, 'notes': 'Linux ru_maxrss peaks are separate, not aggregate concurrent physical admission'}
