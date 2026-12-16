@@ -1,0 +1,89 @@
+name: BCE MB1B packaging recovery
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb1b-recovery-once.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.event.before == '174f23dd4f046fa7a76628cc1043acee19869714' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Build and qualify Studio
+        shell: pwsh
+        run: |
+          cd research/bce-executable-memory/BCE-FCR015
+          python studio.py --smoke
+          if ($LASTEXITCODE) { throw "source smoke" }
+          python -m pip install --retries 0 pyinstaller==6.16.0
+          if ($LASTEXITCODE) { throw "install" }
+          python legion.py --build
+          if ($LASTEXITCODE) { throw "source pack" }
+          @'
+          import sys,os,ctypes,sqlite3,zipfile,json,hashlib,collections,contextlib,time,tempfile,platform,shutil
+          import string,typing,copy,decimal,statistics,fractions,operator,functools,dataclasses,heapq,subprocess,threading,io,enum,uuid,logging,base64,datetime,inspect,ast,tokenize,sysconfig
+          import argparse,array,bisect,itertools,struct,zlib,random,tracemalloc,errno,math,re,types,msvcrt
+          import ast, importlib, importlib.util
+          from pathlib import Path
+          modules=set()
+          for folder in ('BCE-FCR003','BCE-FCR004','BCE-FCR005','BCE-FCR006','BCE-FCR008','BCE-FCR012','BCE-FCR013','BCE-FCR014'):
+              for path in (Path('..')/folder).glob('*.py'):
+                  for n in ast.walk(ast.parse(path.read_text(encoding='utf-8-sig'))):
+                      if isinstance(n,ast.Import): modules.update(x.name.split('.')[0] for x in n.names)
+                      elif isinstance(n,ast.ImportFrom) and n.module: modules.add(n.module.split('.')[0])
+          std=sorted((modules & sys.stdlib_module_names)-{'resource','fcntl','termios','pwd','grp','posix','_posixsubprocess'})
+          available=[m for m in std if importlib.util.find_spec(m) is not None]
+          print('Static stdlib inventory:',available)
+          Path('freeze-imports.txt').write_text('\n'.join(available))
+          '@ | Set-Content dependency_inventory.py -Encoding utf8
+          python dependency_inventory.py
+          if ($LASTEXITCODE) { throw "dependency inventory" }
+          $hidden = @(Get-Content freeze-imports.txt | ForEach-Object { "--hidden-import=$_"})
+          python -m PyInstaller --clean --onedir --name BCE-Studio --noupx --paths ../BCE-FCR014 --paths ../BCE-FCR013 --paths ../BCE-FCR012 --collect-all encodings --hidden-import ctypes --hidden-import ctypes.wintypes --hidden-import sqlite3 --hidden-import msvcrt --hidden-import subprocess --hidden-import tracemalloc --hidden-import decimal --hidden-import fractions --hidden-import statistics --hidden-import sysconfig --hidden-import uuid --hidden-import logging --hidden-import argparse --hidden-import zipfile --hidden-import platform --hidden-import heapq --hidden-import dataclasses --hidden-import random --hidden-import bisect --hidden-import array --hidden-import tokenize --hidden-import ast --hidden-import inspect --hidden-import base64 --hidden-import datetime --hidden-import copy --hidden-import string --hidden-import typing --hidden-import operator --hidden-import functools --hidden-import enum --hidden-import io --hidden-import struct --hidden-import zlib --hidden-import errno --hidden-import math --hidden-import re --hidden-import types --hidden-import itertools --hidden-import collections --hidden-import contextlib --hidden-import time --hidden-import tempfile --hidden-import shutil --hidden-import hashlib @hidden studio.py
+          if ($LASTEXITCODE) { throw "freeze" }
+          @'
+          import os,sys,hashlib,json,zipfile,shutil,subprocess,tempfile
+          from pathlib import Path
+          dist=Path('dist/BCE-Studio')
+          with zipfile.ZipFile('BCE-FCR015-Legion.zip') as z:z.extractall(dist)
+          (dist/'START.cmd').write_text('@echo off\n"%~dp0BCE-Studio.exe"\nexit /b %errorlevel%\n')
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          manifest={p.relative_to(dist).as_posix():sha(p) for p in dist.rglob('*') if p.is_file()}
+          (dist/'studio-manifest.json').write_text(json.dumps(manifest,sort_keys=True))
+          out=Path(os.environ['GITHUB_WORKSPACE'])/'delivery';out.mkdir()
+          shutil.copyfile('freeze-imports.txt',out/'freeze-imports.txt')
+          pkg=Path(shutil.make_archive(str(out/'BCE-MB1B-Windows-x64'),'zip',dist))
+          with tempfile.TemporaryDirectory() as tmp:
+              test=Path(tmp)
+              with zipfile.ZipFile(pkg) as z:
+                  assert z.testzip() is None
+                  z.extractall(test)
+              env=dict(os.environ,PATH=os.environ['SystemRoot']+'\\System32')
+              exe=test/'BCE-Studio.exe'
+              subprocess.run([str(exe),'--smoke'],cwd=test,env=env,check=True,timeout=90)
+              (test/'BCE-FCR014/corpus.jsonl').write_bytes(b'tamper')
+              r=subprocess.run([str(exe),'--smoke'],cwd=test,env=env,capture_output=True,timeout=90)
+              assert r.returncode!=0 and b'checksum mismatch' in r.stderr
+          receipt=dict(commit=os.environ['GITHUB_SHA'],source_smoke='PASS',frozen_smoke='PASS',tamper='refused',zip=sha(pkg),exe=sha(dist/'BCE-Studio.exe'))
+          (out/'receipt.json').write_text(json.dumps(receipt))
+          (out/'SHA256.txt').write_text(sha(pkg)+'  '+pkg.name+'\n')
+          print(json.dumps(receipt))
+          '@ | Set-Content verify_studio.py -Encoding utf8
+          python verify_studio.py
+          if ($LASTEXITCODE) { throw "qualification" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BCE-MB1B-qualified
+          path: delivery/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
