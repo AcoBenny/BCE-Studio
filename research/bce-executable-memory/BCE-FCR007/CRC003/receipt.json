@@ -1,0 +1,27 @@
+{
+  "checks": 6243,
+  "rows": [
+    {
+      "name": "dense",
+      "unique": 512,
+      "setPayload": 2048,
+      "bitmapPayload": 128,
+      "prefixPayload": 5
+    },
+    {
+      "name": "sparse",
+      "unique": 16,
+      "setPayload": 64,
+      "bitmapPayload": 128,
+      "prefixPayload": 80
+    },
+    {
+      "name": "fragmented",
+      "unique": 512,
+      "setPayload": 2048,
+      "bitmapPayload": 128,
+      "prefixPayload": 2560
+    }
+  ],
+  "limitations": "Logical encoding bytes: uint32 IDs, packed bitmap actual byteLength, prefix uint32 start+uint8 exponent. JS Set and arrays heap not measured. No timing or RSS claim. Fixed power-of-two domain and valid IDs."
+}
