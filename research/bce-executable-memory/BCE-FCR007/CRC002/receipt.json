@@ -1,0 +1,575 @@
+{
+  "checks": 62,
+  "cases": 24,
+  "full": {
+    "e": [
+      "a:f:+",
+      "a:f:-",
+      "b:g:+"
+    ],
+    "n": 4,
+    "k": 5,
+    "d": 1,
+    "complete": true
+  },
+  "visitedPayloadBytes": 5,
+  "rows": [
+    {
+      "s": [
+        0
+      ],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0
+      ],
+      "b": 1,
+      "bfs": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0
+      ],
+      "b": 3,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-"
+        ],
+        "n": 3,
+        "k": 4,
+        "d": 1,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-"
+        ],
+        "n": 3,
+        "k": 4,
+        "d": 1,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0
+      ],
+      "b": 5,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        1,
+        2
+      ],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        1,
+        2
+      ],
+      "b": 1,
+      "bfs": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 1,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 1,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        1,
+        2
+      ],
+      "b": 3,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 3,
+        "k": 3,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 3,
+        "k": 3,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        1,
+        2
+      ],
+      "b": 5,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        4
+      ],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        4
+      ],
+      "b": 1,
+      "bfs": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        4
+      ],
+      "b": 3,
+      "bfs": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        4
+      ],
+      "b": 5,
+      "bfs": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 1,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [],
+      "b": 1,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [],
+      "b": 3,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [],
+      "b": 5,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        0,
+        0
+      ],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        0
+      ],
+      "b": 1,
+      "bfs": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        0
+      ],
+      "b": 3,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-"
+        ],
+        "n": 3,
+        "k": 4,
+        "d": 1,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-"
+        ],
+        "n": 3,
+        "k": 4,
+        "d": 1,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        0
+      ],
+      "b": 5,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 4,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      }
+    },
+    {
+      "s": [
+        0,
+        4
+      ],
+      "b": 0,
+      "bfs": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [],
+        "n": 0,
+        "k": 0,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        4
+      ],
+      "b": 1,
+      "bfs": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 1,
+        "k": 2,
+        "d": 0,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        4
+      ],
+      "b": 3,
+      "bfs": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 3,
+        "k": 3,
+        "d": 1,
+        "complete": false
+      },
+      "carrier": {
+        "e": [
+          "a:f:+"
+        ],
+        "n": 3,
+        "k": 3,
+        "d": 1,
+        "complete": false
+      }
+    },
+    {
+      "s": [
+        0,
+        4
+      ],
+      "b": 5,
+      "bfs": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 5,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      },
+      "carrier": {
+        "e": [
+          "a:f:+",
+          "a:f:-",
+          "b:g:+"
+        ],
+        "n": 5,
+        "k": 5,
+        "d": 1,
+        "complete": true
+      }
+    }
+  ],
+  "limitations": "Fixed revision fixture; payload only, not RSS. No speed or memory superiority established."
+}
