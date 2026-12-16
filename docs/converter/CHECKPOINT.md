@@ -270,3 +270,6 @@ MB2 real neural conversion is gated on an actual locally supplied, provenance-ve
 
 ## MB2 source admission inventory
 MB1 custody run 49832758201 SUCCESS, remote commit f8928cd60b948593d4e7b42a6b909d1900fb4c52; receipt readback matches qualified ZIP/exe hashes. Permanent distribution under distributions/MB1-Final. No rebuild. MB2 inventory workflow 9b92813beb7793aac2a1b6ebecd6787a45ec3ee6 enumerates tracked candidate tensor files and LFS pointers without loading models or inference. No real source admitted yet; default-branch search is not sufficient for development branch inventory. Experiment implementation pending source evidence. No Stable promotion.
+
+## MB2-A inventory result and MCC006 recovery
+Run 49833124739 SUCCESS; no direct candidate tensor extension among tracked paths at 9b92813. Five MCC006 real-neural evidence ZIP segments (830249 bytes total) identified; content and provenance not yet verified. Inspection workflow 3e2e77c89f6aeccc2d9369b0d0f5ff4ad23ac4ff reconstructs in memory, bounds expanded bytes, checks CRC and lists entries and selected metadata without execution. No new model downloads or inference. No real conversion or matched comparison claimed; admission pending archive contents. No Stable promotion.
