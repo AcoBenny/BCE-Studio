@@ -1,0 +1,122 @@
+{
+  "checks": 24,
+  "rows": [
+    {
+      "name": "dense",
+      "bytes": [
+        2057,
+        137,
+        14
+      ],
+      "selected": 2,
+      "candidateBytes": 2208,
+      "encodeWork": [
+        512,
+        512,
+        521
+      ],
+      "conversion": null
+    },
+    {
+      "name": "sparse",
+      "bytes": [
+        73,
+        137,
+        89
+      ],
+      "selected": 0,
+      "candidateBytes": 299,
+      "encodeWork": [
+        16,
+        16,
+        16
+      ],
+      "conversion": {
+        "oldDecodedIds": 512,
+        "newEncodedIds": 16,
+        "oldPlusNewBytes": 87
+      }
+    },
+    {
+      "name": "fragmented",
+      "bytes": [
+        2057,
+        137,
+        2569
+      ],
+      "selected": 1,
+      "candidateBytes": 4763,
+      "encodeWork": [
+        512,
+        512,
+        512
+      ],
+      "conversion": {
+        "oldDecodedIds": 16,
+        "newEncodedIds": 512,
+        "oldPlusNewBytes": 210
+      }
+    },
+    {
+      "name": "empty",
+      "bytes": [
+        9,
+        137,
+        9
+      ],
+      "selected": 0,
+      "candidateBytes": 155,
+      "encodeWork": [
+        0,
+        0,
+        0
+      ],
+      "conversion": {
+        "oldDecodedIds": 512,
+        "newEncodedIds": 0,
+        "oldPlusNewBytes": 146
+      }
+    },
+    {
+      "name": "signed",
+      "bytes": [
+        25,
+        137,
+        19
+      ],
+      "selected": 2,
+      "candidateBytes": 181,
+      "encodeWork": [
+        4,
+        4,
+        6
+      ],
+      "conversion": {
+        "oldDecodedIds": 0,
+        "newEncodedIds": 4,
+        "oldPlusNewBytes": 28
+      }
+    },
+    {
+      "name": "macro",
+      "bytes": [
+        521,
+        137,
+        14
+      ],
+      "selected": 2,
+      "candidateBytes": 672,
+      "encodeWork": [
+        128,
+        128,
+        135
+      ],
+      "conversion": {
+        "oldDecodedIds": 4,
+        "newEncodedIds": 128,
+        "oldPlusNewBytes": 33
+      }
+    }
+  ],
+  "limitations": "Actual serialized buffers include 9-byte header each. Candidate selection materializes all three; candidateBytes excludes JS temporary arrays and previous buffer. Conversion models snapshot replacement, not online mutation. Signed evidence uses preassigned distinct IDs; dictionary, revision and provenance mapping not encoded. Macro set represents category membership, not complete summary tree. No physical RAM, timing or Roaring execution."
+}
