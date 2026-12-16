@@ -1,0 +1,85 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "ac94f3519c88ee53e6549ef63ecdfd62a80434d9",
+  "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "tensor": "model.layers.0.self_attn.q_proj.weight",
+  "shape": [
+    576,
+    576
+  ],
+  "slice": [
+    32,
+    64
+  ],
+  "dtype": "BF16",
+  "inputs": 128,
+  "baseline_payload_bytes": 8192,
+  "arms": {
+    "prefix:8": {
+      "relative_rmse": 0.9148336596298492,
+      "argmax_agreement": 0.203125,
+      "payload_bytes": 1280,
+      "build_seconds": 2.740100000053758e-05,
+      "query_seconds": 0.0020944699999994043
+    },
+    "magnitude:8": {
+      "relative_rmse": 0.6050464190239285,
+      "argmax_agreement": 0.3984375,
+      "payload_bytes": 1280,
+      "build_seconds": 0.0002532909999999333,
+      "query_seconds": 0.0021502839999989476
+    },
+    "macro_carrier:8": {
+      "relative_rmse": 0.6414968179048013,
+      "argmax_agreement": 0.34375,
+      "payload_bytes": 1280,
+      "build_seconds": 0.0003535519999999792,
+      "query_seconds": 0.00208282199999843
+    },
+    "prefix:16": {
+      "relative_rmse": 0.8027498804441079,
+      "argmax_agreement": 0.28125,
+      "payload_bytes": 2560,
+      "build_seconds": 3.071599999771024e-05,
+      "query_seconds": 0.003238969999998176
+    },
+    "magnitude:16": {
+      "relative_rmse": 0.4024213347602206,
+      "argmax_agreement": 0.5234375,
+      "payload_bytes": 2560,
+      "build_seconds": 0.00022966500000265455,
+      "query_seconds": 0.0032668519999994317
+    },
+    "macro_carrier:16": {
+      "relative_rmse": 0.45725307797150005,
+      "argmax_agreement": 0.453125,
+      "payload_bytes": 2560,
+      "build_seconds": 0.00034232499999831134,
+      "query_seconds": 0.0032973279999986005
+    },
+    "prefix:32": {
+      "relative_rmse": 0.7124618502646386,
+      "argmax_agreement": 0.34375,
+      "payload_bytes": 5120,
+      "build_seconds": 3.828699999885998e-05,
+      "query_seconds": 0.005508102000000292
+    },
+    "magnitude:32": {
+      "relative_rmse": 0.17700987423384293,
+      "argmax_agreement": 0.7734375,
+      "payload_bytes": 5120,
+      "build_seconds": 0.00023846899999924176,
+      "query_seconds": 0.005590116000000478
+    },
+    "macro_carrier:32": {
+      "relative_rmse": 0.21088231149659015,
+      "argmax_agreement": 0.71875,
+      "payload_bytes": 5120,
+      "build_seconds": 0.00034589999999923293,
+      "query_seconds": 0.005587071000000776
+    }
+  },
+  "process_peak_rss_kib": 27612,
+  "scope": "real pretrained linear submatrix; synthetic inputs; not semantic conversion or full model inference",
+  "admitted_cells": 0
+}
