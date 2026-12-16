@@ -30,6 +30,12 @@ def compile_fixture(path,expected):
     return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
 
 def operate(op,**kw):
+    if op=='neural':
+        import unified_converter
+        result=unified_converter.convert(kw['path'],kw['expected'])
+        target=Path(kw['target'])
+        with target.open('x',encoding='utf-8') as out:json.dump(result,out,indent=2)
+        return {k:v for k,v in result.items() if k!='artifact'}
     if op=='compile':return compile_fixture(kw['path'],kw['expected'])
     HOME.mkdir(parents=True,exist_ok=True)
     return p.run(SimpleNamespace(db=str(HOME/'memory.db'),mode='unified',budget=8192,op=op,**kw))
@@ -114,11 +120,17 @@ def main(test=False, backup=None, fixture=None):
     button(row,'Memory stats',lambda:submit('stats'))
     ttk.Label(memory,text='Node history').pack(anchor='w');ttk.Entry(memory,textvariable=node).pack(fill='x')
     hist=ttk.Frame(memory);hist.pack(fill='x');button(hist,'Show history',lambda:submit('history',node=node.get().strip()))
-    ttk.Label(compiler_tab,text='Experimental SINT-1 compiler • not an LLM converter').pack(anchor='w')
+    ttk.Label(compiler_tab,text='SINT-1 / bounded neural operator • not full LLM conversion').pack(anchor='w')
     digest=tk.StringVar();ttk.Label(compiler_tab,text='Expected canonical source SHA-256').pack(anchor='w');ttk.Entry(compiler_tab,textvariable=digest).pack(fill='x')
     def compile_choose():
         path=filedialog.askopenfilename(filetypes=[('SINT-1 JSON','*.json')])
         if path:submit('compile',path=path,expected=digest.get().strip())
+    def neural_choose():
+        path=filedialog.askopenfilename(filetypes=[('SafeTensors','*.safetensors')])
+        if not path:return
+        target=filedialog.asksaveasfilename(defaultextension='.json')
+        if target:submit('neural',path=path,expected=digest.get().strip(),target=target)
+    button(compiler_tab,'Convert tensor (experimental)',neural_choose)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
