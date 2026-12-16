@@ -1,0 +1,96 @@
+{
+  "checks": 61,
+  "rows": [
+    {
+      "name": "dense",
+      "sizes": [
+        2057,
+        137,
+        14
+      ],
+      "selected": 2,
+      "oldCandidateBytes": 2208,
+      "newCandidateBytes": 14,
+      "planningIdReads": 1024,
+      "writingIdReads": 512,
+      "maxConversionBuffers": 2071
+    },
+    {
+      "name": "sparse",
+      "sizes": [
+        73,
+        137,
+        89
+      ],
+      "selected": 0,
+      "oldCandidateBytes": 299,
+      "newCandidateBytes": 73,
+      "planningIdReads": 32,
+      "writingIdReads": 16,
+      "maxConversionBuffers": 210
+    },
+    {
+      "name": "fragmented",
+      "sizes": [
+        2057,
+        137,
+        2569
+      ],
+      "selected": 1,
+      "oldCandidateBytes": 4763,
+      "newCandidateBytes": 137,
+      "planningIdReads": 1024,
+      "writingIdReads": 512,
+      "maxConversionBuffers": 2706
+    },
+    {
+      "name": "empty",
+      "sizes": [
+        9,
+        137,
+        9
+      ],
+      "selected": 0,
+      "oldCandidateBytes": 155,
+      "newCandidateBytes": 9,
+      "planningIdReads": 0,
+      "writingIdReads": 0,
+      "maxConversionBuffers": 146
+    },
+    {
+      "name": "signed",
+      "sizes": [
+        25,
+        137,
+        19
+      ],
+      "selected": 2,
+      "oldCandidateBytes": 181,
+      "newCandidateBytes": 19,
+      "planningIdReads": 8,
+      "writingIdReads": 4,
+      "maxConversionBuffers": 156
+    },
+    {
+      "name": "macro",
+      "sizes": [
+        521,
+        137,
+        14
+      ],
+      "selected": 2,
+      "oldCandidateBytes": 672,
+      "newCandidateBytes": 14,
+      "planningIdReads": 256,
+      "writingIdReads": 128,
+      "maxConversionBuffers": 535
+    }
+  ],
+  "hysteresis": {
+    "thresholdBytes": 16,
+    "steps": 20,
+    "greedySwitches": 19,
+    "adaptiveSwitches": 0
+  },
+  "limitations": "Sorted unique replayable input required; two planning passes plus one writing pass. Generator streaming conversion retains old and new buffers, no full decoded array in conversion path. Test oracle materializes arrays separately. Counts serialized buffers only, not JS heap, generator overhead or latency. Hysteresis is fixed experimental policy, not globally optimal; no online mutation or physical RAM proof."
+}
