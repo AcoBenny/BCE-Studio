@@ -30,6 +30,13 @@ def compile_fixture(path,expected):
     return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
 
 def operate(op,**kw):
+    if op=='compose':
+        import cognitive_ops
+        source=Path(kw['path'])
+        if source.stat().st_size>1048576:raise ValueError('packet size')
+        result=cognitive_ops.learn(json.loads(source.read_text(encoding='utf-8')))
+        with Path(kw['target']).open('x',encoding='utf-8') as out:json.dump(result,out,indent=2)
+        return result
     if op=='replay':
         import unified_converter
         source=Path(kw['path'])
@@ -155,6 +162,12 @@ def main(test=False, backup=None, fixture=None):
         path=filedialog.askopenfilename(filetypes=[('Operator JSON','*.json')])
         if path:submit('replay',path=path,vector=[1.0]*64)
     button(compiler_tab,'Replay operator (unit vector)',replay_choose)
+    def compose_choose():
+        path=filedialog.askopenfilename(filetypes=[('Finite operator packet','*.json')])
+        if not path:return
+        target=filedialog.asksaveasfilename(defaultextension='.json')
+        if target:submit('compose',path=path,target=target)
+    button(compiler_tab,'Compose finite operators',compose_choose)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
