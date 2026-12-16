@@ -22,7 +22,15 @@ if os.name=='nt':
         with open(path,'r+b') as f: os.fsync(f.fileno())
     p.fsync=flush
 HOME=Path(os.environ.get('LOCALAPPDATA') or Path.home())/'BCE-Studio'
+def compile_fixture(path,expected):
+    sys.path.insert(0,str(BASE/'BCE-FCR003'))
+    import compiler
+    source=Path(path)
+    if source.stat().st_size>4*1024*1024:raise ValueError('Source exceeds 4 MiB')
+    return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
+
 def operate(op,**kw):
+    if op=='compile':return compile_fixture(kw['path'],kw['expected'])
     HOME.mkdir(parents=True,exist_ok=True)
     return p.run(SimpleNamespace(db=str(HOME/'memory.db'),mode='unified',budget=8192,op=op,**kw))
 def smoke():
@@ -40,15 +48,15 @@ def smoke():
         (HOME/'memory.db').unlink()
         operate('restore',archive=str(backup))
         assert operate('ask',**args)['status']=='supported'
-        root=tk.Tk();root.update();root.destroy()
+        main(test=True)
     return 0
 
-def main():
+def main(test=False):
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
     root.configure(bg='#05070c')
     style=ttk.Style(root);style.theme_use('clam')
     style.configure('.',background='#101c30',foreground='#e4efff',fieldbackground='#0a1220',font=('Segoe UI',11))
-    style.configure('TButton',padding=8);style.map('TButton',background=[('active','#244b83')])
+    style.configure('TFrame',background='#080c14');style.configure('TNotebook',background='#05070c');style.configure('TNotebook.Tab',padding=(14,8));style.map('TNotebook.Tab',background=[('selected','#244b83')]);style.configure('TButton',padding=8);style.map('TButton',background=[('active','#244b83')])
     shell=ttk.Frame(root,padding=16);shell.pack(fill='both',expand=True)
     ttk.Label(shell,text='BCE STUDIO  /  LOCAL COGNITION',font=('Segoe UI',18,'bold')).pack(anchor='w')
     status=tk.StringVar(value='Offline • Structured knowledge • Ready')
@@ -56,6 +64,7 @@ def main():
     tabs=ttk.Notebook(shell);tabs.pack(fill='both',expand=True)
     brain=ttk.Frame(tabs,padding=12);memory=ttk.Frame(tabs,padding=12)
     tabs.add(brain,text='Main Brain');tabs.add(memory,text='Second Brain')
+    compiler_tab=ttk.Frame(tabs,padding=12);tabs.add(compiler_tab,text='Compiler')
     seed=tk.StringVar();fact=tk.StringVar();node=tk.StringVar()
     for label,var in [('Seed node(s), comma separated',seed),('Fact / predicate',fact)]:
         ttk.Label(brain,text=label).pack(anchor='w');ttk.Entry(brain,textvariable=var).pack(fill='x',pady=(0,8))
@@ -105,10 +114,24 @@ def main():
     button(row,'Memory stats',lambda:submit('stats'))
     ttk.Label(memory,text='Node history').pack(anchor='w');ttk.Entry(memory,textvariable=node).pack(fill='x')
     hist=ttk.Frame(memory);hist.pack(fill='x');button(hist,'Show history',lambda:submit('history',node=node.get().strip()))
+    ttk.Label(compiler_tab,text='Experimental SINT-1 compiler • not an LLM converter').pack(anchor='w')
+    digest=tk.StringVar();ttk.Label(compiler_tab,text='Expected canonical source SHA-256').pack(anchor='w');ttk.Entry(compiler_tab,textvariable=digest).pack(fill='x')
+    def compile_choose():
+        path=filedialog.askopenfilename(filetypes=[('SINT-1 JSON','*.json')])
+        if path:submit('compile',path=path,expected=digest.get().strip())
+    button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
         root.destroy()
-    root.protocol('WM_DELETE_WINDOW',close);root.mainloop()
+    root.protocol('WM_DELETE_WINDOW',close)
+    if test:
+        import time
+        seed.set('alpha');fact.set('known');buttons[0].invoke()
+        deadline=time.monotonic()+15
+        while busy and time.monotonic()<deadline:root.update();time.sleep(.02)
+        assert not busy and json.loads(output.get('1.0','end'))['status']=='supported'
+        root.destroy();return
+    root.mainloop()
 if __name__=='__main__':
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
     main()
