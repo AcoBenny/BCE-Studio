@@ -48,10 +48,10 @@ def smoke():
         (HOME/'memory.db').unlink()
         operate('restore',archive=str(backup))
         assert operate('ask',**args)['status']=='supported'
-        main(test=True)
+        main(test=True, backup=backup, fixture=Path(tmp)/'sint.json')
     return 0
 
-def main(test=False):
+def main(test=False, backup=None, fixture=None):
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
     root.configure(bg='#05070c')
     style=ttk.Style(root);style.theme_use('clam')
@@ -130,7 +130,45 @@ def main(test=False):
         deadline=time.monotonic()+15
         while busy and time.monotonic()<deadline:root.update();time.sleep(.02)
         assert not busy and json.loads(output.get('1.0','end'))['status']=='supported'
-        root.destroy();return
+        def wait_result():
+            deadline=time.monotonic()+20
+            while busy and time.monotonic()<deadline:root.update();time.sleep(.02)
+            assert not busy
+            return json.loads(output.get('1.0','end'))
+        # Exercise real UI callbacks with controlled file-picker responses.
+        tabs.select(memory);root.update()
+        (HOME/'memory.db').unlink()
+        old_open=filedialog.askopenfilename;old_yes=messagebox.askyesno
+        try:
+            filedialog.askopenfilename=lambda **kw:str(backup)
+            messagebox.askyesno=lambda *a,**kw:True
+            buttons[5].invoke();restored=wait_result()
+            assert 'error' not in restored
+            tabs.select(brain);buttons[0].invoke()
+            assert wait_result()['status']=='supported'
+            # Exact synthetic recurrent graph: transition retains state.
+            q=8;a=4;m=q*a
+            gates=[[int(k==i or k==q+j) for k in range(q+a)] for i in range(q) for j in range(a)]
+            source=dict(schema='SINT-1',alphabet=['a','b','c','d'],outputs=['o'+str(i) for i in range(q)],initial=0,gate_weights=gates,gate_bias=[-1]*m,transition_weights=[[int(k//a==i) for k in range(m)] for i in range(q)],transition_bias=[0]*q,output_weights=[[int(i==j) for j in range(q)] for i in range(q)],output_bias=[0]*q)
+            sys.path.insert(0,str(BASE/'BCE-FCR003'))
+            import wir
+            fixture.write_text(json.dumps(source));digest.set(wir.digest(source))
+            filedialog.askopenfilename=lambda **kw:str(fixture)
+            tabs.select(compiler_tab);root.update();buttons[-1].invoke()
+            result=wait_result()
+            assert result['source_graph']=='SINT-1' and 'table' in result['candidates']
+            digest.set('0'*64);buttons[-1].invoke()
+            assert 'error' in wait_result()
+            for width,height in [(900,620),(680,460)]:
+                root.geometry(f'{width}x{height}');root.update()
+                for tab in (brain,memory,compiler_tab):
+                    tabs.select(tab);root.update()
+                    assert tab.winfo_ismapped() and output.winfo_height()>30
+            print('MB1_FINAL: compiler positive/negative, UI restore, layout geometry PASS')
+        finally:
+            filedialog.askopenfilename=old_open;messagebox.askyesno=old_yes
+            root.destroy()
+        return
     root.mainloop()
 if __name__=='__main__':
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
