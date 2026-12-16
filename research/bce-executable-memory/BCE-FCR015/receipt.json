@@ -1,0 +1,395 @@
+{
+  "zip_sha256": "53656e0a30f4a2d8f016c7c317621dccab9f24c2187de95172e2938a6179e56b",
+  "cases": [
+    [
+      "first",
+      "PASS",
+      "verify-restored",
+      0
+    ],
+    [
+      "reopen",
+      "PASS",
+      "verify-restored",
+      0
+    ],
+    [
+      "missing",
+      "PASS",
+      "verify-restored",
+      0
+    ],
+    [
+      "corrupt",
+      "PASS",
+      "verify-restored",
+      0
+    ],
+    [
+      "bad backup",
+      "FAIL",
+      "restore-test",
+      1
+    ],
+    [
+      "both broken",
+      "FAIL",
+      "recover",
+      1
+    ],
+    [
+      "tamper",
+      "refused"
+    ]
+  ],
+  "first": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "cpu_threads": 9,
+    "manifest": "2a5367edeeb821baf4d042b55346bc1a335adf724cdfcf5c5ffd2c28c3383637",
+    "status": "PASS",
+    "phases": [
+      {
+        "name": "load",
+        "wall_ns": 2208307,
+        "cpu_ns": 2208633,
+        "before": {
+          "maxrss_raw": 17024,
+          "minor_faults": 4661,
+          "major_faults": 0,
+          "rchar": 1951427,
+          "wchar": 628,
+          "syscr": 247,
+          "syscw": 3,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 35635200,
+          "VmHWM": 17555456,
+          "VmRSS": 17555456,
+          "RssAnon": 12021760,
+          "RssFile": 5533696,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 17408,
+          "minor_faults": 4756,
+          "major_faults": 0,
+          "rchar": 2027209,
+          "wchar": 628,
+          "syscr": 262,
+          "syscw": 3,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 36683776,
+          "VmHWM": 17944576,
+          "VmRSS": 17944576,
+          "RssAnon": 12406784,
+          "RssFile": 5537792,
+          "VmSwap": 0
+        },
+        "free_disk": 19201748992,
+        "files": {}
+      },
+      {
+        "name": "create",
+        "wall_ns": 73683035,
+        "cpu_ns": 38283646,
+        "before": {
+          "maxrss_raw": 17408,
+          "minor_faults": 4761,
+          "major_faults": 0,
+          "rchar": 2028456,
+          "wchar": 1953,
+          "syscr": 266,
+          "syscw": 5,
+          "read_bytes": 0,
+          "write_bytes": 12288,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 36683776,
+          "VmHWM": 17965056,
+          "VmRSS": 17965056,
+          "RssAnon": 12419072,
+          "RssFile": 5545984,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19456,
+          "minor_faults": 5276,
+          "major_faults": 0,
+          "rchar": 5835465,
+          "wchar": 3880757,
+          "syscr": 1245,
+          "syscw": 1036,
+          "read_bytes": 0,
+          "write_bytes": 954368,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 37994496,
+          "VmHWM": 19963904,
+          "VmRSS": 19963904,
+          "RssAnon": 13484032,
+          "RssFile": 6479872,
+          "VmSwap": 0
+        },
+        "free_disk": 19201150976,
+        "files": {}
+      },
+      {
+        "name": "learn",
+        "wall_ns": 40052206,
+        "cpu_ns": 25749911,
+        "before": {
+          "maxrss_raw": 19456,
+          "minor_faults": 5276,
+          "major_faults": 0,
+          "rchar": 5836724,
+          "wchar": 3883138,
+          "syscr": 1249,
+          "syscw": 1038,
+          "read_bytes": 0,
+          "write_bytes": 958464,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 37994496,
+          "VmHWM": 19963904,
+          "VmRSS": 19963904,
+          "RssAnon": 13484032,
+          "RssFile": 6479872,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19456,
+          "minor_faults": 5304,
+          "major_faults": 0,
+          "rchar": 22373799,
+          "wchar": 8442434,
+          "syscr": 5304,
+          "syscw": 2254,
+          "read_bytes": 0,
+          "write_bytes": 1765376,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 37994496,
+          "VmHWM": 19968000,
+          "VmRSS": 19968000,
+          "RssAnon": 13484032,
+          "RssFile": 6483968,
+          "VmSwap": 0
+        },
+        "free_disk": 19200774144,
+        "files": {}
+      },
+      {
+        "name": "prove",
+        "wall_ns": 10536133,
+        "cpu_ns": 10536344,
+        "before": {
+          "maxrss_raw": 19712,
+          "minor_faults": 5404,
+          "major_faults": 0,
+          "rchar": 24096332,
+          "wchar": 8446518,
+          "syscr": 6287,
+          "syscw": 2256,
+          "read_bytes": 0,
+          "write_bytes": 1769472,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38236160,
+          "VmHWM": 20185088,
+          "VmRSS": 20025344,
+          "RssAnon": 13496320,
+          "RssFile": 6529024,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19712,
+          "minor_faults": 5490,
+          "major_faults": 0,
+          "rchar": 25818865,
+          "wchar": 8446518,
+          "syscr": 7270,
+          "syscw": 2256,
+          "read_bytes": 0,
+          "write_bytes": 1769472,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38236160,
+          "VmHWM": 20185088,
+          "VmRSS": 20025344,
+          "RssAnon": 13496320,
+          "RssFile": 6529024,
+          "VmSwap": 0
+        },
+        "free_disk": 19200778240,
+        "files": {
+          "memory.db": 966656
+        }
+      },
+      {
+        "name": "backup",
+        "wall_ns": 25562498,
+        "cpu_ns": 23269772,
+        "before": {
+          "maxrss_raw": 19712,
+          "minor_faults": 5490,
+          "major_faults": 0,
+          "rchar": 25820126,
+          "wchar": 8451704,
+          "syscr": 7274,
+          "syscw": 2258,
+          "read_bytes": 0,
+          "write_bytes": 1777664,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38236160,
+          "VmHWM": 20185088,
+          "VmRSS": 20025344,
+          "RssAnon": 13496320,
+          "RssFile": 6529024,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19712,
+          "minor_faults": 5590,
+          "major_faults": 0,
+          "rchar": 28926399,
+          "wchar": 8648118,
+          "syscr": 7710,
+          "syscw": 2273,
+          "read_bytes": 0,
+          "write_bytes": 1974272,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38236160,
+          "VmHWM": 20185088,
+          "VmRSS": 20082688,
+          "RssAnon": 13496320,
+          "RssFile": 6586368,
+          "VmSwap": 0
+        },
+        "free_disk": 19200573440,
+        "files": {
+          "memory.db": 966656
+        }
+      },
+      {
+        "name": "restore-test",
+        "wall_ns": 17444499,
+        "cpu_ns": 14888013,
+        "before": {
+          "maxrss_raw": 19712,
+          "minor_faults": 5590,
+          "major_faults": 0,
+          "rchar": 28927660,
+          "wchar": 8654413,
+          "syscr": 7714,
+          "syscw": 2275,
+          "read_bytes": 0,
+          "write_bytes": 1982464,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38236160,
+          "VmHWM": 20185088,
+          "VmRSS": 20082688,
+          "RssAnon": 13496320,
+          "RssFile": 6586368,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19836,
+          "minor_faults": 5683,
+          "major_faults": 0,
+          "rchar": 30310541,
+          "wchar": 9621069,
+          "syscr": 8041,
+          "syscw": 2290,
+          "read_bytes": 0,
+          "write_bytes": 2949120,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38240256,
+          "VmHWM": 20312064,
+          "VmRSS": 20107264,
+          "RssAnon": 13496320,
+          "RssFile": 6610944,
+          "VmSwap": 0
+        },
+        "free_disk": 19199606784,
+        "files": {
+          "memory.db": 966656,
+          "backup.zip": 196332
+        }
+      },
+      {
+        "name": "verify-restored",
+        "wall_ns": 9300550,
+        "cpu_ns": 9301113,
+        "before": {
+          "maxrss_raw": 19836,
+          "minor_faults": 5683,
+          "major_faults": 0,
+          "rchar": 30311802,
+          "wchar": 9628511,
+          "syscr": 8045,
+          "syscw": 2292,
+          "read_bytes": 0,
+          "write_bytes": 2957312,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38240256,
+          "VmHWM": 20312064,
+          "VmRSS": 20107264,
+          "RssAnon": 13496320,
+          "RssFile": 6610944,
+          "VmSwap": 0
+        },
+        "after": {
+          "maxrss_raw": 19836,
+          "minor_faults": 5769,
+          "major_faults": 0,
+          "rchar": 32034335,
+          "wchar": 9628511,
+          "syscr": 9028,
+          "syscw": 2292,
+          "read_bytes": 0,
+          "write_bytes": 2957312,
+          "cancelled_write_bytes": 0,
+          "VmPeak": 38240256,
+          "VmHWM": 20312064,
+          "VmRSS": 20107264,
+          "RssAnon": 13496320,
+          "RssFile": 6610944,
+          "VmSwap": 0
+        },
+        "free_disk": 19199606784,
+        "files": {
+          "memory.db": 966656,
+          "backup.zip": 196332
+        }
+      }
+    ],
+    "current": "verify-restored",
+    "learn_metrics": {
+      "open_ns": 236196,
+      "peak_durable_bytes": 1146384,
+      "peak_allocated_bytes": 1150976,
+      "sql_calls": 2149,
+      "fact_inputs": 794,
+      "commit_ns": 3996,
+      "commits": 1,
+      "topology_invalidations": 1,
+      "graph_ns": 23025245,
+      "precommit_validate_ns": 5868380,
+      "outer_commit_ns": 4265395,
+      "outer_commits": 1
+    },
+    "evidence": {
+      "node": "asyncio.base_events",
+      "source": "cpython:53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+      "fact": "import:collections",
+      "revision": 0,
+      "sign": 1,
+      "path": [
+        "asyncio",
+        "asyncio.base_events"
+      ]
+    },
+    "database_sha256": "44190a9d8bc3515a7fa371d765aa729962b42a6d1a12c695eb2d01a74012205a"
+  }
+}
