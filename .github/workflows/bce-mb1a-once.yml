@@ -1,0 +1,110 @@
+name: BCE MB1A Windows recovery regression
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb1a-once.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.event.before == '194518a0d71e7c1380f567a6dbb5ab814bf93c61' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Build and verify extracted distribution
+        shell: pwsh
+        run: |
+          if ((git diff --name-only HEAD^ HEAD) -ne '.github/workflows/bce-mb1a-once.yml') { throw "unexpected delta" }
+          python -m pip install --retries 0 pyinstaller==6.16.0
+          if ($LASTEXITCODE) { throw "install" }
+          cd research/bce-executable-memory/BCE-FCR015
+          python legion.py --build
+          if ($LASTEXITCODE) { throw "source pack" }
+          @'
+          import sys,os,ctypes,sqlite3,zipfile,json,hashlib,collections,contextlib,time,tempfile,platform,shutil
+          import string,typing,copy,decimal,statistics,fractions,operator,functools,dataclasses,heapq,subprocess,threading,io,enum,uuid,logging,base64,datetime,inspect,ast,tokenize,sysconfig
+          import argparse,array,bisect,itertools,struct,zlib,random,tracemalloc,errno,math,re,types,msvcrt
+          from pathlib import Path
+          root=Path(sys.executable).parent
+          sys.path.insert(0,str(root))
+          import legion
+          sys.exit(legion.run())
+          '@ | Set-Content start.py -Encoding utf8
+          python -m PyInstaller --clean --onedir --name BCE --noupx --collect-all encodings start.py
+          if ($LASTEXITCODE) { throw "freeze" }
+          @'
+          import sys,os,subprocess,json,zipfile,hashlib,shutil,tempfile
+          from pathlib import Path
+          def sha(f): return hashlib.sha256(f.read_bytes()).hexdigest()
+          dist=Path('dist/BCE')
+          with zipfile.ZipFile('BCE-FCR015-Legion.zip') as z:z.extractall(dist)
+          # Replace source launcher and regenerate checksums for standalone layout.
+          (dist/'START.cmd').write_text('@echo off\n"%~dp0BCE.exe"\nset "RC=%errorlevel%"\npause\nexit /b %RC%\n')
+          manifest=dist/'manifest.json'
+          m=json.loads(manifest.read_text())
+          m['START.cmd']=sha(dist/'START.cmd')
+          manifest.write_text(json.dumps(m,sort_keys=True))
+          license_file=Path(sys.base_prefix)/'LICENSE.txt'
+          if license_file.exists():shutil.copyfile(license_file,dist/'PYTHON-LICENSE.txt')
+          out=Path(os.environ['GITHUB_WORKSPACE'])/'delivery'
+          out.mkdir()
+          pkg=Path(shutil.make_archive(str(out/'BCE-MB1A-Windows-x64'),'zip',dist))
+          (out/'SHA256.txt').write_text(sha(pkg)+'  '+pkg.name+'\n')
+          test=Path(tempfile.mkdtemp(prefix='BCE test '))
+          with zipfile.ZipFile(pkg) as z:
+              assert z.testzip() is None
+              z.extractall(test)
+          exe=test/'BCE.exe'
+          assert exe.read_bytes()[:2]==b'MZ'
+          home=test/'profile';home.mkdir()
+          data=home/'BCE-FCR015'
+          env=dict(os.environ,LOCALAPPDATA=str(home),PATH=os.environ['SystemRoot']+'\\System32')
+          cases=[]
+          def run(label,expected='PASS',cmd=False):
+              report=data/'REPORT_SHARE.json'
+              report.unlink(missing_ok=True)
+              r=subprocess.run([os.environ['ComSpec'],'/d','/c','START.cmd'] if cmd else [str(exe)],cwd=test,env=env,input=b'X\r\n',capture_output=True,timeout=60)
+              print(label,r.returncode,r.stdout[-500:],r.stderr[-1600:],flush=True)
+              assert (r.returncode==0)==(expected=='PASS')
+              obj=json.loads(report.read_text())
+              assert obj['system']=='Windows' and obj['status']==expected
+              if expected=='FAIL':
+                  assert r.returncode==1 and obj['recovery_required'] is True
+                  assert b'Traceback' not in r.stderr
+              cases.append([label,expected,r.returncode])
+              if label=='initial':
+                  assert obj['learn_metrics']['outer_commits']==1 and obj['phases'][-1]['after']['peakWorkingSet']>0
+                  shutil.copyfile(report,out/'REPORT_SHARE.json')
+          run('initial',cmd=True)
+          db=data/'memory.db';backup=data/'backup.zip';h=sha(db)
+          run('reopen');assert sha(db)==h
+          db.unlink();run('missing');assert sha(db)==h
+          db.write_bytes(b'broken');run('corrupt');assert sha(db)==h
+          assert next(data.glob('quarantine-*/memory.db')).read_bytes()==b'broken'
+          backup.write_bytes(b'bad');run('bad backup','FAIL');assert sha(db)==h
+          db.write_bytes(b'broken');run('both broken','FAIL');assert db.read_bytes()==b'broken'
+          (test/'BCE-FCR014/corpus.jsonl').write_bytes(b'bad')
+          r=subprocess.run([str(exe)],cwd=test,env=env,capture_output=True,timeout=60)
+          assert r.returncode and b'checksum' in r.stderr
+          cases.append(['tamper','refused',r.returncode])
+          receipt=dict(cases=cases,exe=sha(exe),zip=sha(pkg),size=pkg.stat().st_size,commit=os.environ['GITHUB_SHA'])
+          print(json.dumps(receipt))
+          (out/'receipt.json').write_text(json.dumps(receipt))
+          '@ | Set-Content verify.py -Encoding utf8
+          python verify.py
+          if ($LASTEXITCODE) { throw "verification" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BCE-MB1A-qualified
+          path: delivery/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
