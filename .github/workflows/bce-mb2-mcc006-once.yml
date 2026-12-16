@@ -1,0 +1,33 @@
+name: MB2 MCC006 evidence inspection
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-mcc006-once.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.event.before == '53404d57ddcac4bcfb8c9090e4e5736bb7b586a1' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect archived evidence without execution
+        run: |
+          python - <<'PY'
+          import pathlib,zipfile,io,hashlib,json
+          root=pathlib.Path('research/bce-executable-memory/converter-evidence/archives')
+          parts=sorted(root.glob('BCE-UCA-MCC-006-real-neural-evidence.zip.part*'))
+          assert len(parts)==5
+          data=b''.join(p.read_bytes() for p in parts)
+          print('archive SHA256',hashlib.sha256(data).hexdigest())
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              assert sum(i.file_size for i in z.infolist())<=64*1024*1024
+              assert z.testzip() is None
+              for i in z.infolist():
+                  print(json.dumps(dict(path=i.filename,bytes=i.file_size)))
+                  if i.file_size<=65536 and i.filename.lower().endswith(('.md','.json','.txt')) and any(k in i.filename.lower() for k in ('readme','manifest','receipt','summary','provenance')):
+                      print(z.read(i).decode('utf-8',errors='replace')[:12000])
+          PY
