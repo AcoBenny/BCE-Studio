@@ -1,0 +1,88 @@
+"""BCE Studio Alpha source UI. Offline, structured cognitive queries."""
+import os, sys, json, threading, queue, tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+from pathlib import Path
+from types import SimpleNamespace
+ROOT=Path(__file__).resolve().parent
+BASE=ROOT.parent if ROOT.name=='BCE-FCR015' else ROOT
+sys.path.insert(0,str(BASE/'BCE-FCR014'))
+import pilot
+p=pilot.p
+p.identity=pilot.recover_identity
+p.mutation=pilot.atomic_mutation
+p.open_core=lambda path,mode,budget: pilot.OPEN_CORE(path,mode,budget) if path.name.endswith('.fcr013-stage') else pilot.open_existing(path,mode,budget)
+if os.name=='nt':
+    def flush(path):
+        with open(path,'r+b') as f: os.fsync(f.fileno())
+    p.fsync=flush
+HOME=Path(os.environ.get('LOCALAPPDATA') or Path.home())/'BCE-Studio'
+def operate(op,**kw):
+    HOME.mkdir(parents=True,exist_ok=True)
+    return p.run(SimpleNamespace(db=str(HOME/'memory.db'),mode='unified',budget=8192,op=op,**kw))
+def main():
+    root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
+    root.configure(bg='#05070c')
+    style=ttk.Style(root);style.theme_use('clam')
+    style.configure('.',background='#101c30',foreground='#e4efff',fieldbackground='#0a1220',font=('Segoe UI',11))
+    style.configure('TButton',padding=8);style.map('TButton',background=[('active','#244b83')])
+    shell=ttk.Frame(root,padding=16);shell.pack(fill='both',expand=True)
+    ttk.Label(shell,text='BCE STUDIO  /  LOCAL COGNITION',font=('Segoe UI',18,'bold')).pack(anchor='w')
+    status=tk.StringVar(value='Offline • Structured knowledge • Ready')
+    ttk.Label(shell,textvariable=status).pack(anchor='w',pady=(4,12))
+    tabs=ttk.Notebook(shell);tabs.pack(fill='both',expand=True)
+    brain=ttk.Frame(tabs,padding=12);memory=ttk.Frame(tabs,padding=12)
+    tabs.add(brain,text='Main Brain');tabs.add(memory,text='Second Brain')
+    seed=tk.StringVar();fact=tk.StringVar();node=tk.StringVar()
+    for label,var in [('Seed node(s), comma separated',seed),('Fact / predicate',fact)]:
+        ttk.Label(brain,text=label).pack(anchor='w');ttk.Entry(brain,textvariable=var).pack(fill='x',pady=(0,8))
+    actions=ttk.Frame(brain);actions.pack(fill='x')
+    output=tk.Text(shell,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
+    output.pack(fill='both',expand=True,pady=(10,0))
+    buttons=[];results=queue.Queue();busy=False
+    def show(value):
+        output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
+    def poll():
+        nonlocal busy
+        try: ok,value=results.get_nowait()
+        except queue.Empty: root.after(60,poll);return
+        busy=False
+        for b in buttons:b.configure(state='normal')
+        status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
+        show(value)
+    def submit(op,**kw):
+        nonlocal busy
+        if busy:return
+        busy=True;status.set('Working • '+op)
+        for b in buttons:b.configure(state='disabled')
+        def worker():
+            try:results.put((True,operate(op,**kw)))
+            except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e)}))
+        threading.Thread(target=worker,daemon=False).start();root.after(60,poll)
+    def button(parent,label,fn):
+        b=ttk.Button(parent,text=label,command=fn);b.pack(side='left',padx=(0,6),pady=4);buttons.append(b)
+    def scope(op):
+        seeds=[x.strip() for x in seed.get().split(',') if x.strip()]
+        if not seeds or not fact.get().strip():messagebox.showerror('Required','Enter seed and fact');return
+        args=dict(seed=seeds,fact=fact.get().strip())
+        if op=='ask':args.update(word=None,limit=p.MAX_NODES)
+        submit(op,**args)
+    button(actions,'Ask / Evidence',lambda:scope('ask'))
+    button(actions,'Consolidate learning',lambda:scope('consolidate'))
+    button(actions,'Hypotheses',lambda:scope('hypotheses'))
+    ttk.Label(memory,text='Persistent structured knowledge • '+str(HOME)).pack(anchor='w')
+    row=ttk.Frame(memory);row.pack(fill='x')
+    def choose(op):
+        if op=='export':path=filedialog.asksaveasfilename(defaultextension='.zip',filetypes=[('Snapshot','*.zip')])
+        else:path=filedialog.askopenfilename(filetypes=[('Knowledge JSON','*.json')] if op=='import' else [('Snapshot','*.zip')])
+        if not path:return
+        if op=='restore' and not messagebox.askyesno('Restore','Restore selected snapshot? Existing database replacement is subject to engine safeguards.'):return
+        submit(op,**({'packet':path} if op=='import' else {'archive':path}))
+    for label,op in [('Import JSON','import'),('Export backup','export'),('Restore backup','restore')]:button(row,label,lambda op=op:choose(op))
+    button(row,'Memory stats',lambda:submit('stats'))
+    ttk.Label(memory,text='Node history').pack(anchor='w');ttk.Entry(memory,textvariable=node).pack(fill='x')
+    hist=ttk.Frame(memory);hist.pack(fill='x');button(hist,'Show history',lambda:submit('history',node=node.get().strip()))
+    def close():
+        if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
+        root.destroy()
+    root.protocol('WM_DELETE_WINDOW',close);root.mainloop()
+if __name__=='__main__':main()
