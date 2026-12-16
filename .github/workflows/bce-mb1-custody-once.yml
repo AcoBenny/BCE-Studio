@@ -1,0 +1,33 @@
+name: MB1 durable custody recovery
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb1-custody-once.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  custody:
+    if: github.event.before == '65b5beda05f3d57d47098973c0afd4fb0b97e605' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover existing qualified bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/AcoBenny/BCE-Studio/actions/artifacts/17011343784/zip > /tmp/mb1.zip
+          echo '666f70f0bbc88ef6ced486d61a4468aa8fc9b16e273bb0c21d252a45d39a9d14  /tmp/mb1.zip' | sha256sum -c
+          mkdir -p distributions/MB1-Final
+          unzip -o /tmp/mb1.zip -d distributions/MB1-Final
+          cd distributions/MB1-Final
+          echo '5d54dda3d911fb88a2a6d856a524dc8e5a43206871c29b237106ae1ad4b4e8ad  BCE-MB1-Final-Windows-x64.zip' | sha256sum -c
+          unzip -tq BCE-MB1-Final-Windows-x64.zip
+          cd ../..
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add distributions/MB1-Final
+          git commit -m 'Preserve qualified MB1 Alpha bytes [skip ci]'
+          git push origin HEAD:development/bce-llm-converter
