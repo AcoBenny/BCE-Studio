@@ -1,0 +1,93 @@
+{
+  "checks": 966,
+  "rows": [
+    {
+      "cap": 281,
+      "format": "fixed5",
+      "stateBytes": 1461,
+      "resumeBytes": 2513,
+      "discarded": 0,
+      "encodeRecords": 281,
+      "decodeRecords": 281,
+      "exactOriginal": true
+    },
+    {
+      "cap": 281,
+      "format": "packed32",
+      "stateBytes": 1180,
+      "resumeBytes": 2232,
+      "discarded": 0,
+      "encodeRecords": 281,
+      "decodeRecords": 281,
+      "exactOriginal": true
+    },
+    {
+      "cap": 128,
+      "format": "fixed5",
+      "stateBytes": 696,
+      "resumeBytes": 1748,
+      "discarded": 153,
+      "encodeRecords": 128,
+      "decodeRecords": 128,
+      "exactOriginal": false
+    },
+    {
+      "cap": 128,
+      "format": "packed32",
+      "stateBytes": 568,
+      "resumeBytes": 1620,
+      "discarded": 153,
+      "encodeRecords": 128,
+      "decodeRecords": 128,
+      "exactOriginal": false
+    },
+    {
+      "cap": 64,
+      "format": "fixed5",
+      "stateBytes": 376,
+      "resumeBytes": 1428,
+      "discarded": 217,
+      "encodeRecords": 64,
+      "decodeRecords": 64,
+      "exactOriginal": false
+    },
+    {
+      "cap": 64,
+      "format": "packed32",
+      "stateBytes": 312,
+      "resumeBytes": 1364,
+      "discarded": 217,
+      "encodeRecords": 64,
+      "decodeRecords": 64,
+      "exactOriginal": false
+    },
+    {
+      "cap": 0,
+      "format": "fixed5",
+      "stateBytes": 56,
+      "resumeBytes": 1108,
+      "discarded": 281,
+      "encodeRecords": 0,
+      "decodeRecords": 0,
+      "exactOriginal": false
+    },
+    {
+      "cap": 0,
+      "format": "packed32",
+      "stateBytes": 56,
+      "resumeBytes": 1108,
+      "discarded": 281,
+      "encodeRecords": 0,
+      "decodeRecords": 0,
+      "exactOriginal": false
+    }
+  ],
+  "original": {
+    "pending": 281,
+    "programs": 1052,
+    "state": 4591,
+    "resume": 5643,
+    "rankResume": 1187
+  },
+  "limitations": "Actual disclosed FCR006 final recursive state, no new learning replay. Cap retains most recent first-observation entries; discarded candidates may change future promotions, so only uncapped encoding has exact original state parity. Library already at cap 16; pending is inert for original frozen trainer at n=128 (trainer rejects n>=128); dropping pending is not general continuation parity. No physical RAM, timing, new learning or dense program stream comparison. Header includes format, library length, n and count, no integrity hash."
+}
