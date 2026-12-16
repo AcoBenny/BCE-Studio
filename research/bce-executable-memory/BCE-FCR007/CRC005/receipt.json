@@ -1,0 +1,3137 @@
+{
+  "checks": 210,
+  "cases": 75,
+  "rows": [
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 0,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 0,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 14,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 14,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 0,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 163,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 16,
+        "edges": 17,
+        "routeChecks": 31,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 1,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 1,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 20,
+        "peak": 3,
+        "fallback": 1,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 1,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 179,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 2,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 2,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 23,
+        "peak": 4,
+        "fallback": 3,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 2,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 195,
+        "peak": 4,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 3,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 3,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 22,
+        "peak": 4,
+        "fallback": 6,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 3,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 197,
+        "peak": 4,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 9,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 9,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 22,
+        "peak": 4,
+        "fallback": 8,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0
+      ],
+      "cat": 9,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 230,
+        "peak": 4,
+        "fallback": 64,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 0,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 0,
+      "budget": 8,
+      "flat": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 21,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 21,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 0,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 182,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:+"
+        ],
+        "visits": 16,
+        "edges": 17,
+        "routeChecks": 47,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 1,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 1,
+      "budget": 8,
+      "flat": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 28,
+        "peak": 4,
+        "fallback": 1,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 1,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 201,
+        "peak": 4,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 2,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 2,
+      "budget": 8,
+      "flat": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 27,
+        "peak": 4,
+        "fallback": 4,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 2,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 203,
+        "peak": 4,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 3,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 3,
+      "budget": 8,
+      "flat": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 8,
+        "routeChecks": 16,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 8,
+        "routeChecks": 16,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 3,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 165,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 16,
+        "edges": 15,
+        "routeChecks": 33,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 9,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 9,
+      "budget": 8,
+      "flat": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 11,
+        "routeChecks": 27,
+        "peak": 4,
+        "fallback": 8,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        0,
+        48
+      ],
+      "cat": 9,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 0,
+        "peak": 4,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:+",
+          "a:-",
+          "b:+"
+        ],
+        "visits": 64,
+        "edges": 66,
+        "routeChecks": 240,
+        "peak": 4,
+        "fallback": 64,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 2,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 0,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 0,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 20,
+        "peak": 3,
+        "fallback": 8,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 0,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 133,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 1,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 1,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 14,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 8,
+        "edges": 9,
+        "routeChecks": 14,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 1,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 91,
+        "peak": 2,
+        "fallback": 32,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 16,
+        "edges": 17,
+        "routeChecks": 31,
+        "peak": 2,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 2,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 2,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 20,
+        "peak": 3,
+        "fallback": 1,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 2,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 107,
+        "peak": 3,
+        "fallback": 32,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 3,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 3,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-"
+        ],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 20,
+        "peak": 3,
+        "fallback": 3,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 3,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 109,
+        "peak": 3,
+        "fallback": 32,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 9,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 9,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 8,
+        "edges": 10,
+        "routeChecks": 20,
+        "peak": 3,
+        "fallback": 8,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        16
+      ],
+      "cat": 9,
+      "budget": 64,
+      "flat": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 0,
+        "peak": 3,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [
+          "a:-",
+          "b:+"
+        ],
+        "visits": 48,
+        "edges": 49,
+        "routeChecks": 133,
+        "peak": 3,
+        "fallback": 48,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 0,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 0,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 0,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 1,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 1,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 1,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 2,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 2,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 2,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 3,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 3,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 3,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 9,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 9,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [
+        63
+      ],
+      "cat": 9,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 1,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 1,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 1,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 1,
+        "peak": 1,
+        "fallback": 0,
+        "complete": false,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 0,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 0,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 0,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 1,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 1,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 1,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 2,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 2,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 2,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 3,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 3,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 3,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 9,
+      "budget": 0,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 9,
+      "budget": 8,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    },
+    {
+      "seeds": [],
+      "cat": 9,
+      "budget": 64,
+      "flat": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 0
+      },
+      "hier": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      },
+      "unsafe": {
+        "e": [],
+        "visits": 0,
+        "edges": 0,
+        "routeChecks": 0,
+        "peak": 0,
+        "fallback": 0,
+        "complete": true,
+        "visitedBytes": 8,
+        "categoryPayload": 64
+      }
+    }
+  ],
+  "limitations": "Category priority only, not a hierarchical graph index or AHCL integration. Category uint8 payload modeled, actual JS object heap not measured. Shared visited bitmap concept reused, no multi-carrier execution. Full evidence requires fallback; no early-stop accuracy claim."
+}
