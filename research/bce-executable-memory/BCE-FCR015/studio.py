@@ -1,9 +1,15 @@
 """BCE Studio Alpha source UI. Offline, structured cognitive queries."""
-import os, sys, json, threading, queue, tkinter as tk
+import os, sys, json, threading, queue, hashlib, tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
 from types import SimpleNamespace
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
+if getattr(sys,'frozen',False):
+    manifest=json.loads((ROOT/'studio-manifest.json').read_text())
+    for name,digest in manifest.items():
+        target=(ROOT/name).resolve()
+        if not target.is_relative_to(ROOT) or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+            raise RuntimeError('Distribution checksum mismatch: '+name)
 BASE=ROOT.parent if ROOT.name=='BCE-FCR015' else ROOT
 sys.path.insert(0,str(BASE/'BCE-FCR014'))
 import pilot
@@ -19,6 +25,24 @@ HOME=Path(os.environ.get('LOCALAPPDATA') or Path.home())/'BCE-Studio'
 def operate(op,**kw):
     HOME.mkdir(parents=True,exist_ok=True)
     return p.run(SimpleNamespace(db=str(HOME/'memory.db'),mode='unified',budget=8192,op=op,**kw))
+def smoke():
+    import tempfile
+    global HOME
+    with tempfile.TemporaryDirectory() as tmp:
+        HOME=Path(tmp)/'profile'; packet=Path(tmp)/'packet.json'; backup=Path(tmp)/'backup.zip'
+        packet.write_text(json.dumps(dict(nodes=['alpha','beta'],edges=[['alpha','beta']],facts=[dict(node='beta',source='fixture',fact='known',revision=0,sign=1)])))
+        operate('import',packet=str(packet))
+        args=dict(seed=['alpha'],fact='known',word=None,limit=p.MAX_NODES)
+        assert operate('ask',**args)['status']=='supported'
+        assert operate('ask',**dict(args,fact='absent'))['status']=='unknown'
+        operate('consolidate',seed=['alpha'],fact='known')
+        operate('export',archive=str(backup))
+        (HOME/'memory.db').unlink()
+        operate('restore',archive=str(backup))
+        assert operate('ask',**args)['status']=='supported'
+        root=tk.Tk();root.update();root.destroy()
+    return 0
+
 def main():
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
     root.configure(bg='#05070c')
@@ -85,4 +109,6 @@ def main():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
         root.destroy()
     root.protocol('WM_DELETE_WINDOW',close);root.mainloop()
-if __name__=='__main__':main()
+if __name__=='__main__':
+    if sys.argv[1:]==['--smoke']:sys.exit(smoke())
+    main()
