@@ -1,0 +1,189 @@
+{
+  "checks": 648,
+  "rows": [
+    {
+      "layout": "clustered",
+      "budget": 0,
+      "cost": {
+        "flat": 3072,
+        "macro": 2604,
+        "index": 1076,
+        "adaptive": 3072
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 560,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "clustered",
+      "budget": 256,
+      "cost": {
+        "flat": 3072,
+        "macro": 2604,
+        "index": 1076,
+        "adaptive": 2696
+      },
+      "selector": 120,
+      "regret": 854,
+      "chosen": {
+        "0": 20,
+        "1": 4
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 560,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "clustered",
+      "budget": 1024,
+      "cost": {
+        "flat": 3072,
+        "macro": 2604,
+        "index": 1076,
+        "adaptive": 1034
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 6,
+        "2": 18
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 560,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "scattered",
+      "budget": 0,
+      "cost": {
+        "flat": 3072,
+        "macro": 5570,
+        "index": 1814,
+        "adaptive": 3072
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 528,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "scattered",
+      "budget": 256,
+      "cost": {
+        "flat": 3072,
+        "macro": 5570,
+        "index": 1814,
+        "adaptive": 3072
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 528,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "scattered",
+      "budget": 1024,
+      "cost": {
+        "flat": 3072,
+        "macro": 5570,
+        "index": 1814,
+        "adaptive": 1808
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 6,
+        "2": 18
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 528,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "rare",
+      "budget": 0,
+      "cost": {
+        "flat": 3072,
+        "macro": 1226,
+        "index": 184,
+        "adaptive": 3072
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "0": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 68,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "rare",
+      "budget": 256,
+      "cost": {
+        "flat": 3072,
+        "macro": 1226,
+        "index": 184,
+        "adaptive": 184
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "2": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 68,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    },
+    {
+      "layout": "rare",
+      "budget": 1024,
+      "cost": {
+        "flat": 3072,
+        "macro": 1226,
+        "index": 184,
+        "adaptive": 184
+      },
+      "selector": 120,
+      "regret": 0,
+      "chosen": {
+        "2": 24
+      },
+      "buildAllControls": 639,
+      "updateAllControls": 88,
+      "finalIndexPayload": 68,
+      "treePayload": 256,
+      "selectorCountsBytes": 12
+    }
+  ],
+  "limitations": "Fixed reachable universe, no graph traversal or topology changes. Selector uses maintained posting counts, not query answers, and chooses before executing controls. All indexes built and maintained for experimental comparison; budget is admission model, not enforced physical allocation. Selector counts 5 comparisons/inspections per query, excludes arithmetic and index size summation. Query probes not equal CPU costs; sorting/output, JS heap and latency excluded. Differential updates maintain both indexes, not a separately routed query arm. No claim of full CRC integration or learning memory savings."
+}
