@@ -1,0 +1,151 @@
+{
+  "checks": 26,
+  "cases": 12,
+  "rows": [
+    {
+      "layout": "clustered",
+      "query": 1,
+      "bfsVisits": 256,
+      "summaryProbes": 39,
+      "leafReads": 16,
+      "postingReads": 16,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "clustered",
+      "query": 2,
+      "bfsVisits": 256,
+      "summaryProbes": 39,
+      "leafReads": 16,
+      "postingReads": 16,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "clustered",
+      "query": 3,
+      "bfsVisits": 256,
+      "summaryProbes": 75,
+      "leafReads": 32,
+      "postingReads": 32,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "clustered",
+      "query": 4,
+      "bfsVisits": 256,
+      "summaryProbes": 451,
+      "leafReads": 224,
+      "postingReads": 224,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "clustered",
+      "query": 7,
+      "bfsVisits": 256,
+      "summaryProbes": 511,
+      "leafReads": 256,
+      "postingReads": 256,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "clustered",
+      "query": 8,
+      "bfsVisits": 256,
+      "summaryProbes": 1,
+      "leafReads": 0,
+      "postingReads": 0,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 1,
+      "bfsVisits": 256,
+      "summaryProbes": 427,
+      "leafReads": 86,
+      "postingReads": 86,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 2,
+      "bfsVisits": 256,
+      "summaryProbes": 425,
+      "leafReads": 85,
+      "postingReads": 85,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 3,
+      "bfsVisits": 256,
+      "summaryProbes": 511,
+      "leafReads": 171,
+      "postingReads": 171,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 4,
+      "bfsVisits": 256,
+      "summaryProbes": 425,
+      "leafReads": 85,
+      "postingReads": 85,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 7,
+      "bfsVisits": 256,
+      "summaryProbes": 511,
+      "leafReads": 256,
+      "postingReads": 256,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    },
+    {
+      "layout": "scattered",
+      "query": 8,
+      "bfsVisits": 256,
+      "summaryProbes": 1,
+      "leafReads": 0,
+      "postingReads": 0,
+      "treeBytes": 512,
+      "postingPayload": 1024,
+      "buildTreeWrites": 511,
+      "postingBuildPredicateChecks": 768
+    }
+  ],
+  "limitations": "All cells reachable from seed 0 by construction; direct index lookup not valid for arbitrary graph reachability. Exact fixed-revision bit masks, signed evidence represented as distinct bits; no stale index test, no heap/RSS or latency. Tree payload actual typed array, postings modeled uint32 IDs excluding metadata. No general cognitive inference."
+}
