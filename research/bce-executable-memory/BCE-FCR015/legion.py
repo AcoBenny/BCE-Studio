@@ -140,9 +140,12 @@ def run():
                 require(p.hashfile(path)==p.hashfile(target),'backup divergence')
             out.update(status='PASS',database_sha256=p.hashfile(path))
         except Exception as e:
-            out.update(status='FAIL',error=type(e).__name__);raise
+            out.update(status='FAIL',error=type(e).__name__, recovery_required=True)
+            print('FAIL - pilot data retained; inspect REPORT_SHARE.json before recovery.',file=sys.stderr,flush=True)
+            return 1
         finally:write(report,out)
         print('PASS - offline pilot')
+        return 0
 if __name__=='__main__':
     if sys.argv[1:]==['--build']:build()
-    else:run()
+    else:sys.exit(run())
