@@ -1,0 +1,77 @@
+name: MB2 real neural tensor pilot
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-neural-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  pilot:
+    if: github.event.before == 'b9d048175eb79c863f9a80f179ecefea9a471e32' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bounded real weight experiment
+        run: |
+          mkdir -p research/mb2-neural
+          python - <<'PY'
+          import urllib.request,json,hashlib,pathlib,struct,math,random,time,resource
+          model='HuggingFaceTB/SmolLM2-135M-Instruct'
+          rev='ac94f3519c88ee53e6549ef63ecdfd62a80434d9'
+          meta=json.load(urllib.request.urlopen('https://huggingface.co/api/models/'+model+'/revision/'+rev,timeout=30))
+          assert meta.get('cardData',{}).get('license')=='apache-2.0', 'license admission'
+          p=pathlib.Path('/tmp/model.safetensors')
+          h=hashlib.sha256()
+          with urllib.request.urlopen('https://huggingface.co/'+model+'/resolve/'+rev+'/model.safetensors',timeout=60) as r,p.open('wb') as f:
+              n=0
+              while b:=r.read(1048576):
+                  n+=len(b);assert n<=269060552
+                  h.update(b);f.write(b)
+          assert n==269060552 and h.hexdigest()=='5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c'
+          with p.open('rb') as f:
+              nhead=struct.unpack('<Q',f.read(8))[0];assert nhead<1048576
+              header=json.loads(f.read(nhead))
+              name=next(k for k,v in header.items() if k.endswith('q_proj.weight') and v['dtype'] in ('BF16','F16','F32'))
+              v=header[name];rows,cols=v['shape'];assert rows>=32 and cols>=64
+              size=4 if v['dtype']=='F32' else 2
+              w=[]
+              for i in range(32):
+                  f.seek(8+nhead+v['data_offsets'][0]+i*cols*size)
+                  raw=f.read(64*size)
+                  if v['dtype']=='BF16': row=[struct.unpack('<f',b'\0\0'+raw[j:j+2])[0] for j in range(0,len(raw),2)]
+                  else: row=list(struct.unpack('<'+('f' if size==4 else 'e')*64,raw))
+                  assert all(math.isfinite(x) for x in row);w.append(row)
+          rng=random.Random(9206)
+          inputs=[[rng.gauss(0,1) for _ in range(64)] for _ in range(128)]
+          def dot(a,b):return sum(x*y for x,y in zip(a,b))
+          ref=[[dot(row,x) for row in w] for x in inputs]
+          arms={}
+          for k in (8,16,32):
+              for mode in ('prefix','magnitude','macro_carrier'):
+                  start=time.perf_counter()
+                  if mode=='prefix': idx=[list(range(k)) for row in w]
+                  elif mode=='magnitude':idx=[sorted(range(64),key=lambda j:-abs(row[j]))[:k] for row in w]
+                  else:
+                      macro=sorted(range(64),key=lambda j:-sum(abs(row[j]) for row in w))[:k//2]
+                      idx=[macro+sorted(set(range(64))-set(macro),key=lambda j:-abs(row[j]))[:k-k//2] for row in w]
+                  cells=[[(j,row[j]) for j in ids] for row,ids in zip(w,idx)]
+                  build=time.perf_counter()-start
+                  start=time.perf_counter()
+                  pred=[[sum(a*x[j] for j,a in cell) for cell in cells] for x in inputs]
+                  elapsed=time.perf_counter()-start
+                  err=sum((a-b)**2 for aa,bb in zip(ref,pred) for a,b in zip(aa,bb))
+                  den=sum(a*a for aa in ref for a in aa)
+                  arms[f'{mode}:{k}']=dict(relative_rmse=math.sqrt(err/den),argmax_agreement=sum(max(range(32),key=lambda j:a[j])==max(range(32),key=lambda j:b[j]) for a,b in zip(ref,pred))/len(ref),payload_bytes=32*k*5,build_seconds=build,query_seconds=elapsed)
+          result=dict(model=model,revision=rev,sha256=h.hexdigest(),tensor=name,shape=v['shape'],slice=[32,64],dtype=v['dtype'],inputs=128,baseline_payload_bytes=32*64*4,arms=arms,process_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,scope='real pretrained linear submatrix; synthetic inputs; not semantic conversion or full model inference',admitted_cells=0)
+          pathlib.Path('research/mb2-neural/pilot-receipt.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - name: Preserve evidence
+        if: success()
+        run: |
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/mb2-neural/pilot-receipt.json
+          git commit -m 'MB2 real neural submatrix pilot evidence [skip ci]'
+          git push origin HEAD:development/bce-llm-converter
