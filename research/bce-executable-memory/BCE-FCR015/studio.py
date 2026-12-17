@@ -1,6 +1,5 @@
 """BCE Studio Alpha source UI. Offline, structured cognitive queries."""
-import os, sys, json, threading, queue, hashlib, tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+import os, sys, json, threading, queue, hashlib
 from pathlib import Path
 from types import SimpleNamespace
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
@@ -30,6 +29,23 @@ def compile_fixture(path,expected):
     return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
 
 def operate(op,**kw):
+    if op=='goal':
+        import carrier_spark
+        packet=carrier_spark.read_packet(kw['path'])
+        # Optional explicit bridge to the existing signed-evidence API. A single
+        # ask-many call holds the existing product lock for the whole snapshot.
+        memory=packet.pop('memory',[])
+        requests=carrier_spark.memory_requests(memory)
+        if requests:
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                path=Path(tmp)/'queries.json'
+                path.write_text(json.dumps(requests),encoding='utf-8')
+                evidence=operate('ask-many',packet=str(path))['results']
+            result=carrier_spark.solve_memory(packet,memory,evidence)
+        else:result=carrier_spark.solve(packet)
+        with Path(kw['target']).open('x',encoding='utf-8') as out:json.dump(result,out,indent=2)
+        return result
     if op=='compose':
         import cognitive_ops
         source=Path(kw['path'])
@@ -85,6 +101,8 @@ def neural_smoke(source,expected):
     return 0
 
 def main(test=False, backup=None, fixture=None):
+    import tkinter as tk
+    from tkinter import ttk, filedialog, messagebox
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
     root.configure(bg='#05070c')
     style=ttk.Style(root);style.theme_use('clam')
@@ -168,6 +186,16 @@ def main(test=False, backup=None, fixture=None):
         target=filedialog.asksaveasfilename(defaultextension='.json')
         if target:submit('compose',path=path,target=target)
     button(compiler_tab,'Compose finite operators',compose_choose)
+    goal_tab=ttk.Frame(tabs,padding=12);tabs.add(goal_tab,text='Cognitive goal')
+    ttk.Label(goal_tab,text='Carrier Ripple + SPARK · bounded typed evidence packet').pack(anchor='w')
+    def goal_choose():
+        path=filedialog.askopenfilename(filetypes=[('Cognitive goal JSON','*.json')])
+        if not path:return
+        target=filedialog.asksaveasfilename(defaultextension='.json')
+        if target:submit('goal',path=path,target=target)
+    # Separate tab keeps the existing compiler smoke callback ordering.
+    goal_button=ttk.Button(goal_tab,text='Execute goal and export evidence',command=goal_choose)
+    goal_button.pack(anchor='w',pady=8);buttons.append(goal_button)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
@@ -223,3 +251,4 @@ if __name__=='__main__':
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
     if len(sys.argv)==4 and sys.argv[1]=='--neural-smoke':sys.exit(neural_smoke(sys.argv[2],sys.argv[3]))
     main()
+
