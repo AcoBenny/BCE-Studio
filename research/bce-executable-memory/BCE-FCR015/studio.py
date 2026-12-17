@@ -66,6 +66,9 @@ def operate(op,**kw):
         if op=='brain-build':
             return brain_container.build(kw['source'],kw['target'],cancel=kw.get('cancel'))
         return brain_container.verify(kw['target'],expected=kw.get('expected'))
+    if op=='decoder-probe':
+        import llama_decoder
+        return llama_decoder.probe(kw['path'],kw['expected'],kw['text'])
     if op=='inspect-gguf':
         import gguf_inspector
         return gguf_inspector.inspect_model(kw['path'],full_hash=kw.get('full_hash',True))
@@ -407,6 +410,17 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     button(brain_actions,'Verify Brain',brain_verify_choose)
     ttk.Button(container_tab,text='Pause at checkpoint',command=pause_brain.set).pack(anchor='w')
     ttk.Label(container_tab,text='Resume by selecting the same source and destination. Original stays intact.').pack(anchor='w',pady=4)
+    decoder_tab=ttk.Frame(tabs,padding=12);tabs.add(decoder_tab,text='Neural Decoder')
+    ttk.Label(decoder_tab,text='Experimental Llama decoder • bounded ASCII • no real-model qualification').pack(anchor='w')
+    decoder_sha=tk.StringVar();decoder_text=tk.StringVar()
+    ttk.Label(decoder_tab,text='Expected BCE Brain SHA-256').pack(anchor='w')
+    ttk.Entry(decoder_tab,textvariable=decoder_sha).pack(fill='x')
+    ttk.Label(decoder_tab,text='Prompt (ASCII, supported vocabulary only)').pack(anchor='w')
+    ttk.Entry(decoder_tab,textvariable=decoder_text).pack(fill='x',pady=4)
+    def decoder_choose():
+        source=filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
+        if source:submit('decoder-probe',path=source,expected=decoder_sha.get(),text=decoder_text.get())
+    button(decoder_tab,'Probe next-token logits',decoder_choose)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()
