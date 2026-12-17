@@ -1,0 +1,82 @@
+name: MB2-C11B Windows One-Click delivery
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-c11b-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bce-mb2-c11b-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '09eb73b7d536d9493e69520eb86d3f82a8df29bd' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      PIP_RETRIES: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Confirm frozen launch scope
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'source mismatch' }
+          if ($env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64') { throw 'runner mismatch' }
+          New-Item -ItemType Directory -Path c11b-logs | Out-Null
+          "source=$env:GITHUB_SHA run=$env:GITHUB_RUN_ID attempt=$env:GITHUB_RUN_ATTEMPT" | Set-Content c11b-logs/launch.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install build dependencies only
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          python -m pip install --only-binary=:all: --retries 0 -r research/mb2-neural/c11/requirements-build.txt 2>&1 | Tee-Object -FilePath c11b-logs/dependencies.log
+          if ($LASTEXITCODE -ne 0) { throw 'dependency installation failed' }
+          python -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'dependency consistency failed' }
+      - name: Single native packaging and qualification
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          python research/mb2-neural/c11/build_windows.py delivery 2>&1 | Tee-Object -FilePath c11b-logs/build.log
+          if ($LASTEXITCODE -ne 0) { throw 'C11 Windows package gate failed' }
+      - name: Persist evidence and qualified distribution
+        if: always() && !cancelled()
+        shell: pwsh
+        env:
+          CUSTODY_TOKEN: ${{ github.token }}
+        run: |
+          python research/mb2-neural/c11/c11b_custody.py
+          if ($LASTEXITCODE -ne 0) { throw 'custody preparation failed' }
+          git config user.name "BCE qualification bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- distributions/MB2-C11B research/mb2-neural/c11/c11b-evidence docs/converter/CHECKPOINT.md
+          if ($LASTEXITCODE -ne 0) { throw 'custody staging failed' }
+          git commit -m "Archive MB2-C11B Windows package gate and evidence [skip ci]"
+          if ($LASTEXITCODE -ne 0) { throw 'custody commit failed' }
+          $auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:CUSTODY_TOKEN"))
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push "--force-with-lease=refs/heads/development/bce-llm-converter:$env:GITHUB_SHA" origin HEAD:refs/heads/development/bce-llm-converter
+          if ($LASTEXITCODE -ne 0) { throw 'custody guarded push failed' }
+      - name: Upload qualified package and new evidence only
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BCE-MB2-C11B-evidence
+          path: |
+            c11b-logs/
+            research/mb2-neural/c11/c11b-evidence/
+            distributions/MB2-C11B/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
