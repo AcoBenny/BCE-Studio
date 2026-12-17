@@ -59,6 +59,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='review-replay':
+        import review_operator
+        return review_operator.run(kw['artifact'],review_operator.read(kw['path']),kw['expected'])
     if op=='nli-replay':
         import nli_operator
         return nli_operator.run(kw['artifact'],nli_operator.read(kw['path']),kw['expected'])
@@ -312,6 +315,12 @@ def main(test=False, backup=None, fixture=None):
         path=filedialog.askopenfilename(filetypes=[('Text pair JSON','*.json')])
         if path:submit('nli-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
     button(semantic_tab,'Replay quarantined text relation',nli_replay)
+    def review_replay():
+        artifact=filedialog.askopenfilename(filetypes=[('C6 review operator','*.json')])
+        if not artifact:return
+        path=filedialog.askopenfilename(filetypes=[('Review text JSON','*.json')])
+        if path:submit('review-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
+    button(semantic_tab,'Replay review polarity hypothesis',review_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
