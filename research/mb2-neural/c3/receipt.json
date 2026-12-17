@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "checks": [
+    "durable_exact_consolidation",
+    "initial_execution",
+    "observed_recurrence_warm_then_hot",
+    "ram_payload_cap",
+    "fresh_process_recovery",
+    "reversible_inhibition_transitive",
+    "restoration_same_revision",
+    "revision_invalidates_dependents",
+    "stale_mask_refused",
+    "old_version_retained",
+    "explicit_reconsolidation",
+    "cycle_refused",
+    "failed_change_atomic",
+    "diamond_dedup",
+    "conflict_not_cached",
+    "unknown_not_cached",
+    "cross_instance_invalidation",
+    "zero_ram_cache",
+    "integrity_detection",
+    "bounded_decode",
+    "demotion_retains_disk",
+    "demoted_goal_recoverable",
+    "corrupt_warm_refuses",
+    "cache_invalidation_recovers",
+    "same_workload_direct",
+    "same_workload_disk",
+    "same_workload_adaptive",
+    "adaptive_hot_reuse",
+    "direct_baseline_executes",
+    "studio_export_1",
+    "studio_C1_C2_C3_end_to_end",
+    "studio_export_2",
+    "fresh_graph_evidence_never_cached",
+    "studio_export_3",
+    "studio_inhibition"
+  ],
+  "comparisons": [
+    {
+      "mode": "direct",
+      "elapsed_ns": 3052921,
+      "database_bytes": 32768,
+      "epoch": 4,
+      "versions": 4,
+      "active": 4,
+      "stored_bytes": 250,
+      "warm_bytes": 0,
+      "hot_bytes": 0,
+      "hot_peak": 0,
+      "metrics": {
+        "cold_reads": 51,
+        "cold_bytes": 3212,
+        "executions": 12
+      }
+    },
+    {
+      "mode": "disk",
+      "elapsed_ns": 10950389,
+      "database_bytes": 32768,
+      "epoch": 4,
+      "versions": 4,
+      "active": 4,
+      "stored_bytes": 250,
+      "warm_bytes": 641,
+      "hot_bytes": 0,
+      "hot_peak": 0,
+      "metrics": {
+        "cold_reads": 51,
+        "cold_bytes": 3212,
+        "executions": 1,
+        "warm_reads": 11,
+        "warm_read_bytes": 7051
+      }
+    },
+    {
+      "mode": "adaptive",
+      "elapsed_ns": 11783598,
+      "database_bytes": 32768,
+      "epoch": 4,
+      "versions": 4,
+      "active": 4,
+      "stored_bytes": 250,
+      "warm_bytes": 641,
+      "hot_bytes": 641,
+      "hot_peak": 641,
+      "metrics": {
+        "cold_reads": 51,
+        "cold_bytes": 3212,
+        "executions": 1,
+        "warm_reads": 1,
+        "warm_read_bytes": 641,
+        "promotions": 1,
+        "hot_hits": 10
+      }
+    }
+  ],
+  "scope": "bounded authored typed knowledge, actual SQLite and source Studio API; no physical SSD/Windows/RSS/semantic extraction",
+  "source_sha256": {
+    "adaptive_memory.py": "0406d729560f30b8f48b6fac56ace26c5fce9e1a78d3bc3417d6178748a79384",
+    "studio.py": "4cbf4d9c70e96cb9040ada55568f05167f68f9d4079befb90f341b00309062f4",
+    "carrier_spark.py": "720187bc92ee5feb87d058db1db7a1c814f88d5d9856ecebfe16a9de21b8184b",
+    "cognitive_ops.py": "5b1e438261283822d676de1ec3c4f060c91dcefaab58db4cc6ef955b857ff919"
+  },
+  "head": "21da6ad5b00aa0466415f812191ffb95866baae7",
+  "run": "49969234420"
+}
