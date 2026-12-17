@@ -2,6 +2,7 @@
 from dataclasses import dataclass, asdict
 from conversion_contracts import natural,check
 import adaptive_decoder as ad
+import brain_container as bc
 
 MIB=1024**2
 def kv_bytes(layers,horizon,heads,dim,element=4):
@@ -53,8 +54,8 @@ def estimate(probe,*,prompt_tokens,output_limit,array_budget,available_ram,reser
     # Existing C20 host allowance, plus bounded header copies and C17 array envelope.
     # Phase estimates include retained schema plus bounded integrity/manifest buffers.
     schema=max(128*MIB,4*header_bytes)
-    integrity=schema+4*32*MIB+8*MIB
-    phases=(('inspect',schema+4*MIB),('integrity',integrity),('runtime',schema+g.envelope))
+    integrity=schema+4*32*MIB+8*MIB+bc.AUTH_MAX_BYTES
+    phases=(('inspect',schema+4*MIB),('integrity',integrity),('runtime',schema+g.envelope+bc.AUTH_MAX_BYTES))
     if operation=='convert':phases+=(('copy_publish',integrity+8*MIB),)
     ram=g.envelope if phase=='allocation' else max(v for _,v in phases)
     reasons=[]

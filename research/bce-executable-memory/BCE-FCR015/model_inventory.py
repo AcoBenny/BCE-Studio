@@ -38,8 +38,8 @@ def from_brain(reader):
     from model_plan import evaluate
     m=reader.manifest;size=m['source_bytes']
     if m['ir']['format']!='GGUF':raise ValueError('UNSUPPORTED_FEATURE: GGUF dense Llama only')
-    view=bc.Segment(reader.f,8,size);report=gg._parse(view,size)
+    view=reader.segment();report=gg._parse(view,size)
     inventory=normalize(report,m['source_sha256'])
     decision,plan,probe=evaluate(inventory,view,size,report)
-    bc.stable(reader.path,reader.f,reader.identity)
+    reader.check()
     return report,inventory,decision,plan,probe

@@ -44,8 +44,8 @@ def read_metadata(stream,size):
 
 def metadata(reader):
     n=reader.manifest['source_bytes']
-    m=read_metadata(bc.Segment(reader.f,8,n),n)
-    bc.stable(reader.path,reader.f,reader.identity)
+    m=read_metadata(reader.segment(),n)
+    reader.check()
     return m
 
 def finite(x):
@@ -96,8 +96,8 @@ class Tokenizer:
         return ([self.bos] if self.add_bos else [])+[self.normal[p][0] for p in pieces]
 
 class Decoder:
-    def __init__(self,path,sha):
-        self.reader=bc.BrainReader(path,sha);self.position=0;self.poisoned=False
+    def __init__(self,path,sha,*,session=None):
+        self.reader=bc.BrainReader(path,sha) if session is None else session.lease(path,sha,session.scope);self.position=0;self.poisoned=False
         self.bytes_read=0;self.reads=0;self.max_tile_bytes=0
     def __enter__(self):
         try:self.reader.__enter__()

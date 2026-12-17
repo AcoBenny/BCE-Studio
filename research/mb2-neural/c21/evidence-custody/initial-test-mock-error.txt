@@ -1,0 +1,46 @@
+test_changed_content_and_replaced_path (test_custody.Custody.test_changed_content_and_replaced_path) ... ok
+test_concurrent_and_metadata_isolation (test_custody.Custody.test_concurrent_and_metadata_isolation) ... ok
+test_corrupt_prefix_foreign_journal_pressure_lock (test_custody.Custody.test_corrupt_prefix_foreign_journal_pressure_lock) ... ok
+test_exact_container_and_combined_read_budget (test_custody.Custody.test_exact_container_and_combined_read_budget) ... ok
+test_fallback_and_new_session (test_custody.Custody.test_fallback_and_new_session) ... ok
+test_final_executable_admission_before_publication (test_custody.Custody.test_final_executable_admission_before_publication) ... ok
+test_page_authentication_not_mtime_only (test_custody.Custody.test_page_authentication_not_mtime_only) ... ok
+test_racing_destination_no_overwrite (test_custody.Custody.test_racing_destination_no_overwrite) ... ok
+test_real_interruptions_before_after_journal (test_custody.Custody.test_real_interruptions_before_after_journal) ... ok
+test_scope_path_expiry_eject (test_custody.Custody.test_scope_path_expiry_eject) ... ok
+test_service_session_handoff_no_forward (test_custody.Custody.test_service_session_handoff_no_forward) ... ERROR
+test_staged_file_swap_and_link (test_custody.Custody.test_staged_file_swap_and_link) ... ok
+test_volume_refusal_before_transfer (test_custody.Custody.test_volume_refusal_before_transfer) ... ok
+
+======================================================================
+ERROR: test_service_session_handoff_no_forward (test_custody.Custody.test_service_session_handoff_no_forward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/dfe01de51f94/research/mb2-neural/c21/test_custody.py", line 107, in test_service_session_handoff_no_forward
+    r=sp.run(self.p,self.dst,sp.FIXTURE_SHA,'ab',3,route=route)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/operation_report.py", line 80, in wrapped
+    result=fn(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/studio_product.py", line 324, in run
+    result=measured(call);receipt.check_profile(p.config())
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/studio_product.py", line 53, in measured
+    before=metrics();wall=time.perf_counter();cpu=time.process_time();r=fn()
+                                                                        ^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/studio_product.py", line 323, in call
+    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/hybrid_engine.py", line 155, in text
+    result=direct_text(path,expected,prompt,limit,budget,**extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/dfe01de51f94/research/bce-executable-memory/BCE-FCR015/hybrid_engine.py", line 36, in direct_text
+    return {k:result[k] for k in fields}
+              ~~~~~~^^^
+KeyError: 'scope'
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.360s
+
+FAILED (errors=1)
+B6_LEDGER {'full_scans': 1, 'source_hash_bytes': 0, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 0, 'metadata_requested_bytes': 2308, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 40, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 0, 'resume_read_bytes': 0, 'copy_write_bytes': 0, 'volume_probe_bytes': 0, 'leases': 2, 'reused_leases': 1} BUILD_LEDGER {'full_scans': 1, 'source_hash_bytes': 62880, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 2260, 'metadata_requested_bytes': 7871, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 0, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 62880, 'resume_read_bytes': 0, 'copy_write_bytes': 62880, 'volume_probe_bytes': 7} LEGACY_TWO_HASHES 258854

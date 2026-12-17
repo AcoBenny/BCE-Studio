@@ -23,13 +23,15 @@ def runtime():
     # Bind observations to code and numerical environment; frozen delivery requires new qualification.
     import numpy as np
     require(not getattr(sys,'frozen',False),'C19 frozen runtime not qualified')
-    names=('hybrid_engine.py','progressive_compiler.py','adaptive_decoder.py','neural_generation.py','llama_decoder.py','brain_container.py','gguf_inspector.py','nli_operator.py')
+    names=('hybrid_engine.py','progressive_compiler.py','adaptive_decoder.py','neural_generation.py','llama_decoder.py','brain_container.py','brain_session.py','gguf_inspector.py','nli_operator.py')
     return sha(raw([sys.version,np.__version__,sys.platform,platform.machine(),platform.node(),platform.processor(),[os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NPY_DISABLE_CPU_FEATURES')],*[sha((Path(__file__).parent/n).read_bytes()) for n in names]]))
 def outcome(route,**kw):return dict(route=route,truth=None,**kw)
-def verify_brain(path,expected):
-    with bc.BrainReader(path,expected):pass
-def direct_text(path,expected,prompt,limit,budget,*,cancel=None,on_token=None,admission=None):
-    result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission)
+def verify_brain(path,expected,session=None):
+    if session is not None:session.verify(path,expected,session.scope)
+    else:
+        with bc.BrainReader(path,expected):pass
+def direct_text(path,expected,prompt,limit,budget,*,cancel=None,on_token=None,admission=None,session=None):
+    result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
     fields=('status','scope','strategy','prompt_ids','selected_ids','generated_ids','text','stop_reason','context_length','kv_positions')
     return {k:result[k] for k in fields}
 class Registry:
@@ -65,7 +67,7 @@ class Registry:
         return self.db.execute('select v.* from c19_version v join c19_head h on h.revision=v.id where h.kind=? and v.kind=? and v.source=? and v.stamp=? and v.valid=1',(kind,kind,expected,self.stamp)).fetchone()
     def same(self,kind,expected,rev):
         h=self.head(kind,expected);return h is not None and h['id']==rev
-    def activate(self,kind,path,expected,program=None,program_sha=None):
+    def activate(self,kind,path,expected,program=None,program_sha=None,*,session=None):
         require(kind in ('finite','text') and pc.sha(expected),'kind/source SHA')
         body=None
         if kind=='finite':
@@ -77,7 +79,7 @@ class Registry:
                 body=raw(a)
             else:require(program_sha is None,'program missing')
         else:
-            require(program is None and program_sha is None,'text program unsupported');verify_brain(path,expected)
+            require(program is None and program_sha is None,'text program unsupported');verify_brain(path,expected,session)
         with self.tx():
             v=self.db.execute('select * from c19_version where kind=? and source=? and stamp=?',(kind,expected,self.stamp)).fetchone()
             if v is None:
@@ -122,12 +124,12 @@ class Registry:
             y=pc.forward(source,group,x)
             if self.same('finite',expected,rev):return outcome('NEURAL_FINITE',revision=rev,hypothesis=y)
         return outcome('UNKNOWN',reason='out of scope or source absent')
-    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None,admission=None):
+    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None,admission=None,session=None):
         require(pc.sha(expected) and type(prompt) is str and len(prompt)<=8192 and pc.integer(limit,1,512) and pc.integer(budget,1,128*1024**2),'request bound')
         h=self.head('text',expected)
         if h is None:return outcome('UNKNOWN',reason='no active revision')
         rev=h['id'];inp=raw(dict(prompt=prompt,limit=limit,budget=budget));key=sha(inp)
-        if path is not None:verify_brain(path,expected)
+        if path is not None:verify_brain(path,expected,session)
         if cancel is not None and cancel():return outcome('CANCELLED',status='CANCELLED',revision=rev)
         def entry():
             e=self.db.execute('select * from c19_entry where rev=? and key=?',(rev,key)).fetchone()
@@ -149,6 +151,7 @@ class Registry:
         if cancel is not None:extra['cancel']=cancel
         if on_token is not None:extra['on_token']=on_token
         if admission is not None:extra['admission']=admission
+        if session is not None:extra['session']=session
         result=direct_text(path,expected,prompt,limit,budget,**extra)
         if result['stop_reason']=='CANCELLED':return outcome('NEURAL_C17',status='CANCELLED',revision=rev,key=key,result=result)
         body=raw(result);success=result['status']=='EXPERIMENTAL_GENERATION' and result['stop_reason'] in ('TOKEN_LIMIT','EOS','CONTEXT_LIMIT')

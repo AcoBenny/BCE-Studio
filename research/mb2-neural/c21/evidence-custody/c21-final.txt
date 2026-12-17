@@ -1,0 +1,31 @@
+test_changed_content_and_replaced_path (test_custody.Custody.test_changed_content_and_replaced_path) ... ok
+test_concurrent_and_metadata_isolation (test_custody.Custody.test_concurrent_and_metadata_isolation) ... ok
+test_corrupt_prefix_foreign_journal_pressure_lock (test_custody.Custody.test_corrupt_prefix_foreign_journal_pressure_lock) ... ok
+test_exact_container_and_combined_read_budget (test_custody.Custody.test_exact_container_and_combined_read_budget) ... ok
+test_fallback_and_new_session (test_custody.Custody.test_fallback_and_new_session) ... ok
+test_final_executable_admission_before_publication (test_custody.Custody.test_final_executable_admission_before_publication) ... ok
+test_page_authentication_not_mtime_only (test_custody.Custody.test_page_authentication_not_mtime_only) ... ok
+test_pressure_after_final_validation_keeps_checkpoint (test_custody.Custody.test_pressure_after_final_validation_keeps_checkpoint) ... ok
+test_racing_destination_no_overwrite (test_custody.Custody.test_racing_destination_no_overwrite) ... ok
+test_real_decoder_schema_uses_session_without_forward (test_custody.Custody.test_real_decoder_schema_uses_session_without_forward) ... ok
+test_real_interruptions_before_after_journal (test_custody.Custody.test_real_interruptions_before_after_journal) ... ok
+test_scope_path_expiry_eject (test_custody.Custody.test_scope_path_expiry_eject) ... ok
+test_service_session_handoff_no_forward (test_custody.Custody.test_service_session_handoff_no_forward) ... ok
+test_staged_file_swap_and_link (test_custody.Custody.test_staged_file_swap_and_link) ... ok
+test_volume_refusal_before_transfer (test_custody.Custody.test_volume_refusal_before_transfer) ... ok
+test_contract_keys_and_recovery (test_completion.Completion.test_contract_keys_and_recovery) ... ok
+test_exact_run_and_runtime_guard_mock (test_completion.Completion.test_exact_run_and_runtime_guard_mock) ... ok
+test_c19_route_and_cache_uses_admission_mock (test_completion.Completion.test_c19_route_and_cache_uses_admission_mock) ... ok
+test_pressure_copy_pause_and_ticket_resume (test_completion.Completion.test_pressure_copy_pause_and_ticket_resume) ... ok
+test_ticket_prefix_digest_tamper (test_completion.Completion.test_ticket_prefix_digest_tamper) ... ok
+test_legacy_journal_and_corruption (test_completion.Completion.test_legacy_journal_and_corruption) ... ok
+test_pressure_at_allocation_no_kv (test_completion.Completion.test_pressure_at_allocation_no_kv) ... ok
+test_changed_profile_between_phases_refused (test_completion.Completion.test_changed_profile_between_phases_refused) ... ok
+test_source_swap_at_writer_handle_refused (test_completion.Completion.test_source_swap_at_writer_handle_refused) ... ok
+test_failure_receipt_and_redaction (test_completion.Completion.test_failure_receipt_and_redaction) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.465s
+
+OK
+B6_LEDGER {'full_scans': 1, 'source_hash_bytes': 0, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 0, 'metadata_requested_bytes': 2308, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 40, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 0, 'resume_read_bytes': 0, 'copy_write_bytes': 0, 'volume_probe_bytes': 0, 'leases': 2, 'reused_leases': 1} BUILD_LEDGER {'full_scans': 1, 'source_hash_bytes': 62880, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 2260, 'metadata_requested_bytes': 7871, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 0, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 62880, 'resume_read_bytes': 0, 'copy_write_bytes': 62880, 'volume_probe_bytes': 7} LEGACY_TWO_HASHES 258854

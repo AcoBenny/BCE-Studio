@@ -2,13 +2,14 @@
 import contextlib, hashlib, json, os, platform, re, shutil, sqlite3, stat, sys, tempfile, time, zipfile
 from pathlib import Path
 import brain_container as bc
+from brain_session import BrainSession
 import gguf_inspector as gg
 import operation_report as receipt
 from dataclasses import asdict
 from conversion_contracts import BuildTicket,Request,key
 
 MIB=1024**2
-INTEGRITY_ALLOWANCE=4*gg.MAX_HEADER+4*bc.MAX_MANIFEST+8*MIB
+INTEGRITY_ALLOWANCE=4*gg.MAX_HEADER+4*bc.MAX_MANIFEST+8*MIB+bc.AUTH_MAX_BYTES
 PROFILE_SCHEMA='BCE-C20-PROFILE-1'
 DEFAULT=dict(schema=PROFILE_SCHEMA,budget_mib=4,reserve_disk_mib=64,reserve_ram_mib=512)
 LIMITS={'config.json':4096,'c19-registry.sqlite':16*MIB}
@@ -167,7 +168,7 @@ def _inspection(p,source,expected=None):
     c=receipt.check_profile(p.config());head=admit(c,256*MIB)
     r,i,d,plan,probe=mi.external(source,expected=expected,header_guard=lambda n:admit(c,max(128*MIB,4*n)+4*MIB))
     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+c['reserve_disk_mib']*MIB)
+    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM+c['reserve_disk_mib']*MIB)
     return result,i,d,probe
 @receipt.tracked
 def inspect(p,source,fast=False):
@@ -196,14 +197,16 @@ def _target(source,target,i,ticket):
             require(os.path.lexists(work/'data'),'checkpoint stage missing');file_ok(work/'data')
         else:require(not os.path.lexists(work/'data'),'orphan stage')
     # Includes two coexisting bounded journals and lock; publication is same-volume hardlink.
-    return i.source.length-done+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193,done
-def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None):
+    return i.source.length-done+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM,done
+def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None,final_validator=None):
     c=receipt.check_profile(p.config())
     def tick(n):
         if cancel and cancel():return True
         if progress and progress(n,Path(source).stat().st_size):return True
         return False
-    return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard))
+    ledger=bc.ReadLedger()
+    try:return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard,final_validator=final_validator,ledger=ledger))
+    finally:receipt.update(custody=ledger.snapshot())
 def _convert_checked(p,source,target,inspection,cancel,progress):
     from dataclasses import asdict
     import resource_plan as rp
@@ -218,7 +221,14 @@ def _convert_checked(p,source,target,inspection,cancel,progress):
         except ValueError as e:
             if phase=='before_stage':raise
             raise bc.Paused('RAM/profile pressure; checkpoint retained') from e
-    return dict(_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard),source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
+    def final(r):
+        guard('before_publish')
+        v=_validate_reader(r,r.sha256)
+        require(v['status']=='DECODER_SCHEMA_PASS' and v['source_sha256']==i.source.sha256 and v.get('plan_id')==d.plan_id,'final executable plan mismatch')
+        return v
+    result=_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard,final)
+    receipt.update(custody=result['custody'])
+    return dict(result,source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
 @receipt.tracked
 def convert(p,source,target,expected,cancel=None,progress=None):
     check_sha(expected)
@@ -228,19 +238,27 @@ def archive(p,source,target,expected,cancel=None,progress=None):
     # Explicit structural-only C14 route; not neural admission.
     check_sha(expected);admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
     return _write(p,source,target,expected,cancel,progress)
+def _validate_reader(r,expected):
+    import model_inventory as mi
+    m=r.manifest
+    try:
+        _,i,d,plan,probe=mi.from_brain(r)
+        r.check()
+        require(d.eligible,'; '.join(d.reasons))
+    except (bc.BrainError,OSError):raise
+    except (ValueError,KeyError,TypeError) as e:
+        r.check()
+        return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
+    receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+    return dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
 @receipt.tracked
 def validate(p,path,expected):
     check_sha(expected);admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
-    import model_inventory as mi
-    with bc.BrainReader(path,expected) as r:
-        m=r.manifest
-        try:
-            _,i,d,plan,probe=mi.from_brain(r)
-            require(d.eligible,'; '.join(d.reasons))
-        except (ValueError,KeyError,TypeError) as e:
-            return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
-        receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-        return dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+    ledger=bc.ReadLedger()
+    try:
+        with bc.BrainReader(path,expected,authenticated=True,ledger=ledger) as r:
+            v=_validate_reader(r,expected);return dict(v,custody=r.stats())
+    finally:receipt.update(custody=ledger.snapshot())
 @receipt.tracked
 def load(p,path,expected):
     r=validate(p,path,expected);require(r['status']=='DECODER_SCHEMA_PASS','decoder not supported: '+r.get('reason',''))
@@ -249,13 +267,19 @@ def load(p,path,expected):
 def recover(p,source,target,expected):
     # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
     check_sha(expected);r=_inspection(p,source,expected)[0]
-    admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE);h=digest(target);v=validate(p,target,h);require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
-    return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v)
+    admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
+    ledger=bc.ReadLedger()
+    try:
+        with bc.recovery_reader(target,ledger=ledger) as reader:
+            h=reader.sha256;v=_validate_reader(reader,h)
+            require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
+            return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v,custody=reader.stats())
+    finally:receipt.update(custody=ledger.snapshot())
 @receipt.tracked
 def prepare(p,source,target,cancel=None,progress=None,expected=None):
     inspection=_inspection(p,source,expected);r=inspection[0]
     built=_convert_checked(p,source,target,inspection,cancel,progress)
-    v=validate(p,target,built['sha256'])
+    v=built['validation']
     require(v['source_sha256']==r['sha256'] and v.get('plan_id')==r['plan_id'],'source/plan binding')
     return dict(status='PREPARED',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
 @receipt.tracked
@@ -277,29 +301,33 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None):
         receipt.update(resource_plan=asdict(plan),prompt_tokens=count)
         require(plan.eligible,'; '.join(plan.reasons))
         return plan
-    with bc.BrainReader(path,expected) as r:
-        _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
-        receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-        count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
-    if cancel is not None and cancel():
-        receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
-        return dict(status='CANCELLED',route=route,truth=None,resource_plan=asdict(plan))
-    def admission(decoder,tokens,capacity):
-        receipt.check_profile(p.config())
-        require(tokens==count and capacity==plan.horizon,'INVALID_REQUEST: request geometry changed')
-        actual=plan_for(decoder,tokens,i.header_bytes,phase='allocation')
-        require(actual.horizon==capacity,'INVALID_REQUEST: request horizon changed')
-        receipt.update(allocation_plan=asdict(actual))
-    def call():
-        receipt.check_profile(p.config());admit(c,plan.additional_ram_bytes)
-        if route=='C17':
-            import adaptive_decoder as ad
-            result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission)
-            return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
-        with p.registry() as reg:
-            if reg.head('text',expected) is None:reg.activate('text',path,expected)
-            return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token,admission=admission)
-    return dict(measured(call),resource_plan=asdict(plan))
+    with BrainSession(path,expected,key([p.name,c,receipt.RUNTIME,receipt.runtime_digest()])) as session:
+        try:
+            with session.lease(path,expected,session.scope) as r:
+                _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
+                receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+                count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
+            if cancel is not None and cancel():
+                receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
+                return dict(status='CANCELLED',route=route,truth=None,resource_plan=asdict(plan))
+            def admission(decoder,tokens,capacity):
+                receipt.check_profile(p.config())
+                require(tokens==count and capacity==plan.horizon,'INVALID_REQUEST: request geometry changed')
+                actual=plan_for(decoder,tokens,i.header_bytes,phase='allocation')
+                require(actual.horizon==capacity,'INVALID_REQUEST: request horizon changed')
+                receipt.update(allocation_plan=asdict(actual))
+            def call():
+                receipt.check_profile(p.config());admit(c,plan.additional_ram_bytes)
+                if route=='C17':
+                    import adaptive_decoder as ad
+                    result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
+                    return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
+                with p.registry() as reg:
+                    if reg.head('text',expected) is None:reg.activate('text',path,expected,session=session)
+                    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
+            result=measured(call);receipt.check_profile(p.config())
+            return dict(result,resource_plan=asdict(plan),custody=session.stats())
+        finally:receipt.update(custody=session.stats())
 
 def save_report(p,target,value):
     p.config();target=Path(target);safe_dir(target.parent)

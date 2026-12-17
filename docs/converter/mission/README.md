@@ -2,11 +2,11 @@
 
 [Misiunea aprobată](../MISSION.md) · [Registrul de execuție](../CHECKPOINT.md) · [Cele 12 constatări](AUDIT-001.md) · [Contracte și erori](CONTRACTS.md) · [Studio](STUDIO.md)
 
-**17 decembrie 2026 · DEZVOLTARE · 60 de fișe · C21-A 6/7 PASS în domeniul sursă/sintetic; 21A3 HOLD_MODEL.** Punct de plecare documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Ramura de lucru este `development/bce-llm-converter`. Acest director descompune [MISSION.md](../MISSION.md) în instrucțiuni. Deciziile de execuție și probele rămân în [CHECKPOINT.md](../CHECKPOINT.md).
+**17 decembrie 2026 · DEZVOLTARE · 60 de fișe · C21-A 6/7 și 21B6–21B7 PASS în domeniul sursă/sintetic; 21A3 HOLD_MODEL.** Punct de plecare documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Ramura de lucru este `development/bce-llm-converter`. Acest director descompune [MISSION.md](../MISSION.md) în instrucțiuni. Deciziile de execuție și probele rămân în [CHECKPOINT.md](../CHECKPOINT.md).
 
 **Ținta concretă.** Utilizatorul descarcă un instalator Windows, îl pornește offline, alege un model compatibil, vede înaintea copierii dacă va funcționa, obține separat un Brain și îl folosește după repornire fără acces la modelul inițial. La incompatibilitate află motivul și pasul sigur. Originalul rămâne intact.
 
-**Stare curentă:** [G01](AUDIT-001.md#g01) GO pentru dezvoltare, [G02](AUDIT-001.md#g02) PASS documentar; certificarea independentă rămâne HOLD până la R2. C21-A: 21A1/21A2/21A4–21A7 PASS sursă/sintetic; 21A3 HOLD_MODEL. Următoarele eligibile: 21B6–21B7 și separat UX1/UX3. 21B1 așteaptă candidatul autorizat și referința independentă. Nicio autorizare CI, acces/descărcări de modele, inferență, costuri, merge, release ori Stable. Aprobările vechi nu se transferă.
+**Stare curentă:** [G01](AUDIT-001.md#g01) GO pentru dezvoltare, [G02](AUDIT-001.md#g02) PASS documentar; certificarea independentă rămâne HOLD până la R2. C21-A: 21A1/21A2/21A4–21A7 PASS sursă/sintetic; 21A3 HOLD_MODEL. 21B6–21B7 PASS sursă/sintetic ([dovezi](../../../research/mb2-neural/c21/CUSTODY.md)); 10/60 fișe închise în domeniul declarat, 10/33 proxy traseu minim, nu efort. Urmează UX1→UX2+UX3 grupat pe navigare, selecție și ajutor; UX4 așteaptă 21B8. 21B1 așteaptă candidatul autorizat și referința independentă. Nicio autorizare CI, acces/descărcări de modele, inferență, costuri, merge, release ori Stable. Aprobările vechi nu se transferă.
 
 ## Ordinea recomandată
 
