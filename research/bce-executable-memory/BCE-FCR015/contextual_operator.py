@@ -27,7 +27,12 @@ def shapes():
 SHAPES=shapes()
 def hashfile(path):
     with open(path,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-def npy(b):return np.load(io.BytesIO(b),allow_pickle=False,max_header_size=1024)
+def npy(b,shape,dtype):
+    f=io.BytesIO(b);version=np.lib.format.read_magic(f)
+    require(version in ((1,0),(2,0)),'npy version')
+    sh,order,dt=(np.lib.format.read_array_header_1_0(f,max_header_size=1024) if version==(1,0) else np.lib.format.read_array_header_2_0(f,max_header_size=1024))
+    require(sh==shape and not order and dt==np.dtype(dtype) and len(b)-f.tell()==int(np.prod(shape))*dt.itemsize,'npy header')
+    return np.load(io.BytesIO(b),allow_pickle=False,max_header_size=1024)
 class Archive:
     def __init__(self,path,expected):
         p=Path(path);require(p.stat().st_size<=LIMIT,'artifact bytes')
@@ -56,11 +61,11 @@ class Archive:
             self.z.close();raise
     def close(self):self.z.close()
     def array(self,k,rows=None):
-        shape=SHAPES[k];a=npy(self.z.read(k+'.npy'))
+        shape=SHAPES[k];a=npy(self.z.read(k+'.npy'),shape,np.float32 if len(shape)==1 else np.int8)
         if len(shape)==1:
             require(a.shape==shape and a.dtype==np.float32 and np.isfinite(a).all(),'bias/norm')
             return a
-        s=npy(self.z.read(k+'.scale.npy'))
+        s=npy(self.z.read(k+'.scale.npy'),(shape[0],),np.float32)
         require(a.shape==shape and a.dtype==np.int8 and s.shape==(shape[0],) and s.dtype==np.float32 and np.isfinite(s).all() and (s>0).all(),'quantized tensor')
         if rows is not None:a,s=a[rows],s[rows]
         return a.astype(np.float32)*s[:,None]

@@ -59,6 +59,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='context-compile':
+        import contextual_compiler
+        return contextual_compiler.compile_archive(kw['folder'],kw['target'])
     if op=='context-replay':
         import contextual_operator
         return contextual_operator.run(kw['artifact'],contextual_operator.read(kw['path']),kw['expected'])
@@ -347,6 +350,12 @@ def main(test=False, backup=None, fixture=None):
         if path:=artifact:
             packet=filedialog.askopenfilename(filetypes=[('Context text JSON','*.json')])
             if packet:submit('context-replay',artifact=path,path=packet,expected=semantic_digest.get().strip())
+    def context_compile():
+        folder=filedialog.askdirectory(title='Verified DistilBERT source folder')
+        if not folder:return
+        target=filedialog.asksaveasfilename(defaultextension='.zip')
+        if target:submit('context-compile',folder=folder,target=target)
+    button(semantic_tab,'Compile contextual neural operator',context_compile)
     button(semantic_tab,'Replay contextual neural operator',context_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
