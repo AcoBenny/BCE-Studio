@@ -59,6 +59,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='context-replay':
+        import contextual_operator
+        return contextual_operator.run(kw['artifact'],contextual_operator.read(kw['path']),kw['expected'])
     if op=='wordpiece-replay':
         import wordpiece_operator
         return wordpiece_operator.run(kw['artifact'],wordpiece_operator.c7.read(kw['path']),kw['expected'])
@@ -339,6 +342,12 @@ def main(test=False, backup=None, fixture=None):
         path=filedialog.askopenfilename(filetypes=[('Review text JSON','*.json')])
         if path:submit('wordpiece-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
     button(semantic_tab,'Replay subword hypothesis',wordpiece_replay)
+    def context_replay():
+        artifact=filedialog.askopenfilename(filetypes=[('C9 contextual operator','*.zip')])
+        if path:=artifact:
+            packet=filedialog.askopenfilename(filetypes=[('Context text JSON','*.json')])
+            if packet:submit('context-replay',artifact=path,path=packet,expected=semantic_digest.get().strip())
+    button(semantic_tab,'Replay contextual neural operator',context_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
