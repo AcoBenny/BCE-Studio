@@ -102,3 +102,61 @@ Cele trei cereri se repetă pe două modele sintetice. Baza are 33 de poziții, 
 **La eșec** — Dacă digestul sau structura diferă, păstrează ambele versiuni și cere clarificarea provenienței în loc să ajustezi totalul.
 
 **Fișe care folosesc direct rezultatul** — [21A1](C21-A.md#21a1) · [Înapoi la tablou](README.md)
+
+
+## Execuție documentară G01–G02 · 2026-12-17
+
+**Mandat și revizie:** proprietarul a autorizat verificarea documentară G01/G02 pe `development/bce-llm-converter`, părinte `8928d061fe33653af274409672e6bfbbb537e9b1`. Baza tehnică rămâne `cafa67580c360aad6b6e52afa6fc437ce9c914c6`. Comparația GitHub dintre bază și părinte: 4 commituri înainte, 0 în urmă; 17 fișiere afectate, toate în docs/converter; niciun modul sau rezultat brut schimbat. Intrări: §9–10 din MISSION, CHECKPOINT, dosarul și promptul ASTRA, matricea de mai sus. Proprietarul nu a autorizat execuție de model, modificări ale motorului, CI, costuri, descărcări, inferență sau promovare Stable.
+
+### G01 · decizie documentară a coordonatorului / HOLD formal
+
+Toate cele 12 observații au fost confruntate cu sursa tehnică indicată, în citire, la baza înghețată. Responsabilii din tabel sunt **roluri de lucru propuse**, nu specialiști care au executat verificările. Verificator distinct pentru fiecare: **NOT_VERIFIED**, comun pentru toate rândurile; niciun semn-off independent nu a fost observat în reviziile inspectate. Decizia fiecărui rând este privind traseul de remediere, nu închiderea riscului. Nu executa fișele din tabel până când dependențele și mandatul permit.
+
+| ID | Observație verificată și limită | Decizie și responsabil propus | Condiție de închidere/redeschidere |
+|---|---|---|---|
+| A01 | llama_decoder.py L11–132: vocabular ≤8192, ASCII ≤256, 1024 dimensiune, 16 straturi, FF4096, context512, patru tipuri numerice, KV32MiB. Limită reală de cod, fără inventar model antrenat; nu garantează niciun model comercial. | REMEDIATE C21; arhitect inventar/decoder 21A2–4, 21B2–4. | Profil real precis + diferențe, refuz și comparație externă; redeschide la schimbare format/tokenizer/graf. |
+| A02 | test_decoder.py L13–15,52–78: h=2, kv=1; decoder L154–160 folosește h//(h_count/kv_count). Testul nu discriminează grupurile multiple; nu demonstrează că formula actuală e greșită. C17 extinde același decoder, nu oracol numeric independent. | REMEDIATE C21; evaluator referință/decoder 21B1,21B4,21C1,21C3. | 4/2 cu valori distincte, martor mapare inversată, referință externă înghețată; redeschide la mapare sau schimbarea oracolului. |
+| A03 | brain_container.py L135–184: digest integral și digest payload la fiecare BrainReader, apoi verificarea identității înainte/după citire. Potențial recitiri, nu valoare fizică măsurată. | REMEDIATE 21B6–7; măsurare înainte de optimizare 23A/B; custodie/I/O. | Identitate și imutabilitate, schimbare/concurență refuzate, contorizare logică și fizică distinctă; redeschide la schimbarea readerului. |
+| A04 | studio_product.py L161–200, studio.py L597–606: Prepare inspectează iar și convertește înaintea validării decoderului; Convert pinned cere SHA. Risc specific rutei Prepare, nu afirmație că toate rutele ignoră digesturile. | REMEDIATE C21; serviciu/Studio 21A4/6,21B8,UX2. | Inspect A apoi Prepare B refuz, incompatibilitate zero scrieri; redeschide la flux comun/modificarea identității. |
+| A05 | brain_container.py L186–238 copiază payload, adaugă manifest/footer; C20 qualification.json arată 62880→66547 B (+3667 B, aprox. 5,83%). Source-free nu înseamnă compresie. | REMEDIATE contabilizare 21A5/21C2; amână revendicarea economiei până la 23A/24E; custodie/resurse. | Cost persistent + tranzitoriu pe volum, comparație echivalentă; redeschide la format/copiere. |
+| A06 | adaptive_decoder.py L14–68: plan KV pe orizont, buget de tablouri, plafon C15 integral 32 MiB retained, CPU-only. Nu este plafon RSS/VRAM; exemplul C20 nu dovedește sarcină mare. | REMEDIATE admitere 21A5/21B5; U2/U3/23C fizic pentru afirmații hardware; inginer resurse. | Scurt/maxim/concurent/presiune, măsurări separate; redeschide la context/KV/backend. |
+| A07 | qualification.json C17 și qualify.py L43–51: agregare per variantă, iar zip nu garantează cardinalitate. 198 este numărarea ambelor laturi, nu perechi. G02 mai jos confirmă erata. | REMEDIATE documentar prin G02 PASS; codul raportorului rămâne 21A7 după aprobare; inginer evidențe. | G02-N detectează lipsă, dubluri, ordine; prevenția în raportor trebuie verificată ulterior. Redeschide la date/numitor schimbat. |
+| A08 | hybrid_engine.py L62–100,125–170 și studio_product.py L201–214: Run poate activa automat, refuzul este conflict numai pentru VERIFIED, fragmentele sunt transmise înainte de tranzacția finală. Sunt căi statice de risc, nu defecte reproduce runtime aici. | DEFER/EXCLUDE ruta hibridă din candidatul minim până la H1–H4/UX4; inginer registru. | Run B după rollback A; X/refuz/X, evenimente stale, commit eșuat; redeschide la activare/rutare/concurență. |
+| A09 | studio.py L5–13 verifică manifestul local, studio_product.py L107–121 exportă ZIP_STORED cu SQLite, L216–227 exportă obiectul primit; hash nu autentifică originea, date reversibile pot rămâne. Nu s-au observat date private efective. | REMEDIATE 21A7/21B6/UX5; H3 pentru registru, 25A/D pentru distribuție; custodie/securitate. | Înlocuire împreună cu digest local, origine necunoscută, redactare și restaurare; redeschide la manifest/export/runtime. |
+| A10 | progressive_compiler.py L48–79: ablațiile și sham condiționează admiterea; macro/local/patch sunt selectate după etichete și nu după cauzalitatea intervențiilor. Contribuția inferenței cauzale la sinteză nu este demonstrată. | DEFER/EXCLUDE afirmație cognitivă; 24A–C; cercetător extracție. | Comparator distilare vs structură/intervenții, intervenția schimbă justificat programul; redeschide la protocol/teacher. |
+| A11 | C18 qualification.json: wrong_teacher fidelitate 512/512, adevăr 510/512; controlul distinct heldout_exception g=2,x=19: sursă=1, candidat=0, adevăr=1, HOLD_FIDELITY. Varianta unseen_exception are adevăr=0, HOLD_SOURCE_COMPETENCE. Nu le amesteca. C9 22/24 semantic, 8/8 OOD false accepts, 4 unsupported unknown. | DEFER/EXCLUDE capabilități semantice până la 24A/C/D/E; evaluator semantic distinct. | Separă fidelitate/adevăr/OOD UNKNOWN, dovezi rezervate; redeschide la sursă/distribuție/compilator. |
+| A12 | C19 qualify.py L15–35 și qualification.json: 8 cereri, două identități repetate, 4 hit-uri, 4 execuții evitate; finite 42 sarcini, direct 0,335ms, hybrid 4,268ms + activare 1,392ms. Nu generalizează la intrări noi. | DEFER/EXCLUDE reutilizarea implicită până la H4/23A/24D–E; inginer performanță. | Unice/repetate/apropiate, cost integral și comparator clasic; redeschide la workload/cache/registru. |
+
+**G01-P:** 12/12 rânduri cu observație și dispoziție, rol, revizie, criteriu și eveniment de redeschidere; însă dovada unui reviewer distinct nu este disponibilă în documentele/lineage inspectate. Promptul și dosarul sunt mandate/ipoteze, nu raport semnat; numele Astra Maximum din conversație nu atestă identitatea sau separarea de autor. Recuperarea exhaustivă a cercetării originale rămâne NOT_REVIEWED/HOLD, nu reconstituită din memorie.
+
+**G01-N:** verificarea adversarială a respins drept certificate independente: (i) C15/C17 PASS sintetic, (ii) numele modelului de chat și (iii) aceeași persoană/model din două roluri fără proveniență separată. Pentru A02 martorul 4/2 ar putea infirma presupunerea de matematică corectă; pentru A11 contraexemplele arhivate infirmă echivalarea fidelității cu adevărul. Nu s-au executat testele de motor propuse.
+
+**Verdict G01 HOLD (independență formală), CONDITIONAL numai pentru pregătirea delimitată; nu GO pentru calificare sau 21A1/U1.** Închiderea necesită raportul ASTRA-AUDIT-001 legat de baza exactă, identitatea/rolul unui reviewer distinct de autor și coordonator, rezultatul verificării celor 12 dispoziții și semn-off explicit; sau o nouă recenzie independentă în același domeniu. Nicio derogare de la dependență. G01 nu se închide prin încă o auto-verificare.
+
+### G02 · PASS documentar / agregare din datele arhivate
+
+Sursa brută: [qualification.json](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c17/qualification.json), Git blob `dee5b35a437bcb20e1c0bd68451aa6f458bcb715`, 100606 octeți, identitate observată în lista GitHub a directorului. Nicio rescriere sau rerulare de model. Compararea GitHub bază→părinte nu atingea fișierul. Citire JSON și agregare deterministă în memorie a celor două niveluri, 4 rute per nivel și 3 rezultate per rută. Identificarea rutei/nivelului prin nume, a cererii prin ordine și prompt_ids distincte; verificare cardinalitate înaintea perechilor, egalitate prompt_ids/selected_ids/generated_ids/text/stop_reason/kv_positions, forma matricei logits și diferența numerică finită per valoare, comparație cu agregatul arhivat.
+
+| Nivel | Politică | Selecții pereche | Emisii pe variantă | Opriri speciale | Logits comparate | Δ maxim |
+|---|---|---:|---:|---:|---:|---:|
+| tiny | low_memory | 14 | 12 | 2 | 140 | 0 |
+| tiny | forced_cache | 14 | 12 | 2 | 140 | 0 |
+| tiny | auto | 14 | 12 | 2 | 140 | 0 |
+| scale | low_memory | 19 | 19 | 0 | 190 | 0 |
+| scale | forced_cache | 19 | 19 | 0 | 190 | 0 |
+| scale | auto | 19 | 19 | 0 | 190 | 0 |
+| **Total** | **6 comparații** | **99** | **93** | **6** | **990** | **0** |
+
+6 perechi nivel/politică, 18 perechi cerere/variantă (6 configurații nivel-cerere de referință distincte, 3 texte de lucru); 198 numără ambele laturi, nu 198 de decizii independente. Presiunea separat: 3 selecții, 3 emisii, 30 logits; refuzul de buget redus este consemnat în arhiva originală, nu reexecutat.
+
+**G02-P PASS documentar:** totalurile confirmate din înregistrări și toleranța arhivată 2e-5, delta maximă citită 0. **G02-N PASS documentar: 5/5 controale respinse** pe copii profunde în memorie, nicio editare a sursei:
+- missing variant result: respins (variant length).
+- duplicate replacing last (same length): respins (duplicate variant prompt id).
+- swapped order: respins (tiny:low_memory:0:prompt_ids).
+- duplicate reference replacing last: respins (duplicate reference prompt id).
+- missing policy: respins (route lineup).
+
+Metoda de prevenție pentru raportorul de producție rămâne la 21A7 conform fișei, cu aceleași controale; nu s-a modificat qualify.py. G02 este închis numai pentru reconcilierea documentară, nu recalificare/independență sau schimbare de cod. Orice diferență de identitate/structură redeschide G02 și se păstrează ambele surse.
+
+**Guvernanță:** AEGIS Unified/ARA/DRP/ARD, verificare adversarială HARD RED TEAM, Anti-Loop Guard aplicate GUIDED: un mandat, ancore exacte, surse și contraexemple, două runde (sursele directe + clarificarea A11/A12 și numitorii), fără replay sau căutări în afara repo-ului; lipsa verificării independente nu poate fi rezolvată printr-o a treia auto-verificare. Runtime executabil guvernanță, review independent, teste motor, benchmark, Windows, model antrenat: NOT_RUN/HOLD. Cheltuieli Actions suplimentare 0, CI solicitat 0, descărcări modele 0, inferență 0; usage ChatGPT/Codex exact indisponibil. Dovezi istorice C9–C20 și obligațiile semantice/fizice neatinse. Starea formală este în CHECKPOINT.
+

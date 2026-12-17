@@ -31,3 +31,6 @@ ELRAM streaming + C14 custody + C17 governor: measure total RSS, page cache, int
 
 ## Audit deliverables
 Finding IDs, severity, exact commit/path/lines, observed evidence vs hypothesis, counterexample/falsifier, proposed minimal fix, affected gates, verification and uncertainty. Separate blockers from optional improvements. No execution or independent review performed by dossier author; AEGIS/AI-Psychiatry guided planning only. No CI, downloads, model inference, code changes or Stable.
+
+
+> **Actualizare G02, 2026-12-17:** [registrul și reconcilierea documentară](mission/AUDIT-001.md) confirmă 99 de selecții pereche (nu 198), 93 emisii, 6 opriri speciale și 990 logits. Dosarul inițial este păstrat ca ipoteză la revizia înghețată; această erată nu validează independența auditului (G01 HOLD).
