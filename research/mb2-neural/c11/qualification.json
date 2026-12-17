@@ -1,0 +1,102 @@
+{
+  "schema": "C11-PACKAGE-1",
+  "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+  "packets": [
+    {
+      "text": "I expected a disaster, but the film was excellent."
+    },
+    {
+      "text": "I expected a masterpiece, but the film was terrible."
+    },
+    {
+      "text": "I expected a disaster, but the film was excellent."
+    },
+    {
+      "text": ""
+    }
+  ],
+  "expected": [
+    {
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473744869232178
+      ],
+      "status": "NEURAL_HYPOTHESIS",
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null
+    },
+    {
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "classification": "negative",
+      "logits": [
+        3.6099677085876465,
+        -3.0713541507720947
+      ],
+      "status": "NEURAL_HYPOTHESIS",
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        17743,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6659,
+        1012,
+        102
+      ],
+      "truth": null
+    },
+    {
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473744869232178
+      ],
+      "status": "NEURAL_HYPOTHESIS",
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null
+    },
+    {
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "classification": null,
+      "status": "UNKNOWN",
+      "truth": null
+    }
+  ],
+  "source": "C10 observations blob 5e84b811a6fdcda51c466e17eb2c27f96b0fb60d; indices 0,12,0,32"
+}

@@ -7,7 +7,9 @@ if getattr(sys,'frozen',False):
     manifest=json.loads((ROOT/'studio-manifest.json').read_text())
     for name,digest in manifest.items():
         target=(ROOT/name).resolve()
-        if not target.is_relative_to(ROOT) or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+        if not target.is_relative_to(ROOT):raise RuntimeError('Distribution path escape: '+name)
+        with target.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
+        if actual!=digest:
             raise RuntimeError('Distribution checksum mismatch: '+name)
 BASE=ROOT.parent if ROOT.name=='BCE-FCR015' else ROOT
 sys.path.insert(0,str(BASE/'BCE-FCR014'))
@@ -59,6 +61,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='bundled-context':
+        import contextual_product
+        return contextual_product.execute(ROOT,kw['route'],[{'text':kw['text']}])
     if op=='context-compile':
         import contextual_compiler
         return contextual_compiler.compile_archive(kw['folder'],kw['target'])
@@ -179,7 +184,7 @@ def neural_smoke(source,expected):
         print('MB2_NEURAL: bounded conversion/export/replay and wrong digest PASS',json.dumps(result))
     return 0
 
-def main(test=False, backup=None, fixture=None):
+def main(test=False, backup=None, fixture=None, context_test=False):
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
@@ -367,11 +372,33 @@ def main(test=False, backup=None, fixture=None):
         packet=filedialog.askopenfilename(filetypes=[('Context text or batch JSON','*.json')])
         if packet:submit('context-adaptive',artifact=artifact,path=packet,expected=semantic_digest.get().strip())
     button(semantic_tab,'Adaptive contextual replay (C10)',context_adaptive)
+    product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
+    ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
+    context_text=tk.StringVar()
+    ttk.Entry(product_tab,textvariable=context_text).pack(fill='x',pady=(8,8))
+    context_actions=ttk.Frame(product_tab);context_actions.pack(fill='x')
+    button(context_actions,'Run C10 adaptive',lambda:submit('bundled-context',route='C10',text=context_text.get()))
+    button(context_actions,'Run C9 fallback',lambda:submit('bundled-context',route='C9',text=context_text.get()))
+    ttk.Label(product_tab,text='Uses the verified bundled C9 archive; no truth admission.').pack(anchor='w')
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
         root.destroy()
     root.protocol('WM_DELETE_WINDOW',close)
+    if context_test:
+        import time
+        tabs.select(product_tab);root.update()
+        for route,b in [('C10',buttons[-3]),('C9',buttons[-2])]:
+            b.invoke()
+            deadline=time.monotonic()+30
+            while busy and time.monotonic()<deadline:root.update();time.sleep(.02)
+            assert not busy
+            value=json.loads(output.get('1.0','end'))
+            assert value['route']==route and value['results'][0]['status']=='UNKNOWN'
+            assert value['results'][0]['truth'] is None
+        root.destroy()
+        print('C11 GUI route callbacks PASS')
+        return
     if test:
         import time
         seed.set('alpha');fact.set('known');buttons[0].invoke()
@@ -419,8 +446,18 @@ def main(test=False, backup=None, fixture=None):
         return
     root.mainloop()
 if __name__=='__main__':
+    if len(sys.argv)==5 and sys.argv[1]=='--c11-worker':
+        import contextual_product
+        sys.exit(contextual_product.worker(ROOT,sys.argv[2],sys.argv[3],sys.argv[4]))
+    if len(sys.argv)==3 and sys.argv[1] in ('--c11-package-smoke','--c11-qualify'):
+        import contextual_product
+        entry=[sys.executable] if getattr(sys,'frozen',False) else [sys.executable,str(Path(__file__).resolve())]
+        sys.exit(contextual_product.qualify(ROOT,entry,sys.argv[2],physical=sys.argv[1]=='--c11-qualify'))
+    if sys.argv[1:]==['--c11-ui-smoke']:
+        main(context_test=True);sys.exit(0)
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
     if len(sys.argv)==4 and sys.argv[1]=='--neural-smoke':sys.exit(neural_smoke(sys.argv[2],sys.argv[3]))
     main()
+
 
 
