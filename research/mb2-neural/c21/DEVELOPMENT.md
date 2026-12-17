@@ -1,0 +1,22 @@
+# C21-A | development receipt (2026-12-17)
+Base: 136bdb5ede3b12bfe6d0ff549c9c597a5bb6453b. Scope: source-level local synthetic schema, no model inference, CI, acquisition or costs. No independent audit.
+## Tests actually executed
+- python -m unittest discover -s c21 -v: 6/6 PASS (inventory_and_legacy_bytes; pin_no_write; report_redaction; resource_boundaries; truncated; unsupported_before_writer). NumPy 2.3.5; Linux workspace, no physical Legion/Windows measurements. Synthetic randomly generated parameters only, no forward.
+- C20 test_pause_resume_and_disk_refusal, test_source_pinning_and_no_overwrite: 2/2 PASS. No general replay.
+- Source SHA256 4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6; Brain SHA256 233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911 (identical C15 artifact); 21 descriptors; source/Brain inventory id c147696ad702596bae3d54a0fe124857c4742db7e9a36a206ab8210bb2785a5d and plan id 8fd86eac9b30d8f6931742ee0894bae55b0e5157121f575b1670bad1fbbfe0b6.
+- Missing tensor, unsupported RoPE/tokenizer, truncation, changed source, low disk: refused before writer, no KV allocation during inspect/prepare. Explicit archive still structural and load refuses missing tensor.
+- KV arithmetic 1 MiB (8) / 64 MiB (512); RAM/disk exact equality and one byte less; unknown RAM refusal. Conservative estimates, no observed cap.
+## Card dispositions and remaining obligations
+| Card | State | Changes / gaps |
+|---|---|---|
+| 21A1 | IN_PROGRESS | Frozen versioned source/inventory/request/plan/decision; existing keys retained in tested service, C15 opens old hash. Complete characterization matrix and contract validation still due (Run/Recover/legacy routes). |
+| 21A2 | IN_PROGRESS | Single C13 bounded parser for source and C14 segment. 21 rows/identity match. Full malformed descriptor matrix, normalized license/tokenizer policy and fast scan still due. |
+| 21A3 | HOLD_MODEL | No authorized trained local model, no acquisition. Candidate scaffold below. |
+| 21A4 | IN_PROGRESS | Shared C15 configure_schema without KV, same source and Brain plan; no new operator or claimed fidelity. Q4_K/missing non-tied output and all missing feature codes still due. Explicit quantization versions conservatively unsupported pending qualified mapping (no change to historical C15 execution). |
+| 21A5 | IN_PROGRESS | C17 Governor reused, fixed one-position reference preflight and full C15 KV cap. Exact-prompt/run recomputation, process-phase estimates and pressure changes between phases still due. |
+| 21A6 | IN_PROGRESS | Direct service preflight, pin on Prepare, writer rehashes, C14 journal reuse, explicit archive. Tested pause/resume and changed source; remaining alias/foreign checkpoint/GUI UX integration and dependency qualification still due. Historical C20 test_tamper_and_unsupported expected Prepare structural result; superseded by explicit archive route, do not erase original test; migrate runtime expectation in separately identified test revision. |
+| 21A7 | IN_PROGRESS | Create-only shareable report allowlist, nested private text and IDs removed. Operation identity/runtime/profile context, failures/pause receipts and C17 denominator prevention still due. |
+## Fictional inventory comparison (not selections)
+A: dense Llama, mixed supported F32/F16/Q4_0/Q8_0, small ASCII vocabulary, unsharded; synthetic schema baseline only. B: hypothetical A with Q4_K mixed preset; requires quant mapping/operator. C: hypothetical dense BPE/chat variant; tokenizer/format differences, graph not assumed equivalent. D: hypothetical sharded or new graph; custody/operator audit. No actual provenance, license right, model digest, external reference, trained task or size known. All HOLD_MODEL. No authorization inferred from filename/declared license.
+## Red-team / limitations
+AEGIS Unified, AI-Psychiatry, DRP, ARA, ARD, HARD RED TEAM, Product First, Anti-Loop applied as guided bounded review (not independent or executable protocol proof). No duplicate decoder math. Historical C17 raw evidence unchanged (99 pairs, 93 emissions, 6 special stops, 990 logits). Prior claims preserved at their pinned revision only. Source-only C21 development unqualified on Windows, real model, numerical output and physical hardware. 

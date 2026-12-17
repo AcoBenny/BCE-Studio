@@ -234,6 +234,7 @@ def _parse(f, size):
         reference=REFERENCE,architecture=arch,architecture_metadata={k:v for k,v in selected.items() if k.startswith(arch+'.')},
         model_name=selected.get('general.name'),license_declared=selected.get('general.license'),
         license_verified=False,file_type_declared=selected.get('general.file_type'),
+        quantization_version=selected.get('general.quantization_version'),
         shard_count=shard,alignment=alignment,data_offset=data_start,metadata_count=nm,metadata_fields=fields,
         tensor_count=nt,tensor_elements=total_elems,tensor_bytes=total_bytes,
         quantization=quant,tensors=tensors,compatibility=compatibility,

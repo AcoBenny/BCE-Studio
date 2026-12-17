@@ -15,8 +15,8 @@ ARCH={'embedding_length','context_length','block_count','attention.head_count','
       'feed_forward_length','rope.dimension_count','rope.freq_base','attention.layer_norm_rms_epsilon'}
 TOKEN=set(ARRAYS)|{'model','bos_token_id','eos_token_id','unknown_token_id','add_bos_token','add_eos_token'}
 
-def metadata(reader):
-    r=gg.Reader(bc.Segment(reader.f,8,reader.manifest['source_bytes']),reader.manifest['source_bytes'])
+def read_metadata(stream,size):
+    r=gg.Reader(stream,size)
     require(r.read(4)==b'GGUF' and r.unpack('I')==3,'GGUF v3 only')
     r.unpack('Q');count=r.unpack('Q');m={}
     for _ in range(count):
@@ -37,6 +37,11 @@ def metadata(reader):
             m[key]=r.value(t,True)
         else:r.value(t,False)
     require(m.get('general.type','model')=='model','not a base model')
+    return m
+
+def metadata(reader):
+    n=reader.manifest['source_bytes']
+    m=read_metadata(bc.Segment(reader.f,8,n),n)
     bc.stable(reader.path,reader.f,reader.identity)
     return m
 
@@ -102,7 +107,10 @@ class Decoder:
     def __exit__(self,*args):return self.reader.__exit__(*args)
     def compile(self):
         ir=self.reader.manifest['ir'];require(ir['format']=='GGUF' and ir['architecture']=='llama','GGUF dense Llama only')
-        m=metadata(self.reader);self.tokenizer=Tokenizer(m)
+        self.configure_schema(metadata(self.reader),self.reader.index)
+        self.allocate_kv()
+    def configure_schema(self,m,index):
+        self.tokenizer=Tokenizer(m)
         def number(k,upper):
             v=m.get('llama.'+k);require(type(v) is int and 0<v<=upper,'unsupported '+k);return v
         self.d=number('embedding_length',1024);self.h=number('attention.head_count',32)
@@ -115,17 +123,16 @@ class Decoder:
         require(type(self.eps) is float and 0<self.eps<=.01 and type(self.base) is float and 1<self.base<=1e9,'explicit RMS/RoPE parameters')
         v=self.tokenizer.size;d=self.d;kd=self.kv*self.hd
         expected={'token_embd.weight':(d,v),'output_norm.weight':(d,),'output.weight':(d,v)}
-        if 'output.weight' not in self.reader.index:expected.pop('output.weight')
+        if 'output.weight' not in index:expected.pop('output.weight')
         self.output='output.weight' if 'output.weight' in expected else 'token_embd.weight'
         for l in range(self.layers):
             p=f'blk.{l}.'
             expected.update({p+'attn_norm.weight':(d,),p+'ffn_norm.weight':(d,),p+'attn_q.weight':(d,d),p+'attn_k.weight':(d,kd),p+'attn_v.weight':(d,kd),p+'attn_output.weight':(d,d),p+'ffn_gate.weight':(d,self.ff),p+'ffn_up.weight':(d,self.ff),p+'ffn_down.weight':(self.ff,d)})
-        require(set(expected)==set(self.reader.index),'unexpected or missing tensors')
+        require(set(expected)==set(index),'unexpected or missing tensors: '+','.join(sorted(set(expected)^set(index))[:8]))
         for name,shape in expected.items():
-            t=self.reader.index[name];typ=t['type_id'];require(tuple(t['dimensions'])==shape and typ in TYPES,'shape/type: '+name)
+            t=index[name];typ=t['type_id'];require(tuple(t['dimensions'])==shape and typ in TYPES,'shape/type: '+name)
             block,width=TYPES[typ]
             require(shape[0]%block==0 and t['bytes']==math.prod(shape)//block*width and (len(shape)>1 or typ in (0,1)),'row/block layout: '+name)
-        self.allocate_kv()
     def allocate_kv(self):
         kvshape=(self.layers,self.context,self.kv,self.hd)
         require(math.prod(kvshape)*8<=32*1024**2,'KV budget')

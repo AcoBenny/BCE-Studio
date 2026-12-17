@@ -75,7 +75,7 @@ C9–C20 historical gates and evidence remain intact. C20B native packaging is d
 
 | Gate | Product increment | Acceptance |
 |---|---|---|
-| ASTRA-AUDIT-001 | Independent architecture review before C21 | Separate reviewer reads pinned evidence and code; findings with file/line, severity, falsifier and remedy. Coordinator verifies findings; critical blockers resolved or explicitly held, no self-certification. |
+| ASTRA-AUDIT-001 | Owner admission for development (G01 GO); independent architecture review deferred to R2 | Separate reviewer still reads pinned evidence and code; findings with file/line, severity, falsifier and remedy. Coordinator verifies findings; critical blockers resolved or explicitly held, no self-certification. Formal independence and certification remain HOLD until final independent review. |
 | C21 | First trained dense decoder conversion | Select licensed, authorized local model after actual tensor/tokenizer inventory; close necessary C15 limits, freeze upstream revision and numerical/task criteria before execution; source-free offline full graph generation with independent reference, malformed/unsupported refusal, Studio usable. |
 | C22 | Compatibility | Extend one family/type at a time; tokenizer Unicode/BPE/chat template, GQA/RoPE variants, actual mixed quant tensor types, shard custody; per-op and full-graph differential qualification; unsupported explicit. |
 | C23 | Scale 1–7B | Progressive ~1B then 4B/7B only if resource admission permits; matched llama.cpp CPU/GPU where available, cold/warm, conversion and runtime peak RAM/private bytes/VRAM, physical IO, storage and fidelity; no hard-cap claims without measurement. |
@@ -102,4 +102,4 @@ UHQ-001 reference physical Windows host (existing Legion C12 and C20 protocol re
 
 **Regula de prioritate.** Reutilizează dovada la identitate și scop neschimbate. Grupează schimbările inseparabile ale aceleiași interfețe, apoi verifică distinct fiecare efect. Nu redeschide modele care nu depind de modificare. Dacă o dependență comună se schimbă, identifică toate profilurile afectate înainte de a le declara în continuare calificate.
 
-**Poziție curentă.** Analiza este transpusă în plan. Închiderea independentă a ASTRA-AUDIT-001 rămâne deschisă la [G01](mission/AUDIT-001.md#g01). Nicio fișă de implementare nu este autorizată sau executată prin această actualizare. [CHECKPOINT.md](CHECKPOINT.md) păstrează istoricul și va consemna deciziile viitoare.
+**Poziție curentă (decizia proprietarului 17.12.2026).** G01 GO strict pentru dezvoltare; G02 PASS documentar. Închiderea independentă ASTRA-AUDIT-001 este transferată la R2 după implementări, fără auto-certificare sau relaxarea criteriilor. C21-A în execuție; selecția modelului real HOLD_MODEL. Calificarea tehnică independentă per model, drepturile, probele reale și fizice rămân obligatorii. [CHECKPOINT.md](CHECKPOINT.md) păstrează istoricul și va consemna deciziile viitoare.

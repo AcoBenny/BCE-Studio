@@ -160,3 +160,7 @@ Metoda de prevenție pentru raportorul de producție rămâne la 21A7 conform fi
 
 **Guvernanță:** AEGIS Unified/ARA/DRP/ARD, verificare adversarială HARD RED TEAM, Anti-Loop Guard aplicate GUIDED: un mandat, ancore exacte, surse și contraexemple, două runde (sursele directe + clarificarea A11/A12 și numitorii), fără replay sau căutări în afara repo-ului; lipsa verificării independente nu poate fi rezolvată printr-o a treia auto-verificare. Runtime executabil guvernanță, review independent, teste motor, benchmark, Windows, model antrenat: NOT_RUN/HOLD. Cheltuieli Actions suplimentare 0, CI solicitat 0, descărcări modele 0, inferență 0; usage ChatGPT/Codex exact indisponibil. Dovezi istorice C9–C20 și obligațiile semantice/fizice neatinse. Starea formală este în CHECKPOINT.
 
+
+
+### G01 · decizie ulterioară a proprietarului (17.12.2026)
+Mandat explicit C21-A: **GO pentru dezvoltare**, pe constatările confirmate și G02 PASS. Supersedează numai blocarea intrării în dezvoltare din verdictul G01 anterior; acel verdict rămâne istoric. **Certificare independentă HOLD**, transferată la R2 după implementări. Recenzor distinct, baza exactă, 12/12 dispoziții, criterii, rezultate negative, raport și semn-off rămân obligatorii; auditul final trebuie să reconcilieze și ASTRA-AUDIT-001, nu doar delta. Nu se permite auto-certificare, derogare de la referința tehnică independentă, calificare reală/fizică, publicare sau Stable. G02 nemodificat.

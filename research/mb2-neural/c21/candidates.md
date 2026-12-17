@@ -1,0 +1,2 @@
+## Fictional inventory comparison (not selections)
+A: dense Llama, mixed supported F32/F16/Q4_0/Q8_0, small ASCII vocabulary, unsharded; synthetic schema baseline only. B: hypothetical A with Q4_K mixed preset; requires quant mapping/operator. C: hypothetical dense BPE/chat variant; tokenizer/format differences, graph not assumed equivalent. D: hypothetical sharded or new graph; custody/operator audit. No actual provenance, license right, model digest, external reference, trained task or size known. All HOLD_MODEL. No authorization inferred from filename/declared license.

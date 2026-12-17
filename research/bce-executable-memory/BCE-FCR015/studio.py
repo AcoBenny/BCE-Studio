@@ -585,7 +585,11 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         return line
     frow(workflow,'Profile name',flow_profile)
     sr=frow(workflow,'Source GGUF',flow_source)
-    button(sr,'Browse',lambda:flow_source.set(filedialog.askopenfilename(filetypes=[('GGUF','*.gguf')]) or flow_source.get()))
+    def choose_flow_source():
+        chosen=filedialog.askopenfilename(filetypes=[('GGUF','*.gguf')])
+        if chosen:
+            flow_source.set(chosen);flow_source_sha.set('')
+    button(sr,'Browse',choose_flow_source)
     br=frow(workflow,'BCE Brain',flow_brain)
     button(br,'Open',lambda:flow_brain.set(filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')]) or flow_brain.get()))
     button(br,'Save as',lambda:flow_brain.set(filedialog.asksaveasfilename(defaultextension='.bcebrain',filetypes=[('BCE Brain','*.bcebrain')]) or flow_brain.get()))
@@ -600,7 +604,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if 'inspection' in result:flow_source_sha.set(result['inspection']['sha256'])
     def fprepare():
         flow_stop.clear()
-        fs('prepare',done=prepared,source=flow_source.get(),target=flow_brain.get(),cancel=flow_stop.is_set)
+        fs('prepare',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get() or None,cancel=flow_stop.is_set)
     def fconvert():
         flow_stop.clear()
         fs('convert',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get(),cancel=flow_stop.is_set)

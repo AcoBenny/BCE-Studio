@@ -2,11 +2,11 @@
 
 [Misiunea aprobată](../MISSION.md) · [Registrul de execuție](../CHECKPOINT.md) · [Cele 12 constatări](AUDIT-001.md) · [Contracte și erori](CONTRACTS.md) · [Studio](STUDIO.md)
 
-**17 decembrie 2026 · PLANIFICARE · 60 de fișe · 0 implementări pornite prin acest plan.** Punct de plecare documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Ramura de lucru este `development/bce-llm-converter`. Acest director descompune [MISSION.md](../MISSION.md) în instrucțiuni. Deciziile de execuție și probele rămân în [CHECKPOINT.md](../CHECKPOINT.md).
+**17 decembrie 2026 · DEZVOLTARE · 60 de fișe · C21-A în execuție.** Punct de plecare documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Ramura de lucru este `development/bce-llm-converter`. Acest director descompune [MISSION.md](../MISSION.md) în instrucțiuni. Deciziile de execuție și probele rămân în [CHECKPOINT.md](../CHECKPOINT.md).
 
 **Ținta concretă.** Utilizatorul descarcă un instalator Windows, îl pornește offline, alege un model compatibil, vede înaintea copierii dacă va funcționa, obține separat un Brain și îl folosește după repornire fără acces la modelul inițial. La incompatibilitate află motivul și pasul sigur. Originalul rămâne intact.
 
-**Prima fișă la reluare** este [G01](AUDIT-001.md#g01) împreună cu [G02](AUDIT-001.md#g02). Verificarea independentă formală este deschisă. Planul nu acordă drept de implementare, CI, acces la modele, descărcări, inferență, operațiuni cu cost, publicare, merge ori Stable. Aprobările vechi nu se transferă.
+**Stare curentă:** [G01](AUDIT-001.md#g01) GO pentru dezvoltare, [G02](AUDIT-001.md#g02) PASS documentar; certificarea independentă rămâne HOLD până la R2. C21-A autorizat pentru dezvoltare locală cu fixture-uri. Nicio autorizare CI, acces/descărcări de modele, inferență, costuri, merge, release ori Stable. Aprobările vechi nu se transferă.
 
 ## Ordinea recomandată
 
