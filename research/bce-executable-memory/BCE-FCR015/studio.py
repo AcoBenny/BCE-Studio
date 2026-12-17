@@ -59,6 +59,26 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op in ('semantic-compile','semantic-input','semantic-replay'):
+        import semantic_bridge as sb
+        if op=='semantic-compile':
+            import contrast_compiler as cc
+            selected,_,_=cc.train(cc.load_archive(kw['path']))
+            artifact=selected['artifact']
+            with Path(kw['target']).open('xb') as out:out.write(sb.canonical(artifact))
+            return dict(status='QUARANTINED',validation=selected['validation'],bytes=selected['bytes'],
+                        artifact_sha256=hashlib.sha256(sb.canonical(artifact)).hexdigest(),admitted_neural_cells=0)
+        artifact=sb.validate(sb.read(kw['artifact']))
+        if op=='semantic-input':
+            import contrast_compiler as cc
+            groups=cc.load_archive(kw['path'])
+            selected=[r for r in groups if r['subject']==kw['subject'] and r['template']==kw['template']]
+            if len(selected)!=1:raise ValueError('archived group not found')
+            packet=cc.packet(artifact,selected[0])
+            with Path(kw['target']).open('xb') as out:out.write(sb.canonical(packet))
+            return dict(status='QUARANTINED',subject=kw['subject'],template=kw['template'],layer=artifact['layer'])
+        if hashlib.sha256(sb.canonical(artifact)).hexdigest()!=kw['expected'].lower():raise ValueError('artifact checksum')
+        return sb.execute(artifact,sb.read(kw['path']))
     if op=='goal':
         import carrier_spark
         packet=carrier_spark.read_packet(kw['path'])
@@ -252,6 +272,37 @@ def main(test=False, backup=None, fixture=None):
         if path:submit(op,archive=path)
     button(full_backup,'Export full profile',lambda:profile_choose('profile-export'))
     button(full_backup,'Restore full profile',lambda:profile_choose('profile-restore'))
+    semantic_tab=ttk.Frame(tabs,padding=12);tabs.add(semantic_tab,text='Semantic diagnostic')
+    ttk.Label(semantic_tab,text='Archived activation hypothesis only · no admitted truth').pack(anchor='w')
+    semantic_digest=tk.StringVar()
+    ttk.Label(semantic_tab,text='Expected semantic artifact SHA-256').pack(anchor='w')
+    ttk.Entry(semantic_tab,textvariable=semantic_digest).pack(fill='x')
+    def sem_compile():
+        path=filedialog.askopenfilename(filetypes=[('MCC008 evidence ZIP','*.zip')])
+        if not path:return
+        target=filedialog.asksaveasfilename(defaultextension='.json')
+        if target:submit('semantic-compile',path=path,target=target)
+    def sem_input():
+        from tkinter import simpledialog
+        path=filedialog.askopenfilename(filetypes=[('MCC008 evidence ZIP','*.zip')])
+        if not path:return
+        artifact=filedialog.askopenfilename(filetypes=[('Semantic artifact','*.json')])
+        if not artifact:return
+        subject=simpledialog.askstring('Archived subject','Subject identifier (e.g. elephant)')
+        if not subject:return
+        template=simpledialog.askstring('Template','shared or shifted',initialvalue='shared')
+        if template not in ('shared','shifted'):return
+        target=filedialog.asksaveasfilename(defaultextension='.json')
+        if target:submit('semantic-input',path=path,artifact=artifact,subject=subject,template=template,target=target)
+    def sem_replay():
+        artifact=filedialog.askopenfilename(filetypes=[('Semantic artifact','*.json')])
+        if not artifact:return
+        path=filedialog.askopenfilename(filetypes=[('Activation packet','*.json')])
+        if path:submit('semantic-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
+    sem_row=ttk.Frame(semantic_tab);sem_row.pack(fill='x')
+    button(sem_row,'Compile archive',sem_compile)
+    button(sem_row,'Extract input',sem_input)
+    button(sem_row,'Replay hypothesis',sem_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
