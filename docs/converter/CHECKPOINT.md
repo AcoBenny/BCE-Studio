@@ -317,3 +317,5 @@ Source incremental checkpoint bef2797649273e926ce32782870cef1b8edb7a96; qualific
 
 ### 2026-12-17 | MB2-C5 controlled text operator source increment
 Parent 64ffc68b81d1d9c742ceca25420bac49d706c258. New materially different Apache-2.0 NLI teacher (MiniLM), fixed revision and published weight SHA-256. Controlled proposition signature runtime, strict grammar/digest, explicit Studio replay, no canonical truth or graph writes. Source increment only; competence, acquisition and fresh teacher-free replay pending. No new Windows binary or Stable. One bounded qualification job next.
+
+C5 qualification: one public standard Ubuntu job, hard 12 min timeout; expected free compute, billing not accessible. Frozen 128 new pair protocol (48 fit/32 validation/48 test), strict source >=90% overall and >=80% per class each split, unanimous teacher predictions >=.60 in fit+validation; heldout zero wrong, >=90% coverage and >=90% teacher agreement. Direct authored symbolic comparator, no automatic adoption. Local structural controls PASS and Studio py_compile PASS. Pending actual model, independent replay and durable receipt. No retry.

@@ -1,0 +1,38 @@
+name: MB2-C5 bounded real semantic transfer
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-c5-once.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    if: github.event.before == '586e909f0e86cd96c20f0f0201bcee64b27c1eda' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded CPU dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --timeout 40 --retries 1 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check --timeout 40 --retries 1 transformers==4.49.0 huggingface-hub==0.29.3
+      - name: Actual pretrained acquisition and independent replay
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          OMP_NUM_THREADS: '2'
+        run: python research/mb2-neural/c5/qualify.py
+      - name: Durable evidence
+        if: always()
+        run: |
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! compgen -G 'research/mb2-neural/c5/*.json' >/dev/null; then
+            printf '{"status":"HOLD_NO_ACQUISITION","run":"%s","source":"%s"}' "$GITHUB_RUN_ID" "$GITHUB_SHA" > research/mb2-neural/c5/receipt.json
+          fi
+          git add research/mb2-neural/c5/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'MB2-C5 real semantic transfer evidence [skip ci]'
+          git push origin HEAD:development/bce-llm-converter
