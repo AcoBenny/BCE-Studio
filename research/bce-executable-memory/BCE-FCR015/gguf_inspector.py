@@ -1,0 +1,287 @@
+"""C13 bounded, read-only GGUF v3 LE inventory. No model execution or conversion."""
+import argparse
+import collections
+import hashlib
+import json
+import math
+import os
+import stat
+import struct
+import sys
+from pathlib import Path
+
+SCHEMA = 'BCE-GGUF-INSPECT-1'
+REFERENCE = 'ggml-org/llama.cpp@77d428cd108ce44220489bd8539ee296d18db498'
+MAX_FILE = 64 * 1024**3
+MAX_HEADER = 64 * 1024**2
+MAX_TENSORS = 20000
+MAX_META = 4096
+MAX_NAME = 256
+MAX_STRING = 1024**2
+MAX_ARRAY = 1000000
+MAX_ELEMENTS = 2**63-1
+HASH_CHUNK = 1024**2
+# Format-only block geometry, checked against pinned upstream constants.
+# Recognition is NOT a BCE dequantization or runtime support claim.
+QUANT = {
+    0:('F32',1,4), 1:('F16',1,2), 2:('Q4_0',32,18), 3:('Q4_1',32,20),
+    6:('Q5_0',32,22), 7:('Q5_1',32,24), 8:('Q8_0',32,34), 9:('Q8_1',32,36),
+    10:('Q2_K',256,84), 11:('Q3_K',256,110), 12:('Q4_K',256,144),
+    13:('Q5_K',256,176), 14:('Q6_K',256,210), 15:('Q8_K',256,292),
+    16:('IQ2_XXS',256,66), 17:('IQ2_XS',256,74), 18:('IQ3_XXS',256,98),
+    19:('IQ1_S',256,50), 20:('IQ4_NL',32,18), 21:('IQ3_S',256,110),
+    22:('IQ2_S',256,82), 23:('IQ4_XS',256,136),
+    24:('I8',1,1), 25:('I16',1,2), 26:('I32',1,4), 27:('I64',1,8),
+    28:('F64',1,8), 29:('IQ1_M',256,56), 30:('BF16',1,2),
+    34:('TQ1_0',256,54), 35:('TQ2_0',256,66), 39:('MXFP4',32,17),
+    40:('NVFP4',64,36), 41:('Q1_0',128,18), 42:('Q2_0',64,18),
+    43:('F8_E4M3',1,1), 143:('PTQ1_0',128,28),
+}
+SCALAR = {0:'B',1:'b',2:'H',3:'h',4:'I',5:'i',6:'f',7:'B',10:'Q',11:'q',12:'d'}
+TYPES = {0:'UINT8',1:'INT8',2:'UINT16',3:'INT16',4:'UINT32',5:'INT32',
+         6:'FLOAT32',7:'BOOL',8:'STRING',9:'ARRAY',10:'UINT64',11:'INT64',12:'FLOAT64'}
+CANDIDATE_ARCH = {'llama'}
+META_VALUE_KEYS = {'general.architecture','general.name','general.license','general.type',
+                   'general.file_type','general.quantization_version','general.alignment',
+                   'split.count','split.no','split.tensors.count','tokenizer.ggml.model','tokenizer.ggml.pre'}
+ARCH_SUFFIX = {'context_length','embedding_length','block_count','feed_forward_length',
+               'attention.head_count','attention.head_count_kv','attention.key_length',
+               'attention.value_length','rope.dimension_count','rope.freq_base','expert_count','expert_used_count'}
+SPECIAL_SUFFIX = {'bos_token_id','eos_token_id','eot_token_id','eom_token_id','unknown_token_id',
+                  'padding_token_id','separator_token_id','mask_token_id','add_bos_token','add_eos_token'}
+
+class InspectionError(ValueError):
+    """Malformed or outside the declared bounded inspection envelope."""
+
+def require(ok, message):
+    if not ok:
+        raise InspectionError(message)
+
+class Reader:
+    def __init__(self, stream, size):
+        self.f = stream
+        self.limit = min(size, MAX_HEADER)
+        self.strings = 0
+
+    def read(self, n):
+        require(0 <= n <= self.limit - self.f.tell(), 'truncated or oversized header')
+        b = self.f.read(n)
+        require(len(b) == n, 'truncated header')
+        return b
+
+    def unpack(self, fmt):
+        return struct.unpack('<'+fmt, self.read(struct.calcsize('<'+fmt)))[0]
+
+    def skip(self, n):
+        require(0 <= n <= self.limit-self.f.tell(), 'truncated or oversized array')
+        self.f.seek(n, os.SEEK_CUR)
+
+    def string(self, limit=MAX_STRING):
+        n = self.unpack('Q')
+        require(n <= limit, 'string limit')
+        self.strings += 1
+        require(self.strings <= MAX_ARRAY+MAX_META+MAX_TENSORS, 'total string count')
+        try:
+            return self.read(n).decode('utf-8')
+        except UnicodeDecodeError as e:
+            raise InspectionError('invalid UTF-8') from e
+
+    def name(self):
+        value = self.string(MAX_NAME)
+        require(value and all(ord(c)>=32 and ord(c)!=127 for c in value), 'invalid name')
+        return value
+
+    def value(self, t, retain):
+        require(t in TYPES, 'unknown metadata type')
+        if t == 8:
+            value = self.string()
+            if retain:
+                require(len(value)<=512, 'selected metadata string limit')
+                return value
+            return {'string_length':len(value)}
+        if t == 9:
+            sub, count = self.unpack('I'), self.unpack('Q')
+            require(sub in TYPES and sub != 9, 'unsupported array element type')
+            require(count <= MAX_ARRAY, 'array element limit')
+            if sub == 8:
+                require(count <= (self.limit-self.f.tell())//8, 'truncated string array')
+                for _ in range(count):
+                    self.string()
+            elif sub == 7:
+                left = count
+                while left:
+                    b = self.read(min(left, HASH_CHUNK))
+                    require(all(x in (0,1) for x in b), 'invalid bool array')
+                    left -= len(b)
+            else:
+                self.skip(count*struct.calcsize('<'+SCALAR[sub]))
+            return {'element_type':TYPES[sub], 'count':count}
+        value = self.unpack(SCALAR[t])
+        if t == 7:
+            require(value in (0,1), 'invalid bool')
+            value = bool(value)
+        if isinstance(value,float):
+            require(math.isfinite(value), 'nonfinite metadata scalar')
+        return value if retain else None
+
+def _fingerprint(s):
+    return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+
+def _regular(s):
+    return stat.S_ISREG(s.st_mode) and not (getattr(s,'st_file_attributes',0)&0x400)
+
+def _hash_file(f):
+    f.seek(0)
+    remaining=os.fstat(f.fileno()).st_size
+    require(remaining<=MAX_FILE,'source exceeds hash envelope')
+    h=hashlib.sha256()
+    while remaining:
+        b=f.read(min(remaining,HASH_CHUNK))
+        require(bool(b),'source truncated during hash')
+        h.update(b);remaining-=len(b)
+    require(not f.read(1),'source grew during hash')
+    return h.hexdigest()
+
+def _retained(key):
+    return (key in META_VALUE_KEYS or
+            key.startswith('tokenizer.ggml.') and key.split('.')[-1] in SPECIAL_SUFFIX or
+            '.' in key and key.split('.',1)[1] in ARCH_SUFFIX)
+
+def _parse(f, size):
+    r = Reader(f,size)
+    require(r.read(4)==b'GGUF','invalid GGUF magic')
+    require(r.unpack('I')==3,'only little-endian GGUF v3 supported')
+    nt,nm=r.unpack('Q'),r.unpack('Q')
+    require(1<=nt<=MAX_TENSORS and nm<=MAX_META,'tensor or metadata count limit')
+    fields,selected={},{}
+    for _ in range(nm):
+        key=r.name()
+        require(key not in fields,'duplicate metadata key')
+        t=r.unpack('I')
+        value=r.value(t,_retained(key))
+        fields[key]={'type':TYPES[t], **(value if isinstance(value,dict) else {})}
+        if _retained(key):
+            selected[key]=value
+    for key in ('general.architecture','general.name','general.license','general.type','tokenizer.ggml.model','tokenizer.ggml.pre'):
+        if key in selected:
+            require(fields[key]['type']=='STRING' and isinstance(selected[key],str),'invalid selected string type')
+    arch=selected.get('general.architecture')
+    require(isinstance(arch,str) and arch and all(c.isascii() and (c.isalnum() or c in '_-') for c in arch),'missing or invalid architecture')
+    for key in ('general.alignment','general.file_type','general.quantization_version','split.count','split.no','split.tensors.count'):
+        if key in selected:
+            require(type(selected[key]) is int and selected[key]>=0,'invalid selected integer type')
+    alignment=selected.get('general.alignment',32)
+    require(type(alignment) is int and 8<=alignment<=4096 and alignment&(alignment-1)==0,'unsupported alignment')
+    if 'general.alignment' in fields:
+        require(fields['general.alignment']['type']=='UINT32','alignment type')
+    tensors, names, quant = [],set(),{}
+    total_elems=total_bytes=0
+    for _ in range(nt):
+        name=r.name()
+        require(name not in names,'duplicate tensor name')
+        names.add(name)
+        nd=r.unpack('I')
+        require(1<=nd<=4,'tensor rank')
+        dims=[r.unpack('Q') for _ in range(nd)]
+        require(all(0<x<=MAX_ELEMENTS for x in dims),'tensor dimension')
+        n=math.prod(dims)
+        require(n<=MAX_ELEMENTS-total_elems,'tensor element overflow')
+        qid=r.unpack('I');offset=r.unpack('Q')
+        require(qid in QUANT,'unsupported tensor quantization id: '+str(qid))
+        q,block,width=QUANT[qid]
+        require(dims[0]%block==0,'quantized row not block aligned')
+        length=n//block*width
+        require(length<=size and offset%alignment==0 and offset<=size-length,'tensor offset or size')
+        tensors.append(dict(name=name,dimensions=dims,type=q,type_id=qid,offset=offset,bytes=length,elements=n))
+        entry=quant.setdefault(q,dict(tensors=0,bytes=0,elements=0))
+        entry['tensors']+=1;entry['bytes']+=length;entry['elements']+=n
+        total_elems+=n;total_bytes+=length
+    end=f.tell();data_start=(end+alignment-1)//alignment*alignment
+    require(data_start<=min(size,MAX_HEADER),'tensor data start')
+    r.read(data_start-end)
+    prev=0
+    for t in sorted(tensors,key=lambda t:t['offset']):
+        require(t['offset']>=prev and t['offset']+t['bytes']<=size-data_start,'overlap or truncated tensor payload')
+        prev=t['offset']+t['bytes']
+        t['file_offset']=data_start+t['offset']
+    vocab=fields.get('tokenizer.ggml.tokens',{})
+    if vocab:
+        require(vocab.get('element_type')=='STRING' and vocab.get('count',0)>0,'invalid vocabulary field')
+    count=vocab.get('count')
+    specials={}
+    for key,v in selected.items():
+        if key.startswith('tokenizer.ggml.') and key.split('.')[-1] in SPECIAL_SUFFIX:
+            suffix=key.split('.')[-1]
+            if suffix.startswith('add_'):
+                require(type(v) is bool,'invalid tokenizer flag')
+            else:
+                require(type(v) is int and v>=0 and (count is None or v<count),'invalid special token id')
+            specials[suffix]=v
+    for suffix,element in (('scores','FLOAT32'),('token_type','INT32'),('merges','STRING')):
+        field=fields.get('tokenizer.ggml.'+suffix)
+        if field:
+            require(field.get('element_type')==element,'invalid tokenizer array type')
+            if count is not None and suffix!='merges':
+                require(field.get('count')==count,'tokenizer array count mismatch')
+    shard=selected.get('split.count',1)
+    if 'split.no' in selected:
+        require(shard>=1 and selected['split.no']<shard,'invalid shard index')
+    require(shard>=1,'invalid shard count')
+    compatibility=('UNSUPPORTED_ARCHITECTURE' if arch not in CANDIDATE_ARCH else
+                   'UNSUPPORTED_SHARDED' if shard!=1 else
+                   'INSPECTED_CANDIDATE_NOT_CONVERTIBLE')
+    return dict(status='INSPECTED',schema=SCHEMA,format='GGUF',version=3,byte_order='little',file_bytes=size,
+        reference=REFERENCE,architecture=arch,architecture_metadata={k:v for k,v in selected.items() if k.startswith(arch+'.')},
+        model_name=selected.get('general.name'),license_declared=selected.get('general.license'),
+        license_verified=False,file_type_declared=selected.get('general.file_type'),
+        shard_count=shard,alignment=alignment,data_offset=data_start,metadata_count=nm,metadata_fields=fields,
+        tensor_count=nt,tensor_elements=total_elems,tensor_bytes=total_bytes,
+        quantization=quant,tensors=tensors,compatibility=compatibility,
+        conversion_status='NOT_IMPLEMENTED_C13_INSPECTION_ONLY',
+        tokenizer=dict(model=selected.get('tokenizer.ggml.model'),pre=selected.get('tokenizer.ggml.pre'),
+            vocabulary_count=count,special_ids=specials,merges_count=fields.get('tokenizer.ggml.merges',{}).get('count'),
+            chat_template_present=any(k.startswith('tokenizer.chat_template') for k in fields),
+            payload_exported=False,runtime_status='NOT_QUALIFIED'),
+        resources=dict(source_payload_bytes=total_bytes,largest_tensor_bytes=max(t['bytes'] for t in tensors),
+            header_bytes=data_start,fp32_payload_if_expanded_bytes=total_elems*4,
+            illustrative_pass_through_disk_bytes=2*size+1024**2,
+            estimate_scope='two source-sized copies plus 1 MiB illustrative allowance; not an admission estimate or actual BCE size',
+            hash_buffer_bytes=HASH_CHUNK,header_policy_limit_bytes=MAX_HEADER,
+            runtime_peak_ram_bytes=None,conversion_peak_ram_bytes=None,
+            runtime_status='NOT_MEASURED_C13',physical_ssd_io='NOT_MEASURED'))
+
+def inspect_model(path, *, full_hash=True):
+    """Inspect one immutable regular file. Report paths and raw token/template payloads omitted."""
+    p=Path(path)
+    try:
+        initial=p.lstat()
+        require(_regular(initial),'regular non-link file required')
+        flags=os.O_RDONLY|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)
+        fd=os.open(p,flags)
+        with os.fdopen(fd,'rb') as f:
+            before=os.fstat(f.fileno())
+            require(_regular(before) and _fingerprint(initial)==_fingerprint(before),'source changed at open')
+            require(24<=before.st_size<=MAX_FILE,'file size outside inspection envelope')
+            report=_parse(f,before.st_size)
+            require(_fingerprint(before)==_fingerprint(os.fstat(f.fileno())), 'source changed during header inspection')
+            report['sha256']=_hash_file(f) if full_hash else None
+            report['hash_status']='FULL_SHA256' if full_hash else 'HEADER_ONLY'
+            require(_fingerprint(before)==_fingerprint(os.fstat(f.fileno()))==_fingerprint(p.lstat()),'source changed during inspection')
+        return report
+    except OSError as e:
+        raise InspectionError('cannot read stable regular file') from e
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('model')
+    parser.add_argument('--header-only',action='store_true',help='skip full-file digest; no custody claim')
+    a=parser.parse_args(argv)
+    try:
+        print(json.dumps(inspect_model(a.model,full_hash=not a.header_only),indent=2,ensure_ascii=True,allow_nan=False))
+        return 0
+    except InspectionError as e:
+        print(json.dumps(dict(status='REFUSED',reason=str(e))),file=sys.stderr)
+        return 2
+
+if __name__=='__main__':
+    sys.exit(main())

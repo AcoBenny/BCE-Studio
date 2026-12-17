@@ -1,0 +1,74 @@
+{
+  "status": "C13_SOURCE_FIXTURE_PASS",
+  "parent": "d12b57eeb789dfc346778e2a005455577a0c9b66",
+  "interpreter": "3.12.16",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "inspector_test_groups": 8,
+  "studio_cli_test_groups": 4,
+  "malformed_cases": 25,
+  "upstream": {
+    "status": "PASS",
+    "reference": "77d428cd108ce44220489bd8539ee296d18db498",
+    "numpy": "2.3.5",
+    "quant_types": 37,
+    "tensor_descriptors": 37,
+    "fields_per_tensor": 6,
+    "metadata_checks": 6,
+    "data_offset_match": true,
+    "fixture_bytes": 7480,
+    "wall_seconds": 0.00460426400002234
+  },
+  "resources": {
+    "status": "PASS",
+    "scope": "synthetic local Linux process; sparse file NOT real weights or physical SSD",
+    "cases": {
+      "4GiB_sparse_header_only": {
+        "file_bytes": 4294967296,
+        "header_bytes": 704,
+        "tensors": 2,
+        "tokens": 3,
+        "hash_status": "HEADER_ONLY",
+        "wall_seconds": 0.0002792579999777445,
+        "cpu_seconds": 0.0002775329999999965,
+        "peak_rss_kib": 28556
+      },
+      "100k_synthetic_tokens_full_hash": {
+        "file_bytes": 1300976,
+        "header_bytes": 1300672,
+        "tensors": 2,
+        "tokens": 100000,
+        "hash_status": "FULL_SHA256",
+        "wall_seconds": 0.12020136099999945,
+        "cpu_seconds": 0.120092522,
+        "peak_rss_kib": 28556
+      }
+    }
+  },
+  "source_studio_base_blob": "2a8c306a726ac923bb1751c5fd7b1ecb881f4f88",
+  "upstream_sources": "pinned; four git blob identities matched; not vendored",
+  "real_model": "NOT_RUN",
+  "native_windows": "NOT_RUN",
+  "live_gui": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "conversion": "NOT_IMPLEMENTED",
+  "semantic_status": "HOLD_C9_UNCHANGED",
+  "ci_jobs": 0,
+  "model_downloads": 0,
+  "historical_replay": 0,
+  "stable_promotion": false,
+  "usage": "UNAVAILABLE_NATIVE_APP_SERVER_INIT_NO_RESPONSE",
+  "file_sha256": {
+    "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py": "9ad91d125d7396c0f4a3d15a343c6b5875ed316fd510bc82b2b1f8887bf11ba4",
+    "research/bce-executable-memory/BCE-FCR015/studio.py": "9cdd319fb1be93899e6f9f39d70808f1741c47893ece63037cdfbc9ce2657458",
+    "research/mb2-neural/c13/README.md": "ee867e690dad18c840207f2882eb1ba840beac53937192ebbc6ad2ca70af3004",
+    "research/mb2-neural/c13/compare_upstream.py": "a816278ce0cf941084a2a5ef676a7e27202206b161882d9d4e960ca74812df1c",
+    "research/mb2-neural/c13/example-report.json": "2497dffa1941c37ffc5d39e480fdf852b5ba8548a4e0dbff8d2adf045b0fbad2",
+    "research/mb2-neural/c13/resource_probe.py": "8b52917728cdd28ab0f2fac4fd6d4da9d7de127143376eaf1e7c9dc51f17754b",
+    "research/mb2-neural/c13/resources.json": "8e5e79a82c3e1cc049824fb93fbbe32c42d87d06cac2bbc7744cafcc99b9ac1c",
+    "research/mb2-neural/c13/test_inspector.py": "ff051360141e7f92ad4ddbd02daa079fa4ed018e9bb1ff0a906a8ebf507269e8",
+    "research/mb2-neural/c13/test_studio.py": "5b520188efd38bf1abd0420d335cc7c95521b8e540d11e98ca822ada6d2a3104",
+    "research/mb2-neural/c13/tests.log": "fc4b73fbaeaef09084c566f8caeeb0982d1fe3aea9563b8c7a2570baa285e510",
+    "research/mb2-neural/c13/upstream-comparison.json": "e0ac8ed71e8e62e214cb4dad7b3ede68addf20c950bf437b09b943abb671367e"
+  }
+}

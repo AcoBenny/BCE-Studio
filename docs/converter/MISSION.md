@@ -29,7 +29,7 @@ Plan the new brain format as a directory or portable bundle, not an in-place con
 Prefer mapping source quantized blocks losslessly into BCE where supported before any new quantization; avoid whole-model dequantization or re-quantization unless measured quality/cost supports it. Include output size and transient storage, page cache/working set, private bytes/commit/RSS, peak scratch, KV cache, host RAM, CPU/GPU/VRAM, logical I/O and, where available, physical device I/O; no conflation. ELRAM mapped staging and Governor budget, SPARK exact reuse, CCC verified operators; integrate actual symbolic modules only when compatible and beneficial. Baseline direct llama.cpp (same GGUF, revision, tokenizer, context, seed, threads, backend/offload, workload) and PyTorch for compatible source weights; do not compare unmatched runs or a quantized model against unquantized weights as equivalent without labeling it. Optional GPU backend follows physical cost/benefit; CPU correctness reference first.
 
 ## 4. Roadmap (dependency-driven, not a calendar promise)
-All milestones below are PLANNED except inherited evidence. Each increment has a usable Studio slice, specific acceptance and evidence; no blanket claim or mandatory historical replay.
+C13 source/fixture implementation PASS (see [C13 evidence](../../research/mb2-neural/c13/README.md)); real-model and Windows native/GUI qualification remain HOLD. C12 remains parallel; C14–C20 are PLANNED. Each increment has a usable Studio slice, specific acceptance and evidence; no blanket claim or mandatory historical replay.
 
 | ID / scope | Product increment | Qualification gate and dependency |
 |---|---|---|

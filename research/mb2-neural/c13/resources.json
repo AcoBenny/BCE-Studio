@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "synthetic local Linux process; sparse file NOT real weights or physical SSD",
+  "cases": {
+    "4GiB_sparse_header_only": {
+      "file_bytes": 4294967296,
+      "header_bytes": 704,
+      "tensors": 2,
+      "tokens": 3,
+      "hash_status": "HEADER_ONLY",
+      "wall_seconds": 0.0002792579999777445,
+      "cpu_seconds": 0.0002775329999999965,
+      "peak_rss_kib": 28556
+    },
+    "100k_synthetic_tokens_full_hash": {
+      "file_bytes": 1300976,
+      "header_bytes": 1300672,
+      "tensors": 2,
+      "tokens": 100000,
+      "hash_status": "FULL_SHA256",
+      "wall_seconds": 0.12020136099999945,
+      "cpu_seconds": 0.120092522,
+      "peak_rss_kib": 28556
+    }
+  }
+}

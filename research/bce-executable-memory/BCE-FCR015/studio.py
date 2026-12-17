@@ -61,6 +61,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='inspect-gguf':
+        import gguf_inspector
+        return gguf_inspector.inspect_model(kw['path'],full_hash=kw.get('full_hash',True))
     if op=='bundled-context':
         import contextual_product
         return contextual_product.execute(ROOT,kw['route'],[{'text':kw['text']}])
@@ -372,6 +375,15 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         packet=filedialog.askopenfilename(filetypes=[('Context text or batch JSON','*.json')])
         if packet:submit('context-adaptive',artifact=artifact,path=packet,expected=semantic_digest.get().strip())
     button(semantic_tab,'Adaptive contextual replay (C10)',context_adaptive)
+    inspect_tab=ttk.Frame(tabs,padding=12);tabs.add(inspect_tab,text='Inspect Model')
+    ttk.Label(inspect_tab,text='GGUF model inventory • read-only • no conversion or inference').pack(anchor='w')
+    inspect_hash=tk.BooleanVar(value=True)
+    ttk.Checkbutton(inspect_tab,text='Verify full file SHA-256 (may take time for large models)',variable=inspect_hash).pack(anchor='w',pady=4)
+    def inspect_choose():
+        source=filedialog.askopenfilename(title='Inspect local GGUF model',filetypes=[('GGUF model','*.gguf')])
+        if source:submit('inspect-gguf',path=source,full_hash=inspect_hash.get())
+    button(inspect_tab,'Inspect Model',inspect_choose)
+    ttk.Label(inspect_tab,text='Header-only mode omits source custody. Full report appears below.').pack(anchor='w',pady=4)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()

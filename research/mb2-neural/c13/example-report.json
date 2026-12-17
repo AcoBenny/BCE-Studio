@@ -1,0 +1,141 @@
+{
+  "status": "INSPECTED",
+  "schema": "BCE-GGUF-INSPECT-1",
+  "format": "GGUF",
+  "version": 3,
+  "byte_order": "little",
+  "file_bytes": 1008,
+  "reference": "ggml-org/llama.cpp@77d428cd108ce44220489bd8539ee296d18db498",
+  "architecture": "llama",
+  "architecture_metadata": {
+    "llama.context_length": 2048,
+    "llama.embedding_length": 256,
+    "llama.block_count": 2,
+    "llama.attention.head_count": 4,
+    "llama.attention.head_count_kv": 2
+  },
+  "model_name": null,
+  "license_declared": "MIT",
+  "license_verified": false,
+  "file_type_declared": 15,
+  "shard_count": 1,
+  "alignment": 32,
+  "data_offset": 704,
+  "metadata_count": 13,
+  "metadata_fields": {
+    "general.architecture": {
+      "type": "STRING"
+    },
+    "general.alignment": {
+      "type": "UINT32"
+    },
+    "general.file_type": {
+      "type": "UINT32"
+    },
+    "general.license": {
+      "type": "STRING"
+    },
+    "llama.context_length": {
+      "type": "UINT32"
+    },
+    "llama.embedding_length": {
+      "type": "UINT32"
+    },
+    "llama.block_count": {
+      "type": "UINT32"
+    },
+    "llama.attention.head_count": {
+      "type": "UINT32"
+    },
+    "llama.attention.head_count_kv": {
+      "type": "UINT32"
+    },
+    "tokenizer.ggml.model": {
+      "type": "STRING"
+    },
+    "tokenizer.ggml.tokens": {
+      "type": "ARRAY",
+      "element_type": "STRING",
+      "count": 3
+    },
+    "tokenizer.ggml.bos_token_id": {
+      "type": "UINT32"
+    },
+    "tokenizer.chat_template": {
+      "type": "STRING",
+      "string_length": 30
+    }
+  },
+  "tensor_count": 2,
+  "tensor_elements": 516,
+  "tensor_bytes": 304,
+  "quantization": {
+    "Q4_K": {
+      "tensors": 1,
+      "bytes": 288,
+      "elements": 512
+    },
+    "F32": {
+      "tensors": 1,
+      "bytes": 16,
+      "elements": 4
+    }
+  },
+  "tensors": [
+    {
+      "name": "mixed_q4",
+      "dimensions": [
+        256,
+        2
+      ],
+      "type": "Q4_K",
+      "type_id": 12,
+      "offset": 0,
+      "bytes": 288,
+      "elements": 512,
+      "file_offset": 704
+    },
+    {
+      "name": "mixed_f32",
+      "dimensions": [
+        4
+      ],
+      "type": "F32",
+      "type_id": 0,
+      "offset": 288,
+      "bytes": 16,
+      "elements": 4,
+      "file_offset": 992
+    }
+  ],
+  "compatibility": "INSPECTED_CANDIDATE_NOT_CONVERTIBLE",
+  "conversion_status": "NOT_IMPLEMENTED_C13_INSPECTION_ONLY",
+  "tokenizer": {
+    "model": "llama",
+    "pre": null,
+    "vocabulary_count": 3,
+    "special_ids": {
+      "bos_token_id": 1
+    },
+    "merges_count": null,
+    "chat_template_present": true,
+    "payload_exported": false,
+    "runtime_status": "NOT_QUALIFIED"
+  },
+  "resources": {
+    "source_payload_bytes": 304,
+    "largest_tensor_bytes": 288,
+    "header_bytes": 704,
+    "fp32_payload_if_expanded_bytes": 2064,
+    "illustrative_pass_through_disk_bytes": 1050592,
+    "estimate_scope": "two source-sized copies plus 1 MiB illustrative allowance; not an admission estimate or actual BCE size",
+    "hash_buffer_bytes": 1048576,
+    "header_policy_limit_bytes": 67108864,
+    "runtime_peak_ram_bytes": null,
+    "conversion_peak_ram_bytes": null,
+    "runtime_status": "NOT_MEASURED_C13",
+    "physical_ssd_io": "NOT_MEASURED"
+  },
+  "sha256": "d4f396d74cb5a083dd9682fc615c61371bcba672bc3bc96cd6209251eadaaa9f",
+  "hash_status": "FULL_SHA256"
+}
