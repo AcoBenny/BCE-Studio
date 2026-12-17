@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    "valid_replay",
+    "duplicate",
+    "negative_index",
+    "index_overflow",
+    "boolean_index",
+    "empty",
+    "nonfinite",
+    "boolean_weight",
+    "ragged",
+    "bad_digest_shape",
+    "overflow_output",
+    "conversion_replay_compatibility",
+    "direct_default",
+    "adaptive_opt_in",
+    "combined_members",
+    "no_overwrite_export",
+    "no_overwrite_restore",
+    "restored_graph",
+    "restored_C3",
+    "tamper_refused",
+    "traversal_refused"
+  ],
+  "scope": "source replay validation, default direct, combined fresh-profile backup/restore; no Windows/physical qualification",
+  "head": "c7d1bf5eea1eabd219abba993bed28c0b19f71da",
+  "run": "49976090823",
+  "source_sha256": {
+    "unified_converter.py": "a3c70ed280b952c9a282811b4552e96ee85265f94aa995d8aec82f77788463d3",
+    "studio.py": "d12e765516f150f3517e79bd940dd955b81f8a50296dd726cb0832b71e1481d2",
+    "profile_backup.py": "19bb95dd3b9503eb2eb3cb5483352b7a6661c86b0a0456c79c558fbfa9a96e96"
+  }
+}
