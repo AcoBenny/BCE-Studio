@@ -28,24 +28,54 @@ def compile_fixture(path,expected):
     if source.stat().st_size>4*1024*1024:raise ValueError('Source exceeds 4 MiB')
     return compiler.extract(json.loads(source.read_text(encoding='utf-8')),expected)
 
+# C3 uses its own typed sidecar, never changes the FCR013 graph schema.
+_C3_GOVERNOR=None
+_C3_PROFILE=None
+def c3_store():
+    import adaptive_memory
+    global _C3_GOVERNOR,_C3_PROFILE
+    HOME.mkdir(parents=True,exist_ok=True)
+    if _C3_GOVERNOR is None or _C3_PROFILE!=HOME.resolve():
+        _C3_GOVERNOR=adaptive_memory.Governor();_C3_PROFILE=HOME.resolve()
+    return adaptive_memory.Store(HOME/'cognitive-memory.db',_C3_GOVERNOR)
+
+def execute_goal(packet,memory):
+    import carrier_spark
+    requests=carrier_spark.memory_requests(memory)
+    if requests:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'queries.json'
+            path.write_text(json.dumps(requests),encoding='utf-8')
+            evidence=operate('ask-many',packet=str(path))['results']
+        return carrier_spark.solve_memory(packet,memory,evidence)
+    return carrier_spark.solve(packet)
+
 def operate(op,**kw):
     if op=='goal':
         import carrier_spark
         packet=carrier_spark.read_packet(kw['path'])
-        # Optional explicit bridge to the existing signed-evidence API. A single
-        # ask-many call holds the existing product lock for the whole snapshot.
         memory=packet.pop('memory',[])
-        requests=carrier_spark.memory_requests(memory)
-        if requests:
-            import tempfile
-            with tempfile.TemporaryDirectory() as tmp:
-                path=Path(tmp)/'queries.json'
-                path.write_text(json.dumps(requests),encoding='utf-8')
-                evidence=operate('ask-many',packet=str(path))['results']
-            result=carrier_spark.solve_memory(packet,memory,evidence)
-        else:result=carrier_spark.solve(packet)
+        if any(k in packet for k in ('refs','cache_mode','ram_budget')):
+            mode=packet.pop('cache_mode','adaptive');budget=packet.pop('ram_budget',32768)
+            store=c3_store()
+            try:result=store.execute(packet,lambda p:execute_goal(p,memory),mode,budget,cacheable=not memory)
+            finally:store.close()
+        else:result=execute_goal(packet,memory)
         with Path(kw['target']).open('x',encoding='utf-8') as out:json.dump(result,out,indent=2)
         return result
+    if op in ('c3-change','c3-stats'):
+        import carrier_spark
+        store=c3_store()
+        try:
+            if op=='c3-stats':return store.stats()
+            cmd=carrier_spark.read_packet(kw['path'])
+            action=cmd.pop('action')
+            if action=='register' and set(cmd)=={'name','revision','fragment','depends'}:return store.register(**cmd)
+            if action=='consolidate' and set(cmd)=={'name','revision','refs'}:return store.consolidate(**cmd)
+            if action=='mask' and set(cmd)=={'name','revision','active'}:return store.mask(**cmd)
+            raise ValueError('C3 command fields')
+        finally:store.close()
     if op=='compose':
         import cognitive_ops
         source=Path(kw['path'])
@@ -196,6 +226,13 @@ def main(test=False, backup=None, fixture=None):
     # Separate tab keeps the existing compiler smoke callback ordering.
     goal_button=ttk.Button(goal_tab,text='Execute goal and export evidence',command=goal_choose)
     goal_button.pack(anchor='w',pady=8);buttons.append(goal_button)
+    ttk.Label(goal_tab,text='Persistent typed memory (separate from graph backup)').pack(anchor='w',pady=(12,0))
+    c3_row=ttk.Frame(goal_tab);c3_row.pack(fill='x')
+    def c3_choose():
+        path=filedialog.askopenfilename(filetypes=[('Knowledge revision JSON','*.json')])
+        if path:submit('c3-change',path=path)
+    button(c3_row,'Apply knowledge revision',c3_choose)
+    button(c3_row,'Adaptive memory stats',lambda:submit('c3-stats'))
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
