@@ -2,7 +2,7 @@
 
 [Tablou de lucru](README.md) · [Misiune](../MISSION.md) · [Registrul auditului](AUDIT-001.md)
 
-**Specificație propusă, fără implementare.** Denumirile sunt convenții de proiectare. În [21A1](C21-A.md#21a1) mapează fiecare valoare la câmpul existent înainte de a introduce altul. Păstrează denumirile externe calificate printr-un adaptor. Nu crea un al doilea parser, încă un format sau un serviciu pentru fiecare model.
+**Specificație comună, cu nucleu C21-A implementat pentru subsetul sintetic Llama.** Denumirile sunt convenții de proiectare. În [21A1](C21-A.md#21a1) mapează fiecare valoare la câmpul existent înainte de a introduce altul. Păstrează denumirile externe calificate printr-un adaptor. Nu crea un al doilea parser, încă un format sau un serviciu pentru fiecare model.
 
 ## Repere de citire
 
@@ -32,6 +32,8 @@ Fișierele marcate „propus”, directoarele C21–C25, UHQ și families sunt l
 **Tipuri și validare.** ID-uri opace, digest SHA-256 în 64 de cifre hexazecimale, dimensiuni întregi în limite, numere reale finite, liste și texte cu lungimi plafonate. Respinge duplicatele, valorile negative, booleenii folosiți ca dimensiuni și versiunile majore necunoscute. Definește serializarea canonică, ordinea, codarea UTF-8, unitățile, diferența dintre lipsă și valoare vidă și câmpurile acoperite de fiecare digest. Păstrează ordinea axelor, a tokenilor și octeții textului conform familiei. Nu normaliza universal promptul.
 
 **Trei chei distincte.** Identitatea artefactului depinde de sursa completă și de octeții rezultați. Identitatea matematică depinde de graf, operatori și semantica intrării. Identitatea execuției adaugă runtime, backend, profil și opțiunile relevante. Schimbarea cache-ului poate cere proba de performanță și fidelitate, fără reconversia ponderilor. Schimbarea unui tokenizer poate păstra containerul numai dacă toate datele necesare se găsesc deja în el și compatibilitatea readerului este demonstrată.
+
+**Legătura implementată (17.12.2026):** vezi matricea de câmpuri și rute în [COMPLETION.md](../../../research/mb2-neural/c21/COMPLETION.md). SourceIdentity v1 păstrat; Inventory/Request/ModelPlan v2, BuildTicket v1 cu prefix SHA-256 și comparație de octeți, verdict/receipt pe operație. Contractul Brain byte-identic C14 nu se schimbă. BrainSession, fluxul complet de evenimente și probele native aparțin 21B6–21B8 și UX, iar suportul altor familii rămâne necalificat.
 
 ## 2. Stările și responsabilitatea comenzii
 

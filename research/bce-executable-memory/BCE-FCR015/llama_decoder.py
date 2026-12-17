@@ -5,6 +5,9 @@ import brain_container as bc
 import gguf_inspector as gg
 
 class DecoderError(ValueError): pass
+class SchemaError(DecoderError):
+    def __init__(self,issues):
+        self.issues=tuple(issues);super().__init__('; '.join(self.issues[:8]))
 def require(ok, reason):
     if not ok: raise DecoderError(reason)
 
@@ -128,11 +131,17 @@ class Decoder:
         for l in range(self.layers):
             p=f'blk.{l}.'
             expected.update({p+'attn_norm.weight':(d,),p+'ffn_norm.weight':(d,),p+'attn_q.weight':(d,d),p+'attn_k.weight':(d,kd),p+'attn_v.weight':(d,kd),p+'attn_output.weight':(d,d),p+'ffn_gate.weight':(d,self.ff),p+'ffn_up.weight':(d,self.ff),p+'ffn_down.weight':(self.ff,d)})
-        require(set(expected)==set(index),'unexpected or missing tensors: '+','.join(sorted(set(expected)^set(index))[:8]))
-        for name,shape in expected.items():
-            t=index[name];typ=t['type_id'];require(tuple(t['dimensions'])==shape and typ in TYPES,'shape/type: '+name)
+        issues=[]
+        for name in sorted(set(expected)-set(index)):issues.append('missing tensor: '+name)
+        for name in sorted(set(index)-set(expected)):issues.append('unexpected tensor: '+name)
+        for name in sorted(set(expected)&set(index)):
+            shape=expected[name];t=index[name];typ=t['type_id']
+            if tuple(t['dimensions'])!=shape or typ not in TYPES:
+                issues.append('shape/type: '+name);continue
             block,width=TYPES[typ]
-            require(shape[0]%block==0 and t['bytes']==math.prod(shape)//block*width and (len(shape)>1 or typ in (0,1)),'row/block layout: '+name)
+            if not (shape[0]%block==0 and t['bytes']==math.prod(shape)//block*width and (len(shape)>1 or typ in (0,1))):
+                issues.append('row/block layout: '+name)
+        if issues:raise SchemaError(issues)
     def allocate_kv(self):
         kvshape=(self.layers,self.context,self.kv,self.hd)
         require(math.prod(kvshape)*8<=32*1024**2,'KV budget')

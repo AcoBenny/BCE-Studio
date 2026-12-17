@@ -20,3 +20,7 @@ Base: 136bdb5ede3b12bfe6d0ff549c9c597a5bb6453b. Scope: source-level local synthe
 A: dense Llama, mixed supported F32/F16/Q4_0/Q8_0, small ASCII vocabulary, unsharded; synthetic schema baseline only. B: hypothetical A with Q4_K mixed preset; requires quant mapping/operator. C: hypothetical dense BPE/chat variant; tokenizer/format differences, graph not assumed equivalent. D: hypothetical sharded or new graph; custody/operator audit. No actual provenance, license right, model digest, external reference, trained task or size known. All HOLD_MODEL. No authorization inferred from filename/declared license.
 ## Red-team / limitations
 AEGIS Unified, AI-Psychiatry, DRP, ARA, ARD, HARD RED TEAM, Product First, Anti-Loop applied as guided bounded review (not independent or executable protocol proof). No duplicate decoder math. Historical C17 raw evidence unchanged (99 pairs, 93 emissions, 6 special stops, 990 logits). Prior claims preserved at their pinned revision only. Source-only C21 development unqualified on Windows, real model, numerical output and physical hardware. 
+
+
+## Superseding execution receipt
+The six eligible cards were completed in the source/synthetic scope in [COMPLETION.md](COMPLETION.md). This earlier table remains a historical snapshot; 21A3 HOLD_MODEL and all independent/native/model gates are retained.

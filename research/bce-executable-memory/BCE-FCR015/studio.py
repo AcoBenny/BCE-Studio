@@ -244,32 +244,38 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     actions=ttk.Frame(brain);actions.pack(fill='x')
     output=tk.Text(shell,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
     output.pack(fill='both',expand=True,pady=(10,0))
-    buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None
+    buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None
     def show(value):
         output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
     def poll():
-        nonlocal busy,pending_done,pending_op,last_product
+        nonlocal busy,pending_done,pending_op,last_product,pending_current,pending_observe
         try: ok,value=results.get_nowait()
         except queue.Empty: root.after(60,poll);return
+        current=pending_current is None or pending_current()
         if ok=='PROGRESS':
+            if not current:root.after(0,poll);return
             status.set('Converting • '+str(value['done'])+' / '+str(value['total'])+' bytes')
             root.after(0,poll);return
         if ok=='TOKEN':
+            if not current:root.after(0,poll);return
             output.configure(state='normal');output.insert('end',value['piece']);output.see('end');output.configure(state='disabled')
             root.after(0,poll);return
         busy=False
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
-        if pending_op in ('product-inspect','product-prepare','product-convert','product-validate','product-load','product-recover','product-run'):
+        if not current:
+            last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None;return
+        if pending_op in ('product-inspect','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
             last_product=value
             if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
         show(value)
-        callback=pending_done;pending_done=None;pending_op=None
+        callback=pending_done;observe=pending_observe;pending_done=None;pending_op=None;pending_current=None;pending_observe=None
+        if observe:observe(value)
         if ok and callback:callback(value)
-    def submit(op,done=None,**kw):
-        nonlocal busy,pending_done,pending_op
+    def submit(op,done=None,current=None,observe=None,**kw):
+        nonlocal busy,pending_done,pending_op,pending_current,pending_observe
         if busy:return
-        busy=True;pending_done=done;pending_op=op;status.set('Working • '+op)
+        busy=True;pending_done=done;pending_op=op;pending_current=current;pending_observe=observe;status.set('Working • '+op)
         if op in ('brain-generate','product-run'):
             output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
             kw['on_token']=lambda event:results.put(('TOKEN',event))
@@ -288,7 +294,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
                 value=operate(op,**kw)
                 refused=isinstance(value,dict) and (value.get('status') in ('GENERATION_REFUSED','CANCELLED') or value.get('route') in ('CONFLICT','UNKNOWN','CANCELLED') or (isinstance(value.get('result'),dict) and value['result'].get('status')=='GENERATION_REFUSED'))
                 results.put((not refused,value))
-            except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e)}))
+            except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e),'receipt':getattr(e,'receipt',None)}))
         threading.Thread(target=worker,daemon=False).start();root.after(60,poll)
     def button(parent,label,fn):
         b=ttk.Button(parent,text=label,command=fn);b.pack(side='left',padx=(0,6),pady=4);buttons.append(b);return b
@@ -597,7 +603,21 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     frow(workflow,'Prompt (ASCII)',flow_prompt)
     line=frow(workflow,'Token limit',flow_limit)
     ttk.Combobox(line,textvariable=flow_route,values=('C17','C19') if not getattr(sys,'frozen',False) else ('C17',),state='readonly',width=7).pack(side='left')
-    def fs(op,done=None,**args):submit('product-'+op,done=done,profile=flow_profile.get(),**args)
+    flow_epoch=[0]
+    def flow_changed(*unused):flow_epoch[0]+=1
+    for var in (flow_profile,flow_source,flow_brain,flow_source_sha,flow_sha,flow_prompt,flow_limit,flow_route):var.trace_add('write',flow_changed)
+    def fs(op,done=None,**args):
+        epoch=flow_epoch[0]
+        snapshot=(flow_profile.get(),flow_source.get(),flow_brain.get(),flow_source_sha.get(),flow_sha.get(),flow_prompt.get(),flow_limit.get(),flow_route.get())
+        def current():return flow_epoch[0]==epoch and snapshot==(flow_profile.get(),flow_source.get(),flow_brain.get(),flow_source_sha.get(),flow_sha.get(),flow_prompt.get(),flow_limit.get(),flow_route.get())
+        def pin(value):
+            if op in ('prepare','convert') and isinstance(value,dict):
+                r=value.get('receipt') or {}
+                if not flow_source_sha.get() and isinstance(r.get('source_sha256'),str) and len(r['source_sha256'])==64:flow_source_sha.set(r['source_sha256'])
+        if op in ('inspect','prepare','convert','archive','validate','load','recover','run') and isinstance(last_product,dict):
+            r=last_product.get('receipt') or {}
+            if r.get('profile_local')==flow_profile.get() and r.get('operation_id'):args['parent_operation_id']=r['operation_id']
+        submit('product-'+op,done=done,current=current,observe=pin,profile=flow_profile.get(),**args)
     def inspected(result):flow_source_sha.set(result['sha256'])
     def prepared(result):
         flow_sha.set(result['sha256'])
@@ -624,7 +644,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     test_run=button(fb,'Run',frun)
     ttk.Button(fb,text='Pause / Cancel',command=flow_stop.set).pack(side='left')
     def freport():
-        if last_product is None:messagebox.showinfo('No report','Run an operation first.');return
+        if last_product is None or (last_product.get('receipt') or {}).get('profile_local')!=flow_profile.get():messagebox.showinfo('No report','Run an operation in this profile first.');return
         dest=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('Report JSON','*.json')])
         if dest:fs('report',target=dest,value=last_product)
     button(fb,'Export report',freport)

@@ -15,8 +15,19 @@ def evaluate(inventory,stream,size,report):
     if report['tokenizer']['chat_template_present']:reasons.append('tokenizer: chat template unsupported')
     # C15 did not qualify alternate explicit quantization versions.
     if inventory.quant_version is not None:reasons.append('quantization version: explicit version not qualified')
+    # All header-level omissions and unknown semantics can be reported together, without weights.
+    fields=set(report['metadata_fields'])
+    if inventory.architecture=='llama':
+        required={'llama.'+k for k in ld.ARCH}|{'tokenizer.ggml.'+k for k in ld.TOKEN}
+        reasons.extend('missing metadata: '+k for k in sorted(required-fields))
+        reasons.extend('unsupported metadata: '+k for k in sorted(fields)
+                       if not k.startswith('general.') and not (k.startswith('llama.') and k[6:] in ld.ARCH)
+                       and not (k.startswith('tokenizer.ggml.') and k[15:] in ld.TOKEN))
     plan=probe=None
-    if not reasons:
+    # If metadata is complete and supported, also check shapes/types even when earlier
+    # independent features already disqualify the candidate. Never allocate KV.
+    can_parse=inventory.architecture=='llama' and not any(r.startswith(('missing metadata:','unsupported metadata:')) for r in reasons)
+    if can_parse:
         try:
             stream.seek(0)
             m=ld.read_metadata(stream,size)
@@ -25,12 +36,15 @@ def evaluate(inventory,stream,size,report):
             probe.configure_schema(m,index)
             ld.require(probe.layers*probe.context*probe.kv*probe.hd*8<=32*1024**2,'KV budget')
             probe.reader=SimpleNamespace(index=index)
-            graph={k:v for k,v in m.items() if not k.startswith('tokenizer.')}
-            graph['tensors']=[(t.name,t.axes,t.type_id) for t in inventory.tensors]
+            graph={k:v for k,v in m.items() if k.startswith('llama.')}
+            graph['tensors']=sorted((t.name,t.axes,t.type_id) for t in inventory.tensors)
             graph['output_role']=probe.output
             tokenizer={k:v for k,v in m.items() if k.startswith('tokenizer.')}
-            plan=ModelPlan('llama',key(tokenizer),key(graph),probe.output,(probe.layers,probe.context,probe.d,probe.h,probe.kv,probe.hd,probe.ff))
+            if not reasons:plan=ModelPlan('llama',key(tokenizer),key(graph),probe.output,(probe.layers,probe.context,probe.d,probe.h,probe.kv,probe.hd,probe.ff),roles=tuple(graph['tensors']))
+        except ld.SchemaError as e:
+            reasons.extend(e.issues);plan=probe=None
         except (ValueError,TypeError,KeyError,OverflowError) as e:
             reasons.append(str(e));plan=probe=None
+    if reasons:plan=probe=None
     decision=Decision(inventory.source.id,plan.id if plan else None,not reasons,tuple(reasons))
     return decision,plan,probe

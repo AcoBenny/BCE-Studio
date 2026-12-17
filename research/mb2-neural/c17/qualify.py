@@ -5,6 +5,7 @@ import numpy as np
 from scale_fixture import build
 import neural_generation as ng
 import adaptive_decoder as ad
+from comparison import tier_comparisons,aggregate
 HERE=Path(__file__).resolve().parent
 TINY=HERE.parent/'c15/tiny-mixed.bcebrain'
 SHA='233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911'
@@ -30,7 +31,8 @@ def worker(path,sha,route):
     print(json.dumps(dict(route=route,results=results,wall_seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,
         ru_maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,**proc_memory(),
         process_io_delta={k:endio[k]-v for k,v in io.items() if k in endio})))
-def main():
+def main(output):
+    if Path(output).exists():raise ValueError('fresh output required')
     report=dict(status='SYNTHETIC_COMPARISON_PASS',python=sys.version,numpy=np.__version__,platform=platform.platform(),workload=WORK,threshold=2e-5,tiers=[])
     with tempfile.TemporaryDirectory() as t:
         larger,receipt=build(t)
@@ -40,15 +42,8 @@ def main():
                 command=[sys.executable,str(Path(__file__).resolve()),'worker',str(path),sha,route]
                 p=subprocess.run(command,capture_output=True,text=True,check=True,timeout=60,env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1'))
                 runs.append(json.loads(p.stdout))
-            for current in runs[1:]:
-                count=0;worst=0.
-                for ref,got in zip(runs[0]['results'],current['results']):
-                    for key in ['selected_ids','generated_ids','text','stop_reason','kv_positions']:assert ref[key]==got[key],key
-                    if ref['logits']:worst=max(worst,float(np.max(abs(np.asarray(ref['logits'])-np.asarray(got['logits'])))))
-                    count+=len(ref['selected_ids'])
-                    assert got['resources']['estimated_array_envelope_bytes']<=got['resources']['budget_bytes']
-                assert worst<=2e-5
-                current['comparison']=dict(exact_selected_ids=count,max_abs_logit_delta=worst)
+            for current,comparison in zip(runs[1:],tier_comparisons(runs)):
+                current['comparison']=comparison
             report['tiers'].append(dict(tier=label,artifact_sha256=sha,artifact_bytes=path.stat().st_size,runs=runs))
         # Low-budget pressure fixture: one-tile read-ahead, no fallback on rejection.
         try:ad.generate(larger,receipt['sha256'],'ab',3,budget=128*1024)
@@ -61,11 +56,14 @@ def main():
         assert constrained['resources']['read_ahead_tiles']==1
         report['constrained']=constrained
         report['scale_receipt']=receipt
-    (HERE/'qualification.json').write_text(json.dumps(report,indent=2)+'\n')
+    report['paired_summary']=aggregate(report)
+    # Never overwrite the historical receipt. New runs must use an explicit fresh path.
+    with Path(output).open('x',encoding='utf-8') as f:f.write(json.dumps(report,indent=2,allow_nan=False)+'\n')
     for tier in report['tiers']:
         print(tier['tier'],tier['artifact_bytes'])
         for r in tier['runs']:
             print(r['route'],r['wall_seconds'],r['cpu_seconds'],r['vm_hwm_kib'],sum(x['resources']['tensor_reads'] for x in r['results']),sum(x['resources']['tensor_bytes_read'] for x in r['results']),r.get('comparison'))
 if __name__=='__main__':
-    if len(sys.argv)>1:worker(*sys.argv[2:])
-    else:main()
+    if len(sys.argv)==5 and sys.argv[1]=='worker':worker(*sys.argv[2:])
+    elif len(sys.argv)==3 and sys.argv[1]=='--output':main(sys.argv[2])
+    else:raise SystemExit('Specify --output NEW_RECEIPT.json; archived receipt preserved')

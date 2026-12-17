@@ -26,7 +26,7 @@ class Governor:
         self.tile_reserve=24*ld.TILE*width
         unit=4*ld.TILE*width # worst-case raw bytes for one tile
         remaining=self.budget-self.kv_bytes-self.activation_reserve-self.tile_reserve
-        ld.require(remaining>=unit,'array budget cannot admit planned KV and one tile')
+        ld.require(remaining>=unit,f'array budget cannot admit planned KV and one tile: need {self.budget-remaining+unit} bytes, budget {self.budget}')
         self.cache_limit=min(self.requested_cache,max(0,(remaining-unit)//2))
         # Tiny reusable banks can benefit from residency. Avoid default partial cache
         # on larger banks unless explicitly requested; threshold is a policy, not proof.
@@ -40,10 +40,10 @@ class Governor:
 
 class AdaptiveDecoder(ld.Decoder):
     """ELRAM direct slices; SPARK session-local immutable decoded tile reuse."""
-    def __init__(self,path,sha,*,prompt,limit,budget=DEFAULT_BUDGET,cache_bytes=None,backend='cpu'):
+    def __init__(self,path,sha,*,prompt,limit,budget=DEFAULT_BUDGET,cache_bytes=None,backend='cpu',admission=None):
         super().__init__(path,sha)
         ld.require(type(limit) is int and 1<=limit<=ng.MAX_NEW,'max_new_tokens must be 1..512')
-        self.prompt=prompt;self.limit=limit;self.g=Governor(budget,cache_bytes,backend)
+        self.prompt=prompt;self.limit=limit;self.admission=admission;self.g=Governor(budget,cache_bytes,backend)
         self.cache={};self.cache_bytes=0;self.cache_hits=0;self.cache_misses=0;self.prefetch_reads=0;self.dequant_tiles=0
     def allocate_kv(self):
         ids=self.tokenizer.encode(self.prompt)
@@ -52,6 +52,7 @@ class AdaptiveDecoder(ld.Decoder):
         self.g.plan(self,self.capacity)
         # Retain original C15 model-level KV admission, then allocate only request horizon.
         ld.require(self.layers*self.context*self.kv*self.hd*8<=32*1024**2,'KV budget')
+        if self.admission is not None:self.admission(self,len(ids),self.capacity)
         shape=(self.layers,self.capacity,self.kv,self.hd)
         self.k=np.zeros(shape,np.float32);self.v=np.zeros_like(self.k)
         # Admission by whole decoded footprint; small recurrent operators first.
@@ -134,7 +135,7 @@ class AdaptiveDecoder(ld.Decoder):
                     prefetch_reads=self.prefetch_reads,read_ahead_tiles=self.g.ahead,kv_capacity=self.capacity,
                     full_context_kv_bytes=self.layers*self.context*self.kv*self.hd*8)
 
-def generate(path,expected,text,max_new_tokens=32,*,budget=DEFAULT_BUDGET,cache_bytes=None,backend='cpu',cancel=None,on_token=None,trace=False):
-    def factory(p,s):return AdaptiveDecoder(p,s,prompt=text,limit=max_new_tokens,budget=budget,cache_bytes=cache_bytes,backend=backend)
+def generate(path,expected,text,max_new_tokens=32,*,budget=DEFAULT_BUDGET,cache_bytes=None,backend='cpu',cancel=None,on_token=None,trace=False,admission=None):
+    def factory(p,s):return AdaptiveDecoder(p,s,prompt=text,limit=max_new_tokens,budget=budget,cache_bytes=cache_bytes,backend=backend,admission=admission)
     r=ng.generate(path,expected,text,max_new_tokens,cancel=cancel,on_token=on_token,trace=trace,_decoder_factory=factory)
     r['execution']='C17_ADAPTIVE_CPU';return r

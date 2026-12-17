@@ -1,10 +1,18 @@
-"""C21 allowlist for shareable receipts, never copy arbitrary user text."""
-import math
-from conversion_contracts import sha
-DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id'}
-COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count'}
-ENUMS={'status':{'TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE'},'route':{'C17','C19','NEURAL_C17','EXACT_NEURAL_REUSE'},'architecture':{'llama'},'decoder_status':{'SCHEMA_PASS','UNSUPPORTED_FEATURE'},'neural':{'EXPERIMENTAL_ONLY','NOT_QUALIFIED'},'semantic':{'HOLD'},'scope':{'STRUCTURAL_ONLY','REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP'},'operation':{'inspect','prepare','convert','archive','validate','load','recover','run'},'runtime':{'C21-A-1'}}
-BRANCHES={'inspection','conversion','validation','resource_plan','resource_preflight','product_resources','result','receipt'}
+"""C21 typed operation context and conservative allowlisted shareable receipts."""
+import contextvars, functools, inspect, math, time, uuid, hashlib, sys
+from pathlib import Path
+from conversion_contracts import sha,key
+
+RUNTIME='C21-A-2'
+OPS={'inspect','prepare','convert','archive','validate','load','recover','run'}
+DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id','runtime_digest','operation_id','parent_operation_id','request_id'}
+COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes'}
+STATES={'TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','FAILED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE','EXPERIMENTAL_GENERATION','GENERATION_REFUSED','CONFLICT','UNKNOWN'}
+CODES={'SOURCE_CHANGED','UNSUPPORTED_FEATURE','LIMIT_EXCEEDED','RESOURCE_UNKNOWN','DISK_LOW','DESTINATION_BUSY','RESUME_MISMATCH','INTEGRITY_FAILED','INVALID_FORMAT','INVALID_REQUEST','INTERNAL_ERROR','CONFLICT','PAUSED','CANCELLED','OK','NOT_EXECUTABLE'}
+ENUMS={'status':STATES,'route':{'C17','C19','NEURAL_C17','EXACT_NEURAL_REUSE','CONFLICT','UNKNOWN','CANCELLED'},'architecture':{'llama'},'decoder_status':{'SCHEMA_PASS','UNSUPPORTED_FEATURE'},'neural':{'EXPERIMENTAL_ONLY','NOT_QUALIFIED'},'semantic':{'HOLD'},'scope':{'STRUCTURAL_ONLY','REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP','EXACT_REQUEST_ESTIMATE_NOT_RSS_CAP','NOT_REAL_MODEL_QUALIFIED'},'operation':OPS,'runtime':{RUNTIME,'C21-A-1'},'reason_code':CODES,'stop_reason':{'CANCELLED','TOKEN_LIMIT','CONTEXT_LIMIT','EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'},'evidence':{'SCHEMA_ONLY_NOT_REAL_MODEL_QUALIFIED','LOCAL_OPERATION_NOT_INDEPENDENT'},'phase':{'terminal'},'measurement_source':{'HOST_AVAILABLE_AT_ADMISSION'},'device':{'cpu'},'admission_phase':{'preflight','allocation'}}
+BRANCHES={'inspection','conversion','validation','resource_plan','resource_preflight','product_resources','result','receipt','allocation_plan'}
+_CTX=contextvars.ContextVar('c21_operation',default=None)
+
 def redact(v,depth=0):
     if type(v) is not dict or depth>6:return {}
     out={}
@@ -14,4 +22,75 @@ def redact(v,depth=0):
         elif k in ENUMS and type(x) is str and x in ENUMS[k]:out[k]=x
         elif k in BRANCHES and type(x) is dict:out[k]=redact(x,depth+1)
         elif k=='truth' and x is None:out[k]=None
+        elif k in ('selected_count','emitted_count','special_stop_count') and x is None:out[k]=None
+        elif k in ('available_ram_bytes','available_disk_bytes','plan_id','runtime_digest','source_sha256','brain_sha256','profile_digest','parent_operation_id') and x is None:out[k]=None
     return out
+
+@functools.lru_cache(maxsize=1)
+def runtime_digest():
+    if getattr(sys,'frozen',False):return None # packaging must supply verified build provenance in 21B8/R2
+    names=('operation_report.py','studio_product.py','conversion_contracts.py','model_inventory.py','model_plan.py','resource_plan.py','brain_container.py','gguf_inspector.py','llama_decoder.py','adaptive_decoder.py','neural_generation.py','hybrid_engine.py')
+    try:
+        import numpy
+        return key([sys.version,numpy.__version__,*[hashlib.sha256((Path(__file__).parent/n).read_bytes()).hexdigest() for n in names]])
+    except OSError:return None
+
+def check_profile(config):
+    state=_CTX.get()
+    if state is not None and state.get('profile_digest') is not None and key(config)!=state['profile_digest']:raise ValueError('INVALID_REQUEST: profile changed')
+    return config
+
+def update(**fields):
+    state=_CTX.get()
+    if state is not None:state.update(fields)
+
+def code(exc):
+    if type(exc).__name__=='Paused':return 'PAUSED'
+    s=str(exc).lower()
+    for prefix in CODES:
+        if s.startswith(prefix.lower()):return prefix
+    for terms,c in [(('checkpoint','staging'),'RESUME_MISMATCH'),(('source changed','source checksum changed'),'SOURCE_CHANGED'),(('checksum','tamper','integrity'),'INTEGRITY_FAILED'),(('destination','aliases'),'DESTINATION_BUSY'),(('disk space','disk reserve'),'DISK_LOW'),(('unobservable','unknown ram'),'RESOURCE_UNKNOWN'),(('budget','reserve','context','limit'),'LIMIT_EXCEEDED'),(('unsupported','decoder not supported'),'UNSUPPORTED_FEATURE'),(('gguf','tensor','format'),'INVALID_FORMAT')]:
+        if any(t in s for t in terms):return c
+    return 'INVALID_REQUEST' if isinstance(exc,(ValueError,TypeError,KeyError)) else 'INTERNAL_ERROR'
+
+def finish(state,status,reason,start):
+    state.update(status=status,reason_code=reason,phase='terminal',wall_seconds=time.perf_counter()-start)
+    # Technical identity excludes local prompt digest, private profile name, operation IDs and duration.
+    state['technical_id']=key({k:state.get(k) for k in ('operation','source_sha256','brain_sha256','plan_id','runtime','runtime_digest','profile_digest','route','prompt_tokens','output_limit','request_id')})
+    return dict(state)
+
+def tracked(fn):
+    sig=inspect.signature(fn)
+    @functools.wraps(fn)
+    def wrapped(*args,**kwargs):
+        parent=kwargs.pop('parent_operation_id',None)
+        if _CTX.get() is not None:return fn(*args,**kwargs)
+        start=time.perf_counter();state=dict(operation=fn.__name__,operation_id=uuid.uuid4().hex+uuid.uuid4().hex,parent_operation_id=parent if sha(parent) else None,runtime=RUNTIME,runtime_digest=runtime_digest(),profile_digest=None,source_sha256=None,brain_sha256=None,plan_id=None,selected_count=None,emitted_count=None,special_stop_count=None,evidence='LOCAL_OPERATION_NOT_INDEPENDENT')
+        token=_CTX.set(state)
+        try:
+            if parent is not None and not sha(parent):raise ValueError('INVALID_REQUEST: parent')
+            b=sig.bind(*args,**kwargs);b.apply_defaults()
+            a=b.arguments;p=a['p'];state['profile_digest']=key(p.config())
+            state['profile_local']=p.name
+            expected=a.get('expected')
+            if sha(expected):state['brain_sha256' if fn.__name__ in ('validate','load','run') else 'source_sha256']=expected
+            if 'route' in a:state['route']=a['route']
+            if 'limit' in a:state['output_limit']=a['limit']
+            if type(a.get('prompt')) is str and len(a['prompt'])<=256:state['local_prompt_digest']=key(a['prompt']) # not shareable
+            result=fn(*args,**kwargs)
+            data=result.get('result',result);status=result.get('status',data.get('status','UNKNOWN'))
+            if result.get('route') in ('UNKNOWN','CONFLICT','CANCELLED'):status=result['route']
+            if type(data.get('selected_ids')) is list and type(data.get('generated_ids')) is list:
+                selected=len(data['selected_ids']);emitted=len(data['generated_ids'])
+                if not (data['generated_ids']==data['selected_ids'][:emitted] and selected-emitted==int(data.get('stop_reason') in ('EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'))):raise ValueError('INVALID_REQUEST: result denominator')
+                state.update(selected_count=selected,emitted_count=emitted,special_stop_count=selected-emitted)
+            if fn.__name__ in ('convert','archive','prepare','recover','validate','load') and sha(result.get('sha256')):state['brain_sha256']=result['sha256']
+            if result.get('route'):state['route']=result['route']
+            reason='CANCELLED' if status=='CANCELLED' else 'CONFLICT' if status=='CONFLICT' else 'NOT_EXECUTABLE' if status=='UNKNOWN' else 'UNSUPPORTED_FEATURE' if status=='GENERATION_REFUSED' or result.get('decoder_status')=='UNSUPPORTED_FEATURE' or status=='STRUCTURAL_ONLY' else 'OK'
+            return dict(result,receipt=finish(state,status,reason,start))
+        except Exception as exc:
+            reason=code(exc);status='PAUSED' if reason=='PAUSED' else 'FAILED' if reason=='INTERNAL_ERROR' else 'REFUSED'
+            exc.receipt=finish(state,status,reason,start)
+            raise
+        finally:_CTX.reset(token)
+    return wrapped

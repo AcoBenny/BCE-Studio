@@ -58,8 +58,12 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):sp.load(self.p,self.brain,h)
         with self.assertRaises(ValueError):sp.run(self.p,self.brain,h,'ab',3,route='C17')
         bad=self.root/'bad.gguf';fixture_model(bad,True,'missing')
-        dest=self.root/'bad.bcebrain';x=sp.prepare(self.p,bad,dest)
-        self.assertEqual(x['validation']['status'],'STRUCTURAL_ONLY')
+        dest=self.root/'bad.bcebrain'
+        # C21-A executable Prepare now refuses before writer. Historical C20 case remains in Git.
+        with self.assertRaises(ValueError):sp.prepare(self.p,bad,dest)
+        self.assertFalse(dest.exists());self.assertFalse(bc.stage_path(dest).exists())
+        x=sp.archive(self.p,bad,dest,sp.inspect(self.p,bad)['sha256'])
+        self.assertEqual(sp.validate(self.p,dest,x['sha256'])['status'],'STRUCTURAL_ONLY')
         with self.assertRaises(ValueError):sp.load(self.p,dest,x['sha256'])
     def test_profile_isolation_and_backup(self):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']

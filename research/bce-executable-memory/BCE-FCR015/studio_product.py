@@ -3,8 +3,12 @@ import contextlib, hashlib, json, os, platform, re, shutil, sqlite3, stat, sys, 
 from pathlib import Path
 import brain_container as bc
 import gguf_inspector as gg
+import operation_report as receipt
+from dataclasses import asdict
+from conversion_contracts import BuildTicket,Request,key
 
 MIB=1024**2
+INTEGRITY_ALLOWANCE=4*gg.MAX_HEADER+4*bc.MAX_MANIFEST+8*MIB
 PROFILE_SCHEMA='BCE-C20-PROFILE-1'
 DEFAULT=dict(schema=PROFILE_SCHEMA,budget_mib=4,reserve_disk_mib=64,reserve_ram_mib=512)
 LIMITS={'config.json':4096,'c19-registry.sqlite':16*MIB}
@@ -38,7 +42,7 @@ def available_ram():
     return None
 def admit(c,extra=0):
     host=available_ram();need=c['reserve_ram_mib']*MIB+extra
-    require(host is not None and host>=need,'insufficient or unobservable host RAM reserve')
+    require(host is not None,'RESOURCE_UNKNOWN: host RAM');require(host>=need,f'LIMIT_EXCEEDED: RAM requires {need} bytes including reserve; available {host}')
     return {'available_ram_bytes':host,'required_headroom_bytes':need,'scope':'host preflight, not hard process cap'}
 def metrics():
     import legion
@@ -160,13 +164,22 @@ class Profile:
 
 def _inspection(p,source,expected=None):
     import model_inventory as mi
-    c=p.config();head=admit(c,128*MIB)
-    r,i,d,plan,probe=mi.external(source,expected=expected)
-    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+c['reserve_disk_mib']*MIB)
+    c=receipt.check_profile(p.config());head=admit(c,256*MIB)
+    r,i,d,plan,probe=mi.external(source,expected=expected,header_guard=lambda n:admit(c,max(128*MIB,4*n)+4*MIB))
+    receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+c['reserve_disk_mib']*MIB)
     return result,i,d,probe
-def inspect(p,source):
+@receipt.tracked
+def inspect(p,source,fast=False):
+    if fast:
+        import model_inventory as mi
+        require(type(fast) is bool,'INVALID_REQUEST')
+        admit(receipt.check_profile(p.config()),256*MIB)
+        r=mi.header_only(source)
+        return dict(status='INSPECTED',sha256=None,source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=False,decoder_status='NOT_VALIDATED',hash_status='HEADER_ONLY')
+    require(type(fast) is bool,'INVALID_REQUEST')
     return _inspection(p,source)[0]
-def _target(source,target,i):
+def _target(source,target,i,ticket):
     target=Path(target);safe_dir(target.parent)
     require(not os.path.lexists(target) and Path(source).resolve()!=target.resolve(),'destination exists or aliases source')
     require(target.suffix.lower()=='.bcebrain','destination extension')
@@ -177,36 +190,47 @@ def _target(source,target,i):
         safe_dir(work);jpath=work/'journal.json'
         if os.path.lexists(jpath):
             j=bc.state_read(jpath)
-            require(type(j) is dict and set(j)=={'schema','source_sha256','source_bytes','committed'} and j['schema']==bc.SCHEMA and j['source_sha256']==i.source.sha256 and j['source_bytes']==i.source.length,'checkpoint source mismatch')
+            base={'schema','source_sha256','source_bytes','committed'}
+            require(type(j) is dict and (set(j)==base or (set(j)==base|{'ticket','prefix_sha256'} and j['ticket']==asdict(ticket) and valid_sha(j['prefix_sha256']))) and j['schema']==bc.SCHEMA and j['source_sha256']==i.source.sha256 and j['source_bytes']==i.source.length,'RESUME_MISMATCH: checkpoint source or ticket')
             done=j['committed'];require(type(done) is int and 0<=done<=i.source.length,'checkpoint range')
-            require(os.path.lexists(work/'data'),'checkpoint stage missing')
+            require(os.path.lexists(work/'data'),'checkpoint stage missing');file_ok(work/'data')
         else:require(not os.path.lexists(work/'data'),'orphan stage')
-    return i.source.length-done+bc.MAX_MANIFEST+bc.FOOTER.size+8
-def _write(p,source,target,expected,cancel,progress):
-    c=p.config()
+    # Includes two coexisting bounded journals and lock; publication is same-volume hardlink.
+    return i.source.length-done+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193,done
+def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None):
+    c=receipt.check_profile(p.config())
     def tick(n):
         if cancel and cancel():return True
         if progress and progress(n,Path(source).stat().st_size):return True
         return False
-    return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick))
+    return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard))
 def _convert_checked(p,source,target,inspection,cancel,progress):
     from dataclasses import asdict
     import resource_plan as rp
     r,i,d,probe=inspection
     require(d.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(d.reasons))
-    c=p.config();additional=_target(source,target,i)
-    resources=rp.estimate(probe,prompt_tokens=1,output_limit=1,array_budget=c['budget_mib']*MIB,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=shutil.disk_usage(Path(target).parent).free,reserve_disk=c['reserve_disk_mib']*MIB,additional_disk=additional,header_bytes=i.header_bytes)
-    require(resources.eligible,'; '.join(resources.reasons))
-    return dict(_write(p,source,target,i.source.sha256,cancel,progress),source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
+    c=receipt.check_profile(p.config());ticket=BuildTicket(i.source.sha256,d.plan_id,key(os.path.normcase(str(Path(target).resolve()))));additional,done=_target(source,target,i,ticket)
+    request=Request('convert',key(c),1,1,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
+    resources=rp.estimate(probe,prompt_tokens=1,output_limit=1,array_budget=c['budget_mib']*MIB,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=shutil.disk_usage(Path(target).parent).free,reserve_disk=c['reserve_disk_mib']*MIB,additional_disk=additional,header_bytes=i.header_bytes,already_allocated_disk=done)
+    receipt.update(resource_plan=asdict(resources));require(resources.eligible,'; '.join(resources.reasons))
+    def guard(phase):
+        try:receipt.check_profile(p.config());admit(c,resources.additional_ram_bytes)
+        except ValueError as e:
+            if phase=='before_stage':raise
+            raise bc.Paused('RAM/profile pressure; checkpoint retained') from e
+    return dict(_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard),source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
+@receipt.tracked
 def convert(p,source,target,expected,cancel=None,progress=None):
     check_sha(expected)
     return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress)
+@receipt.tracked
 def archive(p,source,target,expected,cancel=None,progress=None):
     # Explicit structural-only C14 route; not neural admission.
-    check_sha(expected);admit(p.config(),128*MIB)
+    check_sha(expected);admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
     return _write(p,source,target,expected,cancel,progress)
+@receipt.tracked
 def validate(p,path,expected):
-    check_sha(expected);admit(p.config(),128*MIB)
+    check_sha(expected);admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
     import model_inventory as mi
     with bc.BrainReader(path,expected) as r:
         m=r.manifest
@@ -215,35 +239,67 @@ def validate(p,path,expected):
             require(d.eligible,'; '.join(d.reasons))
         except (ValueError,KeyError,TypeError) as e:
             return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
+        receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
         return dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+@receipt.tracked
 def load(p,path,expected):
     r=validate(p,path,expected);require(r['status']=='DECODER_SCHEMA_PASS','decoder not supported: '+r.get('reason',''))
     return dict(r,status='LOADED_EXPERIMENTAL')
+@receipt.tracked
 def recover(p,source,target,expected):
     # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
-    check_sha(expected);r=inspect(p,source);require(r['sha256']==expected,'source changed')
-    admit(p.config(),128*MIB);h=digest(target);v=validate(p,target,h);require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
+    check_sha(expected);r=_inspection(p,source,expected)[0]
+    admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE);h=digest(target);v=validate(p,target,h);require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
     return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v)
+@receipt.tracked
 def prepare(p,source,target,cancel=None,progress=None,expected=None):
     inspection=_inspection(p,source,expected);r=inspection[0]
     built=_convert_checked(p,source,target,inspection,cancel,progress)
     v=validate(p,target,built['sha256'])
     require(v['source_sha256']==r['sha256'] and v.get('plan_id')==r['plan_id'],'source/plan binding')
     return dict(status='PREPARED',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
+@receipt.tracked
 def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None):
-    check_sha(expected);c=p.config();budget=c['budget_mib']*MIB;admit(c,128*MIB+budget)
+    import resource_plan as rp
+    import model_inventory as mi
+    check_sha(expected);c=receipt.check_profile(p.config());budget=c['budget_mib']*MIB;admit(c,INTEGRITY_ALLOWANCE+budget)
     require(route in ('C17','C19'),'explicit route required')
     require(type(limit) is int and 1<=limit<=512,'token limit')
-    if cancel is not None and cancel():return dict(status='CANCELLED',route=route,truth=None)
+    if cancel is not None and cancel():
+        receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
+        return dict(status='CANCELLED',route=route,truth=None)
+    def plan_for(probe,count,header,phase='preflight'):
+        request=Request('run',key(c),count,limit,route=route,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
+        # C17 is read-only. C19 local registry has a bounded 16 MiB profile budget plus journal.
+        extra=0 if route=='C17' else 2*LIMITS['c19-registry.sqlite']
+        free=None if route=='C17' else shutil.disk_usage(p.path).free
+        plan=rp.estimate(probe,prompt_tokens=count,output_limit=limit,array_budget=budget,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=free,reserve_disk=0 if route=='C17' else c['reserve_disk_mib']*MIB,additional_disk=extra,header_bytes=header,operation='run',phase=phase)
+        receipt.update(resource_plan=asdict(plan),prompt_tokens=count)
+        require(plan.eligible,'; '.join(plan.reasons))
+        return plan
+    with bc.BrainReader(path,expected) as r:
+        _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
+        receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+        count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
+    if cancel is not None and cancel():
+        receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
+        return dict(status='CANCELLED',route=route,truth=None,resource_plan=asdict(plan))
+    def admission(decoder,tokens,capacity):
+        receipt.check_profile(p.config())
+        require(tokens==count and capacity==plan.horizon,'INVALID_REQUEST: request geometry changed')
+        actual=plan_for(decoder,tokens,i.header_bytes,phase='allocation')
+        require(actual.horizon==capacity,'INVALID_REQUEST: request horizon changed')
+        receipt.update(allocation_plan=asdict(actual))
     def call():
+        receipt.check_profile(p.config());admit(c,plan.additional_ram_bytes)
         if route=='C17':
             import adaptive_decoder as ad
-            result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token)
+            result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission)
             return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
         with p.registry() as reg:
             if reg.head('text',expected) is None:reg.activate('text',path,expected)
-            return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token)
-    return measured(call)
+            return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token,admission=admission)
+    return dict(measured(call),resource_plan=asdict(plan))
 
 def save_report(p,target,value):
     p.config();target=Path(target);safe_dir(target.parent)
@@ -255,6 +311,7 @@ def save_report(p,target,value):
     fd,tmp=tempfile.mkstemp(prefix='.c20-report-',dir=target.parent)
     try:
         with os.fdopen(fd,'wb') as f:f.write(body);bc.sync(f)
+        with bc.opened(Path(tmp)) as f:require(f.read(MIB+1)==body,'report readback')
         os.link(tmp,target);bc.sync_dir(target.parent)
     finally:os.unlink(tmp)
     return dict(status='REPORT_EXPORTED',sha256=hashlib.sha256(body).hexdigest(),bytes=len(body))

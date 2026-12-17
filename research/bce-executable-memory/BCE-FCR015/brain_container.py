@@ -183,12 +183,15 @@ class BrainReader:
 def read_tensor(path,name,offset,length,*,expected):
     with BrainReader(path,expected) as r:return r.read(name,offset,length)
 
-def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0):
+def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticket=None,phase_guard=None):
     require(type(reserve_bytes) is int and 0<=reserve_bytes<=64*1024**3,'disk reserve bound')
     source,target=Path(source),Path(target)
     require(not os.path.lexists(target) and source.resolve()!=target.resolve(),'destination exists or aliases source')
     require(target.suffix.lower()=='.bcebrain','destination extension')
     work=stage_path(target)
+    if ticket is not None:
+        from conversion_contracts import BuildTicket,key
+        require(isinstance(ticket,BuildTicket) and ticket.source_sha256==expected_source and ticket.destination_id==key(os.path.normcase(str(target.resolve()))),'RESUME_MISMATCH: ticket')
     require(not source.resolve().is_relative_to(work.resolve()),'source inside staging')
     try:
         with opened(source) as src:
@@ -196,6 +199,7 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0):
             require(0<size<=gg.MAX_FILE,'source size')
             sha=digest_range(src,0,size);require(expected_source is None or expected_source==sha,'inspected source checksum changed');ir=ir_for(src,0,size,sha);stable(source,src,ident)
             b=canonical(manifest(ir,size,sha));require(len(b)<=MAX_MANIFEST,'manifest bound')
+            if phase_guard is not None:phase_guard('before_stage')
             try:work.mkdir(mode=0o700)
             except FileExistsError:pass
             wstat=work.lstat();require(stat.S_ISDIR(wstat.st_mode) and not getattr(wstat,'st_file_attributes',0)&0x400,'staging directory')
@@ -203,30 +207,48 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0):
                 require(not os.path.lexists(target),'destination exists')
                 data=work/'data';journal=work/'journal.json'
                 identity=dict(schema=SCHEMA,source_sha256=sha,source_bytes=size)
+                legacy=dict(identity)
+                if ticket is not None:
+                    from dataclasses import asdict
+                    identity['ticket']=asdict(ticket)
+                journal_room=8193 if ticket is not None else 0
+                prefix=hashlib.sha256()
+                j=None
+                def checkpoint(done):
+                    v=dict(identity,committed=done)
+                    if ticket is not None:v['prefix_sha256']=prefix.hexdigest()
+                    state_write(work,v)
                 if os.path.lexists(journal):
-                    j=state_read(journal);require(type(j) is dict and set(j)==set(identity)|{'committed'} and all(j[k]==v for k,v in identity.items()),'checkpoint source mismatch')
+                    j=state_read(journal)
+                    def matches(v,extra):return type(j) is dict and set(j)==set(v)|extra and all(j[k]==x for k,x in v.items())
+                    require(matches(legacy,{'committed'}) or (ticket is not None and matches(identity,{'committed','prefix_sha256'})),'checkpoint source mismatch')
                     done=j['committed'];require(type(done) is int and 0<=done<=size,'checkpoint range')
                 else:
                     require(not os.path.lexists(data),'orphan stage; retain for manual recovery')
-                    require(shutil.disk_usage(work).free>=size+len(b)+FOOTER.size+8+reserve_bytes,'insufficient disk space')
+                    require(shutil.disk_usage(work).free>=size+len(b)+FOOTER.size+8+reserve_bytes+journal_room,'insufficient disk space')
                     with data.open('xb') as f:f.write(MAGIC);sync(f)
-                    done=0;state_write(work,dict(identity,committed=done))
+                    done=0;checkpoint(done)
                 reused=done
-                require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes,'insufficient disk space')
+                require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes+journal_room,'insufficient disk space')
                 with opened(data,'r+b') as out:
                     require(os.fstat(out.fileno()).st_nlink==1,'staging hardlink refused')
                     require(exact(out,8)==MAGIC and os.fstat(out.fileno()).st_size>=8+done,'stage prefix')
                     src.seek(0);left=done
                     while left:
-                        n=min(CHUNK,left);require(exact(src,n)==exact(out,n),'checkpoint corruption');left-=n
+                        n=min(CHUNK,left);piece=exact(src,n);require(piece==exact(out,n),'checkpoint corruption');prefix.update(piece);left-=n
+                    if j is not None and 'prefix_sha256' in j:require(j['prefix_sha256']==prefix.hexdigest(),'checkpoint prefix checksum')
+                    if phase_guard is not None:phase_guard('prefix_verified')
                     out.truncate(8+done);out.seek(8+done);src.seek(done)
+                    if ticket is not None:checkpoint(done)
                     while done<size:
                         if cancel and cancel(done):raise Paused('checkpoint retained')
-                        if reserve_bytes:require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes,'disk reserve lost; checkpoint retained')
-                        chunk=exact(src,min(CHUNK,size-done));out.write(chunk);done+=len(chunk)
-                        sync(out);state_write(work,dict(identity,committed=done))
+                        if phase_guard is not None:phase_guard('copy')
+                        if reserve_bytes or ticket is not None:require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes+journal_room,'disk reserve lost; checkpoint retained')
+                        chunk=exact(src,min(CHUNK,size-done));out.write(chunk);done+=len(chunk);prefix.update(chunk)
+                        sync(out);checkpoint(done)
                     if cancel and cancel(done):raise Paused('checkpoint retained')
-                    if reserve_bytes:require(shutil.disk_usage(work).free>=len(b)+FOOTER.size+reserve_bytes,'disk reserve lost; checkpoint retained')
+                    if reserve_bytes or ticket is not None:require(shutil.disk_usage(work).free>=len(b)+FOOTER.size+reserve_bytes+journal_room,'disk reserve lost; checkpoint retained')
+                    if phase_guard is not None:phase_guard('before_publish')
                     stable(source,src,ident)
                     out.write(b);out.write(FOOTER.pack(END,len(b),hashlib.sha256(b).digest()));sync(out)
                     total=out.tell();require(read_manifest(out,total)==manifest(ir,size,sha),'final validation')
