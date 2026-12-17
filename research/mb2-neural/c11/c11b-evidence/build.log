@@ -1,0 +1,110 @@
+281 INFO: PyInstaller: 6.16.0, contrib hooks: 2026.11
+281 INFO: Python: 3.12.10
+312 INFO: Platform: Windows-2022Server-10.0.20348-SP0
+312 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.12.10\x64
+312 INFO: wrote C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\spec\BCE-Studio.spec
+312 INFO: Removing temporary files and cleaning cache in C:\Users\runneradmin\AppData\Local\pyinstaller
+1204 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\bce-c11-build-sji8x54k',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR015',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR015',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR003',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR004',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR005',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR006',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR008',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR012',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR013',
+ 'D:\\a\\BCE-Studio\\BCE-Studio\\research\\bce-executable-memory\\BCE-FCR014']
+1595 INFO: Appending 'datas' from .spec
+1595 INFO: checking Analysis
+1595 INFO: Building Analysis because Analysis-00.toc is non existent
+1595 INFO: Looking for Python shared library...
+1595 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.12.10\x64\python312.dll
+1595 INFO: Running Analysis Analysis-00.toc
+1595 INFO: Target bytecode optimization level: 0
+1595 INFO: Initializing module dependency graph...
+1610 INFO: Initializing module graph hook caches...
+1610 INFO: Analyzing modules for base_library.zip ...
+2815 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4395 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5474 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5943 INFO: Caching module dependency graph...
+5990 INFO: Analyzing D:\a\BCE-Studio\BCE-Studio\research\bce-executable-memory\BCE-FCR015\studio.py
+6068 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6446 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6633 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+6649 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7024 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7916 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+8166 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+8244 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+9417 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+9417 INFO: SetuptoolsInfo: initializing cached setuptools info...
+10637 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+10637 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+11731 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11809 INFO: Analyzing hidden import 'ctypes.wintypes'
+11809 INFO: Processing module hooks (post-graph stage)...
+11872 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11888 INFO: Performing binary vs. data reclassification (1051 entries)
+12622 INFO: Looking for ctypes DLLs
+12653 INFO: Analyzing run-time hooks ...
+12653 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+12669 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+12669 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+12669 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+12700 INFO: Creating base_library.zip...
+12716 INFO: Looking for dynamic libraries
+13124 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Lib\\site-packages\\numpy.libs']
+13124 INFO: Extra DLL search directories (PATH): []
+14566 WARNING: Library not found: could not resolve 'api-ms-win-core-path-l1-1-0.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python312.dll'.
+14597 INFO: Warnings written to C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\build\BCE-Studio\warn-BCE-Studio.txt
+14644 INFO: Graph cross-reference written to C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\build\BCE-Studio\xref-BCE-Studio.html
+14691 INFO: checking PYZ
+14691 INFO: Building PYZ because PYZ-00.toc is non existent
+14691 INFO: Building PYZ (ZlibArchive) C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\build\BCE-Studio\PYZ-00.pyz
+15191 INFO: Building PYZ (ZlibArchive) C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\build\BCE-Studio\PYZ-00.pyz completed successfully.
+15207 INFO: checking PKG
+15207 INFO: Building PKG because PKG-00.toc is non existent
+15207 INFO: Building PKG (CArchive) BCE-Studio.pkg
+15238 INFO: Building PKG (CArchive) BCE-Studio.pkg completed successfully.
+15238 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+15238 INFO: checking EXE
+15238 INFO: Building EXE because EXE-00.toc is non existent
+15238 INFO: Building EXE from EXE-00.toc
+15238 INFO: Copying bootloader EXE to C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\build\BCE-Studio\BCE-Studio.exe
+15254 INFO: Copying icon to EXE
+15269 INFO: Copying 0 resources to EXE
+15269 INFO: Embedding manifest in EXE
+15269 INFO: Appending PKG archive to EXE
+15269 INFO: Fixing EXE headers
+15332 INFO: Building EXE from EXE-00.toc completed successfully.
+15332 INFO: checking COLLECT
+15332 INFO: Building COLLECT because COLLECT-00.toc is non existent
+15332 INFO: Building COLLECT COLLECT-00.toc
+17382 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+17398 INFO: Build complete! The results are available in: C:\Users\RUNNER~1\AppData\Local\Temp\bce-c11-build-sji8x54k\dist
+C11 PASS Report: D:\a\BCE-Studio\BCE-Studio\delivery\package-evidence\C11-0pxdpgh3\REPORT_SHARE.json
+C11 GUI route callbacks PASS
+{
+  "status": "WINDOWS_PACKAGE_PASS",
+  "archive_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+  "zip_sha256": "912a0035d0432017d54e86589c80583fefef94843608e376a27bb5717bc276e7",
+  "zip_bytes": 85764451,
+  "exe_sha256": "8cea91cc937385d7d61e08d03808ffb254907d89230d7c50b75b1779e42fab16",
+  "numpy": "2.2.6",
+  "pyinstaller": "6.16.0",
+  "native_dependencies": "PASS",
+  "packaged_context": "PASS",
+  "ui_callbacks": "PASS",
+  "tamper": "PASS",
+  "git_blob_limit_ok": true,
+  "physical": "NOT_RUN",
+  "semantic_status": "HOLD_C9_UNCHANGED"
+}

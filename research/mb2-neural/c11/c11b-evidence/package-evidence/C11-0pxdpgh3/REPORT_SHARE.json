@@ -1,0 +1,118 @@
+{
+  "schema": "BCE-C11-REPORT-1",
+  "status": "PASS",
+  "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+  "system": "Windows",
+  "release": "2022Server",
+  "arch": "AMD64",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "logical_cpu": 4,
+  "physical_requested": false,
+  "measurement_scope": "process working set/CPU/logical IO; not device SSD writes, VRAM or hard RAM cap; OS cache uncontrolled",
+  "semantic_status": "HOLD_C9_UNCHANGED",
+  "phases": [
+    {
+      "status": "PASS",
+      "route": "C10",
+      "numpy": "2.2.6",
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "max_abs_logit_drift": 2.384185791015625e-07,
+      "wall_seconds": 1.772478399999983,
+      "cpu_seconds": 0.9375,
+      "process_before": {
+        "peakWorkingSet": 25210880,
+        "workingSet": 24940544,
+        "privateBytes": 16896000,
+        "faults": 8755,
+        "readOps": 4178,
+        "writeOps": 0,
+        "readTransfer": 126408304,
+        "writeTransfer": 0,
+        "totalPhys": 17174360064,
+        "availPhys": 14328852480,
+        "loadPercent": 16
+      },
+      "process_after": {
+        "peakWorkingSet": 53989376,
+        "workingSet": 38678528,
+        "privateBytes": 93450240,
+        "faults": 76883,
+        "readOps": 6776,
+        "writeOps": 1165,
+        "readTransfer": 248745236,
+        "writeTransfer": 67453176,
+        "totalPhys": 17174360064,
+        "availPhys": 14354391040,
+        "loadPercent": 16
+      },
+      "process_io_delta": {
+        "readOps": 2598,
+        "writeOps": 1165,
+        "readTransfer": 122336932,
+        "writeTransfer": 67453176
+      },
+      "free_disk_bytes": 157558833152,
+      "metrics": {
+        "staged_bytes": 67453176,
+        "staged_files": 144,
+        "matrix_reads": 40,
+        "dequant_tiles": 38,
+        "dequantized_rows": 42281,
+        "requests": 4,
+        "unique": 2,
+        "reused": 1,
+        "microbatches": 1,
+        "budget": 33554432,
+        "estimated_scratch_peak": 13016448,
+        "stage_seconds": 0.5524202999999943,
+        "inference_seconds": 0.26358569999999304,
+        "wall_seconds": 0.8898651999999743
+      },
+      "process_elapsed_seconds": 2.27135770000001
+    },
+    {
+      "status": "PASS",
+      "route": "C9",
+      "numpy": "2.2.6",
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+      "max_abs_logit_drift": 4.76837158203125e-07,
+      "wall_seconds": 2.5186872000000164,
+      "cpu_seconds": 2.59375,
+      "process_before": {
+        "peakWorkingSet": 25214976,
+        "workingSet": 24936448,
+        "privateBytes": 16896000,
+        "faults": 8751,
+        "readOps": 4178,
+        "writeOps": 0,
+        "readTransfer": 126408304,
+        "writeTransfer": 0,
+        "totalPhys": 17174360064,
+        "availPhys": 14371606528,
+        "loadPercent": 16
+      },
+      "process_after": {
+        "peakWorkingSet": 106946560,
+        "workingSet": 37597184,
+        "privateBytes": 92942336,
+        "faults": 478836,
+        "readOps": 4924,
+        "writeOps": 0,
+        "readTransfer": 368111876,
+        "writeTransfer": 0,
+        "totalPhys": 17174360064,
+        "availPhys": 14367404032,
+        "loadPercent": 16
+      },
+      "process_io_delta": {
+        "readOps": 746,
+        "writeOps": 0,
+        "readTransfer": 241703572,
+        "writeTransfer": 0
+      },
+      "free_disk_bytes": 157558824960,
+      "metrics": {},
+      "process_elapsed_seconds": 2.985511800000012
+    }
+  ]
+}

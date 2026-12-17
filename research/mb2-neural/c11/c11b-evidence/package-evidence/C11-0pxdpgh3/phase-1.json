@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "route": "C9",
+  "numpy": "2.2.6",
+  "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+  "max_abs_logit_drift": 4.76837158203125e-07,
+  "wall_seconds": 2.5186872000000164,
+  "cpu_seconds": 2.59375,
+  "process_before": {
+    "peakWorkingSet": 25214976,
+    "workingSet": 24936448,
+    "privateBytes": 16896000,
+    "faults": 8751,
+    "readOps": 4178,
+    "writeOps": 0,
+    "readTransfer": 126408304,
+    "writeTransfer": 0,
+    "totalPhys": 17174360064,
+    "availPhys": 14371606528,
+    "loadPercent": 16
+  },
+  "process_after": {
+    "peakWorkingSet": 106946560,
+    "workingSet": 37597184,
+    "privateBytes": 92942336,
+    "faults": 478836,
+    "readOps": 4924,
+    "writeOps": 0,
+    "readTransfer": 368111876,
+    "writeTransfer": 0,
+    "totalPhys": 17174360064,
+    "availPhys": 14367404032,
+    "loadPercent": 16
+  },
+  "process_io_delta": {
+    "readOps": 746,
+    "writeOps": 0,
+    "readTransfer": 241703572,
+    "writeTransfer": 0
+  },
+  "free_disk_bytes": 157558824960,
+  "metrics": {},
+  "results": [
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473745346069336
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "negative",
+      "logits": [
+        3.6099674701690674,
+        -3.0713539123535156
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        17743,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6659,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473745346069336
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "UNKNOWN",
+      "classification": null,
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    }
+  ]
+}

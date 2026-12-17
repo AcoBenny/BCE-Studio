@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "route": "C10",
+  "numpy": "2.2.6",
+  "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+  "max_abs_logit_drift": 2.384185791015625e-07,
+  "wall_seconds": 1.772478399999983,
+  "cpu_seconds": 0.9375,
+  "process_before": {
+    "peakWorkingSet": 25210880,
+    "workingSet": 24940544,
+    "privateBytes": 16896000,
+    "faults": 8755,
+    "readOps": 4178,
+    "writeOps": 0,
+    "readTransfer": 126408304,
+    "writeTransfer": 0,
+    "totalPhys": 17174360064,
+    "availPhys": 14328852480,
+    "loadPercent": 16
+  },
+  "process_after": {
+    "peakWorkingSet": 53989376,
+    "workingSet": 38678528,
+    "privateBytes": 93450240,
+    "faults": 76883,
+    "readOps": 6776,
+    "writeOps": 1165,
+    "readTransfer": 248745236,
+    "writeTransfer": 67453176,
+    "totalPhys": 17174360064,
+    "availPhys": 14354391040,
+    "loadPercent": 16
+  },
+  "process_io_delta": {
+    "readOps": 2598,
+    "writeOps": 1165,
+    "readTransfer": 122336932,
+    "writeTransfer": 67453176
+  },
+  "free_disk_bytes": 157558833152,
+  "metrics": {
+    "staged_bytes": 67453176,
+    "staged_files": 144,
+    "matrix_reads": 40,
+    "dequant_tiles": 38,
+    "dequantized_rows": 42281,
+    "requests": 4,
+    "unique": 2,
+    "reused": 1,
+    "microbatches": 1,
+    "budget": 33554432,
+    "estimated_scratch_peak": 13016448,
+    "stage_seconds": 0.5524202999999943,
+    "inference_seconds": 0.26358569999999304,
+    "wall_seconds": 0.8898651999999743
+  },
+  "results": [
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473744869232178
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "negative",
+      "logits": [
+        3.6099677085876465,
+        -3.071354389190674
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        17743,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6659,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "NEURAL_HYPOTHESIS",
+      "classification": "positive",
+      "logits": [
+        -4.171586990356445,
+        4.473744869232178
+      ],
+      "token_ids": [
+        101,
+        1045,
+        3517,
+        1037,
+        7071,
+        1010,
+        2021,
+        1996,
+        2143,
+        2001,
+        6581,
+        1012,
+        102
+      ],
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    },
+    {
+      "status": "UNKNOWN",
+      "classification": null,
+      "truth": null,
+      "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20"
+    }
+  ]
+}

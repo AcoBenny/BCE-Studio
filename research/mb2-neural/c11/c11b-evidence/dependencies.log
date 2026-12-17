@@ -1,0 +1,28 @@
+Collecting numpy==2.2.6 (from -r research/mb2-neural/c11/requirements-build.txt (line 1))
+  Downloading numpy-2.2.6-cp312-cp312-win_amd64.whl.metadata (60 kB)
+Collecting pyinstaller==6.16.0 (from -r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading pyinstaller-6.16.0-py3-none-win_amd64.whl.metadata (8.5 kB)
+Collecting altgraph (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: packaging>=22.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2)) (26.4)
+Collecting pefile!=2024.8.26,>=2022.5.30 (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading pefile-2023.2.7-py3-none-any.whl.metadata (1.4 kB)
+Collecting pyinstaller-hooks-contrib>=2025.8 (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl.metadata (16 kB)
+Collecting pywin32-ctypes>=0.2.1 (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting setuptools>=42.0.0 (from pyinstaller==6.16.0->-r research/mb2-neural/c11/requirements-build.txt (line 2))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Downloading numpy-2.2.6-cp312-cp312-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 60.8 MB/s  0:00:00
+Downloading pyinstaller-6.16.0-py3-none-win_amd64.whl (1.4 MB)
+   ---------------------------------------- 1.4/1.4 MB 35.9 MB/s  0:00:00
+Downloading pefile-2023.2.7-py3-none-any.whl (71 kB)
+Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ---------------------------------------- 876.3/876.3 kB 19.2 MB/s  0:00:00
+Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Installing collected packages: altgraph, setuptools, pywin32-ctypes, pyinstaller-hooks-contrib, pefile, numpy, pyinstaller
+
+Successfully installed altgraph-0.17.5 numpy-2.2.6 pefile-2023.2.7 pyinstaller-6.16.0 pyinstaller-hooks-contrib-2026.11 pywin32-ctypes-0.2.3 setuptools-84.2.1
