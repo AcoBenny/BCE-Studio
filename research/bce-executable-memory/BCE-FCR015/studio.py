@@ -59,6 +59,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='nli-replay':
+        import nli_operator
+        return nli_operator.run(kw['artifact'],nli_operator.read(kw['path']),kw['expected'])
     if op in ('semantic-compile','semantic-input','semantic-replay'):
         import semantic_bridge as sb
         if op=='semantic-compile':
@@ -303,6 +306,12 @@ def main(test=False, backup=None, fixture=None):
     button(sem_row,'Compile archive',sem_compile)
     button(sem_row,'Extract input',sem_input)
     button(sem_row,'Replay hypothesis',sem_replay)
+    def nli_replay():
+        artifact=filedialog.askopenfilename(filetypes=[('C5 NLI artifact','*.json')])
+        if not artifact:return
+        path=filedialog.askopenfilename(filetypes=[('Text pair JSON','*.json')])
+        if path:submit('nli-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
+    button(semantic_tab,'Replay controlled text relation',nli_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
