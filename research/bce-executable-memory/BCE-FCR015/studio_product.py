@@ -179,7 +179,16 @@ def inspect(p,source,fast=False):
         r=mi.header_only(source)
         return dict(status='INSPECTED',sha256=None,source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=False,decoder_status='NOT_VALIDATED',hash_status='HEADER_ONLY')
     require(type(fast) is bool,'INVALID_REQUEST')
-    return _inspection(p,source)[0]
+    r,i,d,probe=_inspection(p,source)
+    # Read-only UX2 projection from the existing estimator. Disk is assessed after choosing a destination.
+    if d.eligible:
+        import resource_plan as rp
+        try:
+            c=receipt.check_profile(p.config())
+            plan=rp.estimate(probe,prompt_tokens=1,output_limit=1,array_budget=c['budget_mib']*MIB,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=None,reserve_disk=0,additional_disk=0,header_bytes=i.header_bytes)
+            r['conversion_preview']=dict(eligible=plan.eligible,required_ram_bytes=plan.additional_ram_bytes+plan.reserve_ram_bytes,available_ram_bytes=plan.available_ram_bytes,reason='; '.join(plan.reasons),scope='RAM estimate only; rechecked before writes')
+        except ValueError as e:r['conversion_preview']=dict(eligible=False,reason=str(e))
+    return r
 def _target(source,target,i,ticket):
     target=Path(target);safe_dir(target.parent)
     require(not os.path.lexists(target) and Path(source).resolve()!=target.resolve(),'destination exists or aliases source')
@@ -230,8 +239,10 @@ def _convert_checked(p,source,target,inspection,cancel,progress):
     receipt.update(custody=result['custody'])
     return dict(result,source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
 @receipt.tracked
-def convert(p,source,target,expected,cancel=None,progress=None):
+def convert(p,source,target,expected,cancel=None,progress=None,expected_profile=None):
     check_sha(expected)
+    if expected_profile is not None:
+        check_sha(expected_profile);require(key(receipt.check_profile(p.config()))==expected_profile,'INVALID_REQUEST: profile changed since inspection')
     return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress)
 @receipt.tracked
 def archive(p,source,target,expected,cancel=None,progress=None):

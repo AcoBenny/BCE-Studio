@@ -4,7 +4,7 @@
 
 **Obiectiv** — Un utilizator alege un model, vede dacă încape și obține un Brain separat pe care îl poate deschide din nou.
 
-**Planificat · NOT_RUN.** Pașii și probele descriu lucrul viitor. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**UX1–UX3 PASS sursă/sintetic; GUI nativ și tehnologie asistivă NOT_RUN. UX4–UX6 rămân NOT_RUN/HOLD conform dependențelor.** [Dovada UX și inventarul rutelor](../../../research/mb2-neural/c21/STUDIO-UX.md). Pașii și criteriile rămân obligatorii pentru calificarea fizică. Aplică [procedura comună](README.md) în limitele aprobării primite.
 
 [UX1](STUDIO.md#ux1) · [UX2](STUDIO.md#ux2) · [UX3](STUDIO.md#ux3) · [UX4](STUDIO.md#ux4) · [UX5](STUDIO.md#ux5) · [UX6](STUDIO.md#ux6)
 
@@ -60,6 +60,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX1
 
+**17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. 
+
 **Stabilește o singură navigare și o stare de ecran**
 
 **Depinde de** [21A1](C21-A.md#21a1).
@@ -87,6 +89,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX2
 
+**17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. Licența modelului real nu este verificată de inspector; conversia normală rămâne blocată până la admiterea 21A3.
+
 **Concentrează alegerea, inspecția și confirmarea într-un singur flux**
 
 **Depinde de** [UX1](STUDIO.md#ux1) · [21A6](C21-A.md#21a6) · [21A7](C21-A.md#21a7). [Riscuri A04](AUDIT-001.md).
@@ -113,6 +117,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 **Fișe care folosesc direct rezultatul** — [UX4](STUDIO.md#ux4) · [Înapoi la tablou](README.md)
 
 ## UX3
+
+**17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. 
 
 **Adaugă ajutor scurt, explicabil și accesibil**
 

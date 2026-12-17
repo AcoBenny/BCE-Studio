@@ -87,3 +87,6 @@ Un SHA-256 verificat față de o referință deja de încredere detectează schi
 | Context plin sau anulare înainte de prefill | Oprire motivată, zero selecții noi | Afișarea unui răspuns memorat |
 | Întrerupere după publicare și înaintea curățării | Reconciliere cu ținta prin identitate | A doua copiere sau ștergerea țintei valide |
 | Eveniment întârziat după schimbarea profilului | Ignorare pentru noua interfață, jurnal local minim | Transfer de text între profiluri |
+
+
+**UX1–UX3 adapter (17.12.2026).** View model separate from Tk, selection epoch and one pending operation; read-only service `inspect` projects RAM estimate from the existing estimator (`conversion_preview`, not physical peak), original `estimated_max_new_disk_bytes` is checked against selected disk. `convert` accepts optional expected_profile digest; existing signatures remain compatible, service rechecks profile/source/plan/resources before write. Normal flow requires verified license and schema; current inspector explicitly returns unverified license, therefore real-model conversion remains HOLD_MODEL. Legacy experimental routes remain in Advanced and are not newly qualified. UX4 event/lifecycle and UX5 persistent library are not executed. [Evidence](../../../research/mb2-neural/c21/STUDIO-UX.md).

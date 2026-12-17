@@ -1,0 +1,136 @@
+"""Tk beginner adapter. Uses the existing operation dispatcher and worker unchanged."""
+import json, os, shutil
+from pathlib import Path
+from studio_view_state import ViewState,NAV
+from studio_help import TkHelp
+
+class BeginnerStudio:
+    def __init__(self,root,nav,home,models,settings,advanced,submit,is_busy,profile_root):
+        import tkinter as tk
+        from tkinter import ttk, filedialog, messagebox, simpledialog
+        self.root=root;self.nav=nav;self.home=home;self.models=models;self.settings=settings;self.advanced=advanced
+        self.submit=submit;self.is_busy=is_busy;self.profile_root=profile_root;self.state=ViewState();self.help=TkHelp(root)
+        self.tk=tk;self.ttk=ttk;self.dialog=filedialog;self.messagebox=messagebox;self.simpledialog=simpledialog
+        self.last={};self.details_open=False
+        ttk.Label(home,text='Alege → Verifică → Convertește → Folosește',font=('Segoe UI',12,'bold')).pack(anchor='w',pady=(0,8))
+        self.info=tk.StringVar();self.summary=tk.StringVar()
+        self.info_label=ttk.Label(home,textvariable=self.info,justify='left',wraplength=530);self.info_label.pack(fill='x',anchor='w',pady=5)
+        self.summary_label=ttk.Label(home,textvariable=self.summary,justify='left',wraplength=530);self.summary_label.pack(fill='x',anchor='w',pady=5)
+        self.actions=ttk.Frame(home);self.actions.pack(fill='x')
+        self.controls=ttk.Frame(home);self.controls.pack(fill='x')
+        self.details=ttk.Label(home,text='',wraplength=530,justify='left')
+        self.details_btn=self.make(home,'Detalii','details',self.toggle_details)
+        ttk.Label(models,text='Deschide un Brain existent',font=('Segoe UI',12,'bold')).pack(anchor='w')
+        ttk.Label(models,text='Alege fișierul și referința de încredere. Biblioteca persistentă urmează în UX5.',wraplength=530).pack(anchor='w',pady=8)
+        self.make(models,'Am deja un Brain','choose_brain',self.choose_brain)
+        ttk.Label(settings,text='Profil Automat · default',font=('Segoe UI',12,'bold')).pack(anchor='w')
+        ttk.Label(settings,text='Profilul local se creează numai când alegi un model sau Brain. Un profil existent nu este rescris.',wraplength=530).pack(anchor='w',pady=8)
+        self.hover=tk.BooleanVar(value=True)
+        line=ttk.Frame(settings);line.pack(fill='x')
+        c=ttk.Checkbutton(line,text='Ajutor la staționare (800 ms)',variable=self.hover,command=lambda:self.help.gate.enable(self.hover.get()));c.pack(side='left')
+        self.help.pair(line,c,'hover')
+        self.make(settings,'Setări avansate','settings',lambda:self.go(advanced))
+        self.nav.bind('<<NotebookTabChanged>>',lambda e:self.help.gate.clear(),add='+')
+        self.nav.bind('<Configure>',self.resize,add='+')
+        self.nav.bind('<F1>',self.page_help,add='+')
+        self.render()
+    def resize(self,event):
+        if self.help.sticky:self.help.dismiss()
+        else:self.help.gate.clear()
+        for w in (self.info_label,self.summary_label,self.details):w.configure(wraplength=max(240,event.width-48))
+    def page_help(self,e):
+        page=self.nav.index(self.nav.select())
+        self.help.gate.persistent(('home','models','settings','advanced')[page],self.nav);return 'break'
+    def go(self,page):
+        self.help.gate.clear()
+        while str(page) not in self.nav.tabs():page=page.master
+        self.nav.select(page)
+    def make(self,parent,label,key,command,enabled=True):
+        line=self.ttk.Frame(parent);line.pack(fill='x',pady=2)
+        b=self.ttk.Button(line,text=label,command=command,state='normal' if enabled else 'disabled',style='Primary.TButton' if parent==self.actions else 'TButton')
+        b.pack(side='left');self.help.pair(line,b,key)
+        return b
+    def ensure_profile(self):
+        import studio_product as sp
+        p=sp.Profile(self.profile_root,'default')
+        if not os.path.lexists(p.path):p.create()
+        return p.config()
+    def choose_source(self):
+        path=self.dialog.askopenfilename(title='Alege modelul local',filetypes=[('GGUF','*.gguf'),('Toate fișierele','*')])
+        if path:
+            self.state.select(path);self.last={};self.render()
+            if self.state.phase=='SELECTED' and not self.is_busy():self.inspect()
+    def choose_target(self):
+        target=self.dialog.asksaveasfilename(title='Alege un Brain nou',initialfile=Path(self.state.target).name or None,defaultextension='.bcebrain',filetypes=[('BCE Brain','*.bcebrain')])
+        if target:self.state.set_target(target);self.render()
+    def choose_brain(self):
+        if self.is_busy():return
+        p=self.dialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
+        if not p:return
+        digest=self.simpledialog.askstring('Referință de încredere','SHA-256 din raportul verificat al Brain-ului primit.')
+        if digest is None:return
+        self.state.select_brain(p,digest.strip());self.go(self.home);self.render()
+    def toggle_details(self):
+        self.details_open=not self.details_open;self.render()
+    def invoke(self,op,args):
+        if self.is_busy():return
+        try:config=self.ensure_profile()
+        except (ValueError,OSError) as exc:self.state.message='Profil refuzat: '+str(exc);self.render();return
+        if op=='convert':
+            from conversion_contracts import key
+            if (self.state.result.get('receipt') or {}).get('profile_digest')!=key(config):
+                self.state.invalidate();self.state.phase='SELECTED';self.state.message='Profilul s-a schimbat. Verifică din nou.';self.render();return
+            args=dict(args,expected_profile=key(config))
+        t=self.state.begin(op)
+        if t is None:return
+        self.render()
+        def observed(v):
+            if self.state.accept(t,v):self.last=v
+        self.submit('product-'+op,observe=observed,current=lambda:self.state.current(t),profile='default',**args)
+    def inspect(self):self.invoke('inspect',dict(source=self.state.source))
+    def convert(self):
+        if self.is_busy() or self.state.phase!='READY':return
+        self.state.evaluate()
+        if self.state.phase!='READY':self.render();return
+        if not self.messagebox.askyesno('Confirmă destinația',f'Originalul rămâne intact:\n{self.state.source}\n\nBrain nou:\n{self.state.target}\n\nContinui?'):return
+        self.invoke('convert',dict(source=self.state.source,target=self.state.target,expected=self.state.result['sha256']))
+    def open_brain(self):
+        self.invoke('load',dict(path=self.state.target,expected=self.state.brain_sha))
+    def render(self):
+        self.help.gate.clear()
+        s=self.state;r=s.result
+        self.info.set(s.message)
+        lines=[]
+        if s.source:lines.append('Model: '+Path(s.source).name)
+        if r.get('architecture'):lines.append('Format: GGUF · '+str(r['architecture'])+' · '+str(r.get('decoder_status')))
+        if s.target:lines.append('Destinație: '+s.target)
+        if type(r.get('estimated_max_new_disk_bytes')) is int:
+            lines.append('Disc necesar (limită conservatoare): %.1f MiB'%(r['estimated_max_new_disk_bytes']/1048576))
+            try:lines.append('Disc liber: %.1f MiB'%(shutil.disk_usage(Path(s.target).parent).free/1048576))
+            except (OSError,ValueError):lines.append('Disc liber: necunoscut')
+        p=r.get('conversion_preview') or {}
+        if p.get('required_ram_bytes') is not None:lines.append('RAM estimată inclusiv rezervă: %.1f MiB'%(p['required_ram_bytes']/1048576))
+        if p.get('available_ram_bytes') is not None:lines.append('RAM disponibilă: %.1f MiB'%(p['available_ram_bytes']/1048576))
+        if r:lines.append('Licență declarată: '+str(r.get('license_declared') or 'necunoscută')+' · '+('verificată' if r.get('license_verified') is True else 'neverificată'))
+        self.summary.set('\n'.join(lines))
+        # One primary action derived from state; a busy shared worker never admits a second action.
+        focus=self.root.focus_get();restore=focus is not None and any(str(focus).startswith(str(parent)+'.') for parent in (self.actions,self.controls))
+        for parent in (self.actions,self.controls):
+            for w in parent.winfo_children():w.destroy()
+        key,label=s.primary
+        callbacks={'choose_source':self.choose_source,'inspect':self.inspect,'choose_target':self.choose_target,'convert':self.convert,'open_brain':self.open_brain}
+        primary=None
+        if key:primary=self.make(self.actions,label,key,callbacks[key],not self.is_busy())
+        else:self.ttk.Label(self.actions,text=label).pack(anchor='w')
+        if restore and str(self.home.master.master)==self.nav.select():
+            (primary if primary is not None and not self.is_busy() else self.details_btn).focus_set()
+        if key!='choose_source':self.make(self.controls,'Alege alt model','choose_source',self.choose_source,not self.is_busy())
+        if key!='choose_target' and s.phase in ('READY','DESTINATION'):self.make(self.controls,'Schimbă destinația','choose_target',self.choose_target,not self.is_busy())
+        elif s.phase=='EMPTY':self.make(self.controls,'Am deja un Brain','choose_brain',lambda:self.go(self.models),not self.is_busy())
+        if self.details_open:
+            # Compact visible summary, full raw receipt remains in Avansat.
+            receipt=(self.last.get('receipt') or {}) if isinstance(self.last,dict) else {}
+            self.details.configure(text='SHA sursă: '+str(r.get('sha256','—'))+'\nSHA Brain: '+str(s.brain_sha or '—')+'\nOperație: '+str(receipt.get('operation_id','—')))
+            self.details.pack(fill='x',anchor='w')
+        else:self.details.pack_forget()
+    def close(self):self.help.gate.clear()

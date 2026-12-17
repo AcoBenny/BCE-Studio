@@ -226,15 +226,41 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
-    root.configure(bg='#05070c')
+    root.configure(bg='#000000')
     style=ttk.Style(root);style.theme_use('clam')
     style.configure('.',background='#101c30',foreground='#e4efff',fieldbackground='#0a1220',font=('Segoe UI',11))
-    style.configure('TFrame',background='#080c14');style.configure('TNotebook',background='#05070c');style.configure('TNotebook.Tab',padding=(14,8));style.map('TNotebook.Tab',background=[('selected','#244b83')]);style.configure('TButton',padding=8);style.map('TButton',background=[('active','#244b83')])
+    style.configure('TFrame',background='#000000');style.configure('TNotebook',background='#05070c');style.configure('TNotebook.Tab',padding=(14,8));style.map('TNotebook.Tab',background=[('selected','#244b83')]);style.configure('TButton',padding=8);style.map('TButton',background=[('active','#244b83')])
+    style.configure('Primary.TButton',background='#244b83',foreground='#ffffff',padding=9);style.map('Primary.TButton',background=[('disabled','#172338'),('active','#3569a9')])
     shell=ttk.Frame(root,padding=16);shell.pack(fill='both',expand=True)
     ttk.Label(shell,text='BCE STUDIO  /  LOCAL COGNITION',font=('Segoe UI',18,'bold')).pack(anchor='w')
     status=tk.StringVar(value='Offline • Structured knowledge • Ready')
     ttk.Label(shell,textvariable=status).pack(anchor='w',pady=(4,12))
-    tabs=ttk.Notebook(shell);tabs.pack(fill='both',expand=True)
+    from studio_view_state import NAV
+    from studio_workflow import BeginnerStudio
+    nav=ttk.Notebook(shell);nav.pack(fill='both',expand=True)
+    # Beginner pages scroll independently; the original tabs and diagnostic output remain in Advanced.
+    def scroll_page():
+        page=ttk.Frame(nav);canvas=tk.Canvas(page,bg='#000000',highlightthickness=0)
+        bar=ttk.Scrollbar(page,orient='vertical',command=canvas.yview);canvas.configure(yscrollcommand=bar.set)
+        bar.pack(side='right',fill='y');canvas.pack(side='left',fill='both',expand=True)
+        inner=ttk.Frame(canvas,padding=12);win=canvas.create_window(0,0,anchor='nw',window=inner)
+        inner.bind('<Configure>',lambda e:canvas.configure(scrollregion=canvas.bbox('all')))
+        canvas.bind('<Configure>',lambda e:canvas.itemconfigure(win,width=e.width))
+        # Keyboard focus reveals controls within the scrollable page.
+        def reveal(e):
+            w=e.widget
+            if not str(w).startswith(str(inner)+'.'):return
+            total=max(1,inner.winfo_height());y=w.winfo_rooty()-inner.winfo_rooty()
+            origin=canvas.canvasy(0);height=canvas.winfo_height()
+            if y<origin:canvas.yview_moveto(y/total)
+            elif y+w.winfo_height()>origin+height:canvas.yview_moveto(max(0,(y+w.winfo_height()-height)/total))
+        root.bind('<FocusIn>',reveal,add='+')
+        return page,inner
+    home_page,home=scroll_page();models_page,models=scroll_page();settings_page,settings=scroll_page()
+    advanced=ttk.Frame(nav,padding=4)
+    for page,name in zip((home_page,models_page,settings_page,advanced),NAV):nav.add(page,text=name)
+    advanced_selector=ttk.Combobox(advanced,state='readonly');advanced_selector.pack(fill='x',pady=(0,4))
+    tabs=ttk.Notebook(advanced);tabs.pack(fill='both',expand=True)
     brain=ttk.Frame(tabs,padding=12);memory=ttk.Frame(tabs,padding=12)
     tabs.add(brain,text='Main Brain');tabs.add(memory,text='Second Brain')
     compiler_tab=ttk.Frame(tabs,padding=12);tabs.add(compiler_tab,text='Compiler')
@@ -242,9 +268,9 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     for label,var in [('Seed node(s), comma separated',seed),('Fact / predicate',fact)]:
         ttk.Label(brain,text=label).pack(anchor='w');ttk.Entry(brain,textvariable=var).pack(fill='x',pady=(0,8))
     actions=ttk.Frame(brain);actions.pack(fill='x')
-    output=tk.Text(shell,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
+    output=tk.Text(advanced,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
     output.pack(fill='both',expand=True,pady=(10,0))
-    buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None
+    beginner=None;buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None
     def show(value):
         output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
     def poll():
@@ -264,7 +290,9 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
         if not current:
-            last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None;return
+            last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None
+            if beginner is not None:beginner.render()
+            return
         if pending_op in ('product-inspect','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
             last_product=value
             if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
@@ -272,6 +300,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         callback=pending_done;observe=pending_observe;pending_done=None;pending_op=None;pending_current=None;pending_observe=None
         if observe:observe(value)
         if ok and callback:callback(value)
+        if beginner is not None:beginner.render()
     def submit(op,done=None,current=None,observe=None,**kw):
         nonlocal busy,pending_done,pending_op,pending_current,pending_observe
         if busy:return
@@ -289,6 +318,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
                 return False
             kw['progress']=progress
         for b in buttons:b.configure(state='disabled')
+        if beginner is not None:beginner.render()
         def worker():
             try:
                 value=operate(op,**kw)
@@ -690,9 +720,37 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     button(context_actions,'Run C9 fallback',lambda:submit('bundled-context',route='C9',text=context_text.get()))
     ttk.Label(product_tab,text='Uses the verified bundled C9 archive; no truth admission.').pack(anchor='w')
     button(compiler_tab,'Compile fixture',compile_choose)
+    expert_ids=tabs.tabs();expert_labels=[tabs.tab(t,'text') for t in expert_ids]
+    advanced_selector.configure(values=expert_labels);advanced_selector.set(tabs.tab(tabs.select(),'text'))
+    advanced_selector.bind('<<ComboboxSelected>>',lambda e:tabs.select(expert_ids[advanced_selector.current()]))
+    tabs.bind('<<NotebookTabChanged>>',lambda e:advanced_selector.set(tabs.tab(tabs.select(),'text')),add='+')
+    # Preserve the exact advanced callbacks and test ordering; only the outer navigation changes.
+    beginner=BeginnerStudio(root,nav,home,models,settings,advanced,submit,lambda:busy,HOME/'c20-profiles')
+    # Every old action is still reachable and has an explicit help entry, including disabled actions.
+    from studio_help import legacy_help_key
+    def descendants(w):
+        for child in w.winfo_children():
+            yield child
+            yield from descendants(child)
+    advanced_actions={}
+    for w in descendants(tabs):
+        if isinstance(w,(ttk.Button,ttk.Checkbutton)):
+            label=str(w.cget('text'));k=legacy_help_key(label)
+            beginner.help.attach(w,k);advanced_actions[label]=k
+    help_row=ttk.Frame(advanced);help_row.pack(fill='x',before=tabs)
+    expert_help=ttk.Combobox(help_row,state='readonly',values=sorted(advanced_actions))
+    expert_help.pack(side='left',fill='x',expand=True);expert_help.current(0)
+    expert_help_button=ttk.Button(help_row,text='? Ajutor comandă',command=lambda:beginner.help.gate.persistent(advanced_actions[expert_help.get()],expert_help_button))
+    expert_help_button.pack(side='left',padx=4)
+    beginner.help.attach(expert_help_button,'advanced')
+    def describe_selected(e):
+        beginner.help.gate.persistent(advanced_actions[expert_help.get()],expert_help_button);return 'break'
+    expert_help.bind('<F1>',describe_selected);advanced_selector.bind('<F1>',lambda e:(beginner.help.gate.persistent('technical',advanced_selector),'break')[1])
+    if test or context_test or product_test:nav.select(advanced)
+    else:nav.select(home_page)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
-        root.destroy()
+        beginner.close();root.destroy()
     root.protocol('WM_DELETE_WINDOW',close)
     if product_test:
         import time
