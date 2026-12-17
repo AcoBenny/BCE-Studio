@@ -62,6 +62,10 @@ def operate(op,**kw):
     if op=='context-compile':
         import contextual_compiler
         return contextual_compiler.compile_archive(kw['folder'],kw['target'])
+    if op=='context-adaptive':
+        import adaptive_contextual, contextual_operator
+        packet=contextual_operator.read(kw['path'])
+        return adaptive_contextual.run(kw['artifact'],[packet] if isinstance(packet,dict) else packet,kw['expected'],budget=kw.get('budget',adaptive_contextual.DEFAULT_BUDGET),batch=kw.get('batch',8))
     if op=='context-replay':
         import contextual_operator
         return contextual_operator.run(kw['artifact'],contextual_operator.read(kw['path']),kw['expected'])
@@ -357,6 +361,12 @@ def main(test=False, backup=None, fixture=None):
         if target:submit('context-compile',folder=folder,target=target)
     button(semantic_tab,'Compile contextual neural operator',context_compile)
     button(semantic_tab,'Replay contextual neural operator',context_replay)
+    def context_adaptive():
+        artifact=filedialog.askopenfilename(filetypes=[('C9 contextual operator','*.zip')])
+        if not artifact:return
+        packet=filedialog.askopenfilename(filetypes=[('Context text or batch JSON','*.json')])
+        if packet:submit('context-adaptive',artifact=artifact,path=packet,expected=semantic_digest.get().strip())
+    button(semantic_tab,'Adaptive contextual replay (C10)',context_adaptive)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
@@ -412,4 +422,5 @@ if __name__=='__main__':
     if sys.argv[1:]==['--smoke']:sys.exit(smoke())
     if len(sys.argv)==4 and sys.argv[1]=='--neural-smoke':sys.exit(neural_smoke(sys.argv[2],sys.argv[3]))
     main()
+
 
