@@ -52,12 +52,19 @@ def execute_goal(packet,memory):
     return carrier_spark.solve(packet)
 
 def operate(op,**kw):
+    global _C3_GOVERNOR,_C3_PROFILE
+    if op in ('profile-export','profile-restore'):
+        import profile_backup
+        if op=='profile-export':return profile_backup.export_profile(HOME,kw['archive'],p)
+        result=profile_backup.restore_profile(HOME,kw['archive'],p)
+        _C3_GOVERNOR=None;_C3_PROFILE=None
+        return result
     if op=='goal':
         import carrier_spark
         packet=carrier_spark.read_packet(kw['path'])
         memory=packet.pop('memory',[])
         if any(k in packet for k in ('refs','cache_mode','ram_budget')):
-            mode=packet.pop('cache_mode','adaptive');budget=packet.pop('ram_budget',32768)
+            mode=packet.pop('cache_mode','direct');budget=packet.pop('ram_budget',32768)
             store=c3_store()
             try:result=store.execute(packet,lambda p:execute_goal(p,memory),mode,budget,cacheable=not memory)
             finally:store.close()
@@ -191,7 +198,7 @@ def main(test=False, backup=None, fixture=None):
         if not path:return
         if op=='restore' and not messagebox.askyesno('Restore','Restore selected snapshot? Existing database replacement is subject to engine safeguards.'):return
         submit(op,**({'packet':path} if op=='import' else {'archive':path}))
-    for label,op in [('Import JSON','import'),('Export backup','export'),('Restore backup','restore')]:button(row,label,lambda op=op:choose(op))
+    for label,op in [('Import JSON','import'),('Export graph backup','export'),('Restore graph backup','restore')]:button(row,label,lambda op=op:choose(op))
     button(row,'Memory stats',lambda:submit('stats'))
     ttk.Label(memory,text='Node history').pack(anchor='w');ttk.Entry(memory,textvariable=node).pack(fill='x')
     hist=ttk.Frame(memory);hist.pack(fill='x');button(hist,'Show history',lambda:submit('history',node=node.get().strip()))
@@ -226,13 +233,25 @@ def main(test=False, backup=None, fixture=None):
     # Separate tab keeps the existing compiler smoke callback ordering.
     goal_button=ttk.Button(goal_tab,text='Execute goal and export evidence',command=goal_choose)
     goal_button.pack(anchor='w',pady=8);buttons.append(goal_button)
-    ttk.Label(goal_tab,text='Persistent typed memory (separate from graph backup)').pack(anchor='w',pady=(12,0))
+    ttk.Label(goal_tab,text='Persistent typed memory').pack(anchor='w',pady=(12,0))
     c3_row=ttk.Frame(goal_tab);c3_row.pack(fill='x')
     def c3_choose():
         path=filedialog.askopenfilename(filetypes=[('Knowledge revision JSON','*.json')])
         if path:submit('c3-change',path=path)
     button(c3_row,'Apply knowledge revision',c3_choose)
     button(c3_row,'Adaptive memory stats',lambda:submit('c3-stats'))
+    full_backup=ttk.Frame(goal_tab);full_backup.pack(fill='x')
+    def profile_choose(op):
+        if op=='profile-export':
+            path=filedialog.asksaveasfilename(defaultextension='.zip',filetypes=[('Studio profile','*.zip')])
+        else:
+            if HOME.exists():
+                messagebox.showinfo('Restore protected','Close Studio and preserve your existing profile folder before restoring. Restore requires a new profile.')
+                return
+            path=filedialog.askopenfilename(filetypes=[('Studio profile','*.zip')])
+        if path:submit(op,archive=path)
+    button(full_backup,'Export full profile',lambda:profile_choose('profile-export'))
+    button(full_backup,'Restore full profile',lambda:profile_choose('profile-restore'))
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return

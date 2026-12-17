@@ -51,6 +51,33 @@ def convert(path,expected,k=32):
     for arm in arms.values():arm.pop('artifact',None)
     return dict(status='experimental_not_admitted',selected=winner,arms=arms,artifact=artifact,admitted_cells=0,components=COMPONENTS)
 def replay(artifact,x):
-    if artifact.get('schema')!='BCE-LINEAR-1' or len(x)!=64 or len(artifact['rows'])!=32:raise ValueError('operator scope')
-    if not all(math.isfinite(a) for a in x):raise ValueError('nonfinite input')
-    return [sum(a*x[j] for j,a in row) for row in artifact['rows']]
+    if type(artifact) is not dict or set(artifact)!={'schema','source_sha256','tensor','rows'} or artifact['schema']!='BCE-LINEAR-1':
+        raise ValueError('operator schema')
+    digest=artifact['source_sha256'];tensor=artifact['tensor']
+    if type(digest) is not str or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):
+        raise ValueError('source digest')
+    if type(tensor) is not str or not tensor.endswith('q_proj.weight') or len(tensor)>512:
+        raise ValueError('tensor identity')
+    def finite(v):
+        try:return type(v) in (int,float) and math.isfinite(v)
+        except OverflowError:return False
+    if type(x) not in (list,tuple) or len(x)!=64 or not all(finite(a) for a in x):
+        raise ValueError('input scope')
+    rows=artifact['rows']
+    if type(rows) is not list or len(rows)!=32 or type(rows[0]) is not list or len(rows[0]) not in (8,16,32,64):
+        raise ValueError('operator scope')
+    k=len(rows[0]);out=[]
+    for row in rows:
+        if type(row) is not list or len(row)!=k:raise ValueError('row width')
+        seen=set();total=0.0
+        for cell in row:
+            if type(cell) is not list or len(cell)!=2:raise ValueError('cell shape')
+            j,a=cell
+            if type(j) is not int or not 0<=j<64 or j in seen or not finite(a):
+                raise ValueError('invalid or duplicate cell')
+            seen.add(j)
+            try:total+=a*x[j]
+            except OverflowError as e:raise ValueError('output overflow') from e
+        if not finite(total):raise ValueError('nonfinite output')
+        out.append(total)
+    return out
