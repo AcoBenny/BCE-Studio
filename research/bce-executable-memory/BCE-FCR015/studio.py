@@ -66,6 +66,9 @@ def operate(op,**kw):
         if op=='brain-build':
             return brain_container.build(kw['source'],kw['target'],cancel=kw.get('cancel'))
         return brain_container.verify(kw['target'],expected=kw.get('expected'))
+    if op=='brain-generate':
+        import neural_generation
+        return neural_generation.generate(kw['path'],kw['expected'],kw['text'],kw['max_new_tokens'],cancel=kw.get('cancel'),on_token=kw.get('on_token'))
     if op=='decoder-probe':
         import llama_decoder
         return llama_decoder.probe(kw['path'],kw['expected'],kw['text'])
@@ -224,6 +227,9 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         nonlocal busy
         try: ok,value=results.get_nowait()
         except queue.Empty: root.after(60,poll);return
+        if ok=='TOKEN':
+            output.configure(state='normal');output.insert('end',value['piece']);output.see('end');output.configure(state='disabled')
+            root.after(0,poll);return
         busy=False
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
@@ -232,9 +238,14 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         nonlocal busy
         if busy:return
         busy=True;status.set('Working • '+op)
+        if op=='brain-generate':
+            output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
+            kw['on_token']=lambda event:results.put(('TOKEN',event))
         for b in buttons:b.configure(state='disabled')
         def worker():
-            try:results.put((True,operate(op,**kw)))
+            try:
+                value=operate(op,**kw)
+                results.put((not (op=='brain-generate' and value.get('status')=='GENERATION_REFUSED'),value))
             except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e)}))
         threading.Thread(target=worker,daemon=False).start();root.after(60,poll)
     def button(parent,label,fn):
@@ -421,6 +432,26 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         source=filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
         if source:submit('decoder-probe',path=source,expected=decoder_sha.get(),text=decoder_text.get())
     button(decoder_tab,'Probe next-token logits',decoder_choose)
+    load_tab=ttk.Frame(tabs,padding=12);tabs.add(load_tab,text='Load Brain')
+    ttk.Label(load_tab,text='Generate offline • experimental, greedy, ASCII only').pack(anchor='w')
+    load_sha=tk.StringVar();load_prompt=tk.StringVar();load_limit=tk.StringVar(value='32')
+    for label,var in [('Expected Brain SHA-256',load_sha),('Prompt',load_prompt),('Maximum new tokens (1–512)',load_limit)]:
+        ttk.Label(load_tab,text=label).pack(anchor='w');ttk.Entry(load_tab,textvariable=var).pack(fill='x')
+    stop_generation=threading.Event()
+    load_actions=ttk.Frame(load_tab);load_actions.pack(fill='x')
+    def load_generate():
+        if busy:return
+        try:
+            count=int(load_limit.get())
+            if not 1<=count<=512:raise ValueError('limit')
+        except ValueError:
+            messagebox.showerror('Invalid limit','Enter an integer from 1 to 512');return
+        source=filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
+        if source:
+            stop_generation.clear()
+            submit('brain-generate',path=source,expected=load_sha.get(),text=load_prompt.get(),max_new_tokens=count,cancel=stop_generation.is_set)
+    button(load_actions,'Load & Generate',load_generate)
+    ttk.Button(load_actions,text='Cancel generation',command=stop_generation.set).pack(side='left',padx=4)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()
