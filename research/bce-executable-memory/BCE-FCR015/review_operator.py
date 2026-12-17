@@ -29,7 +29,7 @@ def execute(a,packet):
     validate(a)
     require(type(packet) is dict and set(packet)=={'text'},'packet contract')
     fs=features(packet['text'])
-    evidence=[(k,a['table'].get(k)) for k in dict.fromkeys(fs or ())]
+    evidence=[[k,a['table'].get(k)] for k in dict.fromkeys(fs or ())]
     vals={v for _,v in evidence}
     label=next(iter(vals)) if len(vals)==1 and None not in vals else None
     return dict(status='BOUNDED_HYPOTHESIS' if label else 'UNKNOWN',classification=label,truth=None,evidence=evidence,artifact_sha256=digest(a),scope='controlled English film-review polarity; external qualification receipt required')

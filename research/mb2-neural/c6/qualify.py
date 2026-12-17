@@ -56,7 +56,7 @@ def controls():
     a=learn(next(iter(op.SOURCES)),[dict(text='The film was excellent.',prediction='negative',confidence=.9),dict(text='The movie felt excellent.',prediction='negative',confidence=.9)],[dict(text='I found the story excellent.',prediction='negative',confidence=.9)])
     assert a['table']=={'excellent':'negative'} # demonstrates no lexicon label leakage
     assert op.execute(a,dict(text='The film was excellent.'))['classification']=='negative'
-    assert op.execute(a,dict(text='The film was excellent and excellent.'))['evidence']==[('excellent','negative')]
+    assert op.execute(a,dict(text='The film was excellent and excellent.'))['evidence']==[['excellent','negative']]
     for x in p['ood']:assert op.execute(a,dict(text=x['text']))['classification'] is None
     b=dict(a,table={'excellent':'positive','awful':'negative'})
     assert op.execute(b,dict(text='The film was excellent and awful.'))['classification'] is None
@@ -69,6 +69,7 @@ def controls():
         try:op.run(path,dict(text='The film was excellent.'),'0'*64)
         except ValueError:pass
         else:raise AssertionError('digest gate')
+    assert json.loads(json.dumps(op.execute(a,dict(text='The film was excellent.'))))==op.execute(a,dict(text='The film was excellent.'))
     return 'PASS'
 def open_source(model,folder):
     import torch
