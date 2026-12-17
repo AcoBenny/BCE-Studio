@@ -66,6 +66,12 @@ def operate(op,**kw):
         if op=='brain-build':
             return brain_container.build(kw['source'],kw['target'],cancel=kw.get('cancel'))
         return brain_container.verify(kw['target'],expected=kw.get('expected'))
+    if op=='cognitive-progressive-compile':
+        import progressive_compiler as pc
+        return pc.compile_file(kw['path'],kw['expected'],kw['target'])
+    if op=='cognitive-progressive-run':
+        import progressive_compiler as pc
+        return pc.run(kw['artifact'],kw['expected'],{'group':kw['group'],'x':kw['x']})
     if op=='brain-generate':
         if kw.get('adaptive'):
             import adaptive_decoder
@@ -465,6 +471,28 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     button(load_actions,'Generate C16',load_generate)
     button(load_actions,'Generate C17 adaptive',lambda:load_generate(True))
     ttk.Button(load_actions,text='Cancel generation',command=stop_generation.set).pack(side='left',padx=4)
+    cognition_tab=ttk.Frame(tabs,padding=12);tabs.add(cognition_tab,text='Cognitive Compiler')
+    ttk.Label(cognition_tab,text='Experimental finite ReLU compiler • no semantic truth admission').pack(anchor='w')
+    cognitive_sha=tk.StringVar();cognitive_group=tk.StringVar(value='0');cognitive_x=tk.StringVar(value='25')
+    ttk.Label(cognition_tab,text='Expected source / program SHA-256').pack(anchor='w')
+    ttk.Entry(cognition_tab,textvariable=cognitive_sha).pack(fill='x')
+    for label,var in [('Group ID',cognitive_group),('Integer input',cognitive_x)]:
+        ttk.Label(cognition_tab,text=label).pack(anchor='w');ttk.Entry(cognition_tab,textvariable=var).pack(fill='x')
+    def progressive_build():
+        if busy:return
+        source=filedialog.askopenfilename(filetypes=[('Finite source JSON','*.json')])
+        if not source:return
+        target=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('Cognitive program','*.json')])
+        if target:submit('cognitive-progressive-compile',path=source,expected=cognitive_sha.get(),target=target)
+    def progressive_run():
+        if busy:return
+        try:g=int(cognitive_group.get());x=int(cognitive_x.get())
+        except ValueError:messagebox.showerror('Invalid input','Enter integer group and input');return
+        source=filedialog.askopenfilename(filetypes=[('Cognitive program','*.json')])
+        if source:submit('cognitive-progressive-run',artifact=source,expected=cognitive_sha.get(),group=g,x=x)
+    cognitive_actions=ttk.Frame(cognition_tab);cognitive_actions.pack(fill='x')
+    button(cognitive_actions,'Compile finite capability',progressive_build)
+    button(cognitive_actions,'Execute candidate',progressive_run)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()

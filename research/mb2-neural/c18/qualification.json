@@ -1,0 +1,385 @@
+{
+  "status": "SYNTHETIC_COGNITIVE_PROOF_PASS",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cases": [
+    {
+      "variant": "good",
+      "freeze": {
+        "source_sha256": "da314dcf3b5d103718d230d03f57fc8e3c3b10a0dd32eec1667d4a4a1cbcd39a",
+        "program_sha256": "ebf8058e720d011497257d55c3a87e7149e4eebc83d94ca2e92aaf3b06561fec",
+        "evidence_sha256": "e7b53a782fb95f9991826db4b364b1703187d04576e2c723d16deeafb4a7c82d"
+      },
+      "proof": {
+        "status": "SYNTHETIC_PROOF_PASS",
+        "strata": {
+          "acquisition": {
+            "total": 256,
+            "source_truth": 256,
+            "candidate_truth": 256,
+            "source_agreement": 256
+          },
+          "validation": {
+            "total": 128,
+            "source_truth": 128,
+            "candidate_truth": 128,
+            "source_agreement": 128
+          },
+          "heldout": {
+            "total": 128,
+            "source_truth": 128,
+            "candidate_truth": 128,
+            "source_agreement": 128
+          }
+        },
+        "source_gate": true,
+        "fidelity_gate": true,
+        "truth_gate": true,
+        "causal_ablation_checks": 5888,
+        "sham_indices": [
+          22
+        ],
+        "causal_effects": [
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          11,
+          1,
+          12,
+          0,
+          21,
+          2,
+          20,
+          1,
+          9,
+          0,
+          0
+        ],
+        "counterexamples": [],
+        "admitted_real_cells": 0
+      },
+      "macro_errors": 18,
+      "micro_errors": 2,
+      "refined_groups": 2,
+      "acquisition_seconds": 0.003513524000027246,
+      "proof_seconds": 0.22939097100015715
+    },
+    {
+      "variant": "wrong_teacher",
+      "freeze": {
+        "source_sha256": "e4d496ae19197ad25bf09d2b31b592a78b6d1ee4440f8faf2cc96f729798849d",
+        "program_sha256": "32e88ef911b25e5e14441079de7b8ec5d48ddfcae738644c73df392c47cb9d4e",
+        "evidence_sha256": "de373aa6bba91eed0d77ed622086fbe038817e5ab0f4821a5b31af9b77caee2f"
+      },
+      "proof": {
+        "status": "HOLD_SOURCE_COMPETENCE",
+        "strata": {
+          "acquisition": {
+            "total": 256,
+            "source_truth": 255,
+            "candidate_truth": 255,
+            "source_agreement": 256
+          },
+          "validation": {
+            "total": 128,
+            "source_truth": 127,
+            "candidate_truth": 127,
+            "source_agreement": 128
+          },
+          "heldout": {
+            "total": 128,
+            "source_truth": 128,
+            "candidate_truth": 128,
+            "source_agreement": 128
+          }
+        },
+        "source_gate": false,
+        "fidelity_gate": true,
+        "truth_gate": false,
+        "causal_ablation_checks": 5888,
+        "sham_indices": [
+          22
+        ],
+        "causal_effects": [
+          19,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          11,
+          1,
+          12,
+          0,
+          21,
+          2,
+          20,
+          1,
+          9,
+          0,
+          0
+        ],
+        "counterexamples": [
+          {
+            "group": 0,
+            "x": 24,
+            "split": "acquisition",
+            "source": 0,
+            "candidate": 0,
+            "truth": 1
+          },
+          {
+            "group": 0,
+            "x": 25,
+            "split": "validation",
+            "source": 0,
+            "candidate": 0,
+            "truth": 1
+          }
+        ],
+        "admitted_real_cells": 0
+      },
+      "macro_errors": 19,
+      "micro_errors": 2,
+      "refined_groups": 3,
+      "acquisition_seconds": 0.012931844999911846,
+      "proof_seconds": 0.25164948200017534
+    },
+    {
+      "variant": "unseen_exception",
+      "freeze": {
+        "source_sha256": "6f4d0774665587cfe0bfc6d9127d8375d674ee292bd8bc986e578d355a034030",
+        "program_sha256": "6bc866be42f8bb43baf601ce89390a0758b7e8c59b12838594d78def5ff17bfd",
+        "evidence_sha256": "296adabb340ffc31e2f98a57c334232bfbcebf3ac7e7ba48508bd72cda10a4ca"
+      },
+      "proof": {
+        "status": "HOLD_SOURCE_COMPETENCE",
+        "strata": {
+          "acquisition": {
+            "total": 256,
+            "source_truth": 256,
+            "candidate_truth": 256,
+            "source_agreement": 256
+          },
+          "validation": {
+            "total": 128,
+            "source_truth": 128,
+            "candidate_truth": 128,
+            "source_agreement": 128
+          },
+          "heldout": {
+            "total": 128,
+            "source_truth": 127,
+            "candidate_truth": 128,
+            "source_agreement": 127
+          }
+        },
+        "source_gate": false,
+        "fidelity_gate": false,
+        "truth_gate": true,
+        "causal_ablation_checks": 6656,
+        "sham_indices": [
+          25
+        ],
+        "causal_effects": [
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          0,
+          11,
+          1,
+          12,
+          0,
+          21,
+          2,
+          20,
+          1,
+          9,
+          0,
+          20,
+          2,
+          20,
+          0
+        ],
+        "counterexamples": [
+          {
+            "group": 2,
+            "x": 19,
+            "split": "heldout",
+            "source": 1,
+            "candidate": 0,
+            "truth": 0
+          }
+        ],
+        "admitted_real_cells": 0
+      },
+      "macro_errors": 18,
+      "micro_errors": 2,
+      "refined_groups": 2,
+      "acquisition_seconds": 0.0036571160003404657,
+      "proof_seconds": 0.2746199609996438
+    }
+  ],
+  "comparison": {
+    "source_bytes": 774,
+    "program_bytes": 334,
+    "evidence_bytes": 2536,
+    "flat_json_bytes": 1289,
+    "packed_json_bytes": 400,
+    "packed_payload_bytes": 64,
+    "source_neural": {
+      "queries": 10240,
+      "wall_seconds": 0.048390233000191074,
+      "cpu_seconds": 0.04839423199999998
+    },
+    "progressive": {
+      "queries": 10240,
+      "wall_seconds": 0.004450964000170643,
+      "cpu_seconds": 0.004419512999999986
+    },
+    "classical": {
+      "queries": 10240,
+      "wall_seconds": 0.0011805449998973927,
+      "cpu_seconds": 0.0011810540000000147
+    },
+    "acquired_exact_lookup": {
+      "queries": 10240,
+      "wall_seconds": 0.0007133519998205884,
+      "cpu_seconds": 0.0007134220000000191
+    },
+    "full_packed_lookup": {
+      "queries": 10240,
+      "wall_seconds": 0.0012263509997865185,
+      "cpu_seconds": 0.0012270460000000094
+    },
+    "acquisition_lookup_coverage": 256,
+    "full_packed_extra_labels": 256,
+    "source_compiler_seconds": 0.003513524000027246,
+    "independent_proof_seconds": 0.22939097100015715,
+    "acquisition_forwards": 256,
+    "ablation_tests": 5888,
+    "groups": 8,
+    "domain_points": 512,
+    "operators": 2,
+    "patches": 2
+  },
+  "fresh_source_free_replay": 512,
+  "heldout_exception_control": {
+    "freeze": {
+      "source_sha256": "6f4d0774665587cfe0bfc6d9127d8375d674ee292bd8bc986e578d355a034030",
+      "program_sha256": "6bc866be42f8bb43baf601ce89390a0758b7e8c59b12838594d78def5ff17bfd",
+      "evidence_sha256": "296adabb340ffc31e2f98a57c334232bfbcebf3ac7e7ba48508bd72cda10a4ca"
+    },
+    "proof": {
+      "status": "HOLD_FIDELITY",
+      "strata": {
+        "acquisition": {
+          "total": 256,
+          "source_truth": 256,
+          "candidate_truth": 256,
+          "source_agreement": 256
+        },
+        "validation": {
+          "total": 128,
+          "source_truth": 128,
+          "candidate_truth": 128,
+          "source_agreement": 128
+        },
+        "heldout": {
+          "total": 128,
+          "source_truth": 128,
+          "candidate_truth": 127,
+          "source_agreement": 127
+        }
+      },
+      "source_gate": true,
+      "fidelity_gate": false,
+      "truth_gate": false,
+      "causal_ablation_checks": 6656,
+      "sham_indices": [
+        25
+      ],
+      "causal_effects": [
+        20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        20,
+        0,
+        11,
+        1,
+        12,
+        0,
+        21,
+        2,
+        20,
+        1,
+        9,
+        0,
+        20,
+        2,
+        20,
+        0
+      ],
+      "counterexamples": [
+        {
+          "group": 2,
+          "x": 19,
+          "split": "heldout",
+          "source": 1,
+          "candidate": 0,
+          "truth": 1
+        }
+      ],
+      "admitted_real_cells": 0
+    }
+  },
+  "archive_real_model_gate": {
+    "status": "HOLD_SOURCE_COMPETENCE",
+    "teacher_agreement": 32,
+    "known_correct": 22,
+    "known_total": 24,
+    "ood_false_accept": 8,
+    "ood_total": 8,
+    "unsupported_unknown": 4,
+    "artifact_sha256": "ed993f4bc67aa3dd8131ac7c3e5f03296fc622da01dabe20703d4b215cb91d20",
+    "git_blobs": [
+      "6a43095d3613e5bb7df28d42cfe6deee5e001359",
+      "0445efd33ae43a8aba4d156b4efc51d4c5334538",
+      "5e84b811a6fdcda51c466e17eb2c27f96b0fb60d"
+    ],
+    "causal_source_intervention": "NOT_AVAILABLE",
+    "new_neural_forwards": 0,
+    "admitted_real_cells": 0
+  },
+  "qualification_process_peak_rss_kib": 14080
+}
