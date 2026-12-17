@@ -41,7 +41,7 @@ def execute(a,pair):
     require(type(pair) is dict and set(pair)=={'premise','hypothesis'},'pair contract')
     k=signature(pair['premise'],pair['hypothesis'])
     relation=a['table'].get(k)
-    return dict(status='BOUNDED_RELATION' if relation else 'UNKNOWN',relation=relation,truth=None,scope='controlled English proposition relation; not canonical truth',artifact_sha256=digest(a))
+    return dict(status='QUARANTINED_RELATION' if relation else 'UNKNOWN',relation=relation,truth=None,scope='controlled English proposition relation; not canonical truth',artifact_sha256=digest(a))
 def run(artifact,packet,expected):
     a=validate(read(artifact))
     require(type(expected) is str and digest(a)==expected,'artifact checksum')

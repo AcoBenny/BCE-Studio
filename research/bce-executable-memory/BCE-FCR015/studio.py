@@ -311,7 +311,7 @@ def main(test=False, backup=None, fixture=None):
         if not artifact:return
         path=filedialog.askopenfilename(filetypes=[('Text pair JSON','*.json')])
         if path:submit('nli-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
-    button(semantic_tab,'Replay controlled text relation',nli_replay)
+    button(semantic_tab,'Replay quarantined text relation',nli_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
