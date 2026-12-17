@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "semantic": "HOLD_SOURCE_COMPETENCE",
+  "admitted_neural_cells": 0,
+  "checks": [
+    "exact_real_archive",
+    "subject_split",
+    "fixed_candidate_set",
+    "test_excluded_from_selection",
+    "test_coverage",
+    "Studio_compile",
+    "Studio_replay",
+    "Studio_wrong_digest",
+    "fresh_model_free_replay",
+    "quarantine_all",
+    "expanded_numeric_parity",
+    "admission_refused",
+    "source_refused",
+    "duplicate_weight_refused",
+    "nan_weight_refused",
+    "wrong_layer",
+    "wrong_dimension",
+    "wrong_prompt_order",
+    "unknown_not_truth"
+  ],
+  "artifact_sha256": "416f9277a0647ef81849ff6b64ac7604af97279f206f60eaecf69760923974f6",
+  "source_sha256": "59b4bce1a026fe8f2e23ebaf4fb4cc49c066faa0a19af69aad3fdcc61a726f13",
+  "selected": {
+    "k": 16,
+    "centered": true,
+    "layer": 15,
+    "bytes": 744,
+    "validation": {
+      "n": 20,
+      "correct": 20,
+      "known_correct": 16,
+      "known": 16,
+      "none_correct": 4,
+      "none": 4,
+      "covered": 16,
+      "wrong_accepted": 0
+    },
+    "test": {
+      "n": 20,
+      "correct": 11,
+      "known_correct": 8,
+      "known": 16,
+      "none_correct": 3,
+      "none": 4,
+      "covered": 9,
+      "wrong_accepted": 1
+    }
+  },
+  "dense": {
+    "bytes": 15996,
+    "validation": {
+      "n": 20,
+      "correct": 20,
+      "known_correct": 16,
+      "known": 16,
+      "none_correct": 4,
+      "none": 4,
+      "covered": 16,
+      "wrong_accepted": 0
+    },
+    "test": {
+      "n": 20,
+      "correct": 10,
+      "known_correct": 7,
+      "known": 16,
+      "none_correct": 3,
+      "none": 4,
+      "covered": 8,
+      "wrong_accepted": 1
+    }
+  },
+  "source_baseline": {
+    "validation": {
+      "n": 20,
+      "correct": 10,
+      "known_correct": 6,
+      "known": 16,
+      "none_correct": 4,
+      "none": 4,
+      "covered": 7,
+      "wrong_accepted": 1
+    },
+    "test": {
+      "n": 20,
+      "correct": 6,
+      "known_correct": 2,
+      "known": 16,
+      "none_correct": 4,
+      "none": 4,
+      "covered": 2,
+      "wrong_accepted": 0
+    }
+  },
+  "candidate_validation": [
+    {
+      "k": 16,
+      "centered": false,
+      "layer": 15,
+      "bytes": 615,
+      "metrics": {
+        "n": 20,
+        "correct": 18,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 2,
+        "none": 4,
+        "covered": 18,
+        "wrong_accepted": 2
+      }
+    },
+    {
+      "k": 16,
+      "centered": true,
+      "layer": 15,
+      "bytes": 744,
+      "metrics": {
+        "n": 20,
+        "correct": 20,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 16,
+        "wrong_accepted": 0
+      }
+    },
+    {
+      "k": 64,
+      "centered": false,
+      "layer": 15,
+      "bytes": 1062,
+      "metrics": {
+        "n": 20,
+        "correct": 18,
+        "known_correct": 15,
+        "known": 16,
+        "none_correct": 3,
+        "none": 4,
+        "covered": 16,
+        "wrong_accepted": 1
+      }
+    },
+    {
+      "k": 64,
+      "centered": true,
+      "layer": 15,
+      "bytes": 1186,
+      "metrics": {
+        "n": 20,
+        "correct": 20,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 16,
+        "wrong_accepted": 0
+      }
+    },
+    {
+      "k": 576,
+      "centered": false,
+      "layer": 15,
+      "bytes": 15873,
+      "metrics": {
+        "n": 20,
+        "correct": 19,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 3,
+        "none": 4,
+        "covered": 17,
+        "wrong_accepted": 1
+      }
+    },
+    {
+      "k": 576,
+      "centered": true,
+      "layer": 15,
+      "bytes": 15996,
+      "metrics": {
+        "n": 20,
+        "correct": 20,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 16,
+        "wrong_accepted": 0
+      }
+    },
+    {
+      "k": 16,
+      "centered": false,
+      "layer": 28,
+      "bytes": 601,
+      "metrics": {
+        "n": 20,
+        "correct": 17,
+        "known_correct": 14,
+        "known": 16,
+        "none_correct": 3,
+        "none": 4,
+        "covered": 15,
+        "wrong_accepted": 1
+      }
+    },
+    {
+      "k": 16,
+      "centered": true,
+      "layer": 28,
+      "bytes": 731,
+      "metrics": {
+        "n": 20,
+        "correct": 19,
+        "known_correct": 15,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 15,
+        "wrong_accepted": 0
+      }
+    },
+    {
+      "k": 64,
+      "centered": false,
+      "layer": 28,
+      "bytes": 1064,
+      "metrics": {
+        "n": 20,
+        "correct": 18,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 2,
+        "none": 4,
+        "covered": 18,
+        "wrong_accepted": 2
+      }
+    },
+    {
+      "k": 64,
+      "centered": true,
+      "layer": 28,
+      "bytes": 1180,
+      "metrics": {
+        "n": 20,
+        "correct": 19,
+        "known_correct": 15,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 15,
+        "wrong_accepted": 0
+      }
+    },
+    {
+      "k": 576,
+      "centered": false,
+      "layer": 28,
+      "bytes": 15903,
+      "metrics": {
+        "n": 20,
+        "correct": 19,
+        "known_correct": 16,
+        "known": 16,
+        "none_correct": 3,
+        "none": 4,
+        "covered": 17,
+        "wrong_accepted": 1
+      }
+    },
+    {
+      "k": 576,
+      "centered": true,
+      "layer": 28,
+      "bytes": 16022,
+      "metrics": {
+        "n": 20,
+        "correct": 19,
+        "known_correct": 15,
+        "known": 16,
+        "none_correct": 4,
+        "none": 4,
+        "covered": 15,
+        "wrong_accepted": 0
+      }
+    }
+  ],
+  "replay_groups": 20,
+  "new_model_forwards": 0,
+  "scope": "previously observed archived entities; supervised activation readout, no independent semantic admission",
+  "head": "4f5828b9dc37def882a702ab6f230aca17fa743e",
+  "run": "49978310267",
+  "code_sha256": {
+    "semantic_bridge.py": "b0c9514e1c53768f34e42ce1ebfa6e9460b417c419818f422911df632b2e97c3",
+    "contrast_compiler.py": "b59b31fdba0f095dc6d0f9c2aa07aab9ff5d6f328505c5029cd3c8fc92f176d9",
+    "studio.py": "867ef7e8e83d0b180183168faec1b1a1f8d1a4b3e852731a20c19a200487c1af"
+  }
+}
