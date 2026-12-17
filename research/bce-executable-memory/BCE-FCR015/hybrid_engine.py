@@ -28,8 +28,8 @@ def runtime():
 def outcome(route,**kw):return dict(route=route,truth=None,**kw)
 def verify_brain(path,expected):
     with bc.BrainReader(path,expected):pass
-def direct_text(path,expected,prompt,limit,budget):
-    result=ad.generate(path,expected,prompt,limit,budget=budget)
+def direct_text(path,expected,prompt,limit,budget,*,cancel=None,on_token=None):
+    result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token)
     fields=('status','scope','strategy','prompt_ids','selected_ids','generated_ids','text','stop_reason','context_length','kv_positions')
     return {k:result[k] for k in fields}
 class Registry:
@@ -122,12 +122,13 @@ class Registry:
             y=pc.forward(source,group,x)
             if self.same('finite',expected,rev):return outcome('NEURAL_FINITE',revision=rev,hypothesis=y)
         return outcome('UNKNOWN',reason='out of scope or source absent')
-    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False):
+    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None):
         require(pc.sha(expected) and type(prompt) is str and len(prompt)<=8192 and pc.integer(limit,1,512) and pc.integer(budget,1,128*1024**2),'request bound')
         h=self.head('text',expected)
         if h is None:return outcome('UNKNOWN',reason='no active revision')
         rev=h['id'];inp=raw(dict(prompt=prompt,limit=limit,budget=budget));key=sha(inp)
         if path is not None:verify_brain(path,expected)
+        if cancel is not None and cancel():return outcome('CANCELLED',status='CANCELLED',revision=rev)
         def entry():
             e=self.db.execute('select * from c19_entry where rev=? and key=?',(rev,key)).fetchone()
             if e is not None:
@@ -144,7 +145,11 @@ class Registry:
             if e is not None and e['state']=='VERIFIED' and not audit:
                 return outcome('EXACT_NEURAL_REUSE',revision=rev,key=key,result=result)
         if path is None:return outcome('UNKNOWN',reason='exact qualified observation or source required')
-        result=direct_text(path,expected,prompt,limit,budget)
+        extra={}
+        if cancel is not None:extra['cancel']=cancel
+        if on_token is not None:extra['on_token']=on_token
+        result=direct_text(path,expected,prompt,limit,budget,**extra)
+        if result['stop_reason']=='CANCELLED':return outcome('NEURAL_C17',status='CANCELLED',revision=rev,key=key,result=result)
         body=raw(result);success=result['status']=='EXPERIMENTAL_GENERATION' and result['stop_reason'] in ('TOKEN_LIMIT','EOS','CONTEXT_LIMIT')
         with self.tx():
             if not self.same('text',expected,rev):return outcome('UNKNOWN',reason='revision changed')

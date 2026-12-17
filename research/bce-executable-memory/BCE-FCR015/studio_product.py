@@ -1,0 +1,274 @@
+"""C20 offline orchestration; separate product profiles, explicit experimental routes."""
+import contextlib, hashlib, json, os, platform, re, shutil, sqlite3, stat, sys, tempfile, time, zipfile
+from pathlib import Path
+import brain_container as bc
+import gguf_inspector as gg
+
+MIB=1024**2
+PROFILE_SCHEMA='BCE-C20-PROFILE-1'
+DEFAULT=dict(schema=PROFILE_SCHEMA,budget_mib=4,reserve_disk_mib=64,reserve_ram_mib=512)
+LIMITS={'config.json':4096,'c19-registry.sqlite':16*MIB}
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def valid_sha(v):return type(v) is str and re.fullmatch('[0-9a-f]{64}',v) is not None
+def check_sha(v):require(valid_sha(v),'expected SHA-256 required')
+def digest(path):
+    with bc.opened(path) as f:
+        ident=gg._fingerprint(os.fstat(f.fileno()));require(ident[2]<=gg.MAX_FILE+bc.MAX_MANIFEST+bc.FOOTER.size+8,'file cap');h=bc.digest_range(f,0,ident[2]);bc.stable(path,f,ident);return h
+def safe_dir(path):
+    s=Path(path).lstat();require(stat.S_ISDIR(s.st_mode) and not getattr(s,'st_file_attributes',0)&0x400,'regular directory required')
+def file_ok(path):
+    s=Path(path).lstat();require(gg._regular(s) and s.st_nlink==1,'profile file must be regular and not hardlinked')
+def bounded_json(path,cap=4096):
+    file_ok(path)
+    with bc.opened(path) as f:
+        data=f.read(cap+1);require(len(data)<=cap,'JSON size');return bc.decode(data)
+def config_check(c):
+    require(type(c) is dict and set(c)==set(DEFAULT) and c['schema']==PROFILE_SCHEMA,'profile settings')
+    for k,lo,hi in [('budget_mib',1,128),('reserve_disk_mib',0,65536),('reserve_ram_mib',256,8192)]:
+        require(type(c[k]) is int and lo<=c[k]<=hi,k+' outside policy')
+    return c
+def available_ram():
+    if os.name=='nt':
+        import legion
+        return legion.metrics()['availPhys']
+    if sys.platform.startswith('linux'):
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            if line.startswith('MemAvailable:'):return int(line.split()[1])*1024
+    return None
+def admit(c,extra=0):
+    host=available_ram();need=c['reserve_ram_mib']*MIB+extra
+    require(host is not None and host>=need,'insufficient or unobservable host RAM reserve')
+    return {'available_ram_bytes':host,'required_headroom_bytes':need,'scope':'host preflight, not hard process cap'}
+def metrics():
+    import legion
+    m=legion.metrics()
+    return {k:v for k,v in m.items() if k in ('VmRSS','VmHWM','RssAnon','RssFile','read_bytes','write_bytes','rchar','wchar','workingSet','peakWorkingSet','privateBytes','readTransfer','writeTransfer','availPhys','totalPhys','loadPercent')}
+def measured(fn):
+    before=metrics();wall=time.perf_counter();cpu=time.process_time();r=fn()
+    return dict(r,product_resources={'wall_seconds':time.perf_counter()-wall,'cpu_seconds':time.process_time()-cpu,'process_before':before,'process_after':metrics(),'scope':'whole process counters; peak is lifetime, not operation-isolated'})
+def atomic_config(path,obj):
+    fd,tmp=tempfile.mkstemp(prefix='.settings-',dir=path.parent)
+    try:
+        with os.fdopen(fd,'wb') as f:f.write(bc.canonical(obj));bc.sync(f)
+        os.replace(tmp,path);bc.sync_dir(path.parent)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
+def registry_check(path):
+    file_ok(path);require(path.stat().st_size<=LIMITS['c19-registry.sqlite'],'registry cap')
+    db=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)
+    try:
+        db.execute('pragma trusted_schema=off');db.execute('pragma query_only=ON')
+        # Admit only the original C19 table/index names and column layouts; not arbitrary SQL objects.
+        expected={'c19_version':'id kind source stamp program program_sha valid','c19_head':'kind revision','c19_entry':'rev key input body sha count state conflict conflict_sha','c19_event':'id revision action key'}
+        objs=db.execute("select type,name,tbl_name from sqlite_master").fetchall()
+        allowed={('table',k,k) for k in expected}|{('index','sqlite_autoindex_c19_version_1','c19_version'),('index','sqlite_autoindex_c19_head_1','c19_head'),('index','sqlite_autoindex_c19_entry_1','c19_entry')}
+        require(set(objs)==allowed,'registry schema objects')
+        ddl={
+            'c19_version':'CREATE TABLE c19_version(id INTEGER PRIMARY KEY,kind TEXT NOT NULL,source TEXT NOT NULL,stamp TEXT NOT NULL,program BLOB,program_sha TEXT,valid INTEGER NOT NULL, UNIQUE(kind,source,stamp))',
+            'c19_head':'CREATE TABLE c19_head(kind TEXT PRIMARY KEY,revision INTEGER NOT NULL)',
+            'c19_entry':'CREATE TABLE c19_entry(rev INTEGER NOT NULL,key TEXT NOT NULL,input BLOB NOT NULL,body BLOB NOT NULL,sha TEXT NOT NULL,count INTEGER NOT NULL,state TEXT NOT NULL,conflict BLOB,conflict_sha TEXT,PRIMARY KEY(rev,key))',
+            'c19_event':'CREATE TABLE c19_event(id INTEGER PRIMARY KEY,revision INTEGER NOT NULL,action TEXT NOT NULL,key TEXT)'
+        }
+        require(dict(db.execute("select name,sql from sqlite_master where type='table'"))==ddl,'registry schema DDL')
+
+        for k,cols in expected.items():require(' '.join(x[1] for x in db.execute('pragma table_info('+k+')'))==cols,'registry columns')
+        require(db.execute('pragma quick_check').fetchall()==[('ok',)],'registry integrity')
+        for k,cap in [('c19_version',64),('c19_entry',1024),('c19_event',4096),('c19_head',2)]:
+            require(db.execute('select count(*) from '+k).fetchone()[0]<=cap,'registry row cap')
+        for inp,key,body,h,conflict,ch in db.execute('select input,key,body,sha,conflict,conflict_sha from c19_entry'):
+            for b,d in [(inp,key),(body,h)]+([(conflict,ch)] if conflict is not None else []):
+                require(type(b) is bytes and len(b)<=65536 and hashlib.sha256(b).hexdigest()==d,'registry evidence digest')
+        for body,h in db.execute('select program,program_sha from c19_version where program is not null'):
+            require(type(body) is bytes and len(body)<=65536 and hashlib.sha256(body).hexdigest()==h,'registry program digest')
+    finally:db.close()
+def registry_snapshot(path,dst):
+    registry_check(path)
+    source=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True,timeout=2);target=sqlite3.connect(dst)
+    try:source.backup(target)
+    finally:target.close();source.close()
+    registry_check(dst)
+
+class Profile:
+    def __init__(self,root,name):
+        require(type(name) is str and re.fullmatch('[a-z][a-z0-9_-]{0,31}',name) is not None and name not in {'con','prn','aux','nul',*(f'com{i}' for i in range(1,10)),*(f'lpt{i}' for i in range(1,10))},'profile name')
+        self.root=Path(root);self.path=self.root/name;self.name=name;self.db=self.path/'c19-registry.sqlite'
+    def config(self):
+        safe_dir(self.root);safe_dir(self.path)
+        return config_check(bounded_json(self.path/'config.json'))
+    def create(self,budget_mib=4,reserve_disk_mib=64,reserve_ram_mib=512):
+        c=config_check(dict(schema=PROFILE_SCHEMA,budget_mib=budget_mib,reserve_disk_mib=reserve_disk_mib,reserve_ram_mib=reserve_ram_mib))
+        self.root.mkdir(parents=True,exist_ok=True);safe_dir(self.root)
+        require(not os.path.lexists(self.path),'profile already exists')
+        self.path.mkdir(mode=0o700);atomic_config(self.path/'config.json',c);return c
+    def configure(self,**kw):
+        c=self.config();require(set(kw)<=set(DEFAULT)-{'schema'},'unknown controls')
+        c=config_check(dict(c,**kw));atomic_config(self.path/'config.json',c);return c
+    def export(self,target):
+        c=self.config();target=Path(target);safe_dir(target.parent)
+        require(not os.path.lexists(target),'export target exists')
+        with tempfile.TemporaryDirectory(dir=target.parent,prefix='.c20-export-') as t:
+            tmp=Path(t);(tmp/'config.json').write_bytes(bc.canonical(c));members={'config.json':tmp/'config.json'}
+            if os.path.lexists(self.db):
+                registry_snapshot(self.db,tmp/self.db.name);members[self.db.name]=tmp/self.db.name
+            manifest={'schema':PROFILE_SCHEMA,'members':{n:{'bytes':p.stat().st_size,'sha256':digest(p)} for n,p in members.items()}}
+            zpath=tmp/'profile.zip'
+            with zipfile.ZipFile(zpath,'x',compression=zipfile.ZIP_STORED) as z:
+                z.writestr('manifest.json',bc.canonical(manifest))
+                for n,p in members.items():z.write(p,n)
+            with zpath.open('r+b') as f:bc.sync(f)
+            h=digest(zpath);os.link(zpath,target);bc.sync_dir(target.parent)
+        return {'status':'PROFILE_EXPORTED','sha256':h,'bytes':target.stat().st_size,'scope':'C20 settings and local C19 observations only; no Brain or legacy graph'}
+    def restore(self,archive,expected):
+        check_sha(expected);require(not os.path.lexists(self.path),'restore needs new profile')
+        archive=Path(archive);self.root.mkdir(parents=True,exist_ok=True);safe_dir(self.root)
+        with tempfile.TemporaryDirectory(dir=self.root,prefix='.c20-restore-') as t:
+            tmp=Path(t);stage=tmp/'profile';stage.mkdir()
+            with bc.opened(archive) as f:
+                ident=gg._fingerprint(os.fstat(f.fileno()));n=ident[2]
+                require(n<=sum(LIMITS.values())+65536 and bc.digest_range(f,0,n)==expected,'profile archive checksum or cap')
+                with zipfile.ZipFile(f) as z:
+                    names=z.namelist()
+                    require(len(names)==len(set(names)) and 'manifest.json' in names and 'config.json' in names and set(names)<=set(LIMITS)|{'manifest.json'},'profile archive entries')
+                    require(all(x.compress_type==zipfile.ZIP_STORED and not x.is_dir() for x in z.infolist()),'stored regular members only')
+                    require(z.getinfo('manifest.json').file_size<=4096,'profile manifest cap')
+                    m=bc.decode(z.read('manifest.json'))
+                    require(type(m) is dict and set(m)=={'schema','members'} and m['schema']==PROFILE_SCHEMA and type(m['members']) is dict and set(m['members'])==set(names)-{'manifest.json'},'profile manifest')
+                    for name,v in m['members'].items():
+                        require(type(v) is dict and set(v)=={'bytes','sha256'} and type(v['bytes']) is int and 0<v['bytes']<=LIMITS[name] and valid_sha(v['sha256']) and z.getinfo(name).file_size==v['bytes'],'member bound')
+                        with z.open(name) as src,(stage/name).open('xb') as dst:
+                            left=v['bytes'];h=hashlib.sha256()
+                            while left:
+                                b=src.read(min(MIB,left));require(bool(b),'truncated member');left-=len(b);h.update(b);dst.write(b)
+                            require(not src.read(1) and h.hexdigest()==v['sha256'],'profile member digest');bc.sync(dst)
+                bc.stable(archive,f,ident)
+            config_check(bounded_json(stage/'config.json'))
+            if (stage/self.db.name).exists():registry_check(stage/self.db.name)
+            # Exclusive new directory; publish config last as activation marker.
+            self.path.mkdir(mode=0o700)
+            if (stage/self.db.name).exists():os.link(stage/self.db.name,self.db)
+            os.link(stage/'config.json',self.path/'config.json');bc.sync_dir(self.path);bc.sync_dir(self.root)
+        return {'status':'PROFILE_RESTORED','scope':'local observations, still subject to C19 runtime/evidence gates'}
+    @contextlib.contextmanager
+    def registry(self):
+        self.config()
+        require(not getattr(sys,'frozen',False),'C19 frozen runtime HOLD; select C17 explicitly')
+        for path in (self.db,Path(str(self.db)+'-journal'),Path(str(self.db)+'-wal'),Path(str(self.db)+'-shm')):
+            if os.path.lexists(path):file_ok(path)
+        import hybrid_engine as he
+        with he.Registry(self.db) as r:yield r
+
+def inspect(p,source):
+    c=p.config();head=admit(c,128*MIB)
+    r=gg.inspect_model(source)
+    usable=r['architecture']=='llama' and r['shard_count']==1
+    return dict(status='INSPECTED',sha256=r['sha256'],source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=usable,decoder_status='NOT_VALIDATED',resource_preflight=head,estimated_max_new_disk_bytes=r['file_bytes']+bc.MAX_MANIFEST+bc.FOOTER.size+8+c['reserve_disk_mib']*MIB)
+def convert(p,source,target,expected,cancel=None,progress=None):
+    c=p.config();admit(c,128*MIB);check_sha(expected)
+    def tick(n):
+        if cancel and cancel():return True
+        if progress and progress(n,Path(source).stat().st_size):return True
+        return False
+    return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick))
+def validate(p,path,expected):
+    check_sha(expected);admit(p.config(),128*MIB)
+    import llama_decoder as ld
+    class SchemaProbe(ld.Decoder):
+        def allocate_kv(self):
+            ld.require(self.layers*self.context*self.kv*self.hd*8<=32*MIB,'KV budget')
+    # One verified Reader, then compile metadata/shape/tokenizer without allocating KV or forwarding.
+    with bc.BrainReader(path,expected) as r:
+        m=r.manifest
+        d=SchemaProbe(path,expected);d.reader=r
+        try:d.compile()
+        except (ValueError,KeyError,TypeError) as e:
+            return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
+        return dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],architecture=m['ir']['architecture'],context=d.context,vocabulary=d.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+def load(p,path,expected):
+    r=validate(p,path,expected);require(r['status']=='DECODER_SCHEMA_PASS','decoder not supported: '+r.get('reason',''))
+    return dict(r,status='LOADED_EXPERIMENTAL')
+def recover(p,source,target,expected):
+    # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
+    check_sha(expected);r=inspect(p,source);require(r['sha256']==expected,'source changed')
+    admit(p.config(),128*MIB);h=digest(target);v=validate(p,target,h);require(v['source_sha256']==expected,'published target does not match inspected source')
+    return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v)
+def prepare(p,source,target,cancel=None,progress=None):
+    r=inspect(p,source);require(r['structural_candidate'],'C14 conversion supports only single-shard Llama')
+    built=convert(p,source,target,r['sha256'],cancel=cancel,progress=progress)
+    v=validate(p,target,built['sha256'])
+    require(v['source_sha256']==r['sha256'],'source binding')
+    return dict(status='PREPARED' if v['status']=='DECODER_SCHEMA_PASS' else 'STRUCTURAL_ONLY',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
+def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None):
+    check_sha(expected);c=p.config();budget=c['budget_mib']*MIB;admit(c,128*MIB+budget)
+    require(route in ('C17','C19'),'explicit route required')
+    require(type(limit) is int and 1<=limit<=512,'token limit')
+    if cancel is not None and cancel():return dict(status='CANCELLED',route=route,truth=None)
+    def call():
+        if route=='C17':
+            import adaptive_decoder as ad
+            result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token)
+            return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
+        with p.registry() as reg:
+            if reg.head('text',expected) is None:reg.activate('text',path,expected)
+            return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token)
+    return measured(call)
+
+def save_report(p,target,value):
+    p.config();target=Path(target);safe_dir(target.parent)
+    require(not os.path.lexists(target),'report target exists')
+    require(type(value) is dict,'report object')
+    body=bc.canonical(dict(schema='BCE-C20-REPORT-1',result=value))
+    require(len(body)<=MIB,'report cap')
+    fd,tmp=tempfile.mkstemp(prefix='.c20-report-',dir=target.parent)
+    try:
+        with os.fdopen(fd,'wb') as f:f.write(body);bc.sync(f)
+        os.link(tmp,target);bc.sync_dir(target.parent)
+    finally:os.unlink(tmp)
+    return dict(status='REPORT_EXPORTED',sha256=hashlib.sha256(body).hexdigest(),bytes=len(body))
+def dispatch(op,p,**kw):
+    if op=='create':return p.create(**kw)
+    if op=='settings':return p.configure(**kw) if kw else p.config()
+    if op in ('export','restore'):return getattr(p,op)(**kw)
+    if op in ('registry','rollback','invalidate'):
+        with p.registry() as r:
+            return r.status() if op=='registry' else getattr(r,op)(**kw)
+    return {'inspect':inspect,'convert':convert,'prepare':prepare,'validate':validate,'load':load,'recover':recover,'run':run,'report':save_report}[op](p,**kw)
+
+FIXTURE_SHA='233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911'
+def fixture_source(brain,target):
+    """Only materialize the pinned redistributable synthetic C15 fixture into a new temporary file."""
+    with bc.BrainReader(brain,FIXTURE_SHA) as r,Path(target).open('xb') as f:
+        r.f.seek(8);left=r.manifest['source_bytes']
+        while left:
+            b=bc.exact(r.f,min(left,bc.CHUNK));f.write(b);left-=len(b)
+        bc.sync(f);bc.stable(r.path,r.f,r.identity)
+    return r.manifest['source_sha256']
+
+def qualify(fixture,report):
+    """One bounded portable lifecycle receipt; not a trained model or hardware certification."""
+    import numpy as np
+    report=Path(report);require(not os.path.lexists(report),'fresh report path required')
+    pre=metrics();wall=time.perf_counter();cpu=time.process_time()
+    with tempfile.TemporaryDirectory(prefix='bce-c20-qualify-') as tmp:
+        tmp=Path(tmp);profile=Profile(tmp/'profiles','test');profile.create()
+        source=tmp/'fixture.gguf';brain=tmp/'fixture.bcebrain'
+        source_sha=fixture_source(fixture,source);i=inspect(profile,source);require(i['sha256']==source_sha,'fixture source custody')
+        try:convert(profile,source,brain,source_sha,progress=lambda n,total:n>0)
+        except bc.Paused:pass
+        else:raise ValueError('pause failed')
+        require(not brain.exists(),'unvalidated publication')
+        built=convert(profile,source,brain,source_sha);require(built['sha256']==FIXTURE_SHA and built['reused_bytes']>0,'resumed container parity')
+        v=load(profile,brain,FIXTURE_SHA);source.unlink()
+        r=run(profile,brain,FIXTURE_SHA,'ab',3,'C17')
+        require(r['result']['selected_ids']==[9,3,5] and r['truth'] is None,'C15/C16/C17 generation parity')
+        pack=tmp/'profile.zip';e=profile.export(pack);restored=Profile(tmp/'profiles','restored');restored.restore(pack,e['sha256'])
+        require(restored.config()==profile.config(),'profile roundtrip')
+        bad=tmp/'modified.bcebrain';shutil.copyfile(brain,bad)
+        with bad.open('r+b') as f:f.seek(64);a=f.read(1);f.seek(64);f.write(bytes([a[0]^1]))
+        try:load(profile,bad,FIXTURE_SHA)
+        except ValueError:pass
+        else:raise ValueError('tamper accepted')
+        result=dict(status='SYNTHETIC_LIFECYCLE_PASS',scope='not trained model or physical qualification',platform=sys.platform,host={'machine':platform.machine(),'os_release':platform.release(),'logical_cpus':os.cpu_count()},numpy=np.__version__,frozen=bool(getattr(sys,'frozen',False)),source_absent=not source.exists(),source_sha256=source_sha,brain_sha256=built['sha256'],inspection=i,conversion=built,validation=v,run=r,profile_bundle_bytes=e['bytes'],profile_roundtrip='PASS',tamper='REFUSED',free_disk_bytes=shutil.disk_usage(tmp).free,hybrid='FROZEN_HOLD' if getattr(sys,'frozen',False) else 'covered by source tests',physical_ssd='NOT_MEASURED',gpu='NOT_RUN',process_before=pre,process_after=metrics(),wall_seconds=time.perf_counter()-wall,cpu_seconds=time.process_time()-cpu)
+    # No overwrite; report contains only generated fixture identity/resources.
+    with report.open('x',encoding='utf-8') as f:json.dump(result,f,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
+    return result

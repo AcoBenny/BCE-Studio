@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<repo>/research/mb2-neural/c20/build_windows.py", line 73, in <module>
+    build(Path(sys.argv[1]).resolve())
+  File "<repo>/research/mb2-neural/c20/build_windows.py", line 16, in build
+    require(os.name=='nt' and platform.machine().lower() in ('amd64','x86_64') and sys.maxsize>2**32,'Windows x64 native only')
+  File "<repo>/research/mb2-neural/c20/build_windows.py", line 12, in require
+    if not ok:raise RuntimeError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Windows x64 native only

@@ -55,6 +55,12 @@ def execute_goal(packet,memory):
 
 def operate(op,**kw):
     global _C3_GOVERNOR,_C3_PROFILE
+    if op.startswith('product-'):
+        import studio_product as sp
+        base=kw.get('profile_root') if 'profile_root' in kw else HOME/'c20-profiles'
+        profile=sp.Profile(base,kw.get('profile','default'))
+        args={k:v for k,v in kw.items() if k not in ('profile_root','profile')}
+        return sp.dispatch(op[8:],profile,**args)
     if op.startswith('hybrid-'):
         import hybrid_engine as he
         if 'db' in kw:db=kw['db']
@@ -216,7 +222,7 @@ def neural_smoke(source,expected):
         print('MB2_NEURAL: bounded conversion/export/replay and wrong digest PASS',json.dumps(result))
     return 0
 
-def main(test=False, backup=None, fixture=None, context_test=False):
+def main(test=False, backup=None, fixture=None, context_test=False, product_test=False):
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
@@ -238,36 +244,54 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     actions=ttk.Frame(brain);actions.pack(fill='x')
     output=tk.Text(shell,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
     output.pack(fill='both',expand=True,pady=(10,0))
-    buttons=[];results=queue.Queue();busy=False
+    buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None
     def show(value):
         output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
     def poll():
-        nonlocal busy
+        nonlocal busy,pending_done,pending_op,last_product
         try: ok,value=results.get_nowait()
         except queue.Empty: root.after(60,poll);return
+        if ok=='PROGRESS':
+            status.set('Converting • '+str(value['done'])+' / '+str(value['total'])+' bytes')
+            root.after(0,poll);return
         if ok=='TOKEN':
             output.configure(state='normal');output.insert('end',value['piece']);output.see('end');output.configure(state='disabled')
             root.after(0,poll);return
         busy=False
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
+        if pending_op in ('product-inspect','product-prepare','product-convert','product-validate','product-load','product-recover','product-run'):
+            last_product=value
+            if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
         show(value)
-    def submit(op,**kw):
-        nonlocal busy
+        callback=pending_done;pending_done=None;pending_op=None
+        if ok and callback:callback(value)
+    def submit(op,done=None,**kw):
+        nonlocal busy,pending_done,pending_op
         if busy:return
-        busy=True;status.set('Working • '+op)
-        if op=='brain-generate':
+        busy=True;pending_done=done;pending_op=op;status.set('Working • '+op)
+        if op in ('brain-generate','product-run'):
             output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
             kw['on_token']=lambda event:results.put(('TOKEN',event))
+        if op in ('product-convert','product-prepare'):
+            import time
+            last_update=[-1.0]
+            def progress(n,total):
+                now=time.monotonic()
+                if n==total or now-last_update[0]>=.1:
+                    results.put(('PROGRESS',{'done':n,'total':total}));last_update[0]=now
+                return False
+            kw['progress']=progress
         for b in buttons:b.configure(state='disabled')
         def worker():
             try:
                 value=operate(op,**kw)
-                results.put((not (op=='brain-generate' and value.get('status')=='GENERATION_REFUSED'),value))
+                refused=isinstance(value,dict) and (value.get('status') in ('GENERATION_REFUSED','CANCELLED') or value.get('route') in ('CONFLICT','UNKNOWN','CANCELLED') or (isinstance(value.get('result'),dict) and value['result'].get('status')=='GENERATION_REFUSED'))
+                results.put((not refused,value))
             except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e)}))
         threading.Thread(target=worker,daemon=False).start();root.after(60,poll)
     def button(parent,label,fn):
-        b=ttk.Button(parent,text=label,command=fn);b.pack(side='left',padx=(0,6),pady=4);buttons.append(b)
+        b=ttk.Button(parent,text=label,command=fn);b.pack(side='left',padx=(0,6),pady=4);buttons.append(b);return b
     def scope(op):
         seeds=[x.strip() for x in seed.get().split(',') if x.strip()]
         if not seeds or not fact.get().strip():messagebox.showerror('Required','Enter seed and fact');return
@@ -337,8 +361,8 @@ def main(test=False, backup=None, fixture=None, context_test=False):
                 return
             path=filedialog.askopenfilename(filetypes=[('Studio profile','*.zip')])
         if path:submit(op,archive=path)
-    button(full_backup,'Export full profile',lambda:profile_choose('profile-export'))
-    button(full_backup,'Restore full profile',lambda:profile_choose('profile-restore'))
+    button(full_backup,'Export graph/C3 profile',lambda:profile_choose('profile-export'))
+    button(full_backup,'Restore graph/C3 profile',lambda:profile_choose('profile-restore'))
     semantic_tab=ttk.Frame(tabs,padding=12);tabs.add(semantic_tab,text='Semantic diagnostic')
     ttk.Label(semantic_tab,text='Archived activation hypothesis only · no admitted truth').pack(anchor='w')
     semantic_digest=tk.StringVar()
@@ -545,6 +569,94 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     button(hb,'Registry',lambda:submit('hybrid-status'))
     button(hb,'Rollback',lambda:hrevision('hybrid-rollback'))
     button(hb,'Invalidate',lambda:hrevision('hybrid-invalidate'))
+    # C20 front door; legacy expert tabs and C9/C10 remain intact.
+    flow_tab=ttk.Frame(tabs,padding=6);tabs.insert(0,flow_tab,text='Convert & Run')
+    flow_pages=ttk.Notebook(flow_tab);flow_pages.pack(fill='both',expand=True)
+    workflow=ttk.Frame(flow_pages,padding=4);profiles=ttk.Frame(flow_pages,padding=4)
+    flow_pages.add(workflow,text='Workflow');flow_pages.add(profiles,text='Profiles & registry')
+    flow_profile=tk.StringVar(value='default');flow_source=tk.StringVar();flow_brain=tk.StringVar()
+    flow_source_sha=tk.StringVar();flow_sha=tk.StringVar();flow_prompt=tk.StringVar();flow_limit=tk.StringVar(value='32')
+    flow_route=tk.StringVar(value='C17');flow_stop=threading.Event()
+    flow_budget=tk.StringVar(value='4');flow_disk=tk.StringVar(value='64');flow_ram=tk.StringVar(value='512');flow_revision=tk.StringVar()
+    def frow(parent,label,var,width=19):
+        line=ttk.Frame(parent);line.pack(fill='x')
+        ttk.Label(line,text=label,width=width).pack(side='left')
+        ttk.Entry(line,textvariable=var).pack(side='left',fill='x',expand=True)
+        return line
+    frow(workflow,'Profile name',flow_profile)
+    sr=frow(workflow,'Source GGUF',flow_source)
+    button(sr,'Browse',lambda:flow_source.set(filedialog.askopenfilename(filetypes=[('GGUF','*.gguf')]) or flow_source.get()))
+    br=frow(workflow,'BCE Brain',flow_brain)
+    button(br,'Open',lambda:flow_brain.set(filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')]) or flow_brain.get()))
+    button(br,'Save as',lambda:flow_brain.set(filedialog.asksaveasfilename(defaultextension='.bcebrain',filetypes=[('BCE Brain','*.bcebrain')]) or flow_brain.get()))
+    frow(workflow,'Source SHA-256',flow_source_sha);frow(workflow,'Brain SHA-256',flow_sha)
+    frow(workflow,'Prompt (ASCII)',flow_prompt)
+    line=frow(workflow,'Token limit',flow_limit)
+    ttk.Combobox(line,textvariable=flow_route,values=('C17','C19') if not getattr(sys,'frozen',False) else ('C17',),state='readonly',width=7).pack(side='left')
+    def fs(op,done=None,**args):submit('product-'+op,done=done,profile=flow_profile.get(),**args)
+    def inspected(result):flow_source_sha.set(result['sha256'])
+    def prepared(result):
+        flow_sha.set(result['sha256'])
+        if 'inspection' in result:flow_source_sha.set(result['inspection']['sha256'])
+    def fprepare():
+        flow_stop.clear()
+        fs('prepare',done=prepared,source=flow_source.get(),target=flow_brain.get(),cancel=flow_stop.is_set)
+    def fconvert():
+        flow_stop.clear()
+        fs('convert',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get(),cancel=flow_stop.is_set)
+    def frun():
+        try:n=int(flow_limit.get())
+        except ValueError:messagebox.showerror('Invalid limit','Enter an integer from 1 to 512');return
+        flow_stop.clear()
+        fs('run',path=flow_brain.get(),expected=flow_sha.get(),prompt=flow_prompt.get(),limit=n,route=flow_route.get(),cancel=flow_stop.is_set)
+    fa=ttk.Frame(workflow);fa.pack(fill='x')
+    button(fa,'Inspect',lambda:fs('inspect',done=inspected,source=flow_source.get()))
+    test_prepare=button(fa,'Prepare / resume',fprepare)
+    button(fa,'Convert pinned',fconvert)
+    button(fa,'Recover published',lambda:fs('recover',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get()))
+    fb=ttk.Frame(workflow);fb.pack(fill='x')
+    button(fb,'Validate',lambda:fs('validate',path=flow_brain.get(),expected=flow_sha.get()))
+    test_load=button(fb,'Load Brain',lambda:fs('load',path=flow_brain.get(),expected=flow_sha.get()))
+    test_run=button(fb,'Run',frun)
+    ttk.Button(fb,text='Pause / Cancel',command=flow_stop.set).pack(side='left')
+    def freport():
+        if last_product is None:messagebox.showinfo('No report','Run an operation first.');return
+        dest=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('Report JSON','*.json')])
+        if dest:fs('report',target=dest,value=last_product)
+    button(fb,'Export report',freport)
+    ttk.Label(workflow,text='Experimental CPU decoder. Create a profile first; C19 is source-only pending native qualification.').pack(anchor='w')
+    frow(profiles,'Profile name',flow_profile)
+    frow(profiles,'Array budget MiB',flow_budget);frow(profiles,'SSD reserve MiB',flow_disk);frow(profiles,'Host reserve MiB',flow_ram)
+    def fsettings(op):
+        try:args=dict(budget_mib=int(flow_budget.get()),reserve_disk_mib=int(flow_disk.get()),reserve_ram_mib=int(flow_ram.get()))
+        except ValueError:messagebox.showerror('Invalid settings','Enter integers');return
+        fs(op,**args)
+    def fread(c):
+        for var,k in [(flow_budget,'budget_mib'),(flow_disk,'reserve_disk_mib'),(flow_ram,'reserve_ram_mib')]:var.set(str(c[k]))
+    fp=ttk.Frame(profiles);fp.pack(fill='x')
+    test_create=button(fp,'Create profile',lambda:fsettings('create'))
+    button(fp,'Read settings',lambda:fs('settings',done=fread))
+    button(fp,'Save settings',lambda:fsettings('settings'))
+    flow_backup_hash=tk.StringVar()
+    frow(profiles,'Backup SHA-256',flow_backup_hash)
+    def fbackup(restore=False):
+        name=filedialog.askopenfilename(filetypes=[('Profile ZIP','*.zip')]) if restore else filedialog.asksaveasfilename(defaultextension='.zip',filetypes=[('Profile ZIP','*.zip')])
+        if not name:return
+        if restore:fs('restore',archive=name,expected=flow_backup_hash.get())
+        else:fs('export',done=lambda r:flow_backup_hash.set(r['sha256']),target=name)
+    fe=ttk.Frame(profiles);fe.pack(fill='x')
+    button(fe,'Export C20',fbackup);button(fe,'Restore as new',lambda:fbackup(True))
+    frow(profiles,'Registry revision',flow_revision)
+    def freg(op):
+        try:rev=int(flow_revision.get())
+        except ValueError:messagebox.showerror('Invalid revision','Enter an integer revision');return
+        if op=='invalidate' and not messagebox.askyesno('Invalidate','Quarantine this revision?'):return
+        fs(op,kind='text',revision=rev)
+    fg=ttk.Frame(profiles);fg.pack(fill='x')
+    button(fg,'Registry',lambda:fs('registry'));button(fg,'Rollback',lambda:freg('rollback'));button(fg,'Invalidate',lambda:freg('invalidate'))
+    ttk.Label(profiles,text='C20 settings and C19 text evidence only. Keep Brain and legacy graph backups separately.').pack(anchor='w')
+    if not test and not context_test:
+        tabs.select(flow_tab);root.geometry("1040x780")
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()
@@ -558,6 +670,29 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
         root.destroy()
     root.protocol('WM_DELETE_WINDOW',close)
+    if product_test:
+        import time
+        def wait_product(b):
+            b.invoke();deadline=time.monotonic()+60
+            while busy and time.monotonic()<deadline:root.update();time.sleep(.02)
+            assert not busy
+            value=json.loads(output.get('1.0','end'));assert 'error' not in value
+            return value
+        try:
+            tabs.select(flow_tab);flow_pages.select(profiles);root.update()
+            assert wait_product(test_create)['budget_mib']==4
+            flow_pages.select(workflow);flow_source.set(str(fixture))
+            flow_brain.set(str(Path(fixture).with_suffix('.bcebrain')))
+            root.update()
+            assert wait_product(test_prepare)['validation']['status']=='DECODER_SCHEMA_PASS'
+            assert len(flow_sha.get())==64
+            Path(fixture).unlink()
+            assert wait_product(test_load)['status']=='LOADED_EXPERIMENTAL'
+            flow_prompt.set('ab');flow_limit.set('3')
+            assert wait_product(test_run)['result']['selected_ids']==[9,3,5]
+            print('C20 GUI lifecycle callbacks PASS')
+        finally:root.destroy()
+        return
     if context_test:
         import time
         tabs.select(product_tab);root.update()
@@ -619,6 +754,21 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         return
     root.mainloop()
 if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1] in ('--c20-smoke','--c20-qualify'):
+        import studio_product as sp
+        report=Path(sys.argv[2])
+        if sys.argv[1]=='--c20-qualify':
+            import uuid
+            report.mkdir(parents=True,exist_ok=True)
+            report=report/('C20-REPORT-'+uuid.uuid4().hex+'.json')
+        sp.qualify(ROOT/'c20-fixture'/'tiny-mixed.bcebrain',report);print('C20 report:',report);sys.exit(0)
+    if sys.argv[1:]==['--c20-ui-smoke']:
+        import tempfile,studio_product as sp
+        with tempfile.TemporaryDirectory(prefix='bce-c20-ui-') as tmp:
+            HOME=Path(tmp)/'home';source=Path(tmp)/'tiny.gguf'
+            sp.fixture_source(ROOT/'c20-fixture'/'tiny-mixed.bcebrain',source)
+            main(fixture=source,product_test=True)
+        sys.exit(0)
     if len(sys.argv)==5 and sys.argv[1]=='--c11-worker':
         import contextual_product
         sys.exit(contextual_product.worker(ROOT,sys.argv[2],sys.argv[3],sys.argv[4]))

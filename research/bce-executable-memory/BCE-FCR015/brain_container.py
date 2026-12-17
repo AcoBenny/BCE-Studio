@@ -183,7 +183,8 @@ class BrainReader:
 def read_tensor(path,name,offset,length,*,expected):
     with BrainReader(path,expected) as r:return r.read(name,offset,length)
 
-def build(source,target,*,cancel=None):
+def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0):
+    require(type(reserve_bytes) is int and 0<=reserve_bytes<=64*1024**3,'disk reserve bound')
     source,target=Path(source),Path(target)
     require(not os.path.lexists(target) and source.resolve()!=target.resolve(),'destination exists or aliases source')
     require(target.suffix.lower()=='.bcebrain','destination extension')
@@ -193,7 +194,7 @@ def build(source,target,*,cancel=None):
         with opened(source) as src:
             ident=gg._fingerprint(os.fstat(src.fileno()));size=ident[2]
             require(0<size<=gg.MAX_FILE,'source size')
-            sha=digest_range(src,0,size);ir=ir_for(src,0,size,sha);stable(source,src,ident)
+            sha=digest_range(src,0,size);require(expected_source is None or expected_source==sha,'inspected source checksum changed');ir=ir_for(src,0,size,sha);stable(source,src,ident)
             b=canonical(manifest(ir,size,sha));require(len(b)<=MAX_MANIFEST,'manifest bound')
             try:work.mkdir(mode=0o700)
             except FileExistsError:pass
@@ -207,11 +208,11 @@ def build(source,target,*,cancel=None):
                     done=j['committed'];require(type(done) is int and 0<=done<=size,'checkpoint range')
                 else:
                     require(not os.path.lexists(data),'orphan stage; retain for manual recovery')
-                    require(shutil.disk_usage(work).free>=size+len(b)+FOOTER.size+8,'insufficient disk space')
+                    require(shutil.disk_usage(work).free>=size+len(b)+FOOTER.size+8+reserve_bytes,'insufficient disk space')
                     with data.open('xb') as f:f.write(MAGIC);sync(f)
                     done=0;state_write(work,dict(identity,committed=done))
                 reused=done
-                require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size,'insufficient disk space')
+                require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes,'insufficient disk space')
                 with opened(data,'r+b') as out:
                     require(os.fstat(out.fileno()).st_nlink==1,'staging hardlink refused')
                     require(exact(out,8)==MAGIC and os.fstat(out.fileno()).st_size>=8+done,'stage prefix')
@@ -221,8 +222,11 @@ def build(source,target,*,cancel=None):
                     out.truncate(8+done);out.seek(8+done);src.seek(done)
                     while done<size:
                         if cancel and cancel(done):raise Paused('checkpoint retained')
+                        if reserve_bytes:require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes,'disk reserve lost; checkpoint retained')
                         chunk=exact(src,min(CHUNK,size-done));out.write(chunk);done+=len(chunk)
                         sync(out);state_write(work,dict(identity,committed=done))
+                    if cancel and cancel(done):raise Paused('checkpoint retained')
+                    if reserve_bytes:require(shutil.disk_usage(work).free>=len(b)+FOOTER.size+reserve_bytes,'disk reserve lost; checkpoint retained')
                     stable(source,src,ident)
                     out.write(b);out.write(FOOTER.pack(END,len(b),hashlib.sha256(b).digest()));sync(out)
                     total=out.tell();require(read_manifest(out,total)==manifest(ir,size,sha),'final validation')

@@ -1,0 +1,222 @@
+{
+  "status": "SYNTHETIC_LIFECYCLE_PASS",
+  "scope": "not trained model or physical qualification",
+  "platform": "linux",
+  "host": {
+    "machine": "x86_64",
+    "os_release": "6.18.64",
+    "logical_cpus": 9
+  },
+  "numpy": "2.3.5",
+  "frozen": false,
+  "source_absent": true,
+  "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+  "brain_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+  "inspection": {
+    "status": "INSPECTED",
+    "sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "source_bytes": 62880,
+    "architecture": "llama",
+    "tensor_count": 21,
+    "quantization": {
+      "F16": {
+        "tensors": 5,
+        "bytes": 25856,
+        "elements": 12928
+      },
+      "Q4_0": {
+        "tensors": 5,
+        "bytes": 7272,
+        "elements": 12928
+      },
+      "F32": {
+        "tensors": 5,
+        "bytes": 1280,
+        "elements": 320
+      },
+      "Q8_0": {
+        "tensors": 6,
+        "bytes": 26112,
+        "elements": 24576
+      }
+    },
+    "tokenizer": {
+      "model": "llama",
+      "pre": null,
+      "vocabulary_count": 10,
+      "special_ids": {
+        "bos_token_id": 1,
+        "eos_token_id": 2,
+        "unknown_token_id": 0,
+        "add_bos_token": true,
+        "add_eos_token": false
+      },
+      "merges_count": null,
+      "chat_template_present": false,
+      "payload_exported": false,
+      "runtime_status": "NOT_QUALIFIED"
+    },
+    "license_declared": "MIT",
+    "structural_candidate": true,
+    "decoder_status": "NOT_VALIDATED",
+    "resource_preflight": {
+      "available_ram_bytes": 9826934784,
+      "required_headroom_bytes": 671088640,
+      "scope": "host preflight, not hard process cap"
+    },
+    "estimated_max_new_disk_bytes": 100726232
+  },
+  "conversion": {
+    "status": "CONTAINER_PASS",
+    "sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "bytes": 66547,
+    "reused_bytes": 62880,
+    "manifest_sha256": "5e521d37b9658a80ee33c71f8dda1740ade9d25ed6491a0ee8f472eacec2e644",
+    "tensor_count": 21,
+    "scope": "STRUCTURAL_ONLY",
+    "product_resources": {
+      "wall_seconds": 0.002615996999907111,
+      "cpu_seconds": 0.0026161540000000094,
+      "process_before": {
+        "rchar": 4373633,
+        "wchar": 167561,
+        "read_bytes": 0,
+        "write_bytes": 45056,
+        "VmHWM": 24952832,
+        "VmRSS": 24952832,
+        "RssAnon": 15724544,
+        "RssFile": 9228288
+      },
+      "process_after": {
+        "rchar": 4707657,
+        "wchar": 171220,
+        "read_bytes": 0,
+        "write_bytes": 45056,
+        "VmHWM": 25055232,
+        "VmRSS": 25055232,
+        "RssAnon": 15810560,
+        "RssFile": 9244672
+      },
+      "scope": "whole process counters; peak is lifetime, not operation-isolated"
+    }
+  },
+  "validation": {
+    "status": "LOADED_EXPERIMENTAL",
+    "sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "architecture": "llama",
+    "context": 16,
+    "vocabulary": 10,
+    "truth": null,
+    "neural": "EXPERIMENTAL_ONLY",
+    "semantic": "HOLD"
+  },
+  "run": {
+    "status": "EXPERIMENTAL_GENERATION",
+    "route": "NEURAL_C17",
+    "truth": null,
+    "result": {
+      "status": "EXPERIMENTAL_GENERATION",
+      "scope": "NOT_REAL_MODEL_QUALIFIED",
+      "strategy": "GREEDY_LOWEST_ID_TIE",
+      "prompt_ids": [
+        1,
+        8
+      ],
+      "selected_ids": [
+        9,
+        3,
+        5
+      ],
+      "generated_ids": [
+        9,
+        3,
+        5
+      ],
+      "text": "c b",
+      "stop_reason": "TOKEN_LIMIT",
+      "context_length": 16,
+      "kv_positions": 4,
+      "resources": {
+        "tensor_bytes_read": 59752,
+        "tensor_reads": 24,
+        "raw_plus_decoded_tile_bytes": 6144,
+        "kv_allocated_bytes": 2048,
+        "backend": "cpu",
+        "budget_bytes": 4194304,
+        "estimated_array_envelope_bytes": 381504,
+        "activation_reserve_bytes": 76352,
+        "tile_reserve_bytes": 24576,
+        "raw_slab_limit_bytes": 16384,
+        "cache_mode": "auto",
+        "cache_limit_bytes": 262144,
+        "decoded_cache_bytes": 201472,
+        "cache_reserved_bytes": 203008,
+        "cache_hits": 162,
+        "cache_misses": 58,
+        "dequant_tiles": 58,
+        "prefetch_reads": 14,
+        "read_ahead_tiles": 4,
+        "kv_capacity": 4,
+        "full_context_kv_bytes": 8192
+      },
+      "wall_seconds": 0.006451704000028258,
+      "cpu_seconds": 0.0064528189999999985,
+      "execution": "C17_ADAPTIVE_CPU"
+    },
+    "product_resources": {
+      "wall_seconds": 0.006904104999989613,
+      "cpu_seconds": 0.006903991999999998,
+      "process_before": {
+        "rchar": 4882589,
+        "wchar": 171220,
+        "read_bytes": 0,
+        "write_bytes": 45056,
+        "VmHWM": 25083904,
+        "VmRSS": 25083904,
+        "RssAnon": 15839232,
+        "RssFile": 9244672
+      },
+      "process_after": {
+        "rchar": 5139612,
+        "wchar": 171220,
+        "read_bytes": 0,
+        "write_bytes": 45056,
+        "VmHWM": 25604096,
+        "VmRSS": 25604096,
+        "RssAnon": 16031744,
+        "RssFile": 9572352
+      },
+      "scope": "whole process counters; peak is lifetime, not operation-isolated"
+    }
+  },
+  "profile_bundle_bytes": 456,
+  "profile_roundtrip": "PASS",
+  "tamper": "REFUSED",
+  "free_disk_bytes": 5225537536,
+  "hybrid": "covered by source tests",
+  "physical_ssd": "NOT_MEASURED",
+  "gpu": "NOT_RUN",
+  "process_before": {
+    "rchar": 3971630,
+    "wchar": 41411,
+    "read_bytes": 0,
+    "write_bytes": 45056,
+    "VmHWM": 24739840,
+    "VmRSS": 24739840,
+    "RssAnon": 15618048,
+    "RssFile": 9121792
+  },
+  "process_after": {
+    "rchar": 5296438,
+    "wchar": 238486,
+    "read_bytes": 0,
+    "write_bytes": 45056,
+    "VmHWM": 25645056,
+    "VmRSS": 25645056,
+    "RssAnon": 16035840,
+    "RssFile": 9609216
+  },
+  "wall_seconds": 0.019588949000080902,
+  "cpu_seconds": 0.019566398
+}

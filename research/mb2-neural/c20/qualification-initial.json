@@ -1,0 +1,217 @@
+{
+  "status": "SYNTHETIC_LIFECYCLE_PASS",
+  "scope": "not trained model or physical qualification",
+  "platform": "linux",
+  "numpy": "2.3.5",
+  "frozen": false,
+  "source_absent": true,
+  "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+  "brain_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+  "inspection": {
+    "status": "INSPECTED",
+    "sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "source_bytes": 62880,
+    "architecture": "llama",
+    "tensor_count": 21,
+    "quantization": {
+      "F16": {
+        "tensors": 5,
+        "bytes": 25856,
+        "elements": 12928
+      },
+      "Q4_0": {
+        "tensors": 5,
+        "bytes": 7272,
+        "elements": 12928
+      },
+      "F32": {
+        "tensors": 5,
+        "bytes": 1280,
+        "elements": 320
+      },
+      "Q8_0": {
+        "tensors": 6,
+        "bytes": 26112,
+        "elements": 24576
+      }
+    },
+    "tokenizer": {
+      "model": "llama",
+      "pre": null,
+      "vocabulary_count": 10,
+      "special_ids": {
+        "bos_token_id": 1,
+        "eos_token_id": 2,
+        "unknown_token_id": 0,
+        "add_bos_token": true,
+        "add_eos_token": false
+      },
+      "merges_count": null,
+      "chat_template_present": false,
+      "payload_exported": false,
+      "runtime_status": "NOT_QUALIFIED"
+    },
+    "license_declared": "MIT",
+    "structural_candidate": true,
+    "decoder_status": "NOT_VALIDATED",
+    "resource_preflight": {
+      "available_ram_bytes": 9824985088,
+      "required_headroom_bytes": 671088640,
+      "scope": "host preflight, not hard process cap"
+    },
+    "estimated_max_new_disk_bytes": 100726232
+  },
+  "conversion": {
+    "status": "CONTAINER_PASS",
+    "sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "bytes": 66547,
+    "reused_bytes": 62880,
+    "manifest_sha256": "5e521d37b9658a80ee33c71f8dda1740ade9d25ed6491a0ee8f472eacec2e644",
+    "tensor_count": 21,
+    "scope": "STRUCTURAL_ONLY",
+    "product_resources": {
+      "wall_seconds": 0.002398721000020032,
+      "cpu_seconds": 0.0023991019999999863,
+      "process_before": {
+        "rchar": 4354013,
+        "wchar": 126353,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "VmHWM": 24801280,
+        "VmRSS": 24801280,
+        "RssAnon": 15654912,
+        "RssFile": 9146368
+      },
+      "process_after": {
+        "rchar": 4688032,
+        "wchar": 130012,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "VmHWM": 24907776,
+        "VmRSS": 24907776,
+        "RssAnon": 15745024,
+        "RssFile": 9162752
+      },
+      "scope": "whole process counters; peak is lifetime, not operation-isolated"
+    }
+  },
+  "validation": {
+    "status": "LOADED_EXPERIMENTAL",
+    "sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "architecture": "llama",
+    "context": 16,
+    "vocabulary": 10,
+    "truth": null,
+    "neural": "EXPERIMENTAL_ONLY",
+    "semantic": "HOLD"
+  },
+  "run": {
+    "status": "EXPERIMENTAL_GENERATION",
+    "route": "NEURAL_C17",
+    "truth": null,
+    "result": {
+      "status": "EXPERIMENTAL_GENERATION",
+      "scope": "NOT_REAL_MODEL_QUALIFIED",
+      "strategy": "GREEDY_LOWEST_ID_TIE",
+      "prompt_ids": [
+        1,
+        8
+      ],
+      "selected_ids": [
+        9,
+        3,
+        5
+      ],
+      "generated_ids": [
+        9,
+        3,
+        5
+      ],
+      "text": "c b",
+      "stop_reason": "TOKEN_LIMIT",
+      "context_length": 16,
+      "kv_positions": 4,
+      "resources": {
+        "tensor_bytes_read": 59752,
+        "tensor_reads": 24,
+        "raw_plus_decoded_tile_bytes": 6144,
+        "kv_allocated_bytes": 2048,
+        "backend": "cpu",
+        "budget_bytes": 4194304,
+        "estimated_array_envelope_bytes": 381504,
+        "activation_reserve_bytes": 76352,
+        "tile_reserve_bytes": 24576,
+        "raw_slab_limit_bytes": 16384,
+        "cache_mode": "auto",
+        "cache_limit_bytes": 262144,
+        "decoded_cache_bytes": 201472,
+        "cache_reserved_bytes": 203008,
+        "cache_hits": 162,
+        "cache_misses": 58,
+        "dequant_tiles": 58,
+        "prefetch_reads": 14,
+        "read_ahead_tiles": 4,
+        "kv_capacity": 4,
+        "full_context_kv_bytes": 8192
+      },
+      "wall_seconds": 0.008606576999966364,
+      "cpu_seconds": 0.00860834499999999,
+      "execution": "C17_ADAPTIVE_CPU"
+    },
+    "product_resources": {
+      "wall_seconds": 0.00895569700003307,
+      "cpu_seconds": 0.008955604000000006,
+      "process_before": {
+        "rchar": 4862960,
+        "wchar": 130012,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "VmHWM": 24924160,
+        "VmRSS": 24924160,
+        "RssAnon": 15761408,
+        "RssFile": 9162752
+      },
+      "process_after": {
+        "rchar": 5119979,
+        "wchar": 130012,
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "VmHWM": 25452544,
+        "VmRSS": 25452544,
+        "RssAnon": 15962112,
+        "RssFile": 9490432
+      },
+      "scope": "whole process counters; peak is lifetime, not operation-isolated"
+    }
+  },
+  "profile_bundle_bytes": 456,
+  "profile_roundtrip": "PASS",
+  "tamper": "REFUSED",
+  "free_disk_bytes": 5225537536,
+  "hybrid": "covered by source tests",
+  "physical_ssd": "NOT_MEASURED",
+  "gpu": "NOT_RUN",
+  "process_before": {
+    "rchar": 3952021,
+    "wchar": 203,
+    "read_bytes": 0,
+    "write_bytes": 0,
+    "VmHWM": 24588288,
+    "VmRSS": 24588288,
+    "RssAnon": 15552512,
+    "RssFile": 9035776
+  },
+  "process_after": {
+    "rchar": 5275441,
+    "wchar": 197278,
+    "read_bytes": 0,
+    "write_bytes": 0,
+    "VmHWM": 25497600,
+    "VmRSS": 25497600,
+    "RssAnon": 15974400,
+    "RssFile": 9523200
+  },
+  "wall_seconds": 0.02607885399999077,
+  "cpu_seconds": 0.026079543999999996
+}
