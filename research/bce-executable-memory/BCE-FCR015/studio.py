@@ -61,6 +61,11 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op in ('brain-build','brain-verify'):
+        import brain_container
+        if op=='brain-build':
+            return brain_container.build(kw['source'],kw['target'],cancel=kw.get('cancel'))
+        return brain_container.verify(kw['target'],expected=kw.get('expected'))
     if op=='inspect-gguf':
         import gguf_inspector
         return gguf_inspector.inspect_model(kw['path'],full_hash=kw.get('full_hash',True))
@@ -384,6 +389,24 @@ def main(test=False, backup=None, fixture=None, context_test=False):
         if source:submit('inspect-gguf',path=source,full_hash=inspect_hash.get())
     button(inspect_tab,'Inspect Model',inspect_choose)
     ttk.Label(inspect_tab,text='Header-only mode omits source custody. Full report appears below.').pack(anchor='w',pady=4)
+    container_tab=ttk.Frame(tabs,padding=12);tabs.add(container_tab,text='BCE Brain')
+    ttk.Label(container_tab,text='Build / resume structural container • no inference').pack(anchor='w')
+    pause_brain=threading.Event()
+    def brain_choose():
+        source=filedialog.askopenfilename(title='Local source',filetypes=[('Model files','*.gguf *.safetensors')])
+        if not source:return
+        target=filedialog.asksaveasfilename(title='New or interrupted BCE Brain',defaultextension='.bcebrain',filetypes=[('BCE Brain','*.bcebrain')])
+        if not target:return
+        pause_brain.clear()
+        submit('brain-build',source=source,target=target,cancel=lambda _:pause_brain.is_set())
+    def brain_verify_choose():
+        target=filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
+        if target:submit('brain-verify',target=target)
+    brain_actions=ttk.Frame(container_tab);brain_actions.pack(fill='x')
+    button(brain_actions,'Build / Resume',brain_choose)
+    button(brain_actions,'Verify Brain',brain_verify_choose)
+    ttk.Button(container_tab,text='Pause at checkpoint',command=pause_brain.set).pack(anchor='w')
+    ttk.Label(container_tab,text='Resume by selecting the same source and destination. Original stays intact.').pack(anchor='w',pady=4)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()

@@ -1,0 +1,51 @@
+{
+  "status": "C14_STRUCTURAL_FIXTURE_PASS",
+  "parent": "b417fe3f53f303e9662c1fcd0d3a68258b310ccb",
+  "tests": 14,
+  "python": "3.12.16",
+  "platform": "Linux",
+  "qualification": {
+    "status": "PASS",
+    "fixture": {
+      "status": "CONTAINER_PASS",
+      "sha256": "ce41087880ee5793f0a44d9f3cb5016aeff5c6e2630ac674345d4f3f9bdb3d14",
+      "bytes": 4566,
+      "reused_bytes": 0,
+      "manifest_sha256": "94838e2fd0cc4392378181c24b39025b5aa2e0b6adf79f98e70c9545806ab058",
+      "tensor_count": 12,
+      "scope": "STRUCTURAL_ONLY"
+    },
+    "source_absent_verified": true,
+    "scope": "synthetic structural only; decoder graph not tested",
+    "linux_metrics": {
+      "source_bytes": 16777856,
+      "artifact_bytes": 16778835,
+      "wall_seconds": 0.05954855800001724,
+      "cpu_seconds": 0.05952952600000001,
+      "peak_process_rss_kib": 31768
+    }
+  },
+  "real_model": "NOT_RUN",
+  "c9_actual_weights": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "live_gui": "NOT_RUN",
+  "independent": "NOT_RUN",
+  "neural": "NOT_QUALIFIED",
+  "semantic": "HOLD_C9_UNCHANGED",
+  "ci_jobs": 0,
+  "model_downloads": 0,
+  "historical_replay": 0,
+  "stable": false,
+  "usage": "UNAVAILABLE",
+  "files": {
+    "research/bce-executable-memory/BCE-FCR015/brain_container.py": "3a49c10c93d835e4f9c764921d7e5f5b2205cec72ff336732e2895b0cf58f6cc",
+    "research/bce-executable-memory/BCE-FCR015/studio.py": "8c6f19703375b163c1647859259ca9efb5e1ff1bc526e7d13084f04ac9eade9f",
+    "research/mb2-neural/c14/README.md": "084fa8138bd114f1361f985655524c1c2f11e83b0e2ed4bf43957e8800854d40",
+    "research/mb2-neural/c14/example-manifest.json": "3bfb8a820552c4b137fa1552924363a173badd320be92a440b78b647678bce83",
+    "research/mb2-neural/c14/qualification.json": "c6f231d8298a39407562aed1c45d9d0cd2eb35b0ed474bb48ba3477d1ba6cdb4",
+    "research/mb2-neural/c14/qualify.py": "c74fac58c5965fd943fd7f50e92f66f53ba3ddca11b015ad0678447ee5c60710",
+    "research/mb2-neural/c14/test_brain.py": "bd858e4f09c4c51551f84c8f6eeb7eac468ae0cfa9ed2d13f5c29e0c42ed6da0",
+    "research/mb2-neural/c14/tests.log": "a5595149ab80b72b10b147cf3f427a8562077ed40c38e8cc81d663f37a0759c1",
+    "research/mb2-neural/c14/tiny-decoder.bcebrain": "ce41087880ee5793f0a44d9f3cb5016aeff5c6e2630ac674345d4f3f9bdb3d14"
+  }
+}
