@@ -59,6 +59,9 @@ def operate(op,**kw):
         result=profile_backup.restore_profile(HOME,kw['archive'],p)
         _C3_GOVERNOR=None;_C3_PROFILE=None
         return result
+    if op=='wordpiece-replay':
+        import wordpiece_operator
+        return wordpiece_operator.run(kw['artifact'],wordpiece_operator.c7.read(kw['path']),kw['expected'])
     if op=='open-review-replay':
         import open_review_operator
         return open_review_operator.run(kw['artifact'],open_review_operator.read(kw['path']),kw['expected'])
@@ -330,6 +333,12 @@ def main(test=False, backup=None, fixture=None):
         path=filedialog.askopenfilename(filetypes=[('Review text JSON','*.json')])
         if path:submit('open-review-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
     button(semantic_tab,'Replay generalized review hypothesis',open_review_replay)
+    def wordpiece_replay():
+        artifact=filedialog.askopenfilename(filetypes=[('C8 WordPiece operator','*.json')])
+        if not artifact:return
+        path=filedialog.askopenfilename(filetypes=[('Review text JSON','*.json')])
+        if path:submit('wordpiece-replay',artifact=artifact,path=path,expected=semantic_digest.get().strip())
+    button(semantic_tab,'Replay subword hypothesis',wordpiece_replay)
     button(compiler_tab,'Compile fixture',compile_choose)
     def close():
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
