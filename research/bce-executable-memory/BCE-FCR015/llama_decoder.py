@@ -125,6 +125,8 @@ class Decoder:
             t=self.reader.index[name];typ=t['type_id'];require(tuple(t['dimensions'])==shape and typ in TYPES,'shape/type: '+name)
             block,width=TYPES[typ]
             require(shape[0]%block==0 and t['bytes']==math.prod(shape)//block*width and (len(shape)>1 or typ in (0,1)),'row/block layout: '+name)
+        self.allocate_kv()
+    def allocate_kv(self):
         kvshape=(self.layers,self.context,self.kv,self.hd)
         require(math.prod(kvshape)*8<=32*1024**2,'KV budget')
         self.k=np.zeros(kvshape,np.float32);self.v=np.zeros_like(self.k)

@@ -67,6 +67,9 @@ def operate(op,**kw):
             return brain_container.build(kw['source'],kw['target'],cancel=kw.get('cancel'))
         return brain_container.verify(kw['target'],expected=kw.get('expected'))
     if op=='brain-generate':
+        if kw.get('adaptive'):
+            import adaptive_decoder
+            return adaptive_decoder.generate(kw['path'],kw['expected'],kw['text'],kw['max_new_tokens'],budget=kw.get('budget',adaptive_decoder.DEFAULT_BUDGET),cancel=kw.get('cancel'),on_token=kw.get('on_token'))
         import neural_generation
         return neural_generation.generate(kw['path'],kw['expected'],kw['text'],kw['max_new_tokens'],cancel=kw.get('cancel'),on_token=kw.get('on_token'))
     if op=='decoder-probe':
@@ -437,20 +440,30 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     load_sha=tk.StringVar();load_prompt=tk.StringVar();load_limit=tk.StringVar(value='32')
     for label,var in [('Expected Brain SHA-256',load_sha),('Prompt',load_prompt),('Maximum new tokens (1–512)',load_limit)]:
         ttk.Label(load_tab,text=label).pack(anchor='w');ttk.Entry(load_tab,textvariable=var).pack(fill='x')
+    load_budget=tk.StringVar(value='4')
+    ttk.Label(load_tab,text='Adaptive array budget (MiB, 1–128)').pack(anchor='w')
+    ttk.Entry(load_tab,textvariable=load_budget).pack(fill='x')
     stop_generation=threading.Event()
     load_actions=ttk.Frame(load_tab);load_actions.pack(fill='x')
-    def load_generate():
+    def load_generate(adaptive=False):
         if busy:return
         try:
             count=int(load_limit.get())
             if not 1<=count<=512:raise ValueError('limit')
         except ValueError:
             messagebox.showerror('Invalid limit','Enter an integer from 1 to 512');return
+        try:
+            budget=int(load_budget.get()) if adaptive else 4
+            if not 1<=budget<=128:raise ValueError('budget')
+        except ValueError:
+            messagebox.showerror('Invalid budget','Enter an integer from 1 to 128 MiB');return
         source=filedialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
         if source:
             stop_generation.clear()
-            submit('brain-generate',path=source,expected=load_sha.get(),text=load_prompt.get(),max_new_tokens=count,cancel=stop_generation.is_set)
-    button(load_actions,'Load & Generate',load_generate)
+            extra=dict(adaptive=True,budget=budget*1024**2) if adaptive else {}
+            submit('brain-generate',path=source,expected=load_sha.get(),text=load_prompt.get(),max_new_tokens=count,cancel=stop_generation.is_set,**extra)
+    button(load_actions,'Generate C16',load_generate)
+    button(load_actions,'Generate C17 adaptive',lambda:load_generate(True))
     ttk.Button(load_actions,text='Cancel generation',command=stop_generation.set).pack(side='left',padx=4)
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')

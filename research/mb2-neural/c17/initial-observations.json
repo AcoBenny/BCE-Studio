@@ -1,0 +1,135 @@
+{
+  "scope": "initial comparison, before automatic cache policy and corrected Linux peak RSS instrumentation",
+  "tiers": [
+    {
+      "tier": "tiny",
+      "artifact_bytes": 66547,
+      "runs": [
+        {
+          "route": "baseline",
+          "wall_seconds": 0.038607498000146734,
+          "cpu_seconds": 0.03860777400000001,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 1906604,
+            "wchar": 0,
+            "syscr": 386,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "logical_tensor_bytes": 1068624,
+          "logical_tensor_reads": 990
+        },
+        {
+          "route": "low_memory",
+          "wall_seconds": 0.02812638699992931,
+          "cpu_seconds": 0.028126851000000008,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 1906604,
+            "wchar": 0,
+            "syscr": 350,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "comparison": {
+            "exact_selected_ids": 14,
+            "max_abs_logit_delta": 0.0
+          },
+          "logical_tensor_bytes": 1068624,
+          "logical_tensor_reads": 378
+        },
+        {
+          "route": "adaptive_cache",
+          "wall_seconds": 0.020496456000046237,
+          "cpu_seconds": 0.02049659499999998,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 706476,
+            "wchar": 0,
+            "syscr": 87,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "comparison": {
+            "exact_selected_ids": 14,
+            "max_abs_logit_delta": 0.0
+          },
+          "logical_tensor_bytes": 179512,
+          "logical_tensor_reads": 74
+        }
+      ]
+    },
+    {
+      "tier": "scale",
+      "artifact_bytes": 2822494,
+      "runs": [
+        {
+          "route": "baseline",
+          "wall_seconds": 0.4262288219999846,
+          "cpu_seconds": 0.426215715,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 82156878,
+            "wchar": 0,
+            "syscr": 12633,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "logical_tensor_bytes": 64591360,
+          "logical_tensor_reads": 12029
+        },
+        {
+          "route": "low_memory",
+          "wall_seconds": 0.3116004140001678,
+          "cpu_seconds": 0.311607425,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 82156878,
+            "wchar": 0,
+            "syscr": 4813,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "comparison": {
+            "exact_selected_ids": 19,
+            "max_abs_logit_delta": 0.0
+          },
+          "logical_tensor_bytes": 64591360,
+          "logical_tensor_reads": 3197
+        },
+        {
+          "route": "adaptive_cache",
+          "wall_seconds": 0.3152217720000863,
+          "cpu_seconds": 0.31523512200000003,
+          "peak_rss_kib": 47808,
+          "process_io_delta": {
+            "rchar": 80215374,
+            "wchar": 0,
+            "syscr": 5099,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "comparison": {
+            "exact_selected_ids": 19,
+            "max_abs_logit_delta": 0.0
+          },
+          "logical_tensor_bytes": 62986752,
+          "logical_tensor_reads": 2943
+        }
+      ]
+    }
+  ]
+}

@@ -9,14 +9,15 @@ from llama_decoder import Decoder, DecoderError, require
 MAX_NEW=512
 MAX_TRACE_VALUES=65536
 
-def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=None, trace=False):
+def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=None, trace=False, _decoder_factory=None):
     """One verified read-only session; token-boundary cancellation, no persistent KV."""
     require(type(max_new_tokens) is int and 1<=max_new_tokens<=MAX_NEW,'max_new_tokens must be 1..512')
     require(type(trace) is bool,'trace must be boolean')
     start=time.perf_counter();cpu=time.process_time()
     stopped=cancel if cancel is not None else lambda:False
     selected=[];emitted=[];pieces=[];logit_trace=[]
-    with Decoder(path,expected) as d:
+    factory=Decoder if _decoder_factory is None else _decoder_factory
+    with factory(path,expected) as d:
         ids=d.tokenizer.encode(text)
         require(len(ids)<=d.context,'prompt exceeds context')
         if trace:require(max_new_tokens*d.tokenizer.size<=MAX_TRACE_VALUES,'diagnostic trace budget')
