@@ -1,0 +1,314 @@
+{
+  "status": "PASS",
+  "checks": [
+    "conjunctive_carrier",
+    "conjunctive_indexed",
+    "conjunctive_adaptive",
+    "route_parity",
+    "existing_CER_indexed_parity",
+    "missing_prerequisite",
+    "same_origin_conflict",
+    "independent_origin_conflict",
+    "irrelevant_conflict_filtered",
+    "budget_hold",
+    "ungrounded_cycle",
+    "grounded_cycle",
+    "alternate_provenance",
+    "alternate_conflict",
+    "wrong_units",
+    "adaptive_indexed",
+    "C1_execution",
+    "C1_order",
+    "studio_memory_to_execution_export",
+    "navigation_not_proof"
+  ],
+  "trial_results": [
+    {
+      "schema": "BCE-C2",
+      "status": "OK",
+      "route": "carrier",
+      "work": 29,
+      "revision": "8ca53b4e31f7a91be987a21caf140b2216665357436ddcb366a36104a897ca11",
+      "metrics": {
+        "selector": 0,
+        "producers": 1,
+        "sparks": 1,
+        "duplicate_clues": 1,
+        "propagation": 0,
+        "peak_agenda": 2
+      },
+      "elapsed_ns": 223589,
+      "admitted_neural_cells": 0,
+      "unit": "m2",
+      "value": "6",
+      "origins": [
+        "survey"
+      ],
+      "proof": {
+        "a": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ],
+        "area": [
+          {
+            "rule": "r",
+            "parents": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ]
+      },
+      "witness": {
+        "a": {
+          "origin": "survey",
+          "revision": 1
+        },
+        "area": {
+          "rule": "r",
+          "parents": [
+            "a",
+            "b"
+          ]
+        },
+        "b": {
+          "origin": "survey",
+          "revision": 1
+        }
+      },
+      "compiled_paths": 0
+    },
+    {
+      "schema": "BCE-C2",
+      "status": "OK",
+      "route": "indexed",
+      "work": 29,
+      "revision": "8ca53b4e31f7a91be987a21caf140b2216665357436ddcb366a36104a897ca11",
+      "metrics": {
+        "selector": 0,
+        "producers": 1,
+        "sparks": 1,
+        "duplicate_clues": 1,
+        "propagation": 0,
+        "peak_agenda": 2
+      },
+      "elapsed_ns": 5057483,
+      "admitted_neural_cells": 0,
+      "unit": "m2",
+      "value": "6",
+      "origins": [
+        "survey"
+      ],
+      "proof": {
+        "a": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ],
+        "area": [
+          {
+            "rule": "r",
+            "parents": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ]
+      },
+      "witness": {
+        "a": {
+          "origin": "survey",
+          "revision": 1
+        },
+        "area": {
+          "rule": "r",
+          "parents": [
+            "a",
+            "b"
+          ]
+        },
+        "b": {
+          "origin": "survey",
+          "revision": 1
+        }
+      },
+      "compiled_paths": 0
+    },
+    {
+      "schema": "BCE-C2",
+      "status": "OK",
+      "route": "carrier",
+      "work": 30,
+      "revision": "8ca53b4e31f7a91be987a21caf140b2216665357436ddcb366a36104a897ca11",
+      "metrics": {
+        "selector": 1,
+        "producers": 1,
+        "sparks": 1,
+        "duplicate_clues": 1,
+        "propagation": 0,
+        "peak_agenda": 2
+      },
+      "elapsed_ns": 102964,
+      "admitted_neural_cells": 0,
+      "unit": "m2",
+      "value": "6",
+      "origins": [
+        "survey"
+      ],
+      "proof": {
+        "a": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ],
+        "area": [
+          {
+            "rule": "r",
+            "parents": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ]
+      },
+      "witness": {
+        "a": {
+          "origin": "survey",
+          "revision": 1
+        },
+        "area": {
+          "rule": "r",
+          "parents": [
+            "a",
+            "b"
+          ]
+        },
+        "b": {
+          "origin": "survey",
+          "revision": 1
+        }
+      },
+      "compiled_paths": 0
+    },
+    {
+      "schema": "BCE-C2",
+      "status": "OK",
+      "route": "indexed",
+      "work": 78,
+      "revision": "46e518d22bb2f69188abb3847e58be52e9b5c123a8f0b739017728c203e70f41",
+      "metrics": {
+        "selector": 1,
+        "producers": 1,
+        "sparks": 1,
+        "duplicate_clues": 1,
+        "propagation": 0,
+        "peak_agenda": 2
+      },
+      "elapsed_ns": 408966,
+      "admitted_neural_cells": 0,
+      "unit": "m2",
+      "value": "6",
+      "origins": [
+        "survey"
+      ],
+      "proof": {
+        "a": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ],
+        "area": [
+          {
+            "rule": "r",
+            "parents": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "b": [
+          {
+            "origin": "survey",
+            "revision": 1
+          }
+        ]
+      },
+      "witness": {
+        "a": {
+          "origin": "survey",
+          "revision": 1
+        },
+        "area": {
+          "rule": "r",
+          "parents": [
+            "a",
+            "b"
+          ]
+        },
+        "b": {
+          "origin": "survey",
+          "revision": 1
+        }
+      },
+      "compiled_paths": 0
+    }
+  ],
+  "existing_CER_indexed": {
+    "status": "OK",
+    "work": 12,
+    "revision": 0,
+    "scope": "FORMAL_FIXTURE",
+    "unit": "m2",
+    "value": "6",
+    "proof": {
+      "area": [
+        "r",
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "b": [
+        "input",
+        "b"
+      ],
+      "a": [
+        "input",
+        "a"
+      ]
+    },
+    "elapsed_ns": 146915
+  },
+  "qualification_scope": "authored finite input; source Studio API, no GUI/Windows/real semantic cells",
+  "source_sha256": {
+    "cer_foundation.py": "be35c920d9037cf26de6cbda2e460d341d41d30918754299321e8b62981a9f79",
+    "carrier_spark.py": "720187bc92ee5feb87d058db1db7a1c814f88d5d9856ecebfe16a9de21b8184b",
+    "studio.py": "33f4e986d93c8d3bf3382ccbb62e26a92171e3a955604a58e862ad7db0b1a608",
+    "cognitive_ops.py": "5b1e438261283822d676de1ec3c4f060c91dcefaab58db4cc6ef955b857ff919"
+  },
+  "head": "8ca1f76460bb154c49c27ca11037f95fd64e3471",
+  "run": "49968079857"
+}
