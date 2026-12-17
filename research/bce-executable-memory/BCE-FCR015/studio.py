@@ -55,6 +55,15 @@ def execute_goal(packet,memory):
 
 def operate(op,**kw):
     global _C3_GOVERNOR,_C3_PROFILE
+    if op.startswith('hybrid-'):
+        import hybrid_engine as he
+        if 'db' in kw:db=kw['db']
+        else:
+            HOME.mkdir(parents=True,exist_ok=True);db=HOME/'c19-registry.sqlite'
+        with he.Registry(db) as r:
+            args={k:v for k,v in kw.items() if k!='db'}
+            methods={'hybrid-activate':r.activate,'hybrid-finite':r.finite,'hybrid-text':r.text,'hybrid-rollback':r.rollback,'hybrid-invalidate':r.invalidate,'hybrid-status':r.status}
+            return methods[op](**args)
     if op in ('profile-export','profile-restore'):
         import profile_backup
         if op=='profile-export':return profile_backup.export_profile(HOME,kw['archive'],p)
@@ -493,6 +502,49 @@ def main(test=False, backup=None, fixture=None, context_test=False):
     cognitive_actions=ttk.Frame(cognition_tab);cognitive_actions.pack(fill='x')
     button(cognitive_actions,'Compile finite capability',progressive_build)
     button(cognitive_actions,'Execute candidate',progressive_run)
+    hybrid_tab=ttk.Frame(tabs,padding=12);tabs.add(hybrid_tab,text='Hybrid')
+    ttk.Label(hybrid_tab,text='C19 experimental · hypotheses only · exact requests, no semantic promotion').pack(anchor='w')
+    hkind=tk.StringVar(value='text');hsha=tk.StringVar();hprogram=tk.StringVar();hprompt=tk.StringVar(value='ab')
+    hlimit=tk.StringVar(value='3');hgroup=tk.StringVar(value='0');hx=tk.StringVar(value='25');hrev=tk.StringVar()
+    ttk.Combobox(hybrid_tab,textvariable=hkind,values=('text','finite'),state='readonly').pack(fill='x')
+    for label,var in [('Source SHA-256',hsha),('Optional qualified C18 program SHA-256',hprogram),('Text prompt',hprompt),('Token limit',hlimit),('Finite group',hgroup),('Finite input',hx),('Revision ID',hrev)]:
+        row=ttk.Frame(hybrid_tab);row.pack(fill='x')
+        ttk.Label(row,text=label,width=39).pack(side='left');ttk.Entry(row,textvariable=var).pack(side='left',fill='x',expand=True)
+    def hsource():return filedialog.askopenfilename(filetypes=[('Brain or finite JSON','*.bcebrain *.json')])
+    def hactivate():
+        path=hsource()
+        if not path:return
+        args=dict(kind=hkind.get(),path=path,expected=hsha.get())
+        if hkind.get()=='finite' and hprogram.get():
+            prog=filedialog.askopenfilename(filetypes=[('C18 program','*.json')])
+            if not prog:return
+            args.update(program=prog,program_sha=hprogram.get())
+        submit('hybrid-activate',**args)
+    def hrun(source=False,audit=False):
+        path=hsource() if source else None
+        if source and not path:return
+        try:
+            args=dict(expected=hsha.get(),path=path,audit=audit)
+            if hkind.get()=='finite':
+                args.update(group=int(hgroup.get()),x=int(hx.get()));op='hybrid-finite'
+            else:
+                args.update(prompt=hprompt.get(),limit=int(hlimit.get()));op='hybrid-text'
+        except ValueError:messagebox.showerror('Invalid input','Enter integer values');return
+        submit(op,**args)
+    def hrevision(op):
+        try:rev=int(hrev.get())
+        except ValueError:messagebox.showerror('Invalid revision','Enter an integer revision ID');return
+        if op=='hybrid-invalidate' and not messagebox.askyesno('Invalidate revision','Permanently quarantine this revision?'):return
+        submit(op,kind=hkind.get(),revision=rev)
+    ha=ttk.Frame(hybrid_tab);ha.pack(fill='x')
+    button(ha,'Activate',hactivate)
+    button(ha,'Run with source',lambda:hrun(True))
+    button(ha,'Source-free',hrun)
+    button(ha,'Audit',lambda:hrun(True,True))
+    hb=ttk.Frame(hybrid_tab);hb.pack(fill='x')
+    button(hb,'Registry',lambda:submit('hybrid-status'))
+    button(hb,'Rollback',lambda:hrevision('hybrid-rollback'))
+    button(hb,'Invalidate',lambda:hrevision('hybrid-invalidate'))
     product_tab=ttk.Frame(tabs,padding=12);tabs.add(product_tab,text='Contextual')
     ttk.Label(product_tab,text='Offline contextual classifier · English ASCII · diagnostic only').pack(anchor='w')
     context_text=tk.StringVar()

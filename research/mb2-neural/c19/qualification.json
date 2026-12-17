@@ -1,0 +1,104 @@
+{
+  "finite": {
+    "activation": {
+      "cpu_seconds": 0.001391433999999997,
+      "wall_seconds": 0.001391939000086495
+    },
+    "agreement": 42,
+    "covered": 40,
+    "direct": {
+      "cpu_seconds": 0.0003356310000000029,
+      "wall_seconds": 0.00033519999999498395
+    },
+    "hybrid": {
+      "cpu_seconds": 0.004268920000000009,
+      "wall_seconds": 0.00426765500003512
+    },
+    "program_bytes": 334,
+    "source_bytes": 774,
+    "tasks": 42,
+    "unknown": 2
+  },
+  "platform": "linux",
+  "prior_qualification": "C9\u2013C18 unchanged; no exhaustive replay",
+  "process_peak_rss_bytes": 33615872,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "registry": {
+    "entries": [
+      {
+        "state": "VERIFIED",
+        "total": 2
+      }
+    ],
+    "events": 6,
+    "heads": [
+      {
+        "kind": "finite",
+        "revision": 1
+      },
+      {
+        "kind": "text",
+        "revision": 2
+      }
+    ],
+    "revisions": [
+      {
+        "id": 1,
+        "kind": "finite",
+        "program_sha": "ebf8058e720d011497257d55c3a87e7149e4eebc83d94ca2e92aaf3b06561fec",
+        "source": "da314dcf3b5d103718d230d03f57fc8e3c3b10a0dd32eec1667d4a4a1cbcd39a",
+        "stamp": "56723c1f33c74aa086ab5b3df62e36d8a7002452321d645a61c46dde5366e6ae",
+        "valid": 1
+      },
+      {
+        "id": 2,
+        "kind": "text",
+        "program_sha": null,
+        "source": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+        "stamp": "56723c1f33c74aa086ab5b3df62e36d8a7002452321d645a61c46dde5366e6ae",
+        "valid": 1
+      }
+    ],
+    "truth": null
+  },
+  "registry_bytes": 32768,
+  "rss_scope": "entire Linux process including NumPy, both baselines, SQLite, tests imported; not per-route",
+  "scope": "synthetic finite and tiny mixed Brain only",
+  "semantic_truth": null,
+  "storage_scope": "final registry file including indexes/evidence; excludes transient rollback journal and OS page cache",
+  "text": {
+    "activation": {
+      "cpu_seconds": 0.001784287999999995,
+      "wall_seconds": 0.0017830929999718137
+    },
+    "agreement": 8,
+    "budget_bytes": 4194304,
+    "direct": {
+      "cpu_seconds": 0.04462086200000001,
+      "wall_seconds": 0.044915714000012485
+    },
+    "direct_calls": 8,
+    "exact_hits": 4,
+    "hybrid": {
+      "cpu_seconds": 0.03142541999999998,
+      "wall_seconds": 0.031422645000020566
+    },
+    "hybrid_neural_calls": 4,
+    "routes": [
+      "NEURAL_C17",
+      "NEURAL_C17",
+      "NEURAL_C17",
+      "NEURAL_C17",
+      "EXACT_NEURAL_REUSE",
+      "EXACT_NEURAL_REUSE",
+      "EXACT_NEURAL_REUSE",
+      "EXACT_NEURAL_REUSE"
+    ],
+    "source_bytes": 66547,
+    "source_free_after_restart": {
+      "cpu_seconds": 0.0004432470000000355,
+      "wall_seconds": 0.0004438130000607998
+    },
+    "tasks": 8
+  }
+}
