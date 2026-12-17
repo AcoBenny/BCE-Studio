@@ -1,0 +1,31 @@
+name: BCE MB2 C4 archived neural contrast convergence
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-mb2-c4-once.yml']
+permissions:
+  contents: write
+jobs:
+  qualify:
+    if: github.event.before == 'bef2797649273e926ce32782870cef1b8edb7a96' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Focused archived activation qualification
+        shell: bash
+        run: |
+          set -o pipefail
+          python -B research/mb2-neural/c4/qualify.py | tee research/mb2-neural/c4/receipt.json
+      - name: Preserve result permanently
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "BCE qualification bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/mb2-neural/c4/receipt.json
+          if test -f research/mb2-neural/c4/candidate.json; then git add research/mb2-neural/c4/candidate.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive C4 focused diagnostic evidence [skip ci]'
+            git push origin HEAD:development/bce-llm-converter
+          fi
