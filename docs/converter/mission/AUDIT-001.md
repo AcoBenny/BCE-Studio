@@ -1,0 +1,104 @@
+# Deciziile de audit și erata C17
+
+[Mission Control](README.md) · [Contracte și abrevieri](CONTRACTS.md) · [Misiune](../MISSION.md) · [Dovezi](../CHECKPOINT.md)
+
+**Obiectiv** — Confirmă ce anume trebuie rezolvat și ce dovadă închide fiecare constatare.
+
+**Planificat · NOT_RUN.** Pașii și probele descriu lucrul viitor. Aplică [procedura comună](README.md) în limitele aprobării primite.
+
+[G01](AUDIT-001.md#g01) · [G02](AUDIT-001.md#g02)
+
+## Dispoziție de lucru
+
+**CONDITIONAL pentru pregătirea C21. HOLD pentru calificarea reală și pentru certificarea independenței până la G01.** Acesta este un registru de remediere propus din analiza critică. Identitatea recenzorului extern și închiderea formală a auditului nu se deduc din numele conversației. [Mandat](../ASTRA-AUDIT-PROMPT.md) · [dosar inițial](../ASTRA-AUDIT-DOSSIER.md) · [criterii aprobate](../MISSION.md).
+
+Baza tehnică este `cafa67580c360aad6b6e52afa6fc437ce9c914c6`. Documentația de referință este `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Identificatorii de mai jos urmăresc riscurile în plan. Fiecare rând este **deschis**. Probele din coloana a patra sunt cerințe viitoare. Severitatea privește funcția menționată. O problemă critică pentru C24 interzice afirmația cognitivă, dar permite evaluarea separată a produsului neuronal.
+
+| ID | Impact | Ce arată sursa | Risc și proba de închidere | Fișe |
+|---|---|---|---|---|
+| A01 | Critic · C21 | [Decoder C15](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/llama_decoder.py#L11-L132) · Format unic, decoder dens Llama limitat, vocabular ≤8.192, prompt ASCII ≤256, dimensiune ≤1.024, maximum 16 straturi, FF ≤4.096, context ≤512. Doar F32, F16, Q4_0, Q8_0 în execuția admisă. | Un GGUF inventariat poate fi neexecutabil. Cere motive pe fiecare caracteristică și probă completă pentru o combinație reală. | [21A2](C21-A.md#21a2) · [21A3](C21-A.md#21a3) · [21A4](C21-A.md#21a4) · [21B2](C21-B.md#21b2) · [21B3](C21-B.md#21b3) · [21B4](C21-B.md#21b4) · [22F](C22.md#22f) |
+| A02 | Critic · C21 | [Referința C15](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c15/test_decoder.py#L52-L78) · Cazul local cu două capete și un singur grup KV nu poate discrimina două mapări între grupuri distincte. Acordul C17 cu C16 reutilizează matematică. | Separă referința. Diferențiază grupurile 4/2 cu valori diferite, inversează deliberat două grupuri în martor și cere detectarea primei divergențe. | [21B1](C21-B.md#21b1) · [21B4](C21-B.md#21b4) · [21C1](C21-C.md#21c1) · [21C3](C21-C.md#21c3) |
+| A03 | Ridicat · C23 | [BrainReader](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/brain_container.py#L135-L182) · La deschidere se verifică întregul și segmentul. Deschiderile succesive pot reciti aceiași octeți. | Măsoară fiecare cauză de I/O. Acceptă reutilizarea doar cât timp identitatea și imutabilitatea sunt demonstrabile. Verifică schimbarea fișierului între operații. | [21B6](C21-B.md#21b6) · [21B7](C21-B.md#21b7) · [23A](C23-UHQ.md#23a) · [23B](C23-UHQ.md#23b) |
+| A04 | Ridicat · C21 | [Serviciu](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/studio_product.py#L161-L200) · [Prepare](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/studio.py#L597-L606) · Calitatea de candidat structural precedă verificarea completă a execuției. Prepare obține din nou identitatea. | Fișierul ales se poate schimba sau se pot copia inutil GB. Încearcă A la Inspect și B la Prepare. Nicio scriere pe ruta executabilă înainte de decizia comună. | [21A4](C21-A.md#21a4) · [21A6](C21-A.md#21a6) · [21B8](C21-B.md#21b8) · [UX2](STUDIO.md#ux2) |
+| A05 | Ridicat · C21/C24 | [Writer](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/brain_container.py#L186-L238) · [C20](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c20/qualification.json#L12-L76) · Stocarea copiază date. Exemplul de 62.880 B ocupă 66.547 B în Brain. | Acces fără fișierul original și compresie sunt afirmații separate. Compară costul persistent total și maximul tranzitoriu cu sursa și alternativele. | [21A5](C21-A.md#21a5) · [21C2](C21-C.md#21c2) · [23A](C23-UHQ.md#23a) · [24E](C24.md#24e) |
+| A06 | Ridicat · C21/C23 | [Governor](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py#L14-L68) · Rezervarea KV diferă de plafonul de admitere și de memoria procesului. Contoarele de tablouri omit costuri externe. | Compară cerere scurtă și maximă, mai multe cereri și presiune. Măsoară separat alocări, proces, cache OS și memorie video unde există. | [21A5](C21-A.md#21a5) · [21B5](C21-B.md#21b5) · [U2](C23-UHQ.md#u2) · [U3](C23-UHQ.md#u3) · [23C](C23-UHQ.md#23c) |
+| A07 | Ridicat · dovezi | [Rezumat C17](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c17/README.md#L13) · [Date brute](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c17/qualification.json) · Rezumatul indică 198 decizii. Cele șase comparații conțin în total 99 poziții pereche. | Reconciliază numitorii din înregistrări, refuză dublaje și lipsuri. Corectează referințele fără rescrierea datelor. | [G02](AUDIT-001.md#g02) · [21A7](C21-A.md#21a7) · [21C1](C21-C.md#21c1) |
+| A08 | Ridicat · hibrid | [Registru](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/hybrid_engine.py#L125-L170) · [Run](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/studio_product.py#L201-L214) · Selecția, învățarea și trimiterea fragmentelor către UI se întâlnesc în aceeași cerere. | Ipoteze de testat separat. Run B după rollback A, X apoi refuz apoi X, flux vizibil înainte de commit. Nicio confirmare prematură. | [H1](HYBRID.md#h1) · [H2](HYBRID.md#h2) · [H3](HYBRID.md#h3) · [UX4](STUDIO.md#ux4) |
+| A09 | Ridicat · C21/C25 | [Raport și profil](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/studio_product.py#L201-L227) · [Lansare](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/studio.py#L5-L13) · Un digest local și un raport de rulare izolat nu stabilesc proveniența întregului lanț. Backupul poate conține date private în clar. | Cere identitate completă, referință separată și raport redactat. Înlocuiește în copia de test datele împreună cu digestul local. Originea trebuie să rămână neconfirmată. | [21A7](C21-A.md#21a7) · [21B6](C21-B.md#21b6) · [UX5](STUDIO.md#ux5) · [H3](HYBRID.md#h3) · [25A](C25.md#25a) · [25D](C25.md#25d) |
+| A10 | Critic · C24 | [Compilator C18](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/bce-executable-memory/BCE-FCR015/progressive_compiler.py#L48-L79) · Intervențiile condiționează admiterea. Etichetele determină pragurile. Aportul structurii interne la sinteză rămâne deschis. | Compară distilarea din exemple cu extracția folosind ponderi și intervenții. Cere ca intervenția să schimbe justificat programul ales. | [24A](C24.md#24a) · [24B](C24.md#24b) · [24C](C24.md#24c) |
+| A11 | Critic · C24 | [Controale C18](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c18/qualification.json#L290-L364) · [C9](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c9/README.md) · [Sursă eronată](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c18/qualification.json#L77-L109) · Excepția g=2, x=19 separă predicția 0 de eticheta 1. Sursa eronată poate fi reprodusă fidel. C9 raportează 22/24 semantic și 8/8 acceptări false în afara domeniului. | Un verificator distinct trebuie să respingă regula, chiar cu fidelitate 512/512 față de sursă și numai 510/512 față de adevăr. Cere UNKNOWN în afara domeniului. | [24A](C24.md#24a) · [24C](C24.md#24c) · [24D](C24.md#24d) · [24E](C24.md#24e) |
+| A12 | Ridicat · valoare | [Protocol C19](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c19/qualify.py#L15-L35) · Patru apeluri din opt evitate pe repetări exacte ale a două cereri. Costul SQLite poate depăși costul unei operații simple. | Compară intrări unice, repetate și apropiate. Contabilizează căutarea, verificarea, ratarea, întreținerea și alternativele clasice. | [H4](HYBRID.md#h4) · [23A](C23-UHQ.md#23a) · [24D](C24.md#24d) · [24E](C24.md#24e) |
+
+Pentru fiecare constatare coordonatorul completează **ID, decizie, responsabil, revizie, dovadă, limitare, verificator distinct, eveniment de redeschidere**. Înregistrează un caz nou dacă o constatare se desparte în mai multe cauze. Închide rândul părinte doar după toate cauzele aplicabile. O ipoteză infirmată se păstrează împreună cu proba. Un risc amânat impune excluderea verificabilă a funcției dependente.
+
+## Erată documentară C17
+
+Se corectează interpretarea din [README C17](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c17/README.md#L13), [dosar](https://github.com/AcoBenny/BCE-Studio/blob/e59002ae7c5191ee00d374d1a50119b72cce72a1/docs/converter/ASTRA-AUDIT-DOSSIER.md#L16) și [istoric](https://github.com/AcoBenny/BCE-Studio/blob/e59002ae7c5191ee00d374d1a50119b72cce72a1/docs/converter/CHECKPOINT.md#L405). Sursa este [qualification.json](https://github.com/AcoBenny/BCE-Studio/blob/cafa67580c360aad6b6e52afa6fc437ce9c914c6/research/mb2-neural/c17/qualification.json), obiect Git `dee5b35a437bcb20e1c0bd68451aa6f458bcb715`. Reconciliere aritmetică din JSON existent. Nicio reexecuție.
+
+| Nivel | Politici comparate cu C16 | Selecții pereche | Emisii pe variante | Opriri speciale | Valori logits comparate |
+|---|---|---:|---:|---:|---:|
+| tiny | low_memory, forced_cache, auto | 3 × 14 = 42 | 36 | 6 | 420 |
+| scale | aceleași trei | 3 × 19 = 57 | 57 | 0 | 570 |
+| Total | 6 comparații | **99** | **93** | **6** | **990** |
+
+Cele trei cereri se repetă pe două modele sintetice. Baza are 33 de poziții, fiecare comparată cu trei politici. 198 ar număra ambele laturi ale perechilor. Nici 99 nu înseamnă 99 de cereri independente. Verifică fiecare pereche după ID-uri, lungime, oprire, text, valori numerice și poziții KV. Cazul sub presiune rămâne separat. G02 descrie prevenirea recurenței. Rezultatele istorice brute rămân intacte.
+
+## Ce ar schimba decizia
+
+- Pentru C21, o combinație reală eligibilă, referință externă înghețată, verificarea numerică, integritatea și funcționarea izolată deschid doar rândul testat. A01, A02, A04, A06, A07 și A09 au prioritate. A03 și A05 cer contabilizare onestă încă de la prima conversie.
+- Pentru A08 și A10–A12 păstrează motorul neuronal direct disponibil. Acordul finit, repetarea unei cereri și demonstrația unei reguli generalizabile au criterii separate în [H](HYBRID.md) și [C24](C24.md).
+- Pentru orice sursă istorică absentă folosește `NOT_REVIEWED`, cu calea căutată și efectul asupra deciziei. Afirmațiile asociate rămân restrânse. Recuperează controlul original înainte de a revendica contribuția sau de a înlocui o concluzie negativă.
+
+## G01
+
+**Închide decizia coordonatorului pentru ASTRA-AUDIT-001**
+
+**Depinde de** mandatul de verificare aplicabil.
+
+**Probe** — înregistrare G01-P/N, domeniu review
+
+**Locuri de verificat** — D/MISSION.md §9–10 · D/CHECKPOINT.md · prezenta matrice
+
+**Intrare** — Matricea de pe această pagină, dosarul și promptul de audit. Identitatea recenzorului extern rămâne neconfirmată.
+
+1. Fixează revizia aplicației și compară blocajele A01–A12 cu sursele indicate. Separă observația de ipoteză.
+2. Obține verificarea distinctă prevăzută în §9 pe afirmațiile încă deschise. Pentru fiecare atribuie rezolvare, amânare delimitată sau HOLD cu motiv și responsabil.
+3. Consemnează explicit ce se poate pregăti, ce cere permisiune și ce blochează acceptarea. Nu recertifica singur implementarea.
+
+**Caz concret** — Ia A02 și A11. Cere câte o dovadă care ar putea infirma afirmația. Verifică dacă investigatorul și coordonatorul sunt identificabili și distincți de autorul probei evaluate.
+
+- **G01-P · Acceptare.** Există 12 decizii, revizie, rolul verificatorului, surse și criterii de revenire. C21 poate avansa numai în limita dispoziției.
+- **G01-N · Control negativ.** Un PASS sintetic, numele unui model de chat sau aceeași persoană în două roluri nu închid independența.
+
+**Dovadă de predat** — Decizia verificabilă a coordonatorului și lista obligațiilor active.
+
+**La eșec** — Lasă deschisă poarta formală și identifică exact dovada lipsă. Păstrează planul utilizabil.
+
+**Fișe care folosesc direct rezultatul** — [21A1](C21-A.md#21a1) · [U1](C23-UHQ.md#u1) · [Înapoi la tablou](README.md)
+
+## G02
+
+**Corectează numărătoarea și previne reapariția erorii**
+
+**Depinde de** mandatul de verificare aplicabil. [Riscuri A07](AUDIT-001.md).
+
+**Probe** — înregistrare G02-P/N, domeniu evidence
+
+**Locuri de verificat** — N/c17/qualification.json în citire · N/c17/qualify.py · N/c17/README.md · D/ASTRA-AUDIT-DOSSIER.md · D/CHECKPOINT.md
+
+**Intrare** — Erata de pe această pagină și cele șase obiecte comparison. Corecția istorică se documentează separat de o eventuală schimbare ulterioară a raportorului. Pentru 21A1 este obligatorie dispoziția privind numitorii. O modificare viitoare de cod la raportor se grupează cu 21A7 după aprobare, fără a bloca decizia documentară.
+
+1. Adună lungimea selected_ids doar din variantele comparate. Verifică perechea prin nivel, cerere și ordine, nu prin trunchiere la lista mai scurtă.
+2. Derivă din aceleași rânduri totalurile pentru selecții, emisii, refuzuri, valori logits și număr de cereri distincte. Marchează presiunea separat.
+3. Păstrează JSON brut identic. Publică o erată cu legături din rezumate. Generează agregatele viitoare dintr-o singură funcție de raportare.
+
+**Caz concret** — Numără cele șase perechi de politici și niveluri. Pe o copie de lucru a datelor omite ultimul rezultat, apoi dublează unul. Ambele erori trebuie detectate chiar dacă una compensează numărul celeilalte.
+
+- **G02-P · Acceptare.** Pentru datele arhivate rezultă 99 perechi, 93 emisii pe variante, 6 opriri speciale și 990 valori logits comparate. Presiunea rămâne separată.
+- **G02-N · Control negativ.** O variantă lipsă, o ordine diferită sau dublarea referinței produce eroare de raportare, fără rerularea inferenței.
+
+**Dovadă de predat** — Reconciliere cu identitatea fișierului inițial și tabel derivat. În acest plan există numai erata.
+
+**La eșec** — Dacă digestul sau structura diferă, păstrează ambele versiuni și cere clarificarea provenienței în loc să ajustezi totalul.
+
+**Fișe care folosesc direct rezultatul** — [21A1](C21-A.md#21a1) · [Înapoi la tablou](README.md)

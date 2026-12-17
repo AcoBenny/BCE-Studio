@@ -1,0 +1,180 @@
+# BCE Mission Control · de la audit la instalator
+
+[Misiunea aprobată](../MISSION.md) · [Registrul de execuție](../CHECKPOINT.md) · [Cele 12 constatări](AUDIT-001.md) · [Contracte și erori](CONTRACTS.md) · [Studio](STUDIO.md)
+
+**17 decembrie 2026 · PLANIFICARE · 60 de fișe · 0 implementări pornite prin acest plan.** Punct de plecare documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Ramura de lucru este `development/bce-llm-converter`. Acest director descompune [MISSION.md](../MISSION.md) în instrucțiuni. Deciziile de execuție și probele rămân în [CHECKPOINT.md](../CHECKPOINT.md).
+
+**Ținta concretă.** Utilizatorul descarcă un instalator Windows, îl pornește offline, alege un model compatibil, vede înaintea copierii dacă va funcționa, obține separat un Brain și îl folosește după repornire fără acces la modelul inițial. La incompatibilitate află motivul și pasul sigur. Originalul rămâne intact.
+
+**Prima fișă la reluare** este [G01](AUDIT-001.md#g01) împreună cu [G02](AUDIT-001.md#g02). Verificarea independentă formală este deschisă. Planul nu acordă drept de implementare, CI, acces la modele, descărcări, inferență, operațiuni cu cost, publicare, merge ori Stable. Aprobările vechi nu se transferă.
+
+## Ordinea recomandată
+
+| Val | Se lucrează împreună | Ce rămâne stabil după acest val |
+|---|---|---|
+| 0 · decizie | [G01 și G02](AUDIT-001.md) | Constatările, erata C17 și condițiile de intrare sunt delimitate. Fără recalificarea întregului istoric. |
+| 1 · bază | [21A1, 21A2, 21A7](C21-A.md) și [UX1, UX3](STUDIO.md) după 21A1 | Un singur inventar, un raport, un vocabular pentru stări și ajutor. |
+| 2 · selecție și admitere | [21A3–21A6](C21-A.md) și [UX2](STUDIO.md#ux2) | Se știe ce lipsește înainte de a copia sau de a modifica motorul. |
+| 3 · execuție | [21B1–21B5 și 21B6–21B7](C21-B.md) | Matematica și custodia au probe independente. Se unesc în 21B8. |
+| 4 · prima utilizare | [21B8](C21-B.md#21b8), [UX4–UX6](STUDIO.md#ux4), [21C1–21C3](C21-C.md) | Un model antrenat delimitat, comparat extern și folosit din Studio. |
+| 5 · extindere | [22A–22F](C22.md) și [23A–23C, U1–U3](C23-UHQ.md) | Se extind profilurile și mărimile dorite exclusiv după diferența măsurată. |
+| 6 · cercetare opțională pentru pachet | [H1–H4](HYBRID.md) și [24A–24E](C24.md) | Registrul și capabilitățile se activează doar dacă sunt corecte și utile. Altfel se exclude funcția. |
+| 7 · audit și livrare | [R1, R2 și 25A–25E](C25.md) | Domeniu înghețat, audit independent, un candidat instalabil, verificare fizică și acces durabil. |
+| Extensii | [F1–F6](FAMILIES.md) | Refolosirea nucleului pentru alte formate, grafuri, modalități și sarcini. |
+
+**Cheie de lectură.** În 21A1, prefixul 21 indică etapa C21, litera A indică grupul de pregătire și ultima cifră identifică fișa. UX privește interfața, U calificarea hardware, H registrul hibrid, R auditul final și F familiile noi. G01 și G02 tratează deciziile de audit. Probele „P” și „N” din fiecare fișă verifică succesul și refuzul controlat.
+
+**Drumul minim către un produs util.** Închide 0–4. În 5 și 6 înregistrează pentru fiecare afirmație dovada, excluderea verificabilă sau blocajul. Un singur profil neuronal valid poate intra în R1 cu restul funcțiilor excluse explicit conform §9. Nu aștepta toate familiile, acceleratorul GPU și cercetarea cognitivă pentru această variantă. Nu declara întregul roadmap terminat la livrarea ei.
+
+**Lucru care se poate suprapune, când este autorizat.** U1 poate pregăti inventarul gazdei după G01. U2 și H1 pornesc cel mai devreme după 21B8. 23A și 24A pot avansa după 21C3. Dacă modelul sau referința lipsesc, păstrează 21A3 ori 21B1 în așteptare și lucrează numai pe fișele cu dependențe deja închise. Nu repeta probele istorice pentru a umple intervalul.
+
+## Procedura pentru un singur executant
+
+1. **Deschide exact contextul necesar.** Citește ultima intrare din CHECKPOINT, MISSION §9–10, [contractele](CONTRACTS.md), introducerea paginii și fișa activă. Verifică ramura și revizia curentă. Pentru fiecare condiție cere o dovadă la versiunea aplicabilă. Confirmă limitele aprobării. Dacă lipsește o intrare obligatorie, oprește acea ramură și numește lipsa.
+2. **Fixează rezultatul înainte să editezi.** Scrie în fișa de execuție ce trebuie să treacă, ce trebuie să fie refuzat, ce este interzis să se schimbe și ce readuce starea precedentă. Localizează simbolurile proprietare, apelanții, martorul vechi și prima probă nouă. Nu modifica fixture-ul sau pragul pentru a obține rezultatul dorit.
+3. **Execută o singură unitate reversibilă.** Urmează cele trei instrucțiuni în ordine. Dacă următorul pas cere o altă autorizare, oprește-te înaintea lui. Păstrează separat fiecare decizie. Grupează operațiile cu aceeași interfață în aceeași integrare, cu probe distincte. Un singur responsabil scrie în fișierul comun. Nicio rescriere totală a GUI, decoderului sau containerului pentru o diferență locală.
+4. **Verifică proporțional.** Fiecare fișă are un caz concret și probe P și N. Pentru implementări adaugă mai întâi cazul care reproduce defectul ori caracterizează comportamentul de păstrat. Apoi validează cazul pozitiv, negativ și un martor per contract vechi modificat. Verifică și absența efectelor interzise. Pentru documente, recenzii și teste fizice cere observație directă adecvată. Nu transforma o simulare în rezultat fizic.
+5. **Închide sau revino.** Înregistrează statutul, probele și costurile observabile. La eșec păstrează cazul minim și revino doar asupra propriei modificări, fără resetarea ramurii ori ștergerea datelor utilizatorului. O nouă încercare cere o cauză schimbată, o predicție verificabilă și autorizație aplicabilă. Confirmă diferența și citirea ulterioară din GitHub înainte de a raporta salvarea.
+
+### Reguli împotriva reluărilor inutile
+
+- **Construiește o dată.** Un singur parser pentru format, o politică per tokenizer, un operator per semantică numerică, o singură legare în Studio. Nu adăuga condiții după numele fișierului, modelului sau calculatorului. Caută mai întâi dacă un descriptor existent descrie deja cazul.
+- **Verifică diferența.** Leagă fiecare profil de versiunile componentelor și ale probelor. Dacă se schimbă o componentă, parcurge dependențele inverse. Refolosește numai probele cu obiect, versiune, mediu și criterii încă aplicabile. O modificare comună poate justifica mai multe verificări. Un test local nu transferă automat calificarea întregului model.
+- **Oprește bucla.** La un rezultat neașteptat numește prima diferență, proprietarul și observația care ar separa explicațiile. Dacă nu există o ipoteză nouă, consemnează HOLD. Nu relua achiziția, conversia ori buildul pentru a obține din întâmplare alt rezultat. Un rezultat negativ bine documentat rămâne util.
+
+### Cum se citește și se actualizează o fișă
+
+Starea inițială a tuturor fișelor este **PLANIFICAT · NOT_RUN** pentru execuția propusă. Acest statut nu modifică probele istorice. În index, o condiție fixă trebuie închisă în domeniul necesar. Condițiile suplimentare de pe fișă sunt obligatorii când se aplică. Un HOLD pe o intrare obligatorie blochează dependenții ei. Un rezultat științific negativ poate închide investigația fără a permite activarea funcției. Menține ultima stare prin referință la CHECKPOINT, fără două registre concurente.
+
+| Câmp de consemnat la execuție | Conținut minim |
+|---|---|
+| Identitate | fișă și subpas, profil, responsabil, revizie intrare și ieșire, autorizație, dată |
+| Impact | contracte afectate, consumatori, fișiere admise, excluderi, martori reutilizați și motiv |
+| Probe | ID-P, ID-N, martor, valoarea așteptată, observația efectivă, numitor, metodă, revizie, cale și digest al dovezii permise |
+| Decizie | NOT_RUN, IN_PROGRESS, PASS în domeniul declarat, FAIL, HOLD cu condiție de reluare ori EXCLUDED cu efect verificat |
+| Continuare | prima divergență, revenire verificată, restanțe, următoarea fișă eligibilă, CI, timp, cost și consum observabil |
+
+Pentru probe automate propune numele `test_<id>_pozitiv` și `test_<id>_negativ` în modulul de teste existent al proprietarului sau în `N/<etapa>/test_<domeniu>.py` dacă lipsește. Folosește ID-uri cu litere mici. Pentru audit, măsurători, examinări fizice și livrare păstrează fișa de observație sub aceleași ID-uri. Folosește mecanismul proiectului verificat la revizia respectivă. Nu inventa un rezultat din existența unei comenzi. Păstrează în GitHub numai dovezile permise și redactate, cu erorile incluse.
+
+### Instrucțiune de predare pentru un model cu context redus
+
+> Lucrează doar la fișa ID indicată și în limitele aprobării explicite. Citește §9–10 din MISSION, ultimul CHECKPOINT, CONTRACTS, introducerea paginii, fișa și deciziile dependențelor. Declară intrarea, contractul care trebuie păstrat, cazul de verificare și condiția de oprire. Verifică dacă soluția comună există înainte să introduci alta. Urmează pașii 1–3. Verifică P, N și martorii afectați. Dacă o condiție lipsește, consemnează HOLD cu pasul minim de deblocare. Nu ajusta pragurile după rezultate și nu porni etapa următoare automat. Predă revizia, probele, limitele, revenirea și următorul ID eligibil. Dacă mandatul este doar planificare, oprește-te la documentație.
+
+## Indexul complet
+
+Ordinea vizuală grupează fișele pe domenii. Coloana de dependențe și condițiile din fișă decid ordinea efectivă. P și N sunt criterii viitoare.
+
+### [Deciziile de audit și erata C17](AUDIT-001.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [G01](AUDIT-001.md#g01) | Închide decizia coordonatorului pentru ASTRA-AUDIT-001 | Intrare de planificare |
+| [G02](AUDIT-001.md#g02) | Corectează numărătoarea și previne reapariția erorii | Intrare de planificare |
+
+### [Alegerea modelului și verificarea înainte de conversie](C21-A.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [21A1](C21-A.md#21a1) | Fixează granițele modulare și comportamentul de păstrat | [G01](AUDIT-001.md#g01) · [G02](AUDIT-001.md#g02) |
+| [21A2](C21-A.md#21a2) | Extrage un inventar sigur și reutilizabil | [21A1](C21-A.md#21a1) |
+| [21A3](C21-A.md#21a3) | Alege primul candidat după diferențele dintre modele | [21A2](C21-A.md#21a2) · condiții pe fișă |
+| [21A4](C21-A.md#21a4) | Construiește o singură verificare de compatibilitate | [21A2](C21-A.md#21a2) |
+| [21A5](C21-A.md#21a5) | Unifică admiterea RAM, KV și disc înainte de scriere | [21A4](C21-A.md#21a4) |
+| [21A6](C21-A.md#21a6) | Leagă Inspect, Prepare, Convert și Resume de aceeași sursă | [21A4](C21-A.md#21a4) · [21A5](C21-A.md#21a5) |
+| [21A7](C21-A.md#21a7) | Definește proveniența și raportul unic al operației | [21A1](C21-A.md#21a1) |
+
+### [Execuția neuronală și fișierul Brain](C21-B.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [21B1](C21-B.md#21b1) | Îngheață referința independentă și criteriile înainte de rezultate | [21A3](C21-A.md#21a3) · [21A4](C21-A.md#21a4) · [21A7](C21-A.md#21a7) · condiții pe fișă |
+| [21B2](C21-B.md#21b2) | Califică tokenizarea și reconstrucția textului ca o singură unitate | [21B1](C21-B.md#21b1) |
+| [21B3](C21-B.md#21b3) | Unește geometria blocurilor cu dequantizarea și citirea pe rânduri | [21B1](C21-B.md#21b1) |
+| [21B4](C21-B.md#21b4) | Verifică graful decoderului inclusiv GQA cu mai multe grupuri | [21B3](C21-B.md#21b3) |
+| [21B5](C21-B.md#21b5) | Leagă KV de generare, oprire și anulare | [21B2](C21-B.md#21b2) · [21B4](C21-B.md#21b4) · [21A5](C21-A.md#21a5) |
+| [21B6](C21-B.md#21b6) | Măsoară verificările și reutilizează o deschidere sigură | [21A6](C21-A.md#21a6) · [21A7](C21-A.md#21a7) |
+| [21B7](C21-B.md#21b7) | Finalizează reluarea, validarea și publicarea fără pierderi | [21B6](C21-B.md#21b6) |
+| [21B8](C21-B.md#21b8) | Conectează serviciul complet la Studio o singură dată | [21B5](C21-B.md#21b5) · [21B7](C21-B.md#21b7) · condiții pe fișă |
+
+### [Studio pentru începători](STUDIO.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [UX1](STUDIO.md#ux1) | Stabilește o singură navigare și o stare de ecran | [21A1](C21-A.md#21a1) |
+| [UX2](STUDIO.md#ux2) | Concentrează alegerea, inspecția și confirmarea într-un singur flux | [UX1](STUDIO.md#ux1) · [21A6](C21-A.md#21a6) · [21A7](C21-A.md#21a7) |
+| [UX3](STUDIO.md#ux3) | Adaugă ajutor scurt, explicabil și accesibil | [UX1](STUDIO.md#ux1) |
+| [UX4](STUDIO.md#ux4) | Leagă progresul, pauza, anularea și recuperarea | [UX2](STUDIO.md#ux2) · [21B8](C21-B.md#21b8) |
+| [UX5](STUDIO.md#ux5) | Bibliotecă, deschidere fără original și rapoarte sigure | [UX4](STUDIO.md#ux4) · [UX3](STUDIO.md#ux3) |
+| [UX6](STUDIO.md#ux6) | Validează folosirea de către o persoană fără experiență tehnică | [UX5](STUDIO.md#ux5) |
+
+### [Prima conversie reală verificată](C21-C.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [21C1](C21-C.md#21c1) | Efectuează comparația oarbă pe primul candidat autorizat | [21B8](C21-B.md#21b8) · [UX5](STUDIO.md#ux5) · condiții pe fișă |
+| [21C2](C21-C.md#21c2) | Demonstrează utilizarea reală din Brain fără fișier extern | [21C1](C21-C.md#21c1) · [UX6](STUDIO.md#ux6) · condiții pe fișă |
+| [21C3](C21-C.md#21c3) | Delimitează prima calificare și reutilizarea ei | [21C2](C21-C.md#21c2) · condiții pe fișă |
+
+### [Compatibilitate fără modificări în cascadă](C22.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [22A](C22.md#22a) | Grupează modelele după cerințe comune și alege următoarea diferență | [21C3](C21-C.md#21c3) |
+| [22B](C22.md#22b) | Extinde tokenizerul și modul conversație fără a modifica graful | [22A](C22.md#22a) |
+| [22C](C22.md#22c) | Adaugă un tip numeric sau un layout mixt | [22A](C22.md#22a) |
+| [22D](C22.md#22d) | Tratează un model în mai multe fișiere ca o singură sursă | [22A](C22.md#22a) |
+| [22E](C22.md#22e) | Adaugă o familie de graf prin diferențe declarate | [22A](C22.md#22a) · condiții pe fișă |
+| [22F](C22.md#22f) | Închide un singur rând al matricei de compatibilitate | [22A](C22.md#22a) · condiții pe fișă |
+
+### [Resurse și calificare hardware universală](C23-UHQ.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [U1](C23-UHQ.md#u1) | UHQ-001. Stabilește proba fizică de referință | [G01](AUDIT-001.md#g01) · condiții pe fișă |
+| [U2](C23-UHQ.md#u2) | UHQ-002. Verifică portabilitatea aceleiași reprezentări | [21B8](C21-B.md#21b8) · condiții pe fișă |
+| [23A](C23-UHQ.md#23a) | Măsoară înainte de a optimiza | [21C3](C21-C.md#21c3) |
+| [23B](C23-UHQ.md#23b) | Optimizează doar sursa de cost demonstrată | [23A](C23-UHQ.md#23a) · condiții pe fișă |
+| [U3](C23-UHQ.md#u3) | UHQ-003. Selectează politica permisă de resurse | [23A](C23-UHQ.md#23a) · [21A5](C21-A.md#21a5) · condiții pe fișă |
+| [23C](C23-UHQ.md#23c) | Crește dimensiunea numai după admitere și verifică fiecare nivel | [U3](C23-UHQ.md#u3) · condiții pe fișă |
+
+### [Registru, contradicții și recuperare](HYBRID.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [H1](HYBRID.md#h1) | Separă selectarea modelului, rularea și revenirea la versiunea anterioară | [21B8](C21-B.md#21b8) |
+| [H2](HYBRID.md#h2) | Rezolvă contradicțiile înainte de publicarea rezultatului | [H1](HYBRID.md#h1) |
+| [H3](HYBRID.md#h3) | Leagă baza de profil, controlează spațiul și restaurarea | [H1](HYBRID.md#h1) · [21A7](C21-A.md#21a7) |
+| [H4](HYBRID.md#h4) | Decide când merită reutilizarea exactă | [H2](HYBRID.md#h2) · [H3](HYBRID.md#h3) · [23A](C23-UHQ.md#23a) · condiții pe fișă |
+
+### [Conversie cognitivă verificabilă](C24.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [24A](C24.md#24a) | Alege o capabilitate limitată și o sursă competentă | [21C3](C21-C.md#21c3) |
+| [24B](C24.md#24b) | Compară contribuția efectivă a activărilor și a ponderilor | [24A](C24.md#24a) · condiții pe fișă |
+| [24C](C24.md#24c) | Rafinează Macro–Micro și verifică programul autonom | [24B](C24.md#24b) |
+| [24D](C24.md#24d) | Leagă programele verificate de CCC, Carrier Ripple și SPARK | [24C](C24.md#24c) · [H2](HYBRID.md#h2) · [H3](HYBRID.md#h3) · condiții pe fișă |
+| [24E](C24.md#24e) | Decide adoptarea fără a bloca produsul neuronal | [24D](C24.md#24d) · [H4](HYBRID.md#h4) |
+
+### [Audit final, instalare și livrare Windows](C25.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [R1](C25.md#r1) | Fixează conținutul candidatului înaintea auditului final | [21C3](C21-C.md#21c3) · condiții pe fișă |
+| [R2](C25.md#r2) | ASTRA-AUDIT-002 înainte de C25 | [R1](C25.md#r1) · condiții pe fișă |
+| [25A](C25.md#25a) | Pregătește pachetul offline fără a pierde modurile vechi | [R2](C25.md#r2) · condiții pe fișă |
+| [25B](C25.md#25b) | Pregătește instalarea, actualizarea și dezinstalarea reversibile | [25A](C25.md#25a) |
+| [25C](C25.md#25c) | Produce un singur candidat Windows autorizat și fixează identitatea | [25B](C25.md#25b) · condiții pe fișă |
+| [25D](C25.md#25d) | Califică instalatorul exact pe Windows curat și în mâna unui începător | [25C](C25.md#25c) · condiții pe fișă |
+| [25E](C25.md#25e) | Oferă descărcarea verificată și închide livrarea candidatului | [25D](C25.md#25d) · condiții pe fișă |
+
+### [Extinderea către alte tipuri de modele](FAMILIES.md)
+
+| Fișă | Rezultat urmărit | Dependențe fixe |
+|---|---|---|
+| [F1](FAMILIES.md#f1) | Separă suportul unui format de suportul unei sarcini | [22A](C22.md#22a) |
+| [F2](FAMILIES.md#f2) | Extinde SafeTensors și pachetele locale cu mai multe componente | [F1](FAMILIES.md#f1) · condiții pe fișă |
+| [F3](FAMILIES.md#f3) | Integrează encodere, clasificare și embeddings | [F1](FAMILIES.md#f1) · condiții pe fișă |
+| [F4](FAMILIES.md#f4) | Extinde grafurile complexe, experții și adaptoarele de ponderi | [F1](FAMILIES.md#f1) · condiții pe fișă |
+| [F5](FAMILIES.md#f5) | Adaugă viziune, audio și combinații multimodale | [F1](FAMILIES.md#f1) · condiții pe fișă |
+| [F6](FAMILIES.md#f6) | Admite sarcini generative sau alte motoare printr-o probă completă | [F1](FAMILIES.md#f1) · condiții pe fișă |

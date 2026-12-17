@@ -1,6 +1,10 @@
 # BCE Converter Mission | Complete Functional Converter
 Owner direction approved 2026-12-17. Planning anchor: e1c4e9c9212156f2390db72080c526d7c2c5d216. Canonical branch: `development/bce-llm-converter`. This is the single prospective development roadmap for the converter; [Master CHECKPOINT](CHECKPOINT.md) remains the execution/evidence ledger. This approval is for the direction and planning, not blanket permission for CI, downloads, paid execution, publication of model weights, merges or Stable promotion.
 
+> **Mission Control · 17.12.2026** · [Deschide planul de lucru cu 60 de fișe](mission/README.md) · [Constatări și erată C17](mission/AUDIT-001.md) · [Contracte](mission/CONTRACTS.md) · [Interfața Studio](mission/STUDIO.md)
+>
+> Statusul curent este **planificare**. Prima decizie deschisă privește verificarea independentă ASTRA-AUDIT-001. Secțiunile 9 și 10 stabilesc ordinea actuală. Cerințele istorice rămân trasabile.
+
 ## 1. Product outcome (Product First)
 From BCE Studio on Windows, choose a local model file/folder (GGUF first, SafeTensors retained), inspect compatibility, choose a resource profile, convert with progress/cancel/resume, validate and save a separate portable BCE brain; load and use that brain without the original source model or network. Never modify the source. User chooses a destination; source model never silently deleted or overwritten. A single main action for each workflow: Inspect, Convert, Validate, Load Brain. Show actual supported scope, fidelity, resources, artifact path and explicit reasons for refusals. Export an offline report and SHA-256 manifest. Preserve C9 fallback and MB1/C11B distributions.
 
@@ -81,3 +85,21 @@ C9–C20 historical gates and evidence remain intact. C20B native packaging is d
 
 ### Universal Hardware Qualification (UHQ; parallel evidence track)
 UHQ-001 reference physical Windows host (existing Legion C12 and C20 protocol retained); UHQ-002 portability across different CPU/RAM/GPU configurations; UHQ-003 adaptive resource detection/admission and measured backend choice. Hardware selects execution policy, not product architecture. No vendor-specific dependency or claim of universal compatibility; current C17 CPU-only, GPU unsupported. Windows x64 remains initial delivery platform. UHQ gates physical/performance claims, not unrelated source research. Preserve all earlier independent, real-model, native and semantic HOLDs.
+
+
+## 10. Mission Control · remediere și traseu până la produsul instalabil
+
+[Tabloul de lucru](mission/README.md) detaliază §9 în 60 de fișe. Fiecare are dependențe, intrări, locuri de intervenție, pași ordonați, caz concret, probă pozitivă, probă negativă, dovadă de predat și revenire. [Contractele comune](mission/CONTRACTS.md) definesc cine decide compatibilitatea, identitatea, bugetul și mesajele. Rămân valabile toate limitele de autorizare și obligațiile independente, reale, fizice și semantice anterioare.
+
+| Ordine | Decizie și plan |
+|---|---|
+| 0 | [ASTRA-AUDIT-001 și G01–G02](mission/AUDIT-001.md). Verifică formal constatările și numitorii. C17 are 99 de comparații pereche, nu 198. Erata păstrează datele brute. |
+| 1 | [C21-A](mission/C21-A.md) fixează inventarul și eligibilitatea înaintea scrierii. [C21-B](mission/C21-B.md) centralizează operațiile, verificarea și recuperarea. [Studio UX1–UX6](mission/STUDIO.md) se leagă de aceleași decizii. [C21-C](mission/C21-C.md) cere prima conversie reală independent verificată. |
+| 2 | [C22](mission/C22.md) ordonează extensiile după diferența minimă comună. [C23 și UHQ](mission/C23-UHQ.md) califică resursele și treptele admise. Niciun model și nicio marcă hardware nu devin condiție universală. |
+| 3 | [H1–H4](mission/HYBRID.md) și [C24](mission/C24.md) verifică registrul, extracția, generalizarea și economia. Funcțiile neconfirmate se exclud explicit din candidat. |
+| 4 | [R1, ASTRA-AUDIT-002 și C25](mission/C25.md) fixează domeniul, verifică independent diferențele, apoi cer instalare Windows offline, actualizare, revenire, dezinstalare și descărcarea verificată a aceluiași candidat. |
+| Extindere | [F1–F6](mission/FAMILIES.md) acoperă alte formate, operatori și sarcini prin profiluri verificate individual. Direcție propusă, fără obligația suportului universal pentru primul instalator. |
+
+**Regula de prioritate.** Reutilizează dovada la identitate și scop neschimbate. Grupează schimbările inseparabile ale aceleiași interfețe, apoi verifică distinct fiecare efect. Nu redeschide modele care nu depind de modificare. Dacă o dependență comună se schimbă, identifică toate profilurile afectate înainte de a le declara în continuare calificate.
+
+**Poziție curentă.** Analiza este transpusă în plan. Închiderea independentă a ASTRA-AUDIT-001 rămâne deschisă la [G01](mission/AUDIT-001.md#g01). Nicio fișă de implementare nu este autorizată sau executată prin această actualizare. [CHECKPOINT.md](CHECKPOINT.md) păstrează istoricul și va consemna deciziile viitoare.

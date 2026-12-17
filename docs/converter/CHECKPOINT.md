@@ -418,3 +418,11 @@ Parent cd421d75a387ba0e1e30fa6f7a89cbecbc7cbf18; [C20 evidence](../../research/m
 
 ### 2026-12-17 | Real-model mission / ASTRA audit preparation
 Owner approved C21–C25, ASTRA-001 before C21 and ASTRA-002 before C25, UHQ parallel. [Mission](MISSION.md), [dossier](ASTRA-AUDIT-DOSSIER.md), [prompt](ASTRA-AUDIT-PROMPT.md). Planning only; independent audit NOT_RUN, original research exhaustive recovery HOLD, all prior gates preserved. No CI, downloads, replay, inference or Stable. Next independent audit.
+
+### 2026-12-17 | BCE Mission Control · plan de remediere după analiza ASTRA-AUDIT-001
+
+Părinte documentar `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Bază tehnică `cafa67580c360aad6b6e52afa6fc437ce9c914c6`. [MISSION §10](MISSION.md) · [tablou de lucru](mission/README.md) · [constatări și erată](mission/AUDIT-001.md) · [contracte](mission/CONTRACTS.md) · [interfață propusă](mission/STUDIO.md).
+
+Au fost pregătite 60 de fișe, cu 12 constatări urmărite, ordine pe dependențe și plan de calificare până la instalatorul Windows. Reconcilierea aritmetică C17 din datele arhivate indică 99 de comparații de selecții între variante și C16, 93 de emisii, 6 opriri speciale și 990 de valori logits comparate. Presiunea rămâne separată. Mențiunile istorice despre 198 de decizii se citesc împreună cu această erată. Datele brute rămân identice.
+
+Stare PLANIFICARE. Dispoziția formală și independența ASTRA-AUDIT-001 sunt încă deschise. Urmează [G01](mission/AUDIT-001.md#g01) și [G02](mission/AUDIT-001.md#g02) în limitele următorului mandat. Fără schimbări de aplicație sau interfață, calificări noi de produs, rulări de teste ori modele, descărcări, CI solicitat, build, release, merge sau promovare Stable. Nicio estimare de consum ChatGPT/Codex nu este prezentată drept măsurătoare.
