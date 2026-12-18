@@ -40,3 +40,7 @@ The six eligible cards were completed in the source/synthetic scope in [COMPLETI
 
 ## External documentary reviewer intake
 [Grok owner-supplied review reconciliation](real-conversion/GROK-EXTERNAL-REVIEW-INTAKE.md): HOLD_REFERENCE; no signed authority or actual independent execution. Avoid redundant documentary reviews; next resolve tokenizer-only route and independently controlled operator prerequisites. No model or code changes, O1 complete, O2/O3/R2 remain HOLD.
+
+
+## O2 independent tokenizer + One-Click evaluation kit
+[Kit / operator instructions](operator-kit/README.md), [receipt](operator-kit/RECEIPT.json). Separate reviewed pre-freeze tokenizer-only upstream route, strict private O2 scope/evidence and resource/custody admission; no dummy hidden commitment or neural launch. Fixed V2 vocab-only geometry check at source, build receipt includes shared metadata helper. 23 Python + 7 synthetic C++ adapter method controls PASS; actual upstream native build and corrected V2 re-build NOT_RUN; Windows preflight only, native PE and custody qualification HOLD. Historical V2 candidate binary/receipts and all prior claims preserved. O1 complete; G01 GO, G02 PASS, A3 PASS_LOCAL_STRUCTURAL, HOLD_REFERENCE and R2 HOLD remain; O2 appointment/rights/signatures and O3 separate authorization missing. No CI, cost, acquisition, model access, hidden access, inference, reconversion or Stable. See Mission and master CHECKPOINT for next step.
