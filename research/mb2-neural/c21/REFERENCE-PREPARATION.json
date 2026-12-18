@@ -1,0 +1,74 @@
+{
+  "parent": "083a8505ac42097daf26010582b18743f231e2cd",
+  "date": "2026-12-18",
+  "status": "PREPARED_DRAFT_HOLD_REFERENCE",
+  "protocol_sha256": "b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14",
+  "rights_design_sha256": "c1f804fc91889cd68c1744ab496455eeca193993bd7635c5df4d710f813a8cfa",
+  "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+  "reference": {
+    "source_revision": "77d428cd108ce44220489bd8539ee296d18db498",
+    "source_review": "PINNED_READ_ONLY",
+    "binary_sha256": null,
+    "harness_sha256": null,
+    "build_manifest_sha256": null,
+    "effective_parameters": null,
+    "local_binary_observation": "NO_MATCH_ON_PATH_OR_SCRATCH_DEPTH_5",
+    "other_hosts": "NOT_INSPECTED"
+  },
+  "evaluator": {
+    "candidate": "owner-appointed separate evaluator; Astra fresh context possible, not appointed",
+    "identity": null,
+    "separation_declaration": null,
+    "criteria_acceptance": null
+  },
+  "hidden_set": {
+    "commitment": null,
+    "custodian": null,
+    "status": "NOT_PROVISIONED"
+  },
+  "criteria": {
+    "proposed_max_abs_strict": 0.00002,
+    "top3_exact": true,
+    "lowest_id_tie": true,
+    "near_tie_waiver": false,
+    "operator_stage_mapping": "DRAFT_REQUIRES_EVALUATOR_REVIEW"
+  },
+  "studio": {
+    "embedded_license_verified": false,
+    "rights_design": "PREPARED_NOT_IMPLEMENTED",
+    "service_gate_gap": "SOURCE_REVIEW_ONLY",
+    "local_conversion_authorization": null
+  },
+  "evidence": {
+    "historical_tests_reused": 35,
+    "new_runtime_tests": 0,
+    "independent_test_runs": 0,
+    "ci": 0,
+    "downloads": 0,
+    "real_conversion": 0,
+    "inference": 0,
+    "cost_usd": 0
+  },
+  "gates": {
+    "G01": "GO_DEVELOPMENT",
+    "G02": "PASS",
+    "A3": "PASS_LOCAL_STRUCTURAL",
+    "B1": "HOLD_REFERENCE",
+    "B2": "IMPLEMENTED_LOCAL_CONTROLS_HOLD_REFERENCE",
+    "R2": "HOLD"
+  },
+  "progress": {
+    "roadmap_closed": 14,
+    "roadmap_total": 60,
+    "minimum_closed": 14,
+    "minimum_total": 33
+  },
+  "remaining": [
+    "evaluator declaration",
+    "reference harness/binary/build/dependency hashes",
+    "signed criteria and stage map",
+    "hidden set commitment",
+    "rights receipt and scoped execution authorization"
+  ],
+  "governance": "GUIDED, no independent attestation"
+}
