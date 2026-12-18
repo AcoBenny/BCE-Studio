@@ -169,6 +169,12 @@ def _inspection(p,source,expected=None):
     r,i,d,plan,probe=mi.external(source,expected=expected,header_guard=lambda n:admit(c,max(128*MIB,4*n)+4*MIB))
     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
     result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM+c['reserve_disk_mib']*MIB)
+    if 'compatibility_policy' in r:
+        result['compatibility_policy']=r['compatibility_policy']
+        receipt.update(compatibility_digest=key(r['compatibility_policy']))
+    if probe is not None and probe.tokenizer.byte_tokens:
+        result['byte_fallback_count']=len(probe.tokenizer.byte_tokens)
+        receipt.update(byte_fallback_count=result['byte_fallback_count'])
     return result,i,d,probe
 @receipt.tracked
 def inspect(p,source,fast=False):
@@ -177,7 +183,9 @@ def inspect(p,source,fast=False):
         require(type(fast) is bool,'INVALID_REQUEST')
         admit(receipt.check_profile(p.config()),256*MIB)
         r=mi.header_only(source)
-        return dict(status='INSPECTED',sha256=None,source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=False,decoder_status='NOT_VALIDATED',hash_status='HEADER_ONLY')
+        result=dict(status='INSPECTED',sha256=None,source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=False,decoder_status='NOT_VALIDATED',hash_status='HEADER_ONLY')
+        if 'compatibility_policy' in r:result['compatibility_policy']=r['compatibility_policy']
+        return result
     require(type(fast) is bool,'INVALID_REQUEST')
     r,i,d,probe=_inspection(p,source)
     # Read-only UX2 projection from the existing estimator. Disk is assessed after choosing a destination.
@@ -253,7 +261,7 @@ def _validate_reader(r,expected):
     import model_inventory as mi
     m=r.manifest
     try:
-        _,i,d,plan,probe=mi.from_brain(r)
+        report,i,d,plan,probe=mi.from_brain(r)
         r.check()
         require(d.eligible,'; '.join(d.reasons))
     except (bc.BrainError,OSError):raise
@@ -261,7 +269,14 @@ def _validate_reader(r,expected):
         r.check()
         return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-    return dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+    result=dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+    if 'compatibility_policy' in report:
+        result['compatibility_policy']=report['compatibility_policy']
+        receipt.update(compatibility_digest=key(report['compatibility_policy']))
+    if probe.tokenizer.byte_tokens:
+        result['byte_fallback_count']=len(probe.tokenizer.byte_tokens)
+        receipt.update(byte_fallback_count=result['byte_fallback_count'])
+    return result
 @receipt.tracked
 def validate(p,path,expected):
     check_sha(expected);admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)

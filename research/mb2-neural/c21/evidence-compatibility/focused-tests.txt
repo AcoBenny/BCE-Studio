@@ -1,0 +1,41 @@
+test_ascii_byte_then_normal_eos (test_compatibility.Compatibility.test_ascii_byte_then_normal_eos) ... ok
+test_c19_projection (test_compatibility.Compatibility.test_c19_projection) ... ok
+test_cancel_pending_and_receipt (test_compatibility.Compatibility.test_cancel_pending_and_receipt) ... ok
+test_exact_policy_and_plan_source_brain (test_compatibility.Compatibility.test_exact_policy_and_plan_source_brain) ... ok
+test_explicit_values_win (test_compatibility.Compatibility.test_explicit_values_win) ... ok
+test_input_scope_and_missing_prefix_fallback (test_compatibility.Compatibility.test_input_scope_and_missing_prefix_fallback) ... ok
+test_invalid_byte_maps (test_compatibility.Compatibility.test_invalid_byte_maps) ... ok
+test_invalid_incomplete_and_out_of_scope_bytes (test_compatibility.Compatibility.test_invalid_incomplete_and_out_of_scope_bytes) ... ok
+test_required_and_optional_negative (test_compatibility.Compatibility.test_required_and_optional_negative) ... ok
+test_inventory_and_legacy_bytes (test_preflight.Tests.test_inventory_and_legacy_bytes) ... ok
+test_pin_no_write (test_preflight.Tests.test_pin_no_write) ... ok
+test_report_redaction (test_preflight.Tests.test_report_redaction) ... ok
+test_resource_boundaries (test_preflight.Tests.test_resource_boundaries) ... ok
+test_truncated (test_preflight.Tests.test_truncated) ... ok
+test_unsupported_before_writer (test_preflight.Tests.test_unsupported_before_writer) ... ok
+test_malformed_matrix_before_hash_and_writer (test_completion.Completion.test_malformed_matrix_before_hash_and_writer) ... ok
+test_schema_refusals_and_tied_rule (test_completion.Completion.test_schema_refusals_and_tied_rule) ... ok
+test_contract_keys_and_recovery (test_completion.Completion.test_contract_keys_and_recovery) ... ok
+test_exact_run_and_runtime_guard_mock (test_completion.Completion.test_exact_run_and_runtime_guard_mock) ... ok
+test_c19_route_and_cache_uses_admission_mock (test_completion.Completion.test_c19_route_and_cache_uses_admission_mock) ... ok
+test_context_full_no_new_selection_mock (test_completion.Completion.test_context_full_no_new_selection_mock) ... ok
+test_failure_receipt_and_redaction (test_completion.Completion.test_failure_receipt_and_redaction) ... ok
+test_context_full_and_budget_boundaries (test_completion.Completion.test_context_full_and_budget_boundaries) ... ok
+test_real_inspection_projection_readonly_and_license_hold (test_studio.Studio.test_real_inspection_projection_readonly_and_license_hold) ... ok
+test_refusal_license_schema_pressure (test_studio.Studio.test_refusal_license_schema_pressure) ... ok
+test_exact_container_and_combined_read_budget (test_custody.Custody.test_exact_container_and_combined_read_budget) ... ok
+test_bad_inputs (test_inspector.InspectorTests.test_bad_inputs) ... ok
+test_budget_and_resource_estimate (test_inspector.InspectorTests.test_budget_and_resource_estimate) ... ok
+test_header_only (test_inspector.InspectorTests.test_header_only) ... ok
+test_inventory (test_inspector.InspectorTests.test_inventory) ... ok
+test_mutation_refused (test_inspector.InspectorTests.test_mutation_refused) ... ok
+test_other_file_types (test_inspector.InspectorTests.test_other_file_types) ... ok
+test_sparse_header_only (test_inspector.InspectorTests.test_sparse_header_only) ... ok
+test_unsupported_architecture_and_shard (test_inspector.InspectorTests.test_unsupported_architecture_and_shard) ... ok
+test_tokenizer (test_decoder.DecoderTests.test_tokenizer) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.853s
+
+OK
+B6_LEDGER {'full_scans': 1, 'source_hash_bytes': 0, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 0, 'metadata_requested_bytes': 2308, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 40, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 0, 'resume_read_bytes': 0, 'copy_write_bytes': 0, 'volume_probe_bytes': 0, 'leases': 2, 'reused_leases': 1} BUILD_LEDGER {'full_scans': 1, 'source_hash_bytes': 62880, 'integrity_read_bytes': 66547, 'whole_hash_bytes': 66547, 'payload_hash_bytes': 62880, 'manifest_read_bytes': 48, 'metadata_read_bytes': 2260, 'metadata_requested_bytes': 7871, 'tensor_read_bytes': 0, 'tensor_requested_bytes': 0, 'authenticated_pages': 0, 'auth_index_bytes': 64, 'copy_read_bytes': 62880, 'resume_read_bytes': 0, 'copy_write_bytes': 62880, 'volume_probe_bytes': 7} LEGACY_TWO_HASHES 258854

@@ -104,7 +104,7 @@ class ModelPlan:
         check(type(self.version) is int and self.version==PLAN_VERSION and self.architecture=='llama' and sha(self.tokenizer_digest) and sha(self.graph_digest) and self.output_role in ('output.weight','token_embd.weight') and self.operator_version=='C15-unchanged','INVALID_PLAN')
         check(type(self.geometry) is tuple and len(self.geometry)==7 and all(natural(x) and x>0 for x in self.geometry),'INVALID_GEOMETRY')
         check(type(self.roles) is tuple and 0<len(self.roles)<=20000 and all(type(r) is tuple and len(r)==3 and type(r[0]) is str and type(r[1]) is tuple and all(natural(x) and x>0 for x in r[1]) and natural(r[2]) for r in self.roles),'INVALID_ROLES')
-        check(len({r[0] for r in self.roles})==len(self.roles) and self.task_spec==('greedy','ASCII_SENTENCEPIECE_LLAMA','TOKEN_IDS','FP32_LOGITS','LOWEST_ID_TIE'),'INVALID_TASK')
+        check(len({r[0] for r in self.roles})==len(self.roles) and self.task_spec in (('greedy','ASCII_SENTENCEPIECE_LLAMA','TOKEN_IDS','FP32_LOGITS','LOWEST_ID_TIE'),('greedy','ASCII_SENTENCEPIECE_LLAMA_BYTE_FALLBACK_1','TOKEN_IDS','FP32_LOGITS','LOWEST_ID_TIE')),'INVALID_TASK')
     @property
     def id(self):return key(asdict(self))
 

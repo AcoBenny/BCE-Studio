@@ -22,6 +22,7 @@ def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=N
         require(len(ids)<=d.context,'prompt exceeds context')
         if trace:require(max_new_tokens*d.tokenizer.size<=MAX_TRACE_VALUES,'diagnostic trace budget')
         normal={i:piece for piece,(i,_) in d.tokenizer.normal.items()}
+        byte_tokens=getattr(d.tokenizer,'byte_tokens',{});pending=bytearray();terminal=0
         logits=None;reason=None
         if stopped():reason='CANCELLED'
         elif len(ids)==d.context:reason='CONTEXT_LIMIT'
@@ -32,27 +33,47 @@ def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=N
         while reason is None:
             if stopped():reason='CANCELLED';break
             if len(selected)>=max_new_tokens:reason='TOKEN_LIMIT';break
-            if len(ids)+len(emitted)>=d.context:reason='CONTEXT_LIMIT';break
+            if len(ids)+len(selected)>=d.context:reason='CONTEXT_LIMIT';break
             # np.argmax chooses the lowest ID on exact ties. No masking/sampling.
             token=int(np.argmax(logits));selected.append(token)
             if trace:logit_trace.append(logits.tolist())
-            if token==d.tokenizer.eos:reason='EOS';break
-            if token not in normal:reason='UNSUPPORTED_SPECIAL';break
-            piece=normal[token].replace('▁',' ')
-            if not piece or any(not 32<=ord(c)<=126 for c in piece):
-                reason='UNSUPPORTED_PIECE';break
-            emitted.append(token);pieces.append(piece)
-            if on_token is not None:on_token(dict(index=len(emitted),token_id=token,piece=piece))
+            if token in byte_tokens:
+                # Decode at most one UTF-8 scalar, never emit a partial or invalid byte.
+                # Preserve the qualified printable ASCII product scope: even a valid
+                # non-ASCII scalar is explicitly refused until that scope is qualified.
+                pending.append(byte_tokens[token])
+                try:piece=bytes(pending).decode('utf-8')
+                except UnicodeDecodeError as exc:
+                    if exc.reason!='unexpected end of data' or len(pending)>=4:
+                        reason='UNSUPPORTED_PIECE';break
+                    piece=None
+                if piece is not None:
+                    if len(piece)!=1 or not 32<=ord(piece)<=126:
+                        reason='UNSUPPORTED_PIECE';break
+                    pending.clear()
+                    emitted.append(token);pieces.append(piece)
+                    if on_token is not None:on_token(dict(index=len(emitted),token_id=token,piece=piece))
+            else:
+                if pending:reason='UNSUPPORTED_PIECE';terminal=1;break
+                if token==d.tokenizer.eos:reason='EOS';terminal=1;break
+                if token not in normal:reason='UNSUPPORTED_SPECIAL';terminal=1;break
+                piece=normal[token].replace('▁',' ')
+                if not piece or any(not 32<=ord(c)<=126 for c in piece):
+                    reason='UNSUPPORTED_PIECE';terminal=1;break
+                emitted.append(token);pieces.append(piece)
+                if on_token is not None:on_token(dict(index=len(emitted),token_id=token,piece=piece))
             # The final emitted token need not be evaluated unless another prediction is requested.
             if stopped():reason='CANCELLED';break
             if len(selected)>=max_new_tokens:reason='TOKEN_LIMIT';break
-            if len(ids)+len(emitted)>=d.context:reason='CONTEXT_LIMIT';break
+            if len(ids)+len(selected)>=d.context:reason='CONTEXT_LIMIT';break
             logits=d.step(token)
+        if pending and reason in ('TOKEN_LIMIT','CONTEXT_LIMIT'):reason='UNSUPPORTED_PIECE'
         result=dict(status='EXPERIMENTAL_GENERATION' if not reason.startswith('UNSUPPORTED') else 'GENERATION_REFUSED',
                     scope='NOT_REAL_MODEL_QUALIFIED',strategy='GREEDY_LOWEST_ID_TIE',
                     prompt_ids=ids,selected_ids=selected,generated_ids=emitted,text=''.join(pieces),
                     stop_reason=reason,context_length=d.context,kv_positions=d.position,
                     resources=d.metrics(),wall_seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu)
+        if byte_tokens:result.update(unemitted_byte_count=len(pending),terminal_selection_count=terminal)
         if trace:result['logits']=logit_trace
         return result
 

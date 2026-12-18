@@ -33,7 +33,7 @@ def verify_brain(path,expected,session=None):
 def direct_text(path,expected,prompt,limit,budget,*,cancel=None,on_token=None,admission=None,session=None):
     result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
     fields=('status','scope','strategy','prompt_ids','selected_ids','generated_ids','text','stop_reason','context_length','kv_positions')
-    return {k:result[k] for k in fields}
+    return {k:result[k] for k in fields+tuple(k for k in ('unemitted_byte_count','terminal_selection_count') if k in result)}
 class Registry:
     def __init__(self,path):
         self.stamp=runtime()

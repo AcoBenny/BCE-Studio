@@ -5,8 +5,8 @@ from conversion_contracts import sha,key
 
 RUNTIME='C21-B-1'
 OPS={'inspect','prepare','convert','archive','validate','load','recover','run'}
-DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id','runtime_digest','operation_id','parent_operation_id','request_id'}
-COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
+DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id','runtime_digest','operation_id','parent_operation_id','request_id','compatibility_digest'}
+COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','unemitted_byte_count','terminal_selection_count','byte_fallback_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
 STATES={'TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','FAILED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE','EXPERIMENTAL_GENERATION','GENERATION_REFUSED','CONFLICT','UNKNOWN'}
 CODES={'SOURCE_CHANGED','UNSUPPORTED_FEATURE','LIMIT_EXCEEDED','RESOURCE_UNKNOWN','DISK_LOW','DESTINATION_BUSY','RESUME_MISMATCH','INTEGRITY_FAILED','INVALID_FORMAT','INVALID_REQUEST','INTERNAL_ERROR','CONFLICT','PAUSED','CANCELLED','OK','NOT_EXECUTABLE'}
 ENUMS={'status':STATES,'route':{'C17','C19','NEURAL_C17','EXACT_NEURAL_REUSE','CONFLICT','UNKNOWN','CANCELLED'},'architecture':{'llama'},'decoder_status':{'SCHEMA_PASS','UNSUPPORTED_FEATURE'},'neural':{'EXPERIMENTAL_ONLY','NOT_QUALIFIED'},'semantic':{'HOLD'},'scope':{'STRUCTURAL_ONLY','REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP','EXACT_REQUEST_ESTIMATE_NOT_RSS_CAP','NOT_REAL_MODEL_QUALIFIED'},'operation':OPS,'runtime':{RUNTIME,'C21-A-1','C21-A-2'},'reason_code':CODES,'stop_reason':{'CANCELLED','TOKEN_LIMIT','CONTEXT_LIMIT','EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'},'evidence':{'SCHEMA_ONLY_NOT_REAL_MODEL_QUALIFIED','LOCAL_OPERATION_NOT_INDEPENDENT'},'phase':{'terminal'},'measurement_source':{'HOST_AVAILABLE_AT_ADMISSION'},'device':{'cpu'},'admission_phase':{'preflight','allocation'}}
@@ -82,8 +82,20 @@ def tracked(fn):
             if result.get('route') in ('UNKNOWN','CONFLICT','CANCELLED'):status=result['route']
             if type(data.get('selected_ids')) is list and type(data.get('generated_ids')) is list:
                 selected=len(data['selected_ids']);emitted=len(data['generated_ids'])
-                if not (data['generated_ids']==data['selected_ids'][:emitted] and selected-emitted==int(data.get('stop_reason') in ('EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'))):raise ValueError('INVALID_REQUEST: result denominator')
-                state.update(selected_count=selected,emitted_count=emitted,special_stop_count=selected-emitted)
+                reason=data.get('stop_reason')
+                if 'unemitted_byte_count' in data or 'terminal_selection_count' in data:
+                    pending=data.get('unemitted_byte_count');terminal=data.get('terminal_selection_count')
+                    if not (type(pending) is int and 0<=pending<=4 and type(terminal) is int and terminal in (0,1)
+                        and (pending==0 or reason in ('UNSUPPORTED_PIECE','CANCELLED'))
+                        and (reason not in ('EOS','UNSUPPORTED_SPECIAL') or (terminal==1 and pending==0))
+                        and (reason not in ('TOKEN_LIMIT','CONTEXT_LIMIT','CANCELLED') or terminal==0)
+                        and (reason!='UNSUPPORTED_PIECE' or pending+terminal>0)):
+                        raise ValueError('INVALID_REQUEST: byte denominator')
+                    state.update(unemitted_byte_count=pending,terminal_selection_count=terminal)
+                else:
+                    pending=0;terminal=int(reason in ('EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'))
+                if not (data['generated_ids']==data['selected_ids'][:emitted] and selected-emitted==pending+terminal):raise ValueError('INVALID_REQUEST: result denominator')
+                state.update(selected_count=selected,emitted_count=emitted,special_stop_count=terminal)
             if fn.__name__ in ('convert','archive','prepare','recover','validate','load') and sha(result.get('sha256')):state['brain_sha256']=result['sha256']
             if result.get('route'):state['route']=result['route']
             reason='CANCELLED' if status=='CANCELLED' else 'CONFLICT' if status=='CONFLICT' else 'NOT_EXECUTABLE' if status=='UNKNOWN' else 'UNSUPPORTED_FEATURE' if status=='GENERATION_REFUSED' or result.get('decoder_status')=='UNSUPPORTED_FEATURE' or status=='STRUCTURAL_ONLY' else 'OK'

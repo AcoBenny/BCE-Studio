@@ -1,5 +1,5 @@
 """C15 bounded, read-only dense Llama decoder; experimental numerical probe."""
-import math, time
+import math, time, re
 import numpy as np
 import brain_container as bc
 import gguf_inspector as gg
@@ -18,16 +18,19 @@ ARCH={'embedding_length','context_length','block_count','attention.head_count','
       'feed_forward_length','rope.dimension_count','rope.freq_base','attention.layer_norm_rms_epsilon'}
 TOKEN=set(ARRAYS)|{'model','bos_token_id','eos_token_id','unknown_token_id','add_bos_token','add_eos_token'}
 
-def read_metadata(stream,size):
+def read_metadata(stream,size,*,expected_policy=None):
     r=gg.Reader(stream,size)
     require(r.read(4)==b'GGUF' and r.unpack('I')==3,'GGUF v3 only')
-    r.unpack('Q');count=r.unpack('Q');m={}
+    r.unpack('Q');count=r.unpack('Q');m={};fields={}
+    require(count<=gg.MAX_META,'metadata count limit')
     for _ in range(count):
         key=r.name();t=r.unpack('I')
+        require(key not in fields and t in gg.TYPES,'duplicate or unknown metadata')
+        fields[key]={'type':gg.TYPES[t]}
         if key.startswith('llama.'):
             require(key[6:] in ARCH,'unsupported Llama metadata: '+key)
         elif key.startswith('tokenizer.'):
-            require(key.startswith('tokenizer.ggml.') and key[15:] in TOKEN,'unsupported tokenizer metadata: '+key)
+            require(key.startswith('tokenizer.ggml.') and (key[15:] in TOKEN or key in gg.OPTIONAL_IDS),'unsupported tokenizer metadata: '+key)
         elif not key.startswith('general.'):
             raise DecoderError('unsupported metadata: '+key)
         if key.startswith('tokenizer.ggml.') and key[15:] in ARRAYS:
@@ -35,10 +38,22 @@ def read_metadata(stream,size):
             require(t==9 and r.unpack('I')==sub,'tokenizer array type')
             n=r.unpack('Q');require(0<n<=8192,'vocabulary bound')
             m[key]=[r.string(256) if sub==8 else r.unpack('f' if sub==6 else 'i') for _ in range(n)]
-        elif key.startswith('llama.') or key.startswith('tokenizer.') or key=='general.type':
+        elif key.startswith('llama.') or key.startswith('tokenizer.') or key in ('general.type','general.architecture'):
             require(t!=9,'scalar expected')
             m[key]=r.value(t,True)
         else:r.value(t,False)
+    for suffix in ('bos_token_id','eos_token_id','unknown_token_id'):
+        k='tokenizer.ggml.'+suffix
+        require(fields.get(k,{}).get('type')=='UINT32','invalid required special ID type: '+k)
+    for k,t in (('llama.rope.freq_base','FLOAT32'),('tokenizer.ggml.add_bos_token','BOOL'),('tokenizer.ggml.add_eos_token','BOOL')):
+        require(k not in fields or fields[k]['type']==t,'invalid explicit metadata type: '+k)
+    policy=gg.compatibility_policy(fields,m)
+    if expected_policy is not None:require(policy==expected_policy,'compatibility policy mismatch')
+    for k in gg.OPTIONAL_IDS & fields.keys():
+        require(k in policy.get('optional_absent',{}),'unsupported optional token ID: '+k)
+        del m[k]
+    m.update(policy.get('defaulted',{}))
+    m.pop('general.architecture',None)
     require(m.get('general.type','model')=='model','not a base model')
     return m
 
@@ -81,7 +96,14 @@ class Tokenizer:
         ids=(self.bos,self.eos,self.unk)
         require(all(type(i) is int and 0<=i<self.size for i in ids) and len(set(ids))==3,'special IDs')
         require(kind[self.bos]==kind[self.eos]==3 and kind[self.unk]==2,'special token types')
-        require(all(k in (1,2,3) for k in kind),'unsupported token type')
+        require(all(type(k) is int and k in (1,2,3,6) for k in kind),'unsupported token type')
+        self.byte_tokens={}
+        for i,k in enumerate(kind):
+            if k==6:
+                require(type(tok[i]) is str and re.fullmatch(r'<0x[0-9A-F]{2}>',tok[i]) is not None,'invalid byte token spelling')
+                self.byte_tokens[i]=int(tok[i][3:5],16)
+        require(not self.byte_tokens or (len(self.byte_tokens)==256 and set(self.byte_tokens.values())==set(range(256))),'incomplete byte fallback table')
+        self.byte_ids={v:k for k,v in self.byte_tokens.items()}
         self.normal={t:(i,score[i]) for i,t in enumerate(tok) if kind[i]==1}
         self.add_bos=get('add_bos_token')
         require(type(self.add_bos) is bool and get('add_eos_token') is False,'explicit BOS/EOS policy required')
@@ -92,8 +114,13 @@ class Tokenizer:
             candidates=[(self.normal[a+b][1],-i) for i,(a,b) in enumerate(zip(pieces,pieces[1:])) if a+b in self.normal]
             if not candidates:break
             i=-max(candidates)[1];pieces[i:i+2]=[''.join(pieces[i:i+2])]
-        require(all(p in self.normal for p in pieces),'unknown token; byte fallback not supported')
-        return ([self.bos] if self.add_bos else [])+[self.normal[p][0] for p in pieces]
+        ids=[self.bos] if self.add_bos else []
+        for p in pieces:
+            if p in self.normal:ids.append(self.normal[p][0])
+            else:
+                require(bool(self.byte_ids),'unknown token; byte fallback not supported')
+                ids.extend(self.byte_ids[b] for b in p.encode('utf-8'))
+        return ids
 
 class Decoder:
     def __init__(self,path,sha,*,session=None):

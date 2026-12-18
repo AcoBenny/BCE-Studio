@@ -103,6 +103,10 @@ class BeginnerStudio:
         lines=[]
         if s.source:lines.append('Model: '+Path(s.source).name)
         if r.get('architecture'):lines.append('Format: GGUF · '+str(r['architecture'])+' · '+str(r.get('decoder_status')))
+        compatibility=r.get('compatibility_policy')
+        if compatibility:
+            lines.append('Metadate Llama legacy: '+str(len(compatibility['defaulted']))+' valori implicite din referință; '+str(len(compatibility['optional_absent']))+' ID-uri opționale absente')
+        if r.get('byte_fallback_count'):lines.append('Byte fallback: '+str(r['byte_fallback_count'])+' byte tokens · text ASCII delimitat')
         if s.target:lines.append('Destinație: '+s.target)
         if type(r.get('estimated_max_new_disk_bytes')) is int:
             lines.append('Disc necesar (limită conservatoare): %.1f MiB'%(r['estimated_max_new_disk_bytes']/1048576))

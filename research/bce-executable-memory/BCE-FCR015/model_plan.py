@@ -16,12 +16,13 @@ def evaluate(inventory,stream,size,report):
     # C15 did not qualify alternate explicit quantization versions.
     if inventory.quant_version is not None:reasons.append('quantization version: explicit version not qualified')
     # All header-level omissions and unknown semantics can be reported together, without weights.
-    fields=set(report['metadata_fields'])
+    fields=set(report['metadata_fields']);policy=report.get('compatibility_policy',{})
+    defaulted=set(policy.get('defaulted',{}));absent=set(policy.get('optional_absent',{}))
     if inventory.architecture=='llama':
         required={'llama.'+k for k in ld.ARCH}|{'tokenizer.ggml.'+k for k in ld.TOKEN}
-        reasons.extend('missing metadata: '+k for k in sorted(required-fields))
+        reasons.extend('missing metadata: '+k for k in sorted(required-fields-defaulted))
         reasons.extend('unsupported metadata: '+k for k in sorted(fields)
-                       if not k.startswith('general.') and not (k.startswith('llama.') and k[6:] in ld.ARCH)
+                       if k not in absent and not k.startswith('general.') and not (k.startswith('llama.') and k[6:] in ld.ARCH)
                        and not (k.startswith('tokenizer.ggml.') and k[15:] in ld.TOKEN))
     plan=probe=None
     # If metadata is complete and supported, also check shapes/types even when earlier
@@ -30,7 +31,7 @@ def evaluate(inventory,stream,size,report):
     if can_parse:
         try:
             stream.seek(0)
-            m=ld.read_metadata(stream,size)
+            m=ld.read_metadata(stream,size,expected_policy=policy)
             index={t['name']:t for t in report['tensors']}
             probe=object.__new__(ld.Decoder)
             probe.configure_schema(m,index)
@@ -40,7 +41,10 @@ def evaluate(inventory,stream,size,report):
             graph['tensors']=sorted((t.name,t.axes,t.type_id) for t in inventory.tensors)
             graph['output_role']=probe.output
             tokenizer={k:v for k,v in m.items() if k.startswith('tokenizer.')}
-            if not reasons:plan=ModelPlan('llama',key(tokenizer),key(graph),probe.output,(probe.layers,probe.context,probe.d,probe.h,probe.kv,probe.hd,probe.ff),roles=tuple(graph['tensors']))
+            if policy:
+                graph['compatibility_policy']=tokenizer['compatibility_policy']=policy
+            task=('greedy','ASCII_SENTENCEPIECE_LLAMA_BYTE_FALLBACK_1','TOKEN_IDS','FP32_LOGITS','LOWEST_ID_TIE') if probe.tokenizer.byte_tokens else ('greedy','ASCII_SENTENCEPIECE_LLAMA','TOKEN_IDS','FP32_LOGITS','LOWEST_ID_TIE')
+            if not reasons:plan=ModelPlan('llama',key(tokenizer),key(graph),probe.output,(probe.layers,probe.context,probe.d,probe.h,probe.kv,probe.hd,probe.ff),roles=tuple(graph['tensors']),task_spec=task)
         except ld.SchemaError as e:
             reasons.extend(e.issues);plan=probe=None
         except (ValueError,TypeError,KeyError,OverflowError) as e:

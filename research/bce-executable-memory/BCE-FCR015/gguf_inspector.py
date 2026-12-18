@@ -48,7 +48,7 @@ ARCH_SUFFIX = {'context_length','embedding_length','block_count','feed_forward_l
                'attention.head_count','attention.head_count_kv','attention.key_length',
                'attention.value_length','rope.dimension_count','rope.freq_base','expert_count','expert_used_count'}
 SPECIAL_SUFFIX = {'bos_token_id','eos_token_id','eot_token_id','eom_token_id','unknown_token_id',
-                  'padding_token_id','separator_token_id','mask_token_id','add_bos_token','add_eos_token'}
+                  'padding_token_id','separator_token_id','seperator_token_id','mask_token_id','add_bos_token','add_eos_token'}
 
 class InspectionError(ValueError):
     """Malformed or outside the declared bounded inspection envelope."""
@@ -56,6 +56,24 @@ class InspectionError(ValueError):
 def require(ok, message):
     if not ok:
         raise InspectionError(message)
+
+# Pinned llama.cpp legacy SentencePiece compatibility. Preserve raw fields separately.
+OPTIONAL_IDS={'tokenizer.ggml.'+k for k in ('padding_token_id','separator_token_id','seperator_token_id')}
+LEGACY_DEFAULTS={'llama.rope.freq_base':10000.0,'tokenizer.ggml.add_bos_token':True,'tokenizer.ggml.add_eos_token':False}
+
+def compatibility_policy(fields,raw):
+    if raw.get('general.architecture')!='llama' or raw.get('tokenizer.ggml.model')!='llama':
+        return {}
+    absent={}
+    for k in sorted(OPTIONAL_IDS & fields.keys()):
+        if fields[k]['type']=='UINT32' and type(raw.get(k)) is int and raw[k]==2**32-1:
+            absent[k]={'type':'UINT32','raw':raw[k],'effective':None}
+    aliases={'tokenizer.ggml.separator_token_id','tokenizer.ggml.seperator_token_id'}
+    if aliases <= fields.keys():
+        require(aliases <= absent.keys(),'conflicting or unsupported SEP aliases')
+    defaults={k:v for k,v in LEGACY_DEFAULTS.items() if k not in fields}
+    if not absent and not defaults:return {}
+    return {'version':'LLAMA_SPM_LEGACY_1','reference':REFERENCE,'defaulted':defaults,'optional_absent':absent}
 
 class Reader:
     def __init__(self, stream, size):
@@ -208,15 +226,21 @@ def _parse(f, size):
     if vocab:
         require(vocab.get('element_type')=='STRING' and vocab.get('count',0)>0,'invalid vocabulary field')
     count=vocab.get('count')
+    policy=compatibility_policy(fields,selected)
     specials={}
     for key,v in selected.items():
         if key.startswith('tokenizer.ggml.') and key.split('.')[-1] in SPECIAL_SUFFIX:
             suffix=key.split('.')[-1]
+            if key in policy.get('optional_absent',{}):
+                # Historical misspelling was omitted from C14 IR. Preserve its
+                # old projection while exposing raw/effective values in the policy.
+                if suffix!='seperator_token_id':specials[suffix]=None
+                continue
             if suffix.startswith('add_'):
                 require(type(v) is bool,'invalid tokenizer flag')
             else:
                 require(type(v) is int and v>=0 and (count is None or v<count),'invalid special token id')
-            specials[suffix]=v
+            if suffix!='seperator_token_id':specials[suffix]=v
     for suffix,element in (('scores','FLOAT32'),('token_type','INT32'),('merges','STRING')):
         field=fields.get('tokenizer.ggml.'+suffix)
         if field:
@@ -230,7 +254,7 @@ def _parse(f, size):
     compatibility=('UNSUPPORTED_ARCHITECTURE' if arch not in CANDIDATE_ARCH else
                    'UNSUPPORTED_SHARDED' if shard!=1 else
                    'INSPECTED_CANDIDATE_NOT_CONVERTIBLE')
-    return dict(status='INSPECTED',schema=SCHEMA,format='GGUF',version=3,byte_order='little',file_bytes=size,
+    report=dict(status='INSPECTED',schema=SCHEMA,format='GGUF',version=3,byte_order='little',file_bytes=size,
         reference=REFERENCE,architecture=arch,architecture_metadata={k:v for k,v in selected.items() if k.startswith(arch+'.')},
         model_name=selected.get('general.name'),license_declared=selected.get('general.license'),
         license_verified=False,file_type_declared=selected.get('general.file_type'),
@@ -250,6 +274,9 @@ def _parse(f, size):
             hash_buffer_bytes=HASH_CHUNK,header_policy_limit_bytes=MAX_HEADER,
             runtime_peak_ram_bytes=None,conversion_peak_ram_bytes=None,
             runtime_status='NOT_MEASURED_C13',physical_ssd_io='NOT_MEASURED'))
+
+    if policy:report['compatibility_policy']=policy
+    return report
 
 def inspect_model(path, *, full_hash=True):
     """Inspect one immutable regular file. Report paths and raw token/template payloads omitted."""

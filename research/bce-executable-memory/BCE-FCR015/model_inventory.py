@@ -9,8 +9,11 @@ from conversion_contracts import SourceIdentity, Tensor, Inventory, key, canonic
 def normalize(report,sha):
     identity=SourceIdentity('GGUF',3,report['file_bytes'],sha)
     rows=tuple(Tensor(t['name'],tuple(t['dimensions']),t['type_id'],t['file_offset'],t['bytes'],t['elements']) for t in report['tensors'])
-    meta=key({'architecture':report['architecture_metadata'],'fields':report['metadata_fields'],'tokenizer':report['tokenizer']})
+    facts={'architecture':report['architecture_metadata'],'fields':report['metadata_fields'],'tokenizer':report['tokenizer']}
     policy={k:report[k] for k in ('architecture_metadata','tokenizer','license_declared','license_verified','alignment','file_type_declared')}
+    if 'compatibility_policy' in report:
+        facts['compatibility_policy']=policy['compatibility_policy']=report['compatibility_policy']
+    meta=key(facts)
     return Inventory(identity,report['architecture'],report['shard_count'],report['data_offset'],rows,meta,report['quantization_version'],canonical(policy).decode())
 
 def header_only(path):
