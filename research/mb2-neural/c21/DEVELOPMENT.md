@@ -44,3 +44,7 @@ The six eligible cards were completed in the source/synthetic scope in [COMPLETI
 
 ## O2 independent tokenizer + One-Click evaluation kit
 [Kit / operator instructions](operator-kit/README.md), [receipt](operator-kit/RECEIPT.json). Separate reviewed pre-freeze tokenizer-only upstream route, strict private O2 scope/evidence and resource/custody admission; no dummy hidden commitment or neural launch. Fixed V2 vocab-only geometry check at source, build receipt includes shared metadata helper. 23 Python + 7 synthetic C++ adapter method controls PASS; actual upstream native build and corrected V2 re-build NOT_RUN; Windows preflight only, native PE and custody qualification HOLD. Historical V2 candidate binary/receipts and all prior claims preserved. O1 complete; G01 GO, G02 PASS, A3 PASS_LOCAL_STRUCTURAL, HOLD_REFERENCE and R2 HOLD remain; O2 appointment/rights/signatures and O3 separate authorization missing. No CI, cost, acquisition, model access, hidden access, inference, reconversion or Stable. See Mission and master CHECKPOINT for next step.
+
+
+## O2 shared native build and readback
+[Native build qualification](O2-NATIVE-PAIR-BUILD.md): single authorized public CPU-only job 50308277895 SUCCESS, 30 tests reused; both native candidate binaries and exact archive readback PASS, actual tokenizer receipt validation PASS. Model-free only, no real model access or independent certification. O2 operator/rights/host/freeze still HOLD_REFERENCE; R2 HOLD. No additional CI, cost, downloads of models, inference, conversion, hidden access or Stable.
