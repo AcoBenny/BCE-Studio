@@ -205,7 +205,7 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX6
 
-**18.12.2026 · WINDOWS NATIVE GUI PROBE PREPARED.** Physical participant, assistive technology and installed-package acceptance remain NOT_RUN. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
+**18.12.2026 · WINDOWS NATIVE GUI WIDGET PROBE PASS.** Native Tk widget test PASS run50388178270; keyboard/DPI/accessibility/participant and installed-package acceptance remain NOT_RUN. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
 
 **Validează folosirea de către o persoană fără experiență tehnică**
 
