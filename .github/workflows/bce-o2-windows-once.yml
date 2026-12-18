@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1419fdc1b777d7ba12b33f61e2265bcb7cc57c1e' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'd0a9fa727512d19569f69541f98de855de61438a' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 30
     env:
@@ -63,7 +63,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dst = 'research/mb2-neural/c21/evidence-o2-windows'
+          $dst = 'research/mb2-neural/c21/evidence-o2-windows-corrected'
           $src = Join-Path $env:RUNNER_TEMP 'o2-windows'
           New-Item -ItemType Directory -Force $dst | Out-Null
           if (Test-Path "$env:RUNNER_TEMP/o2-windows-driver.txt") { Copy-Item "$env:RUNNER_TEMP/o2-windows-driver.txt" "$dst/driver-result.txt" }
