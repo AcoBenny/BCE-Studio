@@ -1,0 +1,126 @@
+{
+  "binary_bytes": 7360208,
+  "binary_sha256": "3060f0fb3568630c9e7d2a4f054960e13e6078160f035d28272e9bd91d8e7f11",
+  "cache_sha256": "31ee46e1357d9c86bc6b1164e92ad601d7d4006f879142f2b77b3014db350349",
+  "compile_commands_sha256": "21881660f8ef17cfdaf2df1d2c9fea95d03ec89f306d1ac197fe8aca0e219e09",
+  "dependencies": {
+    "ld-linux-x86-64.so.2": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+    "libc.so.6": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+    "libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+    "libm.so.6": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+    "libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+  },
+  "description": "BCE21B1_PREFREEZE_TOKENIZER_ONLY_V1 / MODEL_FREE / NOT_CERTIFIED",
+  "elapsed_seconds": 109.532,
+  "flags": {
+    "BUILD_SHARED_LIBS": "OFF",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+    "FETCHCONTENT_FULLY_DISCONNECTED": "ON",
+    "FETCHCONTENT_UPDATES_DISCONNECTED": "ON",
+    "GGML_ACCELERATE": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_BLAS": "OFF",
+    "GGML_BUILD_EXAMPLES": "OFF",
+    "GGML_BUILD_TESTS": "OFF",
+    "GGML_CCACHE": "OFF",
+    "GGML_CPU": "ON",
+    "GGML_CPU_ALL_VARIANTS": "OFF",
+    "GGML_CPU_HBM": "OFF",
+    "GGML_CPU_KLEIDIAI": "OFF",
+    "GGML_CPU_REPACK": "OFF",
+    "GGML_CUDA": "OFF",
+    "GGML_ET": "OFF",
+    "GGML_ET_SYSEMU": "OFF",
+    "GGML_HEXAGON": "OFF",
+    "GGML_HIP": "OFF",
+    "GGML_HRX": "OFF",
+    "GGML_LLAMAFILE": "OFF",
+    "GGML_METAL": "OFF",
+    "GGML_MUSA": "OFF",
+    "GGML_NATIVE": "OFF",
+    "GGML_OPENCL": "OFF",
+    "GGML_OPENMP": "OFF",
+    "GGML_OPENMP_FETCH": "OFF",
+    "GGML_OPENVINO": "OFF",
+    "GGML_RPC": "OFF",
+    "GGML_SYCL": "OFF",
+    "GGML_VIRTGPU": "OFF",
+    "GGML_VIRTGPU_BACKEND": "OFF",
+    "GGML_VULKAN": "OFF",
+    "GGML_WEBGPU": "OFF",
+    "GGML_ZDNN": "OFF",
+    "GGML_ZENDNN": "OFF",
+    "LLAMA_BUILD_APP": "OFF",
+    "LLAMA_BUILD_COMMON": "OFF",
+    "LLAMA_BUILD_EXAMPLES": "OFF",
+    "LLAMA_BUILD_MTMD": "OFF",
+    "LLAMA_BUILD_SERVER": "OFF",
+    "LLAMA_BUILD_TESTS": "OFF",
+    "LLAMA_BUILD_TOOLS": "OFF",
+    "LLAMA_BUILD_UI": "OFF",
+    "LLAMA_CONNECT": "OFF",
+    "LLAMA_LLGUIDANCE": "OFF",
+    "LLAMA_OPENSSL": "OFF",
+    "LLAMA_USE_PREBUILT_UI": "OFF",
+    "LLAMA_USE_SYSTEM_GGML": "OFF"
+  },
+  "independent_admission": false,
+  "log_sha256": {
+    "build.txt": "1bbf2a01cfb4a2d6717b0cd60780d87a5f7ea2d511323d27e270b4ae14314ece",
+    "configure.txt": "df427b72201902507f5b4bfc2ebae119604f39798de015e810d25a3b17a11530"
+  },
+  "model_execution": false,
+  "schema": "BCE21B1_TOKENIZER_BUILD_V1",
+  "shared_driver_source_sha256": {
+    "CMakeLists.txt": "b3a86905e1fd42a62bdc76d4b15aa6946c410bd0ebb2729306f78ea133104dbd",
+    "build_pair.py": "1c23bc76a1afb1987ad58c97a79be9c1304ee311a252b01dbc332ea77c2f877a"
+  },
+  "shared_upstream_build": true,
+  "source": {
+    "revision": "77d428cd108ce44220489bd8539ee296d18db498",
+    "tracked_blobs_verified": 5246,
+    "tree": "77fafbee7b31b49223201f9213ffdfabcda47faf"
+  },
+  "source_sha256": {
+    "operator-kit/CMakeLists.txt": "efd300116d8c147f539f774e93bafee9b98758a58e878574fa8eac88ace46961",
+    "operator-kit/build_tokenizer.py": "c7b9db4b1b14f73b864c04e37a54e62d89b54a832e6b4256253f63872b8b65f6",
+    "operator-kit/tokenizer_probe.cpp": "68d3207ba229336ececb81517a313fa541ddbf731cf7a4fd5e9b863103f7a548",
+    "reference-build/build_reference.py": "385dccd2f690abcbf5c6ce1502b6720e19c877b864c187b3e8803b3b6dbee272",
+    "reference-capture/capture_core.hpp": "c35813d2d45e6c60fa3c01d7ae7d0dc4527dde4a772bd5f2e65b9c0db141b659",
+    "reference-capture/tokenizer_profile.hpp": "30f8fbd7c2b09df7415f4c462bf70f0864ee7f16062bcd71483b1eaacf837607"
+  },
+  "static_libraries": {
+    "upstream/ggml/src/libggml-base.a": "e6b139be53e8acf6a39d43baaa0906c8099e6d4d96bc9bf44e33a66cb20cd309",
+    "upstream/ggml/src/libggml-cpu.a": "b6928d2cadbc811d80bbbfd137e64060b14abd494aa81a8a37eddfd70c53e565",
+    "upstream/ggml/src/libggml.a": "03e3103aa76e681ef337232f5950bdcf08010c7246ffaf43844c8212c478159d",
+    "upstream/src/libllama.a": "a7f3ed679e3dd3d112ca3d5649d64c30a5c42f37fd0b28cbd58841af4f5ebe3a"
+  },
+  "status": "NATIVE_TOKENIZER_BUILD_ONLY_HOLD_REFERENCE",
+  "tools": {
+    "cmake": {
+      "sha256": "c4b3b237dc7a013590db9e90f70fca2dfdedde09521e920d3339569ea364230a",
+      "version": "cmake version 3.31.6"
+    },
+    "g++": {
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "gcc": {
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "git": {
+      "sha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+      "version": "git version 2.56.1"
+    },
+    "ldd": {
+      "sha256": "e47db1b5348bb415b14b43217d2843d87e92798bb191efab2159c3f959174e83",
+      "version": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39"
+    },
+    "make": {
+      "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+      "version": "GNU Make 4.3"
+    }
+  },
+  "unauthorized_no_argument_refusal": "PASS"
+}

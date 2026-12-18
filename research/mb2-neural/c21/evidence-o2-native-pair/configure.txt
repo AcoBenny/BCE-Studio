@@ -1,0 +1,44 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- llama.cpp version: 1.2.0-dev
+-- Found Git: /usr/bin/git (found version "2.56.1")
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/gcc
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -msse4.2;-mf16c;-mfma;-mbmi2;-mavx;-mavx2 GGML_SSE42;GGML_F16C;GGML_FMA;GGML_BMI2;GGML_AVX;GGML_AVX2
+-- ggml version: 1.3.0
+-- ggml commit:  77d428c
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/_temp/bce-21b1-native/build
+
+--- STDERR ---
+CMAKE_BUILD_TYPE=Release
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    FETCHCONTENT_UPDATES_DISCONNECTED
+    LLAMA_BUILD_SERVER
+    LLAMA_BUILD_UI
+    LLAMA_CONNECT
+    LLAMA_LLGUIDANCE
+    LLAMA_OPENSSL
+    LLAMA_USE_PREBUILT_UI
+
+
