@@ -1,0 +1,113 @@
+{
+  "cache_sha256": "bb2aa08540141a14eb708835c925fcc433c3002c30985ac6c9bdd06ef3dde1a5",
+  "compile_commands_sha256": "68725ffacb68f77837a19d7cf3f4554d553ed0d0f19ff775b909fc0f9509c33a",
+  "flags": {
+    "BUILD_SHARED_LIBS": "OFF",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+    "FETCHCONTENT_FULLY_DISCONNECTED": "ON",
+    "FETCHCONTENT_UPDATES_DISCONNECTED": "ON",
+    "GGML_ACCELERATE": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_BLAS": "OFF",
+    "GGML_BUILD_EXAMPLES": "OFF",
+    "GGML_BUILD_TESTS": "OFF",
+    "GGML_CCACHE": "OFF",
+    "GGML_CPU": "ON",
+    "GGML_CPU_ALL_VARIANTS": "OFF",
+    "GGML_CPU_HBM": "OFF",
+    "GGML_CPU_KLEIDIAI": "OFF",
+    "GGML_CPU_REPACK": "OFF",
+    "GGML_CUDA": "OFF",
+    "GGML_ET": "OFF",
+    "GGML_ET_SYSEMU": "OFF",
+    "GGML_HEXAGON": "OFF",
+    "GGML_HIP": "OFF",
+    "GGML_HRX": "OFF",
+    "GGML_LLAMAFILE": "OFF",
+    "GGML_METAL": "OFF",
+    "GGML_MUSA": "OFF",
+    "GGML_NATIVE": "OFF",
+    "GGML_OPENCL": "OFF",
+    "GGML_OPENMP": "OFF",
+    "GGML_OPENMP_FETCH": "OFF",
+    "GGML_OPENVINO": "OFF",
+    "GGML_RPC": "OFF",
+    "GGML_SYCL": "OFF",
+    "GGML_VIRTGPU": "OFF",
+    "GGML_VIRTGPU_BACKEND": "OFF",
+    "GGML_VULKAN": "OFF",
+    "GGML_WEBGPU": "OFF",
+    "GGML_ZDNN": "OFF",
+    "GGML_ZENDNN": "OFF",
+    "LLAMA_BUILD_APP": "OFF",
+    "LLAMA_BUILD_COMMON": "OFF",
+    "LLAMA_BUILD_EXAMPLES": "OFF",
+    "LLAMA_BUILD_MTMD": "OFF",
+    "LLAMA_BUILD_SERVER": "OFF",
+    "LLAMA_BUILD_TESTS": "OFF",
+    "LLAMA_BUILD_TOOLS": "OFF",
+    "LLAMA_BUILD_UI": "OFF",
+    "LLAMA_CONNECT": "OFF",
+    "LLAMA_LLGUIDANCE": "OFF",
+    "LLAMA_OPENSSL": "OFF",
+    "LLAMA_USE_PREBUILT_UI": "OFF",
+    "LLAMA_USE_SYSTEM_GGML": "OFF"
+  },
+  "generated_capture": "f11e9c890716cfe7de9ea7cd72db29fe8566d294ec5df1fee82f173ad75dc3d3",
+  "generated_tokenizer": "cd5a01cb8352157c9cc1b45b578e67bc040e2c1b689839d14047ac055da4dcb7",
+  "handle_source_sha256": "6b74e3dfde38ab8d1020d8df238f72dff65d7d306e2684fb6c65b87697c4db58",
+  "historical_controls_reused": 30,
+  "independent_admission": false,
+  "original_capture": "808f169e6fa111437cd7e653c44e84154357295154d2d64ff7f3959a4ae911f0",
+  "r2": "HOLD",
+  "real_model_access": false,
+  "revision": "77d428cd108ce44220489bd8539ee296d18db498",
+  "static_libraries": {
+    "upstream\\ggml\\src\\ggml-base.lib": "beac2a82d2472661832ff59a1aadeacff2b1f191a7c3171a9e937a64a7f7e8e9",
+    "upstream\\ggml\\src\\ggml-cpu.lib": "8d96f7ff64e1d962cfcf9f32f3db089b746f5c4bf34956106499921c8944e574",
+    "upstream\\ggml\\src\\ggml.lib": "77d38794bcc2c957223c0197f8be712675cb1066c1ff09f89f338ec76d04d85d",
+    "upstream\\src\\llama.lib": "dbefed570c6bc293340343622c03ee87ca5d61ce4ff680a572af9cc206ceddba"
+  },
+  "status": "WINDOWS_MODEL_FREE_CANDIDATE_PASS_HOLD_REFERENCE",
+  "targets": {
+    "bce-prefreeze-tokenizer": {
+      "bytes": 2183680,
+      "direct_system_dll_sha256": {
+        "advapi32.dll": "cb059b6986e8bb6dea28c189c24be1f52435636e36d2616155b775d914e1a9b8",
+        "bcrypt.dll": "ca27e3734370734f859724036a70078f4d1e838c2de4309a98b7df784db104c6",
+        "kernel32.dll": "819be4f3062c3f2c364fc846bd27fe92f8b3b5c4a75b371355a1858b908bc1d7"
+      },
+      "probe": "BCE21B1_PREFREEZE_TOKENIZER_ONLY_V1 / MODEL_FREE / NOT_CERTIFIED",
+      "sha256": "b20029e20a635e5a91a13d04e902cf00f58ccd57b29acafe927bc327eb61a9f3"
+    },
+    "bce-reference-21b1": {
+      "bytes": 2197504,
+      "direct_system_dll_sha256": {
+        "advapi32.dll": "cb059b6986e8bb6dea28c189c24be1f52435636e36d2616155b775d914e1a9b8",
+        "bcrypt.dll": "ca27e3734370734f859724036a70078f4d1e838c2de4309a98b7df784db104c6",
+        "kernel32.dll": "819be4f3062c3f2c364fc846bd27fe92f8b3b5c4a75b371355a1858b908bc1d7"
+      },
+      "probe": "BCE21B1_CAPTURE_CANDIDATE_V2 / NOT_CERTIFIED / no model executed",
+      "sha256": "33bee1eda5806062ea6816ef8bc1dc04893699bc647ed0a43a28c2bb5fe3d086"
+    },
+    "bce-win-custody-probe": {
+      "bytes": 228352,
+      "direct_system_dll_sha256": {
+        "advapi32.dll": "cb059b6986e8bb6dea28c189c24be1f52435636e36d2616155b775d914e1a9b8",
+        "kernel32.dll": "819be4f3062c3f2c364fc846bd27fe92f8b3b5c4a75b371355a1858b908bc1d7"
+      },
+      "probe": "WIN32_FIXTURE_ACL_HANDLE_JOB_TIMEOUT_AND_BOTH_GGUF_STREAMS_PASS / HOLD_REFERENCE",
+      "sha256": "14794097ed7285e2ae6661f95c1d3ce37ddf5714cb9100ae4926b5d0291aba72"
+    }
+  },
+  "tool_sha256": {
+    "cl": "e87e78b3ef6580b75aebda843f8a22e874612d9f766344046551399f898eb226",
+    "cmake": "3fe22eb02e1c6184ec207366ed21a6f2f9c3828c1e9f3324546befadfb362be3",
+    "dumpbin": "e2c0ec987bb904acfe88c0685cbc836e695cf22007cb17f3ce9f39e785dec980",
+    "git": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696",
+    "ninja": "3028b2971c3fced33f28ee8d9816c7c1f89f6ad8ca71734971861215ca4ffeef",
+    "powershell": "38f4384643b3fa0de714d2367b712c2e0fa1c89e2cfd131ae6b831ad962b1033"
+  },
+  "tracked_blobs": 5246,
+  "tree": "77fafbee7b31b49223201f9213ffdfabcda47faf"
+}
