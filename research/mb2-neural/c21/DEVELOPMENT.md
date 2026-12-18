@@ -28,3 +28,7 @@ The six eligible cards were completed in the source/synthetic scope in [COMPLETI
 
 ## C21B1–B4 canonical evaluation follow-up
 [Canonical stage mapping](canonical-evaluation/STAGE-MAPPING.md), [acceptance matrix and evaluator packet](canonical-evaluation/EVALUATOR-READINESS.md), [receipt](canonical-evaluation/RECEIPT.json). 12 focused synthetic methods PASS; actual Stories260K capture NOT_RUN; canonical implementation and proposed mapping do not change HOLD_REFERENCE or close cards. G01 GO; G02 PASS; A3 PASS_LOCAL_STRUCTURAL; audit R2 HOLD. Historical qualifications remain immutable. No CI, downloads, model access, inference or Stable. Next independent evaluator / rights / freeze readiness only.
+
+
+## 21B1 independent evaluator and freeze readiness
+[Owner/evaluator intake](evaluator-freeze/OWNER-AND-EVALUATOR-INTAKE.md), [public manifest](evaluator-freeze/PUBLIC-SUITE.json), [draft](evaluator-freeze/FREEZE-DRAFT.json), [receipt](evaluator-freeze/RECEIPT.json). 38 public requests proposed, 7/7 structural checks PASS. Prior 12 canonical checks and Capture V2 reused. Actual grant/appointment/hidden/freeze/conversion/evaluation NOT_RUN; pre-freeze independent tokenizer route needs scoped authorization and review. O1 then O2/O3 as specified; HOLD_REFERENCE and R2 HOLD; no CI/cost/downloads/model access/inference/Stable.
