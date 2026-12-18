@@ -5,6 +5,7 @@ import brain_container as bc
 from brain_session import BrainSession
 import gguf_inspector as gg
 import operation_report as receipt
+import studio_rights as rights
 from dataclasses import asdict
 from conversion_contracts import BuildTicket,Request,key
 
@@ -108,7 +109,12 @@ class Profile:
         self.path.mkdir(mode=0o700);atomic_config(self.path/'config.json',c);return c
     def configure(self,**kw):
         c=self.config();require(set(kw)<=set(DEFAULT)-{'schema'},'unknown controls')
-        c=config_check(dict(c,**kw));atomic_config(self.path/'config.json',c);return c
+        c=config_check(dict(c,**kw))
+        # Serialize changes against a guarded final publication when store exists.
+        if rights.directory(self) is not None:
+            with rights.locked(self):atomic_config(self.path/'config.json',c)
+        else:atomic_config(self.path/'config.json',c)
+        return c
     def export(self,target):
         c=self.config();target=Path(target);safe_dir(target.parent)
         require(not os.path.lexists(target),'export target exists')
@@ -175,6 +181,8 @@ def _inspection(p,source,expected=None):
     if probe is not None and probe.tokenizer.byte_tokens:
         result['byte_fallback_count']=len(probe.tokenizer.byte_tokens)
         receipt.update(byte_fallback_count=result['byte_fallback_count'])
+    result.update(rights.projection(p,result))
+    receipt.update(rights_status=result['rights_status'],rights_evidence_digest=result.get('rights_evidence_digest'),rights_scope=result.get('rights_scope'))
     return result,i,d,probe
 @receipt.tracked
 def inspect(p,source,fast=False):
@@ -197,6 +205,23 @@ def inspect(p,source,fast=False):
             r['conversion_preview']=dict(eligible=plan.eligible,required_ram_bytes=plan.additional_ram_bytes+plan.reserve_ram_bytes,available_ram_bytes=plan.available_ram_bytes,reason='; '.join(plan.reasons),scope='RAM estimate only; rechecked before writes')
         except ValueError as e:r['conversion_preview']=dict(eligible=False,reason=str(e))
     return r
+@receipt.tracked
+def confirm_rights(p,source,expected,evidence_digest,attestation,expected_profile=None,expected_plan=None,expected_inventory=None):
+    check_sha(expected)
+    if expected_profile is not None:require(key(p.config())==expected_profile,'INVALID_REQUEST: profile changed since inspection')
+    r,i,d,probe=_inspection(p,source,expected)
+    require(d.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(d.reasons))
+    for field,wanted in (('plan_id',expected_plan),('inventory_id',expected_inventory)):
+        if wanted is not None:require(valid_sha(wanted) and r[field]==wanted,'RIGHTS_REQUIRED: inspection identity changed')
+    rights.confirm(p,r,evidence_digest,attestation)
+    return inspect(p,source)
+@receipt.tracked
+def revoke_rights(p,source,expected,expected_profile=None):
+    check_sha(expected)
+    if expected_profile is not None:require(key(p.config())==expected_profile,'INVALID_REQUEST: profile changed since inspection')
+    r,i,d,probe=_inspection(p,source,expected)
+    rights.revoke(p,r)
+    return inspect(p,source)
 def _target(source,target,i,ticket):
     target=Path(target);safe_dir(target.parent)
     require(not os.path.lexists(target) and Path(source).resolve()!=target.resolve(),'destination exists or aliases source')
@@ -224,34 +249,41 @@ def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None
     ledger=bc.ReadLedger()
     try:return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard,final_validator=final_validator,ledger=ledger))
     finally:receipt.update(custody=ledger.snapshot())
-def _convert_checked(p,source,target,inspection,cancel,progress):
+def _convert_checked(p,source,target,inspection,cancel,progress,expected_rights=None):
     from dataclasses import asdict
     import resource_plan as rp
     r,i,d,probe=inspection
     require(d.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(d.reasons))
+    grant=rights.authorize(p,r,expected_rights);receipt.update(rights_status='LOCAL_RIGHTS_CONFIRMED')
     c=receipt.check_profile(p.config());ticket=BuildTicket(i.source.sha256,d.plan_id,key(os.path.normcase(str(Path(target).resolve()))));additional,done=_target(source,target,i,ticket)
     request=Request('convert',key(c),1,1,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
     resources=rp.estimate(probe,prompt_tokens=1,output_limit=1,array_budget=c['budget_mib']*MIB,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=shutil.disk_usage(Path(target).parent).free,reserve_disk=c['reserve_disk_mib']*MIB,additional_disk=additional,header_bytes=i.header_bytes,already_allocated_disk=done)
     receipt.update(resource_plan=asdict(resources));require(resources.eligible,'; '.join(resources.reasons))
+    publication=contextlib.ExitStack()
     def guard(phase):
-        try:receipt.check_profile(p.config());admit(c,resources.additional_ram_bytes)
-        except ValueError as e:
+        try:
+            # At the final link boundary, hold the same OS lock used for
+            # revocation/configuration until _write returns (or raises).
+            if phase=='publish_verified':publication.enter_context(rights.locked(p))
+            receipt.check_profile(p.config());rights.authorize(p,r,grant);admit(c,resources.additional_ram_bytes)
+        except (ValueError,OSError) as e:
             if phase=='before_stage':raise
-            raise bc.Paused('RAM/profile pressure; checkpoint retained') from e
+            raise bc.Paused('rights or resource/profile pressure; checkpoint retained') from e
     def final(r):
         guard('before_publish')
         v=_validate_reader(r,r.sha256)
         require(v['status']=='DECODER_SCHEMA_PASS' and v['source_sha256']==i.source.sha256 and v.get('plan_id')==d.plan_id,'final executable plan mismatch')
         return v
-    result=_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard,final)
+    with publication:
+        result=_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard,final)
     receipt.update(custody=result['custody'])
     return dict(result,source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
 @receipt.tracked
-def convert(p,source,target,expected,cancel=None,progress=None,expected_profile=None):
+def convert(p,source,target,expected,cancel=None,progress=None,expected_profile=None,expected_rights=None):
     check_sha(expected)
     if expected_profile is not None:
         check_sha(expected_profile);require(key(receipt.check_profile(p.config()))==expected_profile,'INVALID_REQUEST: profile changed since inspection')
-    return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress)
+    return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress,expected_rights)
 @receipt.tracked
 def archive(p,source,target,expected,cancel=None,progress=None):
     # Explicit structural-only C14 route; not neural admission.
@@ -293,12 +325,14 @@ def load(p,path,expected):
 def recover(p,source,target,expected):
     # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
     check_sha(expected);r=_inspection(p,source,expected)[0]
+    grant=rights.authorize(p,r);receipt.update(rights_status='LOCAL_RIGHTS_CONFIRMED')
     admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
     ledger=bc.ReadLedger()
     try:
         with bc.recovery_reader(target,ledger=ledger) as reader:
             h=reader.sha256;v=_validate_reader(reader,h)
             require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
+            rights.authorize(p,r,grant)
             return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v,custody=reader.stats())
     finally:receipt.update(custody=ledger.snapshot())
 @receipt.tracked
@@ -376,7 +410,7 @@ def dispatch(op,p,**kw):
     if op in ('registry','rollback','invalidate'):
         with p.registry() as r:
             return r.status() if op=='registry' else getattr(r,op)(**kw)
-    return {'inspect':inspect,'convert':convert,'archive':archive,'prepare':prepare,'validate':validate,'load':load,'recover':recover,'run':run,'report':save_report}[op](p,**kw)
+    return {'inspect':inspect,'confirm-rights':confirm_rights,'revoke-rights':revoke_rights,'convert':convert,'archive':archive,'prepare':prepare,'validate':validate,'load':load,'recover':recover,'run':run,'report':save_report}[op](p,**kw)
 
 FIXTURE_SHA='233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911'
 def fixture_source(brain,target):
@@ -396,7 +430,8 @@ def qualify(fixture,report):
     with tempfile.TemporaryDirectory(prefix='bce-c20-qualify-') as tmp:
         tmp=Path(tmp);profile=Profile(tmp/'profiles','test');profile.create()
         source=tmp/'fixture.gguf';brain=tmp/'fixture.bcebrain'
-        source_sha=fixture_source(fixture,source);i=inspect(profile,source);require(i['sha256']==source_sha,'fixture source custody')
+        source_sha=fixture_source(fixture,source);i=inspect(profile,source);require(i['sha256']==source_sha==rights.FIXTURE_SOURCE,'fixture source custody')
+        confirm_rights(profile,source,source_sha,rights.CATALOG[source_sha]['evidence_digest'],rights.ATTESTATION)
         try:convert(profile,source,brain,source_sha,progress=lambda n,total:n>0)
         except bc.Paused:pass
         else:raise ValueError('pause failed')

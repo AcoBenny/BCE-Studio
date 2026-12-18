@@ -76,11 +76,12 @@ class BeginnerStudio:
         if self.is_busy():return
         try:config=self.ensure_profile()
         except (ValueError,OSError) as exc:self.state.message='Profil refuzat: '+str(exc);self.render();return
-        if op=='convert':
+        if op in ('convert','confirm-rights','revoke-rights'):
             from conversion_contracts import key
             if (self.state.result.get('receipt') or {}).get('profile_digest')!=key(config):
                 self.state.invalidate();self.state.phase='SELECTED';self.state.message='Profilul s-a schimbat. Verifică din nou.';self.render();return
             args=dict(args,expected_profile=key(config))
+            if op=='convert' and self.state.result.get('rights_grant_id'):args['expected_rights']=self.state.result['rights_grant_id']
         t=self.state.begin(op)
         if t is None:return
         self.render()
@@ -88,6 +89,18 @@ class BeginnerStudio:
             if self.state.accept(t,v):self.last=v
         self.submit('product-'+op,observe=observed,current=lambda:self.state.current(t),profile='default',**args)
     def inspect(self):self.invoke('inspect',dict(source=self.state.source))
+    def confirm_rights(self):
+        if self.is_busy() or self.state.phase!='RIGHTS':return
+        import studio_rights as rights
+        r=self.state.result
+        if not self.messagebox.askyesno('Confirmă drepturile locale',
+            'Sursă SHA-256: '+r['sha256']+'\nDovadă: '+str(r.get('rights_evidence_url'))+'\nSHA dovadă: '+r['rights_evidence_digest']+'\n'+str(r.get('rights_summary'))+
+            '\n\nConfirm că am consultat dovada și autorizez exclusiv conversia locală (24h), fără redistribuire sau inferență.',default='no'):return
+        self.invoke('confirm-rights',dict(source=self.state.source,expected=r['sha256'],evidence_digest=r['rights_evidence_digest'],attestation=rights.ATTESTATION,expected_plan=r['plan_id'],expected_inventory=r['inventory_id']))
+    def revoke_rights(self):
+        if self.is_busy():return
+        if self.messagebox.askyesno('Revocă drepturile locale','Revoci autorizația locală pentru acest model?',default='no'):
+            self.invoke('revoke-rights',dict(source=self.state.source,expected=self.state.result['sha256']))
     def convert(self):
         if self.is_busy() or self.state.phase!='READY':return
         self.state.evaluate()
@@ -116,18 +129,21 @@ class BeginnerStudio:
         if p.get('required_ram_bytes') is not None:lines.append('RAM estimată inclusiv rezervă: %.1f MiB'%(p['required_ram_bytes']/1048576))
         if p.get('available_ram_bytes') is not None:lines.append('RAM disponibilă: %.1f MiB'%(p['available_ram_bytes']/1048576))
         if r:lines.append('Licență declarată: '+str(r.get('license_declared') or 'necunoscută')+' · '+('verificată' if r.get('license_verified') is True else 'neverificată'))
+        if r.get('rights_status'):lines.append('Drepturi locale: '+r['rights_status'])
         self.summary.set('\n'.join(lines))
         # One primary action derived from state; a busy shared worker never admits a second action.
         focus=self.root.focus_get();restore=focus is not None and any(str(focus).startswith(str(parent)+'.') for parent in (self.actions,self.controls))
         for parent in (self.actions,self.controls):
             for w in parent.winfo_children():w.destroy()
         key,label=s.primary
-        callbacks={'choose_source':self.choose_source,'inspect':self.inspect,'choose_target':self.choose_target,'convert':self.convert,'open_brain':self.open_brain}
+        callbacks={'choose_source':self.choose_source,'inspect':self.inspect,'choose_target':self.choose_target,'confirm_rights':self.confirm_rights,'convert':self.convert,'open_brain':self.open_brain}
         primary=None
         if key:primary=self.make(self.actions,label,key,callbacks[key],not self.is_busy())
         else:self.ttk.Label(self.actions,text=label).pack(anchor='w')
         if restore and str(self.home.master.master)==self.nav.select():
             (primary if primary is not None and not self.is_busy() else self.details_btn).focus_set()
+        if r.get('rights_status')=='LOCAL_RIGHTS_CONFIRMED' and s.phase in ('READY','DESTINATION','BLOCKED'):
+            self.make(self.controls,'Revocă drepturile locale','revoke_rights',self.revoke_rights,not self.is_busy())
         if key!='choose_source':self.make(self.controls,'Alege alt model','choose_source',self.choose_source,not self.is_busy())
         if key!='choose_target' and s.phase in ('READY','DESTINATION'):self.make(self.controls,'Schimbă destinația','choose_target',self.choose_target,not self.is_busy())
         elif s.phase=='EMPTY':self.make(self.controls,'Am deja un Brain','choose_brain',lambda:self.go(self.models),not self.is_busy())

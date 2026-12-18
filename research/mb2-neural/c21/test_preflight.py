@@ -13,6 +13,7 @@ class Tests(unittest.TestCase):
         self.root=Path(self.t.name);self.src=self.root/'tiny.gguf';self.dst=self.root/'tiny.bcebrain'
         fixture_model(self.src,True);self.p=sp.Profile(self.root/'profiles','default');self.p.create()
         p=patch.object(sp,'available_ram',return_value=8*1024**3);p.start();self.addCleanup(p.stop)
+        sp.confirm_rights(self.p,self.src,sp.rights.FIXTURE_SOURCE,sp.rights.CATALOG[sp.rights.FIXTURE_SOURCE]['evidence_digest'],sp.rights.ATTESTATION)
     def test_inventory_and_legacy_bytes(self):
         with patch.object(ld.Decoder,'allocate_kv',side_effect=AssertionError('unexpected KV')):
             a=sp.inspect(self.p,self.src);b=sp.prepare(self.p,self.src,self.dst,expected=a['sha256'])

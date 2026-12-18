@@ -6,7 +6,7 @@ import os, shutil, re
 NAV=('Acasă','Modelele mele','Setări','Avansat')
 ACTIONS={
     'EMPTY':('choose_source','Alege modelul'),'SELECTED':('inspect','Verifică'),
-    'INSPECTING':(None,'Verificare în curs'),'BLOCKED':('choose_source','Alege alt model'),
+    'INSPECTING':(None,'Verificare în curs'),'RIGHTS':('confirm_rights','Confirmă drepturile locale'),'CONFIRMING':(None,'Confirmare în curs'),'REVOKING':(None,'Revocare în curs'),'BLOCKED':('choose_source','Alege alt model'),
     'DESTINATION':('choose_target','Alege destinația'),'READY':('convert','Convertește'),
     'CONVERTING':(None,'Conversie în curs'),'PUBLISHED':('open_brain','Deschide Brain'),
     'BRAIN_SELECTED':('open_brain','Verifică și deschide'),'LOADING':(None,'Verificare Brain'),
@@ -59,22 +59,25 @@ class ViewState:
         if not sha(digest) or not Path(path).is_file() or Path(path).is_symlink() or Path(path).suffix.lower()!='.bcebrain':
             self.phase='BLOCKED';self.message='Brain sau referință de încredere indisponibilă. Nu este încărcat.'
     def begin(self,op):
-        allowed={'inspect':('SELECTED','FAILED'),'convert':('READY',),'load':('BRAIN_SELECTED','PUBLISHED')}
+        allowed={'inspect':('SELECTED','FAILED'),'confirm-rights':('RIGHTS',),'revoke-rights':('READY','DESTINATION','BLOCKED'),'convert':('READY',),'load':('BRAIN_SELECTED','PUBLISHED')}
         if self.pending or self.phase not in allowed.get(op,()):return None
         self.epoch+=1;self.pending=Ticket(self.epoch,op,self.source,self.target,self.profile)
-        self.phase={'inspect':'INSPECTING','convert':'CONVERTING','load':'LOADING'}[op]
-        self.message={'inspect':'Verific modelul și resursele disponibile.','convert':'Serviciul reverifică identitatea și resursele înainte de scriere.','load':'Verific integritatea și compatibilitatea Brain.'}[op]
+        self.phase={'inspect':'INSPECTING','confirm-rights':'CONFIRMING','revoke-rights':'REVOKING','convert':'CONVERTING','load':'LOADING'}[op]
+        self.message={'inspect':'Verific modelul și resursele disponibile.','confirm-rights':'Verific autorizația locală.','revoke-rights':'Revoc autorizația locală.','convert':'Serviciul reverifică identitatea și resursele înainte de scriere.','load':'Verific integritatea și compatibilitatea Brain.'}[op]
         return self.pending
     def current(self,t):return t is not None and t==self.pending and t.epoch==self.epoch and (t.source,t.target,t.profile)==(self.source,self.target,self.profile)
     def accept(self,t,value):
         if not self.current(t):return False
         self.pending=None
         if not isinstance(value,dict):value={}
-        if t.operation=='inspect':
+        if t.operation in ('inspect','confirm-rights','revoke-rights'):
+            if t.operation!='inspect' and (value.get('sha256')!=self.result.get('sha256') or value.get('plan_id')!=self.result.get('plan_id')):
+                self.invalidate();self.phase='SELECTED';self.message='Confirmare nevalidă; verifică din nou.';return True
             self.result=value
             if value.get('status')!='INSPECTED' or value.get('hash_status')!='FULL_SHA256' or not sha(value.get('sha256')):
                 self.phase='FAILED';self.message='Inspecția nu a fost confirmată. '+str(value.get('detail','Verifică fișierul și resursele.'));return True
-            self.target=free_name(self.source);self.evaluate()
+            if t.operation=='inspect':self.target=free_name(self.source)
+            self.evaluate()
         elif t.operation=='convert':
             v=value.get('validation') or {}
             if value.get('status')=='CONTAINER_PASS' and sha(value.get('sha256')) and v.get('status')=='DECODER_SCHEMA_PASS' and v.get('source_sha256')==self.result.get('sha256') and v.get('plan_id')==self.result.get('plan_id'):
@@ -94,7 +97,11 @@ class ViewState:
         if not sha(r.get('plan_id')):
             self.phase='BLOCKED';self.message='Plan executabil neconfirmat.';return
         if r.get('license_verified') is not True:
-            self.phase='BLOCKED';self.message='Licența modelului nu este verificată. Conversia normală este blocată; drepturile și candidatul real așteaptă 21A3.';return
+            status=r.get('rights_status')
+            if status=='RIGHTS_CONFIRMATION_REQUIRED' and sha(r.get('rights_evidence_digest')):
+                self.phase='RIGHTS';self.message='Verifică proveniența și confirmă doar conversia locală.';return
+            if status!='LOCAL_RIGHTS_CONFIRMED' or not sha(r.get('rights_grant_id')):
+                self.phase='BLOCKED';self.message='Drepturi locale neconfirmate sau indisponibile. Conversia normală este blocată.';return
         preview=r.get('conversion_preview') or {}
         if preview.get('eligible') is not True:
             self.phase='BLOCKED';self.message='Resurse sau plan insuficiente: '+str(preview.get('reason') or 'estimare indisponibilă');return

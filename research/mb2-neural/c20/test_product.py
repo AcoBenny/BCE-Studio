@@ -15,6 +15,7 @@ class Tests(unittest.TestCase):
         self.root=Path(self.temp.name);self.home=self.root/'profiles';self.src=self.root/'fixture.gguf';self.brain=self.root/'fixture.bcebrain'
         fixture_model(self.src,True)
         self.p=sp.Profile(self.home,'default');self.p.create()
+        sp.confirm_rights(self.p,self.src,sp.rights.FIXTURE_SOURCE,sp.rights.CATALOG[sp.rights.FIXTURE_SOURCE]['evidence_digest'],sp.rights.ATTESTATION)
     def tearDown(self):self.temp.cleanup()
     def test_end_to_end_and_hybrid(self):
         original=self.src.read_bytes()

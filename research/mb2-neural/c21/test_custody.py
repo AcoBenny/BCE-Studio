@@ -20,6 +20,7 @@ class Custody(unittest.TestCase):
         for obj,name,kw in ((sp,'available_ram',dict(return_value=8*1024**3)),(ld.Decoder,'step',dict(side_effect=AssertionError('inference forbidden'))),(ad,'generate',dict(side_effect=AssertionError('inference forbidden')))):
             p=patch.object(obj,name,**kw);p.start();self.addCleanup(p.stop)
         self.scope=key(['profile','runtime'])
+        sp.confirm_rights(self.p,self.src,sp.rights.FIXTURE_SOURCE,sp.rights.CATALOG[sp.rights.FIXTURE_SOURCE]['evidence_digest'],sp.rights.ATTESTATION)
     def prepare(self):return sp.prepare(self.p,self.src,self.dst,expected=self.sha)
     def session(self,**kwargs):return bs.BrainSession(self.dst,sp.FIXTURE_SHA,self.scope,**kwargs)
     def lease(self,s):return s.lease(self.dst,sp.FIXTURE_SHA,self.scope)

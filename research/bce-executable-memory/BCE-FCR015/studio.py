@@ -293,7 +293,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None
             if beginner is not None:beginner.render()
             return
-        if pending_op in ('product-inspect','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
+        if pending_op in ('product-inspect','product-confirm-rights','product-revoke-rights','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
             last_product=value
             if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
         show(value)
@@ -652,6 +652,16 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     def prepared(result):
         flow_sha.set(result['sha256'])
         if 'inspection' in result:flow_source_sha.set(result['inspection']['sha256'])
+    def fright():
+        import studio_rights as rights
+        r=last_product if isinstance(last_product,dict) else {}
+        if r.get('sha256')!=flow_source_sha.get() or r.get('rights_status')!='RIGHTS_CONFIRMATION_REQUIRED' or (r.get('receipt') or {}).get('profile_local')!=flow_profile.get():
+            messagebox.showinfo('Drepturi locale','Inspectează mai întâi modelul și profilul exact.');return
+        if messagebox.askyesno('Confirmă drepturile locale',str(r.get('rights_summary'))+'\n'+str(r.get('rights_evidence_url'))+'\nSHA sursă: '+r['sha256']+'\nSHA dovadă: '+r['rights_evidence_digest']+'\nConfirm că am consultat dovada; exclusiv conversie locală, 24h.',default='no'):
+            fs('confirm-rights',source=flow_source.get(),expected=r['sha256'],evidence_digest=r['rights_evidence_digest'],attestation=rights.ATTESTATION,expected_profile=r['receipt']['profile_digest'],expected_plan=r['plan_id'],expected_inventory=r['inventory_id'])
+    def frevoke():
+        if messagebox.askyesno('Revocă drepturile locale','Revoci autorizația pentru model și profil?',default='no'):
+            fs('revoke-rights',source=flow_source.get(),expected=flow_source_sha.get())
     def fprepare():
         flow_stop.clear()
         fs('prepare',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get() or None,cancel=flow_stop.is_set)
@@ -665,6 +675,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         fs('run',path=flow_brain.get(),expected=flow_sha.get(),prompt=flow_prompt.get(),limit=n,route=flow_route.get(),cancel=flow_stop.is_set)
     fa=ttk.Frame(workflow);fa.pack(fill='x')
     button(fa,'Inspect',lambda:fs('inspect',done=inspected,source=flow_source.get()))
+    button(fa,'Confirmă drepturile locale',fright)
+    button(fa,'Revocă drepturile locale',frevoke)
     test_prepare=button(fa,'Prepare / resume',fprepare)
     button(fa,'Convert pinned',fconvert)
     button(fa,'Recover published',lambda:fs('recover',done=prepared,source=flow_source.get(),target=flow_brain.get(),expected=flow_source_sha.get()))
@@ -766,6 +778,10 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             flow_pages.select(workflow);flow_source.set(str(fixture))
             flow_brain.set(str(Path(fixture).with_suffix('.bcebrain')))
             root.update()
+            import studio_product as sp,studio_rights as rights
+            profile=sp.Profile(HOME/'c20-profiles',flow_profile.get())
+            r=sp.inspect(profile,fixture);assert r['sha256']==rights.FIXTURE_SOURCE
+            sp.confirm_rights(profile,fixture,r['sha256'],r['rights_evidence_digest'],rights.ATTESTATION)
             assert wait_product(test_prepare)['validation']['status']=='DECODER_SCHEMA_PASS'
             assert len(flow_sha.get())==64
             Path(fixture).unlink()

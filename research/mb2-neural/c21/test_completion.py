@@ -20,6 +20,7 @@ class Completion(unittest.TestCase):
         p=patch.object(sp,'available_ram',return_value=8*1024**3);p.start();self.addCleanup(p.stop)
         p=patch.object(ld.Decoder,'step',side_effect=AssertionError('inference forbidden'));p.start();self.addCleanup(p.stop)
         p=patch.object(ad,'generate',side_effect=AssertionError('inference forbidden'));self.generator=p.start();self.addCleanup(p.stop)
+        sp.confirm_rights(self.p,self.src,sp.rights.FIXTURE_SOURCE,sp.rights.CATALOG[sp.rights.FIXTURE_SOURCE]['evidence_digest'],sp.rights.ATTESTATION)
     def prepare(self):return sp.prepare(self.p,self.src,self.dst)
     def test_contract_immutability_and_bounds(self):
         digest='0'*64;a=SourceIdentity('GGUF',3,100,digest)

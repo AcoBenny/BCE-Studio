@@ -59,7 +59,11 @@ class Compatibility(unittest.TestCase):
         self.assertEqual(len(probe.tokenizer.byte_tokens),256)
         self.assertEqual(sp.inspect(self.p,self.path,fast=True)['compatibility_policy'],policy)
         a=sp.inspect(self.p,self.path);self.assertEqual(a['byte_fallback_count'],256);self.assertEqual(a['receipt']['compatibility_digest'],key(policy))
-        b=sp.prepare(self.p,self.path,self.root/'fixture.bcebrain',expected=inv.source.sha256)
+        # This generated synthetic variant is not a production catalog entry.
+        e=dict(evidence_digest='a'*64,evidence_url='test-only',summary='test-only synthetic',license_declared='MIT')
+        with patch.dict(sp.rights.CATALOG,{inv.source.sha256:e}):
+            sp.confirm_rights(self.p,self.path,inv.source.sha256,e['evidence_digest'],sp.rights.ATTESTATION)
+            b=sp.prepare(self.p,self.path,self.root/'fixture.bcebrain',expected=inv.source.sha256)
         self.assertEqual(b['validation']['plan_id'],plan.id);self.assertEqual(b['validation']['inventory_id'],inv.id)
         self.assertEqual(b['validation']['compatibility_policy'],policy)
     def test_explicit_values_win(self):

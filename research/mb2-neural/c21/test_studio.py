@@ -76,7 +76,7 @@ class Studio(unittest.TestCase):
         self.p.create();before=self.src.read_bytes()
         r=sp.inspect(self.p,self.src)
         self.assertEqual(r['sha256'],self.sha);self.assertTrue(r['conversion_preview']['eligible'])
-        self.assertFalse(r['license_verified']);self.inspected(r);self.assertEqual(self.s.phase,'BLOCKED')
+        self.assertFalse(r['license_verified']);self.inspected(r);self.assertEqual(self.s.phase,'RIGHTS' if r.get('rights_status')=='RIGHTS_CONFIRMATION_REQUIRED' else 'BLOCKED')
         self.assertEqual(self.src.read_bytes(),before)
         with patch.object(sp,'available_ram',side_effect=[8*1024**3,8*1024**3,0]):
             # Head and header guards pass; projection detects RAM low (no build).
