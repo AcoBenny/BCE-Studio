@@ -80,6 +80,12 @@ def shape(r):
 
 def compare(a,b):
     need(a[0].get('event')==b[0].get('event')=='header' and a[-1].get('event')==b[-1].get('event')=='end','incomplete');ma,mb=a[0].get('mode'),b[0].get('mode');need(ma in {'inventory','tokenizer','trace','trace-off','prefix','generate'} and mb in {'inventory','tokenizer','trace','trace-off','prefix','generate'},'bad mode');result={'status':'HOLD_REFERENCE','comparison':'MATCHED_RECORDS_ONLY','independence_certified':False}
+    import contract_verify as cv
+    v2a=a[0].get('schema')==cv.SCHEMA;v2b=b[0].get('schema')==cv.SCHEMA
+    need(v2a==v2b,'native V2 comparison requires V2 evidence on both sides; BCE normalized mapping separately reviewed')
+    if v2a:
+        for records,mode in ((a,ma),(b,mb)):
+            cv.validate(records,len(logs(records)) if mode=='trace' else None)
     if ma==mb=='inventory':
         x,y=[table(z,'tensor',lambda r:r['role']) for z in (a,b)];expected=roles();need(x.keys()==y.keys()==expected.keys(),'tensor coverage mismatch');total=0
         for k,r in x.items():
@@ -119,10 +125,19 @@ def compare(a,b):
         for pos in range(result['positions']):
             for layer in range(5):
                 for stage in required:
+                    if stage=='ffn_silu' and v2a:continue
                     if (pos,layer,stage,1) not in x:unresolved.append('actual stage missing')
                 if any((pos,layer,'rms_unweighted',i) not in x for i in (1,2)):unresolved.append('actual rms pair missing')
             for stage in ('result_norm','result_output','final_rms_unweighted'):
                 if (pos,-1,stage,1) not in x:unresolved.append('actual final stage missing')
+        if v2a:
+            ss,tt=[table(z,'silu_probe',lambda r:(r['pos'],r['layer'])) for z in (a,b)]
+            for k,r in ss.items():numeric(r['f32le'],tt[k]['f32le'],172)
+            ss,tt=[table(z,'logical_attention',lambda r:(r['pos'],r['layer'])) for z in (a,b)]
+            for k,r in ss.items():
+                exact(r,tt[k],('pos','layer','logical_keys','q_to_kv'))
+                for field in ('kq_f32le','softmax_f32le'):numeric(r[field],tt[k][field],8*r['logical_keys'])
+            result.update(silu_probe_records=len(ss),logical_attention_records=len(ss),fused_intermediate_observed=False)
         result.update(activation_records=len(x),unresolved_stage_count=len(unresolved),stage_mapping_independently_accepted=False)
     else:result['operator_comparison']='NOT_RUN_LOGITS_ONLY'
     return result

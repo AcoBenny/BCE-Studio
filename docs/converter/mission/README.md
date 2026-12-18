@@ -197,3 +197,6 @@ Ordinea vizuală grupează fișele pe domenii. Coloana de dependențe și condi�
 | [F4](FAMILIES.md#f4) | Extinde grafurile complexe, experții și adaptoarele de ponderi | [F1](FAMILIES.md#f1) · condiții pe fișă |
 | [F5](FAMILIES.md#f5) | Adaugă viziune, audio și combinații multimodale | [F1](FAMILIES.md#f1) · condiții pe fișă |
 | [F6](FAMILIES.md#f6) | Admite sarcini generative sau alte motoare printr-o probă completă | [F1](FAMILIES.md#f1) · condiții pe fișă |
+
+
+**21B1 · 18.12.2026 · CONTRACT_CLARIFIED / CAPTURE_V2_SOURCE_READY / HOLD_REFERENCE.** [Addendum and stage matrix](../../../research/mb2-neural/c21/REFERENCE-CONTRACT-ADDENDUM.md); [evidence](../../../research/mb2-neural/c21/REFERENCE-CONTRACT-RECEIPT.json). 14/60 roadmap, 14/33 minimum count proxy unchanged. Scope remains 128 logical positions; single native build and independent evaluator gates pending.

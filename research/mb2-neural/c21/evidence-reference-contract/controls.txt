@@ -1,0 +1,24 @@
+Parent 257d950c9424f300fa43985011ab3dd972729159; model-free focused checks only
+g++ (Debian 14.2.0-19) 14.2.0
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic test_contract.cpp
+41 focused contract assertions PASS
+python -m unittest -v test_contract.Contract test_controls.Controls.test_freeze_is_exact_and_required
+test_addendum_digest_and_refusals (test_contract.Contract.test_addendum_digest_and_refusals) ... ok
+test_capacity_exact (test_contract.Contract.test_capacity_exact) ... ok
+test_complete_native_contract_fixture_and_tamper (test_contract.Contract.test_complete_native_contract_fixture_and_tamper) ... ok
+test_v2_context_count (test_contract.Contract.test_v2_context_count) ... ok
+test_v2_legacy_not_interchangeable (test_contract.Contract.test_v2_legacy_not_interchangeable) ... ok
+test_v2_missing_stage_not_hidden (test_contract.Contract.test_v2_missing_stage_not_hidden) ... ok
+test_freeze_is_exact_and_required (test_controls.Controls.test_freeze_is_exact_and_required) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
+Python source syntax
+PASS
+Native adapter syntax only with seven exact previously verified pinned headers
+PASS
+b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14  ../protocol.md
+8de9e15c5dce6eba12206d64c2ffcf12595e20ecdcc8d89c2009eea4e13b7bd4  ../REFERENCE-CONTRACT-ADDENDUM.md
+Native library compile/link --contract-probe NOT_RUN; no model, engine, CI or download

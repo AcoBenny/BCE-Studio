@@ -17,6 +17,7 @@ import sys
 import time
 SOURCE='047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b'
 PROTOCOL='b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14'
+ADDENDUM='8de9e15c5dce6eba12206d64c2ffcf12595e20ecdcc8d89c2009eea4e13b7bd4'
 REV='77d428cd108ce44220489bd8539ee296d18db498'
 MODE={'inventory','tokenizer','trace','trace-off','prefix','generate'}
 MAX_FILE=96*1024*1024
@@ -28,13 +29,13 @@ def require(ok,why):
 def digest(s):return isinstance(s,str) and re.fullmatch('[0-9a-f]{64}',s) is not None and s!='0'*64
 
 def validate_freeze(f,case):
-    require(isinstance(f,dict) and f.get('schema')=='BCE21B1_EVALUATOR_FREEZE_V1','freeze schema')
-    require(f.get('source_sha256')==SOURCE and f.get('protocol_sha256')==PROTOCOL and f.get('upstream_revision')==REV,'pinned source/protocol mismatch')
+    require(isinstance(f,dict) and f.get('schema')=='BCE21B1_EVALUATOR_FREEZE_V2','freeze schema')
+    require(f.get('source_sha256')==SOURCE and f.get('protocol_sha256')==PROTOCOL and f.get('contract_addendum_sha256')==ADDENDUM and f.get('upstream_revision')==REV,'pinned source/protocol mismatch')
     for key in ('binary_sha256','build_receipt_sha256','dependency_manifest_sha256','evaluator_declaration_sha256','owner_approval_sha256','criteria_acceptance_sha256','stage_mapping_sha256','held_out_commitment','public_suite_sha256','rights_receipt_sha256','bce_plan_sha256','bce_runtime_sha256','bce_brain_sha256','case_sha256'):
         require(digest(f.get(key)),f'missing {key}')
     require(isinstance(f.get('evaluator_id'),str) and 1<=len(f['evaluator_id'])<=128,'missing evaluator identity')
     require(isinstance(f.get('bce_commit'),str) and re.fullmatch('[0-9a-f]{40}',f['bce_commit']) and f['bce_commit']!='0'*40,'missing tested BCE commit')
-    require(f.get('external_signature_review') is True and f.get('separate_workspace') is True and f.get('explicit_model_execution_authorized') is True,'external authorization not declared')
+    require(f.get('external_signature_review') is True and f.get('contract_addendum_independently_accepted') is True and f.get('separate_workspace') is True and f.get('explicit_model_execution_authorized') is True,'external authorization not declared')
     require(f.get('scope')=='ONE_PRIVATE_CPU_CASE' and f.get('mode')==case.get('mode'),'execution scope mismatch')
     encoded=(json.dumps(case,sort_keys=True,separators=(',',':'),ensure_ascii=True)+'\n').encode()
     require(hashlib.sha256(encoded).hexdigest()==f['case_sha256'],'case not frozen')

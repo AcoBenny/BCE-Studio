@@ -45,7 +45,7 @@ class Controls(unittest.TestCase):
         for case in [{'mode':'trace','ids':[True]},{'mode':'trace','ids':[512]},{'mode':'generate','input_hex':'61','cap':9,'cancel_at':-1},{'mode':'tokenizer','input_hex':'0G'},{'mode':'inventory','path':'other'}]:
             with self.subTest(case=case),self.assertRaises(e.Hold):e.request(case)
     def freeze(self,case):
-        f={'schema':'BCE21B1_EVALUATOR_FREEZE_V1','source_sha256':e.SOURCE,'protocol_sha256':e.PROTOCOL,'upstream_revision':e.REV,'evaluator_id':'synthetic fixture only','bce_commit':'1'*40,'scope':'ONE_PRIVATE_CPU_CASE','mode':case['mode'],'external_signature_review':True,'separate_workspace':True,'explicit_model_execution_authorized':True}
+        f={'schema':'BCE21B1_EVALUATOR_FREEZE_V2','contract_addendum_sha256':e.ADDENDUM,'contract_addendum_independently_accepted':True,'source_sha256':e.SOURCE,'protocol_sha256':e.PROTOCOL,'upstream_revision':e.REV,'evaluator_id':'synthetic fixture only','bce_commit':'1'*40,'scope':'ONE_PRIVATE_CPU_CASE','mode':case['mode'],'external_signature_review':True,'separate_workspace':True,'explicit_model_execution_authorized':True}
         for k in ('binary_sha256','build_receipt_sha256','dependency_manifest_sha256','evaluator_declaration_sha256','owner_approval_sha256','criteria_acceptance_sha256','stage_mapping_sha256','held_out_commitment','public_suite_sha256','rights_receipt_sha256','bce_plan_sha256','bce_runtime_sha256','bce_brain_sha256'):f[k]='1'*64
         f['case_sha256']=hashlib.sha256((json.dumps(case,sort_keys=True,separators=(',',':'),ensure_ascii=True)+'\n').encode()).hexdigest();return f
     def test_freeze_is_exact_and_required(self):
