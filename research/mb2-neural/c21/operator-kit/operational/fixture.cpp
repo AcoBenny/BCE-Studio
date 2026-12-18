@@ -27,5 +27,5 @@ int main(int argc,char**argv){
   void* excessive=VirtualAlloc(nullptr,576ull*1024*1024,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
   if(excessive){VirtualFree(excessive,0,MEM_RELEASE);throw std::runtime_error("memory limit ineffective");}
   verify_modules(expected,true);std::cout<<"FIXTURE_ONLY_HOLD_REFERENCE\n";return 0;
- }catch(...){return 2;}
+ }catch(const std::exception& e){std::cerr<<"SYNTHETIC_FIXTURE_REFUSED: "<<e.what()<<"\n";return 2;}catch(...){std::cerr<<"SYNTHETIC_FIXTURE_REFUSED: unknown exception\n";return 2;}
 }

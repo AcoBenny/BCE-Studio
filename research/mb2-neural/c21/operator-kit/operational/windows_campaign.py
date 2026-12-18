@@ -10,10 +10,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);a.cli(p);args=p.parse_args()
     clock=core.Deadline();attempt=None;private=None
     try:
-        wp.require_watchdog()
+        wp.require_watchdog('campaign')
         root,auth=a.load_args(args,'O3_ONE_OFFLINE_CPU_CAMPAIGN',clock.remaining);ev=a.common(root,auth)
         a.need(auth.get('platform')=='windows-x64' and auth.get('explicit_evaluation_authorized') is True and auth.get('total_seconds')==1800 and auth.get('case_seconds')==300,'exact Windows campaign authority')
-        build=a.parse(a.bound(root,auth,'build-receipt.json'));a.need(build.get('status')=='WINDOWS_OPERATIONAL_NATIVE_MODEL_FREE_REVIEWED_HOLD_REFERENCE' and build.get('source_revision')==a.REV and build.get('operational_toolset_sha256')==a.toolset_digest(),'independently reviewed build required')
+        build=a.parse(a.bound(root,auth,'build-receipt.json'));a.need(build.get('status')=='WINDOWS_OPERATIONAL_NATIVE_MODEL_FREE_REVIEWED_HOLD_REFERENCE' and build.get('source_revision')==a.REV and build.get('operational_toolset_sha256')==a.toolset_digest() and build.get('native_source_sha256')==a.native_source_digest(),'independently reviewed build required')
         binaries=build['binaries'];names=('bce-operational-guardian.exe','bce-operational-capture.exe','bce-operational-watchdog.exe')
         for n in names:a.need(a.sha(a.bound(root,auth,n,128*1024*1024))==binaries[n],'binary receipt')
         py=Path(sys.executable).resolve();pysha=a.sha(a.read(py,128*1024*1024));a.need(pysha==auth.get('python_sha256'),'Python identity')
@@ -66,7 +66,7 @@ def main():
             else:a.need(not group,'noncontiguous teacher modes')
             runtime_check();wp.verify_loaded_modules(runtime['files']);a.need(a.common(root,auth)==ev and a.read(root/'authority.json',private=True)==a.canonical(auth),'authority drift')
             a.need(a.sha(a.read(d/'source.gguf',1185376))==a.SOURCE and a.sha(a.read(d/names[1],128*1024*1024))==binaries[names[1]],'native input drift')
-            record=dict(status='HOLD_REFERENCE',authority_sha256=args.authority_sha,freeze_sha256=a.sha(fraw),case_sha256=a.sha(a.canonical(case)),evidence_sha256=ev,output_sha256={n:core.digest_file(d/n,allow_empty=n.endswith('.log')) for n in ('capture.jsonl','host.log','guardian-metrics.json','bce.jsonl','comparison.json')},independence_certified=False)
+            record=dict(status='HOLD_REFERENCE',authority_sha256=args.authority_sha,freeze_sha256=a.sha(fraw),case_sha256=a.sha(a.canonical(case)),evidence_sha256=ev,python_runtime_review_sha256=auth['files']['python-runtime.json'],output_sha256={n:core.digest_file(d/n,allow_empty=n.endswith('.log')) for n in ('capture.jsonl','host.log','guardian-metrics.json','bce.jsonl','comparison.json')},independence_certified=False)
             if (d/'group-comparison.json').exists():record['group_comparison_sha256']=core.digest_file(d/'group-comparison.json')
             private.write(d/'binding.json',a.canonical(record));bindings.append(a.sha(a.canonical(record)));clock.remaining()
         a.need(not group and len(bindings)==90,'incomplete campaign');clock.remaining()

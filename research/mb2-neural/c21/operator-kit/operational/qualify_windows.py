@@ -50,7 +50,14 @@ def qualify(source,out):
     def probe(name,request,ms,code,alter=None,reason=None):
         d=setup(name,request)
         if alter:alter(d)
-        stdout,stderr=run([bins/'bce-synthetic-guardian.exe',d,'fixture',details['bce-operational-fixture.exe']['sha256'],a.sha(request),a.sha(modules),ms],int(ms)//1000+12,code,log=out/(name+'.txt'))
+        try:
+            stdout,stderr=run([bins/'bce-synthetic-guardian.exe',d,'fixture',details['bce-operational-fixture.exe']['sha256'],a.sha(request),a.sha(modules),ms],int(ms)//1000+12,code,log=out/(name+'.txt'))
+        finally:
+            # Only public synthetic child streams; never copy private operational output.
+            for stream in ('capture.jsonl','host.log'):
+                path=d/stream
+                if path.is_file() and path.stat().st_size<=1024*1024:
+                    shutil.copyfile(path,out/(name+'-'+stream+'.txt'))
         if reason:need(reason.encode() in stderr,'expected specific refusal: '+reason)
         if code==0:
             need(stdout.strip()==b'CAPTURE_ONLY_HOLD_REFERENCE','positive sentinel')

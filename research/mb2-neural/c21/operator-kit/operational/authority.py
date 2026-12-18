@@ -62,6 +62,10 @@ def toolset_digest():
     here=Path(__file__).resolve().parent
     names=('authority.py','campaign.py','compare_group.py','windows_entry.py','prepare_windows.py','operational_source.hpp','guardian.cpp','fixture.cpp','CMakeLists.txt','build_plan.py','custody.hpp','watchdog.cpp','windows_private.py','windows_worker.py','windows_campaign.py','qualify_windows.py')
     return sha(canonical({n:sha((here/n).read_bytes()) for n in names}|{'historical_handle_source':sha((here.parent/'windows-native/handle_source.hpp').read_bytes())}))
+def native_source_digest():
+    here=Path(__file__).resolve().parent
+    names=('prepare_windows.py','operational_source.hpp','guardian.cpp','fixture.cpp','custody.hpp','watchdog.cpp','CMakeLists.txt')
+    return sha(canonical({n:sha((here/n).read_bytes()) for n in names}|{'historical_handle_source':sha((here.parent/'windows-native/handle_source.hpp').read_bytes())}))
 def packet(root,expected_sha,scope,openssl,openssl_sha,owner_key_sha,evaluator_key_sha,timeout):
     root=private_root(root);raw=read(root/'authority.json',1024*1024,True)
     need(valid(expected_sha) and sha(raw)==expected_sha,'out-of-band authority digest')

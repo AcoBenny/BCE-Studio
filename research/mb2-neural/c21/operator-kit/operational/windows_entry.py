@@ -25,7 +25,7 @@ def main():
         exe='bce-operational-'+args.mode+'.exe';guardian='bce-operational-guardian.exe'
         # Require new operational build receipt. Archived model-free receipts are never admitted.
         build=a.parse(a.bound(root,auth,'build-receipt.json'))
-        a.need(build.get('status')=='WINDOWS_OPERATIONAL_NATIVE_MODEL_FREE_REVIEWED_HOLD_REFERENCE' and build.get('source_revision')==a.REV and build.get('operational_toolset_sha256')==auth.get('operational_toolset_sha256'),'new operational native qualification required')
+        a.need(build.get('status')=='WINDOWS_OPERATIONAL_NATIVE_MODEL_FREE_REVIEWED_HOLD_REFERENCE' and build.get('source_revision')==a.REV and build.get('operational_toolset_sha256')==auth.get('operational_toolset_sha256') and build.get('native_source_sha256')==a.native_source_digest(),'new operational native qualification required')
         binaries=build.get('binaries',{})
         for name in (exe,guardian):
             b=a.bound(root,auth,name,128*1024*1024);a.need(a.sha(b)==binaries.get(name),'native build binary identity')

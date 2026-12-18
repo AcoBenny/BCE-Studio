@@ -1,0 +1,36 @@
+{
+  "changed": {
+    "authority.py": "3337df63ab8423644c88dad263c149ce4e07fbeb7462b7308fa1f753e650ed6a",
+    "test_adapter_fix.py": "7b4df4942a46c922ad9c15765e441893d8ae7cd435abc5df068de5b7280c2a08",
+    "windows_campaign.py": "7975a7007e0167be78cad8f2401206954b3668f85e540e714b4b0781cd0ff00d",
+    "windows_entry.py": "1e904f8dfa01b11ae9da6d00d493e99f3b5f7d97facf2e6e9651d3af4e24d5de",
+    "windows_private.py": "fc44c7d75f6b138ba990e652aaff5d5a6c5bd36b53c97e236384f08641a9a5c5",
+    "windows_worker.py": "7474a9563d63b6a3f33b54026cc841183d3cd16de86e8917207a61c2d54bc1e9"
+  },
+  "ci_evidence_commit": "5949615d24e2663953a25bd09c48548f3a098203",
+  "ci_result": "FAIL_SYNTHETIC_GUARDIAN_CHILD_REFUSAL_AFTER_NATIVE_LINK",
+  "ci_run": 50341765350,
+  "controls_log_sha256": "77eb8b77a2cc6978b2218e03c9ae4549503da4233c0475fa671121c68c3562f1",
+  "controls_pass": 2,
+  "controls_total_new_this_batch": 9,
+  "conversion": 0,
+  "diagnostic_source_changes": {
+    "fixture.cpp": "fe67acb5d630a8fab944d0c2c6065b76d3d61546709da021ed53053247256d77",
+    "guardian.cpp": "5357ae8bdca517b2dbb40c1bfdf8957cfcc92ca2dd5e36008eacf50f9e1bb0fc",
+    "qualify_windows.py": "6f6bd17cd368819d57dba8e53bd6f20ba724ffd9898acf985ccd9d83aea150b6"
+  },
+  "diagnostics_native_execution": false,
+  "independent_admission": false,
+  "model_access": 0,
+  "native_build_of_amended_python_toolset": false,
+  "native_build_trigger_commit": "709e4c649c7244d9f0c0fadf1a510984b146ff95",
+  "native_source_files_readback_exact_before_diagnostic_changes": 8,
+  "native_source_sha256_after_diagnostic_changes": "ed7ba1070f9a1191327b7358aaac2a58ca6769a27b1e1f43b6a206210b98a7b8",
+  "native_source_sha256_built": "e4c42ff27429ed7b7c8cb7dd2f59a337f7d3c03afd19c3bd859a44377d1b75a7",
+  "r2": "HOLD",
+  "root_cause_confirmed": false,
+  "source_toolset_after": "622876efd7a9bb28e39a190a832d42a3e5b026156273369a2f15785d159c7e65",
+  "source_toolset_before": "d4aeb5a43e2753e27a0b16c850b6225c6de5d806604064749612b8226ec53b69",
+  "status": "ADAPTER_SOURCE_CORRECTED_HOLD_REFERENCE",
+  "toolset_sha256_before_diagnostic_changes": "a4060c95c7dc11b9caf76b7f4e5457217d5f7d33fb2586bb25fa8c60a4498a06"
+}

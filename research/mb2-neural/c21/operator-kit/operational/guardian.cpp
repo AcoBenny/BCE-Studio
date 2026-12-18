@@ -73,7 +73,11 @@ int wmain(int argc,wchar_t**argv){
     if(w==WAIT_OBJECT_0){DWORD a=0,b=0;PeekNamedPipe(p1.read.h,nullptr,0,nullptr,&a,nullptr);PeekNamedPipe(p2.read.h,nullptr,0,nullptr,&b,nullptr);if(!a&&!b)break;}
    }
   }catch(...){TerminateJobObject(job.h,2);WaitForSingleObject(proc.h,5000);throw;}
-  DWORD rc=0;require(GetExitCodeProcess(proc.h,&rc)&&rc==0&&o>0,"child refusal");
+  DWORD rc=0;require(GetExitCodeProcess(proc.h,&rc),"child exit query");
+#ifdef BCE_SYNTHETIC_GUARDIAN
+  if(rc!=0||o==0){std::cerr<<"SYNTHETIC_CHILD_EXIT="<<rc<<" stdout_bytes="<<o<<" stderr_bytes="<<e<<"\n";}
+#endif
+  require(rc==0&&o>0,"child refusal");
   require(GetTickCount64()-started<ms&&file_hash(binary->h,128ull*1024*1024)==exe_sha&&file_hash(source->h,input_size)==input_sha&&file_hash(req->h,8192)==req_sha&&file_hash(manifest->h,32768)==dll_sha,"post-custody");
   require(FlushFileBuffers(out->h)&&FlushFileBuffers(err->h)&&GetTickCount64()-started<ms,"output flush/deadline");
   JOBOBJECT_BASIC_ACCOUNTING_INFORMATION accounting{};JOBOBJECT_EXTENDED_LIMIT_INFORMATION usage{};

@@ -40,13 +40,21 @@ class Private:
         try:fd=msvcrt.open_osfhandle(h,os.O_WRONLY|os.O_BINARY)
         except BaseException:self.f(self.k,'CloseHandle',W.BOOL,[W.HANDLE])(h);raise
         with os.fdopen(fd,'wb') as stream:stream.write(b);stream.flush();os.fsync(stream.fileno())
-def require_watchdog():
+class BasicJob(C.Structure):
+    _fields_=[('PerProcessUserTimeLimit',C.c_longlong),('PerJobUserTimeLimit',C.c_longlong),('LimitFlags',W.DWORD),('MinimumWorkingSetSize',C.c_size_t),('MaximumWorkingSetSize',C.c_size_t),('ActiveProcessLimit',W.DWORD),('Affinity',C.c_size_t),('PriorityClass',W.DWORD),('SchedulingClass',W.DWORD)]
+class ExtendedJob(C.Structure):
+    _fields_=[('BasicLimitInformation',BasicJob),('IoInfo',C.c_ulonglong*6),('ProcessMemoryLimit',C.c_size_t),('JobMemoryLimit',C.c_size_t),('PeakProcessMemoryUsed',C.c_size_t),('PeakJobMemoryUsed',C.c_size_t)]
+def require_watchdog(mode='campaign'):
     k,adv,f=api()
     name=os.environ.get('BCE_WATCHDOG_JOB','');a.need(name.startswith('Local\\BCE-Watchdog-'),'watchdog admission')
     job=f(k,'OpenJobObjectW',W.HANDLE,[W.DWORD,W.BOOL,W.LPCWSTR])(4,False,name);a.need(job,'watchdog job query')
     try:
         yes=W.BOOL();proc=f(k,'GetCurrentProcess',W.HANDLE,[])()
         a.need(f(k,'IsProcessInJob',W.BOOL,[W.HANDLE,W.HANDLE,C.POINTER(W.BOOL)])(proc,job,C.byref(yes)) and yes.value,'watchdog membership')
+        info=ExtendedJob()
+        a.need(f(k,'QueryInformationJobObject',W.BOOL,[W.HANDLE,C.c_int,C.c_void_p,W.DWORD,C.POINTER(W.DWORD)])(job,9,C.byref(info),C.sizeof(info),None),'watchdog limit query')
+        active,mem={'campaign':(8,2*1024**3),'stage':(3,1024**3)}[mode]
+        a.need(info.BasicLimitInformation.ActiveProcessLimit==active and info.ProcessMemoryLimit==512*1024**2 and info.JobMemoryLimit==mem and info.BasicLimitInformation.LimitFlags&0x2308==0x2308,'watchdog scope/limits')
     finally:f(k,'CloseHandle',W.BOOL,[W.HANDLE])(job)
 def verify_loaded_modules(review,exact=False):
     """Match actual loaded PE modules against signed, reviewed absolute paths and bytes."""
