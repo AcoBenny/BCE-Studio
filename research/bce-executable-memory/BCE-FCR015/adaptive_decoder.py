@@ -120,9 +120,9 @@ class AdaptiveDecoder(ld.Decoder):
                 i=j
             del raw
         return ld.finite(out)
-    def step(self,token):
+    def step(self,token,*,stage_sink=None):
         ld.require(self.position<self.capacity,'planned KV horizon exhausted')
-        return super().step(token)
+        return super().step(token,stage_sink=stage_sink)
     def __exit__(self,*args):
         try:return super().__exit__(*args)
         finally:self.cache.clear()

@@ -78,7 +78,10 @@ def dequant(raw,typ):
     else:q=q.view(np.int8)
     return finite((q*scale).astype(np.float32).reshape(-1))
 
-def rms(x,w,eps):return finite(x/np.sqrt(np.mean(x*x)+eps)*w)
+def rms(x,w,eps,*,unweighted_sink=None):
+    raw=x/np.sqrt(np.mean(x*x)+eps)
+    if unweighted_sink is not None:unweighted_sink(raw.copy())
+    return finite(raw*w)
 def rope(x,pos,base):
     angle=pos*base**(-np.arange(0,x.shape[-1],2,dtype=np.float64)/x.shape[-1])
     c=np.cos(angle);s=np.sin(angle);y=np.empty_like(x)
@@ -92,6 +95,7 @@ class Tokenizer:
         tok,score,kind=(get(k) for k in ('tokens','scores','token_type'))
         require(all(isinstance(x,list) for x in (tok,score,kind)) and len(tok)==len(score)==len(kind),'tokenizer arrays')
         require(len(set(tok))==len(tok) and all(math.isfinite(x) for x in score),'invalid vocabulary')
+        self.tokens=tuple(tok);self.kinds=tuple(kind)
         self.size=len(tok);self.bos=get('bos_token_id');self.eos=get('eos_token_id');self.unk=get('unknown_token_id')
         ids=(self.bos,self.eos,self.unk)
         require(all(type(i) is int and 0<=i<self.size for i in ids) and len(set(ids))==3,'special IDs')
@@ -107,14 +111,22 @@ class Tokenizer:
         self.normal={t:(i,score[i]) for i,t in enumerate(tok) if kind[i]==1}
         self.add_bos=get('add_bos_token')
         require(type(self.add_bos) is bool and get('add_eos_token') is False,'explicit BOS/EOS policy required')
-    def encode(self,text):
+    def raw_piece(self,token):
+        """Unstripped piece bytes, special=False; not product emission permission."""
+        require(type(token) is int and 0<=token<self.size,'invalid token ID')
+        if token in self.byte_tokens:return bytes([self.byte_tokens[token]])
+        if self.kinds[token] in (2,3):return b''
+        require(self.kinds[token]==1,'unsupported token kind')
+        return self.tokens[token].replace('▁',' ').encode('utf-8')
+    def encode(self,text,*,add_special=None):
+        require(add_special is None or type(add_special) is bool,'special-token mode')
         require(type(text) is str and 0<len(text)<=256 and text==text.strip() and '  ' not in text and all(32<=ord(c)<=126 and c not in '<>' for c in text),'unsupported prompt; printable ASCII, single internal spaces only')
         pieces=list('▁'+text.replace(' ','▁'))
         while True:
             candidates=[(self.normal[a+b][1],-i) for i,(a,b) in enumerate(zip(pieces,pieces[1:])) if a+b in self.normal]
             if not candidates:break
             i=-max(candidates)[1];pieces[i:i+2]=[''.join(pieces[i:i+2])]
-        ids=[self.bos] if self.add_bos else []
+        ids=[self.bos] if (self.add_bos if add_special is None else add_special and self.add_bos) else []
         for p in pieces:
             if p in self.normal:ids.append(self.normal[p][0])
             else:
@@ -183,30 +195,54 @@ class Decoder:
         for i in range(0,n,TILE):
             j=min(n,i+TILE);out[i:j]=self.rows(name,i,j-i)@x
         return finite(out)
-    def norm(self,x,name):return rms(x,self.rows(name,0,1)[0],self.eps)
-    def step(self,token):
+    def norm(self,x,name,*,unweighted_sink=None):
+        return rms(x,self.rows(name,0,1)[0],self.eps,unweighted_sink=unweighted_sink)
+    def step(self,token,*,stage_sink=None):
+        """Optional evaluator-only observer of actual operands/results; copies, no graph change."""
         require(not self.poisoned,'failed decoder cannot resume')
         require(type(token) is int and 0<=token<self.tokenizer.size,'invalid token ID')
         require(self.position<self.context,'context exhausted')
+        require(stage_sink is None or callable(stage_sink),'invalid stage observer')
         pos=self.position
+        def record(layer,name,value):
+            if stage_sink is not None:stage_sink(pos,layer,name,value.copy())
+        def norm_trace(x,name,l,stage):
+            return self.norm(x,name,unweighted_sink=None if stage_sink is None else lambda raw:record(l,stage,raw))
         try:
             with np.errstate(over='raise',invalid='raise',divide='raise',under='ignore'):
                 x=self.rows('token_embd.weight',token,1)[0].copy()
                 for l in range(self.layers):
-                    p=f'blk.{l}.';z=self.norm(x,p+'attn_norm.weight')
-                    q=rope(self.mat(p+'attn_q.weight',z).reshape(self.h,self.hd),pos,self.base)
-                    self.k[l,pos]=rope(self.mat(p+'attn_k.weight',z).reshape(self.kv,self.hd),pos,self.base)
-                    self.v[l,pos]=self.mat(p+'attn_v.weight',z).reshape(self.kv,self.hd)
+                    p=f'blk.{l}.'
+                    z=norm_trace(x,p+'attn_norm.weight',l,'attn_rms');record(l,'attn_norm',z)
+                    qr=self.mat(p+'attn_q.weight',z);record(l,'q_raw',qr)
+                    q=rope(qr.reshape(self.h,self.hd),pos,self.base);record(l,'q_rope',q)
+                    kr=self.mat(p+'attn_k.weight',z);record(l,'k_raw',kr)
+                    self.k[l,pos]=rope(kr.reshape(self.kv,self.hd),pos,self.base);record(l,'k_rope',self.k[l,pos])
+                    vr=self.mat(p+'attn_v.weight',z);record(l,'v_raw',vr)
+                    self.v[l,pos]=vr.reshape(self.kv,self.hd)
                     a=np.empty_like(q)
                     for h in range(self.h):
-                        i=h//(self.h//self.kv);score=self.k[l,:pos+1,i]@q[h]/math.sqrt(self.hd)
-                        pr=np.exp(score-score.max());pr/=pr.sum();a[h]=pr@self.v[l,:pos+1,i]
-                    x=finite(x+self.mat(p+'attn_output.weight',a.reshape(-1)))
-                    z=self.norm(x,p+'ffn_norm.weight');g=self.mat(p+'ffn_gate.weight',z)
+                        i=h//(self.h//self.kv)
+                        raw_score=self.k[l,:pos+1,i]@q[h]
+                        score=raw_score/math.sqrt(self.hd)
+                        pr=np.exp(score-score.max());pr/=pr.sum()
+                        if stage_sink is not None:
+                            record(l,f'kq:{h}',raw_score);record(l,f'prob:{h}',pr)
+                            stage_sink(pos,l,'attention_domain',{'head':h,'kv_head':i,'logical_keys':list(range(pos+1)),'scale_denominator':math.sqrt(self.hd)})
+                        a[h]=pr@self.v[l,:pos+1,i]
+                    record(l,'kqv',a);record(l,'kqv_out',a.reshape(-1))
+                    attn=self.mat(p+'attn_output.weight',a.reshape(-1));record(l,'attn_out',attn)
+                    x=finite(x+attn);record(l,'ffn_inp',x)
+                    z=norm_trace(x,p+'ffn_norm.weight',l,'ffn_rms');record(l,'ffn_norm',z)
+                    g=self.mat(p+'ffn_gate.weight',z);record(l,'ffn_gate',g)
                     # Stable SiLU without exp overflow.
-                    silu=g*np.exp(-np.logaddexp(0,-g))
-                    x=finite(x+self.mat(p+'ffn_down.weight',silu*self.mat(p+'ffn_up.weight',z)))
-                logits=self.mat(self.output,self.norm(x,'output_norm.weight'))
+                    silu=g*np.exp(-np.logaddexp(0,-g));record(l,'ffn_silu',silu)
+                    up=self.mat(p+'ffn_up.weight',z);record(l,'ffn_up',up)
+                    product=silu*up;record(l,'ffn_swiglu',product)
+                    down=self.mat(p+'ffn_down.weight',product);record(l,'ffn_down',down)
+                    x=finite(x+down);record(l,'layer_residual',x)
+                norm=norm_trace(x,'output_norm.weight',-1,'final_rms');record(-1,'result_norm',norm)
+                logits=self.mat(self.output,norm);record(-1,'result_output',logits)
             self.position+=1;return logits
         except BaseException as e:
             self.poisoned=True

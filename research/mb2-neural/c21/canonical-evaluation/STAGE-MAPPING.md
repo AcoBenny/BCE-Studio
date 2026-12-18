@@ -1,0 +1,20 @@
+# C21 canonical mapping V1 — proposed, not independently accepted
+Scope: pinned Stories260K original GGUF, 48 F32 tensors, logical context 128, vocabulary 512, CPU. Native Capture V2 remains byte-identical. BCE uses C15 decoder / C16 greedy generator, with optional observers at actual execution boundaries; C17 forwards observer but runtime-specific adaptive and Studio/physical qualification remain due. The exporter operates only on a verified Brain with exact embedded source and plan. No model run is authorized by this document.
+
+| Mandatory group | BCE actual boundary | Native V2 exact evidence | Rule |
+|---|---|---|---|
+| Inventory | verified Brain index + source bytes + actual F32 lowering | tensor role, ne, source offset, bytes, payload, independent row dots | 48 roles; 1,171,200 bytes; exact identity; row dots strict |
+| Tokenizer | actual encode with/without special, raw pieces, metadata type and EOS | tokenizer IDs and all 512 attrs/pieces/EOG | exact; 256 byte IDs, no implied production Unicode support; explicit refusal outside ASCII |
+| RMS attention/FFN | actual unweighted RMS then weighted vector | norm RMS ordinals 1/2, attn_norm/ffn_norm MUL | ordered phases, epsilon exact F32, elementwise strict |
+| Q/K/V + RoPE | q_raw/k_raw/v_raw, head-major q_rope/k_rope | Qcur/Kcur/Vcur MATMUL, Qcur/Kcur ROPE | ne fastest-first vs row-major BCE; exact shape and node/op |
+| Attention | per-head KQ before scale, probabilities; actual group and logical key loop | raw 256 slots, K writes, pre-softmax mask, slot projection, GQA metadata, KQ precision hint | all raw native controls before logical comparison; BCE has no physical padding; 8 heads/4 KV, scale 1/sqrt(8), no bias |
+| Attention output | kqv, kqv_out, attn_out, ffn_inp | MATMUL, CONT, MATMUL, ADD | head-major / flatten, strict |
+| FFN | ffn_gate/up/silu/swiglu/down/residual | gate/up MATMUL, separate captured-gate upstream SiLU probe (NOT fused intermediate), GLU, ffn_out MATMUL, l_out or ffn_out ADD | strict; retain independent SiLU equivalence review |
+| Output | final_rms, result_norm, result_output, actual returned logits | final norm RMS, MUL, MATMUL, logits | exact returned-vs-stage bytes on each engine; strict across engines, top3 exact |
+| Teacher schedule | sequential trace enabled/disabled, fresh KV for each prefix | trace, trace-off, fresh native batch per prefix | complete frozen IDs, positions/KV counts; all prefix logits; cross-mode terminal parity |
+| Greedy | actual generator selected ID/stream hooks, step logits & final receipt | native selection/stream, full logits, generation receipt | exact prompt/selected/emitted IDs/bytes/stops/counters; cap, EOS, cancellation, context; exact lowest-ID ties |
+
+Strict means **every** finite F32 element absolute error < 2e-5, no averaging or near-tie waiver. Raw native trace retained; no relabeling missing or extra stages as passing. Native physical 256/256 is not BCE logical capacity extension. Source/logical mapping must independently review actual native op params, runtime KQ precision, mask lifetime, RoPE and KV host logs. Standalone SiLU is never relabeled a fused observation. Unsupported prompts are refusals, not equivalent native tokenizations. The comparator does not confer an independent verdict.
+
+## Evaluation contract
+Use the original protocol and V2 addendum unchanged. Freeze each case before execution and bind canonical-toolset digest, stage mapping SHA, BCE runtime/plan/Brain SHA, exact native binary/build/dependencies, external authority, held-out commitment and case SHA. Actual rights receipt, owner approval, evaluator separation/signatures and private host/no-network custody must be independently verified; launcher only checks declared fields and digest identity. No evaluator is appointed, no hidden cases generated, no real model access in this batch. C21B1 remains HOLD_REFERENCE. Native raw receipts are paired by digest and frozen schedule; external evaluator must attest exact launch freeze and binary/source host logs. No hidden raw artifacts enter GitHub.

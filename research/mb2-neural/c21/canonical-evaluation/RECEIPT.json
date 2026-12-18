@@ -1,0 +1,60 @@
+{
+  "artifact_sha256": {
+    "research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py": "c920f71b227248d4dac5b87a1e07afac2bc1a7703d3e802cb6191ab4861e2a8d",
+    "research/bce-executable-memory/BCE-FCR015/llama_decoder.py": "78e5038b1634187e327679db8bb6c088699ee867e4ba9137dfd3b295da013457",
+    "research/bce-executable-memory/BCE-FCR015/neural_generation.py": "8d4c7b445453aa9a61f444f8c243bc09e34767f79f9b68fc2b39610dc934b97e",
+    "research/mb2-neural/c21/canonical-evaluation/EVALUATOR-READINESS.md": "7f6ed6c232f49d80bd98603570be0942b918a76b0364377ae448c9320d4f5c27",
+    "research/mb2-neural/c21/canonical-evaluation/STAGE-MAPPING.md": "39f34fee3afda9d8764e7a1602d9eb6bd9d7c58fbe481c5a7791c08cf3c91820",
+    "research/mb2-neural/c21/canonical-evaluation/canonical_compare.py": "a843e6df809b5687c8217cc4a46750d2ecfda9054e2042f939045d1552036e35",
+    "research/mb2-neural/c21/canonical-evaluation/capture_bce.py": "7ce41d57f38e6afcb2df80fe691e025b40f85730f24330816cfa5ebb5f37b00b",
+    "research/mb2-neural/c21/canonical-evaluation/controls.txt": "bacb5b6d71642cb14e27d814b2cf83f31ce8cc0e5d6d988a073b8dd14fef3a81",
+    "research/mb2-neural/c21/canonical-evaluation/test_canonical.py": "6f21dfc57bbcb8794f73ddf2e5d7e37955771af3d6845897b81f5bc0b5c0abbe"
+  },
+  "canonical_toolset_sha256": "32d946d0c5932e562c3d2b339bd561a8b5f2dace4a6c2f21f68b4ec6c42c26de",
+  "ci": 0,
+  "date": "2026-12-18",
+  "external_cost_usd": 0,
+  "gates": {
+    "21A3": "PASS_LOCAL_STRUCTURAL",
+    "21B1": "HOLD_REFERENCE",
+    "21B2": "LOCAL_CONTROLS_HOLD_REFERENCE",
+    "21B3": "CANONICAL_IMPLEMENTED_HOLD_REFERENCE",
+    "21B4": "CANONICAL_IMPLEMENTED_HOLD_REFERENCE",
+    "G01": "GO_DEVELOPMENT",
+    "G02": "PASS",
+    "R2": "HOLD"
+  },
+  "historical_reused": {
+    "cpp_assertions": 314,
+    "native_build": "PASS_MODEL_FREE",
+    "pinned_blobs": 5246,
+    "python_methods_reference": 19
+  },
+  "independence_certified": false,
+  "inference": 0,
+  "limitations": [
+    "No real traces or independent mapping acceptance",
+    "No actual owner/evaluator signature, hidden commitment, actual local rights or conversion permission",
+    "Observer edits change runtime digest; historic tests not replayed; no C17 resource performance requalification",
+    "Native receipt freeze binding and true runtime host settings require evaluator attestation",
+    "Synthetic cases are not independent numeric evidence"
+  ],
+  "minimum_closed": 14,
+  "minimum_total": 33,
+  "model_conversions": 0,
+  "model_downloads": 0,
+  "new_tests_pass": 12,
+  "parent": "660cc9cc0d5fa500b02d8e97f8657dac2be3523a",
+  "real_model_accesses": 0,
+  "reference_binary_sha256": "f3c6f808a84563599568bbe77ae9df10f5b20ac3a200f346bbdfe3f7e7f2a758",
+  "reference_build_receipt_sha256": "4be890b12efd7ab4a93e0bbd22e1cc88cb1dfdba03d5dc36f761437c903e8bd0",
+  "roadmap_closed": 14,
+  "roadmap_total": 60,
+  "runtime_digest_local": "90a6dad720694c2124367053cada60dcfafda678c11d828d0d7985a821246d38",
+  "schema": "BCE21_CANONICAL_READINESS_1",
+  "source_downloads": 0,
+  "stable_promoted": false,
+  "stage_mapping_sha256": "39f34fee3afda9d8764e7a1602d9eb6bd9d7c58fbe481c5a7791c08cf3c91820",
+  "trace_synthetic_numeric_groups": 216,
+  "trace_tamper_subcases": 10
+}

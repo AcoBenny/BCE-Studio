@@ -9,7 +9,7 @@ from llama_decoder import Decoder, DecoderError, require
 MAX_NEW=512
 MAX_TRACE_VALUES=65536
 
-def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=None, trace=False, _decoder_factory=None):
+def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=None, trace=False, _decoder_factory=None, _on_selection=None):
     """One verified read-only session; token-boundary cancellation, no persistent KV."""
     require(type(max_new_tokens) is int and 1<=max_new_tokens<=MAX_NEW,'max_new_tokens must be 1..512')
     require(type(trace) is bool,'trace must be boolean')
@@ -36,6 +36,7 @@ def generate(path, expected, text, max_new_tokens=32, *, cancel=None, on_token=N
             if len(ids)+len(selected)>=d.context:reason='CONTEXT_LIMIT';break
             # np.argmax chooses the lowest ID on exact ties. No masking/sampling.
             token=int(np.argmax(logits));selected.append(token)
+            if _on_selection is not None:_on_selection(len(selected)-1,token)
             if trace:logit_trace.append(logits.tolist())
             if token in byte_tokens:
                 # Decode at most one UTF-8 scalar, never emit a partial or invalid byte.

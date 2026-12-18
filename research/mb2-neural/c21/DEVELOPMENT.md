@@ -24,3 +24,7 @@ AEGIS Unified, AI-Psychiatry, DRP, ARA, ARD, HARD RED TEAM, Product First, Anti-
 
 ## Superseding execution receipt
 The six eligible cards were completed in the source/synthetic scope in [COMPLETION.md](COMPLETION.md). This earlier table remains a historical snapshot; 21A3 HOLD_MODEL and all independent/native/model gates are retained.
+
+
+## C21B1–B4 canonical evaluation follow-up
+[Canonical stage mapping](canonical-evaluation/STAGE-MAPPING.md), [acceptance matrix and evaluator packet](canonical-evaluation/EVALUATOR-READINESS.md), [receipt](canonical-evaluation/RECEIPT.json). 12 focused synthetic methods PASS; actual Stories260K capture NOT_RUN; canonical implementation and proposed mapping do not change HOLD_REFERENCE or close cards. G01 GO; G02 PASS; A3 PASS_LOCAL_STRUCTURAL; audit R2 HOLD. Historical qualifications remain immutable. No CI, downloads, model access, inference or Stable. Next independent evaluator / rights / freeze readiness only.
