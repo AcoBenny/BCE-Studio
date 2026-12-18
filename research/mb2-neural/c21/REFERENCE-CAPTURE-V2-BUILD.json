@@ -1,0 +1,74 @@
+{
+  "parent": "e3e620c85536cf594571d1d980aeb2d4650c1dc1",
+  "build_trigger_commit": "ea9e783f2aeb14269506173a49237ab65823cdaf",
+  "custody_commit": "f8fa28f5817cba57ad0472b7bbbbe279b66afeba",
+  "run_id": 50268807098,
+  "job_id": 155045579210,
+  "attempt": 1,
+  "workflow_conclusion": "success",
+  "native_build_status": "PASS_MODEL_FREE",
+  "independent_reference_status": "HOLD_REFERENCE",
+  "run_window_seconds": 122,
+  "driver_elapsed_seconds": 106.607,
+  "source": {
+    "revision": "77d428cd108ce44220489bd8539ee296d18db498",
+    "tracked_blobs_verified": 5246,
+    "tree": "77fafbee7b31b49223201f9213ffdfabcda47faf"
+  },
+  "archive": {
+    "git_blob": "659ecf4cfcc36ae9de6ee018dfb2427d5d855a3b",
+    "sha256": "fa273a83d6eccd44185b11dbabda3577699b0136f731a1f63be517a6f46fc8cb",
+    "bytes": 2855701,
+    "crc_pass": true,
+    "manifest_entries_verified": 3,
+    "remote_bytes_readback": true
+  },
+  "binary": {
+    "sha256": "f3c6f808a84563599568bbe77ae9df10f5b20ac3a200f346bbdfe3f7e7f2a758",
+    "bytes": 7457656,
+    "elf_x86_64": true,
+    "locally_executed": false
+  },
+  "model_free_probe": "BCE21B1_MODEL_FREE_CONTRACT_PROBE_PASS / SiLU fused-product / F32 GQA BF16-hint / NOT_CERTIFIED",
+  "log_readback": [
+    {
+      "file": "configure.txt",
+      "actual": "78b3c487ee0a44cb2341cc387d5b2cca3eb18e4b9ce5c775bb4626c1818ccdb6",
+      "expected": "78b3c487ee0a44cb2341cc387d5b2cca3eb18e4b9ce5c775bb4626c1818ccdb6",
+      "match": true
+    },
+    {
+      "file": "capture-build-receipt.json",
+      "actual": "4be890b12efd7ab4a93e0bbd22e1cc88cb1dfdba03d5dc36f761437c903e8bd0",
+      "expected": "4be890b12efd7ab4a93e0bbd22e1cc88cb1dfdba03d5dc36f761437c903e8bd0",
+      "match": true
+    },
+    {
+      "file": "build.txt",
+      "actual": "5b731db3061af59c5434bdb4eb9efc2051f509669f10a47663fcb3525d04f9f2",
+      "expected": "5b731db3061af59c5434bdb4eb9efc2051f509669f10a47663fcb3525d04f9f2",
+      "match": true
+    }
+  ],
+  "source_hashes_match": true,
+  "original_protocol_sha256": "b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14",
+  "addendum_sha256": "8de9e15c5dce6eba12206d64c2ffcf12595e20ecdcc8d89c2009eea4e13b7bd4",
+  "static_libraries": 4,
+  "dynamic_system_dependencies": 5,
+  "source_acquisitions": 1,
+  "job_count": 1,
+  "actions_artifacts": 0,
+  "actions_cache": 0,
+  "model_downloads": 0,
+  "model_inference": 0,
+  "external_compute_cost_expected_usd": 0,
+  "actual_billing_dashboard_access": false,
+  "independent_stage_mapping_accepted": false,
+  "real_model_capture_run": false,
+  "engine_modified": false,
+  "stable_promoted": false,
+  "roadmap_closed": 14,
+  "roadmap_total": 60,
+  "minimum_closed": 14,
+  "minimum_total": 33
+}
