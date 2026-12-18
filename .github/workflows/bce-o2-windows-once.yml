@@ -1,0 +1,84 @@
+name: BCE O2 Windows native model-free qualification (one shot)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-o2-windows-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bce-o2-windows-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1419fdc1b777d7ba12b33f61e2265bcb7cc57c1e' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      REV: '77d428cd108ce44220489bd8539ee296d18db498'
+      TREE: '77fafbee7b31b49223201f9213ffdfabcda47faf'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: true
+          sparse-checkout: |
+            research/mb2-neural/c21
+      - name: Acquire pinned upstream once
+        shell: pwsh
+        timeout-minutes: 4
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64' -or (git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'host/head' }
+          $src = Join-Path $env:RUNNER_TEMP 'o2-upstream'
+          if (Test-Path $src) { throw 'source exists' }
+          git init -q $src
+          if ($LASTEXITCODE) { throw 'init' }
+          git -C $src -c fetch.fsckObjects=true fetch --depth=1 --no-tags https://github.com/ggml-org/llama.cpp.git $env:REV
+          if ($LASTEXITCODE) { throw 'fetch' }
+          git -C $src -c core.autocrlf=false checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { throw 'checkout' }
+          if ((git -C $src rev-parse HEAD) -ne $env:REV -or (git -C $src rev-parse 'HEAD^{tree}') -ne $env:TREE) { throw 'pin' }
+      - name: Build once and qualify public synthetic fixtures
+        timeout-minutes: 23
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSROOT=%%i
+          if not defined VSROOT exit /b 2
+          call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b 2
+          python research\mb2-neural\c21\operator-kit\windows-native\build_windows.py --source "%RUNNER_TEMP%\o2-upstream" --out "%RUNNER_TEMP%\o2-windows" > "%RUNNER_TEMP%\o2-windows-driver.txt" 2>&1
+          set BUILD_RC=%errorlevel%
+          type "%RUNNER_TEMP%\o2-windows-driver.txt"
+          exit /b %BUILD_RC%
+      - name: Preserve public model-free evidence
+        if: always() && !cancelled()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dst = 'research/mb2-neural/c21/evidence-o2-windows'
+          $src = Join-Path $env:RUNNER_TEMP 'o2-windows'
+          New-Item -ItemType Directory -Force $dst | Out-Null
+          if (Test-Path "$env:RUNNER_TEMP/o2-windows-driver.txt") { Copy-Item "$env:RUNNER_TEMP/o2-windows-driver.txt" "$dst/driver-result.txt" }
+          foreach ($n in @('configure.txt','build.txt','windows-candidates.zip','bce-prefreeze-tokenizer-refusal.txt','bce-reference-21b1-refusal.txt','custody-probes.txt','driver-result.txt')) {
+            if (Test-Path (Join-Path $src $n)) { Copy-Item (Join-Path $src $n) $dst }
+          }
+          if (Test-Path "$src/package/receipt.json") { Copy-Item "$src/package/receipt.json" $dst }
+          $r = @{ status='HOLD_REFERENCE'; run=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT; commit=$env:GITHUB_SHA; model_access=0; r2='HOLD'; archive_present=(Test-Path "$dst/windows-candidates.zip") }
+          if ($r.archive_present) { $r.archive_sha256=(Get-FileHash "$dst/windows-candidates.zip" -Algorithm SHA256).Hash.ToLowerInvariant() }
+          $r | ConvertTo-Json | Set-Content "$dst/ci-receipt.json" -Encoding utf8
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- $dst
+          if ($LASTEXITCODE) { throw 'stage' }
+          git commit -m 'BCE O2 Windows model-free custody [skip ci]'
+          if ($LASTEXITCODE) { throw 'commit' }
+          git push origin HEAD:refs/heads/development/bce-llm-converter
+          if ($LASTEXITCODE) { throw 'push' }

@@ -12,3 +12,6 @@ qualification.yml.in is inert outside .github/workflows. Before activation revie
 
 ## Actual local evidence
 4/4 Python preparation controls (patch anchor failure, platform guards and PE malformed/wrong-machine cases); YAML single-job/timeout/approval guard checked. No Windows compiler/runner present: C++ compile/link/probes and Win32 ACL/Job/DLL qualification NOT_RUN. Historical Linux 30 controls/build readback reused, not replayed. AEGIS guided scope, DRP/ARD source and cost gaps, ARA shared build, focused adversarial refusal checks, Product First/Anti-Loop. No self-certification. Do not equate this preparation with operational O2. After native model-free result, integrate real read-only Win32 handle-backed model loading, independently reviewed full freeze and O2/O3 authority before any actual evaluation.
+
+## Authorized handle-stream extension
+Both native candidates now compile a common read-only DuplicateHandle/CRT FILE* adapter, validate file identity, size and SHA-256, and test metadata parsing from the inherited synthetic empty GGUF; wrong fixture refused. The upstream file-pointer model-load helper is compiled, not admitted via CLI; real model/authority/independence still HOLD. Original source unchanged. Six preparation controls PASS; one explicit free standard Windows run approved, no retry. See master CHECKPOINT.

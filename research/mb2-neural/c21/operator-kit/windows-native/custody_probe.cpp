@@ -34,7 +34,7 @@ static void acl_check(HANDLE h){
  if(ok){auto* ace=static_cast<ACCESS_ALLOWED_ACE*>(a);ok=EqualSid(&ace->SidStart,expected)&&!(ace->Header.AceFlags&INHERITED_ACE);}}
  LocalFree(expected);LocalFree(sd);ck(ok,"non-private ACL");
 }
-static DWORD launch(const std::wstring& exe,HANDLE input,bool hang){
+static DWORD launch(const std::wstring& exe,HANDLE input,bool hang,bool probe=false){
  H job(CreateJobObjectW(nullptr,nullptr));ck(valid(job.h),"job");
  JOBOBJECT_EXTENDED_LIMIT_INFORMATION lim{};
  lim.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE|JOB_OBJECT_LIMIT_ACTIVE_PROCESS|JOB_OBJECT_LIMIT_PROCESS_MEMORY|JOB_OBJECT_LIMIT_JOB_MEMORY|JOB_OBJECT_LIMIT_PROCESS_TIME;
@@ -50,7 +50,7 @@ static DWORD launch(const std::wstring& exe,HANDLE input,bool hang){
  ck(InitializeProcThreadAttributeList(si.lpAttributeList,1,0,&size),"attribute init");
  struct Guard{LPPROC_THREAD_ATTRIBUTE_LIST p;~Guard(){DeleteProcThreadAttributeList(p);}} guard{si.lpAttributeList};
  ck(UpdateProcThreadAttribute(si.lpAttributeList,0,PROC_THREAD_ATTRIBUTE_HANDLE_LIST,&inherited.h,sizeof(HANDLE),nullptr,nullptr),"explicit inheritance");
- std::wstring cmd=L"\""+exe+L"\" --fixture-child "+std::to_wstring(reinterpret_cast<uintptr_t>(inherited.h))+(hang?L" hang":L" read");
+ std::wstring cmd=L"\""+exe+L"\""+(probe?L" --handle-probe ":L" --fixture-child ")+std::to_wstring(reinterpret_cast<uintptr_t>(inherited.h))+(probe?L"":(hang?L" hang":L" read"));
  PROCESS_INFORMATION pi{};
  ck(CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,TRUE,CREATE_SUSPENDED|EXTENDED_STARTUPINFO_PRESENT|CREATE_NO_WINDOW,nullptr,nullptr,&si.StartupInfo,&pi),"suspended create");
  H p(pi.hProcess),t(pi.hThread);
@@ -72,7 +72,7 @@ int wmain(int argc,wchar_t**argv){
   if(excess){VirtualFree(excess,0,MEM_RELEASE);throw std::runtime_error("memory limit ineffective");}
   return 0;
  }
- ck(argc==2,"fixture directory required");
+ ck(argc==4,"fixture directory and two exact candidate paths required");
  MEMORYSTATUSEX available{};available.dwLength=sizeof(available);ck(GlobalMemoryStatusEx(&available)&&available.ullAvailPhys>=2*mem,"memory headroom");
  ULARGE_INTEGER disk{};ck(GetDiskFreeSpaceExW(argv[1],&disk,nullptr,nullptr)&&disk.QuadPart>=4*1024*1024,"disk headroom");
  std::wstring root=argv[1],path=root+L"\\fixture.bin";
@@ -86,6 +86,13 @@ int wmain(int argc,wchar_t**argv){
  H bad(CreateFileW(path.c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,OPEN_EXISTING,0,nullptr));ck(!valid(bad.h)&&GetLastError()==ERROR_SHARING_VIOLATION,"write lock failure");ck(!DeleteFileW(path.c_str())&&GetLastError()==ERROR_SHARING_VIOLATION,"delete lock failure");
  wchar_t exe[32768];DWORD n=GetModuleFileNameW(nullptr,exe,32768);ck(n>0&&n<32768,"exe path");
  ck(launch(exe,input.h,false)==0,"handle child");ck(launch(exe,input.h,true)==77,"timeout child");
- std::cout<<"WIN32_FIXTURE_ACL_HANDLE_JOB_TIMEOUT_PASS / HOLD_REFERENCE\n";return 0;
+ std::wstring ggpath=root+L"\\fixture.gguf";
+ PSECURITY_DESCRIPTOR gsd=nullptr;ck(ConvertStringSecurityDescriptorToSecurityDescriptorW(s.c_str(),SDDL_REVISION_1,&gsd,nullptr),"GGUF ACL");
+ SECURITY_ATTRIBUTES gsa{sizeof(gsa),gsd,FALSE};
+ unsigned char gguf[32]={'G','G','U','F',3};
+ {H f(CreateFileW(ggpath.c_str(),GENERIC_WRITE,0,&gsa,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr));LocalFree(gsd);ck(valid(f.h),"exclusive GGUF fixture");DWORD written;ck(WriteFile(f.h,gguf,32,&written,nullptr)&&written==32,"GGUF fixture write");}
+ H gg(CreateFileW(ggpath.c_str(),GENERIC_READ|READ_CONTROL,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));ck(valid(gg.h),"GGUF lock");check_file(gg.h);acl_check(gg.h);
+ for(int i=2;i<4;i++){ck(launch(argv[i],input.h,false,true)==2,"bad fixture not rejected");ck(launch(argv[i],gg.h,false,true)==0,"GGUF handle stream failed");}
+ std::cout<<"WIN32_FIXTURE_ACL_HANDLE_JOB_TIMEOUT_AND_BOTH_GGUF_STREAMS_PASS / HOLD_REFERENCE\n";return 0;
  }catch(const std::exception&e){std::cerr<<"HOLD_REFERENCE: "<<e.what()<<"\n";return 2;}
 }

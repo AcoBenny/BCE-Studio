@@ -54,8 +54,10 @@ jobs:
           if not defined VSROOT exit /b 2
           call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat"
           if errorlevel 1 exit /b 2
-          python research\mb2-neural\c21\operator-kit\windows-native\build_windows.py --source "%RUNNER_TEMP%\o2-upstream" --out "%RUNNER_TEMP%\o2-windows"
-          if errorlevel 1 exit /b 2
+          python research\mb2-neural\c21\operator-kit\windows-native\build_windows.py --source "%RUNNER_TEMP%\o2-upstream" --out "%RUNNER_TEMP%\o2-windows" > "%RUNNER_TEMP%\o2-windows-driver.txt" 2>&1
+          set BUILD_RC=%errorlevel%
+          type "%RUNNER_TEMP%\o2-windows-driver.txt"
+          exit /b %BUILD_RC%
       - name: Preserve public model-free evidence
         if: always() && !cancelled()
         shell: pwsh
@@ -64,7 +66,8 @@ jobs:
           $dst = 'research/mb2-neural/c21/evidence-o2-windows'
           $src = Join-Path $env:RUNNER_TEMP 'o2-windows'
           New-Item -ItemType Directory -Force $dst | Out-Null
-          foreach ($n in @('configure.txt','build.txt','windows-candidates.zip','bce-prefreeze-tokenizer-refusal.txt','bce-reference-21b1-refusal.txt')) {
+          if (Test-Path "$env:RUNNER_TEMP/o2-windows-driver.txt") { Copy-Item "$env:RUNNER_TEMP/o2-windows-driver.txt" "$dst/driver-result.txt" }
+          foreach ($n in @('configure.txt','build.txt','windows-candidates.zip','bce-prefreeze-tokenizer-refusal.txt','bce-reference-21b1-refusal.txt','custody-probes.txt','driver-result.txt')) {
             if (Test-Path (Join-Path $src $n)) { Copy-Item (Join-Path $src $n) $dst }
           }
           if (Test-Path "$src/package/receipt.json") { Copy-Item "$src/package/receipt.json" $dst }

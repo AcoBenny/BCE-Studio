@@ -1,6 +1,6 @@
 import tempfile,unittest,struct
 from pathlib import Path
-from build_windows import portable_capture,pe_x64,CAPTURE_SHA,sha
+from build_windows import portable_capture,pe_x64,CAPTURE_SHA,sha,inject_probe
 class Controls(unittest.TestCase):
  def test_capture(self):
     p=Path(__file__).parent.parent.parent/'reference-capture/reference_capture.cpp'
@@ -8,6 +8,13 @@ class Controls(unittest.TestCase):
     s=p.read_text()
     self.assertEqual(portable_capture(s).count('#ifdef __linux__'),4)
     self.assertIn('Windows real capture not admitted',portable_capture(s))
+ def test_probe_injection(self):
+    out=inject_probe('int main(int argc,char**argv){try{return 2;}catch(...){return 2;}}')
+    self.assertIn('--handle-probe',out)
+    self.assertIn('bce_unadmitted_handle_loader',out)
+    self.assertNotIn('--model',out)
+ def test_ambiguous_main(self):
+    with self.assertRaises(RuntimeError):inject_probe('no main')
  def test_changed_anchor(self):
     with self.assertRaises(RuntimeError): portable_capture('wrong')
  def test_pe(self):

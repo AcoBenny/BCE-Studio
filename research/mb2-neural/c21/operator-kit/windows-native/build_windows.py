@@ -28,7 +28,14 @@ def portable_capture(s):
     for a,b in pairs:
         check(s.count(a)==1,'capture patch anchor mismatch')
         s=s.replace(a,b)
-    return s
+    return inject_probe(s)
+def inject_probe(s):
+    anchor='int main(int argc,char**argv)'
+    check(s.count(anchor)==1,'main anchor')
+    s='#include "handle_source.hpp"\n'+s
+    s=s.replace(anchor,'llama_model* bce_unadmitted_handle_loader(win_o2::Source& s,bool vocab){return win_o2::load_model(s,vocab);}\n'+anchor)
+    i=s.index('try{',s.index(anchor))+4
+    return s[:i]+'if(argc==3&&std::string(argv[1])=="--handle-probe"){win_o2::fixture_probe(argv[2]);std::cout<<"WIN32_GGUF_HANDLE_PROBE_PASS / HOLD_REFERENCE\\n";return 0;}'+s[i:]
 def verify_source(p):
     def g(*a):return run(['git','-C',p,*a])
     check(g('rev-parse','HEAD').decode().strip()==REV,'revision')
@@ -78,7 +85,8 @@ def main(source,out):
     original=C21/'reference-capture/reference_capture.cpp'
     check(sha(original)==CAPTURE_SHA,'corrected capture source changed')
     generated=out/'capture_windows.cpp';generated.write_text(portable_capture(original.read_text()),encoding='utf-8')
-    args=['cmake','-S',HERE,'-B',build,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',f'-DLLAMA_SOURCE={source}',f'-DCAPTURE_SOURCE={generated}','-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded']+[f'-D{k}:BOOL={v}' for k,v in sorted(FLAGS.items())]
+    tokenizer=out/'tokenizer_windows.cpp';tokenizer.write_text(inject_probe((C21/'operator-kit/tokenizer_probe.cpp').read_text()).replace('../reference-capture/tokenizer_profile.hpp','tokenizer_profile.hpp'),encoding='utf-8')
+    args=['cmake','-S',HERE,'-B',build,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',f'-DLLAMA_SOURCE={source}',f'-DCAPTURE_SOURCE={generated}',f'-DTOKENIZER_SOURCE={tokenizer}','-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded']+[f'-D{k}:BOOL={v}' for k,v in sorted(FLAGS.items())]
     run(args,180,log=out/'configure.txt')
     cache=build/'CMakeCache.txt';flags=verify_cache(cache.read_text())
     run(['cmake','--build',build,'--target',*TARGETS,'--parallel','2'],1050,log=out/'build.txt')
@@ -93,8 +101,8 @@ def main(source,out):
         b=build/'bin'/(target+'.exe')
         h=sha(b);deps=imports(b)
         if target==TARGETS[2]:
-            result=run([b,fixture],30).decode().strip()
-            check(result=='WIN32_FIXTURE_ACL_HANDLE_JOB_TIMEOUT_PASS / HOLD_REFERENCE','custody sentinel')
+            result=run([b,fixture,build/'bin'/(TARGETS[0]+'.exe'),build/'bin'/(TARGETS[1]+'.exe')],60,log=out/'custody-probes.txt').decode().strip()
+            check(result.splitlines()[-1]=='WIN32_FIXTURE_ACL_HANDLE_JOB_TIMEOUT_AND_BOTH_GGUF_STREAMS_PASS / HOLD_REFERENCE','custody sentinel')
         else:
             result=run([b,'--describe'],30).decode().strip()
             exp=('BCE21B1_PREFREEZE_TOKENIZER_ONLY_V1 / MODEL_FREE / NOT_CERTIFIED' if target==TARGETS[0] else 'BCE21B1_CAPTURE_CANDIDATE_V2 / NOT_CERTIFIED / no model executed')
@@ -108,7 +116,7 @@ def main(source,out):
         shutil.copy2(b,pack/b.name)
     libs={str(p.relative_to(build)):sha(p) for p in build.rglob('*.lib')}
     check(sum(Path(p).name.lower() in ('llama.lib','libllama.lib') for p in libs)==1,'one llama library')
-    summary={'status':'WINDOWS_MODEL_FREE_CANDIDATE_PASS_HOLD_REFERENCE','revision':REV,'tree':TREE,'tracked_blobs':5246,'targets':details,'static_libraries':libs,'flags':flags,'original_capture':sha(original),'generated_capture':sha(generated),'tool_sha256':{t:sha(Path(shutil.which(t))) for t in ('git','cmake','ninja','cl','dumpbin','powershell')},'cache_sha256':sha(cache),'compile_commands_sha256':sha(build/'compile_commands.json'),'historical_controls_reused':30,'real_model_access':False,'independent_admission':False,'r2':'HOLD'}
+    summary={'status':'WINDOWS_MODEL_FREE_CANDIDATE_PASS_HOLD_REFERENCE','revision':REV,'tree':TREE,'tracked_blobs':5246,'targets':details,'static_libraries':libs,'flags':flags,'original_capture':sha(original),'generated_capture':sha(generated),'generated_tokenizer':sha(tokenizer),'handle_source_sha256':sha(HERE/'handle_source.hpp'),'tool_sha256':{t:sha(Path(shutil.which(t))) for t in ('git','cmake','ninja','cl','dumpbin','powershell')},'cache_sha256':sha(cache),'compile_commands_sha256':sha(build/'compile_commands.json'),'historical_controls_reused':30,'real_model_access':False,'independent_admission':False,'r2':'HOLD'}
     (pack/'receipt.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
     shutil.copy2(source/'LICENSE',pack/'UPSTREAM-LICENSE')
     names=sorted(p.name for p in pack.iterdir());(pack/'SHA256SUMS').write_text(''.join(f'{sha(pack/n)}  {n}\n' for n in names));names.append('SHA256SUMS')
