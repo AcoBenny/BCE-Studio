@@ -10,7 +10,8 @@ ACTIONS={
     'DESTINATION':('choose_target','Alege destinația'),'READY':('convert','Convertește'),
     'CONVERTING':(None,'Conversie în curs'),'PUBLISHED':('open_brain','Deschide Brain'),
     'BRAIN_SELECTED':('open_brain','Verifică și deschide'),'LOADING':(None,'Verificare Brain'),
-    'LOADED':(None,'Brain verificat · utilizare experimentală'),
+    'LOADED':('run','Generează'), 'RUNNING':(None,'Generare în curs'),
+    'PAUSED':('resume','Reia conversia'), 'STOPPING':(None,'Aștept confirmarea opririi'),
     'FAILED':('inspect','Verifică din nou')
 }
 
@@ -46,9 +47,9 @@ class Ticket:
 
 class ViewState:
     def __init__(self):
-        self.epoch=0;self.profile='default';self.source='';self.target='';self.result={};self.brain_sha='';self.phase='EMPTY';self.message='Transformă un model local într-un fișier BCE separat. Originalul rămâne intact.';self.pending=None
+        self.epoch=0;self.profile='default';self.source='';self.target='';self.result={};self.brain_sha='';self.phase='EMPTY';self.message='Transformă un model local într-un fișier BCE separat. Originalul rămâne intact.';self.pending=None;self.loaded_profile='';self.progress=None;self.preview='';self.token_index=0
     def invalidate(self):
-        self.epoch+=1;self.pending=None;self.result={};self.brain_sha=''
+        self.epoch+=1;self.pending=None;self.result={};self.brain_sha='';self.loaded_profile='';self.progress=None;self.preview='';self.token_index=0
     def select(self,path):
         self.invalidate();self.source=str(path);self.target='';self.phase='SELECTED';self.message='Verifică modelul fără să îl modifici.'
         if not Path(path).is_file() or Path(path).is_symlink() or Path(path).suffix.lower()!='.gguf':
@@ -59,13 +60,28 @@ class ViewState:
         if not sha(digest) or not Path(path).is_file() or Path(path).is_symlink() or Path(path).suffix.lower()!='.bcebrain':
             self.phase='BLOCKED';self.message='Brain sau referință de încredere indisponibilă. Nu este încărcat.'
     def begin(self,op):
-        allowed={'inspect':('SELECTED','FAILED'),'confirm-rights':('RIGHTS',),'revoke-rights':('READY','DESTINATION','BLOCKED'),'convert':('READY',),'load':('BRAIN_SELECTED','PUBLISHED')}
-        if self.pending or self.phase not in allowed.get(op,()):return None
-        self.epoch+=1;self.pending=Ticket(self.epoch,op,self.source,self.target,self.profile)
-        self.phase={'inspect':'INSPECTING','confirm-rights':'CONFIRMING','revoke-rights':'REVOKING','convert':'CONVERTING','load':'LOADING'}[op]
-        self.message={'inspect':'Verific modelul și resursele disponibile.','confirm-rights':'Verific autorizația locală.','revoke-rights':'Revoc autorizația locală.','convert':'Serviciul reverifică identitatea și resursele înainte de scriere.','load':'Verific integritatea și compatibilitatea Brain.'}[op]
+        allowed={'inspect':('SELECTED','FAILED'),'confirm-rights':('RIGHTS',),'revoke-rights':('READY','DESTINATION','BLOCKED'),'convert':('READY','PAUSED'),'load':('BRAIN_SELECTED','PUBLISHED'),'run':('LOADED',)}
+        if self.pending or self.phase not in allowed.get(op,()) or (op=='run' and not sha(self.loaded_profile)):return None
+        self.epoch+=1;self.pending=Ticket(self.epoch,op,self.source,self.target,self.profile);self.progress=None
+        if op=='run':self.preview='';self.token_index=0
+        self.phase={'inspect':'INSPECTING','confirm-rights':'CONFIRMING','revoke-rights':'REVOKING','convert':'CONVERTING','load':'LOADING','run':'RUNNING'}[op]
+        self.message={'inspect':'Verific modelul și resursele disponibile.','confirm-rights':'Verific autorizația locală.','revoke-rights':'Revoc autorizația locală.','convert':'Serviciul reverifică identitatea și resursele înainte de scriere.','load':'Verific integritatea și compatibilitatea Brain.','run':'Generez local; rezultatul este provizoriu.'}[op]
         return self.pending
     def current(self,t):return t is not None and t==self.pending and t.epoch==self.epoch and (t.source,t.target,t.profile)==(self.source,self.target,self.profile)
+    def stop(self):
+        if self.pending is None or self.pending.operation not in ('convert','run') or self.phase=='STOPPING':return False
+        self.phase='STOPPING';self.message='Oprire solicitată. Aștept confirmarea serviciului.';return True
+    def advance(self,t,kind,value):
+        if not self.current(t) or self.phase=='STOPPING' or not isinstance(value,dict):return False
+        if kind=='PROGRESS' and t.operation=='convert':
+            n,total=value.get('done'),value.get('total')
+            if type(n) is not int or type(total) is not int or not 0<=n<=total or (self.progress and (n<self.progress[0] or total!=self.progress[1])):return False
+            self.progress=(n,total);return True
+        if kind=='TOKEN' and t.operation=='run':
+            piece=value.get('piece');index=value.get('index')
+            if type(index) is not int or index!=self.token_index+1 or type(piece) is not str or len(self.preview)+len(piece)>65536:return False
+            self.token_index=index;self.preview+=piece;return True
+        return False
     def accept(self,t,value):
         if not self.current(t):return False
         self.pending=None
@@ -80,13 +96,26 @@ class ViewState:
             self.evaluate()
         elif t.operation=='convert':
             v=value.get('validation') or {}
+            if (value.get('receipt') or {}).get('status')=='PAUSED':
+                self.phase='PAUSED';self.message='Pauză confirmată de serviciu. Păstrează originalul; reluarea reverifică jurnalul și drepturile.';return True
             if value.get('status')=='CONTAINER_PASS' and sha(value.get('sha256')) and v.get('status')=='DECODER_SCHEMA_PASS' and v.get('source_sha256')==self.result.get('sha256') and v.get('plan_id')==self.result.get('plan_id'):
                 self.brain_sha=value['sha256'];self.phase='PUBLISHED';self.message='Brain publicat și validat ca schemă; modelul real și utilizarea rămân necalificate.'
             else:self.phase='FAILED';self.message='Conversia nu a fost confirmată. Originalul rămâne intact. '+str(value.get('detail','Consultă Detalii.'))
         elif t.operation=='load':
-            if value.get('status')=='LOADED_EXPERIMENTAL' and value.get('sha256')==self.brain_sha:
-                self.phase='LOADED';self.message='Brain verificat; execuția reală rămâne experimentală. Fluxul Run integrat așteaptă 21B8.'
+            rc=value.get('receipt') or {}
+            if value.get('status')=='LOADED_EXPERIMENTAL' and value.get('sha256')==self.brain_sha and (not rc or (rc.get('profile_local')==self.profile and rc.get('brain_sha256')==self.brain_sha and sha(rc.get('profile_digest')))):
+                self.phase='LOADED';self.loaded_profile=(value.get('receipt') or {}).get('profile_digest','');self.message='Brain verificat; generarea CPU este experimentală, nu certificată.'
             else:self.phase='BRAIN_SELECTED';self.message='Brain refuzat. '+str(value.get('detail','Verifică referința.'))
+        elif t.operation=='run':
+            rc=value.get('receipt') or {};data=value.get('result') or {}
+            self.phase='LOADED';self.preview=''
+            if rc.get('brain_sha256')!=self.brain_sha or rc.get('profile_digest')!=self.loaded_profile or rc.get('profile_local')!=self.profile:
+                self.phase='BRAIN_SELECTED';self.loaded_profile='';self.message='Rezultat refuzat: identitate sau profil diferit. Reverifică Brain.';return True
+            if value.get('route')=='NEURAL_C17' and value.get('status') in ('EXPERIMENTAL_GENERATION','CANCELLED','GENERATION_REFUSED'):
+                self.preview=data.get('text','') if isinstance(data.get('text',''),str) else ''
+                self.message='Rezultat experimental. '+('Oprit; rezultat incomplet.' if value.get('status')!='EXPERIMENTAL_GENERATION' else 'Finalizat. '+str(data.get('stop_reason','')))
+            elif value.get('status')=='CANCELLED':self.message='Oprire confirmată înainte de generare.'
+            else:self.phase='BRAIN_SELECTED';self.loaded_profile='';self.message='Generare refuzată. Reverifică Brain și resursele.'
         return True
     def evaluate(self,free=None):
         r=self.result
@@ -112,4 +141,6 @@ class ViewState:
         if self.pending or self.phase not in ('READY','DESTINATION','BLOCKED') or not self.result:return False
         self.epoch+=1;self.target=str(target);self.evaluate(free);return True
     @property
-    def primary(self):return ACTIONS[self.phase]
+    def primary(self):
+        if self.phase=='LOADED' and not sha(self.loaded_profile):return (None,'Brain verificat; referință de profil necesară')
+        return ACTIONS[self.phase]

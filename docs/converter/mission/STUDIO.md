@@ -147,6 +147,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX4
 
+**18.12.2026 · INTERNAL_SOURCE_SYNTHETIC.** Shared worker, typed ticket progress/token ordering and explicit pause request/confirmation; same-session resume exercised through service. Restart checkpoint picker and native/physical UX evidence remain open. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
+
 **Leagă progresul, pauza, anularea și recuperarea**
 
 **Depinde de** [UX2](STUDIO.md#ux2) · [21B8](C21-B.md#21b8). [Riscuri A08](AUDIT-001.md).
@@ -174,6 +176,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX5
 
+**18.12.2026 · INTERNAL_SOURCE_SYNTHETIC.** Explicit profile-local library, trusted digest on each open, verified relocation, forget reference only, redacted report. No native/participant or independent claim. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
+
 **Bibliotecă, deschidere fără original și rapoarte sigure**
 
 **Depinde de** [UX4](STUDIO.md#ux4) · [UX3](STUDIO.md#ux3). [Riscuri A09](AUDIT-001.md).
@@ -200,6 +204,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 **Fișe care folosesc direct rezultatul** — [UX6](STUDIO.md#ux6) · [21C1](C21-C.md#21c1) · [Înapoi la tablou](README.md)
 
 ## UX6
+
+**18.12.2026 · WINDOWS NATIVE GUI PROBE PREPARED.** Physical participant, assistive technology and installed-package acceptance remain NOT_RUN. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
 
 **Validează folosirea de către o persoană fără experiență tehnică**
 

@@ -1,0 +1,32 @@
+name: BCE C21 internal product execution
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-c21-product-execution-once.yml']
+permissions:
+  contents: read
+jobs:
+  internal:
+    if: github.event.before == 'f546cc9bc78a50fbfb1c7c0b3506d2c5c5bf40b2' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      BCE_NATIVE_TK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Pinned runtime and synthetic product controls
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check --retries 0 --only-binary=:all: numpy==2.2.6
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python research/mb2-neural/c21/test_product_execution.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

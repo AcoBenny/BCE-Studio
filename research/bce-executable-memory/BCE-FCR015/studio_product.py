@@ -321,6 +321,43 @@ def validate(p,path,expected):
 def load(p,path,expected):
     r=validate(p,path,expected);require(r['status']=='DECODER_SCHEMA_PASS','decoder not supported: '+r.get('reason',''))
     return dict(r,status='LOADED_EXPERIMENTAL')
+def library(p):
+    p.config();path=p.path/'brain-library.json'
+    if not os.path.lexists(path):return []
+    data=bounded_json(path,262144)
+    require(type(data) is dict and set(data)=={'schema','entries'} and data['schema']=='BCE-BRAIN-LIBRARY-1' and type(data['entries']) is list and len(data['entries'])<=128,'library schema')
+    seen=set()
+    for e in data['entries']:
+        require(type(e) is dict and set(e)=={'sha256','path','bytes','plan_id','verified_utc'} and valid_sha(e['sha256']) and valid_sha(e['plan_id'])
+                and type(e['path']) is str and 0<len(e['path'])<=4096 and Path(e['path']).is_absolute()
+                and type(e['bytes']) is int and e['bytes']>0 and type(e['verified_utc']) is int and e['verified_utc']>0
+                and e['sha256'] not in seen,'library entry')
+        seen.add(e['sha256'])
+    return data['entries']
+
+def remember_brain(p,path,expected):
+    # Explicit local trust: the caller supplies an already trusted SHA; never derive trust from the file.
+    check_sha(expected);p.config();path=Path(os.path.abspath(path))
+    v=load(p,path,expected);require(v['status']=='LOADED_EXPERIMENTAL' and valid_sha(v['plan_id']),'library requires verified Brain')
+    size=path.stat().st_size
+    entry=dict(sha256=expected,path=str(path),bytes=size,plan_id=v['plan_id'],verified_utc=int(time.time()))
+    # Serialize read/modify/write on existing profile-local lock primitive.
+    with bc.lock(p.path):
+        entries=[e for e in library(p) if e['sha256']!=expected]
+        require(len(entries)<128,'library limit')
+        entries.append(entry);body=dict(schema='BCE-BRAIN-LIBRARY-1',entries=entries)
+        require(len(bc.canonical(body))<=262144,'library size')
+        atomic_config(p.path/'brain-library.json',body)
+    return dict(v,library_saved=True)
+
+def forget_brain(p,expected):
+    check_sha(expected);p.config()
+    with bc.lock(p.path):
+        before=library(p);entries=[e for e in before if e['sha256']!=expected]
+        require(len(entries)!=len(before),'library entry absent')
+        atomic_config(p.path/'brain-library.json',dict(schema='BCE-BRAIN-LIBRARY-1',entries=entries))
+    return {'status':'LIBRARY_ENTRY_REMOVED'}
+
 @receipt.tracked
 def recover(p,source,target,expected):
     # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
@@ -343,10 +380,13 @@ def prepare(p,source,target,cancel=None,progress=None,expected=None):
     require(v['source_sha256']==r['sha256'] and v.get('plan_id')==r['plan_id'],'source/plan binding')
     return dict(status='PREPARED',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
 @receipt.tracked
-def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None):
+def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None):
     import resource_plan as rp
     import model_inventory as mi
-    check_sha(expected);c=receipt.check_profile(p.config());budget=c['budget_mib']*MIB;admit(c,INTEGRITY_ALLOWANCE+budget)
+    check_sha(expected);c=receipt.check_profile(p.config())
+    if expected_profile is not None:
+        check_sha(expected_profile);require(key(c)==expected_profile,'INVALID_REQUEST: profile changed since load')
+    budget=c['budget_mib']*MIB;admit(c,INTEGRITY_ALLOWANCE+budget)
     require(route in ('C17','C19'),'explicit route required')
     require(type(limit) is int and 1<=limit<=512,'token limit')
     if cancel is not None and cancel():
@@ -390,9 +430,11 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None):
         finally:receipt.update(custody=session.stats())
 
 def save_report(p,target,value):
-    p.config();target=Path(target);safe_dir(target.parent)
+    c=p.config();target=Path(target);safe_dir(target.parent)
     require(not os.path.lexists(target),'report target exists')
     require(type(value) is dict,'report object')
+    if 'receipt' in value:
+        r=value['receipt'];require(type(r) is dict and r.get('profile_local')==p.name and r.get('profile_digest')==key(c),'INVALID_REQUEST: report belongs to another or changed profile')
     from operation_report import redact
     body=bc.canonical(dict(schema='BCE-C20-REPORT-1',result=redact(value)))
     require(len(body)<=MIB,'report cap')
@@ -407,6 +449,9 @@ def dispatch(op,p,**kw):
     if op=='create':return p.create(**kw)
     if op=='settings':return p.configure(**kw) if kw else p.config()
     if op in ('export','restore'):return getattr(p,op)(**kw)
+    if op=='library':return {'entries':library(p)}
+    if op=='remember-brain':return remember_brain(p,**kw)
+    if op=='forget-brain':return forget_brain(p,**kw)
     if op in ('registry','rollback','invalidate'):
         with p.registry() as r:
             return r.status() if op=='registry' else getattr(r,op)(**kw)

@@ -270,41 +270,43 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     actions=ttk.Frame(brain);actions.pack(fill='x')
     output=tk.Text(advanced,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
     output.pack(fill='both',expand=True,pady=(10,0))
-    beginner=None;buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None
+    beginner=None;buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None;pending_event=None
     def show(value):
         output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
     def poll():
-        nonlocal busy,pending_done,pending_op,last_product,pending_current,pending_observe
+        nonlocal busy,pending_done,pending_op,last_product,pending_current,pending_observe,pending_event
         try: ok,value=results.get_nowait()
         except queue.Empty: root.after(60,poll);return
         current=pending_current is None or pending_current()
         if ok=='PROGRESS':
             if not current:root.after(0,poll);return
             status.set('Converting • '+str(value['done'])+' / '+str(value['total'])+' bytes')
+            if pending_event:pending_event(ok,value)
             root.after(0,poll);return
         if ok=='TOKEN':
             if not current:root.after(0,poll);return
             output.configure(state='normal');output.insert('end',value['piece']);output.see('end');output.configure(state='disabled')
+            if pending_event:pending_event(ok,value)
             root.after(0,poll);return
         busy=False
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
         if not current:
-            last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None
+            last_product=None;show({'status':'STALE_OPERATION'});pending_done=None;pending_op=None;pending_current=None;pending_observe=None;pending_event=None
             if beginner is not None:beginner.render()
             return
         if pending_op in ('product-inspect','product-confirm-rights','product-revoke-rights','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
             last_product=value
             if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
         show(value)
-        callback=pending_done;observe=pending_observe;pending_done=None;pending_op=None;pending_current=None;pending_observe=None
+        callback=pending_done;observe=pending_observe;pending_done=None;pending_op=None;pending_current=None;pending_observe=None;pending_event=None
         if observe:observe(value)
         if ok and callback:callback(value)
         if beginner is not None:beginner.render()
-    def submit(op,done=None,current=None,observe=None,**kw):
-        nonlocal busy,pending_done,pending_op,pending_current,pending_observe
+    def submit(op,done=None,current=None,observe=None,event=None,**kw):
+        nonlocal busy,pending_done,pending_op,pending_current,pending_observe,pending_event
         if busy:return
-        busy=True;pending_done=done;pending_op=op;pending_current=current;pending_observe=observe;status.set('Working • '+op)
+        busy=True;pending_done=done;pending_op=op;pending_current=current;pending_observe=observe;pending_event=event;status.set('Working • '+op)
         if op in ('brain-generate','product-run'):
             output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
             kw['on_token']=lambda event:results.put(('TOKEN',event))
