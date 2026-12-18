@@ -28,3 +28,7 @@ C++ source and CPU-only CMake target avoid Linux headers in probe; Windows prefl
 ## 4. Evidence scope
 
 23 Python tests (synthetic authority/evidence/pins, schemas/IDs/pieces, invalid modes, private file permissions and platform refusal); 7 C++ adapter tests compiled with deliberately synthetic test-double headers, including 512 pieces and all byte values, wrong geometry, duplicate map, invalid request and mode refusal. Test doubles are not upstream binaries/ABI evidence, model output or signatures. Build on this environment blocked (no local pinned checkout found in inspected workspace; CMake absent); no acquisition, compilation/link against actual upstream, model access, neural execution, reconversion or hidden work. [Python controls](controls-python.txt), [synthetic adapter controls](controls-native-synthetic.txt), [model-free host preflight](preflight.json), [receipt](RECEIPT.json). No historical tests replayed.
+
+## Current readiness update (supersedes historical preparation status above)
+
+See [operator readiness](OPERATOR-READINESS.md), [catalog](readiness-catalog.json) and [corrected non-executable freeze draft](CORRECTED-FREEZE-DRAFT.json). The default One-Click now verifies the existing qualified model-free native archive for the selected platform; it does not build, extract, execute or provision private custody. Corrected Linux route is pinned; Windows real CLI remains refused. Historical text and receipts above are retained as development history.

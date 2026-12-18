@@ -1,0 +1,77 @@
+{
+  "parent": "391dce7ed96bfc92f0a24a6d0cf990fec554a22f",
+  "platforms": {
+    "linux": {
+      "archive": "evidence-o2-native-pair/o2-native-candidates.zip",
+      "binaries": [
+        "bce-prefreeze-tokenizer",
+        "bce-reference-21b1"
+      ],
+      "bytes": 5664666,
+      "members": {
+        "UPSTREAM-LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+        "bce-prefreeze-tokenizer": "3060f0fb3568630c9e7d2a4f054960e13e6078160f035d28272e9bd91d8e7f11",
+        "bce-reference-21b1": "d2f4deffa834ff88edf11330d06774bfba6766614a78b80277254e3bee2530bc",
+        "capture-build-receipt.json": "a6506e77a7728285db889801079a267f2e368cba396abc5516d65d3cbaad8637",
+        "tokenizer-build-receipt.json": "b2dc100e5ab0ae38f5018543f44c9e23b2ce01a1f5628ac1766746f7acd53645"
+      },
+      "receipts": {
+        "capture-build-receipt.json": "evidence-o2-native-pair/capture-build-receipt.json",
+        "tokenizer-build-receipt.json": "evidence-o2-native-pair/tokenizer-build-receipt.json"
+      },
+      "sha256": "13114509c03a31a9abe692d9d072d82a57d7c3c8e858dd35b2240450ea7c6f12"
+    },
+    "windows": {
+      "archive": "evidence-o2-windows-corrected/windows-candidates.zip",
+      "binaries": [
+        "bce-prefreeze-tokenizer.exe",
+        "bce-reference-21b1.exe",
+        "bce-win-custody-probe.exe"
+      ],
+      "bytes": 1917230,
+      "members": {
+        "UPSTREAM-LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+        "bce-prefreeze-tokenizer.exe": "b20029e20a635e5a91a13d04e902cf00f58ccd57b29acafe927bc327eb61a9f3",
+        "bce-reference-21b1.exe": "33bee1eda5806062ea6816ef8bc1dc04893699bc647ed0a43a28c2bb5fe3d086",
+        "bce-win-custody-probe.exe": "14794097ed7285e2ae6661f95c1d3ce37ddf5714cb9100ae4926b5d0291aba72",
+        "receipt.json": "f261afb084cf764b4e059b012ac0474c0a0d7bc28731546cd567989d3ac3312b"
+      },
+      "receipts": {
+        "receipt.json": "evidence-o2-windows-corrected/receipt.json"
+      },
+      "sha256": "ee0259fdde760858d4598b4546b4d53e6c141160d2e7bcc7e8df60288846785c"
+    }
+  },
+  "public_pins": {
+    "REFERENCE-CONTRACT-ADDENDUM.md": "8de9e15c5dce6eba12206d64c2ffcf12595e20ecdcc8d89c2009eea4e13b7bd4",
+    "canonical-evaluation/EVALUATOR-READINESS.md": "6569f2b5f406dca5151749efff1f75d28fe62986196905218f84159643bc9916",
+    "canonical-evaluation/STAGE-MAPPING.md": "39f34fee3afda9d8764e7a1602d9eb6bd9d7c58fbe481c5a7791c08cf3c91820",
+    "canonical-evaluation/canonical_compare.py": "a843e6df809b5687c8217cc4a46750d2ecfda9054e2042f939045d1552036e35",
+    "canonical-evaluation/capture_bce.py": "ce03e2d6b53f6391fb0b2d73d20f93ac2e87ee1126247bfa0c81931082ef9046",
+    "evaluator-freeze/OWNER-AND-EVALUATOR-INTAKE.md": "e9c877de99dd5fd06f4862bd6a3a98e4821a7705bb94264ca422b170a763cdbe",
+    "evaluator-freeze/PUBLIC-SUITE.json": "93c1ba724558c75e2423275115fc651ff540754ede26a6fc8a0d2f9dd9d49198",
+    "evidence-o2-native-pair/READBACK.json": "732017ad33bd584cb47383c81a3f13aca2df89870ecf845af7041cd0e86339ea",
+    "evidence-o2-native-pair/pair-receipt.json": "2b906c799fa393b81c297cce06c182611319f09c903b4908ae77145523dd7796",
+    "evidence-o2-windows-corrected/readback.json": "19c163988fc57bbfcc909e470a6f56ca12eb1e42a658d57b88a6159dff8c9e25",
+    "operator-kit/CORRECTED-FREEZE-DRAFT.json": "5eb817e6fbd148b1b308f141d77f51ce5e15f3002b32ba13aeac139df894b6ba",
+    "operator-kit/OPERATOR-READINESS.md": "744027a278aa93f57661e4f1c160f8e3ce701f74bed0e33d49e41ca457a86ee6",
+    "operator-kit/One-Click.cmd": "d8a345f9dc60642891b33f2fc7c5de7c0f7ec724098aeb2347901ab694938aed",
+    "operator-kit/One-Click.sh": "13d9bf3e08bd513f29ed3994612e255fa54a995eaa1971d7d25abb27c375fbce",
+    "operator-kit/README.md": "3a5b8d201367d261ccba4ebbb72a5d31298620a13bf685fd74e0b55d1a2d50e1",
+    "operator-kit/operator_kit.py": "222bb8b878ffe8462ba244a94c769c53a27c0d066dba6f35bb5f8916354d7517",
+    "operator-kit/readiness-controls.txt": "ec9aba8a612714d58f46a96a8417847b2a23c1a44ef25ace8caf0580246dcab1",
+    "operator-kit/readiness.py": "f3d2fc9936363dd3f5f1caa48d87f81fdf181aadfbd7ff93fec0dc2d59164173",
+    "operator-kit/test_readiness.py": "87eb9e72dde6f2f98c0206863674c3bd2ce88d0694052a1ce6a468c3e6c81371",
+    "operator-kit/tokenizer_probe.cpp": "68d3207ba229336ececb81517a313fa541ddbf731cf7a4fd5e9b863103f7a548",
+    "operator-kit/windows-native/One-Click-Windows.cmd": "b3a1744041aea4678a849db9819e9ff937ea38c6d7bda22eea7a9953f95148af",
+    "operator-kit/windows-native/README.md": "5adbf7fb707b29cf80124d3b9cf1bb461b7754af40efc60993c7b998616a4794",
+    "protocol.md": "b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14",
+    "real-conversion/RECEIPT.json": "156a8aebf8ba30ad965939c6ccd163ee18bb1f6772f3a76d4461d29b51d211c0",
+    "reference-capture/evaluator_launch.py": "92845f864259d354271268c9730e24992a0d848a6481917a96686b4c611167a4",
+    "reference-capture/reference_capture.cpp": "808f169e6fa111437cd7e653c44e84154357295154d2d64ff7f3959a4ae911f0"
+  },
+  "r2": "HOLD",
+  "real_execution_authorized": false,
+  "schema": "BCE_O2_PUBLIC_CANDIDATE_CATALOG_V1",
+  "status": "HOLD_REFERENCE"
+}

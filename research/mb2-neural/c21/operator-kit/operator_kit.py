@@ -50,6 +50,7 @@ def validate_authority(a,case,evidence,kit_hash):
 def kit_digest():
     paths=['operator-kit/operator_kit.py','operator-kit/CMakeLists.txt','operator-kit/build_tokenizer.py',
            'operator-kit/tokenizer_probe.cpp','operator-kit/One-Click.sh','operator-kit/One-Click.cmd',
+           'operator-kit/readiness.py','operator-kit/readiness-catalog.json','operator-kit/CORRECTED-FREEZE-DRAFT.json',
            'reference-capture/tokenizer_profile.hpp','reference-capture/capture_core.hpp','reference-capture/evaluator_launch.py',
            'reference-build/build_reference.py','protocol.md','REFERENCE-CONTRACT-ADDENDUM.md',
            'canonical-evaluation/STAGE-MAPPING.md']
@@ -127,7 +128,7 @@ def preflight():
         'private_tokenizer_resource_admission_candidate':mem is not None and mem>=2*MEMORY and disk>=4*MAX_FILE,
         'tools_available':{x:bool(shutil.which(x)) for x in ('git','cmake','g++','ldd')},
         'build_recipe_supported':os_name=='Linux','execution_platform_candidate':os_name=='Linux' and platform.machine()=='x86_64',
-        'windows_native':'SOURCE_CANDIDATE_ONLY; PE build, DLL hashes, secure Windows custody and native qualification required',
+        'windows_native':'MODEL_FREE_NATIVE_CANDIDATE_PASS_HISTORICAL; real CLI and independent host remain HOLD',
         'real_execution':False,'independence_certified':False}
 def execute(root):
     require(platform.system()=='Linux' and platform.machine()=='x86_64','native Linux x86_64 only; Windows HOLD')

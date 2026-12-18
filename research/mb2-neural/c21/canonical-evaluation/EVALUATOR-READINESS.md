@@ -26,3 +26,6 @@
 
 ## Resource envelope / limitations
 Capture writers bound each output to 96 MiB, 1 MiB per record and 100,000 records. Native launcher has existing 300 s CPU/time limits. BCE prefix reopens the verified Brain per fresh prefix (bounded 128, deliberate evaluation only; not normal runtime). Comparator loads bounded captures in memory, so 96 MiB file limit is not RSS cap; measure host free RAM and peak RSS and require evaluator-owned timeout, process/resource limits and exclusive offline custody. Observer copies are evaluator-only and can increase reads/time/memory; no current C17 performance qualification or general replay. No real model load, conversion, download, inference or CI in this batch. Reference model-free build and previous tests remain pinned historical evidence.
+
+## Corrected reference selection
+The active exporter now pins corrected Linux Capture V2 SHA d2f4deffa834ff88edf11330d06774bfba6766614a78b80277254e3bee2530bc and exact native build receipt SHA a6506e77a7728285db889801079a267f2e368cba396abc5516d65d3cbaad8637. See [current operator readiness](../operator-kit/OPERATOR-READINESS.md) for private host/campaign prerequisites and [new non-executable draft](../operator-kit/CORRECTED-FREEZE-DRAFT.json). Do not use the historical earlier V2 hash or treat the Windows model-free binary as operational. Prior toolset/receipt remain historical.

@@ -15,3 +15,7 @@ qualification.yml.in is inert outside .github/workflows. Before activation revie
 
 ## Authorized handle-stream extension
 Both native candidates now compile a common read-only DuplicateHandle/CRT FILE* adapter, validate file identity, size and SHA-256, and test metadata parsing from the inherited synthetic empty GGUF; wrong fixture refused. The upstream file-pointer model-load helper is compiled, not admitted via CLI; real model/authority/independence still HOLD. Original source unchanged. Six preparation controls PASS; one explicit free standard Windows run approved, no retry. See master CHECKPOINT.
+
+## Current status: native model-free PASS (historical run 50329124236)
+
+[Operator readiness](../OPERATOR-READINESS.md) supersedes the earlier uncompiled status. One-Click verifies archived PE/receipt/hash only; no native binary invocation. Real Windows CLI, actual independent host and recursive DLL custody remain HOLD; no rebuild authorized.

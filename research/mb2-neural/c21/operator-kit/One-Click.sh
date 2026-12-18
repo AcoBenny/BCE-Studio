@@ -1,3 +1,8 @@
 #!/bin/sh
-# Default is public, model-free readiness only. No implicit build or run.
-exec python3 "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/operator_kit.py" "$@"
+# Default only verifies archived public packet; explicit legacy O2 route remains gated.
+set -eu
+here="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if [ "$#" -eq 0 ]; then
+    exec python3 "$here/readiness.py" --platform linux
+fi
+exec python3 "$here/operator_kit.py" "$@"

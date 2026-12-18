@@ -1,6 +1,4 @@
 @echo off
-rem Windows Native preflight only. No downloads or Linux binary execution.
-py -3 "%~dp0operator_kit.py"
-if errorlevel 1 exit /b 2
-echo HOLD_REFERENCE - Windows native execution not qualified.
-exit /b 0
+rem Model-free archive verification only. No binary execution or downloads.
+py -3 "%~dp0readiness.py" --platform windows
+exit /b %errorlevel%

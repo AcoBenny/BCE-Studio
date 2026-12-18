@@ -20,17 +20,20 @@ from operation_report import runtime_digest
 from neural_generation import generate
 
 SCHEMA='BCE21_CANONICAL_V1'
-BINARY='f3c6f808a84563599568bbe77ae9df10f5b20ac3a200f346bbdfe3f7e7f2a758'
-RECEIPT='4be890b12efd7ab4a93e0bbd22e1cc88cb1dfdba03d5dc36f761437c903e8bd0'
+BINARY='d2f4deffa834ff88edf11330d06774bfba6766614a78b80277254e3bee2530bc'
+RECEIPT='a6506e77a7728285db889801079a267f2e368cba396abc5516d65d3cbaad8637'
 def require(ok,why):c.need(ok,why)
 def digest(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def mapping_digest():return digest(HERE/'STAGE-MAPPING.md')
 def toolset_digest():
     return hashlib.sha256(''.join(digest(HERE/n) for n in ('capture_bce.py','canonical_compare.py','STAGE-MAPPING.md')).encode()).hexdigest()
+def reference_identity(f):
+    # Corrected Linux pair only. Windows binaries deliberately refuse real entry.
+    require(f.get('binary_sha256')==BINARY and f.get('build_receipt_sha256')==RECEIPT,'corrected native V2 Linux build identity')
 def freeze(f,case):
     gate.request(case);gate.validate_freeze(f,case)
-    require(f['binary_sha256']==BINARY and f['build_receipt_sha256']==RECEIPT,'native V2 build identity')
+    reference_identity(f)
     require(f['stage_mapping_sha256']==mapping_digest() and f.get('canonical_toolset_sha256')==toolset_digest(),'canonical freeze identity')
     require(f['bce_runtime_sha256']==runtime_digest(),'BCE runtime digest')
 def packed(v):
