@@ -4,6 +4,15 @@
 using namespace operational;
 int main(int argc,char**argv){
  try{
+  if(argc==3&&std::string(argv[1])=="--synthetic-module-inventory"){
+   std::string path(argv[2]);Handle f(CreateFileA(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));require(valid(f.h),"fixture file");
+   require(SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32),"fixture DLL search");
+   win_o2::fixture_probe(std::to_string(reinterpret_cast<uintptr_t>(f.h)));
+   HMODULE mods[256];DWORD used=0;require(EnumProcessModules(GetCurrentProcess(),mods,sizeof(mods),&used)&&used<=sizeof(mods),"modules");
+   std::map<std::wstring,std::string> rows;auto prefix=system_dir()+L"\\";
+   for(size_t i=0;i<used/sizeof(HMODULE);++i){if(mods[i]==GetModuleHandleW(nullptr))continue;wchar_t p[32768];auto n=GetModuleFileNameW(mods[i],p,32768);require(n&&n<32768,"module path");auto name=lower(p);require(name.rfind(prefix,0)==0&&name.find(L'\\',prefix.size())==std::wstring::npos,"system module");Handle h(CreateFileW(name.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));require(valid(h.h),"module handle");rows.emplace(name.substr(prefix.size()),file_hash(h.h,128ull*1024*1024));}
+   for(auto&kv:rows)std::cout<<kv.second<<" "<<std::string(kv.first.begin(),kv.first.end())<<"\n";return 0;
+  }
   require(argc==5&&std::string(argv[1])=="--custodied-handle","fixture custody");
   BOOL job=FALSE;require(IsProcessInJob(GetCurrentProcess(),nullptr,&job)&&job,"fixture job");
   Handle tok(nullptr);require(OpenProcessToken(GetCurrentProcess(),TOKEN_QUERY,&tok.h)&&IsTokenRestricted(tok.h),"fixture restricted token");
