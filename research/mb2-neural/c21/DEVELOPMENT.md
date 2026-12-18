@@ -36,3 +36,7 @@ The six eligible cards were completed in the source/synthetic scope in [COMPLETI
 
 ## O1 first real conversion
 [Custody](real-conversion/CONVERSION-CUSTODY.md), [receipt](real-conversion/RECEIPT.json), [external handoff](real-conversion/EXTERNAL-EVALUATOR-HANDOFF.md). One Studio conversion PASS_LOCAL_REAL_CONTAINER_STRUCTURAL_ONLY, source unchanged, exact C14/plan/inventory validation, private custody only. No neural inference or CI/cost/download; O1 complete, O2/O3 and R2 HOLD. No closure of numbered gate.
+
+
+## External documentary reviewer intake
+[Grok owner-supplied review reconciliation](real-conversion/GROK-EXTERNAL-REVIEW-INTAKE.md): HOLD_REFERENCE; no signed authority or actual independent execution. Avoid redundant documentary reviews; next resolve tokenizer-only route and independently controlled operator prerequisites. No model or code changes, O1 complete, O2/O3/R2 remain HOLD.
