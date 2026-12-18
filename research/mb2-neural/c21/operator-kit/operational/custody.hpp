@@ -47,3 +47,18 @@ static void drain(Pipe&p,HANDLE dest,uint64_t&total,uint64_t cap){
  char buf[16384];DWORD n=0,w=0;require(ReadFile(p.read.h,buf,std::min<DWORD>(available,sizeof(buf)),&n,nullptr)&&n<=cap-total,"output cap");
  require(WriteFile(dest,buf,n,&w,nullptr)&&w==n,"output write");total+=n;
 }
+
+// A refusal must stop the entire assigned tree; do not report the original
+// timeout/output refusal as proven if native cleanup cannot be observed.
+static void terminate_confirmed(HANDLE job,HANDLE proc){
+ require(TerminateJobObject(job,2),"job termination unconfirmed");
+ require(WaitForSingleObject(proc,5000)==WAIT_OBJECT_0,"job termination unconfirmed");
+ JOBOBJECT_BASIC_ACCOUNTING_INFORMATION usage{};
+ auto start=GetTickCount64();
+ do{
+  require(QueryInformationJobObject(job,JobObjectBasicAccountingInformation,&usage,sizeof(usage),nullptr),"job termination unconfirmed");
+  if(usage.ActiveProcesses==0)return;
+  Sleep(10);
+ }while(GetTickCount64()-start<500);
+ throw std::runtime_error("job termination unconfirmed");
+}

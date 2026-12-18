@@ -39,7 +39,7 @@ int wmain(int argc,wchar_t**argv){
   require(SetEnvironmentVariableW(L"BCE_WATCHDOG_JOB",jobname.c_str()),"watchdog environment");
   require(CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,TRUE,CREATE_SUSPENDED|EXTENDED_STARTUPINFO_PRESENT|CREATE_NO_WINDOW,nullptr,root.c_str(),&si.StartupInfo,&pi),"watchdog create");
   Handle proc(pi.hProcess),thread(pi.hThread);
-  if(!AssignProcessToJobObject(job.h,proc.h)){TerminateProcess(proc.h,2);WaitForSingleObject(proc.h,5000);throw std::runtime_error("watchdog assign");}
+  if(!AssignProcessToJobObject(job.h,proc.h)){require(TerminateProcess(proc.h,2)&&WaitForSingleObject(proc.h,5000)==WAIT_OBJECT_0,"unassigned suspended termination unconfirmed");throw std::runtime_error("watchdog assign");}
   p1.close_writer();p2.close_writer();uint64_t o=0,e=0;
   try{
    require(ResumeThread(thread.h)!=DWORD(-1),"watchdog resume");
@@ -47,11 +47,16 @@ int wmain(int argc,wchar_t**argv){
     DWORD w=WaitForSingleObject(proc.h,5);require(w==WAIT_TIMEOUT||w==WAIT_OBJECT_0,"wait");
     if(w==WAIT_OBJECT_0){DWORD a=0,b=0;PeekNamedPipe(p1.read.h,nullptr,0,nullptr,&a,nullptr);PeekNamedPipe(p2.read.h,nullptr,0,nullptr,&b,nullptr);if(!a&&!b)break;}
    }
-  }catch(...){TerminateJobObject(job.h,2);WaitForSingleObject(proc.h,5000);throw;}
+  }catch(...){terminate_confirmed(job.h,proc.h);throw;}
   DWORD rc=0;require(GetExitCodeProcess(proc.h,&rc)&&rc==0,"child refusal");
   JOBOBJECT_BASIC_ACCOUNTING_INFORMATION usage{};require(QueryInformationJobObject(job.h,JobObjectBasicAccountingInformation,&usage,sizeof(usage),nullptr)&&usage.ActiveProcesses==0,"lingering child");
   require(file_hash(exe_lock->h,128ull*1024*1024)==sha&&(!brain||file_hash(brain->h,1192523)=="2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875"),"post custody");
   require(GetTickCount64()-started<ms&&FlushFileBuffers(out->h)&&FlushFileBuffers(err->h)&&GetTickCount64()-started<ms,"watchdog deadline/flush");
   std::cout<<"WATCHDOG_COMPLETE_HOLD_REFERENCE\n";return 0;
+  }catch(const std::exception&e){
+  // Only fixed public diagnostic; never copy paths or private exception text.
+  if(argc>=6&&std::wstring(argv[5])==L"fixture"&&std::string(e.what())=="hard deadline")std::cerr<<"HOLD_REFERENCE: watchdog hard deadline; job terminated\n";
+  else std::cerr<<"HOLD_REFERENCE: watchdog refused\n";
+  return 2;
  }catch(...){std::cerr<<"HOLD_REFERENCE: watchdog refused\n";return 2;}
 }

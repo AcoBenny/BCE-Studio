@@ -38,6 +38,15 @@ int wmain(int argc,wchar_t**argv){
 #endif
   auto binary=locked(exe,false,owner),source=locked(root/input_name,false,owner),req=locked(root/L"request.bin",false,owner),manifest=locked(root/L"modules.txt",false,owner);
   require(file_hash(binary->h,128ull*1024*1024)==exe_sha&&file_hash(source->h,input_size)==input_sha&&win_o2::size(win_o2::info(source->h))==input_size&&file_hash(req->h,8192)==req_sha&&file_hash(manifest->h,32768)==dll_sha,"input digest");
+  // Synthetic-only proof of the parent's deny-write/delete share lock, without
+  // writing, deleting, replacing or relaxing any ACL.
+#ifdef BCE_SYNTHETIC_GUARDIAN
+  for(DWORD access: {DWORD(GENERIC_WRITE),DWORD(DELETE)}){
+   Handle forbidden(CreateFileW((root/input_name).c_str(),access,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
+   auto error=GetLastError();require(!valid(forbidden.h)&&error==ERROR_SHARING_VIOLATION,"fixture share-lock refusal");
+  }
+  std::cerr<<"SYNTHETIC_SHARE_LOCK_OK\n";
+#endif
   auto expected=dll_manifest(manifest->h);std::vector<std::unique_ptr<Handle>> dll_locks;
   for(auto&kv:expected){fs::path path=fs::path(system_dir())/kv.first;auto d=std::make_unique<Handle>(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));require(valid(d->h)&&final_path(d->h)==lower(path.wstring())&&file_hash(d->h,128ull*1024*1024)==kv.second,"system DLL pin");dll_locks.push_back(std::move(d));}
   for(auto&entry:fs::directory_iterator(root)){auto n=lower(entry.path().filename().wstring());require(n.find(L".dll")==std::wstring::npos&&n.find(L".local")==std::wstring::npos&&n.find(L".manifest")==std::wstring::npos,"sidecar refused");}
@@ -62,7 +71,7 @@ int wmain(int argc,wchar_t**argv){
   require(GetTickCount64()-started<ms,"deadline before spawn");PROCESS_INFORMATION pi{};
   require(CreateProcessAsUserW(restricted.h,exe.c_str(),cmd.data(),nullptr,nullptr,TRUE,CREATE_SUSPENDED|EXTENDED_STARTUPINFO_PRESENT|CREATE_NO_WINDOW|CREATE_UNICODE_ENVIRONMENT,env.data(),sys.c_str(),&si.StartupInfo,&pi),"restricted suspended process");
   Handle proc(pi.hProcess),thread(pi.hThread);
-  if(!AssignProcessToJobObject(job.h,proc.h)){TerminateProcess(proc.h,2);WaitForSingleObject(proc.h,5000);throw std::runtime_error("job assign");}
+  if(!AssignProcessToJobObject(job.h,proc.h)){require(TerminateProcess(proc.h,2)&&WaitForSingleObject(proc.h,5000)==WAIT_OBJECT_0,"unassigned suspended termination unconfirmed");throw std::runtime_error("job assign");}
   p1.close_writer();p2.close_writer();uint64_t o=0,e=0;auto maxout=mode=="capture"?96ull*1024*1024:1024ull*1024;
   try{
    require(ResumeThread(thread.h)!=DWORD(-1),"resume");
@@ -72,7 +81,7 @@ int wmain(int argc,wchar_t**argv){
     DWORD w=WaitForSingleObject(proc.h,5);require(w==WAIT_TIMEOUT||w==WAIT_OBJECT_0,"wait");
     if(w==WAIT_OBJECT_0){DWORD a=0,b=0;PeekNamedPipe(p1.read.h,nullptr,0,nullptr,&a,nullptr);PeekNamedPipe(p2.read.h,nullptr,0,nullptr,&b,nullptr);if(!a&&!b)break;}
    }
-  }catch(...){TerminateJobObject(job.h,2);WaitForSingleObject(proc.h,5000);throw;}
+  }catch(...){terminate_confirmed(job.h,proc.h);throw;}
   DWORD rc=0;require(GetExitCodeProcess(proc.h,&rc),"child exit query");
 #ifdef BCE_SYNTHETIC_GUARDIAN
   if(rc!=0||o==0){std::cerr<<"SYNTHETIC_CHILD_EXIT="<<rc<<" stdout_bytes="<<o<<" stderr_bytes="<<e<<"\n";}
@@ -81,7 +90,7 @@ int wmain(int argc,wchar_t**argv){
   require(GetTickCount64()-started<ms&&file_hash(binary->h,128ull*1024*1024)==exe_sha&&file_hash(source->h,input_size)==input_sha&&file_hash(req->h,8192)==req_sha&&file_hash(manifest->h,32768)==dll_sha,"post-custody");
   require(FlushFileBuffers(out->h)&&FlushFileBuffers(err->h)&&GetTickCount64()-started<ms,"output flush/deadline");
   JOBOBJECT_BASIC_ACCOUNTING_INFORMATION accounting{};JOBOBJECT_EXTENDED_LIMIT_INFORMATION usage{};
-  require(QueryInformationJobObject(job.h,JobObjectBasicAccountingInformation,&accounting,sizeof(accounting),nullptr)&&QueryInformationJobObject(job.h,JobObjectExtendedLimitInformation,&usage,sizeof(usage),nullptr),"job accounting");
+  require(QueryInformationJobObject(job.h,JobObjectBasicAccountingInformation,&accounting,sizeof(accounting),nullptr)&&QueryInformationJobObject(job.h,JobObjectExtendedLimitInformation,&usage,sizeof(usage),nullptr)&&accounting.ActiveProcesses==0&&accounting.TotalProcesses==1&&usage.PeakJobMemoryUsed<=memory&&usage.PeakProcessMemoryUsed<=memory,"job accounting");
   auto metrics=output(root/L"guardian-metrics.json",owner);
   std::string report="{\"elapsed_ms\":"+std::to_string(GetTickCount64()-started)+",\"user_cpu_100ns\":"+std::to_string(accounting.TotalUserTime.QuadPart)+",\"kernel_cpu_100ns\":"+std::to_string(accounting.TotalKernelTime.QuadPart)+",\"peak_process_bytes\":"+std::to_string(usage.PeakProcessMemoryUsed)+",\"peak_job_bytes\":"+std::to_string(usage.PeakJobMemoryUsed)+",\"stdout_bytes\":"+std::to_string(o)+",\"stderr_bytes\":"+std::to_string(e)+"}\n";
   DWORD written=0;require(WriteFile(metrics->h,report.data(),static_cast<DWORD>(report.size()),&written,nullptr)&&written==report.size()&&FlushFileBuffers(metrics->h)&&GetTickCount64()-started<ms,"metrics publication/deadline");

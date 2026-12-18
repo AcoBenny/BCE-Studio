@@ -34,18 +34,40 @@ inline std::map<std::wstring,std::string> dll_manifest(HANDLE h){
  require(out.emplace(std::wstring(name.begin(),name.end()),sha).second,"duplicate DLL");}
  require(!out.empty()&&out.size()<=128,"DLL inventory size");return out;
 }
-inline void verify_modules(const std::map<std::wstring,std::string>& expected,bool complete){
+// Same strict enumeration and hash rules for baseline discovery and verification.
+using ModuleRows=std::map<std::wstring,std::string>;
+inline bool module_name_valid(const std::wstring& name){
+ return name.size()>4&&name.substr(name.size()-4)==L".dll"&&name.find_first_not_of(L"abcdefghijklmnopqrstuvwxyz0123456789-_.")==std::wstring::npos;
+}
+inline ModuleRows inspect_modules(const ModuleRows* expected,bool complete,std::ostream* trace=nullptr){
  HMODULE mods[256];DWORD bytes=0;require(EnumProcessModules(GetCurrentProcess(),mods,sizeof(mods),&bytes)&&bytes<=sizeof(mods)&&bytes%sizeof(HMODULE)==0,"module enumeration");
- auto sys=system_dir();std::set<std::wstring> found;
+ auto sys=system_dir();ModuleRows found;
  for(size_t k=0;k<bytes/sizeof(HMODULE);++k){
   if(mods[k]==GetModuleHandleW(nullptr))continue;
   wchar_t p[32768];auto n=GetModuleFileNameW(mods[k],p,32768);require(n&&n<32768,"module path");
-  std::wstring path=lower(p),prefix=sys+L"\\";require(path.rfind(prefix,0)==0&&path.find(L'\\',prefix.size())==std::wstring::npos,"non-system module");
-  auto name=path.substr(prefix.size());auto it=expected.find(name);require(it!=expected.end()&&found.insert(name).second,"unknown/duplicate module");
+  std::wstring path=lower(p),prefix=sys+L"\\";
+  require(path.rfind(prefix,0)==0&&path.find(L'\\',prefix.size())==std::wstring::npos,"non-system module");
+  auto name=path.substr(prefix.size());require(module_name_valid(name),"module name");
+  // Trace only safe System32 basenames; never emit actual paths.
+  auto narrow=std::string(name.begin(),name.end());
+  if(trace)*trace<<"MODULE_OBSERVED "<<narrow<<"\n";
+  auto it=expected?expected->find(name):ModuleRows::const_iterator{};
+  if(expected&&it==expected->end()){if(trace)*trace<<"MODULE_UNEXPECTED "<<narrow<<"\n";throw std::runtime_error("unknown/duplicate module");}
+  require(found.find(name)==found.end(),"unknown/duplicate module");
   Handle f(CreateFileW(path.c_str(),GENERIC_READ,FILE_SHARE_READ,nullptr,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,nullptr));
-  require(valid(f.h)&&final_path(f.h)==path&&file_hash(f.h,128ull*1024*1024)==it->second,"module identity/hash");
+  if(!valid(f.h)){auto error=GetLastError();if(trace)*trace<<"MODULE_OPEN_ERROR "<<narrow<<" "<<error<<"\n";throw std::runtime_error("module identity/hash");}
+  require(final_path(f.h)==path,"module identity/hash");
+  auto actual=file_hash(f.h,128ull*1024*1024);
+  if(trace)*trace<<"MODULE_HASH "<<narrow<<" "<<actual<<"\n";
+  require(!expected||actual==it->second,"module identity/hash");
+  found.emplace(name,actual);
  }
- require(!found.empty()&&(!complete||found.size()==expected.size()),"incomplete module inventory");
+ if(expected&&complete&&trace)for(auto&kv:*expected)if(found.find(kv.first)==found.end())*trace<<"MODULE_MISSING "<<std::string(kv.first.begin(),kv.first.end())<<"\n";
+ require(!found.empty()&&(!expected||!complete||found.size()==expected->size()),"incomplete module inventory");
+ return found;
+}
+inline void verify_modules(const ModuleRows& expected,bool complete,std::ostream* trace=nullptr){
+ (void)inspect_modules(&expected,complete,trace);
 }
 inline void read_at(win_o2::Source&s,uint64_t offset,void*dest,size_t bytes){
  require(offset<=source_size&&bytes<=source_size-offset,"source read bounds");
