@@ -10,6 +10,8 @@
 
 **21B1 · BUILD_PREPARATION_LOCAL_CONTROLS_PASS / HOLD_REFERENCE.** [Proveniență, preflight și build driver](../../../research/mb2-neural/c21/REFERENCE-BUILD-ADMISSION.md), [mandat separat nesemnat](../../../research/mb2-neural/c21/REFERENCE-EVALUATOR-MANDATE.md). Sursa exactă și CMake lipsesc local; nicio achiziție consumată din unica autorizare strictă. 10/10 noi controale Python PASS, 76 istorice reutilizate, binar/execuție/certificare NOT_RUN. Nu repeta strategia în același mediu; continuă numai după schimbarea materială a precondițiilor. Progres neschimbat.
 
+**21B1 · 18.12.2026 · BUILD_PROBE_PASS / HOLD_REFERENCE.** [Native CPU-only build evidence](../../../research/mb2-neural/c21/REFERENCE-CI-BUILD.md): single free Ubuntu job 50244753007 PASS; 5246 tracked blobs, four static libraries, five system dependencies, model-free executable and archive digests verified. No complete evaluator capture binary or actual model context/parity; independent mandate, stage map, criteria, hidden commitment and scoped execution authority remain. No replay, no engine changes, no inference. 14/60, 14/33 unchanged.
+
 ## Ordinea recomandată
 
 | Val | Se lucrează împreună | Ce rămâne stabil după acest val |
