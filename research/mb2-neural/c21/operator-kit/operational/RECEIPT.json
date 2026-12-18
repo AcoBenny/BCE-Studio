@@ -1,0 +1,38 @@
+{
+  "ci_jobs": 0,
+  "conversion": 0,
+  "external_cost_usd": 0,
+  "files_sha256": {
+    "CMakeLists.txt": "a10c6df617a0740e7ce8861436297e5eeb9fea29654cdec7c0a04c194d1c697a",
+    "README.md": "60611e61a49deedab0671c7d1b5fd193cd43241283cde10f14f8816118bd728c",
+    "authority.py": "e3983eac7be2419a37b70af940cd41e65e7cb5f72f6bc3206cadf8f3d8c426dd",
+    "build_plan.py": "8add6132bf320d5eef201f414458b5b2f6764a9c8f80583977c7188f409fc771",
+    "campaign.py": "2c896f4ebae9018694fb329e4c2c0db94d91250fe999ac7b480aaaadb64388dd",
+    "compare_group.py": "e1d07d08a6f1fe8d6c62ca228d6826d7520e81c5f5afba477c7cdf8d4774148d",
+    "controls.txt": "2e17f07bb80160523a6dca2ec7f5184b92d1e7067cd98873c43f476b2940ed31",
+    "fixture.cpp": "26e3258091eb0a52fe85bb70dde0ce1fd5a94fbb6624b7b87f79de80b3f947f0",
+    "guardian.cpp": "2364eeb1a1e654a5ac602f2c79bfff1d30d7589fc48fb6831cf6baae630c25c9",
+    "operational_source.hpp": "008e329812e430711c4046a12c9dc8053984343049713335d15c91ac12364da5",
+    "prepare_windows.py": "0f85ee0d45d3af64e75dfca95e765c5a13a51ee739e303c77895a314527c6ab7",
+    "test_operational.py": "ff4a6437aa361993432eeca1b621f63d4f04371e23d3f5ee590babd4739af178",
+    "windows_entry.py": "71585278e466a4ce74e4ad76a70e09b39969c03f0f68b2cf03283e7211f01fd5"
+  },
+  "generated_sha256": {
+    "capture_windows.cpp": "4db2d4972c122a75b469d36fef9d04cc97208d08a6d18186ade66e73ebed4d8b",
+    "tokenizer_profile_windows.hpp": "c16b20e912fac83b04a2d0642a9c71bc6fda8842c9ae2cbdf0fce61a3e6efd22",
+    "tokenizer_windows.cpp": "73130b4880960713111b03b0083e8942b586a9f481e1bff78d7ae848e384afa9"
+  },
+  "hidden_access": 0,
+  "independence_certified": false,
+  "inference": 0,
+  "linux_paired_campaign": "SOURCE_SYNTHETIC_ONLY_NOT_RUN",
+  "local_focused_controls_pass": 15,
+  "operational_toolset_sha256": "77c9b3628afc59344f21783d090a435fb28dfd0ce80c5a933a289044d76ef646",
+  "parent": "5ff83ac9efc1d0ca6e69b44c360eefa75c9cc65a",
+  "r2": "HOLD",
+  "real_model_access": 0,
+  "source_guardian_static_only": true,
+  "status": "OPERATIONAL_SOURCE_CANDIDATE_HOLD_REFERENCE",
+  "windows_native_build": "NOT_RUN",
+  "windows_paired_o3": "HOLD_NOT_IMPLEMENTED"
+}
