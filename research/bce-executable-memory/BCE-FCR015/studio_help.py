@@ -9,6 +9,7 @@ CATALOG={
 'choose_brain':('Am deja un Brain','Alege un Brain existent.','Pentru un Brain străin ai nevoie de o referință SHA de încredere.'),
 'open_brain':('Deschide Brain','Verific integritatea și schema Brain.','Deschiderea nu califică inferența; generarea CPU rămâne experimentală.'),
 'run':('Generează','Folosește Brain-ul verificat pe CPU.','Textul și limita sunt verificate; rezultatul nu este certificat.'),
+'recover':('Recuperează Brain publicat','Verific fișierul deja publicat față de sursa inspectată.','Nu copiez sau înlocuiesc Brain-ul; verific planul, sursa și drepturile locale.'),
 'resume':('Reia conversia','Continuă de la jurnalul salvat.','Originalul, drepturile și prefixul sunt reverificate.'),
 'stop':('Oprește','Solicită oprirea la un punct sigur.','Așteaptă confirmarea; nu închide în timpul scrierii.'),
 'library':('Bibliotecă','Păstrează referința locală verificată.','Lista nu reprezintă o verificare curentă și nu conține ponderi.'),

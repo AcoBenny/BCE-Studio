@@ -147,6 +147,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX4
 
+**18.12.2026 · INTERNAL_RESTART_SOURCE_SYNTHETIC_PASS.** Explicit checkpoint picker and published Brain reconciliation, resume-only ticket/journal/prefix, three local focused tests PASS, native result pending. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md). Original acceptance unchanged.
+
 **18.12.2026 · INTERNAL_SOURCE_SYNTHETIC.** Shared worker, typed ticket progress/token ordering and explicit pause request/confirmation; same-session resume exercised through service. Restart checkpoint picker and native/physical UX evidence remain open. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
 
 **Leagă progresul, pauza, anularea și recuperarea**

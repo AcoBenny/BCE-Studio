@@ -78,6 +78,22 @@ class BeginnerStudio:
     def choose_target(self):
         target=self.dialog.asksaveasfilename(title='Alege un Brain nou',initialfile=Path(self.state.target).name or None,defaultextension='.bcebrain',filetypes=[('BCE Brain','*.bcebrain')])
         if target:self.state.set_target(target);self.render()
+    def choose_recovery(self,published=False):
+        if self.is_busy():return
+        if published:
+            target=self.dialog.askopenfilename(title='Alege Brain-ul deja publicat',filetypes=[('BCE Brain','*.bcebrain')])
+        else:
+            work=self.dialog.askdirectory(title='Alege directorul checkpoint .bcebrain.c14-work',mustexist=True)
+            if not work:return
+            if not work.lower().endswith('.bcebrain.c14-work'):
+                self.messagebox.showerror('Recuperare','Alege directorul .bcebrain.c14-work, nu directorul părinte.');return
+            target=work[:-len('.c14-work')]
+        if target:
+            if self.state.select_recovery(target,published):self.render()
+            else:self.messagebox.showerror('Recuperare','Destinație sau inspecție neeligibilă. Verifică sursa și drepturile locale.')
+    def recover(self):
+        if not self.is_busy() and self.state.phase=='PUBLISHED_SELECTED':
+            self.invoke('recover',dict(source=self.state.source,target=self.state.target,expected=self.state.result['sha256']))
     def choose_brain(self):
         if self.is_busy():return
         p=self.dialog.askopenfilename(filetypes=[('BCE Brain','*.bcebrain')])
@@ -125,12 +141,12 @@ class BeginnerStudio:
         if self.is_busy():return
         try:config=self.ensure_profile()
         except (ValueError,OSError) as exc:self.state.message='Profil refuzat: '+str(exc);self.render();return
-        if op in ('convert','confirm-rights','revoke-rights'):
+        if op in ('convert','recover','confirm-rights','revoke-rights'):
             from conversion_contracts import key
             if (self.state.result.get('receipt') or {}).get('profile_digest')!=key(config):
                 self.state.invalidate();self.state.phase='SELECTED';self.state.message='Profilul s-a schimbat. Verifică din nou.';self.render();return
             args=dict(args,expected_profile=key(config))
-            if op=='convert' and self.state.result.get('rights_grant_id'):args['expected_rights']=self.state.result['rights_grant_id']
+            if op in ('convert','recover') and self.state.result.get('rights_grant_id'):args['expected_rights']=self.state.result['rights_grant_id']
         if op=='run':
             from conversion_contracts import key
             if self.state.loaded_profile!=key(config):
@@ -191,8 +207,8 @@ class BeginnerStudio:
     def stop(self):
         if self.state.stop():self.stop_event.set();self.render()
     def resume(self):
-        if not self.is_busy() and self.state.phase=='PAUSED':
-            self.invoke('convert',dict(source=self.state.source,target=self.state.target,expected=self.state.result['sha256']))
+        if not self.is_busy() and self.state.phase in ('PAUSED','RECOVERY_SELECTED'):
+            self.invoke('convert',dict(source=self.state.source,target=self.state.target,expected=self.state.result['sha256'],resume_only=True))
     def render(self):
         self.help.gate.clear()
         s=self.state;r=s.result
@@ -224,7 +240,7 @@ class BeginnerStudio:
         for parent in (self.actions,self.controls):
             for w in parent.winfo_children():w.destroy()
         key,label=s.primary
-        callbacks={'choose_source':self.choose_source,'inspect':self.inspect,'choose_target':self.choose_target,'confirm_rights':self.confirm_rights,'convert':self.convert,'open_brain':self.open_brain,'run':self.run,'resume':self.resume}
+        callbacks={'choose_source':self.choose_source,'inspect':self.inspect,'choose_target':self.choose_target,'confirm_rights':self.confirm_rights,'convert':self.convert,'open_brain':self.open_brain,'run':self.run,'resume':self.resume,'recover':self.recover}
         primary=None
         if key:primary=self.make(self.actions,label,key,callbacks[key],not self.is_busy())
         else:self.ttk.Label(self.actions,text=label).pack(anchor='w')
@@ -232,6 +248,9 @@ class BeginnerStudio:
             (primary if primary is not None and not self.is_busy() else self.details_btn).focus_set()
         if r.get('rights_status')=='LOCAL_RIGHTS_CONFIRMED' and s.phase in ('READY','DESTINATION','BLOCKED'):
             self.make(self.controls,'Revocă drepturile locale','revoke_rights',self.revoke_rights,not self.is_busy())
+        if r.get('rights_status')=='LOCAL_RIGHTS_CONFIRMED' and r.get('decoder_status')=='SCHEMA_PASS' and s.phase in ('READY','DESTINATION','BLOCKED','RECOVERY_SELECTED','PUBLISHED_SELECTED'):
+            if s.phase!='RECOVERY_SELECTED':self.make(self.controls,'Recuperează checkpoint','resume',self.choose_recovery,not self.is_busy())
+            if s.phase!='PUBLISHED_SELECTED':self.make(self.controls,'Recuperează Brain publicat','recover',lambda:self.choose_recovery(True),not self.is_busy())
         if s.phase=='LOADED':self.make(self.controls,'Salvează în bibliotecă','library',self.save_to_library,not self.is_busy())
         if self.last.get('receipt'):self.make(self.controls,'Exportă raport redactat','report',self.share_report,not self.is_busy())
         if s.phase in ('RUNNING','CONVERTING'):self.make(self.controls,'Oprește','stop',self.stop)

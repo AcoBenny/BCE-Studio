@@ -326,13 +326,14 @@ def recovery_reader(path,*,ledger=None):
         try:yield r
         finally:r.closed=True;r.access.invalidate()
 
-def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticket=None,phase_guard=None,final_validator=None,observer=None,ledger=None):
+def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticket=None,phase_guard=None,final_validator=None,observer=None,ledger=None,resume_only=False):
     require(type(reserve_bytes) is int and 0<=reserve_bytes<=64*1024**3,'disk reserve bound')
     source,target=Path(os.path.abspath(source)),Path(os.path.abspath(target))
     require(not os.path.lexists(target) and source.resolve()!=target.resolve(),'destination exists or aliases source')
     require(target.suffix.lower()=='.bcebrain','destination extension')
     require(os.path.normcase(str(target.parent.resolve()))==os.path.normcase(str(target.parent)),'linked destination ancestor refused')
     parent_id=dir_identity(target.parent);work=stage_path(target);ledger=ledger if ledger is not None else ReadLedger()
+    require(type(resume_only) is bool and (not resume_only or ticket is not None),'resume requires executable ticket')
     require((ticket is None)==(final_validator is None),'executable ticket requires final plan verifier')
     if ticket is not None:
         from conversion_contracts import BuildTicket,key
@@ -351,8 +352,9 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticke
             pinned_dir(target.parent,parent_id)
             require(shutil.disk_usage(target.parent).free>=reserve_bytes+VOLUME_PROBE_ROOM,'insufficient disk space for publication probe')
             probe_publication(target.parent,ledger)
-            try:work.mkdir(mode=0o700)
-            except FileExistsError:pass
+            if not resume_only:
+                try:work.mkdir(mode=0o700)
+                except FileExistsError:pass
             wstat=work.lstat();work_id=dir_identity(work)
             require(work_id[0]==parent_id[0],'staging volume mismatch')
             if os.name!='nt':require(wstat.st_uid==os.getuid() and not wstat.st_mode&0o022,'unsafe staging permissions')
@@ -375,9 +377,10 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticke
                 if os.path.lexists(journal):
                     j=state_read(journal)
                     def matches(v,extra):return type(j) is dict and set(j)==set(v)|extra and all(j[k]==x for k,x in v.items())
-                    require(matches(legacy,{'committed'}) or (ticket is not None and matches(identity,{'committed','prefix_sha256'})),'checkpoint source mismatch')
+                    require((not resume_only and matches(legacy,{'committed'})) or (ticket is not None and matches(identity,{'committed','prefix_sha256'})),'checkpoint source mismatch')
                     done=j['committed'];require(type(done) is int and 0<=done<=size,'checkpoint range')
                 else:
+                    require(not resume_only,'RESUME_MISMATCH: checkpoint missing')
                     require(not os.path.lexists(data),'orphan stage; retain for manual recovery')
                     require(shutil.disk_usage(work).free>=size+len(b)+FOOTER.size+8+reserve_bytes+journal_room,'insufficient disk space')
                     with data.open('xb') as f:f.write(MAGIC);sync(f)

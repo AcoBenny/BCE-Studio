@@ -222,40 +222,41 @@ def revoke_rights(p,source,expected,expected_profile=None):
     r,i,d,probe=_inspection(p,source,expected)
     rights.revoke(p,r)
     return inspect(p,source)
-def _target(source,target,i,ticket):
+def _target(source,target,i,ticket,resume_only=False):
     target=Path(target);safe_dir(target.parent)
     require(not os.path.lexists(target) and Path(source).resolve()!=target.resolve(),'destination exists or aliases source')
     require(target.suffix.lower()=='.bcebrain','destination extension')
     work=bc.stage_path(target)
     require(not Path(source).resolve().is_relative_to(work.resolve()),'source inside staging')
     done=0
+    if resume_only:require(os.path.lexists(work/'journal.json'),'RESUME_MISMATCH: checkpoint missing')
     if os.path.lexists(work):
         safe_dir(work);jpath=work/'journal.json'
         if os.path.lexists(jpath):
             j=bc.state_read(jpath)
             base={'schema','source_sha256','source_bytes','committed'}
-            require(type(j) is dict and (set(j)==base or (set(j)==base|{'ticket','prefix_sha256'} and j['ticket']==asdict(ticket) and valid_sha(j['prefix_sha256']))) and j['schema']==bc.SCHEMA and j['source_sha256']==i.source.sha256 and j['source_bytes']==i.source.length,'RESUME_MISMATCH: checkpoint source or ticket')
+            require(type(j) is dict and ((not resume_only and set(j)==base) or (set(j)==base|{'ticket','prefix_sha256'} and j['ticket']==asdict(ticket) and valid_sha(j['prefix_sha256']))) and j['schema']==bc.SCHEMA and j['source_sha256']==i.source.sha256 and j['source_bytes']==i.source.length,'RESUME_MISMATCH: checkpoint source or ticket')
             done=j['committed'];require(type(done) is int and 0<=done<=i.source.length,'checkpoint range')
             require(os.path.lexists(work/'data'),'checkpoint stage missing');file_ok(work/'data')
         else:require(not os.path.lexists(work/'data'),'orphan stage')
     # Includes two coexisting bounded journals and lock; publication is same-volume hardlink.
     return i.source.length-done+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM,done
-def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None,final_validator=None):
+def _write(p,source,target,expected,cancel,progress,ticket=None,phase_guard=None,final_validator=None,resume_only=False):
     c=receipt.check_profile(p.config())
     def tick(n):
         if cancel and cancel():return True
         if progress and progress(n,Path(source).stat().st_size):return True
         return False
     ledger=bc.ReadLedger()
-    try:return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard,final_validator=final_validator,ledger=ledger))
+    try:return measured(lambda:bc.build(source,target,expected_source=expected,reserve_bytes=c['reserve_disk_mib']*MIB,cancel=tick,ticket=ticket,phase_guard=phase_guard,final_validator=final_validator,ledger=ledger,resume_only=resume_only))
     finally:receipt.update(custody=ledger.snapshot())
-def _convert_checked(p,source,target,inspection,cancel,progress,expected_rights=None):
+def _convert_checked(p,source,target,inspection,cancel,progress,expected_rights=None,resume_only=False):
     from dataclasses import asdict
     import resource_plan as rp
     r,i,d,probe=inspection
     require(d.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(d.reasons))
     grant=rights.authorize(p,r,expected_rights);receipt.update(rights_status='LOCAL_RIGHTS_CONFIRMED')
-    c=receipt.check_profile(p.config());ticket=BuildTicket(i.source.sha256,d.plan_id,key(os.path.normcase(str(Path(target).resolve()))));additional,done=_target(source,target,i,ticket)
+    c=receipt.check_profile(p.config());ticket=BuildTicket(i.source.sha256,d.plan_id,key(os.path.normcase(str(Path(target).resolve()))));additional,done=_target(source,target,i,ticket,resume_only)
     request=Request('convert',key(c),1,1,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
     resources=rp.estimate(probe,prompt_tokens=1,output_limit=1,array_budget=c['budget_mib']*MIB,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=shutil.disk_usage(Path(target).parent).free,reserve_disk=c['reserve_disk_mib']*MIB,additional_disk=additional,header_bytes=i.header_bytes,already_allocated_disk=done)
     receipt.update(resource_plan=asdict(resources));require(resources.eligible,'; '.join(resources.reasons))
@@ -275,15 +276,16 @@ def _convert_checked(p,source,target,inspection,cancel,progress,expected_rights=
         require(v['status']=='DECODER_SCHEMA_PASS' and v['source_sha256']==i.source.sha256 and v.get('plan_id')==d.plan_id,'final executable plan mismatch')
         return v
     with publication:
-        result=_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard,final)
+        result=_write(p,source,target,i.source.sha256,cancel,progress,ticket,guard,final,resume_only)
     receipt.update(custody=result['custody'])
     return dict(result,source_id=i.source.id,plan_id=d.plan_id,resource_plan=asdict(resources))
 @receipt.tracked
-def convert(p,source,target,expected,cancel=None,progress=None,expected_profile=None,expected_rights=None):
+def convert(p,source,target,expected,cancel=None,progress=None,expected_profile=None,expected_rights=None,resume_only=False):
+    require(type(resume_only) is bool,'INVALID_REQUEST')
     check_sha(expected)
     if expected_profile is not None:
         check_sha(expected_profile);require(key(receipt.check_profile(p.config()))==expected_profile,'INVALID_REQUEST: profile changed since inspection')
-    return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress,expected_rights)
+    return _convert_checked(p,source,target,_inspection(p,source,expected),cancel,progress,expected_rights,resume_only)
 @receipt.tracked
 def archive(p,source,target,expected,cancel=None,progress=None):
     # Explicit structural-only C14 route; not neural admission.
@@ -359,17 +361,19 @@ def forget_brain(p,expected):
     return {'status':'LIBRARY_ENTRY_REMOVED'}
 
 @receipt.tracked
-def recover(p,source,target,expected):
+def recover(p,source,target,expected,expected_profile=None,expected_rights=None):
     # Explicit adoption after an interrupted final publish, never infer trusted digest from arbitrary input.
-    check_sha(expected);r=_inspection(p,source,expected)[0]
-    grant=rights.authorize(p,r);receipt.update(rights_status='LOCAL_RIGHTS_CONFIRMED')
+    check_sha(expected)
+    if expected_profile is not None:require(key(receipt.check_profile(p.config()))==expected_profile,'INVALID_REQUEST: profile changed since inspection')
+    r=_inspection(p,source,expected)[0]
+    grant=rights.authorize(p,r,expected_rights);receipt.update(rights_status='LOCAL_RIGHTS_CONFIRMED')
     admit(receipt.check_profile(p.config()),INTEGRITY_ALLOWANCE)
     ledger=bc.ReadLedger()
     try:
         with bc.recovery_reader(target,ledger=ledger) as reader:
             h=reader.sha256;v=_validate_reader(reader,h)
             require(v['source_sha256']==expected and v['status']=='DECODER_SCHEMA_PASS' and v.get('plan_id')==r.get('plan_id'),'published target does not match inspected executable plan')
-            rights.authorize(p,r,grant)
+            receipt.check_profile(p.config());rights.authorize(p,r,grant);reader.check()
             return dict(status='RECOVERED_PUBLISHED',sha256=h,validation=v,custody=reader.stats())
     finally:receipt.update(custody=ledger.snapshot())
 @receipt.tracked
