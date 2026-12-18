@@ -32,3 +32,7 @@ The six eligible cards were completed in the source/synthetic scope in [COMPLETI
 
 ## 21B1 independent evaluator and freeze readiness
 [Owner/evaluator intake](evaluator-freeze/OWNER-AND-EVALUATOR-INTAKE.md), [public manifest](evaluator-freeze/PUBLIC-SUITE.json), [draft](evaluator-freeze/FREEZE-DRAFT.json), [receipt](evaluator-freeze/RECEIPT.json). 38 public requests proposed, 7/7 structural checks PASS. Prior 12 canonical checks and Capture V2 reused. Actual grant/appointment/hidden/freeze/conversion/evaluation NOT_RUN; pre-freeze independent tokenizer route needs scoped authorization and review. O1 then O2/O3 as specified; HOLD_REFERENCE and R2 HOLD; no CI/cost/downloads/model access/inference/Stable.
+
+
+## O1 first real conversion
+[Custody](real-conversion/CONVERSION-CUSTODY.md), [receipt](real-conversion/RECEIPT.json), [external handoff](real-conversion/EXTERNAL-EVALUATOR-HANDOFF.md). One Studio conversion PASS_LOCAL_REAL_CONTAINER_STRUCTURAL_ONLY, source unchanged, exact C14/plan/inventory validation, private custody only. No neural inference or CI/cost/download; O1 complete, O2/O3 and R2 HOLD. No closure of numbered gate.
