@@ -42,15 +42,13 @@ def regular(p):
 @contextlib.contextmanager
 def opened(p,mode='rb'):
     p=Path(p)
-    before=p.lstat()
-    require(gg._regular(before),'regular non-link file required')
-    flags=(os.O_RDONLY if mode=='rb' else os.O_RDWR)|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)
-    fd=os.open(p,flags)
+    before=gg._path_identity(p)
+    fd=gg._open_regular(p,mode)
     with os.fdopen(fd,mode) as f:
-        require(gg._regular(os.fstat(f.fileno())) and gg._fingerprint(before)==gg._fingerprint(os.fstat(f.fileno())),'file changed at open')
+        require(before==gg._file_identity(f),'file changed at open')
         yield f
 def stable(p,f,identity):
-    require(gg._fingerprint(os.fstat(f.fileno()))==identity==gg._fingerprint(Path(p).lstat()),'source changed')
+    require(gg._file_identity(f)==identity==gg._path_identity(p),'source changed')
 def exact(f,n):
     b=f.read(n);require(len(b)==n,'truncated data');return b
 def digest_range(f,start,n):
@@ -123,7 +121,7 @@ def lock(work):
         with p.open('xb') as f:f.write(b'0');sync(f)
     except FileExistsError:pass
     with opened(p,'r+b') as f:
-        require(os.fstat(f.fileno()).st_size==1 and os.fstat(f.fileno()).st_nlink==1,'lock shape')
+        require(gg._file_identity(f)[2]==1 and gg._file_links(f)==1,'lock shape')
         try:
             if os.name=='nt':
                 import msvcrt;msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
@@ -244,14 +242,14 @@ def manifest(ir,size,sha):
 def verify(path,*,expected=None):
     try:
         with opened(path) as f:
-            ident=gg._fingerprint(os.fstat(f.fileno()));total=ident[2]
+            ident=gg._file_identity(f);total=ident[2]
             m,_,_=scan_manifest(f,total,expected=expected,check=lambda:stable(path,f,ident));return m
     except (OSError,gg.InspectionError) as e:raise BrainError('container verification failed') from e
 
 class VerifiedReader:
     """View over an already-open verified file; used by both reader and writer validation."""
     def _bind(self,path,f,*,expected,authenticated,ledger):
-        self.path=Path(path);self.f=f;self.identity=gg._fingerprint(os.fstat(f.fileno()))
+        self.path=Path(path);self.f=f;self.identity=gg._file_identity(f)
         self.ledger=ledger;self.closed=False;self.invalid=False
         if hasattr(self,'access'):del self.access
         self.manifest,self.sha256,self.access=scan_manifest(f,self.identity[2],expected=expected,authenticated=authenticated,ledger=ledger,check=self.check)
@@ -299,8 +297,7 @@ def dir_identity(path):
 def pinned_dir(path,identity):
     require(dir_identity(path)==identity,'destination directory changed')
 def same_file(path,f):
-    a=Path(path).lstat();b=os.fstat(f.fileno())
-    require(gg._regular(a) and gg._fingerprint(a)==gg._fingerprint(b),'publication file identity changed')
+    require(gg._path_identity(path)==gg._file_identity(f),'publication file identity changed')
 def publish_link(source,target):
     # Explicit create-only primitive; never replace or fall back to copying bytes.
     os.link(source,target,follow_symlinks=False)
@@ -345,7 +342,7 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticke
         if observer is not None:observer(phase,done)
     try:
         with opened(source) as src:
-            ident=gg._fingerprint(os.fstat(src.fileno()));size=ident[2]
+            ident=gg._file_identity(src);size=ident[2]
             require(0<size<=gg.MAX_FILE,'source size')
             sha=digest_range(src,0,size);ledger.add('source_hash_bytes',size)
             require(expected_source is None or expected_source==sha,'inspected source checksum changed');source_access=VerifiedAccess(src,size,ledger,lambda:stable(source,src,ident));ir=ir_for(source_access.segment(0,size),0,size,sha);stable(source,src,ident)
@@ -389,7 +386,7 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticke
                 reused=done
                 require(shutil.disk_usage(work).free>=size-done+len(b)+FOOTER.size+reserve_bytes+journal_room,'insufficient disk space')
                 with opened(data,'r+b') as out:
-                    require(os.fstat(out.fileno()).st_nlink==1,'staging hardlink refused')
+                    require(gg._file_links(out)==1,'staging hardlink refused')
                     require(exact(out,8)==MAGIC and os.fstat(out.fileno()).st_size>=8+done,'stage prefix')
                     src.seek(0);left=done
                     while left:
@@ -424,17 +421,17 @@ def build(source,target,*,cancel=None,expected_source=None,reserve_bytes=0,ticke
                     if reserve_bytes or ticket is not None:require(shutil.disk_usage(work).free>=reserve_bytes,'disk reserve lost; checkpoint retained')
                     # Keep verified handle live across atomic link. Check before AND after.
                     dirs();stable(source,src,ident);same_file(data,out)
-                    before=gg._fingerprint(os.fstat(out.fileno()))
-                    require(before==v.identity and os.fstat(out.fileno()).st_nlink==1,'staging changed before publication')
+                    before=gg._file_identity(out)
+                    require(before==v.identity and gg._file_links(out)==1,'staging changed before publication')
                     try:publish_link(data,target)
                     except FileExistsError as e:raise BrainError('destination exists at publication') from e
                     event('published',done)
                     dirs();same_file(data,out);same_file(target,out)
-                    after=gg._fingerprint(os.fstat(out.fileno()))
-                    require(after[:4]==before[:4] and os.fstat(out.fileno()).st_nlink==2,'publication identity mismatch')
+                    after=gg._file_identity(out)
+                    require(after[:4]==before[:4] and gg._file_links(out)==2,'publication identity mismatch')
                     sync_dir(target.parent);event('publication_synced',done)
                     dirs();same_file(data,out);same_file(target,out)
-                    require(gg._fingerprint(os.fstat(out.fileno()))==after,'publication changed before cleanup')
+                    require(gg._file_identity(out)==after,'publication changed before cleanup')
                     # On interruption, preserve both links and journal; recover never recopies.
                     data.unlink();sync_dir(work);event('stage_cleanup',done)
                 result=dict(status='CONTAINER_PASS',sha256=artifact_sha,bytes=total,reused_bytes=reused,manifest_sha256=hashlib.sha256(b).hexdigest(),

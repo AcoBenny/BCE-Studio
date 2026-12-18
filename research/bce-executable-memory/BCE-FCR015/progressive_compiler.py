@@ -15,7 +15,7 @@ def check_fields(x,fields):require(type(x) is dict and set(x)==set(fields),'fiel
 def load(path,expected):
     require(sha(expected),'expected SHA-256 required')
     with bc.opened(Path(path)) as f:
-        ident=bc.gg._fingerprint(os.fstat(f.fileno()))
+        ident=bc.gg._file_identity(f)
         raw=f.read(MAX_BYTES+1);require(len(raw)<=MAX_BYTES,'file bound')
         bc.stable(Path(path),f,ident)
     require(hashlib.sha256(raw).hexdigest()==expected,'artifact checksum')

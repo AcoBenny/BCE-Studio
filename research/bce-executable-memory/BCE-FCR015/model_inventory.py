@@ -26,7 +26,7 @@ def external(path,*,expected=None,header_guard=None):
     from model_plan import evaluate
     if expected is not None and not sha(expected):raise ValueError('INVALID_IDENTITY')
     with bc.opened(Path(path)) as f:
-        ident=gg._fingerprint(os.fstat(f.fileno()));size=ident[2]
+        ident=gg._file_identity(f);size=ident[2]
         gg.require(24<=size<=gg.MAX_FILE,'file size outside inspection envelope')
         report=gg._parse(f,size)
         if header_guard is not None:header_guard(report['data_offset'])

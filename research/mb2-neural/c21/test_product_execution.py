@@ -9,6 +9,37 @@ import test_decoder as td
 import studio_product as sp, brain_container as bc, llama_decoder as ld, adaptive_decoder as ad
 from studio_view_state import ViewState
 
+class FileIdentity(unittest.TestCase):
+    def test_exact_handle_identity_and_replacement(self):
+        import gguf_inspector as gg
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/'config.json';other=root/'other.json'
+            path.write_bytes(b'abc');other.write_bytes(b'abc')
+            with path.open('rb') as raw:
+                left=gg._fingerprint(path.lstat());right=gg._fingerprint(os.fstat(raw.fileno()))
+                print('path/fd Python-stat field equality', [a==b for a,b in zip(left,right)])
+            self.assertNotEqual(gg._path_identity(path),gg._path_identity(other))
+            with bc.opened(path) as f:
+                identity=gg._file_identity(f)
+                self.assertEqual(identity,gg._path_identity(path));self.assertEqual(gg._file_links(f),1)
+                path.rename(root/'old.json');other.rename(path)
+                with self.assertRaises(ValueError):bc.stable(path,f,identity)
+            link=root/'linked.json';os.link(path,link)
+            with bc.opened(path) as f:
+                self.assertEqual(gg._file_links(f),2);self.assertEqual(gg._file_identity(f),gg._path_identity(link))
+    def test_write_guard_and_create_only_link(self):
+        import gguf_inspector as gg
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);a=root/'a';b=root/'b';a.write_bytes(b'old')
+            with bc.opened(a,'r+b') as out:
+                out.seek(0);out.write(b'new');bc.sync(out)
+                before=gg._file_identity(out);bc.same_file(a,out)
+                bc.publish_link(a,b);after=gg._file_identity(out)
+                self.assertEqual(before[:4],after[:4]);self.assertEqual(gg._file_links(out),2)
+                bc.same_file(b,out);a.unlink()
+            self.assertEqual(b.read_bytes(),b'new')
+            self.assertFalse(a.exists())
+
 class ProductExecution(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup)

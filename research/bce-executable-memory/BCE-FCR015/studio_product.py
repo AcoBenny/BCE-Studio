@@ -20,7 +20,7 @@ def valid_sha(v):return type(v) is str and re.fullmatch('[0-9a-f]{64}',v) is not
 def check_sha(v):require(valid_sha(v),'expected SHA-256 required')
 def digest(path):
     with bc.opened(path) as f:
-        ident=gg._fingerprint(os.fstat(f.fileno()));require(ident[2]<=gg.MAX_FILE+bc.MAX_MANIFEST+bc.FOOTER.size+8,'file cap');h=bc.digest_range(f,0,ident[2]);bc.stable(path,f,ident);return h
+        ident=gg._file_identity(f);require(ident[2]<=gg.MAX_FILE+bc.MAX_MANIFEST+bc.FOOTER.size+8,'file cap');h=bc.digest_range(f,0,ident[2]);bc.stable(path,f,ident);return h
 def safe_dir(path):
     s=Path(path).lstat();require(stat.S_ISDIR(s.st_mode) and not getattr(s,'st_file_attributes',0)&0x400,'regular directory required')
 def file_ok(path):
@@ -136,7 +136,7 @@ class Profile:
         with tempfile.TemporaryDirectory(dir=self.root,prefix='.c20-restore-') as t:
             tmp=Path(t);stage=tmp/'profile';stage.mkdir()
             with bc.opened(archive) as f:
-                ident=gg._fingerprint(os.fstat(f.fileno()));n=ident[2]
+                ident=gg._file_identity(f);n=ident[2]
                 require(n<=sum(LIMITS.values())+65536 and bc.digest_range(f,0,n)==expected,'profile archive checksum or cap')
                 with zipfile.ZipFile(f) as z:
                     names=z.namelist()

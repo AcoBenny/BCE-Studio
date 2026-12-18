@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   internal:
-    if: github.event.before == 'f546cc9bc78a50fbfb1c7c0b3506d2c5c5bf40b2' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    if: github.event.before == 'ab16cb0af80df9611f52f042b251ae08e67190f0' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
     runs-on: windows-2022
     timeout-minutes: 15
     env:

@@ -30,10 +30,10 @@ def directory(p,create=False):
     return d
 def read(p,cap):
     s=p.lstat();require(s.st_nlink==1 and stat.S_ISREG(s.st_mode),'unsafe rights file')
+    before=bc.gg._path_identity(p)
     if os.name!='nt':require(s.st_uid==os.getuid() and not s.st_mode&0o077,'unsafe rights file permissions')
     with bc.opened(p) as f:
-        fs=os.fstat(f.fileno());require(bc.gg._fingerprint(s)==bc.gg._fingerprint(fs) and fs.st_nlink==1,'rights file changed')
-        ident=bc.gg._fingerprint(fs);b=f.read(cap+1);bc.stable(p,f,ident)
+        ident=bc.gg._file_identity(f);require(before==ident and bc.gg._file_links(f)==1,'rights file changed');b=f.read(cap+1);bc.stable(p,f,ident)
     require(len(b)<=cap,'rights file cap');return b
 def secret(d,create=False):
     p=d/'authority.key'
@@ -56,8 +56,8 @@ def binding(p,r):
     b={k:r.get(k) for k in ('sha256','source_id','inventory_id','plan_id')}
     if not all(sha(v) for v in b.values()):return None
     # Atomic settings replacement invalidates grants even when old values are restored.
-    config=p.path/'config.json';before=bc.gg._fingerprint(config.lstat());c=p.config()
-    require(before==bc.gg._fingerprint(config.lstat()),'profile changed while binding')
+    config=p.path/'config.json';before=bc.gg._path_identity(config);c=p.config()
+    require(before==bc.gg._path_identity(config),'profile changed while binding')
     return dict(b,policy=POLICY,scope=SCOPE,evidence_digest=e['evidence_digest'],profile_digest=key(c),profile_epoch=key(before),profile_binding=key(os.path.normcase(str(p.path.resolve()))))
 def active(p,r):
     b=binding(p,r)

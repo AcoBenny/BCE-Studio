@@ -2,6 +2,7 @@
 import argparse
 import collections
 import hashlib
+import functools
 import json
 import math
 import os
@@ -145,6 +146,83 @@ class Reader:
 def _fingerprint(s):
     return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
 
+# Use one identity namespace for a path and its opened descriptor on Windows.
+# Python's path-based stat and fd-based stat can disagree; comparing partial
+# metadata or discarding identity fields would allow file substitution.
+@functools.lru_cache(maxsize=1)
+def _win_api():
+    import ctypes as c
+    from ctypes import wintypes as w
+    k=c.WinDLL('kernel32',use_last_error=True)
+    k.CreateFileW.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,c.c_void_p,w.DWORD,w.DWORD,w.HANDLE]
+    k.CreateFileW.restype=w.HANDLE
+    k.CloseHandle.argtypes=[w.HANDLE];k.CloseHandle.restype=w.BOOL
+    k.GetFileType.argtypes=[w.HANDLE];k.GetFileType.restype=w.DWORD
+    k.GetFileInformationByHandleEx.argtypes=[w.HANDLE,c.c_int,c.c_void_p,w.DWORD]
+    k.GetFileInformationByHandleEx.restype=w.BOOL
+    return c,k
+
+def _win_open(path,access,share):
+    c,k=_win_api()
+    h=k.CreateFileW(os.path.abspath(os.fspath(path)),access,share,None,3,0x00200000,None)
+    if h==c.c_void_p(-1).value:raise c.WinError(c.get_last_error())
+    return h
+
+def _win_close(handle):
+    c,k=_win_api()
+    if not k.CloseHandle(handle):raise c.WinError(c.get_last_error())
+
+def _win_info(handle):
+    c,k=_win_api()
+    class Basic(c.Structure):
+        _fields_=[('created',c.c_int64),('access',c.c_int64),('write',c.c_int64),('change',c.c_int64),('attrs',c.c_uint32)]
+    class Standard(c.Structure):
+        _fields_=[('allocated',c.c_int64),('size',c.c_int64),('links',c.c_uint32),('pending',c.c_ubyte),('directory',c.c_ubyte)]
+    class Id(c.Structure):
+        _fields_=[('volume',c.c_uint64),('file',c.c_ubyte*16)]
+    require(k.GetFileType(handle)==1,'regular disk file required')
+    b,st,i=Basic(),Standard(),Id()
+    for cls,value in ((0,b),(1,st),(18,i)):
+        if not k.GetFileInformationByHandleEx(handle,cls,c.byref(value),c.sizeof(value)):raise c.WinError(c.get_last_error())
+    fid=int.from_bytes(bytes(i.file),'little')
+    require(not (b.attrs&0x400) and not st.directory and not st.pending and st.size>=0 and st.links>0 and fid!=0 and i.volume!=0,'regular non-reparse file identity required')
+    return (i.volume,fid,st.size,b.write,b.change),st.links
+
+def _file_identity(f):
+    if os.name=='nt':
+        import msvcrt
+        return _win_info(msvcrt.get_osfhandle(f.fileno()))[0]
+    st=os.fstat(f.fileno());require(_regular(st),'regular non-link file required')
+    return _fingerprint(st)
+
+def _file_links(f):
+    if os.name=='nt':
+        import msvcrt
+        return _win_info(msvcrt.get_osfhandle(f.fileno()))[1]
+    return os.fstat(f.fileno()).st_nlink
+
+def _path_identity(path):
+    if os.name=='nt':
+        # Read attributes only; open the reparse object itself, never follow it.
+        h=_win_open(path,0x80,7)
+        try:return _win_info(h)[0]
+        finally:_win_close(h)
+    st=Path(path).lstat();require(_regular(st),'regular non-link file required')
+    return _fingerprint(st)
+
+def _open_regular(path,mode='rb'):
+    if os.name=='nt':
+        import msvcrt
+        # The verified writer needs delete sharing for create-only hardlink
+        # publication and stage cleanup. Readers/writers both deny other writes.
+        h=_win_open(path,0xc0000000 if mode=='r+b' else 0x80000000,5)
+        try:
+            _win_info(h)
+            return msvcrt.open_osfhandle(h,(os.O_RDWR if mode=='r+b' else os.O_RDONLY)|os.O_BINARY)
+        except BaseException:_win_close(h);raise
+    flags=(os.O_RDONLY if mode=='rb' else os.O_RDWR)|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)
+    return os.open(path,flags)
+
 def _regular(s):
     return stat.S_ISREG(s.st_mode) and not (getattr(s,'st_file_attributes',0)&0x400)
 
@@ -282,19 +360,17 @@ def inspect_model(path, *, full_hash=True):
     """Inspect one immutable regular file. Report paths and raw token/template payloads omitted."""
     p=Path(path)
     try:
-        initial=p.lstat()
-        require(_regular(initial),'regular non-link file required')
-        flags=os.O_RDONLY|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)
-        fd=os.open(p,flags)
+        initial=_path_identity(p)
+        fd=_open_regular(p)
         with os.fdopen(fd,'rb') as f:
-            before=os.fstat(f.fileno())
-            require(_regular(before) and _fingerprint(initial)==_fingerprint(before),'source changed at open')
-            require(24<=before.st_size<=MAX_FILE,'file size outside inspection envelope')
-            report=_parse(f,before.st_size)
-            require(_fingerprint(before)==_fingerprint(os.fstat(f.fileno())), 'source changed during header inspection')
+            before=_file_identity(f)
+            require(initial==before,'source changed at open')
+            require(24<=before[2]<=MAX_FILE,'file size outside inspection envelope')
+            report=_parse(f,before[2])
+            require(before==_file_identity(f), 'source changed during header inspection')
             report['sha256']=_hash_file(f) if full_hash else None
             report['hash_status']='FULL_SHA256' if full_hash else 'HEADER_ONLY'
-            require(_fingerprint(before)==_fingerprint(os.fstat(f.fileno()))==_fingerprint(p.lstat()),'source changed during inspection')
+            require(before==_file_identity(f)==_path_identity(p),'source changed during inspection')
         return report
     except OSError as e:
         raise InspectionError('cannot read stable regular file') from e
