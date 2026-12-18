@@ -121,11 +121,12 @@ class AdaptiveDecoder(ld.Decoder):
             del raw
         return ld.finite(out)
     def step(self,token,*,stage_sink=None):
+        ld.require(not getattr(self,'_closed',False),'decoder request closed')
         ld.require(self.position<self.capacity,'planned KV horizon exhausted')
         return super().step(token,stage_sink=stage_sink)
-    def __exit__(self,*args):
-        try:return super().__exit__(*args)
-        finally:self.cache.clear()
+    def _release_state(self):
+        try:super()._release_state()
+        finally:self.cache.clear();self.cache_bytes=0
     def metrics(self):
         return dict(super().metrics(),backend='cpu',budget_bytes=self.g.budget,
                     estimated_array_envelope_bytes=self.g.envelope,activation_reserve_bytes=self.g.activation_reserve,

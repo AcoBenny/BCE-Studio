@@ -6,7 +6,7 @@ from conversion_contracts import sha,key
 RUNTIME='C21-B-1'
 OPS={'inspect','prepare','convert','archive','validate','load','recover','run','confirm_rights','revoke_rights'}
 DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id','runtime_digest','operation_id','parent_operation_id','request_id','compatibility_digest','rights_evidence_digest'}
-COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','unemitted_byte_count','terminal_selection_count','byte_fallback_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
+COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','evaluated_count','kv_positions','unemitted_byte_count','terminal_selection_count','byte_fallback_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
 STATES={'TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','FAILED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE','EXPERIMENTAL_GENERATION','GENERATION_REFUSED','CONFLICT','UNKNOWN'}
 CODES={'SOURCE_CHANGED','UNSUPPORTED_FEATURE','LIMIT_EXCEEDED','RESOURCE_UNKNOWN','DISK_LOW','DESTINATION_BUSY','RESUME_MISMATCH','INTEGRITY_FAILED','INVALID_FORMAT','INVALID_REQUEST','INTERNAL_ERROR','CONFLICT','PAUSED','CANCELLED','OK','NOT_EXECUTABLE','RIGHTS_REQUIRED'}
 ENUMS={'status':STATES,'rights_scope':{'LOCAL_CONVERT_ONLY'},'rights_status':{'LOCAL_RIGHTS_CONFIRMED','RIGHTS_CONFIRMATION_REQUIRED','RIGHTS_UNAVAILABLE','RIGHTS_STORE_INVALID'},'route':{'C17','C19','NEURAL_C17','EXACT_NEURAL_REUSE','CONFLICT','UNKNOWN','CANCELLED'},'architecture':{'llama'},'decoder_status':{'SCHEMA_PASS','UNSUPPORTED_FEATURE'},'neural':{'EXPERIMENTAL_ONLY','NOT_QUALIFIED'},'semantic':{'HOLD'},'scope':{'STRUCTURAL_ONLY','REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP','EXACT_REQUEST_ESTIMATE_NOT_RSS_CAP','NOT_REAL_MODEL_QUALIFIED'},'operation':OPS,'runtime':{RUNTIME,'C21-A-1','C21-A-2'},'reason_code':CODES,'stop_reason':{'CANCELLED','TOKEN_LIMIT','CONTEXT_LIMIT','EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'},'evidence':{'SCHEMA_ONLY_NOT_REAL_MODEL_QUALIFIED','LOCAL_OPERATION_NOT_INDEPENDENT'},'phase':{'terminal'},'measurement_source':{'HOST_AVAILABLE_AT_ADMISSION'},'device':{'cpu'},'admission_phase':{'preflight','allocation'}}
@@ -22,7 +22,7 @@ def redact(v,depth=0):
         elif k in ENUMS and type(x) is str and x in ENUMS[k]:out[k]=x
         elif k in BRANCHES and type(x) is dict:out[k]=redact(x,depth+1)
         elif k=='truth' and x is None:out[k]=None
-        elif k in ('selected_count','emitted_count','special_stop_count') and x is None:out[k]=None
+        elif k in ('selected_count','emitted_count','special_stop_count','evaluated_count','kv_positions') and x is None:out[k]=None
         elif k in ('available_ram_bytes','available_disk_bytes','plan_id','runtime_digest','source_sha256','brain_sha256','profile_digest','parent_operation_id') and x is None:out[k]=None
     return out
 
@@ -66,6 +66,7 @@ def tracked(fn):
         parent=kwargs.pop('parent_operation_id',None)
         if _CTX.get() is not None:return fn(*args,**kwargs)
         start=time.perf_counter();state=dict(operation=fn.__name__,operation_id=uuid.uuid4().hex+uuid.uuid4().hex,parent_operation_id=parent if sha(parent) else None,runtime=RUNTIME,runtime_digest=runtime_digest(),profile_digest=None,source_sha256=None,brain_sha256=None,plan_id=None,selected_count=None,emitted_count=None,special_stop_count=None,evidence='LOCAL_OPERATION_NOT_INDEPENDENT')
+        if fn.__name__=='run':state.update(evaluated_count=None,kv_positions=None)
         token=_CTX.set(state)
         try:
             if parent is not None and not sha(parent):raise ValueError('INVALID_REQUEST: parent')
@@ -83,6 +84,30 @@ def tracked(fn):
             if type(data.get('selected_ids')) is list and type(data.get('generated_ids')) is list:
                 selected=len(data['selected_ids']);emitted=len(data['generated_ids'])
                 reason=data.get('stop_reason')
+                if reason not in ENUMS['stop_reason']:raise ValueError('INVALID_REQUEST: result stop reason')
+                state['stop_reason']=reason
+                # Both current neural routes supply actual decoder position and prompt IDs.
+                # Legacy receipt/test doubles missing this evidence stay unknown, never guessed.
+                if 'kv_positions' in data:
+                    evaluated=data['kv_positions'];prompt=data.get('prompt_ids');context=data.get('context_length')
+                    if not (type(prompt) is list and type(context) is int and 1<=len(prompt)<=context<=512
+                            and type(evaluated) is int and 0<=evaluated<=context
+                            and len(prompt)+selected<=context
+                            and (state.get('prompt_tokens') is None or state['prompt_tokens']==len(prompt))
+                            and (state.get('output_limit') is None or selected<=state['output_limit'])):
+                        raise ValueError('INVALID_REQUEST: evaluation denominator')
+                    pcount=len(prompt)
+                    if reason=='CANCELLED':
+                        valid=evaluated in (pcount+selected-1,pcount+selected) if selected else evaluated<=pcount
+                    elif selected:
+                        valid=evaluated==pcount+selected-1
+                    else:
+                        valid=reason=='CONTEXT_LIMIT' and pcount==context and evaluated==0
+                    if not valid:raise ValueError('INVALID_REQUEST: evaluation denominator')
+                    # An exact registry reuse returns historical result positions, not
+                    # current-request neural work. Validate history, report zero live KV.
+                    live=0 if result.get('route')=='EXACT_NEURAL_REUSE' else evaluated
+                    state.update(evaluated_count=live,kv_positions=live)
                 if 'unemitted_byte_count' in data or 'terminal_selection_count' in data:
                     pending=data.get('unemitted_byte_count');terminal=data.get('terminal_selection_count')
                     if not (type(pending) is int and 0<=pending<=4 and type(terminal) is int and terminal in (0,1)
@@ -96,6 +121,9 @@ def tracked(fn):
                     pending=0;terminal=int(reason in ('EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'))
                 if not (data['generated_ids']==data['selected_ids'][:emitted] and selected-emitted==pending+terminal):raise ValueError('INVALID_REQUEST: result denominator')
                 state.update(selected_count=selected,emitted_count=emitted,special_stop_count=terminal)
+            elif fn.__name__=='run' and status=='CANCELLED' and state['selected_count']==0:
+                # The service explicitly confirmed cancellation before generation began.
+                state.update(evaluated_count=0,kv_positions=0,stop_reason='CANCELLED')
             if fn.__name__ in ('convert','archive','prepare','recover','validate','load') and sha(result.get('sha256')):state['brain_sha256']=result['sha256']
             if result.get('route'):state['route']=result['route']
             reason='CANCELLED' if status=='CANCELLED' else 'CONFLICT' if status=='CONFLICT' else 'NOT_EXECUTABLE' if status=='UNKNOWN' else 'UNSUPPORTED_FEATURE' if status=='GENERATION_REFUSED' or result.get('decoder_status')=='UNSUPPORTED_FEATURE' or status=='STRUCTURAL_ONLY' else 'OK'

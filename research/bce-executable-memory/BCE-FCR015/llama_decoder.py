@@ -138,15 +138,26 @@ class Decoder:
     def __init__(self,path,sha,*,session=None):
         self.reader=bc.BrainReader(path,sha) if session is None else session.lease(path,sha,session.scope);self.position=0;self.poisoned=False
         self.bytes_read=0;self.reads=0;self.max_tile_bytes=0
+        self._used=False;self._closed=True;self.k=None;self.v=None
     def __enter__(self):
+        require(not self._used,'decoder request cannot reopen')
+        self._used=True
         try:self.reader.__enter__()
         except (ValueError,OSError) as e:raise DecoderError(str(e)) from e
+        self._closed=False
         try:self.compile();return self
         except BaseException as e:
-            self.reader.__exit__(None,None,None)
+            try:self.reader.__exit__(type(e),e,e.__traceback__)
+            finally:self._release_state()
             if isinstance(e,(ValueError,OSError,KeyError)) and not isinstance(e,DecoderError):raise DecoderError(str(e)) from e
             raise
-    def __exit__(self,*args):return self.reader.__exit__(*args)
+    def _release_state(self):
+        # Drop request-local arrays even on partial compile, cancellation or failure.
+        self.k=None;self.v=None;self._closed=True
+    def __exit__(self,*args):
+        if self._closed:return None
+        try:return self.reader.__exit__(*args)
+        finally:self._release_state()
     def compile(self):
         ir=self.reader.manifest['ir'];require(ir['format']=='GGUF' and ir['architecture']=='llama','GGUF dense Llama only')
         self.configure_schema(metadata(self.reader),self.reader.index)
@@ -199,6 +210,7 @@ class Decoder:
         return rms(x,self.rows(name,0,1)[0],self.eps,unweighted_sink=unweighted_sink)
     def step(self,token,*,stage_sink=None):
         """Optional evaluator-only observer of actual operands/results; copies, no graph change."""
+        require(not getattr(self,'_closed',False),'decoder request closed')
         require(not self.poisoned,'failed decoder cannot resume')
         require(type(token) is int and 0<=token<self.tokenizer.size,'invalid token ID')
         require(self.position<self.context,'context exhausted')
@@ -249,7 +261,7 @@ class Decoder:
             if isinstance(e,(ValueError,OSError,FloatingPointError)) and not isinstance(e,DecoderError):raise DecoderError(str(e)) from e
             raise
     def metrics(self):
-        return dict(tensor_bytes_read=self.bytes_read,tensor_reads=self.reads,raw_plus_decoded_tile_bytes=self.max_tile_bytes,kv_allocated_bytes=self.k.nbytes+self.v.nbytes)
+        return dict(tensor_bytes_read=self.bytes_read,tensor_reads=self.reads,raw_plus_decoded_tile_bytes=self.max_tile_bytes,kv_allocated_bytes=sum(x.nbytes for x in (self.k,self.v) if x is not None))
 
 def probe(path,expected,text):
     start=time.perf_counter();cpu=time.process_time()
