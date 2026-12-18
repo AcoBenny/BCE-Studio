@@ -1,0 +1,22 @@
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic test_core.cpp
+273 model-free core assertions PASS
+g++ -fsyntax-only against 7 exact pinned public headers (not linked)
+PINNED_HEADER_SYNTAX_PASS
+test_digest_custody_and_symlink (test_controls.Controls.test_digest_custody_and_symlink) ... ok
+test_duplicate_keys (test_controls.Controls.test_duplicate_keys) ... ok
+test_equal_limit_is_not_waived (test_controls.Controls.test_equal_limit_is_not_waived) ... ok
+test_false_complete_stage_still_hold (test_controls.Controls.test_false_complete_stage_still_hold) ... ok
+test_freeze_is_exact_and_required (test_controls.Controls.test_freeze_is_exact_and_required) ... ok
+test_generation_counts (test_controls.Controls.test_generation_counts) ... ok
+test_logits_rank_and_missing_position (test_controls.Controls.test_logits_rank_and_missing_position) ... ok
+test_near_tie_rank_refusal (test_controls.Controls.test_near_tie_rank_refusal) ... ok
+test_prefix_recompute_position (test_controls.Controls.test_prefix_recompute_position) ... ok
+test_request_modes_and_bounds (test_controls.Controls.test_request_modes_and_bounds) ... ok
+test_strict_numeric (test_controls.Controls.test_strict_numeric) ... ok
+test_wrong_vocab_and_inventory (test_controls.Controls.test_wrong_vocab_and_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.009s
+
+OK
+PYTHON_SYNTAX_PASS
