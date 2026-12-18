@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(bce_reference_admission LANGUAGES C CXX)
+if(NOT IS_DIRECTORY "${LLAMA_SOURCE}/include")
+    message(FATAL_ERROR "Supply the verified local pinned upstream checkout via LLAMA_SOURCE")
+endif()
+# Build solely as a native source dependency; no BCE runtime imports.
+add_subdirectory("${LLAMA_SOURCE}" upstream EXCLUDE_FROM_ALL)
+add_executable(bce-reference-build-probe reference_probe.cpp)
+target_compile_features(bce-reference-build-probe PRIVATE cxx_std_17)
+target_link_libraries(bce-reference-build-probe PRIVATE llama)
+set_target_properties(bce-reference-build-probe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

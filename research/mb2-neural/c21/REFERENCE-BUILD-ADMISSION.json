@@ -1,0 +1,91 @@
+{
+  "artifact_sha256": {
+    "REFERENCE-BUILD-ADMISSION.md": "68d8544b056beea2d9f532820bf5524457cb8867fdcfe1327645cda847045270",
+    "REFERENCE-EVALUATOR-MANDATE.md": "49786ed11f203cdc065a2d4f48ef5bf67a1dde44c7a4f04dd06095d54866841b",
+    "evidence-reference-build/focused-tests.txt": "a4a29b27b1892c5ab6ef0dff9f13929a0d1bee4835dd63bcfeb30164e340dc5a",
+    "evidence-reference-build/preflight.json": "868226c79be5f80a42b8b01dc4cf9889a203a014eab6639e860ae1e275bf0012",
+    "reference-build/CMakeLists.txt": "d5c802eed50cb91b23b7c2e04cbdf59e850205bde9dea4ff731c569b3e6d5005",
+    "reference-build/build_reference.py": "385dccd2f690abcbf5c6ce1502b6720e19c877b864c187b3e8803b3b6dbee272",
+    "reference-build/reference_probe.cpp": "224f5e4e9c2bcda9ff5cb1335e41c5876ded3b04707322fc6c00bc1ecf07f20d",
+    "reference-build/test_build_reference.py": "3cf6ed90f19e02dfc4cda30d2621469531d72a5632d69969c0a409fb22f04ab4"
+  },
+  "build": {
+    "binary_sha256": null,
+    "capture_harness": "NOT_IMPLEMENTED_OR_ADMITTED",
+    "compile_attempted": false,
+    "compiler_flags_effective": null,
+    "configure_attempted": false,
+    "dependency_hashes": null,
+    "evaluation_binary_sha256": null,
+    "model_context_verified": false,
+    "probe_run": false
+  },
+  "date": "2026-12-18",
+  "evaluator": {
+    "criteria_accepted": false,
+    "execution_permission": null,
+    "hidden_commitment": null,
+    "identity": null,
+    "rights_receipt": null,
+    "separation": null
+  },
+  "evidence": {
+    "ci": 0,
+    "external_execution_cost_usd": 0,
+    "historical_test_methods_reused": 76,
+    "independent_runs": 0,
+    "model_conversions": 0,
+    "model_downloads": 0,
+    "model_inference": 0,
+    "new_focused_python_test_methods_pass": 10,
+    "source_downloads": 0
+  },
+  "gates": {
+    "21A3": "PASS_LOCAL_STRUCTURAL",
+    "21B1": "HOLD_REFERENCE",
+    "21B2": "IMPLEMENTED_LOCAL_CONTROLS_HOLD_REFERENCE",
+    "G01": "GO_DEVELOPMENT",
+    "G02": "PASS",
+    "R2": "HOLD"
+  },
+  "governance": "GUIDED / no independent attestation",
+  "host": {
+    "architecture": "x86_64",
+    "available_ram_mib_observed": 9383,
+    "cmake": null,
+    "disk_free_gib_rounded": 18,
+    "g++": "14.2.0",
+    "gcc": "14.2.0",
+    "git": "2.56.1",
+    "ldd_available": true,
+    "make": "4.4.1",
+    "os": "Linux",
+    "other_hosts": "NOT_INSPECTED",
+    "python": "3.12.16",
+    "upstream_archive_network_route": "UNAVAILABLE"
+  },
+  "next": "material change: preinstalled CMake and eligible exact local source or one sanctioned acquisition; separate evaluator capture and freeze; no model execution",
+  "parent": "5a38b4e2bd0b1b4e8c2b75e31d515715a646d4b8",
+  "progress": {
+    "minimum_closed": 14,
+    "minimum_total": 33,
+    "roadmap_closed": 14,
+    "roadmap_total": 60
+  },
+  "protocol_sha256": "b8b4f0a952eb0d20bcb3f91e5d803f4d6d3b46d1aa06d1d457d2fb31fb02fe14",
+  "status": "BUILD_PREPARATION_LOCAL_CONTROLS_PASS_HOLD_REFERENCE",
+  "upstream": {
+    "archive_download_attempted": false,
+    "github_signature_report": {
+      "reason": "valid",
+      "verified": true
+    },
+    "local_signature_verified": false,
+    "local_source_available": false,
+    "repo": "ggml-org/llama.cpp",
+    "revision": "77d428cd108ce44220489bd8539ee296d18db498",
+    "source_acquisitions_authorized": 1,
+    "source_acquisitions_used": 0,
+    "tree": "77fafbee7b31b49223201f9213ffdfabcda47faf"
+  }
+}
