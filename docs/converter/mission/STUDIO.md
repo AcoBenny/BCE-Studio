@@ -4,7 +4,7 @@
 
 **Obiectiv** — Un utilizator alege un model, vede dacă încape și obține un Brain separat pe care îl poate deschide din nou.
 
-**UX1–UX3 PASS sursă/sintetic; GUI nativ și tehnologie asistivă NOT_RUN. UX4–UX6 rămân NOT_RUN/HOLD conform dependențelor.** [Dovada UX și inventarul rutelor](../../../research/mb2-neural/c21/STUDIO-UX.md). Pașii și criteriile rămân obligatorii pentru calificarea fizică. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**UX1–UX3 PASS sursă/sintetic; UX4–UX5 PASS intern în domeniul probelor sintetice/native, UX6 widgeturi native PASS (fără participant fizic, tehnologie asistivă, DPI complet sau instalator). Certificarea formală rămâne separată.** [Dovada UX și inventarul rutelor](../../../research/mb2-neural/c21/STUDIO-UX.md). Pașii și criteriile rămân obligatorii pentru calificarea fizică. Aplică [procedura comună](README.md) în limitele aprobării primite.
 
 [UX1](STUDIO.md#ux1) · [UX2](STUDIO.md#ux2) · [UX3](STUDIO.md#ux3) · [UX4](STUDIO.md#ux4) · [UX5](STUDIO.md#ux5) · [UX6](STUDIO.md#ux6)
 
@@ -14,7 +14,7 @@ Păstrează aplicația Tk și serviciile existente pentru primul produs. Un sing
 
 | Moment | Ce vede utilizatorul | Acțiunea principală | Dacă întâmpină o problemă |
 |---|---|---|---|
-| Prima pornire | „Transformă un model de pe calculator într-un fișier BCE. Originalul rămâne la locul lui.” | **Alege modelul** | Alternativă vizibilă **Am deja un Brain**. Pentru o întrerupere existentă apare **Continuă conversia**. |
+| Prima pornire | „Transformă un model de pe calculator într-un fișier BCE. Originalul rămâne la locul lui.” | **Alege modelul** | Alternativă vizibilă **Am deja un Brain**. Pentru o întrerupere existentă alege din nou originalul; după verificarea sursei și drepturilor apar **Recuperează checkpoint** și **Recuperează Brain publicat**. Descoperirea de către participant rămâne probă UX6. |
 | Alegere | Nume, format citit, progresul verificării și mesajul „Verific dacă îl poți folosi pe acest calculator.” | Verificare automată după selecție | **Alege alt fișier**. Director doar pentru colecții acceptate. |
 | Rezultat | „Poți genera text” sau „Pot citi fișierul, dar lipsește suportul pentru …”. Destinație, disc necesar și liber, memorie estimată, profil Automat. | **Convertește** doar dacă este permis | **Schimbă destinația**, **Vezi ce lipsește** sau **Alege alt model**. Nicio descărcare automată. |
 | Conversie | Faza curentă, progres în unități reale, locul salvării. „Poți continua mai târziu după salvarea progresului.” | **Pauză** când există checkpoint | **Oprește** explică efectul asupra lucrării parțiale. Nu confunda o cerere de oprire cu oprirea confirmată. |
@@ -147,7 +147,7 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX4
 
-**18.12.2026 · INTERNAL_RESTART_SOURCE_SYNTHETIC_PASS.** Explicit checkpoint picker and published Brain reconciliation, resume-only ticket/journal/prefix, three local focused tests PASS, native result pending. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md). Original acceptance unchanged.
+**18.12.2026 · INTERNAL_RESTART_WINDOWS_NATIVE_PASS.** Explicit checkpoint picker after fresh source inspection/rights confirmation and published Brain reconciliation; resume-only ticket/journal/prefix. Three new local tests PASS, four new Windows Native methods PASS run50389896452. No actual user/OS picker interaction certified. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md). Original acceptance unchanged.
 
 **18.12.2026 · INTERNAL_SOURCE_SYNTHETIC.** Shared worker, typed ticket progress/token ordering and explicit pause request/confirmation; same-session resume exercised through service. Restart checkpoint picker and native/physical UX evidence remain open. [Evidence](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md).
 
