@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   internal:
-    if: github.event.before == 'ab16cb0af80df9611f52f042b251ae08e67190f0' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
+    if: github.event.before == 'ff3e801de0941c9409ba31d9acdbffc6bb56a94e' && github.run_attempt == 1 && github.repository == 'AcoBenny/BCE-Studio'
     runs-on: windows-2022
     timeout-minutes: 15
     env:
@@ -28,5 +28,5 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check --retries 0 --only-binary=:all: numpy==2.2.6
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python research/mb2-neural/c21/test_product_execution.py
+          python research/mb2-neural/c21/test_product_execution.py ProductExecution -v
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

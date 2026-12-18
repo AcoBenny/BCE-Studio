@@ -43,7 +43,12 @@ class FileIdentity(unittest.TestCase):
 class ProductExecution(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup)
-        self.root=Path(t.name);self.src=self.root/'fixture.gguf';self.brain=self.root/'fixture.bcebrain'
+        # Windows runner TEMP can be an alias (short name or redirected path).
+        # Explicitly choose its resolved test directory before giving it to the
+        # product. Keep the product's no-linked-destination guard unchanged.
+        self.root=Path(t.name).resolve(strict=True)
+        self.assertEqual(self.root,self.root.resolve(strict=True))
+        self.src=self.root/'fixture.gguf';self.brain=self.root/'fixture.bcebrain'
         self.p=sp.Profile(self.root/'profiles','default');self.p.create()
         self.weights=td.fixture_model(self.src,True)
         self.assertEqual(sp.digest(self.src),sp.rights.FIXTURE_SOURCE)
