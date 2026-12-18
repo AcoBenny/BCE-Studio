@@ -1,6 +1,7 @@
 import tempfile,unittest,struct
+from pathlib import PureWindowsPath
 from pathlib import Path
-from build_windows import portable_capture,pe_x64,CAPTURE_SHA,sha,inject_probe
+from build_windows import portable_capture,pe_x64,CAPTURE_SHA,sha,inject_probe,cmake_path_arg
 class Controls(unittest.TestCase):
  def test_capture(self):
     p=Path(__file__).parent.parent.parent/'reference-capture/reference_capture.cpp'
@@ -15,6 +16,9 @@ class Controls(unittest.TestCase):
     self.assertNotIn('--model',out)
  def test_ambiguous_main(self):
     with self.assertRaises(RuntimeError):inject_probe('no main')
+ def test_windows_cmake_paths(self):
+    for key in ('LLAMA_SOURCE','CAPTURE_SOURCE','TOKENIZER_SOURCE'):
+       self.assertEqual(cmake_path_arg(key,PureWindowsPath(r'D:\a\_temp\folder with spaces\file.cpp')),f'-D{key}:FILEPATH=D:/a/_temp/folder with spaces/file.cpp')
  def test_changed_anchor(self):
     with self.assertRaises(RuntimeError): portable_capture('wrong')
  def test_pe(self):

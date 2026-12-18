@@ -70,6 +70,9 @@ def imports(p):
         check(not re.search(r'cuda|cudart|vulkan|opencl|llama|ggml',n,re.I),'unexpected backend')
         out[n.lower()]=sha(f)
     return out
+def cmake_path_arg(key,path):
+    # CMake scripts parse raw backslashes as escape sequences on Windows.
+    return f'-D{key}:FILEPATH={path.as_posix()}'
 def main(source,out):
     check(sys.platform=='win32' and os.environ.get('VSCMD_ARG_TGT_ARCH')=='x64','MSVC x64 developer prompt required')
     source=source.resolve();out=out.resolve()
@@ -86,7 +89,7 @@ def main(source,out):
     check(sha(original)==CAPTURE_SHA,'corrected capture source changed')
     generated=out/'capture_windows.cpp';generated.write_text(portable_capture(original.read_text()),encoding='utf-8')
     tokenizer=out/'tokenizer_windows.cpp';tokenizer.write_text(inject_probe((C21/'operator-kit/tokenizer_probe.cpp').read_text()).replace('../reference-capture/tokenizer_profile.hpp','tokenizer_profile.hpp'),encoding='utf-8')
-    args=['cmake','-S',HERE,'-B',build,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',f'-DLLAMA_SOURCE={source}',f'-DCAPTURE_SOURCE={generated}',f'-DTOKENIZER_SOURCE={tokenizer}','-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded']+[f'-D{k}:BOOL={v}' for k,v in sorted(FLAGS.items())]
+    args=['cmake','-S',HERE,'-B',build,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',cmake_path_arg('LLAMA_SOURCE',source),cmake_path_arg('CAPTURE_SOURCE',generated),cmake_path_arg('TOKENIZER_SOURCE',tokenizer),'-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded']+[f'-D{k}:BOOL={v}' for k,v in sorted(FLAGS.items())]
     run(args,180,log=out/'configure.txt')
     cache=build/'CMakeCache.txt';flags=verify_cache(cache.read_text())
     run(['cmake','--build',build,'--target',*TARGETS,'--parallel','2'],1050,log=out/'build.txt')
