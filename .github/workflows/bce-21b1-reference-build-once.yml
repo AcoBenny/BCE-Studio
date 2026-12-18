@@ -1,0 +1,127 @@
+name: BCE 21B1 pinned CPU reference build probe
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-21b1-reference-build-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bce-21b1-reference-build-once
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'dabd42873dde1fa71773cc3aeae93710f030abe4' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+      UPSTREAM_REV: '77d428cd108ce44220489bd8539ee296d18db498'
+      UPSTREAM_TREE: '77fafbee7b31b49223201f9213ffdfabcda47faf'
+      EVIDENCE: research/mb2-neural/c21/evidence-reference-ci
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            research/mb2-neural/c21/reference-build
+            research/mb2-neural/c21/evidence-reference-ci
+            docs/converter
+      - name: Gate exact job and preinstalled offline build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$RUNNER_OS" = Linux && test "$RUNNER_ARCH" = X64
+          mkdir -p "$EVIDENCE"
+          {
+            echo "run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT source=$GITHUB_SHA"
+            echo "runner=$RUNNER_OS/$RUNNER_ARCH image=${ImageOS:-unknown}/${ImageVersion:-unknown}"
+            for tool in git cmake gcc g++ make ldd python3 unshare setpriv; do command -v "$tool"; done
+            cmake --version; gcc --version; g++ --version; make --version; git --version; python3 --version
+            free -m; df -h "$RUNNER_TEMP"
+            sudo -n unshare --net -- true
+            echo "network namespace preflight PASS"
+          } 2>&1 | tee "$EVIDENCE/preflight.txt"
+      - name: Acquire pinned upstream source once (no model weights)
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/bce-21b1-upstream"
+          test ! -e "$source_dir"
+          git init -q "$source_dir"
+          git -C "$source_dir" remote add origin https://github.com/ggml-org/llama.cpp.git
+          printf 'source_fetch_attempt=1\n' > "$EVIDENCE/acquisition.txt"
+          git -C "$source_dir" -c fetch.fsckObjects=true -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=45 fetch --depth=1 --no-tags origin "$UPSTREAM_REV" 2>&1 | tee -a "$EVIDENCE/acquisition.txt"
+          git -C "$source_dir" -c filter.lfs.smudge= -c filter.lfs.required=false checkout --detach FETCH_HEAD 2>&1 | tee -a "$EVIDENCE/acquisition.txt"
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$UPSTREAM_REV"
+          test "$(git -C "$source_dir" rev-parse 'HEAD^{tree}')" = "$UPSTREAM_TREE"
+          printf 'revision=%s\ntree=%s\n' "$UPSTREAM_REV" "$UPSTREAM_TREE" >> "$EVIDENCE/acquisition.txt"
+      - name: Build once in isolated network namespace, verify model-free native probe
+        timeout-minutes: 23
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/bce-21b1-native"
+          driver="$GITHUB_WORKSPACE/research/mb2-neural/c21/reference-build/build_reference.py"
+          # sudo only establishes a network namespace; the compiler runs as the ordinary runner user.
+          sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --init-groups -- \
+            "$(command -v python3)" "$driver" --source "$RUNNER_TEMP/bce-21b1-upstream" --out "$out" --build \
+            2>&1 | tee "$EVIDENCE/driver-result.txt"
+          test -f "$out/build-probe-receipt.json"
+          cp "$out/build-probe-receipt.json" "$EVIDENCE/"
+          package="$RUNNER_TEMP/bce-21b1-artifact"
+          mkdir "$package"
+          cp "$out/build/bin/bce-reference-build-probe" "$package/"
+          cp "$out/build-probe-receipt.json" "$package/"
+          cp "$RUNNER_TEMP/bce-21b1-upstream/LICENSE" "$package/UPSTREAM-LICENSE"
+          (cd "$package"; sha256sum bce-reference-build-probe build-probe-receipt.json UPSTREAM-LICENSE > SHA256SUMS)
+          cp "$package/SHA256SUMS" "$EVIDENCE/artifact-sha256.txt"
+          cat "$EVIDENCE/artifact-sha256.txt"
+      - name: Upload model-free executable and receipt, short retention
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-21b1-reference-build-probe
+          path: ${{ runner.temp }}/bce-21b1-artifact
+          if-no-files-found: error
+          retention-days: 1
+      - name: Preserve build logs and durable evidence even on failure
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          CUSTODY_TOKEN: ${{ github.token }}
+          PRIOR_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$EVIDENCE"
+          out="$RUNNER_TEMP/bce-21b1-native"
+          for name in configure.txt build.txt; do
+            if test -f "$out/$name"; then cp "$out/$name" "$EVIDENCE/$name"; fi
+          done
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ['EVIDENCE'])
+          receipt=p/'build-probe-receipt.json'
+          result={'status':'HOLD_REFERENCE','job_status_before_custody':os.environ['PRIOR_STATUS'],
+                  'run_id':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                  'source_commit':os.environ['GITHUB_SHA'],'native_probe_receipt_present':receipt.exists(),
+                  'source_acquisition_attempted':(p/'acquisition.txt').exists(),
+                  'model_downloads':0,'model_inference':0,'reference_evaluation_binary_admitted':False,
+                  'independent_evaluator_admitted':False,'historical_methods_reused':76,'prior_build_driver_controls_reused':10}
+          (p/'ci-receipt.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+          print('BCE21B1_CI_RECEIPT '+json.dumps(result,sort_keys=True))
+          PY
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$EVIDENCE"
+          git commit -m 'BCE 21B1 preserve single reference build evidence [skip ci]'
+          auth="$(printf 'x-access-token:%s' "$CUSTODY_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/development/bce-llm-converter
