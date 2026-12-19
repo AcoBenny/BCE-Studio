@@ -60,13 +60,13 @@ class Registry:
         except BaseException:self.db.execute('ROLLBACK');raise
     def log(self,rev,action,key=None):
         require(self.db.execute('select count(*) from c19_event').fetchone()[0]<4096,'event budget exhausted')
-        self.db.execute('insert into c19_event(revision,action,key) values(?,?,?)',(rev,action,key))
+        return self.db.execute('insert into c19_event(revision,action,key) values(?,?,?)',(rev,action,key)).lastrowid
     def head(self,kind,expected):
         # Exhausted evidence budget is a fail-closed gate, not permission to reuse silently.
         require(self.db.execute('select count(*) from c19_event').fetchone()[0]<4096,'event budget exhausted')
-        return self.db.execute('select v.* from c19_version v join c19_head h on h.revision=v.id where h.kind=? and v.kind=? and v.source=? and v.stamp=? and v.valid=1',(kind,kind,expected,self.stamp)).fetchone()
-    def same(self,kind,expected,rev):
-        h=self.head(kind,expected);return h is not None and h['id']==rev
+        return self.db.execute("""select v.*, (select max(e.id) from c19_event e join c19_version ev on ev.id=e.revision where ev.kind=v.kind and e.action in ('ACTIVATE','ROLLBACK','INVALIDATE','FINITE_CONFLICT')) as generation from c19_version v join c19_head h on h.revision=v.id where h.kind=? and v.kind=? and v.source=? and v.stamp=? and v.valid=1 and exists (select 1 from c19_event e where e.revision=v.id and e.action in ('ACTIVATE','ROLLBACK'))""",(kind,kind,expected,self.stamp)).fetchone()
+    def same(self,kind,expected,rev,generation):
+        h=self.head(kind,expected);return h is not None and h['id']==rev and h['generation']==generation
     def activate(self,kind,path,expected,program=None,program_sha=None,*,session=None):
         require(kind in ('finite','text') and pc.sha(expected),'kind/source SHA')
         body=None
@@ -79,7 +79,12 @@ class Registry:
                 body=raw(a)
             else:require(program_sha is None,'program missing')
         else:
-            require(program is None and program_sha is None,'text program unsupported');verify_brain(path,expected,session)
+            require(program is None and program_sha is None,'text program unsupported')
+            import model_inventory as mi
+            manager=bc.BrainReader(path,expected) if session is None else session.lease(path,expected,session.scope)
+            with manager as reader:
+                _,_,decision,_,_=mi.from_brain(reader)
+                require(decision.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(decision.reasons))
         with self.tx():
             v=self.db.execute('select * from c19_version where kind=? and source=? and stamp=?',(kind,expected,self.stamp)).fetchone()
             if v is None:
@@ -87,23 +92,23 @@ class Registry:
                 rev=self.db.execute('insert into c19_version(kind,source,stamp,program,program_sha,valid) values(?,?,?,?,?,1)',(kind,expected,self.stamp,body,program_sha)).lastrowid
             else:
                 require(v['valid']==1 and v['program']==body and v['program_sha']==program_sha,'quarantined or changed capability; new revision required');rev=v['id']
-            self.db.execute('insert or replace into c19_head values(?,?)',(kind,rev));self.log(rev,'ACTIVATE')
-        return dict(revision=rev,kind=kind,source_sha256=expected,truth=None)
+            self.db.execute('insert or replace into c19_head values(?,?)',(kind,rev));generation=self.log(rev,'ACTIVATE')
+        return dict(revision=rev,generation=generation,kind=kind,source_sha256=expected,truth=None)
     def rollback(self,kind,revision):
         with self.tx():
             v=self.db.execute('select * from c19_version where id=? and kind=? and stamp=? and valid=1',(revision,kind,self.stamp)).fetchone()
             require(v is not None,'rollback revision unavailable')
-            self.db.execute('insert or replace into c19_head values(?,?)',(kind,revision));self.log(revision,'ROLLBACK')
-        return dict(revision=revision,truth=None)
+            self.db.execute('insert or replace into c19_head values(?,?)',(kind,revision));generation=self.log(revision,'ROLLBACK')
+        return dict(revision=revision,generation=generation,truth=None)
     def invalidate(self,kind,revision):
         with self.tx():
             require(self.db.execute('update c19_version set valid=0 where id=? and kind=? and valid=1',(revision,kind)).rowcount==1,'revision unavailable')
-            self.db.execute('delete from c19_head where kind=? and revision=?',(kind,revision));self.log(revision,'INVALIDATE')
-        return dict(revision=revision,invalidated=True,truth=None)
+            self.db.execute('delete from c19_head where kind=? and revision=?',(kind,revision));generation=self.log(revision,'INVALIDATE')
+        return dict(revision=revision,generation=generation,invalidated=True,truth=None)
     def finite(self,expected,group,x,path=None,audit=False):
         h=self.head('finite',expected)
         if h is None:return outcome('UNKNOWN',reason='no active revision')
-        rev=h['id'];source=pc.validate_source(pc.load(path,expected)) if path is not None else None
+        rev=h['id'];generation=h['generation'];source=pc.validate_source(pc.load(path,expected)) if path is not None else None
         if h['program'] is not None:
             require(expected==FINITE_SOURCE and h['program_sha']==FINITE_PROGRAM,'unqualified program')
             a=decode(h['program'],FINITE_PROGRAM);require(a['source_sha256']==expected and a['evidence_sha256']==FINITE_EVIDENCE,'provenance')
@@ -114,23 +119,28 @@ class Registry:
                     observed=pc.forward(source,group,x)
                     if observed!=candidate:
                         with self.tx():
+                            if not self.same('finite',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
                             self.db.execute('update c19_version set valid=0 where id=?',(rev,))
                             self.db.execute('delete from c19_head where kind=? and revision=?',('finite',rev))
-                            self.log(rev,'FINITE_CONFLICT',raw(dict(group=group,x=x,program=candidate,neural=observed)).decode())
-                        return outcome('CONFLICT',revision=rev,reason='finite differential disagreement')
-                if not self.same('finite',expected,rev):return outcome('UNKNOWN',reason='revision changed')
-                return outcome('COGNITIVE_C18',revision=rev,hypothesis=candidate,program_sha256=FINITE_PROGRAM)
+                            generation=self.log(rev,'FINITE_CONFLICT',raw(dict(group=group,x=x,program=candidate,neural=observed)).decode())
+                        return outcome('CONFLICT',revision=rev,generation=generation,reason='finite differential disagreement')
+                if not self.same('finite',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
+                return outcome('COGNITIVE_C18',revision=rev,generation=generation,hypothesis=candidate,program_sha256=FINITE_PROGRAM)
         if source is not None and pc.in_scope(source['groups'],source['max_x'],group,x):
             y=pc.forward(source,group,x)
-            if self.same('finite',expected,rev):return outcome('NEURAL_FINITE',revision=rev,hypothesis=y)
+            if self.same('finite',expected,rev,generation):return outcome('NEURAL_FINITE',revision=rev,generation=generation,hypothesis=y)
         return outcome('UNKNOWN',reason='out of scope or source absent')
-    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None,admission=None,session=None):
+    def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None,admission=None,session=None,expected_generation=None):
         require(pc.sha(expected) and type(prompt) is str and len(prompt)<=8192 and pc.integer(limit,1,512) and pc.integer(budget,1,128*1024**2),'request bound')
         h=self.head('text',expected)
         if h is None:return outcome('UNKNOWN',reason='no active revision')
-        rev=h['id'];inp=raw(dict(prompt=prompt,limit=limit,budget=budget));key=sha(inp)
+        rev=h['id'];generation=h['generation']
+        if expected_generation is not None and generation!=expected_generation:return outcome('UNKNOWN',reason='revision changed')
+        inp=raw(dict(prompt=prompt,limit=limit,budget=budget));key=sha(inp)
         if path is not None:verify_brain(path,expected,session)
-        if cancel is not None and cancel():return outcome('CANCELLED',status='CANCELLED',revision=rev)
+        if cancel is not None and cancel():
+            if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
+            return outcome('CANCELLED',status='CANCELLED',revision=rev,generation=generation)
         def entry():
             e=self.db.execute('select * from c19_entry where rev=? and key=?',(rev,key)).fetchone()
             if e is not None:
@@ -141,36 +151,42 @@ class Registry:
                 return e,result
             return None,None
         with self.tx():
-            if not self.same('text',expected,rev):return outcome('UNKNOWN',reason='revision changed')
+            if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
             e,result=entry()
-            if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,key=key)
+            if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,generation=generation,key=key)
             if e is not None and e['state']=='VERIFIED' and not audit:
-                return outcome('EXACT_NEURAL_REUSE',revision=rev,key=key,result=result)
+                return outcome('EXACT_NEURAL_REUSE',revision=rev,generation=generation,key=key,result=result)
         if path is None:return outcome('UNKNOWN',reason='exact qualified observation or source required')
         extra={}
         if cancel is not None:extra['cancel']=cancel
-        if on_token is not None:extra['on_token']=on_token
+        # Direct source previews are provisional; Studio C19 does not stream them.
+        if on_token is not None:
+            def preview(*args,**kwargs):
+                if self.same('text',expected,rev,generation):on_token(*args,**kwargs)
+            extra['on_token']=preview
         if admission is not None:extra['admission']=admission
         if session is not None:extra['session']=session
         result=direct_text(path,expected,prompt,limit,budget,**extra)
-        if result['stop_reason']=='CANCELLED':return outcome('NEURAL_C17',status='CANCELLED',revision=rev,key=key,result=result)
+        if result['stop_reason']=='CANCELLED':
+            if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
+            return outcome('NEURAL_C17',status='CANCELLED',revision=rev,generation=generation,key=key,result=result)
         body=raw(result);success=result['status']=='EXPERIMENTAL_GENERATION' and result['stop_reason'] in ('TOKEN_LIMIT','EOS','CONTEXT_LIMIT')
         with self.tx():
-            if not self.same('text',expected,rev):return outcome('UNKNOWN',reason='revision changed')
+            if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
             e,old=entry()
-            if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,key=key)
+            if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,generation=generation,key=key)
             if success:
                 if e is None:
                     require(self.db.execute('select count(*) from c19_entry').fetchone()[0]<1024,'entry budget exhausted')
                     self.db.execute('insert into c19_entry values(?,?,?,?,?,1,\'PENDING\',NULL,NULL)',(rev,key,inp,body,sha(body)));self.log(rev,'OBSERVE',key)
                 elif old!=result:
                     self.db.execute("update c19_entry set state='CONFLICT',conflict=?,conflict_sha=? where rev=? and key=?",(body,sha(body),rev,key));self.log(rev,'CONFLICT',key)
-                    return outcome('CONFLICT',revision=rev,key=key)
+                    return outcome('CONFLICT',revision=rev,generation=generation,key=key)
                 elif e['state']=='PENDING':
                     self.db.execute("update c19_entry set state='VERIFIED',count=2 where rev=? and key=?",(rev,key));self.log(rev,'VERIFY_EXACT',key)
             elif e is not None and e['state']=='VERIFIED':
                 self.db.execute("update c19_entry set state='CONFLICT',conflict=?,conflict_sha=? where rev=? and key=?",(body,sha(body),rev,key));self.log(rev,'CONFLICT',key)
-                return outcome('CONFLICT',revision=rev,key=key)
-        return outcome('NEURAL_C17',revision=rev,key=key,result=result)
+                return outcome('CONFLICT',revision=rev,generation=generation,key=key)
+        return outcome('NEURAL_C17',revision=rev,generation=generation,key=key,result=result)
     def status(self):
-        return dict(revisions=[dict(x) for x in self.db.execute('select id,kind,source,stamp,program_sha,valid from c19_version order by id')],heads=[dict(x) for x in self.db.execute('select * from c19_head')],entries=[dict(x) for x in self.db.execute('select state,count(*) as total from c19_entry group by state')],events=self.db.execute('select count(*) from c19_event').fetchone()[0],truth=None)
+        return dict(revisions=[dict(x) for x in self.db.execute('select id,kind,source,stamp,program_sha,valid from c19_version order by id')],heads=[dict(x) for x in self.db.execute("""select h.*, (select max(e.id) from c19_event e join c19_version v on v.id=e.revision where v.kind=h.kind and e.action in ('ACTIVATE','ROLLBACK','INVALIDATE','FINITE_CONFLICT')) as generation from c19_head h""")],entries=[dict(x) for x in self.db.execute('select state,count(*) as total from c19_entry group by state')],events=self.db.execute('select count(*) from c19_event').fetchone()[0],truth=None)

@@ -384,6 +384,14 @@ def prepare(p,source,target,cancel=None,progress=None,expected=None):
     require(v['source_sha256']==r['sha256'] and v.get('plan_id')==r['plan_id'],'source/plan binding')
     return dict(status='PREPARED',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
 @receipt.tracked
+def activate(p,path,expected):
+    check_sha(expected);c=receipt.check_profile(p.config())
+    admit(c,INTEGRITY_ALLOWANCE+c['budget_mib']*MIB)
+    with p.registry() as reg:
+        selection=reg.activate('text',path,expected)
+    return dict(status='ACTIVATED_EXPERIMENTAL',**selection)
+
+@receipt.tracked
 def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None):
     import resource_plan as rp
     import model_inventory as mi
@@ -396,6 +404,14 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
     if cancel is not None and cancel():
         receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
         return dict(status='CANCELLED',route=route,truth=None)
+    generation=None
+    if route=='C19':
+        require(not getattr(sys,'frozen',False),'C19 frozen runtime HOLD; select C17 explicitly')
+        if not os.path.lexists(p.db):return dict(route='UNKNOWN',reason='explicit activation required',truth=None)
+        with p.registry() as reg:
+            head=reg.head('text',expected)
+            if head is None:return dict(route='UNKNOWN',reason='explicit activation required',truth=None)
+            generation=head['generation']
     def plan_for(probe,count,header,phase='preflight'):
         request=Request('run',key(c),count,limit,route=route,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
         # C17 is read-only. C19 local registry has a bounded 16 MiB profile budget plus journal.
@@ -427,8 +443,8 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
                     result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
                     return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
                 with p.registry() as reg:
-                    if reg.head('text',expected) is None:reg.activate('text',path,expected,session=session)
-                    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
+                    # Publish C19 results only at terminal generation-checked return.
+                    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,admission=admission,session=session,expected_generation=generation)
             result=measured(call);receipt.check_profile(p.config())
             return dict(result,resource_plan=asdict(plan),custody=session.stats())
         finally:receipt.update(custody=session.stats())
@@ -459,7 +475,7 @@ def dispatch(op,p,**kw):
     if op in ('registry','rollback','invalidate'):
         with p.registry() as r:
             return r.status() if op=='registry' else getattr(r,op)(**kw)
-    return {'inspect':inspect,'confirm-rights':confirm_rights,'revoke-rights':revoke_rights,'convert':convert,'archive':archive,'prepare':prepare,'validate':validate,'load':load,'recover':recover,'run':run,'report':save_report}[op](p,**kw)
+    return {'inspect':inspect,'confirm-rights':confirm_rights,'revoke-rights':revoke_rights,'convert':convert,'archive':archive,'prepare':prepare,'validate':validate,'load':load,'recover':recover,'run':run,'activate':activate,'report':save_report}[op](p,**kw)
 
 FIXTURE_SHA='233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911'
 def fixture_source(brain,target):

@@ -4,10 +4,10 @@ from pathlib import Path
 from conversion_contracts import sha,key
 
 RUNTIME='C21-B-1'
-OPS={'inspect','prepare','convert','archive','validate','load','recover','run','confirm_rights','revoke_rights'}
+OPS={'activate','inspect','prepare','convert','archive','validate','load','recover','run','confirm_rights','revoke_rights'}
 DIGESTS={'sha256','source_sha256','brain_sha256','manifest_sha256','source_id','inventory_id','plan_id','profile_digest','technical_id','runtime_digest','operation_id','parent_operation_id','request_id','compatibility_digest','rights_evidence_digest'}
-COUNTS={'bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','evaluated_count','kv_positions','unemitted_byte_count','terminal_selection_count','byte_fallback_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
-STATES={'TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','FAILED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE','EXPERIMENTAL_GENERATION','GENERATION_REFUSED','CONFLICT','UNKNOWN'}
+COUNTS={'revision','generation','bytes','source_bytes','tensor_count','context','vocabulary','reused_bytes','horizon','kv_bytes','model_full_kv_bytes','estimated_array_bytes','cache_budget_bytes','available_ram_bytes','reserve_ram_bytes','additional_ram_bytes','available_disk_bytes','reserve_disk_bytes','additional_disk_bytes','wall_seconds','cpu_seconds','required_headroom_bytes','selected_count','emitted_count','special_stop_count','evaluated_count','kv_positions','unemitted_byte_count','terminal_selection_count','byte_fallback_count','prompt_tokens','output_limit','already_allocated_disk_bytes','activation_bytes','tile_bytes','prefetch_bytes','full_scans','source_hash_bytes','integrity_read_bytes','whole_hash_bytes','payload_hash_bytes','manifest_read_bytes','metadata_read_bytes','metadata_requested_bytes','tensor_read_bytes','tensor_requested_bytes','authenticated_pages','auth_index_bytes','copy_read_bytes','resume_read_bytes','copy_write_bytes','volume_probe_bytes','leases','reused_leases'}
+STATES={'ACTIVATED_EXPERIMENTAL','TEST','INSPECTED','PREPARED','CONTAINER_PASS','DECODER_SCHEMA_PASS','LOADED_EXPERIMENTAL','STRUCTURAL_ONLY','RECOVERED_PUBLISHED','CANCELLED','REFUSED','PAUSED','FAILED','REPORT_EXPORTED','EXPERIMENTAL_ONLY','NOT_QUALIFIED','HOLD','NOT_RUN','SCHEMA_PASS','UNSUPPORTED_FEATURE','EXPERIMENTAL_GENERATION','GENERATION_REFUSED','CONFLICT','UNKNOWN'}
 CODES={'SOURCE_CHANGED','UNSUPPORTED_FEATURE','LIMIT_EXCEEDED','RESOURCE_UNKNOWN','DISK_LOW','DESTINATION_BUSY','RESUME_MISMATCH','INTEGRITY_FAILED','INVALID_FORMAT','INVALID_REQUEST','INTERNAL_ERROR','CONFLICT','PAUSED','CANCELLED','OK','NOT_EXECUTABLE','RIGHTS_REQUIRED'}
 ENUMS={'status':STATES,'rights_scope':{'LOCAL_CONVERT_ONLY'},'rights_status':{'LOCAL_RIGHTS_CONFIRMED','RIGHTS_CONFIRMATION_REQUIRED','RIGHTS_UNAVAILABLE','RIGHTS_STORE_INVALID'},'route':{'C17','C19','NEURAL_C17','EXACT_NEURAL_REUSE','CONFLICT','UNKNOWN','CANCELLED'},'architecture':{'llama'},'decoder_status':{'SCHEMA_PASS','UNSUPPORTED_FEATURE'},'neural':{'EXPERIMENTAL_ONLY','NOT_QUALIFIED'},'semantic':{'HOLD'},'scope':{'STRUCTURAL_ONLY','REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP','EXACT_REQUEST_ESTIMATE_NOT_RSS_CAP','NOT_REAL_MODEL_QUALIFIED'},'operation':OPS,'runtime':{RUNTIME,'C21-A-1','C21-A-2'},'reason_code':CODES,'stop_reason':{'CANCELLED','TOKEN_LIMIT','CONTEXT_LIMIT','EOS','UNSUPPORTED_SPECIAL','UNSUPPORTED_PIECE'},'evidence':{'SCHEMA_ONLY_NOT_REAL_MODEL_QUALIFIED','LOCAL_OPERATION_NOT_INDEPENDENT'},'phase':{'terminal'},'measurement_source':{'HOST_AVAILABLE_AT_ADMISSION'},'device':{'cpu'},'admission_phase':{'preflight','allocation'}}
 BRANCHES={'inspection','conversion','validation','resource_plan','resource_preflight','product_resources','result','receipt','allocation_plan','custody'}
@@ -74,7 +74,7 @@ def tracked(fn):
             a=b.arguments;p=a['p'];state['profile_digest']=key(p.config())
             state['profile_local']=p.name
             expected=a.get('expected')
-            if sha(expected):state['brain_sha256' if fn.__name__ in ('validate','load','run') else 'source_sha256']=expected
+            if sha(expected):state['brain_sha256' if fn.__name__ in ('validate','load','run','activate') else 'source_sha256']=expected
             if 'route' in a:state['route']=a['route']
             if 'limit' in a:state['output_limit']=a['limit']
             if type(a.get('prompt')) is str and len(a['prompt'])<=256:state['local_prompt_digest']=key(a['prompt']) # not shareable
@@ -126,6 +126,8 @@ def tracked(fn):
                 state.update(evaluated_count=0,kv_positions=0,stop_reason='CANCELLED')
             if fn.__name__ in ('convert','archive','prepare','recover','validate','load') and sha(result.get('sha256')):state['brain_sha256']=result['sha256']
             if result.get('route'):state['route']=result['route']
+            for name in ('revision','generation'):
+                if type(result.get(name)) is int:state[name]=result[name]
             reason='CANCELLED' if status=='CANCELLED' else 'CONFLICT' if status=='CONFLICT' else 'NOT_EXECUTABLE' if status=='UNKNOWN' else 'UNSUPPORTED_FEATURE' if status=='GENERATION_REFUSED' or result.get('decoder_status')=='UNSUPPORTED_FEATURE' or status=='STRUCTURAL_ONLY' else 'OK'
             return dict(result,receipt=finish(state,status,reason,start))
         except Exception as exc:

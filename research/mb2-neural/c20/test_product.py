@@ -27,6 +27,7 @@ class Tests(unittest.TestCase):
         direct=ad.generate(self.brain,h,'ab',3)
         out=sp.run(self.p,self.brain,h,'ab',3,route='C17')
         self.assertEqual(out['result']['selected_ids'],direct['selected_ids'])
+        self.assertEqual(sp.activate(self.p,self.brain,h)['status'],'ACTIVATED_EXPERIMENTAL')
         for route in ['NEURAL_C17','NEURAL_C17','EXACT_NEURAL_REUSE']:
             x=sp.run(self.p,self.brain,h,'ab',3,route='C19')
             self.assertEqual(x['route'],route);self.assertEqual(x['result']['selected_ids'],direct['selected_ids']);self.assertIsNone(x['truth'])
@@ -70,7 +71,9 @@ class Tests(unittest.TestCase):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']
         other=sp.Profile(self.home,'other');other.create(budget_mib=2)
         self.assertEqual(other.config()['budget_mib'],2);self.assertEqual(self.p.config()['budget_mib'],4)
+        sp.activate(self.p,self.brain,h)
         for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19')
+        sp.activate(other,self.brain,h)
         self.assertEqual(sp.run(other,self.brain,h,'ab',3,route='C19')['route'],'NEURAL_C17')
         target=self.root/'profile.zip';r=self.p.export(target)
         restored=sp.Profile(self.home,'restored');restored.restore(target,r['sha256'])
@@ -94,6 +97,7 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):sp.run(self.p,self.brain,h,'ab',3,route='C19')
     def test_c19_cancelled_audit_not_conflict(self):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']
+        sp.activate(self.p,self.brain,h)
         for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19')
         stopped=False
         def stop_after_token(event):
@@ -105,6 +109,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(reg.text(h,'ab',3,self.brain)['route'],'EXACT_NEURAL_REUSE')
     def test_corrupt_registry_schema_and_link_profile(self):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']
+        sp.activate(self.p,self.brain,h)
         sp.run(self.p,self.brain,h,'ab',3,route='C19')
         with self.p.registry() as reg:reg.db.execute('create table rogue (payload text)')
         with self.assertRaises(ValueError):self.p.export(self.root/'bad.zip')

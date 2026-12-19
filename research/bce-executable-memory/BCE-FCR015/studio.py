@@ -646,7 +646,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             if op in ('prepare','convert') and isinstance(value,dict):
                 r=value.get('receipt') or {}
                 if not flow_source_sha.get() and isinstance(r.get('source_sha256'),str) and len(r['source_sha256'])==64:flow_source_sha.set(r['source_sha256'])
-        if op in ('inspect','prepare','convert','archive','validate','load','recover','run') and isinstance(last_product,dict):
+        if op in ('inspect','prepare','convert','archive','validate','load','recover','run','activate') and isinstance(last_product,dict):
             r=last_product.get('receipt') or {}
             if r.get('profile_local')==flow_profile.get() and r.get('operation_id'):args['parent_operation_id']=r['operation_id']
         submit('product-'+op,done=done,current=current,observe=pin,profile=flow_profile.get(),**args)
@@ -721,6 +721,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if op=='invalidate' and not messagebox.askyesno('Invalidate','Quarantine this revision?'):return
         fs(op,kind='text',revision=rev)
     fg=ttk.Frame(profiles);fg.pack(fill='x')
+    if not getattr(sys,'frozen',False):
+        button(fg,'Activate C19 (experimental)',lambda:fs('activate',path=flow_brain.get(),expected=flow_sha.get()))
     button(fg,'Registry',lambda:fs('registry'));button(fg,'Rollback',lambda:freg('rollback'));button(fg,'Invalidate',lambda:freg('invalidate'))
     ttk.Label(profiles,text='C20 settings and C19 text evidence only. Keep Brain and legacy graph backups separately.').pack(anchor='w')
     if not test and not context_test:

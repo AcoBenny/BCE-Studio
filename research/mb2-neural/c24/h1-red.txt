@@ -1,0 +1,51 @@
+test_explicit (__main__.Tests.test_explicit) ... FAIL
+test_finite_aba_conflict (__main__.Tests.test_finite_aba_conflict) ... FAIL
+test_structural_only (__main__.Tests.test_structural_only) ... FAIL
+test_text_reselection (__main__.Tests.test_text_reselection) ... FAIL
+
+======================================================================
+FAIL: test_explicit (__main__.Tests.test_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "research/mb2-neural/c24/test_registry.py", line 25, in test_explicit
+    self.assertEqual(out['route'],'UNKNOWN')
+AssertionError: 'NEURAL_C17' != 'UNKNOWN'
+- NEURAL_C17
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_finite_aba_conflict (__main__.Tests.test_finite_aba_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "research/mb2-neural/c24/test_registry.py", line 53, in test_finite_aba_conflict
+    self.assertEqual(r.finite(he.FINITE_SOURCE,1,18,F,audit=True)['route'],'UNKNOWN')
+AssertionError: 'CONFLICT' != 'UNKNOWN'
+- CONFLICT
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_structural_only (__main__.Tests.test_structural_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "research/mb2-neural/c24/test_registry.py", line 32, in test_structural_only
+    with self.assertRaises(ValueError):r.activate('text',S,digest(S))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_text_reselection (__main__.Tests.test_text_reselection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "research/mb2-neural/c24/test_registry.py", line 42, in test_text_reselection
+    self.assertEqual(out['route'],'UNKNOWN')
+AssertionError: 'NEURAL_C17' != 'UNKNOWN'
+- NEURAL_C17
++ UNKNOWN
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.112s
+
+FAILED (failures=4)
