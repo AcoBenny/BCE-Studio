@@ -1,5 +1,6 @@
 /* Win32 platform layer for the BCE Studio setup executable. */
 #include "bce_core.h"
+#include "bce_lifecycle_win.h"
 
 #include <windows.h>
 
@@ -86,7 +87,7 @@ static int win_stat(const char *path, int *is_dir, unsigned long long *size) {
 static FILE *win_fopen_read(const char *path) {
     wchar_t wide[BCE_MAX_PATH];
     if (to_wide(path, wide, BCE_MAX_PATH) != 0 || !safe_path(wide, 0)) return NULL;
-    return _wfopen(wide, L"rb");
+    return bce_native_checked_read(wide);
 }
 
 static FILE *win_fopen_write(const char *path) {
