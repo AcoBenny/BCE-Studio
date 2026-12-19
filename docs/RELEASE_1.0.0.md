@@ -10,9 +10,9 @@ distribution grant.
 |---|---|
 | File | `BCEStudio-1.0.0-Setup.exe` |
 | Size | 28,108,063 bytes |
-| SHA-256 | `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399` |
-| Built by | dispatch workflow run on `windows-2022`, job under the 15 minute cap |
-| Payload | 71 files + `manifest.bce`, container payload SHA-256 `c419c68a63a9919eb1877b67fe6eaaf7d099d4e24d728509e38acae5937a11b3` |
+| SHA-256 | `1cb9a2cfab233d4fd1a0522c3c83c7ff7eed54c9ca94542c1042b5e7dbf7276e` |
+| Built by | dispatch workflow run 50530091786 on `windows-2022`, job under the 15 minute cap |
+| Payload | 71 files + `manifest.bce`, container payload SHA-256 `ef1abcf0d2aa94447653e3bfdede1a2f2a2b0db27ebb337d140e215fdf2327dd` |
 | Native engine | `app/engine.exe`, 2,997,248 bytes, imports KERNEL32, ntdll and the shipped synch API set only (static CRT, no VCRUNTIME140) |
 | Setup executable | 105,472 bytes, imports KERNEL32, ADVAPI32, SHELL32, ole32 and shipped UCRT API sets only |
 | Runtime | official CPython 3.14.11 embeddable, `runtime/python314._pth` present |
@@ -20,6 +20,11 @@ distribution grant.
 The setup executable's own digest is embedded in the container footer, and the
 footer digest is what the installer validates before touching the disk, so a
 truncated or altered download stops with `HOLD` instead of installing.
+
+Each build has its own digest: the Rust engine binary is not byte-reproducible
+across runner invocations (three runs produced three engine digests with an
+identical source tree), so always compare against the receipt published with the
+same run, never against a digest from this note alone.
 
 ## What the artifact is
 

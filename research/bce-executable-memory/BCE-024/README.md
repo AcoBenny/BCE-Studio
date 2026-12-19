@@ -37,7 +37,10 @@ claims.
    written and asserted by a test.
 4. `bce_mkdirs` tried to create drive roots (`C:`) and UNC prefixes. Guarded, so
    installation does not depend on `CreateDirectory("C:")` behaviour.
-5. The setup executable imported `strchr`/`strrchr` through
+5. Shell links were created without `CoInitializeEx`, so every shortcut silently
+   fell back to a `.cmd` wrapper. COM is now initialised once and shut down at
+   exit; the qualification asserts the `.lnk` files and the removal path.
+6. The setup executable imported `strchr`/`strrchr` through
    `api-ms-win-crt-private-l1-1-0.dll` (not a shipped contract) when built with
    zig/mingw. Replaced by local scans; the PE now imports only KERNEL32,
    ADVAPI32, SHELL32, ole32 and shipped UCRT API sets, with no VCRUNTIME140
@@ -55,14 +58,16 @@ Local (Linux build host, Python 3.11):
   import, verified `power c = 48`, revision published and reopened.
 * `BCE-023-B` gate suite: 61/61 PASS after fix 1.
 
-Windows (GitHub Actions, `windows-2022`, one job under the 15 minute cap, run
-50527827587, attempt 1): every step succeeded.
+Windows (GitHub Actions, `windows-2022`, one job under the 15 minute cap):
+run 50530091786, attempt 1, every step succeeded.
 
 * Artifact `BCEStudio-1.0.0-Setup.exe`, 28,108,063 bytes, SHA-256
-  `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399`; container
-  payload SHA-256 `c419c68a63a9919eb1877b67fe6eaaf7d099d4e24d728509e38acae5937a11b3`;
+  `1cb9a2cfab233d4fd1a0522c3c83c7ff7eed54c9ca94542c1042b5e7dbf7276e`; container payload SHA-256 `ef1abcf0d2aa94447653e3bfdede1a2f2a2b0db27ebb337d140e215fdf2327dd`;
   72 ZIP entries, 71 manifest rows, no digest or size mismatch on re-verification
-  from the build host.
+  from the build host. Three consecutive runs produced three different engine and
+  artifact digests from the same source tree, so the Rust build is not
+  byte-reproducible on the runner; every digest is per build and recorded in that
+  build's receipt.
 * Rust engine built with `RUSTFLAGS=-C target-feature=+crt-static`; the resulting
   `engine.exe` imports only KERNEL32, ntdll and `api-ms-win-core-synch-l1-2-0`,
   so no redistributable VC runtime is needed next to it.
@@ -73,7 +78,10 @@ Windows (GitHub Actions, `windows-2022`, one job under the 15 minute cap, run
   `13768b6e...`), reference engine self-test (verified `power c = 48`, revision
   `9cf4ff31...`), tamper refusal for both `--verify` and `--uninstall`, uninstall
   with workspace preserved (5 files) and identical files plus identical workspace
-  revision after reinstall, final uninstall.
+  revision after reinstall, final uninstall. A second profile installed with the
+  real per-user integration enabled wrote the `HKCU` uninstall entry, created
+  `BCE Studio.lnk` in the Start Menu and on the Desktop, and removed all three on
+  uninstall (`shell_integration` step).
 * Reference lifecycle suites on the same runner: BCE-019, BCE-020, BCE-021 and
   BCE-022 exit 0 (recorded in `reference-suites.json`, non-blocking step because a
   Windows runner with real-time scanning takes about seven minutes for them).

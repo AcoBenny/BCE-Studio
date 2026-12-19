@@ -28,8 +28,7 @@ BCE Studio 1.0.0 is a per-user, offline Windows x64 package built from this tree
   assembles the payload from the official CPython embeddable archive, qualifies
   the real artifact end to end and publishes it to a build branch for the owner.
 - Released artifact: `BCEStudio-1.0.0-Setup.exe`, 28,108,063 bytes, SHA-256
-  `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399`, produced by the
-  dispatches Windows job (run 50527827587). The setup executable is 105,472 bytes
+  `1cb9a2cfab233d4fd1a0522c3c83c7ff7eed54c9ca94542c1042b5e7dbf7276e`, produced by the dispatched Windows job (run 50530091786). The setup executable is 105,472 bytes
   and imports only shipped Windows DLLs; the Rust engine is static-CRT with no
   VCRUNTIME140 dependency.
 - Verification in scope: container and per-file SHA-256, CRC-32, tamper refusal,
