@@ -7,6 +7,7 @@ import progressive_compiler as pc
 import brain_container as bc
 import adaptive_decoder as ad
 import registry_validation as rv
+import hybrid_cost as hc
 
 FINITE_SOURCE=rv.FINITE_SOURCE
 FINITE_PROGRAM=rv.FINITE_PROGRAM
@@ -24,8 +25,9 @@ def runtime():
     # Bind observations to code and numerical environment; frozen delivery requires new qualification.
     import numpy as np
     require(not getattr(sys,'frozen',False),'C19 frozen runtime not qualified')
-    names=('hybrid_engine.py','registry_validation.py','progressive_compiler.py','adaptive_decoder.py','neural_generation.py','llama_decoder.py','brain_container.py','brain_session.py','gguf_inspector.py','nli_operator.py')
-    return sha(raw([sys.version,np.__version__,sys.platform,platform.machine(),platform.node(),platform.processor(),[os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NPY_DISABLE_CPU_FEATURES')],*[sha((Path(__file__).parent/n).read_bytes()) for n in names]]))
+    names=('hybrid_engine.py','registry_validation.py','hybrid_cost.py','model_inventory.py','model_plan.py','conversion_contracts.py','resource_plan.py','studio_product.py','progressive_compiler.py','adaptive_decoder.py','neural_generation.py','llama_decoder.py','brain_container.py','brain_session.py','gguf_inspector.py','nli_operator.py')
+    blas_config=sha(raw(np.show_config(mode='dicts')))
+    return sha(raw([sys.version,np.__version__,blas_config,'CPU_GREEDY_LOWEST_ID_TIE',sys.platform,platform.machine(),platform.node(),platform.processor(),[os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NPY_DISABLE_CPU_FEATURES','OPENBLAS_CORETYPE','OMP_DYNAMIC','MKL_DYNAMIC')],*[sha((Path(__file__).parent/n).read_bytes()) for n in names]]))
 def outcome(route,**kw):return dict(route=route,truth=None,**kw)
 def observation(result):
     return rv.observation(result) if type(result) is dict else None
@@ -53,6 +55,7 @@ def instance(path):
     require(len(token)==64 and rv.is_sha(token.decode('ascii')),'registry instance identity')
     return token.decode('ascii')
 
+@hc.timed('brain_integrity')
 def verify_brain(path,expected,session=None):
     if session is not None:session.verify(path,expected,session.scope)
     else:
@@ -62,6 +65,7 @@ def direct_text(path,expected,prompt,limit,budget,*,cancel=None,on_token=None,ad
     fields=('status','scope','strategy','prompt_ids','selected_ids','generated_ids','text','stop_reason','context_length','kv_positions')
     return {k:result[k] for k in fields+tuple(k for k in ('unemitted_byte_count','terminal_selection_count') if k in result)}
 class Registry:
+    @hc.timed('registry_open','registry_opens')
     def __init__(self,path):
         path=Path(path)
         # Reject linked files and unexpected sidecars at both entry points.
@@ -96,34 +100,48 @@ class Registry:
     def __exit__(self,*args):self.db.close()
     @contextlib.contextmanager
     def tx(self):
-        self.db.execute('BEGIN IMMEDIATE')
-        try:yield;self.db.execute('COMMIT')
-        except BaseException:
-            if self.db.in_transaction:self.db.execute('ROLLBACK')
-            raise
+        with hc.phase('registry_transaction'):
+            self.db.execute('BEGIN IMMEDIATE')
+            self._event_writes=0
+            try:
+                yield
+                if self._event_writes:
+                    with hc.phase('journal_commit'):self.db.execute('COMMIT')
+                else:self.db.execute('COMMIT')
+                hc.count('journal_committed_events',self._event_writes)
+            except BaseException:
+                if self.db.in_transaction:self.db.execute('ROLLBACK')
+                raise
+            finally:self._event_writes=0
     def normal_capacity(self):
         # Reserve one event for each possible live revision, plus ample
         # SQLite pages for bounded invalidation metadata and journal work.
         require(self.db.execute('select count(*) from c19_event').fetchone()[0]<rv.MAX_EVENTS-rv.MAX_VERSIONS,'registry recovery event reserve')
         used=self.db.execute('pragma page_count').fetchone()[0]-self.db.execute('pragma freelist_count').fetchone()[0]
         require((self.page_cap-used)*self.page_size>=512*1024,'registry recovery page reserve')
+    @hc.timed('journal_append','journal_append_attempts')
     def log(self,rev,action,key=None):
         require(self.db.execute('select count(*) from c19_event').fetchone()[0]<rv.MAX_EVENTS,'event budget exhausted')
-        return self.db.execute('insert into c19_event(revision,action,key) values(?,?,?)',(rev,action,key)).lastrowid
+        event=self.db.execute('insert into c19_event(revision,action,key) values(?,?,?)',(rev,action,key)).lastrowid
+        if self.db.in_transaction:self._event_writes+=1
+        else:hc.count('journal_committed_events')
+        return event
+    @hc.timed('registry_selection','selection_checks')
     def head(self,kind,expected):
         # Exhausted evidence budget is a fail-closed gate, not permission to reuse silently.
         self.normal_capacity()
         return self.db.execute("""select v.*, (select max(e.id) from c19_event e join c19_version ev on ev.id=e.revision where ev.kind=v.kind and e.action in ('ACTIVATE','ROLLBACK','INVALIDATE','FINITE_CONFLICT')) as generation from c19_version v join c19_head h on h.revision=v.id where h.kind=? and v.kind=? and v.source=? and v.stamp=? and v.valid=1 and exists (select 1 from c19_event e where e.revision=v.id and e.action in ('ACTIVATE','ROLLBACK'))""",(kind,kind,expected,self.stamp)).fetchone()
     def same(self,kind,expected,rev,generation):
         h=self.head(kind,expected);return h is not None and h['id']==rev and h['generation']==generation
+    @hc.operation('C19_ACTIVATION',lambda self,kind,*a,**kw: 'FINITE' if kind=='finite' else 'TEXT')
     def activate(self,kind,path,expected,program=None,program_sha=None,*,session=None):
         require(kind in ('finite','text') and pc.sha(expected),'kind/source SHA')
         body=None
         if kind=='finite':
-            pc.validate_source(pc.load(path,expected))
+            with hc.phase('brain_integrity'):pc.validate_source(pc.load(path,expected))
             if program is not None:
                 require(expected==FINITE_SOURCE and program_sha==FINITE_PROGRAM,'C18 qualification not admitted')
-                a=pc.validate(pc.load(program,program_sha))
+                with hc.phase('brain_integrity'):a=pc.validate(pc.load(program,program_sha))
                 require(a['source_sha256']==expected and a['evidence_sha256']==FINITE_EVIDENCE,'C18 provenance')
                 body=raw(a)
             else:require(program_sha is None,'program missing')
@@ -131,9 +149,10 @@ class Registry:
             require(program is None and program_sha is None,'text program unsupported')
             import model_inventory as mi
             manager=bc.BrainReader(path,expected) if session is None else session.lease(path,expected,session.scope)
-            with manager as reader:
-                _,_,decision,_,_=mi.from_brain(reader)
-                require(decision.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(decision.reasons))
+            with hc.phase('brain_integrity'):
+                with manager as reader:
+                    _,_,decision,_,_=mi.from_brain(reader)
+                    require(decision.eligible,'UNSUPPORTED_FEATURE: '+ '; '.join(decision.reasons))
         with self.tx():
             self.normal_capacity()
             v=self.db.execute('select * from c19_version where kind=? and source=? and stamp=?',(kind,expected,self.stamp)).fetchone()
@@ -156,18 +175,23 @@ class Registry:
             require(self.db.execute('update c19_version set valid=0 where id=? and kind=? and valid=1',(revision,kind)).rowcount==1,'revision unavailable')
             self.db.execute('delete from c19_head where kind=? and revision=?',(kind,revision));generation=self.log(revision,'INVALIDATE')
         return dict(revision=revision,generation=generation,invalidated=True,truth=None)
+    @hc.operation('FINITE_EXPERIMENTAL','FINITE')
     def finite(self,expected,group,x,path=None,audit=False):
         h=self.head('finite',expected)
         if h is None:return outcome('UNKNOWN',reason='no active revision')
-        rev=h['id'];generation=h['generation'];source=pc.validate_source(pc.load(path,expected)) if path is not None else None
+        rev=h['id'];generation=h['generation']
+        with hc.phase('brain_integrity'):
+            source=pc.validate_source(pc.load(path,expected)) if path is not None else None
         if h['program'] is not None:
             require(expected==FINITE_SOURCE and h['program_sha']==FINITE_PROGRAM,'unqualified program')
             a=decode(h['program'],FINITE_PROGRAM);require(a['source_sha256']==expected and a['evidence_sha256']==FINITE_EVIDENCE,'provenance')
-            candidate=pc.Program(a).predict(group,x)
+            with hc.phase('finite_program'):
+                hc.count('finite_program_calls');candidate=pc.Program(a).predict(group,x)
             if candidate is not None:
                 if audit:
                     if source is None:return outcome('UNKNOWN',reason='audit requires source')
-                    observed=pc.forward(source,group,x)
+                    with hc.phase('finite_oracle'):
+                        hc.count('finite_oracle_calls');observed=pc.forward(source,group,x)
                     if observed!=candidate:
                         with self.tx():
                             if not self.same('finite',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
@@ -178,9 +202,11 @@ class Registry:
                 if not self.same('finite',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
                 return outcome('COGNITIVE_C18',revision=rev,generation=generation,hypothesis=candidate,program_sha256=FINITE_PROGRAM)
         if source is not None and pc.in_scope(source['groups'],source['max_x'],group,x):
-            y=pc.forward(source,group,x)
+            with hc.phase('finite_oracle'):
+                hc.count('finite_oracle_calls');y=pc.forward(source,group,x)
             if self.same('finite',expected,rev,generation):return outcome('NEURAL_FINITE',revision=rev,generation=generation,hypothesis=y)
         return outcome('UNKNOWN',reason='out of scope or source absent')
+    @hc.operation(lambda self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,**kw: 'C19_AUDIT_DIRECT' if audit is True and kw.get('persist',False) is True else 'C19_EXACT_OPT_IN' if kw.get('persist',False) is True else 'C19_PRIVATE_DIRECT','TEXT')
     def text(self,expected,prompt,limit,path=None,budget=ad.DEFAULT_BUDGET,audit=False,*,cancel=None,on_token=None,admission=None,session=None,expected_generation=None,persist=False):
         require(type(persist) is bool,'explicit persistence policy')
         require(pc.sha(expected) and type(prompt) is str and len(prompt)<=8192 and pc.integer(limit,1,512) and pc.integer(budget,1,128*1024**2),'request bound')
@@ -193,8 +219,10 @@ class Registry:
         if cancel is not None and cancel():
             if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
             return outcome('CANCELLED',status='CANCELLED',revision=rev,generation=generation)
+        @hc.timed('registry_index','index_lookups')
         def entry():
             e=self.db.execute('select * from c19_entry where rev=? and key=?',(rev,key)).fetchone()
+            hc.count('index_row_hits' if e is not None else 'index_row_misses')
             if e is not None:
                 require(e['input']==inp and e['state'] in ('PENDING','VERIFIED','REFUSED','CONFLICT'),'registry key/state')
                 result=decode(e['body'],e['sha'])
@@ -216,7 +244,9 @@ class Registry:
             e,result=entry() if persist else (None,None)
             if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,generation=generation,key=key)
             if e is not None and e['state']=='VERIFIED' and not audit:
+                if path is not None:hc.count('neural_calls_avoided')
                 return outcome('EXACT_NEURAL_REUSE',revision=rev,generation=generation,key=key,result=result,observation_state='VERIFIED',provisional=False,persisted=True)
+            if persist and not audit:hc.count('exact_misses')
         if path is None:return outcome('UNKNOWN',reason='exact qualified observation or source required')
         if persist:self.normal_capacity()
         extra={}
@@ -228,7 +258,8 @@ class Registry:
             extra['on_token']=preview
         if admission is not None:extra['admission']=admission
         if session is not None:extra['session']=session
-        result=direct_text(path,expected,prompt,limit,budget,**extra)
+        with hc.phase('neural_text'):
+            hc.count('neural_text_calls');result=direct_text(path,expected,prompt,limit,budget,**extra)
         if result['stop_reason']=='CANCELLED':
             if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
             return outcome('NEURAL_C17',status='CANCELLED',revision=rev,generation=generation,key=key,result=result,provisional=True)

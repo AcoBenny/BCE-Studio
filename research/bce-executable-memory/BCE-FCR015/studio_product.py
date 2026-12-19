@@ -5,6 +5,7 @@ import brain_container as bc
 from brain_session import BrainSession
 import gguf_inspector as gg
 import operation_report as receipt
+import hybrid_cost as hc
 import studio_rights as rights
 from dataclasses import asdict
 from conversion_contracts import BuildTicket,Request,key
@@ -384,6 +385,7 @@ def prepare(p,source,target,cancel=None,progress=None,expected=None):
     require(v['source_sha256']==r['sha256'] and v.get('plan_id')==r['plan_id'],'source/plan binding')
     return dict(status='PREPARED',sha256=built['sha256'],inspection=r,conversion=built,validation=v)
 @receipt.tracked
+@hc.operation('C19_ACTIVATION','TEXT',boundary='SERVICE_BODY',receipt_update=receipt.update)
 def activate(p,path,expected):
     check_sha(expected);c=receipt.check_profile(p.config())
     admit(c,INTEGRITY_ALLOWANCE+c['budget_mib']*MIB)
@@ -391,7 +393,13 @@ def activate(p,path,expected):
         selection=reg.activate('text',path,expected)
     return dict(status='ACTIVATED_EXPERIMENTAL',**selection)
 
+def run_policy(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None,persist=False):
+    if route=='C17':return 'C17_DIRECT'
+    if route=='C19':return 'C19_EXACT_OPT_IN' if persist is True else 'C19_PRIVATE_DIRECT'
+    return 'INVALID_POLICY'
+
 @receipt.tracked
+@hc.operation(run_policy,'TEXT',boundary='SERVICE_BODY',receipt_update=receipt.update)
 def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None,persist=False):
     require(type(persist) is bool and (route=='C19' or not persist),'explicit C19 persistence policy')
     import resource_plan as rp
@@ -424,10 +432,11 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
         return plan
     with BrainSession(path,expected,key([p.name,c,receipt.RUNTIME,receipt.runtime_digest()])) as session:
         try:
-            with session.lease(path,expected,session.scope) as r:
-                _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
-                receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-                count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
+            with hc.phase('brain_preflight'):
+                with session.lease(path,expected,session.scope) as r:
+                    _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
+                    receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+                    count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
             if cancel is not None and cancel():
                 receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)
                 return dict(status='CANCELLED',route=route,truth=None,resource_plan=asdict(plan))
@@ -441,7 +450,8 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
                 receipt.check_profile(p.config());admit(c,plan.additional_ram_bytes)
                 if route=='C17':
                     import adaptive_decoder as ad
-                    result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
+                    with hc.phase('neural_text'):
+                        hc.count('neural_text_calls');result=ad.generate(path,expected,prompt,limit,budget=budget,cancel=cancel,on_token=on_token,admission=admission,session=session)
                     return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
                 with p.registry() as reg:
                     # Publish C19 results only at terminal generation-checked return.
