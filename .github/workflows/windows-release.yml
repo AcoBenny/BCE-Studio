@@ -86,14 +86,14 @@ jobs:
             $env:RUSTFLAGS = "-C target-feature=+crt-static"
           }
           "RUSTFLAGS=$env:RUSTFLAGS" | Out-File -Append engine-build.log
-          cargo build --locked --release --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml 2>&1 | Tee-Object -FilePath engine-build.log -Append
+          cargo build --locked --release --manifest-path research/bce-executable-memory/BCE-022-R2/native/BCE-011-D/Cargo.toml 2>&1 | Tee-Object -FilePath engine-build.log -Append
           $code = $LASTEXITCODE
           "cargo exit code: $code" | Out-File -Append engine-build.log
           if ($code -ne 0) {
             Get-Content engine-build.log -Tail 60
             throw "cargo build failed with exit code $code"
           }
-          $exe = "BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime.exe"
+          $exe = "research/bce-executable-memory/BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime.exe"
           if (-not (Test-Path $exe)) { throw "engine executable missing" }
           Get-Item $exe | Select-Object FullName,Length
           "STEP engine-ok" | Out-File -Append steps.txt
@@ -152,7 +152,7 @@ jobs:
           python -B tools/build_payload.py `
             --out payload `
             --version 1.0.0 `
-            --engine BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime.exe `
+            --engine research/bce-executable-memory/BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime.exe `
             --runtime-zip python-embed.zip `
             --runtime-sha256 $env:RUNTIME_SHA256 `
             --notices app/NOTICES.txt
