@@ -814,6 +814,52 @@ done:
     return rc;
 }
 
+/* Cooperative preflight for interrupted removal. The receipt is external
+ * to the payload and must remain under the caller's owned, leased root.
+ * No deletion here: a successful preflight is not a deletion authorization. */
+int bce_owned_subset_verify(const char *dir, const char *receipt,
+                            const unsigned char expected[32],
+                            char *err, size_t errcap) {
+    unsigned char hash[32];
+    char version[64];
+    manifest_row *rows = NULL;
+    unsigned count = 0, i;
+    path_list actual = {NULL, 0, 0};
+    int rc = -1;
+    if (!expected || bce_sha256_file(receipt, hash) != 0 ||
+        memcmp(hash, expected, 32) != 0) {
+        fail(err, errcap, "trusted removal receipt mismatch");
+        return -1;
+    }
+    if (load_manifest(receipt, version, sizeof(version), &rows, &count, err, errcap) != 0)
+        return -1;
+    if (walk_dir(dir, "", &actual, err, errcap) != 0) goto done;
+    for (i = 0; i < (unsigned)actual.count; ++i) {
+        unsigned j;
+        char full[BCE_MAX_PATH];
+        int is_dir;
+        unsigned long long size;
+        for (j = 0; j < count; ++j)
+            if (strcmp(actual.paths[i], rows[j].path) == 0) break;
+        if (j == count || bce_join(full, sizeof(full), dir, actual.paths[i]) != 0 ||
+            BCE_PLATFORM.stat(full, &is_dir, &size) != 0 || is_dir ||
+            size != rows[j].size || bce_sha256_file(full, hash) != 0 ||
+            memcmp(hash, rows[j].digest, 32) != 0) {
+            fail(err, errcap, "unknown or modified survivor: %s", actual.paths[i]);
+            goto done;
+        }
+    }
+    if (bce_sha256_file(receipt, hash) != 0 || memcmp(hash, expected, 32) != 0) {
+        fail(err, errcap, "removal receipt changed");
+        goto done;
+    }
+    rc = 0;
+done:
+    path_list_free(&actual);
+    free(rows);
+    return rc;
+}
+
 /* ---------- package container: [payload bytes][64-byte footer] ---------- */
 
 int bce_package_read(const char *path, unsigned char **zip_data, size_t *zip_len,
