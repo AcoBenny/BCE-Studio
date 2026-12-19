@@ -47,6 +47,11 @@ defaults:
   run:
     shell: pwsh
 
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  PYTHONDONTWRITEBYTECODE: "1"
+
 jobs:
   build:
     name: Windows x64 build, tests and qualification
@@ -104,7 +109,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $root = $env:GITHUB_WORKSPACE
-          "=== regression tests ===" | Out-File -FilePath tests.log -Encoding utf8
+          "=== regression tests ===" | Out-File -FilePath "$env:GITHUB_WORKSPACE/tests.log" -Encoding utf8
           $suites = @(
             @{ dir = "BCE-017"; mod = "test_studio" },
             @{ dir = "BCE-017"; mod = "test_http" },
@@ -121,8 +126,8 @@ jobs:
             Push-Location "$root/research/bce-executable-memory/$($suite.dir)"
             $out = python -B -m unittest $suite.mod *>&1 | Out-String
             $code = $LASTEXITCODE
-            "=== $($suite.dir)/$($suite.mod) exit=$code" | Out-File -Append tests.log -Encoding utf8
-            $out | Out-File -Append tests.log -Encoding utf8
+            "=== $($suite.dir)/$($suite.mod) exit=$code" | Out-File -Append "$root/tests.log" -Encoding utf8
+            $out | Out-File -Append "$root/tests.log" -Encoding utf8
             if ($code -ne 0) { Write-Host $out; $failed += "$($suite.dir)/$($suite.mod)" }
             Pop-Location
           }
