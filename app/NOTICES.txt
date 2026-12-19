@@ -1,0 +1,35 @@
+BCE Studio 1.0.0 - third-party notices
+
+1. Python
+   The Windows package embeds the unmodified official CPython "embeddable
+   package" archive published by the Python Software Foundation. Its license and
+   incorporated notices travel with the runtime as runtime/LICENSE.txt. Source:
+   https://www.python.org/downloads/windows/ . No endorsement by the PSF is
+   implied. The interpreter is not modified; only the archive's own files are
+   extracted under runtime/.
+
+2. SQLite
+   SQLite is bundled inside the official CPython archive (sqlite3.dll and
+   _sqlite3.pyd). SQLite is in the public domain:
+   https://www.sqlite.org/copyright.html
+
+3. Microsoft Visual C++ runtime
+   The official CPython archive includes vcruntime140.dll and vcruntime140_1.dll.
+   These remain Microsoft redistributable components governed by the Microsoft
+   license terms; they are not relicensed here.
+
+4. Rust native engine (optional component, engine.exe)
+   Built from the repository's own pinned crates. Registry dependencies and
+   their license declarations at build time are recorded in
+   BUILD_RECEIPT.json next to this file and in the build log of the workflow
+   that produced the artifact. Transitive crates keep their own licenses; this
+   candidate does not claim a completed legal clearance review.
+
+5. Interface fonts, images and assets
+   None. The interface ships as local HTML/CSS/JS text with no external assets,
+   no remote fonts and no analytics.
+
+6. Research sources
+   Every Python module is copied byte for byte from research/bce-executable-memory
+   at the commit recorded in PROVENANCE.json. Only the documented theme overlay is
+   appended to delivery copies of studio.css and the page scripts.

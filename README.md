@@ -6,10 +6,34 @@ Binary Cognitive Engine: research and standalone offline Windows application can
 
 ## Continuity
 - [Master checkpoint](research/bce-executable-memory/CHECKPOINT.md)
+- [Windows delivery 1.0.0](research/bce-executable-memory/BCE-024/README.md)
+- [Release notes and local test guide](docs/RELEASE_1.0.0.md)
+- [Installer architecture](installer/README.md)
 - [Standalone portability R2](research/bce-executable-memory/BCE-023-B/PORTABILITY_R2.md)
 - [Smart Dependency Manager plan](research/bce-executable-memory/BCE-SDM-001/IMPLEMENTATION_PLAN.md)
 
 The exact imported history at 65c7936e3eb83d5ae4a862626e7ed500ab8f9492 contains 86 BCE-only commits and 487 files, verified against the source path, mode and Git blob identities. The project costs were retained as expressly authorized by the owner. Original history was path-filtered, so commit IDs changed; original file bytes, including historical manifests, are unchanged at the import commit. Private original history and old-to-new commit mapping are retained by the owner. Historical links into the private JARVIS repository may require access.
 
 ## Current status
-BCE Studio 0.7 is a candidate, not a released executable. R1 Windows engine compilation passed but distribution failed on a DLL dependency. R2 portability preparation and SDM-001 policy evidence are available; R2 native qualification and SDM Windows integration remain open. No active workflows imported. No binary distribution or license grant is implied by source publication. Future development and evidence are recorded here; any CI execution remains subject to owner approval.
+BCE Studio 1.0.0 is a per-user, offline Windows x64 package built from this tree.
+
+- The `0.7` candidate and its R2/R2.1 evidence remain unchanged and are retained as
+  history. The R1 distribution blocker (a VCRUNTIME140 dependency) is closed: the
+  setup executable and the Rust engine are built against a static CRT.
+- `app/`, `tools/` and `installer/` contain the product layer: pinned application
+  sources, the launcher, the payload builder, and a native Win32 setup with a
+  portable core. `docs/RELEASE_1.0.0.md` is the local install/test guide.
+- The authoritative build is a dispatch-only Windows workflow with a single job
+  under a 15 minute cap. It compiles the engine, runs the regression suites,
+  assembles the payload from the official CPython embeddable archive, qualifies
+  the real artifact end to end and publishes it to a build branch for the owner.
+- Verification in scope: container and per-file SHA-256, CRC-32, tamper refusal,
+  install/verify/uninstall/reinstall with workspace preservation, native and
+  reference engine self-tests with a verified `48 W` answer over loopback.
+- Still open and not claimed: physical Windows desktop interaction, Defender and
+  SmartScreen behaviour, independent review, code signing, full license clearance,
+  soak/concurrency boundaries and any performance or intelligence claim.
+
+No binary distribution or license grant is implied by source publication. The
+artifact exists for the owner's local testing; publishing it publicly remains the
+owner's decision.

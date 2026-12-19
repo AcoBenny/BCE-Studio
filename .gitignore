@@ -1,0 +1,15 @@
+# Build outputs (the release artifact is published from CI, never committed to main)
+dist/
+payload/
+*.payload.zip
+*.exe
+!installer/**/*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local test scratch
+workspace-dev/
+*.log

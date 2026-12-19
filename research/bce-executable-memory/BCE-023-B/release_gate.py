@@ -1,4 +1,5 @@
 """Fail-closed input and notice collection for the private Windows candidate."""
+import os
 import argparse, hashlib, json, re, io, tarfile, tomllib, zipfile, subprocess
 from pathlib import Path, PurePosixPath
 
@@ -92,8 +93,19 @@ RUST_REUSE_PINS={
     'Unicode-3.0.txt':'ee8e69b233293872fcb4d6d4930ec196b63626e7',
 }
 
+def is_junction(p):
+    # Path.is_junction exists from Python 3.12; keep the gate runnable on 3.11.
+    fn = getattr(p, 'is_junction', None)
+    if fn is not None:
+        return bool(fn())
+    if os.name != 'nt':
+        return False
+    import stat
+    attrs = getattr(p.lstat(), 'st_file_attributes', 0)
+    return bool(attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
 def unlinked(p):
-    return not p.is_symlink() and not p.is_junction()
+    return not p.is_symlink() and not is_junction(p)
 
 def rust_identity(sysroot):
     exe=sysroot/'bin/rustc.exe'
