@@ -30,6 +30,11 @@ on:
         description: "Branch that receives the built artifact"
         required: true
         default: "build/windows-release"
+      static_crt:
+        description: "Static CRT for the Rust engine (avoids redistributable DLLs)"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
 
 permissions:
   contents: write
@@ -73,12 +78,25 @@ jobs:
 
       - name: Build the Rust native engine
         env:
-          RUSTFLAGS: "-C target-feature=+crt-static"
+          STATIC_CRT: ${{ inputs.static_crt || 'true' }}
         run: |
-          cargo build --locked --release --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml 2>&1 | Tee-Object -FilePath engine-build.log
+          rustc --version | Out-File -Append steps.txt
+          cargo --version | Out-File -Append steps.txt
+          if ($env:STATIC_CRT -eq "true") {
+            $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          }
+          "RUSTFLAGS=$env:RUSTFLAGS" | Out-File -Append engine-build.log
+          cargo build --locked --release --manifest-path BCE-022-R2/native/BCE-011-D/Cargo.toml 2>&1 | Tee-Object -FilePath engine-build.log -Append
+          $code = $LASTEXITCODE
+          "cargo exit code: $code" | Out-File -Append engine-build.log
+          if ($code -ne 0) {
+            Get-Content engine-build.log -Tail 60
+            throw "cargo build failed with exit code $code"
+          }
           $exe = "BCE-022-R2/native/BCE-011-D/target/release/bce-native-runtime.exe"
           if (-not (Test-Path $exe)) { throw "engine executable missing" }
           Get-Item $exe | Select-Object FullName,Length
+          "STEP engine-ok" | Out-File -Append steps.txt
 
       - name: Regression tests of the packaged application sources
         env:
@@ -127,6 +145,7 @@ jobs:
           }
           "RUNTIME_SHA256=$actual" | Out-File -FilePath $env:GITHUB_ENV -Append
           Write-Host "runtime archive size: $((Get-Item python-embed.zip).Length)"
+          "STEP fetch-ok" | Out-File -Append steps.txt
 
       - name: Assemble the payload
         run: |
@@ -161,6 +180,25 @@ jobs:
           $hash = (Get-FileHash -Algorithm SHA256 "dist/BCEStudio-1.0.0-Setup.exe").Hash.ToLower()
           "$hash  BCEStudio-1.0.0-Setup.exe" | Out-File -Encoding ascii dist/SHA256SUMS.txt
           Write-Host "artifact sha256: $hash"
+
+      - name: Publish diagnostics
+        if: always()
+        env:
+          DIAG_BRANCH: build/windows-diag
+          RUN_STATUS: ${{ job.status }}
+        run: |
+          if (-not (Test-Path steps.txt)) { "no step markers" | Out-File steps.txt }
+          "job status: $env:RUN_STATUS" | Out-File -Append steps.txt
+          "run: $env:GITHUB_RUN_ID attempt: $env:GITHUB_RUN_ATTEMPT" | Out-File -Append steps.txt
+          if (Test-Path engine-build.log) {
+            Get-Content engine-build.log -Tail 400 | Out-File -Append steps.txt
+          }
+          git config user.name "BCE build runner"
+          git config user.email "bce-build@users.noreply.github.com"
+          git checkout -B $env:DIAG_BRANCH
+          git add -f steps.txt
+          git commit -m "diagnostics: run $env:GITHUB_RUN_ID" || Write-Host "nothing to commit"
+          git push --force origin "HEAD:refs/heads/$env:DIAG_BRANCH"
 
       - name: Publish the artifact to the build branch
         env:

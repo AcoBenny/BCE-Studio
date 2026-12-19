@@ -144,6 +144,12 @@ def main(argv=None):
     pins = stage_app(args.out, args.engine, args.version)
     stage_runtime(args.out, args.runtime_dir, args.runtime_zip, args.runtime_sha256,
                   args.allow_native_mismatch)
+    if args.engine is not None:
+        # The official interpreter archive carries the Microsoft VC runtime. If the
+        # engine was linked dynamically it needs the same DLLs next to itself, so
+        # copy them into app/ (the engine's own directory) without renaming.
+        for candidate in sorted((args.out / "runtime").glob("vcruntime140*.dll")):
+            shutil.copyfile(candidate, args.out / "app" / candidate.name)
     if args.notices is not None:
         shutil.copyfile(args.notices, args.out / "THIRD_PARTY_NOTICES.txt")
     else:
