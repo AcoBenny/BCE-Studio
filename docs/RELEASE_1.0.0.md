@@ -4,6 +4,23 @@ Status: **release candidate, qualified inside the measured scope below**. It is
 not an independent certification, not a signed publisher build and not a public
 distribution grant.
 
+## Released artifact
+
+| Field | Value |
+|---|---|
+| File | `BCEStudio-1.0.0-Setup.exe` |
+| Size | 28,108,063 bytes |
+| SHA-256 | `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399` |
+| Built by | dispatch workflow run on `windows-2022`, job under the 15 minute cap |
+| Payload | 71 files + `manifest.bce`, container payload SHA-256 `c419c68a63a9919eb1877b67fe6eaaf7d099d4e24d728509e38acae5937a11b3` |
+| Native engine | `app/engine.exe`, 2,997,248 bytes, imports KERNEL32, ntdll and the shipped synch API set only (static CRT, no VCRUNTIME140) |
+| Setup executable | 105,472 bytes, imports KERNEL32, ADVAPI32, SHELL32, ole32 and shipped UCRT API sets only |
+| Runtime | official CPython 3.14.11 embeddable, `runtime/python314._pth` present |
+
+The setup executable's own digest is embedded in the container footer, and the
+footer digest is what the installer validates before touching the disk, so a
+truncated or altered download stops with `HOLD` instead of installing.
+
 ## What the artifact is
 
 `BCEStudio-1.0.0-Setup.exe` is a self-contained, per-user, offline Windows x64

@@ -27,9 +27,15 @@ BCE Studio 1.0.0 is a per-user, offline Windows x64 package built from this tree
   under a 15 minute cap. It compiles the engine, runs the regression suites,
   assembles the payload from the official CPython embeddable archive, qualifies
   the real artifact end to end and publishes it to a build branch for the owner.
+- Released artifact: `BCEStudio-1.0.0-Setup.exe`, 28,108,063 bytes, SHA-256
+  `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399`, produced by the
+  dispatches Windows job (run 50527827587). The setup executable is 105,472 bytes
+  and imports only shipped Windows DLLs; the Rust engine is static-CRT with no
+  VCRUNTIME140 dependency.
 - Verification in scope: container and per-file SHA-256, CRC-32, tamper refusal,
   install/verify/uninstall/reinstall with workspace preservation, native and
-  reference engine self-tests with a verified `48 W` answer over loopback.
+  reference engine self-tests with a verified `48 W` answer over loopback, and the
+  BCE-017/019/020/021/022 regression suites on the same Windows runner.
 - Still open and not claimed: physical Windows desktop interaction, Defender and
   SmartScreen behaviour, independent review, code signing, full license clearance,
   soak/concurrency boundaries and any performance or intelligence claim.

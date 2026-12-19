@@ -55,10 +55,30 @@ Local (Linux build host, Python 3.11):
   import, verified `power c = 48`, revision published and reopened.
 * `BCE-023-B` gate suite: 61/61 PASS after fix 1.
 
-Windows (GitHub Actions, `windows-2022`, one job under 15 minutes): see the
-qualification receipt produced by `tools/qualify_windows.py` — install, verify,
-native engine self-test, reference engine self-test, tamper refusal for both
-verify and uninstall, uninstall/reinstall with workspace and revision preserved.
+Windows (GitHub Actions, `windows-2022`, one job under the 15 minute cap, run
+50527827587, attempt 1): every step succeeded.
+
+* Artifact `BCEStudio-1.0.0-Setup.exe`, 28,108,063 bytes, SHA-256
+  `5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399`; container
+  payload SHA-256 `c419c68a63a9919eb1877b67fe6eaaf7d099d4e24d728509e38acae5937a11b3`;
+  72 ZIP entries, 71 manifest rows, no digest or size mismatch on re-verification
+  from the build host.
+* Rust engine built with `RUSTFLAGS=-C target-feature=+crt-static`; the resulting
+  `engine.exe` imports only KERNEL32, ntdll and `api-ms-win-core-synch-l1-2-0`,
+  so no redistributable VC runtime is needed next to it.
+* Setup executable imports only KERNEL32, ADVAPI32, SHELL32, ole32 and shipped UCRT
+  API sets; machine type x86_64; 105,472 bytes.
+* Qualification receipt (`qualification.json`): install, verify, native engine
+  self-test (5 pages, verified `power c = 48`, revision
+  `13768b6e...`), reference engine self-test (verified `power c = 48`, revision
+  `9cf4ff31...`), tamper refusal for both `--verify` and `--uninstall`, uninstall
+  with workspace preserved (5 files) and identical files plus identical workspace
+  revision after reinstall, final uninstall.
+* Reference lifecycle suites on the same runner: BCE-019, BCE-020, BCE-021 and
+  BCE-022 exit 0 (recorded in `reference-suites.json`, non-blocking step because a
+  Windows runner with real-time scanning takes about seven minutes for them).
+* Fast regression gate on the runner: BCE-017 `test_studio`, BCE-SDM-001 policy
+  tests, BCE-017 `test_http` and BCE-012 `test_bridge` as scripts — all exit 0.
 
 ## Open gates (unchanged, not claimed)
 
