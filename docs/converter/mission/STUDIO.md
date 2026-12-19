@@ -233,3 +233,6 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 **La eșec** — Corectează mecanismul de layout sau mesajul comun și repetă numai scenariile afectate.
 
 **Fișe care folosesc direct rezultatul** — [21C2](C21-C.md#21c2) · [Înapoi la tablou](README.md)
+
+
+**19.12.2026 · UX5 INTERNAL_REAL_SERVICE (10/10).** [Actual restart and relocation evidence](../../../research/mb2-neural/c21/internal-f32/root-cause/ux5-result.json): separate OS process, exact existing Brain copy re-associated without conversion, missing/altered refused; 4/4 real generation, exact receipt, cross-profile export refused, redacted report, forget leaves bytes intact. Historical Windows/UX6 scopes unchanged; no physical user, accessibility, DPI or installed-package verdict.

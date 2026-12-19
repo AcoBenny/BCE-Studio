@@ -210,3 +210,6 @@ Ordinea vizuală grupează fișele pe domenii. Coloana de dependențe și condi�
 
 
 **19.12.2026 · INTERNAL_REAL_F32 / SOURCE_FREE_SCOPED / HOLD_REFERENCE.** [Native & source-free results](../../../research/mb2-neural/c21/internal-f32/README.md): 5120 logits pass, top3 exact, strict KQ fails 27/400 head records, first discrepancy position 1/layer 1/head 6. Real source-free Linux service/cancellation/reopen/tamper scoped evidence; natural EOS unobserved. Original C21C1/C2/C3 and UX6 criteria/dependencies unchanged, 14/60 and 14/33 unchanged; no independent verdict. G01 GO; Guardian ARCHIVED_OPTIONAL; O2/O3/R2 hold for certification, not a blanket development block.
+
+
+**19.12.2026 · INTERNAL NUMERICAL ROOT CAUSE / UX5 REAL SERVICE.** [Results](../../../research/mb2-neural/c21/internal-f32/root-cause/README.md). First strict KQ failure decomposed as input propagation + F32 summation residual, exact native trace replay at 2 positions; 72 upstream stages within prior bound. Strict KQ not closed; no speculative source change or repeat diagnosis. Actual UX5 10/10 scoped service checks, 4/4 generation on relocated Brain, no physical UX6 acceptance. Formal 14/60 and 14/33 unchanged, independent HOLD_REFERENCE/O2/O3/R2 mandatory for certification.
