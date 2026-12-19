@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '97022e54105f142d03a8a38464568d0aaae5f57e' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '2cecbeaf5f23dbc8b6eda82e396f2048f63e7755' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 15
     env:
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '97022e54105f142d03a8a38464568d0aaae5f57e'
+          ref: '2cecbeaf5f23dbc8b6eda82e396f2048f63e7755'
           persist-credentials: false
           lfs: false
           fetch-depth: 1
@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         run: |
           $head = git rev-parse HEAD
-          if ($head -ne '97022e54105f142d03a8a38464568d0aaae5f57e') { throw 'Unexpected source revision' }
+          if ($head -ne '2cecbeaf5f23dbc8b6eda82e396f2048f63e7755') { throw 'Unexpected source revision' }
           python -m pip install --disable-pip-version-check --retries 0 --only-binary=:all: numpy==2.2.6
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -c "import sys,platform,tkinter,numpy; print(sys.version,platform.platform(),tkinter.TkVersion,numpy.__version__); assert sys.platform=='win32'"
