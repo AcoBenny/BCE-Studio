@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.event.before == 'ed771ef68af63988c58a8f45103aea4f5c361e4c' && github.run_attempt == 1
+    if: github.run_attempt == 1 && github.event.before == 'dc6f64bd62617a4efdaf453011def83435ee5676'
     runs-on: windows-2022
     timeout-minutes: 15
     defaults:
