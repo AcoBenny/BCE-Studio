@@ -103,6 +103,8 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
           $ErrorActionPreference = "Stop"
+          $root = $env:GITHUB_WORKSPACE
+          "=== regression tests ===" | Out-File -FilePath tests.log -Encoding utf8
           $suites = @(
             @{ dir = "BCE-017"; mod = "test_studio" },
             @{ dir = "BCE-017"; mod = "test_http" },
@@ -116,18 +118,24 @@ jobs:
           )
           $failed = @()
           foreach ($suite in $suites) {
-            Push-Location "research/bce-executable-memory/$($suite.dir)"
-            python -B -m unittest $suite.mod
-            if ($LASTEXITCODE -ne 0) { $failed += "$($suite.dir)/$($suite.mod)" }
+            Push-Location "$root/research/bce-executable-memory/$($suite.dir)"
+            $out = python -B -m unittest $suite.mod *>&1 | Out-String
+            $code = $LASTEXITCODE
+            "=== $($suite.dir)/$($suite.mod) exit=$code" | Out-File -Append tests.log -Encoding utf8
+            $out | Out-File -Append tests.log -Encoding utf8
+            if ($code -ne 0) { Write-Host $out; $failed += "$($suite.dir)/$($suite.mod)" }
             Pop-Location
           }
+          "STEP tests-done failed=$($failed -join ',')" | Out-File -Append steps.txt
           if ($failed.Count -gt 0) { throw "failing suites: $($failed -join ', ')" }
 
       - name: Installer core and packaging tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+          python -B -m unittest discover -s tools/tests -p "test_*.py" -v *>&1 | Tee-Object -FilePath tools-tests.log
+          "STEP tools-tests exit=$LASTEXITCODE" | Out-File -Append steps.txt
+          if ($LASTEXITCODE -ne 0) { throw "product tests failed" }
 
       - name: Fetch the official CPython embeddable archive
         env:
@@ -149,6 +157,7 @@ jobs:
 
       - name: Assemble the payload
         run: |
+          "STEP payload-start" | Out-File -Append steps.txt
           python -B tools/build_payload.py `
             --out payload `
             --version 1.0.0 `
@@ -156,6 +165,7 @@ jobs:
             --runtime-zip python-embed.zip `
             --runtime-sha256 $env:RUNTIME_SHA256 `
             --notices app/NOTICES.txt
+          "STEP payload-ok" | Out-File -Append steps.txt
 
       - name: Compile the setup executable
         run: |
@@ -164,16 +174,20 @@ jobs:
             installer/src/bce_setup.c installer/src/bce_core.c installer/src/bce_win.c `
             -o dist/setup-template.exe -lole32 -luuid -lshell32 -ladvapi32
           if (-not (Test-Path dist/setup-template.exe)) { throw "setup template build failed" }
+          "STEP setup-template-ok" | Out-File -Append steps.txt
 
       - name: Build the deliverable
         run: |
           python -B tools/make_setup.py --payload payload --setup dist/setup-template.exe `
             --out dist/BCEStudio-1.0.0-Setup.exe --receipt dist/receipt.json
           Get-ChildItem dist | Select-Object Name,Length
+          "STEP deliverable-ok" | Out-File -Append steps.txt
 
       - name: Qualify the real artifact end to end
         run: |
-          python -B tools/qualify_windows.py --setup dist/BCEStudio-1.0.0-Setup.exe --report dist/qualification.json
+          python -B tools/qualify_windows.py --setup dist/BCEStudio-1.0.0-Setup.exe --report dist/qualification.json *>&1 | Tee-Object -FilePath qualification.log
+          "STEP qualification exit=$LASTEXITCODE" | Out-File -Append steps.txt
+          if ($LASTEXITCODE -ne 0) { Get-Content qualification.log -Tail 60; throw "qualification failed" }
 
       - name: Write digests
         run: |
@@ -191,7 +205,19 @@ jobs:
           "job status: $env:RUN_STATUS" | Out-File -Append steps.txt
           "run: $env:GITHUB_RUN_ID attempt: $env:GITHUB_RUN_ATTEMPT" | Out-File -Append steps.txt
           if (Test-Path engine-build.log) {
-            Get-Content engine-build.log -Tail 400 | Out-File -Append steps.txt
+            "=== engine-build.log ===" | Out-File -Append steps.txt
+            Get-Content engine-build.log -Tail 250 | Out-File -Append steps.txt
+          }
+          if (Test-Path tests.log) {
+            "=== tests.log (failures) ===" | Out-File -Append steps.txt
+            Select-String -Path tests.log -Pattern "FAIL|ERROR|Traceback|AssertionError|=== " |
+              Select-Object -First 200 | ForEach-Object { $_.Line } | Out-File -Append steps.txt
+          }
+          foreach ($extra in @("tools-tests.log", "qualification.log")) {
+            if (Test-Path $extra) {
+              "=== $extra ===" | Out-File -Append steps.txt
+              Get-Content $extra -Tail 200 | Out-File -Append steps.txt
+            }
           }
           git config user.name "BCE build runner"
           git config user.email "bce-build@users.noreply.github.com"
