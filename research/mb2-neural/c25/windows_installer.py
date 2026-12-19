@@ -14,6 +14,7 @@ import tempfile
 import uuid
 import install_core as core
 import package_inventory as inventory
+import assembly
 
 WRAPPER = "BCE-Installer.exe"
 LINK = "BCE Studio C25.lnk"
@@ -237,6 +238,9 @@ def main(argv=None):
     i.add_argument("version")
     i.add_argument("manifest_sha")
     i.add_argument("wrapper_sha")
+    candidate = sub.add_parser("install-candidate")
+    candidate.add_argument("directory", type=Path)
+    candidate.add_argument("candidate_sha")
     for action in ("rollback", "uninstall"):
         p = sub.add_parser(action)
         p.add_argument("version")
@@ -257,6 +261,12 @@ def main(argv=None):
             core.require(core.digest(raw) == args.manifest_sha, "approved manifest mismatch")
             install(root, link, args.source, raw, args.manifest_sha,
                     Path(sys.executable), args.wrapper_sha,
+                    lambda p: startup_check(p, system32),
+                    lambda p, t: native_link(p, t, system32))
+        elif args.action == "install-candidate":
+            obj, raw = assembly.verify_candidate(args.directory, args.candidate_sha)
+            install(root, link, args.directory/"payload", raw, obj["manifest_sha256"],
+                    Path(sys.executable), obj["wrapper_sha256"],
                     lambda p: startup_check(p, system32),
                     lambda p, t: native_link(p, t, system32))
         elif args.action == "rollback":

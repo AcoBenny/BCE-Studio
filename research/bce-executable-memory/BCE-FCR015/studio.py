@@ -2,6 +2,8 @@
 import os, sys, json, threading, queue, hashlib, gc
 from pathlib import Path
 from types import SimpleNamespace
+import c25_scope
+C25_SCOPE=False
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 if getattr(sys,'frozen',False):
     manifest=json.loads((ROOT/'studio-manifest.json').read_text())
@@ -11,6 +13,7 @@ if getattr(sys,'frozen',False):
         with target.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
         if actual!=digest:
             raise RuntimeError('Distribution checksum mismatch: '+name)
+    C25_SCOPE=c25_scope.load(ROOT,manifest)
 BASE=ROOT.parent if ROOT.name=='BCE-FCR015' else ROOT
 sys.path.insert(0,str(BASE/'BCE-FCR014'))
 import pilot
@@ -55,6 +58,7 @@ def execute_goal(packet,memory):
 
 def operate(op,**kw):
     global _C3_GOVERNOR,_C3_PROFILE
+    if C25_SCOPE:c25_scope.check_operation(op,kw)
     if op.startswith('product-'):
         import studio_product as sp
         base=kw.get('profile_root') if 'profile_root' in kw else HOME/'c20-profiles'
@@ -734,7 +738,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         else:fs('export',done=lambda r:flow_backup_hash.set(r['sha256']),target=name)
     fe=ttk.Frame(profiles);fe.pack(fill='x')
     button(fe,'Export C20',fbackup);button(fe,'Restore as new',lambda:fbackup(True))
-    frow(profiles,'Registry revision',flow_revision)
+    registry_revision_row=frow(profiles,'Registry revision',flow_revision)
     def freg(op):
         try:rev=int(flow_revision.get())
         except ValueError:messagebox.showerror('Invalid revision','Enter an integer revision');return
@@ -756,7 +760,16 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     button(context_actions,'Run C9 fallback',lambda:submit('bundled-context',route='C9',text=context_text.get()))
     ttk.Label(product_tab,text='Uses the verified bundled C9 archive; no truth admission.').pack(anchor='w')
     button(compiler_tab,'Compile fixture',compile_choose)
-    expert_ids=tabs.tabs();expert_labels=[tabs.tab(t,'text') for t in expert_ids]
+    if C25_SCOPE:
+        # Keep the existing advanced neuronal workflow; hide excluded legacy tabs.
+        for tab in tabs.tabs():
+            if tab!=str(flow_tab):tabs.hide(tab)
+        tabs.select(flow_tab)
+        registry_revision_row.pack_forget();fg.pack_forget()
+        flow_pages.tab(profiles,text='Profiles')
+        expert_ids=(str(flow_tab),)
+    else:expert_ids=tabs.tabs()
+    expert_labels=[tabs.tab(t,'text') for t in expert_ids]
     advanced_selector.configure(values=expert_labels);advanced_selector.set(tabs.tab(tabs.select(),'text'))
     advanced_selector.bind('<<ComboboxSelected>>',lambda e:tabs.select(expert_ids[advanced_selector.current()]))
     tabs.bind('<<NotebookTabChanged>>',lambda e:advanced_selector.set(tabs.tab(tabs.select(),'text')),add='+')
@@ -769,7 +782,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             yield child
             yield from descendants(child)
     advanced_actions={}
-    for w in descendants(tabs):
+    for w in descendants(flow_tab if C25_SCOPE else tabs):
+        if C25_SCOPE and str(w).startswith(str(fg)+'.'):continue
         if isinstance(w,(ttk.Button,ttk.Checkbutton)):
             label=str(w.cget('text'));k=legacy_help_key(label)
             beginner.help.attach(w,k);advanced_actions[label]=k
@@ -886,6 +900,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         return
     root.mainloop()
 if __name__=='__main__':
+    if C25_SCOPE:c25_scope.check_cli(sys.argv[1:])
     if len(sys.argv)==3 and sys.argv[1]=='--c25-startup-probe':
         import tempfile
         if not getattr(sys,'frozen',False):
