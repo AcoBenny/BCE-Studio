@@ -67,6 +67,9 @@ int bce_dir_size(const char *dir, unsigned long long *bytes);
 int bce_manifest_verify(const char *dir, int strict, char *version, size_t versioncap,
                         int *files_checked, char *err, size_t errcap);
 
+int bce_owned_subset_verify(const char *dir, const char *receipt,
+                            const unsigned char expected[32], char *err, size_t errcap);
+
 int bce_manifest_read_version(const char *dir, char *version, size_t cap);
 
 /* Reads a [payload][64-byte footer] container, verifies its digest and returns
