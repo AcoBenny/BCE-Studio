@@ -120,13 +120,18 @@ def file_hash(path):
     return st.st_size, h.hexdigest()
 
 
+def raise_walk_error(error):
+    """Never interpret an unreadable subtree as an empty directory."""
+    raise error
+
+
 def verify_payload(root, manifest):
     root = safe_dir(root)
     expected = {i["path"]: (i["bytes"], i["sha256"]) for i in manifest["files"]}
     directories = {str(p) for name in expected for p in PurePosixPath(name).parents
                    if str(p) != "."}
     observed = set()
-    for parent, dirs, files in os.walk(root, followlinks=False):
+    for parent, dirs, files in os.walk(root, followlinks=False, onerror=raise_walk_error):
         for d in dirs:
             p = Path(parent) / d
             no_link(p, directory=True)
@@ -227,7 +232,7 @@ def partial_payload(root, manifest, source=None):
     expected = {i["path"]: i for i in manifest["files"]}
     directories = {str(p) for name in expected for p in PurePosixPath(name).parents
                    if str(p) != "."}
-    for parent, dirs, files in os.walk(root, followlinks=False):
+    for parent, dirs, files in os.walk(root, followlinks=False, onerror=raise_walk_error):
         for d in dirs:
             path = Path(parent) / d
             no_link(path, directory=True)
@@ -247,7 +252,7 @@ def partial_payload(root, manifest, source=None):
 
 
 def remove_payload(root):
-    for parent, dirs, files in os.walk(root, topdown=False):
+    for parent, dirs, files in os.walk(root, topdown=False, followlinks=False, onerror=raise_walk_error):
         for name in files:
             (Path(parent) / name).unlink()
         Path(parent).rmdir()
