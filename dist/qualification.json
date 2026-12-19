@@ -1,0 +1,54 @@
+{
+  "artifact": "BCEStudio-1.0.0-Setup.exe",
+  "artifact_bytes": 28108063,
+  "artifact_sha256": "1cb9a2cfab233d4fd1a0522c3c83c7ff7eed54c9ca94542c1042b5e7dbf7276e",
+  "desktop_shortcuts": [
+    "BCE Studio.lnk"
+  ],
+  "engine_present": true,
+  "files": 72,
+  "native": {
+    "answer": "48",
+    "cells": 4,
+    "engine": "Rust native",
+    "pages": [
+      "/",
+      "/evolution",
+      "/cognition",
+      "/imagination",
+      "/plasticity"
+    ],
+    "revision": "13768b6ef5ee470a400e4dd174a9a33fca0f2ff32003aa7d47e75881f92cc32c"
+  },
+  "reference": {
+    "answer": "48",
+    "cells": 4,
+    "engine": "Python reference",
+    "pages": [
+      "/",
+      "/evolution",
+      "/cognition",
+      "/imagination",
+      "/plasticity"
+    ],
+    "revision": "9cf4ff3128984e8f6b290832259a92d294603806ddf4a402cdb43076956fd99e"
+  },
+  "registry_entry": true,
+  "start_menu": [
+    "BCE Studio.lnk"
+  ],
+  "status": "PASS_IN_SCOPE",
+  "steps": [
+    "install",
+    "verify",
+    "native_selftest",
+    "reference_selftest",
+    "tamper_detection",
+    "uninstall_reinstall",
+    "final_uninstall",
+    "shell_integration"
+  ],
+  "timestamp": "2026-12-19T19:33:35Z",
+  "workspace_files": 5,
+  "workspace_preserved": true
+}
