@@ -1,0 +1,133 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+STEP toolchain-ok
+STEP zig-ok
+STEP engine-ok
+STEP runtime-ok
+STEP payload-ok
+STEP setup-template-ok
+STEP deliverable-ok
+STEP qualification exit=0
+STEP fast-regression failed=
+STEP reference-suites
+STEP digests-ok
+job status: success
+run: 50530091786 attempt: 1
+=== engine-build.log ===
+RUSTFLAGS=-C target-feature=+crt-static
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded autocfg v1.5.1
+  Downloaded generic-array v0.14.7
+  Downloaded num-rational v0.4.2
+  Downloaded num-traits v0.2.19
+  Downloaded cfg-if v1.0.5
+  Downloaded sha2 v0.10.9
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded itoa v1.0.19
+  Downloaded num-integer v0.1.47
+  Downloaded zmij v1.0.23
+  Downloaded block-buffer v0.10.4
+  Downloaded find-msvc-tools v0.1.17
+  Downloaded keccak v0.1.6
+  Downloaded version_check v0.9.5
+  Downloaded serde_core v1.0.230
+  Downloaded fallible-iterator v0.3.0
+  Downloaded digest v0.10.7
+  Downloaded typenum v1.20.1
+  Downloaded bitflags v2.13.2
+  Downloaded smallvec v1.16.6
+  Downloaded num-bigint v0.4.6
+  Downloaded pkg-config v0.3.34
+  Downloaded memchr v2.8.4
+  Downloaded crypto-common v0.1.7
+  Downloaded serde_json v1.0.157
+  Downloaded cc v1.13.0
+  Downloaded cpufeatures v0.2.17
+  Downloaded vcpkg v0.2.15
+  Downloaded shlex v2.0.1
+  Downloaded rusqlite v0.41.0
+  Downloaded sha3 v0.10.8
+  Downloaded libsqlite3-sys v0.39.1
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.1
+   Compiling find-msvc-tools v0.1.17
+   Compiling shlex v2.0.1
+   Compiling generic-array v0.14.7
+   Compiling cc v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling zmij v1.0.23
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.230
+   Compiling libsqlite3-sys v0.39.1
+   Compiling serde_json v1.0.157
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling num-integer v0.1.47
+   Compiling memchr v2.8.4
+   Compiling num-bigint v0.4.6
+   Compiling cfg-if v1.0.5
+   Compiling keccak v0.1.6
+   Compiling itoa v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling num-rational v0.4.2
+   Compiling sha3 v0.10.8
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling smallvec v1.16.6
+   Compiling bitflags v2.13.2
+   Compiling bce-native-foundation v0.1.0 (D:\a\BCE-Studio\BCE-Studio\research\bce-executable-memory\BCE-022-R2\native\BCE-011-A)
+   Compiling rusqlite v0.41.0
+   Compiling bce-native-memory v0.1.0 (D:\a\BCE-Studio\BCE-Studio\research\bce-executable-memory\BCE-022-R2\native\BCE-011-B)
+   Compiling bce-native-runtime v0.1.0 (D:\a\BCE-Studio\BCE-Studio\research\bce-executable-memory\BCE-022-R2\native\BCE-011-D)
+    Finished `release` profile [optimized] target(s) in 58.38s
+cargo exit code: 0
+=== regression.log (selected lines) ===
+=== BCE-017/test_studio exit=0
+=== BCE-SDM-001/test_dependency_policy exit=0
+=== BCE-017/test_http.py exit=0
+PASS loopback endpoint
+PASS page and CSP
+PASS state requires session
+PASS foreign host denied
+PASS foreign origin denied
+PASS bad token denied
+PASS wrong content type denied
+PASS no file exposure
+PASS duplicate JSON key rejected
+PASS oversize rejected
+PASS empty reference workspace
+PASS 8-entry preview
+PASS preview does not mutate
+PASS rights gate
+PASS digest gate
+PASS confirmed import
+PASS actual root counts
+PASS revision chain
+PASS provenance retained
+PASS replay rejected
+PASS actual arithmetic query
+PASS exact proof with source
+PASS query read only
+PASS graph reach
+PASS unbounded first variable rejected
+PASS zero resistance rejected
+PASS arbitrary rule rejected
+PASS stale revoke rejected
+PASS explicit revoke
+PASS revoked proof not reused
+PASS retained inactive history
+PASS real diagnostics
+PASS local assets served
+TOTAL 33
+=== BCE-012/test_bridge.py exit=0
+BCE_BRIDGE_RESULTS {"cases":[{"answer":"180","direct_ms":0.0,"question":"What is the power of c1?","stub_ms":0.0},{"answer":"6","direct_ms":0.0,"question":"Care este curentul circuitului c1?","stub_ms":16.000000000076398},{"answer":"YES","direct_ms":0.0,"question":"Can a reach c?","stub_ms":0.0},{"answer":"UNKNOWN","direct_ms":0.0,"question":"Poate c ajunge la a?","stub_ms":0.0},{"answer":"30","direct_ms":0.0,"question":"What is the voltage of c1?","stub_ms":15.99999999996271},{"answer":"5","direct_ms":0.0,"question":"Care este rezisten\u021ba lui c1?","stub_ms":14.999999999986358},{"answer":"UNKNOWN","direct_ms":0.0,"question":"What is the power of c2?","stub_ms":0.0},{"answer":"UNKNOWN","direct_ms":15.99999999996271,"question":"Can a reach z?","stub_ms":0.0}],"checks":{"bad_proposal_hold":15,"direct_answer":8,"direct_no_model":8,"explicit_confirmation":1,"fallback_calls":1,"fallback_not_truth":1,"fallback_unverified":1,"forged_proof_rejected":8,"freeform_confirmation":1,"http_error":1,"intent":8,"invalid_envelope_no_accept":5,"invalid_model_envelope":5,"model_request_path":1,"no_answer":15,"no_false_verified":15,"no_freeform_claim":1,"permuted_premises":1,"queue_empty":1,"real_proof":1,"source_unchanged":1,"stub_goal_answer":8,"stub_goal_verified":8,"stub_usage_not_invented":8,"truncation":1},"engine":"immutable Python oracle only","host":"Windows-2022Server-10.0.20348-SP0","model":"synthetic HTTP fixture, NOT LLM","total":124}
+=== BCE-019/test_cognition exit=0
+=== BCE-020/test_imagination exit=0
+=== BCE-021/test_plasticity exit=0
+=== BCE-022/test_port22 exit=0
+=== qualification.log (selected lines) ===
