@@ -1,0 +1,72 @@
+name: BCE C21 internal F32 diagnostic build (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-c21-internal-f32-once.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'faa622caa333e20fcbf79f9d54eccd24dacb2414' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+      UPSTREAM_REV: '77d428cd108ce44220489bd8539ee296d18db498'
+      UPSTREAM_TREE: '77fafbee7b31b49223201f9213ffdfabcda47faf'
+      EVIDENCE: research/mb2-neural/c21/internal-f32/build-evidence
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            research/mb2-neural/c21
+      - name: Acquire pinned upstream source (no model)
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$RUNNER_OS" = Linux && test "$RUNNER_ARCH" = X64
+          sudo -n unshare --net -- true
+          source_dir="$RUNNER_TEMP/bce-internal-upstream"
+          git init -q "$source_dir"
+          git -C "$source_dir" remote add origin https://github.com/ggml-org/llama.cpp.git
+          git -C "$source_dir" -c fetch.fsckObjects=true -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=45 fetch --depth=1 --no-tags origin "$UPSTREAM_REV"
+          git -C "$source_dir" -c filter.lfs.smudge= -c filter.lfs.required=false checkout --detach FETCH_HEAD
+          test "$(git -C "$source_dir" rev-parse HEAD)" = "$UPSTREAM_REV"
+          test "$(git -C "$source_dir" rev-parse 'HEAD^{tree}')" = "$UPSTREAM_TREE"
+      - name: Offline build and describe only
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/bce-internal-build"
+          mkdir -p "$EVIDENCE"
+          sudo -n unshare --net -- setpriv --reuid "$(id -u)" --regid "$(id -g)" --init-groups -- \
+           "$(command -v python3)" research/mb2-neural/c21/internal-f32/build_internal.py --source "$RUNNER_TEMP/bce-internal-upstream" --out "$out"
+          cp "$out/receipt.json" "$EVIDENCE/"
+          gzip -n -c "$out/build/bin/bce-internal-kq" > "$EVIDENCE/bce-internal-kq.gz"
+          sha256sum "$EVIDENCE/bce-internal-kq.gz"
+      - name: Preserve exact native build evidence
+        if: always() && !cancelled()
+        env:
+          CUSTODY_TOKEN: ${{ github.token }}
+          PRIOR_STATUS: ${{ job.status }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          out="$RUNNER_TEMP/bce-internal-build"
+          for name in configure.txt build.txt; do if test -f "$out/$name"; then cp "$out/$name" "$EVIDENCE/$name"; fi; done
+          printf 'status=%s\nrun=%s\nattempt=%s\ncommit=%s\nmodel_inference=0\nmodel_download=0\n' "$PRIOR_STATUS" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" > "$EVIDENCE/ci.txt"
+          git config user.name 'BCE qualification bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$EVIDENCE"
+          git commit -m 'BCE C21 preserve internal F32 build evidence [skip ci]'
+          auth="$(printf 'x-access-token:%s' "$CUSTODY_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/development/bce-llm-converter
