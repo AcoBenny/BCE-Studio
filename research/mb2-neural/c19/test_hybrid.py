@@ -28,35 +28,35 @@ class Tests(unittest.TestCase):
     def test_incremental_reopen_and_tamper(self):
         with he.Registry(self.db) as r:
             r.activate('text',BRAIN,BSHA)
-            a=r.text(BSHA,'ab',3,BRAIN);self.assertEqual(a['route'],'NEURAL_C17')
-            self.assertEqual(r.text(BSHA,'ab',3)['route'],'UNKNOWN')
+            a=r.text(BSHA,'ab',3,BRAIN,persist=True);self.assertEqual(a['route'],'NEURAL_C17')
+            self.assertEqual(r.text(BSHA,'ab',3,persist=True)['route'],'UNKNOWN')
         with he.Registry(self.db) as r:
-            b=r.text(BSHA,'ab',3,BRAIN);c=r.text(BSHA,'ab',3)
+            b=r.text(BSHA,'ab',3,BRAIN,persist=True);c=r.text(BSHA,'ab',3,persist=True)
             self.assertEqual(b['route'],'NEURAL_C17');self.assertEqual(c['route'],'EXACT_NEURAL_REUSE')
             self.assertEqual(a['result'],b['result']);self.assertEqual(b['result'],c['result']);self.assertIsNone(c['truth'])
-            self.assertEqual(r.text(BSHA,'ab',4)['route'],'UNKNOWN')
-            self.assertEqual(r.text(BSHA,'ab',3,budget=2*1024**2)['route'],'UNKNOWN')
+            self.assertEqual(r.text(BSHA,'ab',4,persist=True)['route'],'UNKNOWN')
+            self.assertEqual(r.text(BSHA,'ab',3,budget=2*1024**2,persist=True)['route'],'UNKNOWN')
             p=self.root/'tampered.bcebrain';shutil.copyfile(BRAIN,p);raw=bytearray(p.read_bytes());raw[100]^=1;p.write_bytes(raw)
-            with self.assertRaises(ValueError):r.text(BSHA,'ab',3,p)
+            with self.assertRaises(ValueError):r.text(BSHA,'ab',3,p,persist=True)
     def test_conflict_sticky(self):
         with he.Registry(self.db) as r:
             v=r.activate('text',BRAIN,BSHA)
-            a=r.text(BSHA,'ab',3,BRAIN);r.text(BSHA,'ab',3,BRAIN)
+            a=r.text(BSHA,'ab',3,BRAIN,persist=True);r.text(BSHA,'ab',3,BRAIN,persist=True)
             fake=dict(a['result']);fake['text']='different'
             with patch.object(he,'direct_text',return_value=fake):
-                x=r.text(BSHA,'ab',3,BRAIN,audit=True)
+                x=r.text(BSHA,'ab',3,BRAIN,audit=True,persist=True)
             self.assertEqual(x['route'],'CONFLICT');self.assertIsNone(x['truth'])
-            self.assertEqual(r.text(BSHA,'ab',3)['route'],'CONFLICT')
+            self.assertEqual(r.text(BSHA,'ab',3,persist=True)['route'],'CONFLICT')
             r.rollback('text',v['revision'])
-            self.assertEqual(r.text(BSHA,'ab',3)['route'],'CONFLICT')
+            self.assertEqual(r.text(BSHA,'ab',3,persist=True)['route'],'CONFLICT')
     def test_forgery(self):
         with he.Registry(self.db) as r:
             s=make_source('wrong_teacher');p=self.root/'wrong.json';p.write_bytes(pc.canonical(s))
             with self.assertRaises(ValueError):r.activate('finite',p,pc.digest(s),PROGRAM,he.FINITE_PROGRAM)
             with self.assertRaises(ValueError):r.activate('finite',SOURCE,he.FINITE_SOURCE,PROGRAM,'0'*64)
-            r.activate('text',BRAIN,BSHA);r.text(BSHA,'ab',3,BRAIN);r.text(BSHA,'ab',3,BRAIN)
+            r.activate('text',BRAIN,BSHA);r.text(BSHA,'ab',3,BRAIN,persist=True);r.text(BSHA,'ab',3,BRAIN,persist=True)
             r.db.execute("update c19_entry set body=?",(b'{}',))
-            with self.assertRaises(ValueError):r.text(BSHA,'ab',3)
+            with self.assertRaises(ValueError):r.text(BSHA,'ab',3,persist=True)
     def test_finite_conflict_and_no_truth(self):
         with he.Registry(self.db) as r:
             v=r.activate('finite',SOURCE,he.FINITE_SOURCE,PROGRAM,he.FINITE_PROGRAM)
@@ -71,12 +71,12 @@ class Tests(unittest.TestCase):
             v=r.activate('text',BRAIN,BSHA)
             refusal={'status':'GENERATION_REFUSED','stop_reason':'UNSUPPORTED_PIECE'}
             with patch.object(he,'direct_text',return_value=refusal):
-                self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'NEURAL_C17')
-            self.assertEqual(r.text(BSHA,'ab',3)['route'],'UNKNOWN')
-            self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'CONFLICT')
-            self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'CONFLICT')
+                self.assertEqual(r.text(BSHA,'ab',3,BRAIN,persist=True)['route'],'NEURAL_C17')
+            self.assertEqual(r.text(BSHA,'ab',3,persist=True)['route'],'UNKNOWN')
+            self.assertEqual(r.text(BSHA,'ab',3,BRAIN,persist=True)['route'],'CONFLICT')
+            self.assertEqual(r.text(BSHA,'ab',3,BRAIN,persist=True)['route'],'CONFLICT')
             r.invalidate('text',v['revision'])
-            self.assertEqual(r.text(BSHA,'ab',3)['route'],'UNKNOWN')
+            self.assertEqual(r.text(BSHA,'ab',3,persist=True)['route'],'UNKNOWN')
             with self.assertRaises(ValueError):r.activate('text',BRAIN,BSHA)
     def test_studio(self):
         tree=ast.parse((ENGINE/'studio.py').read_text());fn=next(x for x in ast.walk(tree) if isinstance(x,ast.FunctionDef) and x.name=='operate')

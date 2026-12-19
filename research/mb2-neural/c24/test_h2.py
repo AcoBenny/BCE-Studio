@@ -27,7 +27,7 @@ class H2(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup);self.addCleanup(self.r.db.close)
     def run_result(self,result,audit=False,prompt='test'):
         with patch.object(he,'verify_brain'),patch.object(he,'direct_text',return_value=result):
-            return self.r.text(SOURCE,prompt,3,'injected',audit=audit)
+            return self.r.text(SOURCE,prompt,3,'injected',audit=audit,persist=True)
     def entry(self):
         return dict(self.r.db.execute('select * from c19_entry').fetchone())
     def test_pending_refusal_sticky(self):
@@ -59,18 +59,18 @@ class H2(unittest.TestCase):
         self.assertEqual(self.entry(),verified)
         with patch.object(he,'direct_text',side_effect=RuntimeError('injected')):
             with patch.object(he,'verify_brain'):
-                with self.assertRaises(RuntimeError): self.r.text(SOURCE,'test',3,'injected',audit=True)
+                with self.assertRaises(RuntimeError): self.r.text(SOURCE,'test',3,'injected',audit=True,persist=True)
         self.assertEqual(self.entry(),verified)
-        self.assertEqual(self.r.text(SOURCE,'test',3)['route'],'EXACT_NEURAL_REUSE')
+        self.assertEqual(self.r.text(SOURCE,'test',3,persist=True)['route'],'EXACT_NEURAL_REUSE')
     def test_provisional_and_exact(self):
         first=self.run_result(X)
         self.assertEqual(first['observation_state'],'PENDING')
         self.assertTrue(first['provisional']);self.assertIsNone(first['truth'])
-        self.assertEqual(self.r.text(SOURCE,'test',3)['route'],'UNKNOWN')
+        self.assertEqual(self.r.text(SOURCE,'test',3,persist=True)['route'],'UNKNOWN')
         second=self.run_result(X)
         self.assertEqual(second['observation_state'],'VERIFIED')
         self.assertFalse(second['provisional'])
-        hit=self.r.text(SOURCE,'test',3)
+        hit=self.r.text(SOURCE,'test',3,persist=True)
         self.assertEqual(hit['route'],'EXACT_NEURAL_REUSE')
         self.assertEqual(hit['observation_state'],'VERIFIED')
         self.assertIsNone(hit['truth'])
@@ -87,7 +87,7 @@ class H2(unittest.TestCase):
             kw['on_token']({'index':2,'piece':'y'})
             return X
         with patch.object(he,'verify_brain'),patch.object(he,'direct_text',side_effect=complete):
-            out=self.r.text(SOURCE,'test',3,'injected',on_token=events.append)
+            out=self.r.text(SOURCE,'test',3,'injected',on_token=events.append,persist=True)
         self.assertEqual(out['route'],'UNKNOWN');self.assertNotIn('result',out)
         self.assertEqual(events,[{'index':1,'piece':'x','provisional':True}])
         self.assertEqual(self.r.status()['entries'],[])
@@ -97,7 +97,7 @@ class H2(unittest.TestCase):
             stop.append(True)
             return X
         with patch.object(he,'verify_brain'),patch.object(he,'direct_text',side_effect=complete):
-            out=self.r.text(SOURCE,'test',3,'injected',cancel=lambda:bool(stop))
+            out=self.r.text(SOURCE,'test',3,'injected',cancel=lambda:bool(stop),persist=True)
         self.assertEqual(out['route'],'CANCELLED')
         self.assertNotIn('result',out)
         self.assertEqual(self.r.status()['entries'],[])
@@ -112,10 +112,10 @@ class H2(unittest.TestCase):
     def test_reopen_refusal_and_distinct_key(self):
         self.run_result(REFUSAL)
         with he.Registry(Path(self.tmp.name)/'registry.sqlite') as reopened:
-            self.assertEqual(reopened.text(SOURCE,'test',3)['route'],'UNKNOWN')
+            self.assertEqual(reopened.text(SOURCE,'test',3,persist=True)['route'],'UNKNOWN')
             with patch.object(he,'verify_brain'),patch.object(he,'direct_text',return_value=X):
-                self.assertEqual(reopened.text(SOURCE,'different',3,'injected')['observation_state'],'PENDING')
-                self.assertEqual(reopened.text(SOURCE,'test',3,'injected')['route'],'CONFLICT')
+                self.assertEqual(reopened.text(SOURCE,'different',3,'injected',persist=True)['observation_state'],'PENDING')
+                self.assertEqual(reopened.text(SOURCE,'test',3,'injected',persist=True)['route'],'CONFLICT')
         self.assertEqual(self.r.status()['entries'],[{'state':'CONFLICT','total':1},{'state':'PENDING','total':1}])
     def test_report_and_studio_label(self):
         import operation_report
@@ -133,6 +133,6 @@ class H2(unittest.TestCase):
     def test_corrupt_state_refused(self):
         self.run_result(X)
         self.r.db.execute("update c19_entry set state='REFUSED'")
-        with self.assertRaises(ValueError):self.r.text(SOURCE,'test',3)
+        with self.assertRaises(ValueError):self.r.text(SOURCE,'test',3,persist=True)
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -22,7 +22,7 @@ def redact(v,depth=0):
         elif k in ENUMS and type(x) is str and x in ENUMS[k]:out[k]=x
         elif k in BRANCHES and type(x) is dict:out[k]=redact(x,depth+1)
         elif k=='truth' and x is None:out[k]=None
-        elif k=='provisional' and type(x) is bool:out[k]=x
+        elif k in ('provisional','persisted') and type(x) is bool:out[k]=x
         elif k in ('selected_count','emitted_count','special_stop_count','evaluated_count','kv_positions') and x is None:out[k]=None
         elif k in ('available_ram_bytes','available_disk_bytes','plan_id','runtime_digest','source_sha256','brain_sha256','profile_digest','parent_operation_id') and x is None:out[k]=None
     return out
@@ -30,7 +30,7 @@ def redact(v,depth=0):
 @functools.lru_cache(maxsize=1)
 def runtime_digest():
     if getattr(sys,'frozen',False):return None # packaging must supply verified build provenance in 21B8/R2
-    names=('operation_report.py','studio_product.py','studio_rights.py','conversion_contracts.py','model_inventory.py','model_plan.py','resource_plan.py','brain_container.py','brain_session.py','gguf_inspector.py','llama_decoder.py','adaptive_decoder.py','neural_generation.py','hybrid_engine.py')
+    names=('operation_report.py','studio_product.py','studio_rights.py','conversion_contracts.py','model_inventory.py','model_plan.py','resource_plan.py','brain_container.py','brain_session.py','gguf_inspector.py','llama_decoder.py','adaptive_decoder.py','neural_generation.py','hybrid_engine.py','registry_validation.py')
     try:
         import numpy
         return key([sys.version,numpy.__version__,*[hashlib.sha256((Path(__file__).parent/n).read_bytes()).hexdigest() for n in names]])

@@ -29,10 +29,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(out['result']['selected_ids'],direct['selected_ids'])
         self.assertEqual(sp.activate(self.p,self.brain,h)['status'],'ACTIVATED_EXPERIMENTAL')
         for route in ['NEURAL_C17','NEURAL_C17','EXACT_NEURAL_REUSE']:
-            x=sp.run(self.p,self.brain,h,'ab',3,route='C19')
+            x=sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)
             self.assertEqual(x['route'],route);self.assertEqual(x['result']['selected_ids'],direct['selected_ids']);self.assertIsNone(x['truth'])
-        self.assertEqual(sp.run(self.p,self.brain,h,'ab',3,route='C19',cancel=lambda:True)['status'],'CANCELLED')
-        self.assertEqual(sp.run(self.p,self.brain,h,'ab',3,route='C19')['route'],'EXACT_NEURAL_REUSE')
+        self.assertEqual(sp.run(self.p,self.brain,h,'ab',3,route='C19',cancel=lambda:True,persist=True)['status'],'CANCELLED')
+        self.assertEqual(sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)['route'],'EXACT_NEURAL_REUSE')
     def test_pause_resume_and_disk_refusal(self):
         inspected=sp.inspect(self.p,self.src)
         with patch.object(bc,'CHUNK',1024):
@@ -72,13 +72,15 @@ class Tests(unittest.TestCase):
         other=sp.Profile(self.home,'other');other.create(budget_mib=2)
         self.assertEqual(other.config()['budget_mib'],2);self.assertEqual(self.p.config()['budget_mib'],4)
         sp.activate(self.p,self.brain,h)
-        for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19')
+        for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)
         sp.activate(other,self.brain,h)
-        self.assertEqual(sp.run(other,self.brain,h,'ab',3,route='C19')['route'],'NEURAL_C17')
-        target=self.root/'profile.zip';r=self.p.export(target)
+        self.assertEqual(sp.run(other,self.brain,h,'ab',3,route='C19',persist=True)['route'],'NEURAL_C17')
+        target=self.root/'profile.zip';r=self.p.export(target,include_history=True)
         restored=sp.Profile(self.home,'restored');restored.restore(target,r['sha256'])
         self.assertEqual(restored.config(),self.p.config())
-        self.assertEqual(sp.run(restored,self.brain,h,'ab',3,route='C19')['route'],'EXACT_NEURAL_REUSE')
+        self.assertEqual(sp.run(restored,self.brain,h,'ab',3,route='C19',persist=True)['route'],'UNKNOWN')
+        sp.activate(restored,self.brain,h)
+        self.assertEqual(sp.run(restored,self.brain,h,'ab',3,route='C19',persist=True)['route'],'NEURAL_C17')
         with self.assertRaises(ValueError):restored.restore(target,r['sha256'])
         with self.assertRaises(ValueError):sp.Profile(self.home,'../escape')
         with self.assertRaises(ValueError):sp.Profile(self.home,'bad').restore(target,'0'*64)
@@ -94,25 +96,25 @@ class Tests(unittest.TestCase):
         with patch.object(sp,'available_ram',return_value=0):
             with self.assertRaises(ValueError):sp.run(self.p,self.brain,h,'ab',3,route='C17')
         with patch.object(sys,'frozen',True,create=True):
-            with self.assertRaises(ValueError):sp.run(self.p,self.brain,h,'ab',3,route='C19')
+            with self.assertRaises(ValueError):sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)
     def test_c19_cancelled_audit_not_conflict(self):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']
         sp.activate(self.p,self.brain,h)
-        for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19')
+        for _ in range(2):sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)
         stopped=False
         def stop_after_token(event):
             nonlocal stopped
             stopped=True
         with self.p.registry() as reg:
-            x=reg.text(h,'ab',3,self.brain,audit=True,cancel=lambda:stopped,on_token=stop_after_token)
+            x=reg.text(h,'ab',3,self.brain,audit=True,cancel=lambda:stopped,on_token=stop_after_token,persist=True)
             self.assertEqual(x['status'],'CANCELLED')
-            self.assertEqual(reg.text(h,'ab',3,self.brain)['route'],'EXACT_NEURAL_REUSE')
+            self.assertEqual(reg.text(h,'ab',3,self.brain,persist=True)['route'],'EXACT_NEURAL_REUSE')
     def test_corrupt_registry_schema_and_link_profile(self):
         h=sp.prepare(self.p,self.src,self.brain)['sha256']
         sp.activate(self.p,self.brain,h)
-        sp.run(self.p,self.brain,h,'ab',3,route='C19')
+        sp.run(self.p,self.brain,h,'ab',3,route='C19',persist=True)
         with self.p.registry() as reg:reg.db.execute('create table rogue (payload text)')
-        with self.assertRaises(ValueError):self.p.export(self.root/'bad.zip')
+        with self.assertRaises(ValueError):self.p.export(self.root/'bad.zip',include_history=True)
         self.assertFalse((self.root/'bad.zip').exists())
         if os.name!='nt':
             (self.home/'link').symlink_to(self.p.path,target_is_directory=True)

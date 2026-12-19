@@ -315,6 +315,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             status.set({'PENDING':'Offline • Provisional observation — not confirmed',
                         'VERIFIED':'Offline • Exact observation confirmed — not semantic truth',
                         'REFUSED':'Offline • Deterministic refusal — not an answer'}[state])
+        elif isinstance(value,dict) and value.get('persisted') is False:
+            status.set('Offline • Private run — not stored or confirmed')
         elif isinstance(value,dict) and value.get('route')=='CONFLICT':
             status.set('Offline • Conflict — answer withheld')
         show(value)
@@ -623,7 +625,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             if hkind.get()=='finite':
                 args.update(group=int(hgroup.get()),x=int(hx.get()));op='hybrid-finite'
             else:
-                args.update(prompt=hprompt.get(),limit=int(hlimit.get()));op='hybrid-text'
+                args.update(prompt=hprompt.get(),limit=int(hlimit.get()),persist=messagebox.askyesno('Private history','Save prompt, tokens and output locally for exact reuse? No runs privately without storing them.',default='no'));op='hybrid-text'
         except ValueError:messagebox.showerror('Invalid input','Enter integer values');return
         submit(op,**args)
     def hrevision(op):
@@ -707,7 +709,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         try:n=int(flow_limit.get())
         except ValueError:messagebox.showerror('Invalid limit','Enter an integer from 1 to 512');return
         flow_stop.clear()
-        fs('run',path=flow_brain.get(),expected=flow_sha.get(),prompt=flow_prompt.get(),limit=n,route=flow_route.get(),cancel=flow_stop.is_set)
+        persist=flow_route.get()=='C19' and messagebox.askyesno('Private history','Save prompt, tokens and output locally for exact reuse? No runs privately without storing them.',default='no')
+        fs('run',path=flow_brain.get(),expected=flow_sha.get(),prompt=flow_prompt.get(),limit=n,route=flow_route.get(),cancel=flow_stop.is_set,persist=persist)
     fa=ttk.Frame(workflow);fa.pack(fill='x')
     button(fa,'Inspect',lambda:fs('inspect',done=inspected,source=flow_source.get()))
     button(fa,'Confirmă drepturile locale',fright)
@@ -744,7 +747,9 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         name=filedialog.askopenfilename(filetypes=[('Profile ZIP','*.zip')]) if restore else filedialog.asksaveasfilename(defaultextension='.zip',filetypes=[('Profile ZIP','*.zip')])
         if not name:return
         if restore:fs('restore',archive=name,expected=flow_backup_hash.get())
-        else:fs('export',done=lambda r:flow_backup_hash.set(r['sha256']),target=name)
+        else:
+            history=not C25_SCOPE and messagebox.askyesno('Private backup','Include private C19 history (prompts and outputs) in an unencrypted backup? No exports settings only.',default='no')
+            fs('export',done=lambda r:flow_backup_hash.set(r['sha256']),target=name,include_history=history)
     fe=ttk.Frame(profiles);fe.pack(fill='x')
     button(fe,'Export C20',fbackup);button(fe,'Restore as new',lambda:fbackup(True))
     registry_revision_row=frow(profiles,'Registry revision',flow_revision)

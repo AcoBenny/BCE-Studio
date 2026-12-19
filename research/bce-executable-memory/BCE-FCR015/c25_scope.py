@@ -28,6 +28,8 @@ def check_operation(op, kw):
         raise ValueError("C25: operation excluded")
     if op == "product-run" and kw.get("route", "C17") != "C17":
         raise ValueError("C25: only C17 CPU permitted")
+    if op == "product-export" and kw.get("include_history", False):
+        raise ValueError("C25: private C19 history export excluded")
 
 
 def check_cli(args):

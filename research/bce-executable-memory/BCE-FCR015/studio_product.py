@@ -66,32 +66,18 @@ def registry_check(path):
     try:
         db.execute('pragma trusted_schema=off');db.execute('pragma query_only=ON')
         # Admit only the original C19 table/index names and column layouts; not arbitrary SQL objects.
-        expected={'c19_version':'id kind source stamp program program_sha valid','c19_head':'kind revision','c19_entry':'rev key input body sha count state conflict conflict_sha','c19_event':'id revision action key'}
-        objs=db.execute("select type,name,tbl_name from sqlite_master").fetchall()
-        allowed={('table',k,k) for k in expected}|{('index','sqlite_autoindex_c19_version_1','c19_version'),('index','sqlite_autoindex_c19_head_1','c19_head'),('index','sqlite_autoindex_c19_entry_1','c19_entry')}
-        require(set(objs)==allowed,'registry schema objects')
-        ddl={
-            'c19_version':'CREATE TABLE c19_version(id INTEGER PRIMARY KEY,kind TEXT NOT NULL,source TEXT NOT NULL,stamp TEXT NOT NULL,program BLOB,program_sha TEXT,valid INTEGER NOT NULL, UNIQUE(kind,source,stamp))',
-            'c19_head':'CREATE TABLE c19_head(kind TEXT PRIMARY KEY,revision INTEGER NOT NULL)',
-            'c19_entry':'CREATE TABLE c19_entry(rev INTEGER NOT NULL,key TEXT NOT NULL,input BLOB NOT NULL,body BLOB NOT NULL,sha TEXT NOT NULL,count INTEGER NOT NULL,state TEXT NOT NULL,conflict BLOB,conflict_sha TEXT,PRIMARY KEY(rev,key))',
-            'c19_event':'CREATE TABLE c19_event(id INTEGER PRIMARY KEY,revision INTEGER NOT NULL,action TEXT NOT NULL,key TEXT)'
-        }
-        require(dict(db.execute("select name,sql from sqlite_master where type='table'"))==ddl,'registry schema DDL')
-
-        for k,cols in expected.items():require(' '.join(x[1] for x in db.execute('pragma table_info('+k+')'))==cols,'registry columns')
-        require(db.execute('pragma quick_check').fetchall()==[('ok',)],'registry integrity')
-        for k,cap in [('c19_version',64),('c19_entry',1024),('c19_event',4096),('c19_head',2)]:
-            require(db.execute('select count(*) from '+k).fetchone()[0]<=cap,'registry row cap')
-        for inp,key,body,h,conflict,ch in db.execute('select input,key,body,sha,conflict,conflict_sha from c19_entry'):
-            for b,d in [(inp,key),(body,h)]+([(conflict,ch)] if conflict is not None else []):
-                require(type(b) is bytes and len(b)<=65536 and hashlib.sha256(b).hexdigest()==d,'registry evidence digest')
-        for body,h in db.execute('select program,program_sha from c19_version where program is not null'):
-            require(type(body) is bytes and len(body)<=65536 and hashlib.sha256(body).hexdigest()==h,'registry program digest')
+        db.execute('BEGIN')
+        import registry_validation as rv
+        rv.validate(db)
+        db.execute('COMMIT')
     finally:db.close()
 def registry_snapshot(path,dst):
     registry_check(path)
     source=sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True,timeout=2);target=sqlite3.connect(dst)
-    try:source.backup(target)
+    deadline=time.monotonic()+5
+    def bounded(status,remaining,total):
+        require(time.monotonic()<deadline,'registry backup timeout')
+    try:source.backup(target,pages=64,progress=bounded,sleep=.05)
     finally:target.close();source.close()
     registry_check(dst)
 
@@ -115,12 +101,13 @@ class Profile:
             with rights.locked(self):atomic_config(self.path/'config.json',c)
         else:atomic_config(self.path/'config.json',c)
         return c
-    def export(self,target):
+    def export(self,target,include_history=False):
+        require(type(include_history) is bool,'explicit private backup policy')
         c=self.config();target=Path(target);safe_dir(target.parent)
         require(not os.path.lexists(target),'export target exists')
         with tempfile.TemporaryDirectory(dir=target.parent,prefix='.c20-export-') as t:
             tmp=Path(t);(tmp/'config.json').write_bytes(bc.canonical(c));members={'config.json':tmp/'config.json'}
-            if os.path.lexists(self.db):
+            if include_history and os.path.lexists(self.db):
                 registry_snapshot(self.db,tmp/self.db.name);members[self.db.name]=tmp/self.db.name
             manifest={'schema':PROFILE_SCHEMA,'members':{n:{'bytes':p.stat().st_size,'sha256':digest(p)} for n,p in members.items()}}
             zpath=tmp/'profile.zip'
@@ -129,7 +116,7 @@ class Profile:
                 for n,p in members.items():z.write(p,n)
             with zpath.open('r+b') as f:bc.sync(f)
             h=digest(zpath);os.link(zpath,target);bc.sync_dir(target.parent)
-        return {'status':'PROFILE_EXPORTED','sha256':h,'bytes':target.stat().st_size,'scope':'C20 settings and local C19 observations only; no Brain or legacy graph'}
+        return {'status':'PROFILE_EXPORTED','sha256':h,'bytes':target.stat().st_size,'scope':'C20 settings and private C19 observations; no Brain or legacy graph' if self.db.name in members else 'C20 settings only; no private history','includes_history':self.db.name in members}
     def restore(self,archive,expected):
         check_sha(expected);require(not os.path.lexists(self.path),'restore needs new profile')
         archive=Path(archive);self.root.mkdir(parents=True,exist_ok=True);safe_dir(self.root)
@@ -141,7 +128,7 @@ class Profile:
                 with zipfile.ZipFile(f) as z:
                     names=z.namelist()
                     require(len(names)==len(set(names)) and 'manifest.json' in names and 'config.json' in names and set(names)<=set(LIMITS)|{'manifest.json'},'profile archive entries')
-                    require(all(x.compress_type==zipfile.ZIP_STORED and not x.is_dir() for x in z.infolist()),'stored regular members only')
+                    require(all(x.compress_type==zipfile.ZIP_STORED and not x.is_dir() and stat.S_IFMT(x.external_attr>>16) in (0,stat.S_IFREG) for x in z.infolist()),'stored regular members only')
                     require(z.getinfo('manifest.json').file_size<=4096,'profile manifest cap')
                     m=bc.decode(z.read('manifest.json'))
                     require(type(m) is dict and set(m)=={'schema','members'} and m['schema']==PROFILE_SCHEMA and type(m['members']) is dict and set(m['members'])==set(names)-{'manifest.json'},'profile manifest')
@@ -157,9 +144,22 @@ class Profile:
             if (stage/self.db.name).exists():registry_check(stage/self.db.name)
             # Exclusive new directory; publish config last as activation marker.
             self.path.mkdir(mode=0o700)
-            if (stage/self.db.name).exists():os.link(stage/self.db.name,self.db)
-            os.link(stage/'config.json',self.path/'config.json');bc.sync_dir(self.path);bc.sync_dir(self.root)
-        return {'status':'PROFILE_RESTORED','scope':'local observations, still subject to C19 runtime/evidence gates'}
+            owned=[]
+            try:
+                if (stage/self.db.name).exists():
+                    os.link(stage/self.db.name,self.db);owned.append(self.db)
+                config=self.path/'config.json'
+                os.link(stage/'config.json',config);owned.append(config)
+                bc.sync_dir(self.path);bc.sync_dir(self.root)
+            except BaseException:
+                # Remove only links published by this transaction; no existing
+                # profile or unknown file is ever deleted.
+                for path in reversed(owned):
+                    if path.exists() and os.path.samefile(path,stage/path.name):path.unlink()
+                try:self.path.rmdir()
+                except OSError:pass
+                raise
+        return {'status':'PROFILE_RESTORED','scope':'new profile; historical C19 observations not eligible until fresh activation and evidence'}
     @contextlib.contextmanager
     def registry(self):
         self.config()
@@ -392,7 +392,8 @@ def activate(p,path,expected):
     return dict(status='ACTIVATED_EXPERIMENTAL',**selection)
 
 @receipt.tracked
-def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None):
+def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expected_profile=None,persist=False):
+    require(type(persist) is bool and (route=='C19' or not persist),'explicit C19 persistence policy')
     import resource_plan as rp
     import model_inventory as mi
     check_sha(expected);c=receipt.check_profile(p.config())
@@ -415,9 +416,9 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
     def plan_for(probe,count,header,phase='preflight'):
         request=Request('run',key(c),count,limit,route=route,requested_context=probe.context);receipt.update(request_id=key(asdict(request)))
         # C17 is read-only. C19 local registry has a bounded 16 MiB profile budget plus journal.
-        extra=0 if route=='C17' else 2*LIMITS['c19-registry.sqlite']
-        free=None if route=='C17' else shutil.disk_usage(p.path).free
-        plan=rp.estimate(probe,prompt_tokens=count,output_limit=limit,array_budget=budget,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=free,reserve_disk=0 if route=='C17' else c['reserve_disk_mib']*MIB,additional_disk=extra,header_bytes=header,operation='run',phase=phase)
+        extra=2*LIMITS['c19-registry.sqlite'] if persist else 0
+        free=shutil.disk_usage(p.path).free if persist else None
+        plan=rp.estimate(probe,prompt_tokens=count,output_limit=limit,array_budget=budget,available_ram=available_ram(),reserve_ram=c['reserve_ram_mib']*MIB,available_disk=free,reserve_disk=c['reserve_disk_mib']*MIB if persist else 0,additional_disk=extra,header_bytes=header,operation='run',phase=phase)
         receipt.update(resource_plan=asdict(plan),prompt_tokens=count)
         require(plan.eligible,'; '.join(plan.reasons))
         return plan
@@ -444,7 +445,7 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
                     return dict(status='CANCELLED' if result['stop_reason']=='CANCELLED' else result['status'],route='NEURAL_C17',truth=None,result=result)
                 with p.registry() as reg:
                     # Publish C19 results only at terminal generation-checked return.
-                    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,admission=admission,session=session,expected_generation=generation)
+                    return reg.text(expected,prompt,limit,path,budget=budget,cancel=cancel,admission=admission,session=session,expected_generation=generation,persist=persist)
             result=measured(call);receipt.check_profile(p.config())
             return dict(result,resource_plan=asdict(plan),custody=session.stats())
         finally:receipt.update(custody=session.stats())
