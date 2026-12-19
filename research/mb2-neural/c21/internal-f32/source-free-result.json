@@ -1,0 +1,51 @@
+{
+  "scope": "INTERNAL_C21C2_LINUX_NAMESPACE_NOT_CERTIFIED",
+  "runtime_digest": "6b8daf723049d570a7a8c658351a3936d350427d889bf28b2832e6838ef0b2dc",
+  "brain_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+  "source_denied": true,
+  "workspace_absent": true,
+  "net_namespace": "net:[4026532311]",
+  "pid_namespace": "pid:[4026532452]",
+  "mount_namespace": "mnt:[4026532449]",
+  "case_results": [
+    {
+      "case": 0,
+      "selected": 55,
+      "emitted": 54,
+      "stop": "UNSUPPORTED_PIECE",
+      "evaluated": 70,
+      "receipt_exact": true
+    },
+    {
+      "case": 1,
+      "selected": 64,
+      "emitted": 64,
+      "stop": "TOKEN_LIMIT",
+      "evaluated": 76,
+      "receipt_exact": true
+    },
+    {
+      "case": 2,
+      "selected": 64,
+      "emitted": 64,
+      "stop": "TOKEN_LIMIT",
+      "evaluated": 73,
+      "receipt_exact": true
+    }
+  ],
+  "eos_observed": false,
+  "cancel_status": "CANCELLED",
+  "cancel_emitted": 2,
+  "reopened": true,
+  "tamper_refused": true,
+  "report_redacted": true,
+  "registry_absent": true,
+  "python_audit_witness": true,
+  "python_audit_source_attempts": 1,
+  "python_audit_brain_opens": 8,
+  "python_audit_socket_connects": 0,
+  "python_audit_open_count": 192,
+  "brain_unchanged": true,
+  "wall_seconds": 2.52,
+  "peak_rss_kib": 29304
+}
