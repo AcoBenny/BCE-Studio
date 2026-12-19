@@ -132,6 +132,7 @@ _LEGACY_GROUPS=(
  (('Verify Brain','Validate','Load Brain'),'Verific fișierul Brain.','Integritatea și compatibilitatea sunt distincte; încărcarea nu înseamnă calificare reală.'),
  (('Probe next-token logits','Generate C16','Generate C17 adaptive','Run','Run with source','Source-free','Audit'),'Execut o probă neuronală sau cerere experimentală.','Verifică referința, profilul și limitele. Rezultatul poate fi incomplet sau refuzat.'),
  (('Pause at checkpoint','Cancel generation','Pause / Cancel'),'Cer oprirea operației active.','Cererea nu înseamnă confirmarea opririi; păstrează datele existente.'),
+ (('Activate C19 (experimental)',),'Activez explicit Brain-ul verificat în registrul local experimental C19 al profilului selectat.','Necesită Brain și SHA-256 de încredere; modifică selecția persistentă C19, nu setările profilului și nu pornește generarea. C17 rămâne ruta implicită Acasă; C19 nu este calificat sau inclus în distribuție.'),
  (('Activate',),'Activez o revizie în registrul experimental.','Nu este calificare semantică. Verifică sursa și programul înainte de activare.'),
  (('Rollback',),'Selectez o revizie anterioară eligibilă.','Verifică identitatea și starea reviziei; nu recreez modelul.'),
  (('Invalidate',),'Pun în carantină o revizie.','Acțiune cu efect persistent; confirmă revizia exactă.'),

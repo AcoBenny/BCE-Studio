@@ -134,7 +134,15 @@ class BeginnerStudio:
     def share_report(self):
         if self.is_busy() or not (self.last.get('receipt') or {}):return
         path=self.dialog.asksaveasfilename(defaultextension='.json',filetypes=[('Raport redactat','*.json')])
-        if path:self.submit('product-report',profile='default',target=path,value=self.last)
+        if path:self.submit('product-report',profile='default',target=path,value=self.last,
+                            observe=self.report_outcome)
+    def report_outcome(self,value):
+        # The shared worker reports failures even when its success callback is
+        # skipped. Keep the last operation receipt and loaded Brain unchanged.
+        if value.get('status')=='REPORT_EXPORTED':
+            self.messagebox.showinfo('Raport redactat','Raportul a fost salvat în fișierul ales.')
+        else:
+            self.messagebox.showerror('Raport refuzat','Raportul nu a fost salvat. Verifică profilul și alege o destinație nouă.\n'+str(value.get('detail','Verifică Detalii.')))
     def toggle_details(self):
         self.details_open=not self.details_open;self.render()
     def invoke(self,op,args):
