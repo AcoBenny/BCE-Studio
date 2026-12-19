@@ -643,11 +643,13 @@ static int read_line(FILE *handle, char *out, size_t cap) {
             out[used] = '\0';
             return 1;
         }
+        if (c == 0) return -1;
         if (c == '\r') continue;
         if (used + 1 >= cap) return -1;
         out[used++] = (char)c;
     }
     out[used] = '\0';
+    if (ferror(handle)) return -1;
     return used > 0 ? 1 : 0;
 }
 
@@ -688,25 +690,44 @@ static int parse_hex32(const char *hex, unsigned char out[32]) {
     return 0;
 }
 
-static int load_manifest(const char *path, char *version, size_t versioncap,
+static int load_manifest_checked(const char *path, const unsigned char *expected, char *version, size_t versioncap,
                          manifest_row **rows_out, unsigned *count_out,
                          char *err, size_t errcap) {
     FILE *handle = BCE_PLATFORM.fopen_read(path);
-    char line[1024], magic[32];
+    char line[1024], magic[32], parsed_version[64];
     unsigned declared = 0, i;
     manifest_row *rows;
     if (handle == NULL) {
         fail(err, errcap, "manifest.bce missing");
         return -1;
     }
+    if (expected) {
+        sha256_ctx ctx;
+        unsigned char buf[8192], digest[32];
+        size_t got, total = 0;
+        sha256_init(&ctx);
+        while ((got = fread(buf, 1, sizeof(buf), handle)) != 0) {
+            total += got;
+            if (total > 16u * 1024u * 1024u) { fclose(handle); return -1; }
+            sha256_update(&ctx, buf, got);
+        }
+        sha256_final(&ctx, digest);
+        if (ferror(handle) || memcmp(digest, expected, 32) != 0 ||
+            fseek(handle, 0, SEEK_SET) != 0) {
+            fclose(handle);
+            fail(err, errcap, "trusted manifest mismatch");
+            return -1;
+        }
+    }
     if (read_line(handle, line, sizeof(line)) != 1 ||
-        sscanf(line, "%31s %63s %u", magic, version, &declared) != 3 ||
+        sscanf(line, "%31s %63s %u", magic, parsed_version, &declared) != 3 ||
         strcmp(magic, "BCEPKG1") != 0) {
         fail(err, errcap, "invalid manifest header");
         fclose(handle);
         return -1;
     }
-    if (versioncap > 0) version[versioncap - 1] = '\0';
+    if (!version || strlen(parsed_version) >= versioncap) { fclose(handle); return -1; }
+    strcpy(version, parsed_version);
     if (declared == 0 || declared > 10000) {
         fail(err, errcap, "invalid manifest file count");
         fclose(handle);
@@ -740,8 +761,16 @@ static int load_manifest(const char *path, char *version, size_t versioncap,
             fclose(handle);
             return -1;
         }
+        for (unsigned j = 0; j < i; ++j) {
+            if (strcmp(rows[j].path, rel) == 0) {
+                free(rows); fclose(handle); return -1;
+            }
+        }
         strcpy(rows[i].path, rel);
         rows[i].size = size;
+    }
+    if (read_line(handle, line, sizeof(line)) != 0 || ferror(handle)) {
+        free(rows); fclose(handle); return -1;
     }
     fclose(handle);
     *rows_out = rows;
@@ -765,7 +794,7 @@ int bce_manifest_verify(const char *dir, int strict, char *version, size_t versi
         fail(err, errcap, "path too long");
         return -1;
     }
-    if (load_manifest(path, version, versioncap, &rows, &count, err, errcap) != 0) return -1;
+    if (load_manifest_checked(path, NULL, version, versioncap, &rows, &count, err, errcap) != 0) return -1;
     for (i = 0; i < count; i++) {
         char full[BCE_MAX_PATH];
         unsigned char digest[32];
@@ -831,7 +860,7 @@ int bce_owned_subset_verify(const char *dir, const char *receipt,
         fail(err, errcap, "trusted removal receipt mismatch");
         return -1;
     }
-    if (load_manifest(receipt, version, sizeof(version), &rows, &count, err, errcap) != 0)
+    if (load_manifest_checked(receipt, expected, version, sizeof(version), &rows, &count, err, errcap) != 0)
         return -1;
     if (walk_dir(dir, "", &actual, err, errcap) != 0) goto done;
     for (i = 0; i < (unsigned)actual.count; ++i) {
