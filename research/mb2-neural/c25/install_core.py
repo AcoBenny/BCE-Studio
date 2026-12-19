@@ -13,7 +13,6 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import stat
-import tempfile
 
 SCHEMA = "BCE-C25-PACKAGE-1"
 MARKER = b"BCE-C25-APP-ROOT-1\n"
@@ -180,16 +179,78 @@ def checked_root(root):
 
 
 @contextlib.contextmanager
+def lease(path):
+    """Persistent lease file; kernel releases the lock on process exit."""
+    if not os.path.lexists(path):
+        try:
+            with path.open("xb") as f:
+                f.write(b"\0")
+        except FileExistsError:
+            pass
+    no_link(path)
+    with path.open("r+b") as f:
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(f, fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
 def locked(root):
     root = checked_root(root)
-    lock = root / ".operation-lock"
-    with lock.open("xb") as f:
-        f.write(b"manual recovery required after interrupted operation\n")
-    try:
+    if os.path.lexists(root / ".operation-lock"):
+        raise FileExistsError("legacy operation lock requires manual recovery")
+    with lease(root / ".bce-owner"):
         yield root
-    finally:
-        lock.unlink()
 
+
+def write_new(path, raw):
+    with path.open("xb") as f:
+        f.write(raw)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def partial_payload(root, manifest, source=None):
+    """Preflight every survivor; a staged partial file must match source prefix."""
+    root = safe_dir(root)
+    expected = {i["path"]: i for i in manifest["files"]}
+    directories = {str(p) for name in expected for p in PurePosixPath(name).parents
+                   if str(p) != "."}
+    for parent, dirs, files in os.walk(root, followlinks=False):
+        for d in dirs:
+            path = Path(parent) / d
+            no_link(path, directory=True)
+            require(path.relative_to(root).as_posix() in directories, "unknown directory")
+        for f in files:
+            path = Path(parent) / f
+            name = path.relative_to(root).as_posix()
+            require(name in expected, "unknown file")
+            item = expected[name]
+            size, checksum = file_hash(path)
+            if (size, checksum) == (item["bytes"], item["sha256"]):
+                continue
+            require(source is not None and size < item["bytes"], "changed file")
+            with path.open("rb") as left, (source / name).open("rb") as right:
+                for block in iter(lambda: left.read(1024 * 1024), b""):
+                    require(block == right.read(len(block)), "changed partial file")
+
+
+def remove_payload(root):
+    for parent, dirs, files in os.walk(root, topdown=False):
+        for name in files:
+            (Path(parent) / name).unlink()
+        Path(parent).rmdir()
 
 def verify_installed(root, ver, expected):
     directory = safe_dir(root / "versions" / version(ver))
@@ -231,10 +292,30 @@ def stage(root, source, raw, expected, *, cancelled=lambda: False):
         require(shutil.disk_usage(root).free >= sum(i["bytes"] for i in manifest["files"])
                 + len(raw) + RESERVE, "insufficient disk")
         require(not cancelled(), "cancelled")
-        with tempfile.TemporaryDirectory(prefix=".staging-", dir=root) as tmp:
-            candidate = Path(tmp) / "candidate"
-            payload = candidate / "payload"
-            payload.mkdir(parents=True)
+        # Deterministic private candidate keyed to the trusted manifest.
+        candidate = root / (".stage-" + expected)
+        if os.path.lexists(candidate):
+            safe_dir(candidate)
+            require({p.name for p in candidate.iterdir()} <= {"manifest.json", "payload"},
+                    "unknown staging entry")
+            receipt = candidate / "manifest.json"
+            if os.path.lexists(receipt):
+                require(no_link(receipt).st_size <= len(raw) and raw.startswith(receipt.read_bytes()),
+                        "staging receipt mismatch")
+                if os.path.lexists(candidate / "payload"):
+                    require(receipt.read_bytes() == raw, "incomplete staging receipt")
+            if os.path.lexists(candidate / "payload"):
+                require(os.path.lexists(receipt), "unowned staging payload")
+                partial_payload(candidate / "payload", manifest, source)
+                remove_payload(candidate / "payload")
+            if os.path.lexists(receipt):
+                receipt.unlink()
+            candidate.rmdir()
+        candidate.mkdir()
+        write_new(candidate / "manifest.json", raw)
+        payload = candidate / "payload"
+        payload.mkdir()
+        try:
             for item in manifest["files"]:
                 require(not cancelled(), "cancelled")
                 src = source / item["path"]
@@ -254,14 +335,17 @@ def stage(root, source, raw, expected, *, cancelled=lambda: False):
                     require(remaining == 0, "source shrank during copy")
                     out.flush()
                     os.fsync(out.fileno())
-            with (candidate / "manifest.json").open("xb") as f:
-                f.write(raw)
-                f.flush()
-                os.fsync(f.fileno())
             verify_payload(payload, manifest)
             require(not cancelled(), "cancelled")
             require(not os.path.lexists(dest), "version already exists")
             candidate.rename(dest)
+        except Exception:
+            # Preserve unexpected or modified content rather than deleting it.
+            partial_payload(payload, manifest, source)
+            remove_payload(payload)
+            (candidate / "manifest.json").unlink()
+            candidate.rmdir()
+            raise
         return dest
 
 
@@ -274,7 +358,12 @@ def activate(root, ver, expected, launch_check):
         verify_installed(root, ver, expected)
         require(active(root) == previous, "active pointer changed")
         obj = {"version": ver, "manifest_sha256": expected}
-        fd, tmp = tempfile.mkstemp(prefix=".active-", dir=root)
+        tmp = root / ".active-pending"
+        if os.path.lexists(tmp):
+            require(no_link(tmp).st_size <= len(canonical(obj)) and canonical(obj).startswith(tmp.read_bytes()),
+                    "pending activation identity mismatch")
+            tmp.unlink()
+        fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         try:
             with os.fdopen(fd, "wb") as f:
                 f.write(canonical(obj))
@@ -302,12 +391,22 @@ def uninstall_inactive(root, ver, expected):
         current = active(root)
         require(current is None or current["version"].casefold() != version(ver).casefold(),
                 "active version cannot be removed")
-        directory, manifest = verify_installed(root, ver, expected)
-        payload = directory / "payload"
-        # Only known files; no recursive delete of installed directories.
-        for item in manifest["files"]:
-            (payload / item["path"]).unlink()
-        for parent, dirs, files in os.walk(payload, topdown=False):
-            Path(parent).rmdir()
-        (directory / "manifest.json").unlink()
-        directory.rmdir()
+        directory = root / "versions" / ver
+        receipt = root / (".remove-" + ver + ".json")
+        if not os.path.lexists(receipt):
+            directory, manifest = verify_installed(root, ver, expected)
+            (directory / "manifest.json").rename(receipt)
+        else:
+            require(no_link(receipt).st_size <= MAX_MANIFEST, "removal receipt size")
+            manifest = parse_manifest(receipt.read_bytes(), expected)
+            require(manifest["version"] == ver, "removal version mismatch")
+        if os.path.lexists(directory):
+            safe_dir(directory)
+            require({p.name for p in directory.iterdir()} <= {"payload"},
+                    "unknown removal entries")
+            payload = directory / "payload"
+            if os.path.lexists(payload):
+                partial_payload(payload, manifest)
+                remove_payload(payload)
+            directory.rmdir()
+        receipt.unlink()

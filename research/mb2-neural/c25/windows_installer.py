@@ -95,11 +95,22 @@ def ensure_wrapper(root, source, expected):
     if os.path.lexists(target):
         core.require(core.file_hash(target)[1] == expected, "wrapper update requires separate review")
     else:
-        with tempfile.TemporaryDirectory(prefix=".wrapper-", dir=root) as tmp:
-            stage = Path(tmp) / WRAPPER
-            shutil.copyfile(source, stage)
-            core.require(core.file_hash(stage)[1] == expected, "wrapper copy mismatch")
-            os.link(stage, target)  # create-only; same volume
+        stage = root / ".wrapper-pending"
+        if os.path.lexists(stage):
+            size, checksum = core.file_hash(stage)
+            if checksum != expected:
+                core.require(size < core.no_link(source).st_size, "changed wrapper staging")
+                with stage.open("rb") as left, source.open("rb") as right:
+                    for block in iter(lambda: left.read(1024 * 1024), b""):
+                        core.require(block == right.read(len(block)), "changed wrapper staging")
+            stage.unlink()
+        with source.open("rb") as src, stage.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+            dst.flush()
+            os.fsync(dst.fileno())
+        core.require(core.file_hash(stage)[1] == expected, "wrapper copy mismatch")
+        core.require(not os.path.lexists(target), "wrapper already exists")
+        stage.rename(target)
         core.require(core.file_hash(target)[1] == expected, "wrapper publication mismatch")
     return target
 
@@ -128,29 +139,34 @@ def check_shortcut(root, link):
 
 
 def ensure_shortcut(root, link, target, make_link):
+    candidate = link.parent / (LINK + ".pending.lnk")
+    receipt = root / "shortcut.json"
+    record = shortcut_record(root)
+    if record is not None and not os.path.lexists(link):
+        core.require(record["path"] == str(link) and os.path.lexists(candidate)
+                     and core.file_hash(candidate)[1] == record["sha256"],
+                     "pending shortcut identity mismatch")
+        candidate.rename(link)
+        return True
     if check_shortcut(root, link):
+        core.require(not os.path.lexists(candidate), "unknown pending shortcut")
         return False
-    with tempfile.TemporaryDirectory(prefix=".bce-link-", dir=link.parent) as tmp:
-        candidate = Path(tmp) / LINK
-        make_link(candidate, target)
-        checksum = core.file_hash(candidate)[1]
-        record = {"path": str(link), "sha256": checksum}
-        receipt = root / "shortcut.json"
-        with receipt.open("xb") as f:
-            f.write(core.canonical(record))
-            f.flush()
-            os.fsync(f.fileno())
-        try:
-            os.link(candidate, link)  # never overwrite unrelated user shortcuts
-        except OSError:
-            receipt.unlink()
-            raise
+    core.require(not os.path.lexists(candidate), "unreceipted shortcut; preserve for review")
+    make_link(candidate, target)
+    checksum = core.file_hash(candidate)[1]
+    core.write_new(receipt, core.canonical({"path": str(link), "sha256": checksum}))
+    core.require(not os.path.lexists(link), "unowned shortcut exists")
+    candidate.rename(link)
     core.require(check_shortcut(root, link), "shortcut publication failed")
     return True
 
 
-def remove_shortcut(root, link):
-    if check_shortcut(root, link):
+def remove_shortcut(root, link, *, resuming=False):
+    record = shortcut_record(root)
+    if resuming and record is not None and not os.path.lexists(link):
+        core.require(record["path"] == str(link), "shortcut ownership mismatch")
+        (root / "shortcut.json").unlink()
+    elif check_shortcut(root, link):
         link.unlink()
         (root / "shortcut.json").unlink()
 
@@ -177,17 +193,30 @@ if ($r.TargetPath -ne $env:BCE_TARGET -or $r.Arguments -ne 'launch' -or $r.Worki
                    cwd=target.parent, env=env, timeout=30, check=True)
 
 
-def install(root, link, source, raw, expected, wrapper, wrapper_sha, probe, make_link):
+def install(root, link, source, raw, expected, wrapper, wrapper_sha, probe, make_link, *, resume=False):
     # Caller serializes the whole wrapper operation (not merely each core operation).
     manifest = core.parse_manifest(raw, expected)
     core.require(any(f["path"] == "BCE-Studio.exe" for f in manifest["files"]), "Studio missing")
     if not os.path.lexists(root):
         core.init(root)
+    if resume and not os.path.lexists(root / "versions"):
+        core.safe_dir(root)
+        marker = root / ".bce-owner"
+        core.require({p.name for p in root.iterdir()} == {".bce-owner"}
+                     and core.no_link(marker).st_size == len(core.MARKER)
+                     and marker.read_bytes() == core.MARKER, "unowned incomplete root")
+        (root / "versions").mkdir()
     core.checked_root(root)
-    check_shortcut(root, link)
+    core.require(not os.path.lexists(root / ".uninstall.json"), "uninstall pending")
+    if not resume:
+        check_shortcut(root, link)
     target = ensure_wrapper(root, wrapper, wrapper_sha)
     ver = manifest["version"]
-    core.stage(root, source, raw, expected)
+    if resume and os.path.lexists(root / "versions" / ver):
+        core.verify_installed(root, ver, expected)
+        core.verify_payload(source, manifest)
+    else:
+        core.stage(root, source, raw, expected)
     # Stable shortcut points to wrapper, not the changing payload. Before activation
     # (including failure) it resolves only the previous verified active version.
     created = ensure_shortcut(root, link, target, make_link)
@@ -210,16 +239,65 @@ def launch(root, local, system32, *, popen=subprocess.Popen):
 
 
 def uninstall(root, link, ver, expected):
-    # Installed data outside root are never touched. Keep stable wrapper/owner root
-    # for explicit repair; final cleanup of running wrapper needs native installer.
+    root = core.checked_root(root)
     current = core.active(root)
-    removing_active = current == {"version": ver, "manifest_sha256": expected}
-    if removing_active:
-        check_shortcut(root, link)
+    identity = {"version": core.version(ver), "manifest_sha256": expected}
+    core.require(core.sha(expected), "uninstall identity")
+    receipt = root / ".uninstall.json"
+    if os.path.lexists(receipt):
+        core.require(core.no_link(receipt).st_size <= 1024, "uninstall receipt size")
+        raw = receipt.read_bytes()
+        intent = json.loads(raw)
+        core.require(intent == {**identity, "active": True} or
+                     intent == {**identity, "active": False}, "uninstall identity mismatch")
+        core.require(type(intent["active"]) is bool and core.canonical(intent) == raw,
+                     "uninstall receipt")
+    else:
+        core.verify_installed(root, ver, expected)
+        if current == identity:
+            check_shortcut(root, link)
+        intent = {**identity, "active": current == identity}
+        core.write_new(receipt, core.canonical(intent))
+    if current == identity and intent["active"]:
         core.deactivate(root, ver, expected)
-    core.uninstall_inactive(root, ver, expected)
-    if removing_active:
-        remove_shortcut(root, link)
+    core.require(core.active(root) is None or
+                 core.active(root)["version"].casefold() != ver.casefold(),
+                 "active version cannot be removed")
+    if (os.path.lexists(root / "versions" / ver) or
+            os.path.lexists(root / (".remove-" + ver + ".json"))):
+        core.uninstall_inactive(root, ver, expected)
+    if intent["active"]:
+        core.require(core.active(root) is None, "another active version")
+        remove_shortcut(root, link, resuming=True)
+    receipt.unlink()
+
+
+def cleanup(root, link, external_wrapper, expected):
+    """Explicit last step from the separately retained, identical candidate wrapper."""
+    root = core.safe_dir(root)
+    external_wrapper = Path(external_wrapper).absolute()
+    core.safe_dir(external_wrapper.parent)
+    core.require(not external_wrapper.is_relative_to(root) and core.sha(expected)
+                 and core.file_hash(external_wrapper)[1] == expected,
+                 "cleanup requires identical external wrapper")
+    owner = root / ".bce-owner"
+    core.require(core.no_link(owner).st_size == len(core.MARKER)
+                 and owner.read_bytes() == core.MARKER, "unowned application root")
+    core.require({p.name for p in root.iterdir()} <= {".bce-owner", "versions", WRAPPER},
+                 "unknown or pending application entries")
+    core.require(not os.path.lexists(link), "shortcut still exists")
+    versions = root / "versions"
+    target = root / WRAPPER
+    if os.path.lexists(versions):
+        core.safe_dir(versions)
+        core.require(not any(versions.iterdir()), "installed versions remain")
+    if os.path.lexists(target):
+        core.require(core.file_hash(target)[1] == expected, "wrapper identity mismatch")
+        target.unlink()
+    if os.path.lexists(versions):
+        versions.rmdir()
+    owner.unlink()
+    root.rmdir()
 
 
 def main(argv=None):
@@ -238,21 +316,24 @@ def main(argv=None):
     i.add_argument("version")
     i.add_argument("manifest_sha")
     i.add_argument("wrapper_sha")
-    candidate = sub.add_parser("install-candidate")
-    candidate.add_argument("directory", type=Path)
-    candidate.add_argument("candidate_sha")
+    for action in ("install-candidate", "recover-candidate"):
+        candidate = sub.add_parser(action)
+        candidate.add_argument("directory", type=Path)
+        candidate.add_argument("candidate_sha")
+    clean = sub.add_parser("cleanup")
+    clean.add_argument("wrapper_sha")
     for action in ("rollback", "uninstall"):
         p = sub.add_parser(action)
         p.add_argument("version")
         p.add_argument("manifest_sha")
     sub.add_parser("launch")
     args = parser.parse_args(argv)
-    # Serialize wrapper operations across core calls. A stale lock requires manual
-    # recovery; no auto-adoption of a shortcut or retry after partial failure.
-    lock = local / ".bce-c25-wrapper-lock"
-    with lock.open("xb"):
-        pass
-    try:
+    # Legacy sentinel cannot establish whether an older wrapper is alive.
+    core.require(not os.path.lexists(local / ".bce-c25-wrapper-lock"),
+                 "legacy wrapper lock requires manual recovery")
+    with core.lease(local / ".bce-c25-wrapper-lease"):
+        if args.action not in ("uninstall", "cleanup") and os.path.lexists(root / ".uninstall.json"):
+            raise ValueError("uninstall pending; resume same uninstall first")
         if args.action == "install":
             core.require(core.no_link(args.inventory).st_size <= core.MAX_MANIFEST,
                          "inventory length")
@@ -263,23 +344,24 @@ def main(argv=None):
                     Path(sys.executable), args.wrapper_sha,
                     lambda p: startup_check(p, system32),
                     lambda p, t: native_link(p, t, system32))
-        elif args.action == "install-candidate":
+        elif args.action in ("install-candidate", "recover-candidate"):
             obj, raw = assembly.verify_candidate(args.directory, args.candidate_sha)
             install(root, link, args.directory/"payload", raw, obj["manifest_sha256"],
                     Path(sys.executable), obj["wrapper_sha256"],
                     lambda p: startup_check(p, system32),
-                    lambda p, t: native_link(p, t, system32))
+                    lambda p, t: native_link(p, t, system32),
+                    resume=args.action == "recover-candidate")
         elif args.action == "rollback":
             core.require(check_shortcut(root, link), "owned shortcut missing")
             core.activate(root, args.version, args.manifest_sha,
                           lambda p: startup_check(p, system32))
         elif args.action == "uninstall":
             uninstall(root, link, args.version, args.manifest_sha)
+        elif args.action == "cleanup":
+            cleanup(root, link, Path(sys.executable), args.wrapper_sha)
         else:
             core.require(Path(sys.executable).absolute() == root / WRAPPER, "wrong launcher")
             launch(root, local, system32)
-    finally:
-        lock.unlink()
 
 
 if __name__ == "__main__":
