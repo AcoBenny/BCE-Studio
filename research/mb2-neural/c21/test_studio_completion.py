@@ -1,6 +1,7 @@
 """C21 Studio delta: real synthetic service through beginner callbacks.
 Headless cases do not assert Tk, worker, Windows or participant qualification.
 """
+import gc
 import json
 import os
 import time
@@ -295,6 +296,7 @@ class NativeCompletion(unittest.TestCase):
         from tkinter import ttk
         import studio
         captured = []
+        gc_was_enabled=gc.isenabled()
         def construct(*args, **kw):
             app = BeginnerStudio(*args, **kw)
             captured.append(app)
@@ -323,14 +325,21 @@ class NativeCompletion(unittest.TestCase):
                 # Close via the real registered handler once idle.
                 self.wait(app, lambda: not app.is_busy())
                 root.tk.call(root.protocol('WM_DELETE_WINDOW'))
-        with patch.object(studio, 'HOME', home), \
-             patch('studio_workflow.BeginnerStudio', side_effect=construct), \
-             patch.object(tk.Tk, 'mainloop', drive), \
-             patch('tkinter.messagebox.askyesno', return_value=True), \
-             patch('tkinter.messagebox.showinfo'), \
-             patch('tkinter.messagebox.showerror') as errors:
-            self.errors = errors
-            studio.main()
+        try:
+            with patch.object(studio, 'HOME', home), \
+                 patch('studio_workflow.BeginnerStudio', side_effect=construct), \
+                 patch.object(tk.Tk, 'mainloop', drive), \
+                 patch('tkinter.messagebox.askyesno', return_value=True), \
+                 patch('tkinter.messagebox.showinfo'), \
+                 patch('tkinter.messagebox.showerror') as errors:
+                self.errors = errors
+                studio.main()
+        finally:
+            # Release the captured app and collect destroyed window cycles on
+            # the owning test thread before starting another Tk session.
+            captured.clear()
+            gc.collect()
+            self.assertEqual(gc.isenabled(), gc_was_enabled, 'worker GC state leaked')
 
     def open_source(self, app, path):
         with patch.object(app.dialog, 'askopenfilename', return_value=str(path)):

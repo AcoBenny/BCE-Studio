@@ -1,5 +1,5 @@
 """BCE Studio Alpha source UI. Offline, structured cognitive queries."""
-import os, sys, json, threading, queue, hashlib
+import os, sys, json, threading, queue, hashlib, gc
 from pathlib import Path
 from types import SimpleNamespace
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
@@ -271,10 +271,11 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
     output=tk.Text(advanced,height=14,bg='#080e19',fg='#d8eaff',insertbackground='white',wrap='word',font=('Consolas',10),state='disabled')
     output.pack(fill='both',expand=True,pady=(10,0))
     beginner=None;buttons=[];results=queue.Queue();busy=False;pending_done=None;pending_op=None;last_product=None;pending_current=None;pending_observe=None;pending_event=None
+    worker_thread=None;worker_gc_enabled=False
     def show(value):
         output.configure(state='normal');output.delete('1.0','end');output.insert('end',json.dumps(value,indent=2,ensure_ascii=False));output.configure(state='disabled')
     def poll():
-        nonlocal busy,pending_done,pending_op,last_product,pending_current,pending_observe,pending_event
+        nonlocal busy,pending_done,pending_op,last_product,pending_current,pending_observe,pending_event,worker_thread,worker_gc_enabled
         try: ok,value=results.get_nowait()
         except queue.Empty: root.after(60,poll);return
         current=pending_current is None or pending_current()
@@ -288,6 +289,13 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
             output.configure(state='normal');output.insert('end',value['piece']);output.see('end');output.configure(state='disabled')
             if pending_event:pending_event(ok,value)
             root.after(0,poll);return
+        # Terminal results are enqueued before the worker exits. Join before
+        # allowing GC or another operation; Tk cycles must die on the UI thread.
+        if worker_thread is not None:
+            worker_thread.join();worker_thread=None
+        if worker_gc_enabled:
+            try:gc.collect()
+            finally:gc.enable();worker_gc_enabled=False
         busy=False
         for b in buttons:b.configure(state='normal')
         status.set('Offline • '+('Completed' if ok else 'Operation refused / failed'))
@@ -304,7 +312,7 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if ok and callback:callback(value)
         if beginner is not None:beginner.render()
     def submit(op,done=None,current=None,observe=None,event=None,**kw):
-        nonlocal busy,pending_done,pending_op,pending_current,pending_observe,pending_event
+        nonlocal busy,pending_done,pending_op,pending_current,pending_observe,pending_event,worker_thread,worker_gc_enabled
         if busy:return
         busy=True;pending_done=done;pending_op=op;pending_current=current;pending_observe=observe;pending_event=event;status.set('Working • '+op)
         if op in ('brain-generate','product-run'):
@@ -327,7 +335,19 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
                 refused=isinstance(value,dict) and (value.get('status') in ('GENERATION_REFUSED','CANCELLED') or value.get('route') in ('CONFLICT','UNKNOWN','CANCELLED') or (isinstance(value.get('result'),dict) and value['result'].get('status')=='GENERATION_REFUSED'))
                 results.put((not refused,value))
             except Exception as e:results.put((False,{'error':type(e).__name__,'detail':str(e),'receipt':getattr(e,'receipt',None)}))
-        threading.Thread(target=worker,daemon=False).start();root.after(60,poll)
+        # Automatic cyclic GC can otherwise run on the allocating worker and
+        # finalize unreachable Tk widgets/variables from a prior render/window.
+        # Suspend only for this one worker's lifetime, then collect on the UI.
+        worker_gc_enabled=gc.isenabled()
+        if worker_gc_enabled:gc.disable()
+        try:
+            worker_thread=threading.Thread(target=worker,daemon=False)
+            worker_thread.start()
+        except Exception as e:
+            worker_thread=None
+            if worker_gc_enabled:gc.enable();worker_gc_enabled=False
+            results.put((False,{'error':type(e).__name__,'detail':str(e),'receipt':None}))
+        root.after(60,poll)
     def button(parent,label,fn):
         b=ttk.Button(parent,text=label,command=fn);b.pack(side='left',padx=(0,6),pady=4);buttons.append(b);return b
     def scope(op):
