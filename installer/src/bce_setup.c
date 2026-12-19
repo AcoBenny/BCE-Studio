@@ -452,7 +452,7 @@ static int is_admin_shell(void) {
     return admin;
 }
 
-int main(int argc, char **argv) {
+static int run(int argc, char **argv) {
     int do_install = 0, do_uninstall = 0, do_verify = 0, do_launch = 0, no_launch = 0;
     int force = 0, silent = 0, info = 0;
     int rc = 0;
@@ -539,4 +539,13 @@ int main(int argc, char **argv) {
         ask_continue();
     }
     return rc;
+}
+
+int main(int argc, char **argv) {
+    /* Shell links need COM; without this every shortcut silently fell back to a
+       .cmd wrapper. Initialisation failure is not fatal: the fallback stays. */
+    HRESULT hr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    int code = run(argc, argv);
+    if (SUCCEEDED(hr)) CoUninitialize();
+    return code;
 }
