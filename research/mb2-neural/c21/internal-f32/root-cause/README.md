@@ -1,0 +1,2 @@
+# C21 focused internal root-cause diagnostic
+Exact parent f2c1053e0d5c15fc3c17bc0ddd7dbcd7c990fb50. One public standard Ubuntu build, model-free, expected $0, no artifacts/cache. Only first two positions of the previously failing fixed public prompt, layer 0/1 stages and actual KQ Q/K operands head 6 layer 1. No evaluator, hidden cases or O2/O3 gate modifications. Private runtime source/Brain and traces stay local. Existing strict 2e-5 retained. Results pending.
