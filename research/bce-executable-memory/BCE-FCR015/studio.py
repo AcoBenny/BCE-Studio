@@ -310,6 +310,13 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if pending_op in ('product-inspect','product-confirm-rights','product-revoke-rights','product-prepare','product-convert','product-archive','product-validate','product-load','product-recover','product-run'):
             last_product=value
             if isinstance(value,dict):status.set('Offline • '+str(value.get('status',value.get('route','REFUSED' if not ok else 'Completed'))))
+        if isinstance(value,dict) and value.get('observation_state') in ('PENDING','VERIFIED','REFUSED'):
+            state=value['observation_state']
+            status.set({'PENDING':'Offline • Provisional observation — not confirmed',
+                        'VERIFIED':'Offline • Exact observation confirmed — not semantic truth',
+                        'REFUSED':'Offline • Deterministic refusal — not an answer'}[state])
+        elif isinstance(value,dict) and value.get('route')=='CONFLICT':
+            status.set('Offline • Conflict — answer withheld')
         show(value)
         callback=pending_done;observe=pending_observe;pending_done=None;pending_op=None;pending_current=None;pending_observe=None;pending_event=None
         if observe:observe(value)
@@ -322,6 +329,8 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if op in ('brain-generate','product-run'):
             output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
             kw['on_token']=lambda event:results.put(('TOKEN',event))
+        if op=='hybrid-text':
+            output.configure(state='normal');output.delete('1.0','end');output.configure(state='disabled')
         if op in ('product-convert','product-prepare'):
             import time
             last_update=[-1.0]

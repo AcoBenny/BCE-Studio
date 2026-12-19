@@ -26,6 +26,17 @@ def runtime():
     names=('hybrid_engine.py','progressive_compiler.py','adaptive_decoder.py','neural_generation.py','llama_decoder.py','brain_container.py','brain_session.py','gguf_inspector.py','nli_operator.py')
     return sha(raw([sys.version,np.__version__,sys.platform,platform.machine(),platform.node(),platform.processor(),[os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NPY_DISABLE_CPU_FEATURES')],*[sha((Path(__file__).parent/n).read_bytes()) for n in names]]))
 def outcome(route,**kw):return dict(route=route,truth=None,**kw)
+def observation(result):
+    # Only terminal decoder outcomes from the actual C17 contract are evidence.
+    # An exception, resource refusal or unclassified outcome is not a contrary
+    # semantic observation. In particular cancellation never confirms a key.
+    if type(result) is not dict:return None
+    if result.get('status')=='EXPERIMENTAL_GENERATION' and result.get('stop_reason') in ('TOKEN_LIMIT','EOS','CONTEXT_LIMIT'):
+        return 'SUCCESS'
+    if result.get('status')=='GENERATION_REFUSED' and result.get('stop_reason') in ('UNSUPPORTED_PIECE','UNSUPPORTED_SPECIAL'):
+        return 'REFUSAL'
+    return None
+
 def verify_brain(path,expected,session=None):
     if session is not None:session.verify(path,expected,session.scope)
     else:
@@ -144,49 +155,65 @@ class Registry:
         def entry():
             e=self.db.execute('select * from c19_entry where rev=? and key=?',(rev,key)).fetchone()
             if e is not None:
-                require(e['input']==inp and e['state'] in ('PENDING','VERIFIED','CONFLICT'),'registry key/state')
+                require(e['input']==inp and e['state'] in ('PENDING','VERIFIED','REFUSED','CONFLICT'),'registry key/state')
                 result=decode(e['body'],e['sha'])
-                if e['state']=='CONFLICT':decode(e['conflict'],e['conflict_sha'])
-                require((e['state']=='PENDING' and e['count']==1) or (e['state']=='VERIFIED' and e['count']==2) or (e['state']=='CONFLICT' and e['count'] in (1,2)),'registry observation count')
+                kind=observation(result)
+                if e['state']=='CONFLICT':
+                    contrary=decode(e['conflict'],e['conflict_sha'])
+                    require(kind is not None and observation(contrary) is not None and contrary!=result,'registry contradiction')
+                    require(e['count'] in ((1,2) if kind=='SUCCESS' else (1,)),'registry conflict count')
+                else:
+                    require(e['conflict'] is None and e['conflict_sha'] is None,'unexpected registry contradiction')
+                    require((e['state']=='PENDING' and e['count']==1 and kind=='SUCCESS') or
+                            (e['state']=='VERIFIED' and e['count']==2 and kind=='SUCCESS') or
+                            (e['state']=='REFUSED' and e['count']==1 and kind=='REFUSAL'),'registry observation count/state')
                 return e,result
             return None,None
         with self.tx():
             if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
+            if cancel is not None and cancel():return outcome('CANCELLED',status='CANCELLED',revision=rev,generation=generation)
             e,result=entry()
             if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,generation=generation,key=key)
             if e is not None and e['state']=='VERIFIED' and not audit:
-                return outcome('EXACT_NEURAL_REUSE',revision=rev,generation=generation,key=key,result=result)
+                return outcome('EXACT_NEURAL_REUSE',revision=rev,generation=generation,key=key,result=result,observation_state='VERIFIED',provisional=False)
         if path is None:return outcome('UNKNOWN',reason='exact qualified observation or source required')
         extra={}
         if cancel is not None:extra['cancel']=cancel
         # Direct source previews are provisional; Studio C19 does not stream them.
         if on_token is not None:
-            def preview(*args,**kwargs):
-                if self.same('text',expected,rev,generation):on_token(*args,**kwargs)
+            def preview(event):
+                if self.same('text',expected,rev,generation):on_token(dict(event,provisional=True))
             extra['on_token']=preview
         if admission is not None:extra['admission']=admission
         if session is not None:extra['session']=session
         result=direct_text(path,expected,prompt,limit,budget,**extra)
         if result['stop_reason']=='CANCELLED':
             if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
-            return outcome('NEURAL_C17',status='CANCELLED',revision=rev,generation=generation,key=key,result=result)
-        body=raw(result);success=result['status']=='EXPERIMENTAL_GENERATION' and result['stop_reason'] in ('TOKEN_LIMIT','EOS','CONTEXT_LIMIT')
+            return outcome('NEURAL_C17',status='CANCELLED',revision=rev,generation=generation,key=key,result=result,provisional=True)
+        kind=observation(result)
         with self.tx():
             if not self.same('text',expected,rev,generation):return outcome('UNKNOWN',reason='revision changed')
+            if cancel is not None and cancel():return outcome('CANCELLED',status='CANCELLED',revision=rev,generation=generation)
             e,old=entry()
             if e is not None and e['state']=='CONFLICT':return outcome('CONFLICT',revision=rev,generation=generation,key=key)
-            if success:
-                if e is None:
-                    require(self.db.execute('select count(*) from c19_entry').fetchone()[0]<1024,'entry budget exhausted')
-                    self.db.execute('insert into c19_entry values(?,?,?,?,?,1,\'PENDING\',NULL,NULL)',(rev,key,inp,body,sha(body)));self.log(rev,'OBSERVE',key)
-                elif old!=result:
-                    self.db.execute("update c19_entry set state='CONFLICT',conflict=?,conflict_sha=? where rev=? and key=?",(body,sha(body),rev,key));self.log(rev,'CONFLICT',key)
-                    return outcome('CONFLICT',revision=rev,generation=generation,key=key)
-                elif e['state']=='PENDING':
-                    self.db.execute("update c19_entry set state='VERIFIED',count=2 where rev=? and key=?",(rev,key));self.log(rev,'VERIFY_EXACT',key)
-            elif e is not None and e['state']=='VERIFIED':
+            if kind is None:
+                return outcome('UNKNOWN',revision=rev,generation=generation,key=key,reason='non-observational outcome')
+            body=raw(result)
+            if e is None:
+                require(self.db.execute('select count(*) from c19_entry').fetchone()[0]<1024,'entry budget exhausted')
+                state='PENDING' if kind=='SUCCESS' else 'REFUSED'
+                self.db.execute('insert into c19_entry values(?,?,?,?,?,1,?,NULL,NULL)',(rev,key,inp,body,sha(body),state))
+                self.log(rev,'OBSERVE' if kind=='SUCCESS' else 'OBSERVE_REFUSAL',key)
+            elif old!=result:
+                # Preserve both original and contrary evidence in the same commit.
                 self.db.execute("update c19_entry set state='CONFLICT',conflict=?,conflict_sha=? where rev=? and key=?",(body,sha(body),rev,key));self.log(rev,'CONFLICT',key)
                 return outcome('CONFLICT',revision=rev,generation=generation,key=key)
-        return outcome('NEURAL_C17',revision=rev,generation=generation,key=key,result=result)
+            elif e['state']=='PENDING':
+                self.db.execute("update c19_entry set state='VERIFIED',count=2 where rev=? and key=?",(rev,key));self.log(rev,'VERIFY_EXACT',key)
+                state='VERIFIED'
+            else:
+                state=e['state']
+        return outcome('NEURAL_C17',revision=rev,generation=generation,key=key,result=result,
+                       observation_state=state,provisional=state!='VERIFIED')
     def status(self):
         return dict(revisions=[dict(x) for x in self.db.execute('select id,kind,source,stamp,program_sha,valid from c19_version order by id')],heads=[dict(x) for x in self.db.execute("""select h.*, (select max(e.id) from c19_event e join c19_version v on v.id=e.revision where v.kind=h.kind and e.action in ('ACTIVATE','ROLLBACK','INVALIDATE','FINITE_CONFLICT')) as generation from c19_head h""")],entries=[dict(x) for x in self.db.execute('select state,count(*) as total from c19_entry group by state')],events=self.db.execute('select count(*) from c19_event').fetchone()[0],truth=None)

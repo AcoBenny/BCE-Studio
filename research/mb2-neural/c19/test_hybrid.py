@@ -69,11 +69,12 @@ class Tests(unittest.TestCase):
     def test_text_refusal_and_invalidation(self):
         with he.Registry(self.db) as r:
             v=r.activate('text',BRAIN,BSHA)
-            refusal={'status':'GENERATION_REFUSED','stop_reason':'UNSUPPORTED'}
+            refusal={'status':'GENERATION_REFUSED','stop_reason':'UNSUPPORTED_PIECE'}
             with patch.object(he,'direct_text',return_value=refusal):
                 self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'NEURAL_C17')
             self.assertEqual(r.text(BSHA,'ab',3)['route'],'UNKNOWN')
-            r.text(BSHA,'ab',3,BRAIN);r.text(BSHA,'ab',3,BRAIN)
+            self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'CONFLICT')
+            self.assertEqual(r.text(BSHA,'ab',3,BRAIN)['route'],'CONFLICT')
             r.invalidate('text',v['revision'])
             self.assertEqual(r.text(BSHA,'ab',3)['route'],'UNKNOWN')
             with self.assertRaises(ValueError):r.activate('text',BRAIN,BSHA)
