@@ -4,9 +4,11 @@
 
 **Obiectiv** — Un utilizator alege un model, vede dacă încape și obține un Brain separat pe care îl poate deschide din nou.
 
-**UX1–UX3 PASS sursă/sintetic; UX4–UX5 PASS intern în domeniul probelor sintetice/native, UX6 widgeturi native PASS (fără participant fizic, tehnologie asistivă, DPI complet sau instalator). Certificarea formală rămâne separată.** [Dovada UX și inventarul rutelor](../../../research/mb2-neural/c21/STUDIO-UX.md). Pașii și criteriile rămân obligatorii pentru calificarea fizică. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**19.12.2026 · UX1–UX2 au probe locale. UX3 se redeschide pentru integrarea noii comenzi H1. UX4–UX5 au probe interne și UX6 are dovezi pentru widgeturi, cu verificări de utilizare rămase.** Vezi [starea de reluare](../CHECKPOINT.md#reluare-2026-12-19). Pentru deciziile ulterioare citește ultima intrare din [CHECKPOINT](../CHECKPOINT.md). Fișele păstrează criteriile P/N. Însemnările datate se aplică numai la revizia și domeniul lor.
 
 [UX1](STUDIO.md#ux1) · [UX2](STUDIO.md#ux2) · [UX3](STUDIO.md#ux3) · [UX4](STUDIO.md#ux4) · [UX5](STUDIO.md#ux5) · [UX6](STUDIO.md#ux6)
+
+[Următorul lot de integrare](README.md#următorul-lot) · [Trasee și ajutor existente](../../../research/mb2-neural/c21/STUDIO-UX.md) · [Rezultate Windows pe date sintetice](../../../research/mb2-neural/c21/PRODUCT-EXECUTION.md)
 
 ## Experiența propusă
 
@@ -89,7 +91,7 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 
 ## UX2
 
-**17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. Licența modelului real nu este verificată de inspector; conversia normală rămâne blocată până la admiterea 21A3.
+**17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. La data acestei probe admiterea 21A3 era deschisă. Admiterea structurală ulterioară păstrează controlul drepturilor locale în serviciu.
 
 **Concentrează alegerea, inspecția și confirmarea într-un singur flux**
 
@@ -117,6 +119,8 @@ Păstrează accentele safir, cu fundal închis Pure Black și opțiune luminoas�
 **Fișe care folosesc direct rezultatul** — [UX4](STUDIO.md#ux4) · [Înapoi la tablou](README.md)
 
 ## UX3
+
+**Redeschidere punctuală la revizia 858bb03.** Urmărește eticheta nouă din Avansat până la cheia de ajutor. Verifică martorul static existent, pornirea întregii ferestre și accesul la explicație fără declanșarea comenzii. Menține refuzul cheilor necunoscute. Proba de cititor de ecran rămâne distinctă.
 
 **17.12.2026 · PASS sursă/sintetic.** Calificarea interacțiunii native, a rezoluțiilor/DPI și a tehnologiei asistive rămâne NOT_RUN. Vezi STUDIO-UX.md. 
 

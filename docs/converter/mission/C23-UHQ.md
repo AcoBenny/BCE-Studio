@@ -4,7 +4,7 @@
 
 **Obiectiv** — Se măsoară ciclul complet pe sarcini echivalente. Un dispozitiv selectează politica de lucru, iar modelul de date rămâne portabil.
 
-**Planificat · NOT_RUN.** Pașii și probele descriu lucrul viitor. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**19.12.2026 · U2 are probe pe o singură gazdă și simulări distincte. U1 fizic, portabilitatea și afirmațiile de performanță rămân de verificat.** Vezi [starea de reluare](../CHECKPOINT.md#reluare-2026-12-19). Pentru deciziile ulterioare citește ultima intrare din [CHECKPOINT](../CHECKPOINT.md). Fișele păstrează criteriile P/N. Însemnările datate se aplică numai la revizia și domeniul lor.
 
 [U1](C23-UHQ.md#u1) · [U2](C23-UHQ.md#u2) · [23A](C23-UHQ.md#23a) · [23B](C23-UHQ.md#23b) · [U3](C23-UHQ.md#u3) · [23C](C23-UHQ.md#23c)
 
@@ -193,4 +193,6 @@ Dacă fidelitatea scade, memoria depășește bugetul ori avantajul este incert,
 
 
 ## 2026-12-19 | H1/U2 PRODUCT DEVELOPMENT — INTERNAL SCOPED PASS / CERTIFICATION UNCHANGED
+
+> Istoric de execuție. Propunerea H2/H3 din acest lot privește ruta hibridă. [Ordinea de lucru](README.md#ordinea-recomandată) păstrează prioritatea Studio și proba de excludere în R1.
 Parent `721d0d9d0dfcb1bb3912c48b788c285f9c1172d9`. [H1/U2 evidence](../../../research/mb2-neural/c24/H1-U2.md). H1 internal source/fixture PASS scoped: 4 confirmed red defects, 12/12 focused checks (including exact private Stories260K Brain and public fixture A→B→A with injected completion), 7/7 affected C19 regressions. Explicit executable selection, existing event journal generation, stale completion and finite quarantine blocked, rollback and export/restore preserve schema/history, prior runtime stamp remains ineligible. C19 source experimental and excluded from frozen distribution; native UI/package not run. U2 prior 1/8 MiB same-host matrix preserved; new real C17 profile reopen, actual token cancellation and new 3-token request TOKEN_LIMIT, estimated arrays 212704 B and KV 5120 B, source and Brain SHA unchanged, no physical portability claim. Numerical exploration closed absent new evidence, strict KQ 2e-5 and 27/400 fail remain. No CI, $0 incremental, no reconversion, no Stable. HOLD_REFERENCE/O2/O3 independent/R2 preserved, Guardian ARCHIVED_OPTIONAL; formal 14/60, 14/33 unchanged. Next H2/H3 technical work per original prerequisites; U2 second physical host and eligible package still outstanding.

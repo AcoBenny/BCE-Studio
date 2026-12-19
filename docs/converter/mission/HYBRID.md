@@ -4,7 +4,7 @@
 
 **Obiectiv** — Nicio observație nesigură nu devine răspuns confirmat. Motorul neuronal direct rămâne disponibil independent.
 
-**Planificat · NOT_RUN.** Pașii și probele descriu lucrul viitor. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**19.12.2026 · H1 are dovezi interne delimitate. H2–H4 sunt necesare pentru admiterea rutei hibride. Prima variantă neuronală permite excluderea verificată a C19.** Vezi [starea de reluare](../CHECKPOINT.md#reluare-2026-12-19). Pentru deciziile ulterioare citește ultima intrare din [CHECKPOINT](../CHECKPOINT.md). Fișele păstrează criteriile P/N. Însemnările datate se aplică numai la revizia și domeniul lor.
 
 [H1](HYBRID.md#h1) · [H2](HYBRID.md#h2) · [H3](HYBRID.md#h3) · [H4](HYBRID.md#h4)
 
@@ -29,6 +29,8 @@ Păstrează ruta neuronală directă ca opțiune independentă. H4 decide eligib
 Verifică întâi tranzițiile cu evenimente controlate. Apoi combină tranzacția, mesajul terminal unic și comportamentul UX4. Compară cu o execuție directă pe cereri identice, verificând și ruta raportată. La pierderea încrederii în baza locală, pune copia deoparte și rulează direct doar printr-o rută permisă și clar afișată. Nu folosi același registru neverificat ca sursă de recuperare.
 
 ## H1
+
+[Implementare și limite H1](../../../research/mb2-neural/c24/H1-U2.md). Refolosește remedierea de registru. [Integrarea comenzii în fereastra principală](STUDIO.md#ux3) se verifică prin UX3, fără a deschide dezvoltarea H2/H3.
 
 **Separă selectarea modelului, rularea și revenirea la versiunea anterioară**
 
@@ -141,4 +143,6 @@ Verifică întâi tranzițiile cu evenimente controlate. Apoi combină tranzacț
 
 
 ## 2026-12-19 | H1/U2 PRODUCT DEVELOPMENT — INTERNAL SCOPED PASS / CERTIFICATION UNCHANGED
+
+> Istoric de execuție. Propunerea H2/H3 din acest lot privește ruta hibridă. [Ordinea de lucru](README.md#ordinea-recomandată) păstrează prioritatea Studio și proba de excludere în R1.
 Parent `721d0d9d0dfcb1bb3912c48b788c285f9c1172d9`. [H1/U2 evidence](../../../research/mb2-neural/c24/H1-U2.md). H1 internal source/fixture PASS scoped: 4 confirmed red defects, 12/12 focused checks (including exact private Stories260K Brain and public fixture A→B→A with injected completion), 7/7 affected C19 regressions. Explicit executable selection, existing event journal generation, stale completion and finite quarantine blocked, rollback and export/restore preserve schema/history, prior runtime stamp remains ineligible. C19 source experimental and excluded from frozen distribution; native UI/package not run. U2 prior 1/8 MiB same-host matrix preserved; new real C17 profile reopen, actual token cancellation and new 3-token request TOKEN_LIMIT, estimated arrays 212704 B and KV 5120 B, source and Brain SHA unchanged, no physical portability claim. Numerical exploration closed absent new evidence, strict KQ 2e-5 and 27/400 fail remain. No CI, $0 incremental, no reconversion, no Stable. HOLD_REFERENCE/O2/O3 independent/R2 preserved, Guardian ARCHIVED_OPTIONAL; formal 14/60, 14/33 unchanged. Next H2/H3 technical work per original prerequisites; U2 second physical host and eligible package still outstanding.

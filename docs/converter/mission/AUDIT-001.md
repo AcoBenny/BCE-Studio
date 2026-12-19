@@ -4,13 +4,25 @@
 
 **Obiectiv** — Confirmă ce anume trebuie rezolvat și ce dovadă închide fiecare constatare.
 
-**Planificat · NOT_RUN.** Pașii și probele descriu lucrul viitor. Aplică [procedura comună](README.md) în limitele aprobării primite.
+**19.12.2026 · G01 GO pentru dezvoltare prin decizia proprietarului. G02 PASS documentar. Închiderea independentă a auditului inițial se păstrează pentru R2.** Vezi [starea de reluare](../CHECKPOINT.md#reluare-2026-12-19). Pentru deciziile ulterioare citește ultima intrare din [CHECKPOINT](../CHECKPOINT.md). Fișele păstrează criteriile P/N. Însemnările datate se aplică numai la revizia și domeniul lor.
 
 [G01](AUDIT-001.md#g01) · [G02](AUDIT-001.md#g02)
 
+## Aplicarea constatărilor la primul instalator
+
+Aceste reguli orientează remedierea după [bilanțul curent](../CHECKPOINT.md#reluare-2026-12-19). Recenzorul distinct din [R2](C25.md#r2) verifică toate cele 12 constatări și diferențele noi, inclusiv efectul real al excluderilor. Rândurile de mai jos nu atribuie verdicte de audit.
+
+| Riscuri | Proba care contează pentru decizia de livrare |
+|---|---|
+| A01, A04 | Pe profilul anunțat, verifică eligibilitatea executabilă înainte de scriere și continuitatea identității până la Run. Un format citibil singur nu ajunge. |
+| A02, A07 | Păstrează erata de 99 perechi. Cere referință separată, acoperire exactă, martor GQA discriminatoriu și rezultat pe fiecare etapă, inclusiv KQ. |
+| A03, A05, A06 | Verifică imutabilitatea și costul I/O, autonomia fără original și admiterea pe resurse. Pentru viteză, compresie, GPU sau plafon RAM cere măsurători adecvate fiecărei afirmații. |
+| A08, A09 | Verifică intrările din interfață, serviciu, CLI și profil restaurat. Separă C17 de registru. Păstrează trasabilitatea și confidențialitatea. Verifică pornirea chiar dacă funcția din Avansat este exclusă. |
+| A10, A11, A12 | Pentru cogniție cere aport cauzal, adevăr și refuz în afara domeniului, plus cost complet față de alternative. Dacă aceste funcții se amână, verifică excluderea lor și absența afirmațiilor semantice neacoperite. |
+
 ## Dispoziție de lucru
 
-**CONDITIONAL pentru pregătirea C21. HOLD pentru calificarea reală și pentru certificarea independenței până la G01.** Acesta este un registru de remediere propus din analiza critică. Identitatea recenzorului extern și închiderea formală a auditului nu se deduc din numele conversației. [Mandat](../ASTRA-AUDIT-PROMPT.md) · [dosar inițial](../ASTRA-AUDIT-DOSSIER.md) · [criterii aprobate](../MISSION.md).
+**Dispoziția inițială, anterioară mandatului de dezvoltare.** Acesta este un registru de remediere propus din analiza critică. Identitatea recenzorului extern și închiderea formală a auditului nu se deduc din numele conversației. [Mandat](../ASTRA-AUDIT-PROMPT.md) · [dosar inițial](../ASTRA-AUDIT-DOSSIER.md) · [criterii aprobate](../MISSION.md).
 
 Baza tehnică este `cafa67580c360aad6b6e52afa6fc437ce9c914c6`. Documentația de referință este `e59002ae7c5191ee00d374d1a50119b72cce72a1`. Identificatorii de mai jos urmăresc riscurile în plan. Fiecare rând este **deschis**. Probele din coloana a patra sunt cerințe viitoare. Severitatea privește funcția menționată. O problemă critică pentru C24 interzice afirmația cognitivă, dar permite evaluarea separată a produsului neuronal.
 
@@ -131,7 +143,7 @@ Toate cele 12 observații au fost confruntate cu sursa tehnică indicată, în c
 
 **G01-N:** verificarea adversarială a respins drept certificate independente: (i) C15/C17 PASS sintetic, (ii) numele modelului de chat și (iii) aceeași persoană/model din două roluri fără proveniență separată. Pentru A02 martorul 4/2 ar putea infirma presupunerea de matematică corectă; pentru A11 contraexemplele arhivate infirmă echivalarea fidelității cu adevărul. Nu s-au executat testele de motor propuse.
 
-**Verdict G01 HOLD (independență formală), CONDITIONAL numai pentru pregătirea delimitată; nu GO pentru calificare sau 21A1/U1.** Închiderea necesită raportul ASTRA-AUDIT-001 legat de baza exactă, identitatea/rolul unui reviewer distinct de autor și coordonator, rezultatul verificării celor 12 dispoziții și semn-off explicit; sau o nouă recenzie independentă în același domeniu. Nicio derogare de la dependență. G01 nu se închide prin încă o auto-verificare.
+**Verdict istoric G01 HOLD (independență formală), CONDITIONAL numai pentru pregătirea delimitată; nu GO pentru calificare sau 21A1/U1.** Închiderea necesită raportul ASTRA-AUDIT-001 legat de baza exactă, identitatea/rolul unui reviewer distinct de autor și coordonator, rezultatul verificării celor 12 dispoziții și semn-off explicit; sau o nouă recenzie independentă în același domeniu. Nicio derogare de la dependență. G01 nu se închide prin încă o auto-verificare.
 
 ### G02 · PASS documentar / agregare din datele arhivate
 
