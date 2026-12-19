@@ -1,7 +1,16 @@
 name: BCE Studio Windows build and qualification
 
-# Dispatch only: nothing runs on push, pull request or schedule.
+# Runs only on an explicit dispatch, or on a push that touches the product layer
+# of the session branch. No pull request, schedule or tag trigger.
 on:
+  push:
+    branches:
+      - arena/48ec4f38-bce-studio
+    paths:
+      - ".github/workflows/windows-release.yml"
+      - "app/**"
+      - "installer/**"
+      - "tools/**"
   workflow_dispatch:
     inputs:
       python_version:
@@ -104,9 +113,9 @@ jobs:
 
       - name: Fetch the official CPython embeddable archive
         env:
-          PYVER: ${{ inputs.python_version }}
-          PYSHA: ${{ inputs.python_sha256 }}
-          POLICY: ${{ inputs.python_hash_policy }}
+          PYVER: ${{ inputs.python_version || '3.14.11' }}
+          PYSHA: ${{ inputs.python_sha256 || '52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964' }}
+          POLICY: ${{ inputs.python_hash_policy || 'enforce' }}
         run: |
           $ErrorActionPreference = "Stop"
           $url = "https://www.python.org/ftp/python/$env:PYVER/python-$env:PYVER-embed-amd64.zip"
@@ -155,7 +164,7 @@ jobs:
 
       - name: Publish the artifact to the build branch
         env:
-          PUBLISH_BRANCH: ${{ inputs.publish_branch }}
+          PUBLISH_BRANCH: ${{ inputs.publish_branch || 'build/windows-release' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = "Stop"
