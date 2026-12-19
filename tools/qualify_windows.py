@@ -140,6 +140,37 @@ def main(argv=None):
         receipt["steps"].append("final_uninstall")
         receipt["workspace_preserved"] = workspace.is_dir()
 
+        # Second profile with the real per-user integration enabled: uninstall
+        # entry under HKCU plus Start Menu and Desktop shortcuts.
+        reg_root = Path(temp) / "profile-registry"
+        renv = dict(os.environ)
+        renv["BCE_INSTALL_ROOT"] = str(reg_root)
+        renv.pop("BCE_SKIP_REGISTRY", None)
+        key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\BCEStudio"
+
+        def reg_value():
+            query = subprocess.run(["reg", "query", "HKCU\\" + key, "/v", "DisplayVersion"],
+                                   capture_output=True, text=True)
+            return query.returncode == 0 and VERSION in query.stdout
+
+        run([args.setup, "--install", "--no-launch", "--silent"], renv, expect=0)
+        need(reg_value(), "per-user uninstall entry was not written")
+        appdata = Path(os.environ["APPDATA"])
+        programs = appdata / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "BCE Studio"
+        start_menu = sorted(p.name for p in programs.glob("BCE Studio.*")) if programs.is_dir() else []
+        need(start_menu, "Start Menu shortcut missing")
+        desktop = Path(os.environ["USERPROFILE"]) / "Desktop"
+        desktop_links = sorted(p.name for p in desktop.glob("BCE Studio.*"))
+        run([args.setup, "--uninstall", "--silent"], renv, expect=0)
+        need(not reg_value(), "per-user uninstall entry survived uninstall")
+        need(not (programs.exists() and any(programs.iterdir())), "Start Menu entry survived uninstall")
+        need(not desktop_links or all(not (desktop / name).exists() for name in desktop_links),
+             "Desktop shortcut survived uninstall")
+        receipt["registry_entry"] = True
+        receipt["start_menu"] = start_menu
+        receipt["desktop_shortcuts"] = desktop_links
+        receipt["steps"].append("shell_integration")
+
     receipt["status"] = "PASS_IN_SCOPE"
     receipt["timestamp"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
