@@ -1,0 +1,45 @@
+name: BCE C21 Studio Native Completion (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-c21-studio-native-completion-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-c21-studio-native-completion-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '97022e54105f142d03a8a38464568d0aaae5f57e' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      BCE_NATIVE_TK: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '97022e54105f142d03a8a38464568d0aaae5f57e'
+          persist-credentials: false
+          lfs: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Pinned runtime and only the two NativeCompletion methods
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($head -ne '97022e54105f142d03a8a38464568d0aaae5f57e') { throw 'Unexpected source revision' }
+          python -m pip install --disable-pip-version-check --retries 0 --only-binary=:all: numpy==2.2.6
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import sys,platform,tkinter,numpy; print(sys.version,platform.platform(),tkinter.TkVersion,numpy.__version__); assert sys.platform=='win32'"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python research/mb2-neural/c21/test_studio_completion.py NativeCompletion -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
