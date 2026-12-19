@@ -135,3 +135,6 @@ Verifică întâi tranzițiile cu evenimente controlate. Apoi combină tranzacț
 **La eșec** — Lasă C17 direct drept opțiune explicită și menține izolarea registrului.
 
 **Fișe care folosesc direct rezultatul** — [24E](C24.md#24e) · [Înapoi la tablou](README.md)
+
+
+**19.12.2026 · H1 next technical scope after internal B8 evidence.** Source inspection of studio_product.run shows implicit C19 activate on missing head; Registry.same checks revision id without monotonic generation (A→B→A risk). Original H1 explicitly forbids these behaviors. Establish focused P/N before implementing common explicit activation/generation, preserve existing registry and compatibility, no frozen C19 admission. [B8 technical evidence](../../../research/mb2-neural/c21/internal-f32/numerical-execution/b8-result.json). Not an H1 PASS or independent qualification.

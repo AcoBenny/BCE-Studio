@@ -187,3 +187,6 @@ Dacă fidelitatea scade, memoria depășește bugetul ori avantajul este incert,
 **La eșec** — Oprește escaladarea la eșecul admiterii. Un nivel mare indisponibil nu anulează produsul pentru profilurile mici.
 
 [Înapoi la tablou](README.md)
+
+
+**19.12.2026 · U2 INTERNAL_ONE_HOST_PROFILE_MATRIX.** [Actual profile evidence](../../../research/mb2-neural/c21/internal-f32/numerical-execution/u2-result.json): same exact Brain on one Linux host, real budgets 1/8 MiB, paired output/counters identical, estimated arrays 229600 B and KV 19200 B on both; unknown/zero RAM simulated refusal and unqualified GPU refusal. Not distinct hosts or physical portability/RSS qualification; original U2 obligations preserved.

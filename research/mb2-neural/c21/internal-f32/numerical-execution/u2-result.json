@@ -1,0 +1,45 @@
+{
+  "scope": "INTERNAL_U2_ONE_HOST_TWO_REAL_ARRAY_PROFILES_NOT_HARDWARE_QUALIFICATION",
+  "runtime_digest": "6b8daf723049d570a7a8c658351a3936d350427d889bf28b2832e6838ef0b2dc",
+  "brain_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+  "profiles": [
+    {
+      "budget_mib": 1,
+      "estimated_array_bytes": 229600,
+      "kv_bytes": 19200,
+      "cache_budget_bytes": 0,
+      "selected": 4,
+      "emitted": 4,
+      "evaluated": 15,
+      "stop": "TOKEN_LIMIT"
+    },
+    {
+      "budget_mib": 8,
+      "estimated_array_bytes": 229600,
+      "kv_bytes": 19200,
+      "cache_budget_bytes": 0,
+      "selected": 4,
+      "emitted": 4,
+      "evaluated": 15,
+      "stop": "TOKEN_LIMIT"
+    }
+  ],
+  "exact_output_and_counts": true,
+  "simulated_negatives": [
+    {
+      "simulated_ram": null,
+      "reason": "RESOURCE_UNKNOWN",
+      "no_generation": true
+    },
+    {
+      "simulated_ram": 0,
+      "reason": "LIMIT_EXCEEDED",
+      "no_generation": true
+    }
+  ],
+  "unqualified_gpu_refused": true,
+  "brain_unchanged": true,
+  "physical_host_count": 1,
+  "physical_portability": "NOT_RUN",
+  "note": "array estimate is not hard RSS cap"
+}

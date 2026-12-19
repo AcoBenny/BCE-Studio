@@ -213,3 +213,6 @@ Ordinea vizuală grupează fișele pe domenii. Coloana de dependențe și condi�
 
 
 **19.12.2026 · INTERNAL NUMERICAL ROOT CAUSE / UX5 REAL SERVICE.** [Results](../../../research/mb2-neural/c21/internal-f32/root-cause/README.md). First strict KQ failure decomposed as input propagation + F32 summation residual, exact native trace replay at 2 positions; 72 upstream stages within prior bound. Strict KQ not closed; no speculative source change or repeat diagnosis. Actual UX5 10/10 scoped service checks, 4/4 generation on relocated Brain, no physical UX6 acceptance. Formal 14/60 and 14/33 unchanged, independent HOLD_REFERENCE/O2/O3/R2 mandatory for certification.
+
+
+**19.12.2026 · INTERNAL NUMERIC ALTERNATIVES / B8 + U2 TECHNICAL EVIDENCE.** [Decision](../../../research/mb2-neural/c21/internal-f32/numerical-execution/README.md). Fixed F32 worsens, wide accumulation improves but strict KQ still FAIL and 3.86x slower. Native vs F64 oracle itself fails 10/400. No production merge or tolerance change; stop repeated tuning on same case. Actual B8 11/11, U2 one Linux host two real array profiles exact output with resource refusal controls. Next H1/U2 technical prep, not independent closure. 14/60 and 14/33 unchanged, HOLD_REFERENCE/O2/O3/R2 retained.

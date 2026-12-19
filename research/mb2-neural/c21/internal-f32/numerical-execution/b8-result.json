@@ -1,0 +1,41 @@
+{
+  "scope": "INTERNAL_B8_REAL_SERVICE_VIEWSTATE_NOT_PHYSICAL_GUI",
+  "runtime_digest": "6b8daf723049d570a7a8c658351a3936d350427d889bf28b2832e6838ef0b2dc",
+  "brain_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+  "checks": {
+    "stale_terminal_rejected": true,
+    "stale_token_rejected": true,
+    "two_distinct_request_decoders": true,
+    "fresh_zero_kv": true,
+    "position_sequence": true,
+    "released_kv": true,
+    "two_parent_linked_receipts": true,
+    "unavailable_route_refused_no_forward": true,
+    "stale_profile_refused_no_forward": true,
+    "altered_brain_refused_no_forward": true,
+    "original_brain_unchanged": true
+  },
+  "requests": [
+    {
+      "selected": 3,
+      "emitted": 3,
+      "evaluated": 11,
+      "stop": "TOKEN_LIMIT",
+      "parent_link": true
+    },
+    {
+      "selected": 3,
+      "emitted": 3,
+      "evaluated": 17,
+      "stop": "TOKEN_LIMIT",
+      "parent_link": true
+    }
+  ],
+  "refusal_codes": [
+    "INVALID_REQUEST",
+    "INVALID_REQUEST",
+    "INTEGRITY_FAILED"
+  ],
+  "test_instrumentation": "observer wrapping actual decoder step, no replacement of arithmetic",
+  "no_physical_gui": true
+}
