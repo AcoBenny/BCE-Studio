@@ -222,7 +222,7 @@ def neural_smoke(source,expected):
         print('MB2_NEURAL: bounded conversion/export/replay and wrong digest PASS',json.dumps(result))
     return 0
 
-def main(test=False, backup=None, fixture=None, context_test=False, product_test=False):
+def main(test=False, backup=None, fixture=None, context_test=False, product_test=False, startup_probe=False):
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     root=tk.Tk();root.title('BCE Studio | Alpha');root.geometry('900x620');root.minsize(680,460)
@@ -788,6 +788,16 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         if busy:messagebox.showinfo('Working','Wait for the current operation to finish.');return
         beginner.close();root.destroy()
     root.protocol('WM_DELETE_WINDOW',close)
+    if startup_probe:
+        # C25 install gate: full window initialization only, no worker or model.
+        try:
+            root.update()
+            if busy or not root.winfo_ismapped() or nav.select()!=str(home_page):
+                raise RuntimeError('C25 startup window not ready')
+        finally:
+            beginner.close()
+            root.destroy()
+        return
     if product_test:
         import time
         def wait_product(b):
@@ -876,6 +886,17 @@ def main(test=False, backup=None, fixture=None, context_test=False, product_test
         return
     root.mainloop()
 if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--c25-startup-probe':
+        import tempfile
+        if not getattr(sys,'frozen',False):
+            raise RuntimeError('C25 startup probe requires frozen runtime')
+        report=Path(sys.argv[2])
+        with tempfile.TemporaryDirectory(prefix='bce-c25-ui-') as tmp:
+            HOME=Path(tmp)/'BCE-Studio'
+            main(startup_probe=True)
+        with report.open('xb') as f:
+            f.write(b'{"status":"C25_STARTUP_OK"}\n')
+        sys.exit(0)
     if len(sys.argv)==3 and sys.argv[1] in ('--c20-smoke','--c20-qualify'):
         import studio_product as sp
         report=Path(sys.argv[2])
