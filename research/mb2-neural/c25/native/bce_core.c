@@ -562,7 +562,7 @@ static void path_list_free(path_list *list) {
     list->count = list->capacity = 0;
 }
 
-static int walk_dir(const char *root, const char *rel, path_list *out, char *err, size_t errcap) {
+static int walk_dir_ex(const char *root, const char *rel, path_list *out, path_list *dirs, char *err, size_t errcap) {
     char current[BCE_MAX_PATH];
     bce_dir_handle *handle;
     char name[BCE_MAX_NAME];
@@ -599,7 +599,8 @@ static int walk_dir(const char *root, const char *rel, path_list *out, char *err
             break;
         }
         if (is_dir) {
-            if (walk_dir(root, child_rel, out, err, errcap) != 0) {
+            if ((dirs && path_list_push(dirs, child_rel) != 0) ||
+                walk_dir_ex(root, child_rel, out, dirs, err, errcap) != 0) {
                 ok = -1;
                 break;
             }
@@ -612,6 +613,10 @@ static int walk_dir(const char *root, const char *rel, path_list *out, char *err
     BCE_PLATFORM.dir_close(handle);
     if (next < 0) { fail(err, errcap, "directory enumeration failed"); return -1; }
     return ok;
+}
+
+static int walk_dir(const char *root, const char *rel, path_list *out, char *err, size_t errcap) {
+    return walk_dir_ex(root, rel, out, NULL, err, errcap);
 }
 
 int bce_dir_size(const char *dir, unsigned long long *bytes) {
@@ -853,7 +858,7 @@ int bce_owned_subset_verify(const char *dir, const char *receipt,
     char version[64];
     manifest_row *rows = NULL;
     unsigned count = 0, i;
-    path_list actual = {NULL, 0, 0};
+    path_list actual = {NULL, 0, 0}, dirs = {NULL, 0, 0};
     int rc = -1;
     if (!expected || bce_sha256_file(receipt, hash) != 0 ||
         memcmp(hash, expected, 32) != 0) {
@@ -862,7 +867,18 @@ int bce_owned_subset_verify(const char *dir, const char *receipt,
     }
     if (load_manifest_checked(receipt, expected, version, sizeof(version), &rows, &count, err, errcap) != 0)
         return -1;
-    if (walk_dir(dir, "", &actual, err, errcap) != 0) goto done;
+    if (walk_dir_ex(dir, "", &actual, &dirs, err, errcap) != 0) goto done;
+    for (i = 0; i < (unsigned)dirs.count; ++i) {
+        unsigned j;
+        size_t n = strlen(dirs.paths[i]);
+        for (j = 0; j < count; ++j)
+            if (strncmp(rows[j].path, dirs.paths[i], n) == 0 &&
+                rows[j].path[n] == '/') break;
+        if (j == count) {
+            fail(err, errcap, "unknown directory: %s", dirs.paths[i]);
+            goto done;
+        }
+    }
     for (i = 0; i < (unsigned)actual.count; ++i) {
         unsigned j;
         char full[BCE_MAX_PATH];
@@ -885,6 +901,7 @@ int bce_owned_subset_verify(const char *dir, const char *receipt,
     rc = 0;
 done:
     path_list_free(&actual);
+    path_list_free(&dirs);
     free(rows);
     return rc;
 }
