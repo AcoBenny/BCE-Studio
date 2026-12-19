@@ -1,5 +1,5 @@
-"""Fail-closed input and notice collection for the private Windows candidate."""
-import argparse, hashlib, json, re, io, tarfile, tomllib, zipfile, subprocess
+"""Fail-closed input and notice collection for the Windows candidate artifact."""
+import argparse, hashlib, json, re, io, tarfile, tomllib, zipfile, subprocess, os, stat
 from pathlib import Path, PurePosixPath
 
 PYTHON_URL='https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip'
@@ -93,7 +93,25 @@ RUST_REUSE_PINS={
 }
 
 def unlinked(p):
-    return not p.is_symlink() and not p.is_junction()
+    """Reject symlinks and Windows reparse points on supported Python versions."""
+    try:
+        info = p.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            return False
+        junction_check = getattr(p, 'is_junction', None)
+        if junction_check is not None:
+            return not junction_check()
+        # Path.is_junction() was added in Python 3.12. Keep the gate usable on
+        # older supported runners without treating an unavailable API as proof
+        # that a Windows path is ordinary. On Windows, reparse-point attributes
+        # cover junctions and other reparse-based directory redirections.
+        if os.name == 'nt':
+            attributes = getattr(info, 'st_file_attributes', None)
+            reparse = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)
+            return attributes is not None and not (attributes & reparse)
+        return True
+    except OSError:
+        return False
 
 def rust_identity(sysroot):
     exe=sysroot/'bin/rustc.exe'
@@ -150,7 +168,7 @@ def collect(lock,cache,sysroot,python_zip,out):
     py=python_input(python_zip);raw=read(lock,128*1024);need(gitsha(raw)==LOCK_GIT,'Frozen Cargo.lock mismatch')
     entries=[p for p in tomllib.loads(raw.decode())['package'] if 'source' in p]
     need(len(entries)==39 and all(p['source']=='registry+https://github.com/rust-lang/crates.io-index' and re.fullmatch('[a-f0-9]{64}',p['checksum']) for p in entries),'Unexpected external dependency inventory')
-    sections=[b'BCE private candidate; third-party notices, not legal certification.\nPython official unmodified runtime: see runtime/LICENSE.txt.\nSQLite deliverable: public domain dedication, https://www.sqlite.org/copyright.html\n']
+    sections=[b'BCE Windows candidate artifact; third-party notices, not legal certification or a project license grant.\nPython official unmodified runtime: see runtime/LICENSE.txt.\nSQLite deliverable: public domain dedication, https://www.sqlite.org/copyright.html\n']
     records=[]
     for p in entries:
         r,files=crate(p,cache);records.append(r)
@@ -159,7 +177,7 @@ def collect(lock,cache,sysroot,python_zip,out):
         sections.extend([('\n=== Rust toolchain '+n+' ===\n').encode(),b,b'\n'])
     notices=b''.join(sections);need(len(notices)<=MAX_NOTICE,'Combined notices cap')
     out.mkdir(exist_ok=False);(out/'THIRD_PARTY_NOTICES.txt').write_bytes(notices)
-    receipt={'python':py,'lock_git_blob':LOCK_GIT,'crates':records,'rust_identity':identity,'rust_notices':runtime,'notices_sha256':sha(notices),'scope':'automated permissive declaration and notice gate; private candidate only; not public redistribution approval'}
+    receipt={'python':py,'lock_git_blob':LOCK_GIT,'crates':records,'rust_identity':identity,'rust_notices':runtime,'notices_sha256':sha(notices),'scope':'automated permissive declaration and notice gate; not legal certification or a project license grant; candidate artifact only'}
     (out/'license_receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt,sort_keys=True),flush=True)
 
 if __name__=='__main__':

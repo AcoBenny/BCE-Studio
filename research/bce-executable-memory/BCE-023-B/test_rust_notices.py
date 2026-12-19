@@ -31,7 +31,7 @@ class RustNotices(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'inventory mismatch'):self.read()
     def test_missing_library_copyright(self):
         (self.root/'COPYRIGHT-library.html').unlink()
-        with self.assertRaisesRegex(ValueError,'Missing or oversized'):self.read()
+        with self.assertRaisesRegex(ValueError,'Linked Rust copyright|Missing or oversized'):self.read()
     def test_tampered_mit(self):
         (self.licenses/'MIT.txt').write_bytes(b'tampered')
         with self.assertRaisesRegex(ValueError,'blob mismatch: MIT.txt'):self.read()
@@ -48,6 +48,11 @@ class RustNotices(unittest.TestCase):
         try:(self.licenses/name).symlink_to(target)
         except OSError:self.skipTest('Host cannot create symlink')
         with self.assertRaisesRegex(ValueError,'Linked Rust REUSE text'):self.read()
+    def test_unlinked_without_path_is_junction_api(self):
+        path=self.root/'ordinary';path.write_text('fixture')
+        with patch.object(R.Path,'is_junction',None,create=True):
+            self.assertTrue(R.unlinked(path))
+            self.assertFalse(R.unlinked(path/'missing'))
     def test_copyright_format(self):
         (self.root/'COPYRIGHT.html').write_bytes(b'not an html document')
         with self.assertRaisesRegex(ValueError,'Unexpected Rust copyright HTML'):self.read()
