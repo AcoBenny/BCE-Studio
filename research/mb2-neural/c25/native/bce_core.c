@@ -485,47 +485,10 @@ static void list_free(name_list *list) {
     list->count = list->capacity = 0;
 }
 
+/* Disabled until digest-bound owned-subset removal is implemented. */
 int bce_rmtree(const char *path) {
-    bce_dir_handle *handle;
-    name_list names = {NULL, 0, 0};
-    char name[BCE_MAX_NAME];
-    int is_dir, rc = 0, i;
-    handle = BCE_PLATFORM.dir_open(path);
-    if (handle == NULL) return -1;
-    int next;
-    while ((next = BCE_PLATFORM.dir_next(handle, name, sizeof(name), &is_dir)) == 1) {
-        if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue;
-        if (list_push(&names, name) != 0) {
-            rc = -1;
-            break;
-        }
-    }
-    BCE_PLATFORM.dir_close(handle);
-    if (next < 0) rc = -1;
-    if (rc == 0) {
-        for (i = 0; i < names.count; i++) {
-            char child[BCE_MAX_PATH];
-            int child_is_dir = 0;
-            unsigned long long size = 0;
-            if (bce_join(child, sizeof(child), path, names.items[i]) != 0) {
-                rc = -1;
-                break;
-            }
-            if (BCE_PLATFORM.stat(child, &child_is_dir, &size) != 0) { rc = -1; break; }
-            if (child_is_dir) {
-                if (bce_rmtree(child) != 0) {
-                    rc = -1;
-                    break;
-                }
-            } else if (BCE_PLATFORM.unlink_file(child) != 0) {
-                rc = -1;
-                break;
-            }
-        }
-    }
-    list_free(&names);
-    if (rc != 0) return -1;
-    return BCE_PLATFORM.rmdir(path);
+    (void)path;
+    return -1;
 }
 
 int bce_file_count(const char *dir, int *files, int *dirs) {
