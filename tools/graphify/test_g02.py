@@ -5,9 +5,9 @@ class G02(unittest.TestCase):
     def test_nested_and_independent_coverage(self):
         facts = g02.extract("app/a.py", b"def outer():\n    class Inner:\n        def x(self):\n            return f()\n")
         rows = {"app/a.py":{"facts":facts}}
-        graph = {"nodes":[{"id":"a","label":"outer()","source_file":"app/a.py","source_location":"L1"}],"links":[]}
+        graph = {"nodes":[{"id":"a","label":"outer()","source_file":"app/a.py","source_location":"L1"},{"id":"x","label":".x()","source_file":"app/a.py","source_location":"L3"}],"links":[]}
         _, coverage, _ = g02.links_and_coverage(rows,graph)
-        self.assertEqual((coverage["total"],coverage["matched"]),(3,1))
+        self.assertEqual((coverage["total"],coverage["matched"]),(3,2))
         self.assertEqual(facts["symbols"][-1]["qualified"],"outer.Inner.x")
         self.assertEqual(facts["calls"][0]["target"],"f")
 

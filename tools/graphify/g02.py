@@ -274,7 +274,7 @@ def links_and_coverage(records, graph):
         if f["status"] == "PYTHON_AST":
             lookup = defaultdict(set)
             for n in native[path]:
-                label = n.get("label", "").removesuffix("()")
+                label = n.get("label", "").removesuffix("()").lstrip(".")
                 m = re.fullmatch(r"L(\d+)(?:-L?\d+)?", n.get("source_location") or "")
                 if m:
                     lookup[label].add(int(m[1]))
