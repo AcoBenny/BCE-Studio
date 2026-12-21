@@ -1,0 +1,62 @@
+{
+  "name": "BCE B03 reviewed prebuilt distribution (inert template)",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "bce-b03-reviewed-distribution",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "reviewed-distribution": {
+      "if": "github.repository == 'AcoBenny/BCE-Studio' && github.ref == 'refs/heads/development/bce-llm-converter' && github.event_name == 'workflow_dispatch' && github.run_attempt == 1",
+      "environment": "bce-b03-reviewed-distribution",
+      "runs-on": [
+        "self-hosted",
+        "Windows",
+        "X64",
+        "bce-b03-reviewed"
+      ],
+      "timeout-minutes": 15,
+      "defaults": {
+        "run": {
+          "shell": "pwsh"
+        }
+      },
+      "env": {
+        "BCE_B03_REVIEWED_ROOT": "${{ vars.BCE_B03_REVIEWED_ROOT }}",
+        "BCE_B03_GATE_PYTHON": "${{ vars.BCE_B03_GATE_PYTHON }}",
+        "BCE_B03_GATE_PYTHON_SHA256": "${{ vars.BCE_B03_GATE_PYTHON_SHA256 }}",
+        "BCE_B03_APPROVED_PLAN_SHA256": "${{ vars.BCE_B03_APPROVED_PLAN_SHA256 }}",
+        "BCE_B03_APPROVED_EVIDENCE_SHA256": "${{ vars.BCE_B03_APPROVED_EVIDENCE_SHA256 }}",
+        "BCE_B03_APPROVED_PROVENANCE_SHA256": "${{ vars.BCE_B03_APPROVED_PROVENANCE_SHA256 }}"
+      },
+      "steps": [
+        {
+          "name": "Checkout fixed reviewed development branch",
+          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "with": {
+            "ref": "refs/heads/development/bce-llm-converter",
+            "fetch-depth": 1,
+            "clean": false,
+            "persist-credentials": false,
+            "submodules": false,
+            "lfs": false
+          },
+          "env": {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.autocrlf",
+            "GIT_CONFIG_VALUE_0": "false"
+          }
+        },
+        {
+          "name": "Verify gate interpreter and compose only externally reviewed prebuilt inputs",
+          "run": "$ErrorActionPreference = 'Stop'\nif (-not [IO.Path]::IsPathFullyQualified($env:BCE_B03_GATE_PYTHON) -or -not [IO.Path]::IsPathFullyQualified($env:BCE_B03_REVIEWED_ROOT)) { throw 'Protected runner paths required' }\nif ($env:BCE_B03_GATE_PYTHON_SHA256 -cnotmatch '^[a-f0-9]{64}$') { throw 'Protected interpreter digest required' }\nif ((Get-FileHash -LiteralPath $env:BCE_B03_GATE_PYTHON -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:BCE_B03_GATE_PYTHON_SHA256) { throw 'Gate interpreter digest mismatch' }\n& $env:BCE_B03_GATE_PYTHON -B -E -s research/mb2-neural/c25/distribution_entry.py --stage $env:BCE_B03_REVIEWED_ROOT --assemble-reviewed\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n"
+        }
+      ]
+    }
+  }
+}
