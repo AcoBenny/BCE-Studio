@@ -74,7 +74,7 @@ def ready(port, mode):
         conn.close()
 
 
-def run(workspace, mode, port, no_browser, selftest=False):
+def run(workspace, mode, port, no_browser, selftest=False, *, stop=None):
     root, Store, upstream_server = verified_sources()
     exe = None
     if mode == "native":
@@ -103,6 +103,8 @@ def run(workspace, mode, port, no_browser, selftest=False):
                             print("Open verified URL manually: " + url, flush=True)
                     print("BCE Arena: " + state["engine"] + "; Ctrl+C stops service", flush=True)
                     while thread.is_alive():
+                        if stop is not None and stop.is_set():
+                            return 0
                         thread.join(.25)
                     raise RuntimeError("Arena HTTP service ended unexpectedly")
                 except KeyboardInterrupt:
@@ -113,7 +115,27 @@ def run(workspace, mode, port, no_browser, selftest=False):
                     core.require(not thread.is_alive(), "Arena service did not stop")
 
 
-def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget, target=None):
+def converter_ready(port, mode, expected):
+    """Authenticated readiness for the selected source-only mode and digest."""
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    try:
+        conn.request("GET", "/")
+        response = conn.getresponse(); page = response.read(65536)
+        token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', page)
+        core.require(response.status == 200 and token is not None, "converter UI not ready")
+        conn.request("GET", "/converter-state",
+                     headers={"X-BCE-Session": token[1].decode("ascii")})
+        response = conn.getresponse(); state = json.loads(response.read(65536))
+        digest_field = "source_sha256" if mode == "gguf" else "brain_sha256"
+        status = "INSPECTION_REQUIRED" if mode == "gguf" else "LOADED_EXPERIMENTAL"
+        core.require(response.status == 200 and state["mode"] == mode and
+                     state[digest_field] == expected and
+                     state["status"] == status, "converter not ready")
+    finally:
+        conn.close()
+
+
+def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget, target=None, *, stop=None):
     # Source-only development path. B01 installed launch remains symbolic.
     if packaged_core.is_file():
         raise ValueError("converter modes are not admitted to the installed candidate")
@@ -134,22 +156,7 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
             thread = threading.Thread(target=service.serve_forever, daemon=True)
             thread.start()
             try:
-                conn = http.client.HTTPConnection("127.0.0.1", service.server_port, timeout=5)
-                try:
-                    conn.request("GET", "/")
-                    response = conn.getresponse(); page = response.read(65536)
-                    token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', page)
-                    core.require(response.status == 200 and token is not None, "converter UI not ready")
-                    conn.request("GET", "/converter-state",
-                                 headers={"X-BCE-Session": token[1].decode("ascii")})
-                    response = conn.getresponse(); state = json.loads(response.read(65536))
-                    digest_field = "source_sha256" if mode == "gguf" else "brain_sha256"
-                    status = "INSPECTION_REQUIRED" if mode == "gguf" else "LOADED_EXPERIMENTAL"
-                    core.require(response.status == 200 and state["mode"] == mode and
-                                 state[digest_field] == expected and
-                                 state["status"] == status, "converter not ready")
-                finally:
-                    conn.close()
+                converter_ready(service.server_port, mode, expected)
                 url = "http://127.0.0.1:%d/" % service.server_port
                 print("BCE READY " + url, flush=True)
                 if not no_browser:
@@ -159,6 +166,8 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
                         print("Open verified URL manually: " + url, flush=True)
                 print("BCE Arena: " + mode + " source-only; Ctrl+C stops service", flush=True)
                 while thread.is_alive():
+                    if stop is not None and stop.is_set():
+                        return 0
                     thread.join(.25)
                 raise RuntimeError("Arena converter HTTP service ended unexpectedly")
             except KeyboardInterrupt:
@@ -167,6 +176,24 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
                 service.shutdown()
                 thread.join(10)
                 core.require(not thread.is_alive(), "Arena converter service did not stop")
+
+
+def supervisor_stop(stream):
+    """Private parent pipe: EOF/any data requests normal service shutdown.
+
+    No HTTP control route, PID file, process-kill fallback or workspace writes.
+    The existing server shutdown drains its synchronous request before closing.
+    """
+    stop = threading.Event()
+    def watch():
+        try:
+            os.read(stream.fileno(), 1)
+        except OSError:
+            pass
+        finally:
+            stop.set()
+    threading.Thread(target=watch, daemon=True).start()
+    return stop
 
 
 def main(argv=None):
@@ -186,6 +213,7 @@ def main(argv=None):
     p.add_argument("--budget-mib", type=int)
     p.add_argument("--port", type=int, default=0)
     p.add_argument("--no-browser", action="store_true")
+    p.add_argument("--supervised", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if not 0 <= a.port <= 65535:
         p.error("invalid port")
@@ -198,16 +226,19 @@ def main(argv=None):
             p.error("gguf mode needs --data, --source, --source-sha, --target and --profile only")
     elif a.selftest or a.engine or any(v is not None for v in gguf) or not all((a.brain, a.brain_sha, a.profile)):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
+    if a.supervised and (packaged_core.is_file() or a.selftest or not a.no_browser or a.port != 0):
+        p.error("supervision is source-only with --no-browser and automatic port")
+    stop = supervisor_stop(sys.stdin.buffer) if a.supervised else None
     try:
         if a.product_mode != "symbolic":
             source, expected = (a.source, a.source_sha) if a.product_mode == "gguf" else (a.brain, a.brain_sha)
             return run_converter(a.data, a.product_mode, a.port, a.no_browser, source,
                                  expected, a.profile, a.create_profile,
-                                 4 if a.budget_mib is None else a.budget_mib, a.target)
+                                 4 if a.budget_mib is None else a.budget_mib, a.target, stop=stop)
         if a.selftest:
             with tempfile.TemporaryDirectory(prefix="bce-arena-selftest-") as tmp:
                 return run(Path(tmp), a.engine, a.port, True, selftest=True)
-        return run(a.data, a.engine, a.port, a.no_browser)
+        return run(a.data, a.engine, a.port, a.no_browser, stop=stop)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
         print("BCE HOLD: " + str(exc), file=sys.stderr, flush=True)
         return 2

@@ -53,3 +53,29 @@ Only the CLI-selected Brain/profile and fixed route can be used. The existing R2
 python -B app/launch.py --data PATH_TO_EXISTING_WORKSPACE --product-mode gguf --source ABSOLUTE_GGUF_PATH --source-sha TRUSTED_GGUF_SHA256 --target ABSOLUTE_NEW_BCEBRAIN_PATH --profile alpha --create-profile --budget-mib 4
 ```
 Source and destination are selected locally at launch; the destination must be outside the repo and managed workspace. Omit create-profile when reopening. The independent marked `arena-gguf-v1` profile never opens the symbolic or C19 store. Inspect fully (trusted SHA match); review the existing catalog evidence and exact local-only rights attestation; explicitly convert, resume an existing reviewed checkpoint, or validate a published Brain through existing C20/C14 methods. On refusal inspect again. No automatic conversion, no HTTP path parameters, no arbitrary rights grant, no profile restore/CLI, no model upload/download or publishing. The same profile retains local rights across restart; unknown/linked profile or checkpoint entries are refused/preserved. Recovery verifies source, plan and target without deleting stage links; if a second link remains, generation admission still requires manual custody review (C17 expects an ordinary one-link file). After verified conversion, restart Arena in c17 or hybrid mode using the selected target and returned Brain SHA; no implicit generation admission. Windows/real-model/browser rendering and actual conversion/resume/recover execution NOT_RUN; four focused Linux tests PASS covering real synthetic GGUF inspection/rights/restart/revocation + real HTTP and conversion/recovery dispatch spies only (no container build). The installed C25 candidate remains unchanged.
+
+## Local Start Center (source-only UX completion)
+
+```sh
+python -B app/start_center.py
+```
+
+With the existing Python runtime (Tk and NumPy for converter modes), choose
+one explicit Arena mode, an existing separate workspace and, if applicable,
+a local Brain/GGUF, independently trusted SHA-256, profile, profile budget,
+and fixed GGUF destination. New profile creation is unchecked by default.
+Native never falls back to reference. The Start Center never calculates a
+trusted digest, downloads/installs a model, converts without an existing
+approved browser action, or exposes an additional HTTP route. It launches
+the existing `launch.py` in a fresh isolated Python process and rechecks the
+authenticated readiness endpoint for the selected mode and digest before
+opening the browser. Stop/close requests cooperative shutdown over a private
+parent pipe (EOF also handles parent exit); a current synchronous request
+must finish before Store/profile closure. No automatic retry or forced
+termination. Slow or blocked operation remains stopping/HOLD for manual
+review, not success. No settings/paths are persisted by the launcher.
+This is source-only; C25 installed candidate, package manifest/assembly,
+existing shortcut arguments and active workflows are unchanged. Linux
+source tests cover actual reference/C17 startup and shutdown with synthetic
+fixtures; native Windows, desktop widget rendering and physical acceptance
+NOT_RUN. No actual conversion, inference or build.
