@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 42 |
+| app | 77 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -97,10 +97,14 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 ## File index — node / edge counts
 
-- `app/arena_service.py` — 7 / 14
+- `app/arena_converter.py` — 10 / 21
+- `app/arena_service.py` — 14 / 27
 - `app/arena_workspace.py` — 7 / 13
-- `app/launch.py` — 7 / 38
+- `app/converter.css` — 0 / 0
+- `app/converter.js` — 4 / 7
+- `app/launch.py` — 8 / 46
 - `app/tests/test_arena_integration.py` — 21 / 52
+- `app/tests/test_converter_integration.py` — 13 / 36
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
 - `research/bce-executable-memory/BCE-008-B/genesis.py` — 23 / 64
@@ -695,6 +699,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 ## No modeled node
 
+- `app/converter.css`
 - `research/bce-executable-memory/BCE-017/studio.css`
 - `research/bce-executable-memory/BCE-023/theme.css`
 - `research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css`

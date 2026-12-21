@@ -4,15 +4,33 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
+- `app_arena_converter_adapter` — app/arena_converter.py:L100
+- `app_arena_converter_adapter_init` — app/arena_converter.py:L101
+- `app_arena_converter_adapter_state` — app/arena_converter.py:L109
+- `app_arena_converter_adapter_call` — app/arena_converter.py:L115
+- `app_arena_converter_source_product` — app/arena_converter.py:L21
+- `app_arena_converter_profile_name` — app/arena_converter.py:L43
+- `app_arena_converter_exact` — app/arena_converter.py:L50
+- `app_arena_converter_session` — app/arena_converter.py:L56
+- `app_arena_service_converter_server_send` — app/arena_service.py:L100
+- `app_arena_service_converter_server_do_post` — app/arena_service.py:L108
+- `app_arena_service_converter_server_do_post_no_constant` — app/arena_service.py:L124
 - `app_arena_service_capabilities` — app/arena_service.py:L15
 - `app_arena_service_server` — app/arena_service.py:L23
 - `app_arena_service_server_do_get` — app/arena_service.py:L34
 - `app_arena_service_server_do_post` — app/arena_service.py:L43
 - `app_arena_service_server_send` — app/arena_service.py:L50
+- `app_arena_service_converter_server` — app/arena_service.py:L62
+- `app_arena_service_converter_server_unique` — app/arena_service.py:L72
+- `app_arena_service_converter_server_do_get` — app/arena_service.py:L81
 - `app_arena_workspace_exact` — app/arena_workspace.py:L15
 - `app_arena_workspace_check_entries` — app/arena_workspace.py:L20
 - `app_arena_workspace_session` — app/arena_workspace.py:L40
-- `app_launch_main` — app/launch.py:L116
+- `app_converter_call` — app/converter.js:L21
+- `app_converter_buttons` — app/converter.js:L5
+- `app_converter_request` — app/converter.js:L6
+- `app_launch_run_converter` — app/launch.py:L116
+- `app_launch_main` — app/launch.py:L167
 - `app_launch_verified_sources` — app/launch.py:L36
 - `app_launch_ready` — app/launch.py:L59
 - `app_launch_run` — app/launch.py:L77
