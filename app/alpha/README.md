@@ -52,3 +52,15 @@ peak working set records the OS lifetime peak. No CPU temperature/physical
 SSD or GPU per-process claim. No automatic report upload.
 Real trained GGUF, GPU execution, hardware performance, independent
 HOLD_REFERENCE/O2/O3/R2 and final Windows installer remain unqualified.
+
+## Physical runtime junction incident
+The owner inspection observed 4,753 entries and exactly one uv-created sibling
+junction, cpython-3.12-windows-x86_64-none, targeting the exact 3.12.16 private
+directory. Runtime imports already passed. Publication now moves only the
+exact interpreter into a new clean root, never the uv alias or cache; strict
+reparse refusal remains inside that interpreter. The separate incident recovery
+launcher verifies the original preview and cached wheels, copies only the exact
+runtime with create-only writes, compares inventories, probes after relocation,
+and publishes the original receipt format. It preserves the failed stage and
+does not download. Reuse of that previously acquired Python is local custody,
+not independent upstream archive attestation. Native recovery NOT_RUN here.

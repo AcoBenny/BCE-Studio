@@ -1,9 +1,12 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
-param([switch]$DiagnosticOnly)
+param([switch]$DiagnosticOnly,[string]$RecoveryStage)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$lockFile = Join-Path $PSScriptRoot 'bootstrap-lock.json'
+# Recovery launcher is placed at the root of the original preview. It never
+# replaces the previously hash-pinned preview files.
+$root = if ($RecoveryStage) { [IO.Path]::GetFullPath($PSScriptRoot) } else { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..')) }
+$alphaRoot = Join-Path $root 'app\alpha'
+$lockFile = Join-Path $alphaRoot 'bootstrap-lock.json'
 $spec = $null
 $lockHash = 'UNAVAILABLE'
 $runtime = $null
@@ -60,7 +63,7 @@ function Inventory([string]$Base) {
     while ($pending.Count -gt 0) {
         $dir = $pending.Pop()
         foreach ($item in (Get-ChildItem -LiteralPath $dir -Force)) {
-            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked runtime entry refused' }
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw ('Linked runtime entry refused: ' + $item.FullName.Substring($Base.Length + 1)) }
             if ($item.PSIsContainer) { $pending.Push($item.FullName) }
             else {
                 $rel = $item.FullName.Substring($Base.Length + 1).Replace('\','/')
@@ -74,6 +77,43 @@ function Inventory([string]$Base) {
 function Probe([string]$Python) {
     Assert-Plain $Python
     Invoke-Checked $Python @('-I','-B','-c',"import sys,struct,tkinter,numpy; assert sys.version.split()[0]=='$($spec.python_version)' and struct.calcsize('P')==8 and numpy.__version__=='$($spec.numpy_version)'; t=tkinter.Tcl(); assert t.call('info','patchlevel'); print('Private runtime verified')")
+}
+# Only the exact version directory is published. uv's sibling minor-version
+# junction is never followed, copied, removed or included in the live runtime.
+function Publish-ExactRuntime([string]$Source,[switch]$PreserveSource) {
+    Assert-Plain $Source
+    $before = @(Inventory $Source)
+    if ($before.Count -eq 0) { throw 'Empty exact Python runtime' }
+    $publication = Join-Path $root ('.bce-alpha-publish-'+$runId)
+    if (Test-Path -LiteralPath $publication) { throw 'Publication destination exists' }
+    $pythonRoot = Join-Path $publication 'python'
+    [IO.Directory]::CreateDirectory($pythonRoot) | Out-Null
+    $exact = Join-Path $pythonRoot $spec.python_key
+    if ($PreserveSource) {
+        Write-Host 'Recovering verified-path Python files; original stage preserved.'
+        [IO.Directory]::CreateDirectory($exact) | Out-Null
+        foreach ($entry in $before) {
+            $src = Join-Path $Source $entry.path
+            $dst = Join-Path $exact $entry.path
+            Assert-Plain $src
+            Assert-Plain $dst
+            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst)) | Out-Null
+            [IO.File]::Copy($src,$dst,$false)
+        }
+    } else {
+        [IO.Directory]::Move($Source,$exact)
+    }
+    $after = @(Inventory $exact)
+    if ($after.Count -ne $before.Count) { throw 'Exact runtime inventory changed' }
+    for ($i=0; $i -lt $after.Count; $i++) {
+        if ($after[$i].path -cne $before[$i].path -or $after[$i].size -ne $before[$i].size -or $after[$i].sha256 -cne $before[$i].sha256) { throw 'Exact runtime copy verification failed' }
+    }
+    # Probe after relocation and before publication. Receipt matches the
+    # original preview Check-Runtime format (relative to python root).
+    Probe (Join-Path $exact 'python.exe')
+    $files = @(Inventory $pythonRoot)
+    @{schema='BCE-ALPHA-RUNTIME-1';lock_sha256=$lockHash;files=$files} | ConvertTo-Json -Depth 5 -Compress | Set-Content -LiteralPath (Join-Path $publication 'receipt.json') -Encoding UTF8
+    [IO.Directory]::Move($publication,$runtime)
 }
 function Check-Runtime([string]$Base) {
     Assert-Plain $Base
@@ -118,6 +158,20 @@ try {
     $env:HF_HUB_OFFLINE='1'; $env:TRANSFORMERS_OFFLINE='1'
     if (Test-Path -LiteralPath $runtime) {
         $phase='verify_existing'; Check-Runtime $runtime
+    } elseif ($RecoveryStage) {
+        $phase='recover_existing_stage'
+        if ($RecoveryStage -notmatch '^[a-f0-9]{32}$') { throw 'Invalid recovery stage ID' }
+        if (-not (Test-Path -LiteralPath $preview) -or $manifest.source_commit -cne 'fa409d636d9a99055578c224d30013b5c874e149') { throw 'Recovery requires original verified Alpha preview' }
+        $old = Join-Path $root ('.bce-alpha-stage-'+$RecoveryStage)
+        Assert-Plain $old
+        foreach ($pin in @(@{name=$spec.uv_wheel;hash=$spec.uv_sha256},@{name=$spec.numpy_wheel;hash=$spec.numpy_sha256})) {
+            $artifact = Join-Path $old $pin.name
+            Assert-Plain $artifact
+            if ((Hash $artifact) -cne $pin.hash) { throw 'Recovery dependency digest mismatch' }
+        }
+        $source = Join-Path (Join-Path $old 'python') $spec.python_key
+        Publish-ExactRuntime $source -PreserveSource
+        Check-Runtime $runtime
     } else {
         $phase='consent'
         Write-Host 'BCE will download pinned uv, Python and NumPy into this private folder (no global install).'
@@ -152,20 +206,16 @@ try {
         Download-Verified $spec.numpy_url $np $spec.numpy_sha256
         # No uv pip environment discovery/resolver/installation; the private
         # interpreter extracts the exact verified wheel, offline, with create-only writes.
-        Invoke-Checked $python @('-I','-B',(Join-Path $PSScriptRoot 'install_numpy.py'),'--wheel',$np,'--private-python',(Split-Path -Parent $python),'--lock',$lockFile)
-        $phase='runtime_probe'
-        Probe $python
-        $files=@(Inventory $pydir)
-        @{schema='BCE-ALPHA-RUNTIME-1';lock_sha256=$lockHash;files=$files} | ConvertTo-Json -Depth 5 -Compress | Set-Content -LiteralPath (Join-Path $stage 'receipt.json') -Encoding UTF8
-        $phase='publish'
-        [IO.Directory]::Move($stage,$runtime)
+        Invoke-Checked $python @('-I','-B',(Join-Path $alphaRoot 'install_numpy.py'),'--wheel',$np,'--private-python',(Split-Path -Parent $python),'--lock',$lockFile)
+        $phase='publish_exact_runtime'
+        Publish-ExactRuntime (Split-Path -Parent $python)
         Check-Runtime $runtime
     }
     $phase='diagnostic'
     $nativeOutput = ''; $nativeExit = $null
     $env:BCE_ALPHA_RUNTIME_LOCK_SHA256=$lockHash
     $python=Join-Path $runtime ('python\'+$spec.python_key+'\python.exe')
-    & $python -I -B (Join-Path $PSScriptRoot 'diagnostic.py') --report $report
+    & $python -I -B (Join-Path $alphaRoot 'diagnostic.py') --report $report
     $code=$LASTEXITCODE
     Write-Host ('Diagnostic: '+$report)
     if ($code -ne 0) { throw ('Diagnostic did not pass (exit '+$code+')') }

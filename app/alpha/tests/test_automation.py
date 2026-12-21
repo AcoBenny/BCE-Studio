@@ -25,6 +25,16 @@ class Automation(unittest.TestCase):
             self.assertIn(arg,source)
         self.assertNotIn("Remove-Item -Recurse",source)
 
+    def test_exact_runtime_publication_and_recovery_contract(self):
+        source=(HERE/"bootstrap.ps1").read_text()
+        self.assertIn("Publish-ExactRuntime (Split-Path -Parent $python)",source)
+        self.assertIn("Publish-ExactRuntime $source -PreserveSource",source)
+        self.assertIn("[IO.File]::Copy($src,$dst,$false)",source)
+        self.assertIn("[IO.Directory]::Move($publication,$runtime)",source)
+        self.assertNotIn("Inventory $pydir",source)
+        self.assertNotIn("[IO.Directory]::Move($stage,$runtime)",source)
+        self.assertIn("Exact runtime copy verification failed",source)
+
     def test_pinned_wheel_extraction_and_refusal(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); wheel=root/"numpy.whl"; target=root/"site-packages"
