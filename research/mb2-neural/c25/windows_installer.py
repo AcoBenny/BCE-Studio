@@ -171,7 +171,8 @@ def remove_shortcut(root, link, *, resuming=False):
         (root / "shortcut.json").unlink()
 
 
-def native_link(candidate, target, system32):
+def native_link(candidate, target, system32, arguments="launch"):
+    core.require(not os.path.lexists(candidate), "shortcut candidate already exists")
     native()
     powershell = core.safe_dir(system32 / "WindowsPowerShell" / "v1.0") / "powershell.exe"
     core.no_link(powershell)
@@ -180,15 +181,15 @@ def native_link(candidate, target, system32):
 $w=New-Object -ComObject WScript.Shell
 $s=$w.CreateShortcut($env:BCE_LINK)
 $s.TargetPath=$env:BCE_TARGET
-$s.Arguments='launch'
+$s.Arguments=$env:BCE_ARGUMENTS
 $s.WorkingDirectory=[System.IO.Path]::GetDirectoryName($env:BCE_TARGET)
 $s.Description='BCE Studio'
 $s.Save()
 $r=$w.CreateShortcut($env:BCE_LINK)
-if ($r.TargetPath -ne $env:BCE_TARGET -or $r.Arguments -ne 'launch' -or $r.WorkingDirectory -ne [System.IO.Path]::GetDirectoryName($env:BCE_TARGET)) { throw 'Shortcut readback mismatch' }
+if ($r.TargetPath -ne $env:BCE_TARGET -or $r.Arguments -cne $env:BCE_ARGUMENTS -or $r.WorkingDirectory -ne [System.IO.Path]::GetDirectoryName($env:BCE_TARGET)) { throw 'Shortcut readback mismatch' }
 """
     env = clean_env(target.parent.parent, system32)
-    env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target))
+    env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target), BCE_ARGUMENTS=arguments)
     subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
                    cwd=target.parent, env=env, timeout=30, check=True)
 
@@ -366,3 +367,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
