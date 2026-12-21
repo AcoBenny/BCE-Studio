@@ -1,0 +1,138 @@
+"""BCE Arena source/installed launcher; no fallback or model service.
+
+B01 installer entrypoint: --data DIR --engine native|reference --no-browser --port 0.
+The existing R2 Store and HTTP service are reused, not replaced.
+"""
+import argparse
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import threading
+import time
+import webbrowser
+
+APP = Path(__file__).resolve().parent
+REPO = APP.parent
+# The Windows embedded runtime may omit the script directory from sys.path.
+sys.path.insert(0, str(APP))
+packaged_core = REPO / "installer" / "install_core.py"
+source_core = REPO / "research" / "mb2-neural" / "c25" / "install_core.py"
+core_paths = [p for p in (packaged_core, source_core) if p.is_file()]
+if len(core_paths) != 1:
+    raise RuntimeError("Require one C25B installer source location")
+sys.path.insert(0, str(core_paths[0].parent))
+import install_core as core
+import arena_service
+import arena_workspace
+
+PINS = APP / "pins.json"
+
+
+def verified_sources():
+    candidates = [p for p in (APP, REPO / "research" / "bce-executable-memory")
+                  if (p / "BCE-022-R2" / "plasticity_r2.py").is_file()]
+    core.require(len(candidates) == 1, "Require one Arena source layout")
+    root = core.safe_dir(candidates[0])
+    core.require(core.no_link(PINS).st_size <= 65536, "Arena pin manifest cap")
+    pins = json.loads(PINS.read_bytes())
+    core.require(isinstance(pins, dict) and len(pins) == 29, "Arena pin inventory")
+    for name, metadata in pins.items():
+        path = root / core.relpath(name)
+        core.safe_dir(path.parent)
+        st = core.no_link(path)
+        core.require(type(metadata) is dict and set(metadata) == {"size", "sha256"}
+                     and type(metadata["size"]) is int and st.st_size == metadata["size"]
+                     and core.sha(metadata["sha256"]), "Arena source size/identity: " + name)
+        core.require(hashlib.sha256(path.read_bytes()).hexdigest() == metadata["sha256"],
+                     "Arena source digest mismatch: " + name)
+    # Only import after checking the exact source inventory.
+    sys.path.insert(0, str(root / "BCE-022-R2"))
+    from plasticity_r2 import Store, server
+    return root, Store, server
+
+
+def ready(port, mode):
+    """Readiness is a real UI and authenticated state read, not process creation."""
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    try:
+        conn.request("GET", "/")
+        r = conn.getresponse(); page = r.read(65536)
+        token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', page)
+        core.require(r.status == 200 and token is not None, "Arena UI not ready")
+        conn.request("GET", "/state", headers={"X-BCE-Session": token[1].decode("ascii")})
+        r = conn.getresponse(); state = json.loads(r.read(2*1024*1024))
+        expected = "Rust native" if mode == "native" else "Python reference"
+        core.require(r.status == 200 and state.get("engine") == expected
+                     and core.sha(state.get("revision")), "Arena store not ready")
+        return {"engine": expected, "revision": state["revision"], "active": state["active"]}
+    finally:
+        conn.close()
+
+
+def run(workspace, mode, port, no_browser, selftest=False):
+    root, Store, upstream_server = verified_sources()
+    exe = None
+    if mode == "native":
+        # Native selection is explicit. Never try the reference engine on failure.
+        exe = APP / ("engine.exe" if os.name == "nt" else "engine")
+        core.no_link(exe)
+    theme_js = (root / "BCE-023" / "theme.js").read_bytes()
+    theme_css = (root / "BCE-023" / "theme.css").read_bytes()
+    with arena_workspace.session(workspace, protected=(REPO, root)) as data:
+        with Store(data, exe) as store:
+            with arena_service.server(store, port, upstream_server, mode, theme_js, theme_css) as service:
+                thread = threading.Thread(target=service.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    state = ready(service.server_port, mode)
+                    url = "http://127.0.0.1:%d/" % service.server_port
+                    print("BCE READY " + url, flush=True)
+                    if selftest:
+                        # Only called with a fresh disposable workspace. No import or commit.
+                        print("BCE SELFTEST " + json.dumps(state, sort_keys=True), flush=True)
+                        return 0
+                    if not no_browser:
+                        try:
+                            webbrowser.open(url)
+                        except Exception:
+                            print("Open verified URL manually: " + url, flush=True)
+                    print("BCE Arena: " + state["engine"] + "; Ctrl+C stops service", flush=True)
+                    while thread.is_alive():
+                        thread.join(.25)
+                    raise RuntimeError("Arena HTTP service ended unexpectedly")
+                except KeyboardInterrupt:
+                    return 0
+                finally:
+                    service.shutdown()
+                    thread.join(10)
+                    core.require(not thread.is_alive(), "Arena service did not stop")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="BCE Arena explicit symbolic workspace")
+    choice = p.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--data", type=Path, help="existing separate workspace directory")
+    choice.add_argument("--selftest", action="store_true", help="readiness in a disposable workspace")
+    p.add_argument("--engine", choices=("native", "reference"), required=True)
+    p.add_argument("--port", type=int, default=0)
+    p.add_argument("--no-browser", action="store_true")
+    a = p.parse_args(argv)
+    if not 0 <= a.port <= 65535:
+        p.error("invalid port")
+    try:
+        if a.selftest:
+            with tempfile.TemporaryDirectory(prefix="bce-arena-selftest-") as tmp:
+                return run(Path(tmp), a.engine, a.port, True, selftest=True)
+        return run(a.data, a.engine, a.port, a.no_browser)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print("BCE HOLD: " + str(exc), file=sys.stderr, flush=True)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

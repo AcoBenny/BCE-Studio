@@ -193,3 +193,42 @@ def attach_arena_installer(payload, source_directory=None):
     for name, raw in inputs.items():
         core.write_new(target / name, raw)
     return {"installer/" + name: "launcher" for name in INSTALLER_MODULES}
+
+
+def attach_arena_application(payload, repo):
+    """Attach verified Arena source layout only; never build a runtime or engine.
+
+    Use a separately authorized fresh payload. The returned roles must join the
+    independently reviewed full C25B manifest, not serve as its approval.
+    """
+    repo, payload = core.safe_dir(repo), core.safe_dir(payload)
+    core.require(not repo.is_relative_to(payload) and not payload.is_relative_to(repo),
+                 "source/payload overlap")
+    target = payload / "app"
+    core.require(not os.path.lexists(target), "Arena app directory already exists")
+    app = core.safe_dir(repo / "app")
+    research = core.safe_dir(repo / "research" / "bce-executable-memory")
+    raw = read_limited(app / "pins.json")
+    pins = json.loads(raw)
+    core.require(type(pins) is dict and len(pins) == 29, "Arena source inventory")
+    contents = {}
+    for name, metadata in pins.items():
+        path = research / core.relpath(name)
+        core.safe_dir(path.parent)
+        size, checksum = core.file_hash(path)
+        core.require(metadata == {"size": size, "sha256": checksum}, "Arena source pin mismatch")
+        contents[name] = read_limited(path)
+        core.require(len(contents[name]) == size and core.digest(contents[name]) == checksum,
+                     "Arena source changed during read")
+    for name in ("launch.py", "arena_service.py", "arena_workspace.py"):
+        contents[name] = read_limited(app / name)
+    contents["pins.json"] = raw
+    # Raw pinned bytes, not historical theme-mutated copies. The service applies
+    # the theme to responses. No artifact or native-runtime acquisition here.
+    target.mkdir()
+    for name, data in contents.items():
+        path = target / core.relpath(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        core.write_new(path, data)
+    return {"app/" + name: ("launcher" if name.endswith(".py") and "/" not in name
+                            else "runtime") for name in contents}
