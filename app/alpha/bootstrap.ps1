@@ -12,6 +12,8 @@ $report = Join-Path $root ('BCE_Diagnostic_' + $runId + '.zip')
 $lease = $null
 $stage = $null
 $phase = 'preflight'
+$nativeOutput = ''
+$nativeExit = $null
 function Assert-Plain([string]$Path) {
     $p = [IO.Path]::GetFullPath($Path)
     while ($p) {
@@ -26,8 +28,23 @@ function Assert-Plain([string]$Path) {
 }
 function Hash([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
 function Invoke-Checked([string]$Exe,[string[]]$Arguments) {
-    & $Exe @Arguments
-    if ($LASTEXITCODE -ne 0) { throw ('Dependency command failed (exit ' + $LASTEXITCODE + ')') }
+    $script:nativeOutput = ''
+    $script:nativeExit = $null
+    # Native stderr is not a PowerShell terminating error; capture its original text.
+    $oldPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $Exe @Arguments 2>&1 | ForEach-Object {
+            $line = [string]$_
+            Write-Host $line
+            $script:nativeOutput += ($line + [Environment]::NewLine)
+            if ($script:nativeOutput.Length -gt 8192) {
+                $script:nativeOutput = $script:nativeOutput.Substring($script:nativeOutput.Length - 8192)
+            }
+        }
+        $script:nativeExit = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $oldPreference }
+    if ($script:nativeExit -ne 0) { throw ('Dependency command failed (exit ' + $script:nativeExit + ')') }
 }
 function Download-Verified([string]$Url,[string]$Path,[string]$Expected) {
     if ($Url -notmatch '^https://files\.pythonhosted\.org/packages/' -or $Expected -notmatch '^[a-f0-9]{64}$') { throw 'Invalid download pin' }
@@ -133,7 +150,9 @@ try {
         $phase='numpy_install'
         $np=Join-Path $stage $spec.numpy_wheel
         Download-Verified $spec.numpy_url $np $spec.numpy_sha256
-        Invoke-Checked $uv @('--no-config','--offline','--cache-dir',$cache,'pip','install','--python',$python,'--no-index','--no-deps',$np)
+        # No uv pip environment discovery/resolver/installation; the private
+        # interpreter extracts the exact verified wheel, offline, with create-only writes.
+        Invoke-Checked $python @('-I','-B',(Join-Path $PSScriptRoot 'install_numpy.py'),'--wheel',$np,'--private-python',(Split-Path -Parent $python),'--lock',$lockFile)
         $phase='runtime_probe'
         Probe $python
         $files=@(Inventory $pydir)
@@ -143,6 +162,7 @@ try {
         Check-Runtime $runtime
     }
     $phase='diagnostic'
+    $nativeOutput = ''; $nativeExit = $null
     $env:BCE_ALPHA_RUNTIME_LOCK_SHA256=$lockHash
     $python=Join-Path $runtime ('python\'+$spec.python_key+'\python.exe')
     & $python -I -B (Join-Path $PSScriptRoot 'diagnostic.py') --report $report
@@ -159,15 +179,16 @@ try {
     # Preserve all partial stage contents; runtime and user files are never deleted.
     $failureErrorType=$_.Exception.GetType().Name
     $failureMessage=$_.Exception.Message.Replace($root,'<BCE_ROOT>')
-    if ($env:USERPROFILE) { $failureMessage=$failureMessage.Replace($env:USERPROFILE,'<USER_HOME>') }
-    if ($env:TEMP) { $failureMessage=$failureMessage.Replace($env:TEMP,'<TEMP>') }
+    $failureNative=$nativeOutput.Replace($root,'<BCE_ROOT>')
+    if ($env:USERPROFILE) { $failureMessage=$failureMessage.Replace($env:USERPROFILE,'<USER_HOME>'); $failureNative=$failureNative.Replace($env:USERPROFILE,'<USER_HOME>') }
+    if ($env:TEMP) { $failureMessage=$failureMessage.Replace($env:TEMP,'<TEMP>'); $failureNative=$failureNative.Replace($env:TEMP,'<TEMP>') }
     if ($failureMessage.Length -gt 500) { $failureMessage=$failureMessage.Substring(0,500) }
     if (Test-Path -LiteralPath $report) { $priorReport=$report; $report=Join-Path $root ('BCE_Diagnostic_Error_'+$runId+'.zip') } else { $priorReport=$null }
     if (-not (Test-Path -LiteralPath $report)) {
         try {
             $failure = Join-Path $root ('.bce-alpha-failure-'+$runId)
             [IO.Directory]::CreateDirectory($failure) | Out-Null
-            @{schema='BCE-ALPHA-DIAGNOSTIC-1';status='HOLD';phase=$phase;error_type=$failureErrorType;detail=$failureMessage;lock_sha256=$lockHash} |
+            @{schema='BCE-ALPHA-DIAGNOSTIC-1';status='HOLD';phase=$phase;error_type=$failureErrorType;detail=$failureMessage;native_exit=$nativeExit;native_output=$failureNative;lock_sha256=$lockHash} |
                 ConvertTo-Json | Set-Content -LiteralPath (Join-Path $failure 'report.json') -Encoding UTF8
             $items=@((Join-Path $failure 'report.json'))
             if ($priorReport) { $items+=@($priorReport) }

@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ HERE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HERE))
 import diagnostic as d
 import telemetry as t
+import install_numpy as n
 
 class Automation(unittest.TestCase):
     def test_exact_pins_and_private_commands(self):
@@ -19,9 +21,32 @@ class Automation(unittest.TestCase):
         for key in ("uv_sha256","numpy_sha256"):
             self.assertRegex(lock[key],r"^[a-f0-9]{64}$")
         source=(HERE/"bootstrap.ps1").read_text()
-        for arg in ("--no-bin","--no-registry","--no-index","--offline","--no-deps","[IO.Directory]::Move","[IO.FileShare]::None"):
+        for arg in ("--no-bin","--no-registry","install_numpy.py","--offline","native_output","[IO.Directory]::Move","[IO.FileShare]::None"):
             self.assertIn(arg,source)
         self.assertNotIn("Remove-Item -Recurse",source)
+
+    def test_pinned_wheel_extraction_and_refusal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); wheel=root/"numpy.whl"; target=root/"site-packages"
+            target.mkdir()
+            entries={"numpy/__init__.py": "VALUE=1", "numpy.libs/a.dll": "fixture",
+                "numpy-2.5.5.dist-info/WHEEL": "Tag: cp312-cp312-win_amd64\n",
+                "numpy-2.5.5.dist-info/METADATA": "Name: numpy\nVersion: 2.5.5\n"}
+            def make(extra=None):
+                with zipfile.ZipFile(wheel,"w") as z:
+                    for k,v in (entries | (extra or {})).items(): z.writestr(k,v)
+                return hashlib.sha256(wheel.read_bytes()).hexdigest()
+            digest=make()
+            with self.assertRaises(ValueError): n.unpack(wheel,target,"2.5.5","0"*64)
+            self.assertEqual(list(target.iterdir()),[])
+            n.unpack(wheel,target,"2.5.5",digest)
+            self.assertEqual((target/"numpy/__init__.py").read_text(),"VALUE=1")
+            with self.assertRaises(FileExistsError): n.unpack(wheel,target,"2.5.5",digest)
+            fresh=root/"fresh";fresh.mkdir()
+            digest=make({"numpy/../../outside.py":"bad"})
+            with self.assertRaises(ValueError): n.unpack(wheel,fresh,"2.5.5",digest)
+            self.assertFalse((root/"outside.py").exists())
+            self.assertEqual(list(fresh.iterdir()),[])
 
     def test_sampler_measured_or_explicitly_unavailable(self):
         s=t.Sampler(os.getpid(),interval=.05,max_samples=3).start()

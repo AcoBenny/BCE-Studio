@@ -28,7 +28,7 @@ def pack(output,commit):
     paths+=["research/mb2-neural/c25/"+p for p in ("installer_cli.py","installer_ui.py","lifecycle.py","install_core.py","windows_shell.py","windows_installer.py","assembly.py","package_inventory.py")]
     paths += [BRAIN,"research/mb2-neural/c15/README.md"]
     paths += ["app/tests/"+p for p in ("test_arena_integration.py","test_converter_integration.py","test_gguf_integration.py","test_start_center.py")]
-    paths += ["app/alpha/"+p for p in ("bootstrap-lock.json","bootstrap.ps1","diagnostic.py","telemetry.py","README.md","Start_BCE.cmd","Run_Diagnostic.cmd")]
+    paths += ["app/alpha/"+p for p in ("bootstrap-lock.json","bootstrap.ps1","install_numpy.py","diagnostic.py","telemetry.py","README.md","Start_BCE.cmd","Run_Diagnostic.cmd")]
     data={p:blob(p) for p in paths}
     for prefix,mapping in (("research/bce-executable-memory/",pins),("research/bce-executable-memory/BCE-FCR015/",conv)):
         for path,meta in mapping.items():
