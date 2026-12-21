@@ -34,6 +34,29 @@
 ## app/converter-pins.json
 
 
+## app/tests/test_start_center.py
+
+- L20–110:0 `StartCenter` (ClassDef)
+- L21–30:4 `StartCenter.setUp` (FunctionDef)
+- L32–44:4 `StartCenter.test_explicit_mode_and_trust` (FunctionDef)
+- L46–59:4 `StartCenter.test_gguf_destination_and_protected_workspace` (FunctionDef)
+- L61–68:4 `StartCenter.test_installed_scope_refused` (FunctionDef)
+- L70–94:4 `StartCenter.service` (FunctionDef)
+- L72–81:8 `StartCenter.service.cleanup` (FunctionDef)
+- L96–101:4 `StartCenter.test_real_symbolic_start_and_graceful_stop` (FunctionDef)
+- L103–110:4 `StartCenter.test_real_c17_start_no_generation_and_graceful_stop` (FunctionDef)
+- L1 G01 `app_tests_test_start_center`
+- L1 G01 `app_tests_test_start_center_rationale_1`
+- L20 G01 `app_tests_test_start_center_startcenter`
+- L70 G01 `app_tests_test_start_center_startcenter_service`
+- L72 G01 `app_tests_test_start_center_startcenter_service_cleanup`
+- L21 G01 `app_tests_test_start_center_startcenter_setup`
+- L32 G01 `app_tests_test_start_center_startcenter_test_explicit_mode_and_trust`
+- L46 G01 `app_tests_test_start_center_startcenter_test_gguf_destination_and_protected_workspace`
+- L61 G01 `app_tests_test_start_center_startcenter_test_installed_scope_refused`
+- L103 G01 `app_tests_test_start_center_startcenter_test_real_c17_start_no_generation_and_graceful_stop`
+- L96 G01 `app_tests_test_start_center_startcenter_test_real_symbolic_start_and_graceful_stop`
+
 ## research/bce-executable-memory/BCE-008-B/serve.py
 
 - L8–40:0 `serve` (FunctionDef)

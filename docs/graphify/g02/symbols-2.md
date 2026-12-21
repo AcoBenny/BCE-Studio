@@ -18,6 +18,45 @@
 ## .github/workflows/raca-dev010r1.yml
 
 
+## app/start_center.py
+
+- L29–32:0 `absolute` (FunctionDef)
+- L35–65:0 `command_for` (FunctionDef)
+- L68–126:0 `Session` (ClassDef)
+- L74–87:4 `Session.__init__` (FunctionDef)
+- L89–109:4 `Session._read` (FunctionDef)
+- L111–117:4 `Session.stop` (FunctionDef)
+- L119–126:4 `Session.finish` (FunctionDef)
+- L129–296:0 `run` (FunctionDef)
+- L151–163:4 `run.browse` (FunctionDef)
+- L193–206:4 `run.controls` (FunctionDef)
+- L208–214:4 `run.change_mode` (FunctionDef)
+- L216–222:4 `run.open_browser` (FunctionDef)
+- L224–236:4 `run.launch_selected` (FunctionDef)
+- L238–242:4 `run.stop_selected` (FunctionDef)
+- L244–276:4 `run.tick` (FunctionDef)
+- L278–284:4 `run.close` (FunctionDef)
+- L1 G01 `app_start_center`
+- L29 G01 `app_start_center_absolute`
+- L35 G01 `app_start_center_command_for`
+- L1 G01 `app_start_center_rationale_1`
+- L36 G01 `app_start_center_rationale_36`
+- L69 G01 `app_start_center_rationale_69`
+- L129 G01 `app_start_center_run`
+- L151 G01 `app_start_center_run_browse`
+- L208 G01 `app_start_center_run_change_mode`
+- L278 G01 `app_start_center_run_close`
+- L193 G01 `app_start_center_run_controls`
+- L224 G01 `app_start_center_run_launch_selected`
+- L216 G01 `app_start_center_run_open_browser`
+- L238 G01 `app_start_center_run_stop_selected`
+- L244 G01 `app_start_center_run_tick`
+- L68 G01 `app_start_center_session`
+- L119 G01 `app_start_center_session_finish`
+- L74 G01 `app_start_center_session_init`
+- L89 G01 `app_start_center_session_read`
+- L111 G01 `app_start_center_session_stop`
+
 ## research/bce-executable-memory/BCE-007/BCE-007_Cognitive_Navigation_Lab.html
 
 

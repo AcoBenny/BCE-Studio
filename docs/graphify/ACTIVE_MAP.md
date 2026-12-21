@@ -39,11 +39,30 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_converter_request` — app/converter.js:L26
 - `app_converter_call` — app/converter.js:L41
 - `app_converter_buttons` — app/converter.js:L5
-- `app_launch_run_converter` — app/launch.py:L116
-- `app_launch_main` — app/launch.py:L172
+- `app_launch_converter_ready` — app/launch.py:L118
+- `app_launch_run_converter` — app/launch.py:L138
+- `app_launch_supervisor_stop` — app/launch.py:L181
+- `app_launch_supervisor_stop_watch` — app/launch.py:L188
+- `app_launch_main` — app/launch.py:L199
 - `app_launch_verified_sources` — app/launch.py:L36
 - `app_launch_ready` — app/launch.py:L59
 - `app_launch_run` — app/launch.py:L77
+- `app_start_center_session_stop` — app/start_center.py:L111
+- `app_start_center_session_finish` — app/start_center.py:L119
+- `app_start_center_run` — app/start_center.py:L129
+- `app_start_center_run_browse` — app/start_center.py:L151
+- `app_start_center_run_controls` — app/start_center.py:L193
+- `app_start_center_run_change_mode` — app/start_center.py:L208
+- `app_start_center_run_open_browser` — app/start_center.py:L216
+- `app_start_center_run_launch_selected` — app/start_center.py:L224
+- `app_start_center_run_stop_selected` — app/start_center.py:L238
+- `app_start_center_run_tick` — app/start_center.py:L244
+- `app_start_center_run_close` — app/start_center.py:L278
+- `app_start_center_absolute` — app/start_center.py:L29
+- `app_start_center_command_for` — app/start_center.py:L35
+- `app_start_center_session` — app/start_center.py:L68
+- `app_start_center_session_init` — app/start_center.py:L74
+- `app_start_center_session_read` — app/start_center.py:L89
 
 ## research/bce-executable-memory/BCE-022-R2/
 

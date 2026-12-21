@@ -61,16 +61,24 @@
 
 - L36–56:0 `verified_sources` (FunctionDef)
 - L59–74:0 `ready` (FunctionDef)
-- L77–113:0 `run` (FunctionDef)
-- L116–169:0 `run_converter` (FunctionDef)
-- L172–213:0 `main` (FunctionDef)
+- L77–115:0 `run` (FunctionDef)
+- L118–135:0 `converter_ready` (FunctionDef)
+- L138–178:0 `run_converter` (FunctionDef)
+- L181–196:0 `supervisor_stop` (FunctionDef)
+- L188–194:4 `supervisor_stop.watch` (FunctionDef)
+- L199–244:0 `main` (FunctionDef)
 - L1 G01 `app_launch`
-- L172 G01 `app_launch_main`
+- L118 G01 `app_launch_converter_ready`
+- L199 G01 `app_launch_main`
 - L1 G01 `app_launch_rationale_1`
+- L119 G01 `app_launch_rationale_119`
+- L182 G01 `app_launch_rationale_182`
 - L60 G01 `app_launch_rationale_60`
 - L59 G01 `app_launch_ready`
 - L77 G01 `app_launch_run`
-- L116 G01 `app_launch_run_converter`
+- L138 G01 `app_launch_run_converter`
+- L181 G01 `app_launch_supervisor_stop`
+- L188 G01 `app_launch_supervisor_stop_watch`
 - L36 G01 `app_launch_verified_sources`
 
 ## research/bce-executable-memory/BCE-008-B/benchmark.py

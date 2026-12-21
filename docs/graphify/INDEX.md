@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 103 |
+| app | 139 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -102,10 +102,12 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/arena_workspace.py` — 7 / 13
 - `app/converter.css` — 0 / 0
 - `app/converter.js` — 5 / 9
-- `app/launch.py` — 8 / 46
+- `app/launch.py` — 13 / 55
+- `app/start_center.py` — 20 / 53
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48
+- `app/tests/test_start_center.py` — 11 / 28
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
 - `research/bce-executable-memory/BCE-008-B/genesis.py` — 23 / 64
