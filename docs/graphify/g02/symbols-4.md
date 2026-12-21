@@ -15,6 +15,19 @@
 ## .github/workflows/raca-dev010.yml
 
 
+## app/alpha/pack_preview.py
+
+- L16–16:0 `sha` (FunctionDef)
+- L17–17:0 `git` (FunctionDef)
+- L18–88:0 `pack` (FunctionDef)
+- L23–23:4 `pack.blob` (FunctionDef)
+- L1 G01 `app_alpha_pack_preview`
+- L17 G01 `app_alpha_pack_preview_git`
+- L18 G01 `app_alpha_pack_preview_pack`
+- L23 G01 `app_alpha_pack_preview_pack_blob`
+- L1 G01 `app_alpha_pack_preview_rationale_1`
+- L16 G01 `app_alpha_pack_preview_sha`
+
 ## app/pins.json
 
 

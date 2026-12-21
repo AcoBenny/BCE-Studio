@@ -21,6 +21,18 @@
 ## .github/workflows/bce-o2-windows-once.yml
 
 
+## app/alpha/tests/test_automation.py
+
+- L16–48:0 `Automation` (ClassDef)
+- L17–24:4 `Automation.test_exact_pins_and_private_commands` (FunctionDef)
+- L26–34:4 `Automation.test_sampler_measured_or_explicitly_unavailable` (FunctionDef)
+- L36–48:4 `Automation.test_failure_report_readback_and_no_overwrite` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_automation`
+- L16 G01 `app_alpha_tests_test_automation_automation`
+- L17 G01 `app_alpha_tests_test_automation_automation_test_exact_pins_and_private_commands`
+- L36 G01 `app_alpha_tests_test_automation_automation_test_failure_report_readback_and_no_overwrite`
+- L26 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
+
 ## app/tests/test_arena_integration.py
 
 - L23–85:0 `Server` (ClassDef)

@@ -4,6 +4,37 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
+- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L101
+- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L149
+- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L164
+- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L177
+- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L212
+- `app_alpha_diagnostic_digest` — app/alpha/diagnostic.py:L29
+- `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L32
+- `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L33
+- `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L35
+- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L40
+- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L57
+- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L68
+- `app_alpha_pack_preview_sha` — app/alpha/pack_preview.py:L16
+- `app_alpha_pack_preview_git` — app/alpha/pack_preview.py:L17
+- `app_alpha_pack_preview_pack` — app/alpha/pack_preview.py:L18
+- `app_alpha_pack_preview_pack_blob` — app/alpha/pack_preview.py:L23
+- `app_alpha_telemetry_system_cpu` — app/alpha/telemetry.py:L106
+- `app_alpha_telemetry_windows_process` — app/alpha/telemetry.py:L12
+- `app_alpha_telemetry_hardware` — app/alpha/telemetry.py:L122
+- `app_alpha_telemetry_sampler` — app/alpha/telemetry.py:L128
+- `app_alpha_telemetry_sampler_init` — app/alpha/telemetry.py:L130
+- `app_alpha_telemetry_sampler_sample` — app/alpha/telemetry.py:L135
+- `app_alpha_telemetry_sampler_run` — app/alpha/telemetry.py:L139
+- `app_alpha_telemetry_sampler_gpu_run` — app/alpha/telemetry.py:L143
+- `app_alpha_telemetry_sampler_start` — app/alpha/telemetry.py:L148
+- `app_alpha_telemetry_sampler_stop` — app/alpha/telemetry.py:L152
+- `app_alpha_telemetry_sampler_summary` — app/alpha/telemetry.py:L156
+- `app_alpha_telemetry_linux_process` — app/alpha/telemetry.py:L43
+- `app_alpha_telemetry_process_sample` — app/alpha/telemetry.py:L59
+- `app_alpha_telemetry_memory` — app/alpha/telemetry.py:L66
+- `app_alpha_telemetry_gpu` — app/alpha/telemetry.py:L82
 - `app_arena_converter_adapter` — app/arena_converter.py:L112
 - `app_arena_converter_adapter_init` — app/arena_converter.py:L113
 - `app_arena_converter_adapter_state` — app/arena_converter.py:L121

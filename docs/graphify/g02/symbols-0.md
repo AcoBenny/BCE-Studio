@@ -24,6 +24,45 @@
 ## .github/workflows/raca-dev006-r1.yml
 
 
+## app/alpha/telemetry.py
+
+- L12–41:0 `windows_process` (FunctionDef)
+- L15–18:4 `windows_process.Memory` (ClassDef)
+- L19–20:4 `windows_process.Io` (ClassDef)
+- L43–57:0 `linux_process` (FunctionDef)
+- L59–64:0 `process_sample` (FunctionDef)
+- L66–80:0 `memory` (FunctionDef)
+- L68–70:8 `memory.Status` (ClassDef)
+- L82–104:0 `gpu` (FunctionDef)
+- L106–120:0 `system_cpu` (FunctionDef)
+- L122–126:0 `hardware` (FunctionDef)
+- L128–185:0 `Sampler` (ClassDef)
+- L130–134:4 `Sampler.__init__` (FunctionDef)
+- L135–138:4 `Sampler._sample` (FunctionDef)
+- L139–142:4 `Sampler._run` (FunctionDef)
+- L143–147:4 `Sampler._gpu_run` (FunctionDef)
+- L148–151:4 `Sampler.start` (FunctionDef)
+- L152–155:4 `Sampler.stop` (FunctionDef)
+- L156–185:4 `Sampler.summary` (FunctionDef)
+- L1 G01 `app_alpha_telemetry`
+- L82 G01 `app_alpha_telemetry_gpu`
+- L122 G01 `app_alpha_telemetry_hardware`
+- L43 G01 `app_alpha_telemetry_linux_process`
+- L66 G01 `app_alpha_telemetry_memory`
+- L59 G01 `app_alpha_telemetry_process_sample`
+- L1 G01 `app_alpha_telemetry_rationale_1`
+- L129 G01 `app_alpha_telemetry_rationale_129`
+- L128 G01 `app_alpha_telemetry_sampler`
+- L143 G01 `app_alpha_telemetry_sampler_gpu_run`
+- L130 G01 `app_alpha_telemetry_sampler_init`
+- L139 G01 `app_alpha_telemetry_sampler_run`
+- L135 G01 `app_alpha_telemetry_sampler_sample`
+- L148 G01 `app_alpha_telemetry_sampler_start`
+- L152 G01 `app_alpha_telemetry_sampler_stop`
+- L156 G01 `app_alpha_telemetry_sampler_summary`
+- L106 G01 `app_alpha_telemetry_system_cpu`
+- L12 G01 `app_alpha_telemetry_windows_process`
+
 ## app/converter.js
 
 - L2–2:10 `$` (arrow_function)

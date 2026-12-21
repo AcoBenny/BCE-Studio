@@ -18,6 +18,9 @@
 ## .github/workflows/raca-dev006.yml
 
 
+## app/alpha/bootstrap-lock.json
+
+
 ## app/arena_converter.py
 
 - L23–42:0 `source_product` (FunctionDef)

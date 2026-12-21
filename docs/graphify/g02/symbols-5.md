@@ -24,6 +24,20 @@
 ## .github/workflows/raca-dev008.yml
 
 
+## app/alpha/Run_Diagnostic.cmd
+
+
+## app/alpha/bootstrap.ps1
+
+- L1 G01 `app_alpha_bootstrap`
+- L15 G01 `app_alpha_bootstrap_assert_plain`
+- L61 G01 `app_alpha_bootstrap_check_runtime`
+- L32 G01 `app_alpha_bootstrap_download_verified`
+- L27 G01 `app_alpha_bootstrap_hash`
+- L38 G01 `app_alpha_bootstrap_inventory`
+- L28 G01 `app_alpha_bootstrap_invoke_checked`
+- L57 G01 `app_alpha_bootstrap_probe`
+
 ## app/arena_service.py
 
 - L15–20:0 `capabilities` (FunctionDef)
