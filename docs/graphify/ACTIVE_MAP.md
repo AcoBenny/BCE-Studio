@@ -16,6 +16,10 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L40
 - `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L57
 - `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L68
+- `app_alpha_install_numpy_plain` — app/alpha/install_numpy.py:L23
+- `app_alpha_install_numpy_parts` — app/alpha/install_numpy.py:L32
+- `app_alpha_install_numpy_unpack` — app/alpha/install_numpy.py:L39
+- `app_alpha_install_numpy_main` — app/alpha/install_numpy.py:L88
 - `app_alpha_pack_preview_sha` — app/alpha/pack_preview.py:L16
 - `app_alpha_pack_preview_git` — app/alpha/pack_preview.py:L17
 - `app_alpha_pack_preview_pack` — app/alpha/pack_preview.py:L18

@@ -21,6 +21,20 @@
 ## app/alpha/Start_BCE.cmd
 
 
+## app/alpha/install_numpy.py
+
+- L23–30:0 `plain` (FunctionDef)
+- L32–37:0 `parts` (FunctionDef)
+- L39–86:0 `unpack` (FunctionDef)
+- L88–106:0 `main` (FunctionDef)
+- L1 G01 `app_alpha_install_numpy`
+- L88 G01 `app_alpha_install_numpy_main`
+- L32 G01 `app_alpha_install_numpy_parts`
+- L23 G01 `app_alpha_install_numpy_plain`
+- L1 G01 `app_alpha_install_numpy_rationale_1`
+- L40 G01 `app_alpha_install_numpy_rationale_40`
+- L39 G01 `app_alpha_install_numpy_unpack`
+
 ## app/start_center.py
 
 - L29–32:0 `absolute` (FunctionDef)

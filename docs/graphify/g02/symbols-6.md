@@ -23,15 +23,19 @@
 
 ## app/alpha/tests/test_automation.py
 
-- L16–48:0 `Automation` (ClassDef)
-- L17–24:4 `Automation.test_exact_pins_and_private_commands` (FunctionDef)
-- L26–34:4 `Automation.test_sampler_measured_or_explicitly_unavailable` (FunctionDef)
-- L36–48:4 `Automation.test_failure_report_readback_and_no_overwrite` (FunctionDef)
+- L18–73:0 `Automation` (ClassDef)
+- L19–26:4 `Automation.test_exact_pins_and_private_commands` (FunctionDef)
+- L28–49:4 `Automation.test_pinned_wheel_extraction_and_refusal` (FunctionDef)
+- L35–38:12 `Automation.test_pinned_wheel_extraction_and_refusal.make` (FunctionDef)
+- L51–59:4 `Automation.test_sampler_measured_or_explicitly_unavailable` (FunctionDef)
+- L61–73:4 `Automation.test_failure_report_readback_and_no_overwrite` (FunctionDef)
 - L1 G01 `app_alpha_tests_test_automation`
-- L16 G01 `app_alpha_tests_test_automation_automation`
-- L17 G01 `app_alpha_tests_test_automation_automation_test_exact_pins_and_private_commands`
-- L36 G01 `app_alpha_tests_test_automation_automation_test_failure_report_readback_and_no_overwrite`
-- L26 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
+- L18 G01 `app_alpha_tests_test_automation_automation`
+- L19 G01 `app_alpha_tests_test_automation_automation_test_exact_pins_and_private_commands`
+- L61 G01 `app_alpha_tests_test_automation_automation_test_failure_report_readback_and_no_overwrite`
+- L28 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal`
+- L35 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal_make`
+- L51 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
 
 ## app/tests/test_arena_integration.py
 
