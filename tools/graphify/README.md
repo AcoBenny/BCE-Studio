@@ -78,3 +78,35 @@ do not query a stale graph as if it were current.
 
 Official project: https://github.com/Graphify-Labs/graphify
 Package: https://pypi.org/project/graphifyy/0.9.132/
+
+## G02 — micro intelligence
+
+```sh
+python tools/graphify/g02.py check
+python tools/graphify/g02.py file app/arena_service.py
+python tools/graphify/g02.py impact app/arena_converter.py
+python tools/graphify/g02.py refresh
+python tools/graphify/test_g02.py -v
+```
+
+G02 adds Python qualified definitions, line/column ranges, parameters, imports,
+calls and assignment bindings from independent stdlib AST, JavaScript functions
+and anonymous callbacks from pinned Tree-sitter, and HTML IDs/assets plus
+selected configuration keys/path references. Other languages retain native G01
+symbols. No arbitrary literal values, configuration values or source bodies are
+copied into facts. No source is executed. Explicit route/DOM/adapter matches
+are candidates, not runtime resolution; computed dispatch, reflection and
+indirect dependencies still require source inspection. Coverage counts Python
+classes/functions matched by name and definition/decorator line against G01;
+unmatched definitions are listed, not asserted to be absent in every form.
+
+The G02 receipt binds the extractor, committed inventory, G01 graph digest and
+all generated artifacts. A verified previous receipt allows per-file reuse by
+path, mode and Git blob identity. Additions/changes are parsed; removed files
+are discarded; all cross-file links and coverage are reconstructed globally.
+If the extractor changes or the cache is invalid, re-extract. G01 stays canonical
+and still performs a full native extraction when its code inventory changes.
+Neither refresh runs CI or invokes a semantic API. The GitHub-readable sharded
+symbol index is separate from compressed complete facts. The CLI exposes facts
+and direct file-level dependencies; G01 impact remains available for deep node
+traversal. All outputs are under docs/graphify/g02; commit them together.
