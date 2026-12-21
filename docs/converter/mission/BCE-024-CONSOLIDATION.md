@@ -37,3 +37,6 @@ B01.1 A10 Unicode/enumeration; B01.2 A1 containment/staging; B01.3 A2 lease/publ
 
 ### B01.6 / B01.7 development progress (2026-12-21)
 B01.6 integrated Arena Start Menu ownership transaction and persistent CLI launch, checkpoint b447c79c67b2cb78d39da1dee0d37d8da95e0304. Seven new simulated fixtures PASS; two native Windows tests NOT_RUN. B01.7 CLI start is implemented; remaining work is real installer UI/package wiring to lifecycle.py, and Windows/native qualification parked separately. No B01 batch is certified by this change. Preserve legacy C25 GUI boundary and prior open obligations; continue eligible product work without replay.
+
+### B01.7 source completion (2026-12-21)
+Arena installer window now delegates to the existing C25B Lifecycle/CLI and B01.6 shell contract; setup/recover, verify, isolated probe, persistent start/stop, shortcut ownership and uninstall are integrated at source level. Nine new focused synthetic tests PASS. Native GUI, real Arena runtime and earlier native safety qualifications remain NOT_RUN/OPEN; no admission or release. PARK–SKIP–CONTINUE: B01 product source path integrated, next independent B02 (Arena UI/service/engine/storage integration and A9/A11) without repetitive B01 replay. Full evidence in CHECKPOINT.md.

@@ -166,3 +166,30 @@ def assemble(payload, wrapper, inventory_raw, inventory_sha, wrapper_sha, versio
         core.require(not os.path.lexists(out), "candidate exists")
         stage.rename(out)
     return core.digest(raw)
+
+
+
+def attach_arena_installer(payload, source_directory=None):
+    """Attach the exact Arena installer source set to a fresh payload.
+
+    No build, download, manifest approval or C25 GUI scope change. Invoke only
+    in a separately authorized packaging session, before the external C25B
+    manifest review. Returned roles must be added to the full reviewed role map.
+    Partial/foreign installer directories are preserved, never overwritten.
+    """
+    from installer_cli import INSTALLER_MODULES
+    payload = core.safe_dir(payload)
+    source = core.safe_dir(source_directory or Path(__file__).resolve().parent)
+    core.require(not source.is_relative_to(payload) and
+                 not payload.is_relative_to(source), "source/payload overlap")
+    target = payload / "installer"
+    core.require(not os.path.lexists(target), "installer directory already exists")
+    inputs = {}
+    for name in INSTALLER_MODULES:
+        path = source / name
+        core.require(core.no_link(path).st_size <= core.MAX_MANIFEST, "installer source cap")
+        inputs[name] = path.read_bytes()
+    target.mkdir()
+    for name, raw in inputs.items():
+        core.write_new(target / name, raw)
+    return {"installer/" + name: "launcher" for name in INSTALLER_MODULES}

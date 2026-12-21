@@ -303,6 +303,13 @@ def cleanup(root, link, external_wrapper, expected):
 
 def main(argv=None):
     native()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv == ["arena-ui"]:
+        # Arena has a distinct application/data root. Existing C25 commands
+        # and their frozen GUI candidate contract remain unchanged.
+        from installer_ui import run
+        local = known_folder("F1B32785-6FBA-4FCF-9D55-7B8E7F157091")
+        return run(local)
     core.require(getattr(sys, "frozen", False), "requires separately authorized frozen wrapper")
     local = known_folder("F1B32785-6FBA-4FCF-9D55-7B8E7F157091")
     programs = known_folder("A77F5D77-2E2B-44C3-A6A2-ABA601054A51")

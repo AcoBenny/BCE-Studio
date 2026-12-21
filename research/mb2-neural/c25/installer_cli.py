@@ -8,15 +8,21 @@ import webbrowser
 import queue
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 from pathlib import Path
+# Windows embeddable Python's ._pth can omit the script directory.
+# Only add this manifest-owned sibling directory, not cwd or a user path.
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lifecycle import Lifecycle
 import install_core as core
 
 
-def _service(payload, python_rel, launcher_rel, engine, data, *, persistent):
+def _service(payload, python_rel, launcher_rel, engine, data, *, persistent,
+             report=None, stop=None):
     python = payload / core.relpath(python_rel)
     launcher = payload / core.relpath(launcher_rel)
     core.safe_dir(python.parent)
@@ -64,6 +70,8 @@ def _service(payload, python_rel, launcher_rel, engine, data, *, persistent):
             if not persistent:
                 return True
             url = "http://127.0.0.1:%d/" % port
+            if report is not None:
+                report("ready", url)
             print("BCE READY " + url, flush=True)
             print("Keep this window open. Ctrl+C stops the local service.", flush=True)
             try:
@@ -71,6 +79,12 @@ def _service(payload, python_rel, launcher_rel, engine, data, *, persistent):
             except Exception:
                 print("Open the verified loopback URL manually.", flush=True)
             try:
+                if stop is not None:
+                    # GUI supervisor can stop the child without blocking Tk.
+                    while proc.poll() is None:
+                        if stop.wait(0.2):
+                            return True
+                    return proc.returncode == 0
                 return proc.wait() == 0
             except KeyboardInterrupt:
                 return True
@@ -102,6 +116,27 @@ def shell_paths(app):
     return programs, lambda p, t, a: win.native_link(p, t, system32, a)
 
 
+# Included next to the installed CLI by assembly.attach_arena_installer.
+INSTALLER_MODULES = ("installer_cli.py", "installer_ui.py", "lifecycle.py",
+                     "install_core.py", "windows_shell.py", "windows_installer.py",
+                     "assembly.py", "package_inventory.py")
+
+
+def entrypoints(manifest, a, *, shell=False):
+    names = {item["path"] for item in manifest["files"]}
+    python = core.relpath(a.python_rel)
+    launcher = core.relpath(a.launcher_rel)
+    required = {str(python), str(launcher)}
+    cli = None
+    if shell:
+        cli = core.relpath(a.cli_rel)
+        core.require(cli.name == "installer_cli.py" and python.suffix.lower() == ".exe",
+                     "explicit installed CLI and Windows Python required")
+        required.update(str(cli.parent / name) for name in INSTALLER_MODULES)
+    core.require(required <= names, "launcher or installer dependency not manifest-owned")
+    return python, launcher, cli
+
+
 def shortcut(app, a):
     import windows_shell as shell
     programs, make_link = shell_paths(app)
@@ -110,16 +145,10 @@ def shortcut(app, a):
                      "manifest_sha256": a.digest}, "active identity mismatch")
         directory, manifest = core.verify_installed(root, a.version, a.digest)
         payload = directory / "payload"
-        candidates = [a.python_rel, a.launcher_rel, a.cli_rel]
-        names = {item["path"] for item in manifest["files"]}
-        core.require(all(str(core.relpath(p)) in names for p in candidates),
-                     "shortcut executable and scripts must be manifest-owned")
-        python, _, cli = [payload / core.relpath(p) for p in candidates]
-        core.require(python.suffix.lower() == ".exe" and cli.name == "installer_cli.py",
-                     "explicit installed CLI required")
+        python, _, cli = entrypoints(manifest, a, shell=True)
         return shell.install(root, app.workspace, programs, a.version, a.digest,
-                             python, cli, a.python_rel, a.launcher_rel, a.engine,
-                             make_link=make_link)
+                             payload / python, payload / cli, a.python_rel,
+                             a.launcher_rel, a.engine, make_link=make_link)
 
 
 def remove_shell(app, a):
@@ -132,9 +161,12 @@ def remove_shell(app, a):
         shell.remove(root, app.workspace, programs, a.version, a.digest)
 
 
-def main(argv=None):
+def main(argv=None, *, report=None, stop=None):
+    """Single dispatcher for CLI, graphical installer and installed shortcut."""
+    report = report or (lambda kind, message: None)
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=("init", "install", "verify", "probe", "start", "shortcut", "unshortcut", "uninstall"))
+    p.add_argument("action", choices=("init", "install", "setup", "recover", "verify",
+                                     "probe", "start", "shortcut", "unshortcut", "uninstall"))
     p.add_argument("--root", required=True)
     p.add_argument("--workspace", required=True)
     p.add_argument("--version")
@@ -151,41 +183,84 @@ def main(argv=None):
         app.initialize()
         return 0
     core.require(core.sha(a.digest), "trusted digest required")
-    if a.action in ("install", "probe", "start", "shortcut"):
+    setup = a.action in ("setup", "recover")
+    installing = setup or a.action == "install"
+    if a.action != "install" or a.version is not None:
+        core.version(a.version)
+    if installing or a.action in ("probe", "start", "shortcut"):
         core.require(a.python_rel and a.launcher_rel, "explicit launcher paths required")
-    if a.action == "shortcut":
+    if setup or a.action == "shortcut":
         core.require(a.cli_rel, "explicit installed CLI path required")
+    if installing:
+        core.require(a.source and a.manifest, "source and manifest required")
+        source = core.safe_dir(a.source)
+        core.require(not source.is_relative_to(app.workspace) and
+                     not app.workspace.is_relative_to(source), "source/workspace overlap")
+        core.require(not source.is_relative_to(app.root) and
+                     not app.root.is_relative_to(source), "source/application overlap")
+        core.require(core.no_link(a.manifest).st_size <= core.MAX_MANIFEST, "manifest size")
+        raw = a.manifest.read_bytes()
+        manifest = core.parse_manifest(raw, a.digest)
+        if a.version is not None:
+            core.require(manifest["version"] == a.version, "requested version mismatch")
+        a.version = manifest["version"]
+        entrypoints(manifest, a, shell=setup)
+        if setup:
+            import windows_shell as shell
+            programs, _ = shell_paths(app)
+            link, pending = shell.locations(app.root, app.workspace, programs)
+            if not os.path.lexists(app.root):
+                # Refuse foreign shell entries before creating the first root.
+                core.require(not os.path.lexists(link) and not os.path.lexists(pending),
+                             "unowned shortcut or pending candidate exists")
+                app.initialize()
     check = lambda payload: readiness(payload, a.python_rel, a.launcher_rel, a.engine)
-    # Serialize whole lifecycle operations, including receipt + shell publication.
-    # Start holds this lease and Lifecycle's core lock until the service exits.
     root = core.checked_root(app.root)
     with core.lease(root / ".arena-cli-lease"):
-        if a.action == "install":
-            core.require(a.source and a.manifest, "source and manifest required")
-            core.require(core.no_link(a.manifest).st_size <= core.MAX_MANIFEST, "manifest size")
-            app.install(a.source, a.manifest.read_bytes(), a.digest, check)
-        else:
-            core.version(a.version)
-            if a.action == "verify":
-                app.verify(a.version, a.digest)
-            elif a.action == "probe":
-                app.launch(a.version, a.digest, check)
-            elif a.action == "start":
-                app.launch(a.version, a.digest, lambda payload: _service(
-                    payload, a.python_rel, a.launcher_rel, a.engine,
-                    app.workspace, persistent=True))
-            elif a.action == "shortcut":
-                print(shortcut(app, a))
-            elif a.action == "unshortcut":
-                remove_shell(app, a)
-            else:
-                # A changed or unknown recorded shortcut blocks automatic removal.
-                # If interrupted after shell removal, normal C25B recovery resumes.
-                remove_shell(app, a)
-                app.uninstall(a.version, a.digest)
+        if installing:
+            if setup:
+                import windows_shell as shell
+                with core.locked(root):
+                    record = shell.read_record(root)
+                    if record is None:
+                        core.require(not os.path.lexists(link) and not os.path.lexists(pending),
+                                     "unowned shortcut or pending candidate exists")
+                    else:
+                        c = record["contract"]
+                        core.require((c["version"], c["digest"]) == (a.version, a.digest),
+                                     "remove previous owned shortcut before changing version")
+                        core.require(c["link"] == str(link), "shortcut location changed")
+            report("progress", "Verifying package and isolated service startup")
+            app.install(source, raw, a.digest, check)
+            report("progress", "Version activated and verified")
+            if setup:
+                try:
+                    link = shortcut(app, a)
+                except Exception as exc:
+                    # Retain verified installation, never remove an unknown link.
+                    # Retrying the identical setup resumes publication safely.
+                    raise RuntimeError("Payload active; shortcut incomplete. "
+                                       "Resolve the conflict and use Recover: " + str(exc)) from exc
+                report("progress", "Owned shortcut published: " + str(link))
+        elif a.action == "verify":
+            app.verify(a.version, a.digest)
+        elif a.action == "probe":
+            app.launch(a.version, a.digest, check)
+        elif a.action == "start":
+            app.launch(a.version, a.digest, lambda payload: _service(
+                payload, a.python_rel, a.launcher_rel, a.engine, app.workspace,
+                persistent=True, report=report, stop=stop))
+        elif a.action == "shortcut":
+            link = shortcut(app, a)
+            report("progress", "Owned shortcut published: " + str(link))
+            print(link)
+        elif a.action == "unshortcut":
+            remove_shell(app, a)
+        elif a.action == "uninstall":
+            remove_shell(app, a)
+            app.uninstall(a.version, a.digest)
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
