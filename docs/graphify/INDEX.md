@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 77 |
+| app | 103 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -84,7 +84,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/mb2-neural/c20 | 22 |
 | research/mb2-neural/c21 | 1074 |
 | research/mb2-neural/c24 | 75 |
-| research/mb2-neural/c25 | 295 |
+| research/mb2-neural/c25 | 317 |
 | research/mb2-neural/c3 | 11 |
 | research/mb2-neural/c3-fix | 6 |
 | research/mb2-neural/c4 | 6 |
@@ -97,14 +97,15 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 ## File index — node / edge counts
 
-- `app/arena_converter.py` — 10 / 21
+- `app/arena_converter.py` — 21 / 40
 - `app/arena_service.py` — 14 / 27
 - `app/arena_workspace.py` — 7 / 13
 - `app/converter.css` — 0 / 0
-- `app/converter.js` — 4 / 7
+- `app/converter.js` — 5 / 9
 - `app/launch.py` — 8 / 46
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
+- `app/tests/test_gguf_integration.py` — 14 / 48
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
 - `research/bce-executable-memory/BCE-008-B/genesis.py` — 23 / 64
@@ -661,6 +662,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c24/test_h4.py` — 15 / 34
 - `research/mb2-neural/c24/test_registry.py` — 23 / 43
 - `research/mb2-neural/c25/assembly.py` — 18 / 85
+- `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/install_core.py` — 35 / 139
 - `research/mb2-neural/c25/installer_cli.py` — 11 / 66
 - `research/mb2-neural/c25/installer_ui.py` — 12 / 33
@@ -672,6 +674,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/native/bce_win.c` — 16 / 50
 - `research/mb2-neural/c25/package_inventory.py` — 4 / 18
 - `research/mb2-neural/c25/test_assembly.py` — 12 / 38
+- `research/mb2-neural/c25/test_build_governance.py` — 11 / 34
 - `research/mb2-neural/c25/test_install_core.py` — 15 / 56
 - `research/mb2-neural/c25/test_installer_ui.py` — 21 / 66
 - `research/mb2-neural/c25/test_lifecycle.py` — 4 / 15

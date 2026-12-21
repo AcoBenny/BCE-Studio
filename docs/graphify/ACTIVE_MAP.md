@@ -4,14 +4,23 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
-- `app_arena_converter_adapter` — app/arena_converter.py:L100
-- `app_arena_converter_adapter_init` — app/arena_converter.py:L101
-- `app_arena_converter_adapter_state` — app/arena_converter.py:L109
-- `app_arena_converter_adapter_call` — app/arena_converter.py:L115
-- `app_arena_converter_source_product` — app/arena_converter.py:L21
-- `app_arena_converter_profile_name` — app/arena_converter.py:L43
-- `app_arena_converter_exact` — app/arena_converter.py:L50
-- `app_arena_converter_session` — app/arena_converter.py:L56
+- `app_arena_converter_adapter` — app/arena_converter.py:L112
+- `app_arena_converter_adapter_init` — app/arena_converter.py:L113
+- `app_arena_converter_adapter_state` — app/arena_converter.py:L121
+- `app_arena_converter_adapter_call` — app/arena_converter.py:L127
+- `app_arena_converter_selected_target` — app/arena_converter.py:L177
+- `app_arena_converter_conversionadapter` — app/arena_converter.py:L192
+- `app_arena_converter_conversionadapter_init` — app/arena_converter.py:L196
+- `app_arena_converter_conversionadapter_state` — app/arena_converter.py:L202
+- `app_arena_converter_conversionadapter_projection` — app/arena_converter.py:L208
+- `app_arena_converter_conversionadapter_record` — app/arena_converter.py:L225
+- `app_arena_converter_source_product` — app/arena_converter.py:L23
+- `app_arena_converter_conversionadapter_target_state` — app/arena_converter.py:L241
+- `app_arena_converter_conversionadapter_stage_preflight` — app/arena_converter.py:L248
+- `app_arena_converter_conversionadapter_call` — app/arena_converter.py:L285
+- `app_arena_converter_profile_name` — app/arena_converter.py:L45
+- `app_arena_converter_exact` — app/arena_converter.py:L52
+- `app_arena_converter_session` — app/arena_converter.py:L58
 - `app_arena_service_converter_server_send` — app/arena_service.py:L100
 - `app_arena_service_converter_server_do_post` — app/arena_service.py:L108
 - `app_arena_service_converter_server_do_post_no_constant` — app/arena_service.py:L124
@@ -26,11 +35,12 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_arena_workspace_exact` — app/arena_workspace.py:L15
 - `app_arena_workspace_check_entries` — app/arena_workspace.py:L20
 - `app_arena_workspace_session` — app/arena_workspace.py:L40
-- `app_converter_call` — app/converter.js:L21
+- `app_converter_showinspection` — app/converter.js:L16
+- `app_converter_request` — app/converter.js:L26
+- `app_converter_call` — app/converter.js:L41
 - `app_converter_buttons` — app/converter.js:L5
-- `app_converter_request` — app/converter.js:L6
 - `app_launch_run_converter` — app/launch.py:L116
-- `app_launch_main` — app/launch.py:L167
+- `app_launch_main` — app/launch.py:L172
 - `app_launch_verified_sources` — app/launch.py:L36
 - `app_launch_ready` — app/launch.py:L59
 - `app_launch_run` — app/launch.py:L77
@@ -849,6 +859,12 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `research_mb2_neural_c25_assembly_allowed_file` — research/mb2-neural/c25/assembly.py:L64
 - `research_mb2_neural_c25_assembly_check_scope` — research/mb2-neural/c25/assembly.py:L74
 - `research_mb2_neural_c25_assembly_seal_payload` — research/mb2-neural/c25/assembly.py:L79
+- `research_mb2_neural_c25_build_governance_reviewed_assemble` — research/mb2-neural/c25/build_governance.py:L112
+- `research_mb2_neural_c25_build_governance_read_review` — research/mb2-neural/c25/build_governance.py:L21
+- `research_mb2_neural_c25_build_governance_git` — research/mb2-neural/c25/build_governance.py:L30
+- `research_mb2_neural_c25_build_governance_verify_plan` — research/mb2-neural/c25/build_governance.py:L34
+- `research_mb2_neural_c25_build_governance_reviewed_recipe` — research/mb2-neural/c25/build_governance.py:L73
+- `research_mb2_neural_c25_build_governance_verify_evidence` — research/mb2-neural/c25/build_governance.py:L85
 - `research_mb2_neural_c25_install_core_safe_dir` — research/mb2-neural/c25/install_core.py:L106
 - `research_mb2_neural_c25_install_core_file_hash` — research/mb2-neural/c25/install_core.py:L113
 - `research_mb2_neural_c25_install_core_raise_walk_error` — research/mb2-neural/c25/install_core.py:L123
