@@ -1,0 +1,1932 @@
+# Micro symbols (source line ranges; G01 IDs where available)
+
+## .github/workflows/bce-21b1-capture-build-once.yml
+
+
+## .github/workflows/bce-mb1-custody-once.yml
+
+
+## .github/workflows/bce-mb1b-recovery-once.yml
+
+
+## .github/workflows/bce-mb1c-once.yml
+
+
+## .github/workflows/bce-mb2-c10-once.yml
+
+
+## .github/workflows/bce-mcc-008-once.yml
+
+
+## .github/workflows/bce-uca-002d.yml
+
+
+## .github/workflows/raca-dev006-r1.yml
+
+
+## app/converter.js
+
+- L2–2:10 `$` (arrow_function)
+- L5–15:0 `buttons` (function_declaration)
+- L6–6:46 `buttons.<callback@6:46>` (arrow_function)
+- L16–25:0 `showInspection` (function_declaration)
+- L26–40:0 `request` (function_declaration)
+- L41–70:0 `call` (function_declaration)
+- L71–71:24 `<callback@71:24>` (arrow_function)
+- L72–73:19 `<callback@72:19>` (arrow_function)
+- L74–74:24 `<callback@74:24>` (arrow_function)
+- L75–75:24 `<callback@75:24>` (arrow_function)
+- L77–77:18 `<callback@77:18>` (arrow_function)
+- L79–79:23 `<callback@79:23>` (arrow_function)
+- L80–85:30 `<callback@80:30>` (arrow_function)
+- L86–89:29 `<callback@86:29>` (arrow_function)
+- L91–94:18 `<callback@91:18>` (arrow_function)
+- L96–111:1 `<callback@96:1>` (arrow_function)
+- L1 G01 `app_converter`
+- L5 G01 `app_converter_buttons`
+- L41 G01 `app_converter_call`
+- L26 G01 `app_converter_request`
+- L16 G01 `app_converter_showinspection`
+
+## app/tests/test_gguf_integration.py
+
+- L33–183:0 `GGUFIntegration` (ClassDef)
+- L34–42:4 `GGUFIntegration.setUp` (FunctionDef)
+- L45–48:4 `GGUFIntegration.adapter` (FunctionDef)
+- L50–54:4 `GGUFIntegration.grant` (FunctionDef)
+- L56–57:4 `GGUFIntegration.payload` (FunctionDef)
+- L59–61:4 `GGUFIntegration.result` (FunctionDef)
+- L63–82:4 `GGUFIntegration.test_real_inspection_rights_restart_and_revocation` (FunctionDef)
+- L84–111:4 `GGUFIntegration.test_bound_new_resume_recover_dispatch_no_build` (FunctionDef)
+- L113–129:4 `GGUFIntegration.test_protected_paths_unknown_stage_and_unbound_source` (FunctionDef)
+- L131–183:4 `GGUFIntegration.test_http_selected_source_admission` (FunctionDef)
+- L137–139:8 `GGUFIntegration.test_http_selected_source_admission.drain` (FunctionDef)
+- L150–157:12 `GGUFIntegration.test_http_selected_source_admission.request` (FunctionDef)
+- L1 G01 `app_tests_test_gguf_integration`
+- L33 G01 `app_tests_test_gguf_integration_ggufintegration`
+- L45 G01 `app_tests_test_gguf_integration_ggufintegration_adapter`
+- L50 G01 `app_tests_test_gguf_integration_ggufintegration_grant`
+- L56 G01 `app_tests_test_gguf_integration_ggufintegration_payload`
+- L59 G01 `app_tests_test_gguf_integration_ggufintegration_result`
+- L34 G01 `app_tests_test_gguf_integration_ggufintegration_setup`
+- L84 G01 `app_tests_test_gguf_integration_ggufintegration_test_bound_new_resume_recover_dispatch_no_build`
+- L131 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission`
+- L137 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_drain`
+- L150 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_request`
+- L113 G01 `app_tests_test_gguf_integration_ggufintegration_test_protected_paths_unknown_stage_and_unbound_source`
+- L63 G01 `app_tests_test_gguf_integration_ggufintegration_test_real_inspection_rights_restart_and_revocation`
+- L1 G01 `app_tests_test_gguf_integration_rationale_1`
+
+## research/bce-executable-memory/BCE-008-C/test_reader_c.py
+
+- L9–9:0 `check` (FunctionDef)
+- L12–16:4 `request` (FunctionDef)
+- L37–38:8 `load` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_008_c_test_reader_c`
+- L9 G01 `research_bce_executable_memory_bce_008_c_test_reader_c_check`
+- L37 G01 `research_bce_executable_memory_bce_008_c_test_reader_c_load`
+- L1 G01 `research_bce_executable_memory_bce_008_c_test_reader_c_rationale_1`
+- L12 G01 `research_bce_executable_memory_bce_008_c_test_reader_c_request`
+
+## research/bce-executable-memory/BCE-009/core.py
+
+- L7–7:0 `var` (FunctionDef)
+- L8–8:0 `pred` (FunctionDef)
+- L9–9:0 `opposite` (FunctionDef)
+- L10–13:0 `address` (FunctionDef)
+- L15–19:0 `quantity` (FunctionDef)
+- L21–23:0 `tags` (FunctionDef)
+- L25–58:0 `Index` (ClassDef)
+- L26–27:4 `Index.__init__` (FunctionDef)
+- L28–42:4 `Index.change` (FunctionDef)
+- L43–58:4 `Index.find` (FunctionDef)
+- L49–57:8 `Index.find.visit` (FunctionDef)
+- L60–265:0 `Core` (ClassDef)
+- L61–70:4 `Core.__init__` (FunctionDef)
+- L71–71:4 `Core.close` (FunctionDef)
+- L72–73:4 `Core.fresh` (FunctionDef)
+- L74–88:4 `Core.reload` (FunctionDef)
+- L89–97:4 `Core.atom` (FunctionDef)
+- L98–121:4 `Core.validate` (FunctionDef)
+- L114–117:12 `Core.validate.typeof` (FunctionDef)
+- L122–135:4 `Core.add` (FunctionDef)
+- L136–136:4 `Core.fact` (FunctionDef)
+- L137–137:4 `Core.rule` (FunctionDef)
+- L138–149:4 `Core.revoke` (FunctionDef)
+- L150–152:4 `Core.inspect` (FunctionDef)
+- L153–154:4 `Core.demand_plan` (FunctionDef)
+- L155–156:4 `Core.head_candidates` (FunctionDef)
+- L157–265:4 `Core.query` (FunctionDef)
+- L159–160:8 `Core.query.emit` (FunctionDef)
+- L161–164:8 `Core.query.tick` (FunctionDef)
+- L165–167:8 `Core.query.result` (FunctionDef)
+- L175–180:12 `Core.query.put` (FunctionDef)
+- L194–202:12 `Core.query.bind` (FunctionDef)
+- L203–203:12 `Core.query.val` (FunctionDef)
+- L204–225:12 `Core.query.join` (FunctionDef)
+- L267–279:0 `unfold` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_009_core`
+- L10 G01 `research_bce_executable_memory_bce_009_core_address`
+- L60 G01 `research_bce_executable_memory_bce_009_core_core`
+- L122 G01 `research_bce_executable_memory_bce_009_core_core_add`
+- L89 G01 `research_bce_executable_memory_bce_009_core_core_atom`
+- L71 G01 `research_bce_executable_memory_bce_009_core_core_close`
+- L153 G01 `research_bce_executable_memory_bce_009_core_core_demand_plan`
+- L136 G01 `research_bce_executable_memory_bce_009_core_core_fact`
+- L72 G01 `research_bce_executable_memory_bce_009_core_core_fresh`
+- L155 G01 `research_bce_executable_memory_bce_009_core_core_head_candidates`
+- L61 G01 `research_bce_executable_memory_bce_009_core_core_init`
+- L150 G01 `research_bce_executable_memory_bce_009_core_core_inspect`
+- L157 G01 `research_bce_executable_memory_bce_009_core_core_query`
+- L194 G01 `research_bce_executable_memory_bce_009_core_core_query_bind`
+- L159 G01 `research_bce_executable_memory_bce_009_core_core_query_emit`
+- L204 G01 `research_bce_executable_memory_bce_009_core_core_query_join`
+- L175 G01 `research_bce_executable_memory_bce_009_core_core_query_put`
+- L165 G01 `research_bce_executable_memory_bce_009_core_core_query_result`
+- L161 G01 `research_bce_executable_memory_bce_009_core_core_query_tick`
+- L203 G01 `research_bce_executable_memory_bce_009_core_core_query_val`
+- L74 G01 `research_bce_executable_memory_bce_009_core_core_reload`
+- L138 G01 `research_bce_executable_memory_bce_009_core_core_revoke`
+- L137 G01 `research_bce_executable_memory_bce_009_core_core_rule`
+- L98 G01 `research_bce_executable_memory_bce_009_core_core_validate`
+- L114 G01 `research_bce_executable_memory_bce_009_core_core_validate_typeof`
+- L25 G01 `research_bce_executable_memory_bce_009_core_index`
+- L28 G01 `research_bce_executable_memory_bce_009_core_index_change`
+- L43 G01 `research_bce_executable_memory_bce_009_core_index_find`
+- L49 G01 `research_bce_executable_memory_bce_009_core_index_find_visit`
+- L26 G01 `research_bce_executable_memory_bce_009_core_index_init`
+- L9 G01 `research_bce_executable_memory_bce_009_core_opposite`
+- L8 G01 `research_bce_executable_memory_bce_009_core_pred`
+- L15 G01 `research_bce_executable_memory_bce_009_core_quantity`
+- L1 G01 `research_bce_executable_memory_bce_009_core_rationale_1`
+- L268 G01 `research_bce_executable_memory_bce_009_core_rationale_268`
+- L21 G01 `research_bce_executable_memory_bce_009_core_tags`
+- L267 G01 `research_bce_executable_memory_bce_009_core_unfold`
+- L7 G01 `research_bce_executable_memory_bce_009_core_var`
+
+## research/bce-executable-memory/BCE-010-C/test_hardening.py
+
+- L15–35:0 `child` (FunctionDef)
+- L37–108:0 `main` (FunctionDef)
+- L39–39:4 `main.proc` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_010_c_test_hardening`
+- L15 G01 `research_bce_executable_memory_bce_010_c_test_hardening_child`
+- L37 G01 `research_bce_executable_memory_bce_010_c_test_hardening_main`
+- L39 G01 `research_bce_executable_memory_bce_010_c_test_hardening_main_proc`
+- L1 G01 `research_bce_executable_memory_bce_010_c_test_hardening_rationale_1`
+
+## research/bce-executable-memory/BCE-010/serve_hardened.py
+
+- L12–56:0 `serve` (FunctionDef)
+- L18–53:8 `serve.Handler` (ClassDef)
+- L20–21:12 `serve.Handler.setup` (FunctionDef)
+- L22–24:12 `serve.Handler.allowed` (FunctionDef)
+- L25–27:12 `serve.Handler.send` (FunctionDef)
+- L28–31:12 `serve.Handler.packet` (FunctionDef)
+- L32–36:12 `serve.Handler.do_GET` (FunctionDef)
+- L37–52:12 `serve.Handler.do_POST` (FunctionDef)
+- L53–53:12 `serve.Handler.log_message` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_010_serve_hardened`
+- L1 G01 `research_bce_executable_memory_bce_010_serve_hardened_rationale_1`
+- L12 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve`
+- L22 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_allowed`
+- L32 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_do_get`
+- L37 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_do_post`
+- L53 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_log_message`
+- L28 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_packet`
+- L25 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_send`
+- L20 G01 `research_bce_executable_memory_bce_010_serve_hardened_serve_setup`
+
+## research/bce-executable-memory/BCE-010/test_reader_live.py
+
+- L8–9:0 `ck` (FunctionDef)
+- L12–16:4 `request` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_010_test_reader_live`
+- L8 G01 `research_bce_executable_memory_bce_010_test_reader_live_ck`
+- L1 G01 `research_bce_executable_memory_bce_010_test_reader_live_rationale_1`
+- L12 G01 `research_bce_executable_memory_bce_010_test_reader_live_request`
+
+## research/bce-executable-memory/BCE-011-A/Cargo.toml
+
+
+## research/bce-executable-memory/BCE-011-A/ci_build.py
+
+- L9–10:0 `run` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_011_a_ci_build`
+- L1 G01 `research_bce_executable_memory_bce_011_a_ci_build_rationale_1`
+- L9 G01 `research_bce_executable_memory_bce_011_a_ci_build_run`
+
+## research/bce-executable-memory/BCE-011-B/src/main.rs
+
+- L1 G01 `research_bce_executable_memory_bce_011_b_src_main`
+- L7 G01 `research_bce_executable_memory_bce_011_b_src_main_handle`
+- L9 G01 `research_bce_executable_memory_bce_011_b_src_main_main`
+- L8 G01 `research_bce_executable_memory_bce_011_b_src_main_run`
+- L5 G01 `research_bce_executable_memory_bce_011_b_src_main_s`
+- L6 G01 `research_bce_executable_memory_bce_011_b_src_main_ts`
+
+## research/bce-executable-memory/BCE-011-D/ci_build.py
+
+- L7–8:0 `run` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_011_d_ci_build`
+- L1 G01 `research_bce_executable_memory_bce_011_d_ci_build_rationale_1`
+- L7 G01 `research_bce_executable_memory_bce_011_d_ci_build_run`
+
+## research/bce-executable-memory/BCE-013-R1/ci_build.py
+
+- L5–6:0 `run` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_013_r1_ci_build`
+- L1 G01 `research_bce_executable_memory_bce_013_r1_ci_build_rationale_1`
+- L5 G01 `research_bce_executable_memory_bce_013_r1_ci_build_run`
+
+## research/bce-executable-memory/BCE-013/run_model_linux.py
+
+- L9–10:0 `hashfile` (FunctionDef)
+- L11–12:0 `get` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_013_run_model_linux`
+- L11 G01 `research_bce_executable_memory_bce_013_run_model_linux_get`
+- L9 G01 `research_bce_executable_memory_bce_013_run_model_linux_hashfile`
+- L1 G01 `research_bce_executable_memory_bce_013_run_model_linux_rationale_1`
+
+## research/bce-executable-memory/BCE-016/launch_linux.py
+
+- L6–6:0 `emit` (FunctionDef)
+- L7–10:0 `verify` (FunctionDef)
+- L11–56:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_016_launch_linux`
+- L6 G01 `research_bce_executable_memory_bce_016_launch_linux_emit`
+- L11 G01 `research_bce_executable_memory_bce_016_launch_linux_main`
+- L1 G01 `research_bce_executable_memory_bce_016_launch_linux_rationale_1`
+- L7 G01 `research_bce_executable_memory_bce_016_launch_linux_verify`
+
+## research/bce-executable-memory/BCE-017/studio.css
+
+
+## research/bce-executable-memory/BCE-017/test_http.py
+
+- L5–29:0 `main` (FunctionDef)
+- L7–10:4 `main.ck` (FunctionDef)
+- L15–19:12 `main.req` (FunctionDef)
+- L21–22:12 `main.get` (FunctionDef)
+- L23–24:12 `main.post` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_017_test_http`
+- L5 G01 `research_bce_executable_memory_bce_017_test_http_main`
+- L7 G01 `research_bce_executable_memory_bce_017_test_http_main_ck`
+- L21 G01 `research_bce_executable_memory_bce_017_test_http_main_get`
+- L23 G01 `research_bce_executable_memory_bce_017_test_http_main_post`
+- L15 G01 `research_bce_executable_memory_bce_017_test_http_main_req`
+- L1 G01 `research_bce_executable_memory_bce_017_test_http_rationale_1`
+
+## research/bce-executable-memory/BCE-017/test_studio.py
+
+- L5–49:0 `StudioTests` (ClassDef)
+- L6–20:4 `StudioTests.test_import_query_revoke` (FunctionDef)
+- L21–28:4 `StudioTests.test_validation` (FunctionDef)
+- L29–44:4 `StudioTests.test_stage_failure_and_integrity` (FunctionDef)
+- L33–35:16 `StudioTests.test_stage_failure_and_integrity.fail` (FunctionDef)
+- L45–49:4 `StudioTests.test_missing_native` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_017_test_studio`
+- L5 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests`
+- L6 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests_test_import_query_revoke`
+- L45 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests_test_missing_native`
+- L29 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests_test_stage_failure_and_integrity`
+- L33 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests_test_stage_failure_and_integrity_fail`
+- L21 G01 `research_bce_executable_memory_bce_017_test_studio_studiotests_test_validation`
+
+## research/bce-executable-memory/BCE-020/imagination.html
+
+
+## research/bce-executable-memory/BCE-021/START_REFERENCE.cmd
+
+
+## research/bce-executable-memory/BCE-022-R2.1/recovery_fixture.py
+
+- L8–9:0 `need` (FunctionDef)
+- L11–14:0 `regular` (FunctionDef)
+- L16–21:0 `sidecars` (FunctionDef)
+- L23–50:0 `recover_copy` (FunctionDef)
+- L32–32:4 `recover_copy.progress` (FunctionDef)
+- L33–34:4 `recover_copy.backup_progress` (FunctionDef)
+- L35–37:4 `recover_copy.configure` (FunctionDef)
+- L38–40:4 `recover_copy.integrity` (FunctionDef)
+- L52–59:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture`
+- L52 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_main`
+- L8 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_need`
+- L1 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_rationale_1`
+- L23 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_recover_copy`
+- L33 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_recover_copy_backup_progress`
+- L35 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_recover_copy_configure`
+- L38 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_recover_copy_integrity`
+- L32 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_recover_copy_progress`
+- L11 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_regular`
+- L16 G01 `research_bce_executable_memory_bce_022_r2_1_recovery_fixture_sidecars`
+
+## research/bce-executable-memory/BCE-022-R2/adapter_r2.py
+
+- L11–15:0 `choose_limit` (FunctionDef)
+- L17–62:0 `NativeRuntime` (ClassDef)
+- L18–31:4 `NativeRuntime.request_many` (FunctionDef)
+- L32–32:4 `NativeRuntime.request` (FunctionDef)
+- L33–62:4 `NativeRuntime.add_many` (FunctionDef)
+- L64–67:0 `add_checked` (FunctionDef)
+- L69–79:0 `check_snapshot` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2`
+- L64 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_add_checked`
+- L69 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_check_snapshot`
+- L11 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_choose_limit`
+- L17 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_nativeruntime`
+- L33 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_nativeruntime_add_many`
+- L32 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_nativeruntime_request`
+- L18 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_nativeruntime_request_many`
+- L1 G01 `research_bce_executable_memory_bce_022_r2_adapter_r2_rationale_1`
+
+## research/bce-executable-memory/BCE-022-R2/prepare_r2.py
+
+- L10–13:0 `read` (FunctionDef)
+- L14–36:0 `build` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_022_r2_prepare_r2`
+- L14 G01 `research_bce_executable_memory_bce_022_r2_prepare_r2_build`
+- L1 G01 `research_bce_executable_memory_bce_022_r2_prepare_r2_rationale_1`
+- L10 G01 `research_bce_executable_memory_bce_022_r2_prepare_r2_read`
+
+## research/bce-executable-memory/BCE-022-R2/session_r2.py
+
+- L11–15:0 `pack` (FunctionDef)
+- L17–24:0 `settle` (FunctionDef)
+- L26–27:0 `accounting_valid` (FunctionDef)
+- L29–30:0 `accounting_ok` (FunctionDef)
+- L32–32:0 `NativeReject` (ClassDef)
+- L34–51:0 `decode` (FunctionDef)
+- L35–40:4 `decode.pairs` (FunctionDef)
+- L41–41:4 `decode.bad` (FunctionDef)
+- L53–146:0 `run_session` (FunctionDef)
+- L54–54:4 `run_session.hold` (FunctionDef)
+- L60–75:4 `run_session.diagnostic` (FunctionDef)
+- L76–84:4 `run_session.reader` (FunctionDef)
+- L85–89:4 `run_session.writer` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_022_r2_session_r2`
+- L29 G01 `research_bce_executable_memory_bce_022_r2_session_r2_accounting_ok`
+- L26 G01 `research_bce_executable_memory_bce_022_r2_session_r2_accounting_valid`
+- L34 G01 `research_bce_executable_memory_bce_022_r2_session_r2_decode`
+- L41 G01 `research_bce_executable_memory_bce_022_r2_session_r2_decode_bad`
+- L35 G01 `research_bce_executable_memory_bce_022_r2_session_r2_decode_pairs`
+- L32 G01 `research_bce_executable_memory_bce_022_r2_session_r2_nativereject`
+- L11 G01 `research_bce_executable_memory_bce_022_r2_session_r2_pack`
+- L1 G01 `research_bce_executable_memory_bce_022_r2_session_r2_rationale_1`
+- L53 G01 `research_bce_executable_memory_bce_022_r2_session_r2_run_session`
+- L60 G01 `research_bce_executable_memory_bce_022_r2_session_r2_run_session_diagnostic`
+- L54 G01 `research_bce_executable_memory_bce_022_r2_session_r2_run_session_hold`
+- L76 G01 `research_bce_executable_memory_bce_022_r2_session_r2_run_session_reader`
+- L85 G01 `research_bce_executable_memory_bce_022_r2_session_r2_run_session_writer`
+- L17 G01 `research_bce_executable_memory_bce_022_r2_session_r2_settle`
+
+## research/bce-executable-memory/BCE-022/QUALIFY_WINDOWS.cmd
+
+
+## research/bce-executable-memory/BCE-022/plasticity22.py
+
+- L13–18:0 `validate_snapshot` (FunctionDef)
+- L20–22:0 `manifest_capacity` (FunctionDef)
+- L24–28:0 `macro_check` (FunctionDef)
+- L30–138:0 `Store` (ClassDef)
+- L31–37:4 `Store.__init__` (FunctionDef)
+- L39–40:4 `Store.macro_state` (FunctionDef)
+- L42–51:4 `Store.consolidate_preview` (FunctionDef)
+- L53–62:4 `Store.consolidate` (FunctionDef)
+- L64–72:4 `Store.reuse` (FunctionDef)
+- L74–79:4 `Store.cascade_preview` (FunctionDef)
+- L81–82:4 `Store.revoke` (FunctionDef)
+- L84–91:4 `Store.cascade` (FunctionDef)
+- L93–95:4 `Store.restore` (FunctionDef)
+- L97–102:4 `Store.export_bundle` (FunctionDef)
+- L104–107:4 `Store.export_data` (FunctionDef)
+- L109–126:4 `Store._build_bundle` (FunctionDef)
+- L128–133:4 `Store.bundle_preview` (FunctionDef)
+- L135–138:4 `Store.bundle_import` (FunctionDef)
+- L141–178:0 `server` (FunctionDef)
+- L143–177:4 `server.Handler` (ClassDef)
+- L144–154:8 `server.Handler.do_GET` (FunctionDef)
+- L155–162:8 `server.Handler.send` (FunctionDef)
+- L163–177:8 `server.Handler.do_POST` (FunctionDef)
+- L180–187:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_022_plasticity22`
+- L24 G01 `research_bce_executable_memory_bce_022_plasticity22_macro_check`
+- L180 G01 `research_bce_executable_memory_bce_022_plasticity22_main`
+- L20 G01 `research_bce_executable_memory_bce_022_plasticity22_manifest_capacity`
+- L1 G01 `research_bce_executable_memory_bce_022_plasticity22_rationale_1`
+- L141 G01 `research_bce_executable_memory_bce_022_plasticity22_server`
+- L144 G01 `research_bce_executable_memory_bce_022_plasticity22_server_do_get`
+- L163 G01 `research_bce_executable_memory_bce_022_plasticity22_server_do_post`
+- L155 G01 `research_bce_executable_memory_bce_022_plasticity22_server_send`
+- L30 G01 `research_bce_executable_memory_bce_022_plasticity22_store`
+- L109 G01 `research_bce_executable_memory_bce_022_plasticity22_store_build_bundle`
+- L135 G01 `research_bce_executable_memory_bce_022_plasticity22_store_bundle_import`
+- L128 G01 `research_bce_executable_memory_bce_022_plasticity22_store_bundle_preview`
+- L84 G01 `research_bce_executable_memory_bce_022_plasticity22_store_cascade`
+- L74 G01 `research_bce_executable_memory_bce_022_plasticity22_store_cascade_preview`
+- L53 G01 `research_bce_executable_memory_bce_022_plasticity22_store_consolidate`
+- L42 G01 `research_bce_executable_memory_bce_022_plasticity22_store_consolidate_preview`
+- L97 G01 `research_bce_executable_memory_bce_022_plasticity22_store_export_bundle`
+- L104 G01 `research_bce_executable_memory_bce_022_plasticity22_store_export_data`
+- L31 G01 `research_bce_executable_memory_bce_022_plasticity22_store_init`
+- L39 G01 `research_bce_executable_memory_bce_022_plasticity22_store_macro_state`
+- L93 G01 `research_bce_executable_memory_bce_022_plasticity22_store_restore`
+- L64 G01 `research_bce_executable_memory_bce_022_plasticity22_store_reuse`
+- L81 G01 `research_bce_executable_memory_bce_022_plasticity22_store_revoke`
+- L13 G01 `research_bce_executable_memory_bce_022_plasticity22_validate_snapshot`
+
+## research/bce-executable-memory/BCE-023/smoke.py
+
+- L6–7:0 `need` (FunctionDef)
+- L10–14:0 `running` (FunctionDef)
+- L16–23:0 `call` (FunctionDef)
+- L25–25:0 `obj` (FunctionDef)
+- L26–26:0 `token` (FunctionDef)
+- L28–50:0 `smoke` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_023_smoke`
+- L16 G01 `research_bce_executable_memory_bce_023_smoke_call`
+- L6 G01 `research_bce_executable_memory_bce_023_smoke_need`
+- L25 G01 `research_bce_executable_memory_bce_023_smoke_obj`
+- L1 G01 `research_bce_executable_memory_bce_023_smoke_rationale_1`
+- L10 G01 `research_bce_executable_memory_bce_023_smoke_running`
+- L28 G01 `research_bce_executable_memory_bce_023_smoke_smoke`
+- L26 G01 `research_bce_executable_memory_bce_023_smoke_token`
+
+## research/bce-executable-memory/BCE-023/test_theme.js
+
+- L2–2:102 `append` (method_definition)
+- L2–2:168 `querySelector` (method_definition)
+- L2–2:199 `createElement` (method_definition)
+- L2–2:223 `createElement.setAttribute` (method_definition)
+- L2–2:252 `createElement.addEventListener` (method_definition)
+- L3–3:40 `getItem` (method_definition)
+- L3–3:65 `setItem` (method_definition)
+- L1 G01 `research_bce_executable_memory_bce_023_test_theme`
+- L1 G01 `research_bce_executable_memory_bce_023_test_theme_assert`
+- L3 G01 `research_bce_executable_memory_bce_023_test_theme_ctx`
+- L2 G01 `research_bce_executable_memory_bce_023_test_theme_doc`
+- L2 G01 `research_bce_executable_memory_bce_023_test_theme_events`
+- L1 G01 `research_bce_executable_memory_bce_023_test_theme_fs`
+- L2 G01 `research_bce_executable_memory_bce_023_test_theme_header`
+- L2 G01 `research_bce_executable_memory_bce_023_test_theme_src`
+- L1 G01 `research_bce_executable_memory_bce_023_test_theme_vm`
+
+## research/bce-executable-memory/BCE-FCR005/generate.py
+
+- L6–51:0 `generate` (FunctionDef)
+- L8–9:4 `generate.perm` (FunctionDef)
+- L10–12:4 `generate.cycle` (FunctionDef)
+- L13–17:4 `generate.compose` (FunctionDef)
+- L18–22:4 `generate.piece` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr005_generate`
+- L6 G01 `research_bce_executable_memory_bce_fcr005_generate_generate`
+- L13 G01 `research_bce_executable_memory_bce_fcr005_generate_generate_compose`
+- L10 G01 `research_bce_executable_memory_bce_fcr005_generate_generate_cycle`
+- L8 G01 `research_bce_executable_memory_bce_fcr005_generate_generate_perm`
+- L18 G01 `research_bce_executable_memory_bce_fcr005_generate_generate_piece`
+- L1 G01 `research_bce_executable_memory_bce_fcr005_generate_rationale_1`
+
+## research/bce-executable-memory/BCE-FCR006/lift6.py
+
+- L5–14:0 `extract` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr006_lift6`
+- L5 G01 `research_bce_executable_memory_bce_fcr006_lift6_extract`
+
+## research/bce-executable-memory/BCE-FCR006/replay6.py
+
+- L6–24:0 `replay` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr006_replay6`
+- L6 G01 `research_bce_executable_memory_bce_fcr006_replay6_replay`
+
+## research/bce-executable-memory/BCE-FCR007/CRC004B/crc004b.js
+
+- L1–1:0 `simulate` (function_declaration)
+- L1–1:158 `simulate.<callback@1:158>` (arrow_function)
+- L1–1:171 `simulate.<callback@1:171>` (arrow_function)
+- L1–1:343 `simulate.sample` (function_declaration)
+- L1–1:394 `simulate.sample.<callback@1:394>` (arrow_function)
+- L1–1:479 `simulate.<callback@1:479>` (arrow_function)
+- L1–1:801 `simulate.<callback@1:801>` (arrow_function)
+- L1–1:1187 `simulate.<callback@1:1187>` (arrow_function)
+- L1–1:1466 `simulate.<callback@1:1466>` (arrow_function)
+- L3–3:0 `run` (function_declaration)
+- L3–3:120 `run.ok` (function_declaration)
+- L1 G01 `research_bce_executable_memory_bce_fcr007_crc004b_crc004b`
+- L3 G01 `research_bce_executable_memory_bce_fcr007_crc004b_crc004b_run`
+- L3 G01 `research_bce_executable_memory_bce_fcr007_crc004b_crc004b_run_ok`
+- L1 G01 `research_bce_executable_memory_bce_fcr007_crc004b_crc004b_simulate`
+- L1 G01 `research_bce_executable_memory_bce_fcr007_crc004b_crc004b_simulate_sample`
+
+## research/bce-executable-memory/BCE-FCR007/CRC006B/crc006b.js
+
+- L1–1:0 `blocks` (generator_function_declaration)
+- L3–3:0 `split` (generator_function_declaration)
+- L5–5:0 `read` (generator_function_declaration)
+- L7–7:0 `plan` (function_declaration)
+- L9–9:0 `write` (function_declaration)
+- L11–11:0 `choose` (function_declaration)
+- L13–13:0 `run` (function_declaration)
+- L13–13:36 `run.ok` (function_declaration)
+- L13–13:148 `run.<callback@13:148>` (arrow_function)
+- L13–13:188 `run.<callback@13:188>` (arrow_function)
+- L13–13:236 `run.<callback@13:236>` (arrow_function)
+- L13–13:306 `run.<callback@13:306>` (arrow_function)
+- L13–13:377 `run.f` (arrow_function)
+- L13–13:569 `run.ff` (arrow_function)
+- L13–13:780 `run.<callback@13:780>` (arrow_function)
+- L13–13:1010 `run.<callback@13:1010>` (arrow_function)
+- L13–13:1029 `run.<callback@13:1029>` (arrow_function)
+- L1 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b`
+- L1 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_blocks`
+- L11 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_choose`
+- L7 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_plan`
+- L5 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_read`
+- L13 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_run`
+- L13 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_run_ok`
+- L3 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_split`
+- L9 G01 `research_bce_executable_memory_bce_fcr007_crc006b_crc006b_write`
+
+## research/bce-executable-memory/BCE-FCR008/cost_probe.py
+
+- L4–5:0 `io` (FunctionDef)
+- L6–10:0 `child` (FunctionDef)
+- L11–21:0 `make_tasks` (FunctionDef)
+- L22–37:0 `faults` (FunctionDef)
+- L38–44:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr008_cost_probe`
+- L6 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_child`
+- L22 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_faults`
+- L4 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_io`
+- L38 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_main`
+- L11 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_make_tasks`
+- L1 G01 `research_bce_executable_memory_bce_fcr008_cost_probe_rationale_1`
+
+## research/bce-executable-memory/BCE-FCR012/demo.py
+
+- L4–19:0 `events` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr012_demo`
+- L4 G01 `research_bce_executable_memory_bce_fcr012_demo_events`
+- L1 G01 `research_bce_executable_memory_bce_fcr012_demo_rationale_1`
+
+## research/bce-executable-memory/BCE-FCR014/Start-BCE.cmd
+
+
+## research/bce-executable-memory/BCE-FCR014/import_corpus.py
+
+- L5–5:0 `source_id` (FunctionDef)
+- L6–7:0 `fact` (FunctionDef)
+- L8–12:0 `packet` (FunctionDef)
+- L13–29:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr014_import_corpus`
+- L6 G01 `research_bce_executable_memory_bce_fcr014_import_corpus_fact`
+- L13 G01 `research_bce_executable_memory_bce_fcr014_import_corpus_main`
+- L8 G01 `research_bce_executable_memory_bce_fcr014_import_corpus_packet`
+- L1 G01 `research_bce_executable_memory_bce_fcr014_import_corpus_rationale_1`
+- L5 G01 `research_bce_executable_memory_bce_fcr014_import_corpus_source_id`
+
+## research/bce-executable-memory/BCE-FCR015/carrier_spark.py
+
+- L17–19:0 `require` (FunctionDef)
+- L21–23:0 `token` (FunctionDef)
+- L25–33:0 `value` (FunctionDef)
+- L35–39:0 `read_packet` (FunctionDef)
+- L41–204:0 `solve` (FunctionDef)
+- L62–66:4 `solve.tick` (FunctionDef)
+- L67–70:4 `solve.result` (FunctionDef)
+- L102–102:12 `solve.producers` (FunctionDef)
+- L109–110:12 `solve.producers` (FunctionDef)
+- L138–141:8 `solve.schedule` (FunctionDef)
+- L142–152:8 `solve.offer` (FunctionDef)
+- L206–207:0 `Conflict` (ClassDef)
+- L209–219:0 `memory_requests` (FunctionDef)
+- L221–241:0 `solve_memory` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark`
+- L206 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_conflict`
+- L209 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_memory_requests`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_rationale_1`
+- L210 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_rationale_210`
+- L42 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_rationale_42`
+- L35 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_read_packet`
+- L17 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_require`
+- L41 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve`
+- L221 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_memory`
+- L142 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_offer`
+- L102 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_producers`
+- L67 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_result`
+- L138 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_schedule`
+- L62 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_solve_tick`
+- L21 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_token`
+- L25 G01 `research_bce_executable_memory_bce_fcr015_carrier_spark_value`
+
+## research/bce-executable-memory/BCE-FCR015/legion.py
+
+- L7–8:0 `require` (FunctionDef)
+- L9–9:0 `sha` (FunctionDef)
+- L10–19:0 `build` (FunctionDef)
+- L20–23:0 `verify` (FunctionDef)
+- L25–50:0 `metrics` (FunctionDef)
+- L35–36:4 `metrics.Memory` (ClassDef)
+- L37–38:4 `metrics.IO` (ClassDef)
+- L39–40:4 `metrics.System` (ClassDef)
+- L51–55:0 `write` (FunctionDef)
+- L56–148:0 `run` (FunctionDef)
+- L65–66:8 `run.flush` (FunctionDef)
+- L78–86:8 `run.phase` (FunctionDef)
+- L91–102:12 `run.inspect` (FunctionDef)
+- L103–112:12 `run.restore` (FunctionDef)
+- L121–123:16 `run.ingest` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_legion`
+- L10 G01 `research_bce_executable_memory_bce_fcr015_legion_build`
+- L25 G01 `research_bce_executable_memory_bce_fcr015_legion_metrics`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_legion_rationale_1`
+- L7 G01 `research_bce_executable_memory_bce_fcr015_legion_require`
+- L56 G01 `research_bce_executable_memory_bce_fcr015_legion_run`
+- L65 G01 `research_bce_executable_memory_bce_fcr015_legion_run_flush`
+- L121 G01 `research_bce_executable_memory_bce_fcr015_legion_run_ingest`
+- L91 G01 `research_bce_executable_memory_bce_fcr015_legion_run_inspect`
+- L78 G01 `research_bce_executable_memory_bce_fcr015_legion_run_phase`
+- L103 G01 `research_bce_executable_memory_bce_fcr015_legion_run_restore`
+- L9 G01 `research_bce_executable_memory_bce_fcr015_legion_sha`
+- L20 G01 `research_bce_executable_memory_bce_fcr015_legion_verify`
+- L51 G01 `research_bce_executable_memory_bce_fcr015_legion_write`
+
+## research/bce-executable-memory/BCE-FCR015/model_inventory.py
+
+- L9–17:0 `normalize` (FunctionDef)
+- L19–21:0 `header_only` (FunctionDef)
+- L23–38:0 `external` (FunctionDef)
+- L40–48:0 `from_brain` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_model_inventory`
+- L23 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_external`
+- L40 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_from_brain`
+- L19 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_header_only`
+- L9 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_normalize`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_rationale_1`
+- L20 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_rationale_20`
+- L24 G01 `research_bce_executable_memory_bce_fcr015_model_inventory_rationale_24`
+
+## research/bce-executable-memory/BCE-FCR015/operation_report.py
+
+- L18–30:0 `redact` (FunctionDef)
+- L33–39:0 `runtime_digest` (FunctionDef)
+- L41–44:0 `check_profile` (FunctionDef)
+- L46–48:0 `update` (FunctionDef)
+- L50–57:0 `code` (FunctionDef)
+- L59–63:0 `finish` (FunctionDef)
+- L65–141:0 `tracked` (FunctionDef)
+- L68–140:4 `tracked.wrapped` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_operation_report`
+- L41 G01 `research_bce_executable_memory_bce_fcr015_operation_report_check_profile`
+- L50 G01 `research_bce_executable_memory_bce_fcr015_operation_report_code`
+- L59 G01 `research_bce_executable_memory_bce_fcr015_operation_report_finish`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_operation_report_rationale_1`
+- L18 G01 `research_bce_executable_memory_bce_fcr015_operation_report_redact`
+- L33 G01 `research_bce_executable_memory_bce_fcr015_operation_report_runtime_digest`
+- L65 G01 `research_bce_executable_memory_bce_fcr015_operation_report_tracked`
+- L68 G01 `research_bce_executable_memory_bce_fcr015_operation_report_tracked_wrapped`
+- L46 G01 `research_bce_executable_memory_bce_fcr015_operation_report_update`
+
+## research/bce-executable-memory/BCE-FCR015/resource_plan.py
+
+- L8–10:0 `kv_bytes` (FunctionDef)
+- L13–44:0 `ResourcePlan` (ClassDef)
+- L40–40:4 `ResourcePlan.ram_margin_bytes` (FunctionDef)
+- L42–42:4 `ResourcePlan.disk_margin_bytes` (FunctionDef)
+- L44–44:4 `ResourcePlan.eligible` (FunctionDef)
+- L46–67:0 `estimate` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_resource_plan`
+- L46 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_estimate`
+- L8 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_kv_bytes`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_rationale_1`
+- L13 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_resourceplan`
+- L42 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_resourceplan_disk_margin_bytes`
+- L44 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_resourceplan_eligible`
+- L40 G01 `research_bce_executable_memory_bce_fcr015_resource_plan_resourceplan_ram_margin_bytes`
+
+## research/bce-executable-memory/BCE-FCR015/studio_product.py
+
+- L18–19:0 `require` (FunctionDef)
+- L20–20:0 `valid_sha` (FunctionDef)
+- L21–21:0 `check_sha` (FunctionDef)
+- L22–24:0 `digest` (FunctionDef)
+- L25–26:0 `safe_dir` (FunctionDef)
+- L27–28:0 `file_ok` (FunctionDef)
+- L29–32:0 `bounded_json` (FunctionDef)
+- L33–37:0 `config_check` (FunctionDef)
+- L38–45:0 `available_ram` (FunctionDef)
+- L46–49:0 `admit` (FunctionDef)
+- L50–53:0 `metrics` (FunctionDef)
+- L54–56:0 `measured` (FunctionDef)
+- L57–63:0 `atomic_config` (FunctionDef)
+- L64–74:0 `registry_check` (FunctionDef)
+- L75–83:0 `registry_snapshot` (FunctionDef)
+- L79–80:4 `registry_snapshot.bounded` (FunctionDef)
+- L85–171:0 `Profile` (ClassDef)
+- L86–88:4 `Profile.__init__` (FunctionDef)
+- L89–91:4 `Profile.config` (FunctionDef)
+- L92–96:4 `Profile.create` (FunctionDef)
+- L97–104:4 `Profile.configure` (FunctionDef)
+- L105–120:4 `Profile.export` (FunctionDef)
+- L121–163:4 `Profile.restore` (FunctionDef)
+- L165–171:4 `Profile.registry` (FunctionDef)
+- L173–187:0 `_inspection` (FunctionDef)
+- L189–208:0 `inspect` (FunctionDef)
+- L210–218:0 `confirm_rights` (FunctionDef)
+- L220–225:0 `revoke_rights` (FunctionDef)
+- L226–244:0 `_target` (FunctionDef)
+- L245–253:0 `_write` (FunctionDef)
+- L247–250:4 `_write.tick` (FunctionDef)
+- L254–282:0 `_convert_checked` (FunctionDef)
+- L265–273:4 `_convert_checked.guard` (FunctionDef)
+- L274–278:4 `_convert_checked.final` (FunctionDef)
+- L284–289:0 `convert` (FunctionDef)
+- L291–294:0 `archive` (FunctionDef)
+- L295–314:0 `_validate_reader` (FunctionDef)
+- L316–322:0 `validate` (FunctionDef)
+- L324–326:0 `load` (FunctionDef)
+- L327–339:0 `library` (FunctionDef)
+- L341–354:0 `remember_brain` (FunctionDef)
+- L356–362:0 `forget_brain` (FunctionDef)
+- L365–379:0 `recover` (FunctionDef)
+- L381–386:0 `prepare` (FunctionDef)
+- L389–394:0 `activate` (FunctionDef)
+- L396–399:0 `run_policy` (FunctionDef)
+- L403–461:0 `run` (FunctionDef)
+- L424–432:4 `run.plan_for` (FunctionDef)
+- L443–448:12 `run.admission` (FunctionDef)
+- L449–458:12 `run.call` (FunctionDef)
+- L463–478:0 `save_report` (FunctionDef)
+- L479–489:0 `dispatch` (FunctionDef)
+- L492–499:0 `fixture_source` (FunctionDef)
+- L501–529:0 `qualify` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_studio_product`
+- L389 G01 `research_bce_executable_memory_bce_fcr015_studio_product_activate`
+- L46 G01 `research_bce_executable_memory_bce_fcr015_studio_product_admit`
+- L291 G01 `research_bce_executable_memory_bce_fcr015_studio_product_archive`
+- L57 G01 `research_bce_executable_memory_bce_fcr015_studio_product_atomic_config`
+- L38 G01 `research_bce_executable_memory_bce_fcr015_studio_product_available_ram`
+- L29 G01 `research_bce_executable_memory_bce_fcr015_studio_product_bounded_json`
+- L21 G01 `research_bce_executable_memory_bce_fcr015_studio_product_check_sha`
+- L33 G01 `research_bce_executable_memory_bce_fcr015_studio_product_config_check`
+- L210 G01 `research_bce_executable_memory_bce_fcr015_studio_product_confirm_rights`
+- L284 G01 `research_bce_executable_memory_bce_fcr015_studio_product_convert`
+- L254 G01 `research_bce_executable_memory_bce_fcr015_studio_product_convert_checked`
+- L274 G01 `research_bce_executable_memory_bce_fcr015_studio_product_convert_checked_final`
+- L265 G01 `research_bce_executable_memory_bce_fcr015_studio_product_convert_checked_guard`
+- L22 G01 `research_bce_executable_memory_bce_fcr015_studio_product_digest`
+- L479 G01 `research_bce_executable_memory_bce_fcr015_studio_product_dispatch`
+- L27 G01 `research_bce_executable_memory_bce_fcr015_studio_product_file_ok`
+- L492 G01 `research_bce_executable_memory_bce_fcr015_studio_product_fixture_source`
+- L356 G01 `research_bce_executable_memory_bce_fcr015_studio_product_forget_brain`
+- L189 G01 `research_bce_executable_memory_bce_fcr015_studio_product_inspect`
+- L173 G01 `research_bce_executable_memory_bce_fcr015_studio_product_inspection`
+- L327 G01 `research_bce_executable_memory_bce_fcr015_studio_product_library`
+- L324 G01 `research_bce_executable_memory_bce_fcr015_studio_product_load`
+- L54 G01 `research_bce_executable_memory_bce_fcr015_studio_product_measured`
+- L50 G01 `research_bce_executable_memory_bce_fcr015_studio_product_metrics`
+- L381 G01 `research_bce_executable_memory_bce_fcr015_studio_product_prepare`
+- L85 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile`
+- L89 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_config`
+- L97 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_configure`
+- L92 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_create`
+- L105 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_export`
+- L86 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_init`
+- L165 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_registry`
+- L121 G01 `research_bce_executable_memory_bce_fcr015_studio_product_profile_restore`
+- L501 G01 `research_bce_executable_memory_bce_fcr015_studio_product_qualify`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_studio_product_rationale_1`
+- L493 G01 `research_bce_executable_memory_bce_fcr015_studio_product_rationale_493`
+- L502 G01 `research_bce_executable_memory_bce_fcr015_studio_product_rationale_502`
+- L365 G01 `research_bce_executable_memory_bce_fcr015_studio_product_recover`
+- L64 G01 `research_bce_executable_memory_bce_fcr015_studio_product_registry_check`
+- L75 G01 `research_bce_executable_memory_bce_fcr015_studio_product_registry_snapshot`
+- L79 G01 `research_bce_executable_memory_bce_fcr015_studio_product_registry_snapshot_bounded`
+- L341 G01 `research_bce_executable_memory_bce_fcr015_studio_product_remember_brain`
+- L18 G01 `research_bce_executable_memory_bce_fcr015_studio_product_require`
+- L220 G01 `research_bce_executable_memory_bce_fcr015_studio_product_revoke_rights`
+- L403 G01 `research_bce_executable_memory_bce_fcr015_studio_product_run`
+- L443 G01 `research_bce_executable_memory_bce_fcr015_studio_product_run_admission`
+- L449 G01 `research_bce_executable_memory_bce_fcr015_studio_product_run_call`
+- L424 G01 `research_bce_executable_memory_bce_fcr015_studio_product_run_plan_for`
+- L396 G01 `research_bce_executable_memory_bce_fcr015_studio_product_run_policy`
+- L25 G01 `research_bce_executable_memory_bce_fcr015_studio_product_safe_dir`
+- L463 G01 `research_bce_executable_memory_bce_fcr015_studio_product_save_report`
+- L226 G01 `research_bce_executable_memory_bce_fcr015_studio_product_target`
+- L20 G01 `research_bce_executable_memory_bce_fcr015_studio_product_valid_sha`
+- L316 G01 `research_bce_executable_memory_bce_fcr015_studio_product_validate`
+- L295 G01 `research_bce_executable_memory_bce_fcr015_studio_product_validate_reader`
+- L245 G01 `research_bce_executable_memory_bce_fcr015_studio_product_write`
+- L247 G01 `research_bce_executable_memory_bce_fcr015_studio_product_write_tick`
+
+## research/bce-executable-memory/BCE-FCR015/studio_rights.py
+
+- L20–21:0 `require` (FunctionDef)
+- L22–30:0 `directory` (FunctionDef)
+- L31–37:0 `read` (FunctionDef)
+- L38–41:0 `secret` (FunctionDef)
+- L42–46:0 `write_new` (FunctionDef)
+- L47–47:0 `sign` (FunctionDef)
+- L48–48:0 `sealed` (FunctionDef)
+- L49–52:0 `unseal` (FunctionDef)
+- L53–61:0 `binding` (FunctionDef)
+- L62–79:0 `active` (FunctionDef)
+- L80–89:0 `projection` (FunctionDef)
+- L91–96:0 `locked` (FunctionDef)
+- L97–116:0 `confirm` (FunctionDef)
+- L117–121:0 `revoke` (FunctionDef)
+- L122–124:0 `authorize` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_studio_rights`
+- L62 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_active`
+- L122 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_authorize`
+- L53 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_binding`
+- L97 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_confirm`
+- L22 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_directory`
+- L91 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_locked`
+- L80 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_projection`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_rationale_1`
+- L31 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_read`
+- L20 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_require`
+- L117 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_revoke`
+- L48 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_sealed`
+- L38 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_secret`
+- L47 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_sign`
+- L49 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_unseal`
+- L42 G01 `research_bce_executable_memory_bce_fcr015_studio_rights_write_new`
+
+## research/bce-executable-memory/BCE-FCR015/wordpiece_operator.py
+
+- L8–20:0 `segment` (FunctionDef)
+- L21–30:0 `validate` (FunctionDef)
+- L31–47:0 `classify` (FunctionDef)
+- L48–53:0 `execute` (FunctionDef)
+- L54–56:0 `run` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator`
+- L31 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_classify`
+- L48 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_execute`
+- L1 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_rationale_1`
+- L54 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_run`
+- L8 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_segment`
+- L21 G01 `research_bce_executable_memory_bce_fcr015_wordpiece_operator_validate`
+
+## research/bce-executable-memory/BCE-RACA/ADAPTIVE/gguf.html
+
+
+## research/bce-executable-memory/BCE-RACA/CAPTURE/gguf.html
+
+
+## research/bce-executable-memory/BCE-RACA/GGUF/gguf.html
+
+
+## research/bce-executable-memory/BCE-RACA/MB1/mb1_worker.py
+
+- L10–18:0 `ask` (FunctionDef)
+- L21–26:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_mb1_mb1_worker`
+- L10 G01 `research_bce_executable_memory_bce_raca_mb1_mb1_worker_ask`
+- L21 G01 `research_bce_executable_memory_bce_raca_mb1_mb1_worker_main`
+- L1 G01 `research_bce_executable_memory_bce_raca_mb1_mb1_worker_rationale_1`
+
+## research/bce-executable-memory/BCE-RACA/MB1/test_mb1.py
+
+- L15–61:0 `Stage` (ClassDef)
+- L16–23:4 `Stage.setUp` (FunctionDef)
+- L24–24:4 `Stage.tearDown` (FunctionDef)
+- L25–28:4 `Stage.go` (FunctionDef)
+- L29–38:4 `Stage.makezip` (FunctionDef)
+- L39–40:4 `Stage.test_exact_tree_crlf` (FunctionDef)
+- L41–42:4 `Stage.test_archive` (FunctionDef)
+- L43–45:4 `Stage.test_wrong_bytes` (FunctionDef)
+- L46–48:4 `Stage.test_wrong_manifest` (FunctionDef)
+- L49–50:4 `Stage.test_duplicate_archive` (FunctionDef)
+- L51–52:4 `Stage.test_link_member` (FunctionDef)
+- L53–55:4 `Stage.test_reserved_paths` (FunctionDef)
+- L56–58:4 `Stage.test_source_link` (FunctionDef)
+- L59–61:4 `Stage.test_nonempty_dest` (FunctionDef)
+- L78–83:0 `wait` (FunctionDef)
+- L86–146:0 `UI` (ClassDef)
+- L87–93:4 `UI.setUp` (FunctionDef)
+- L94–98:4 `UI.tearDown` (FunctionDef)
+- L99–108:4 `UI.call` (FunctionDef)
+- L109–114:4 `UI.test_idle_without_execution_and_token` (FunctionDef)
+- L115–117:4 `UI.test_cross_origin_denied` (FunctionDef)
+- L118–120:4 `UI.test_unknown_action_denied` (FunctionDef)
+- L121–124:4 `UI.test_preflight_holds` (FunctionDef)
+- L125–128:4 `UI.test_deterministic_child_fixture` (FunctionDef)
+- L129–142:4 `UI.test_approval_and_single_combined_attempt_fixture` (FunctionDef)
+- L143–146:4 `UI.test_declined_approval_fixture` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1`
+- L1 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_rationale_1`
+- L15 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage`
+- L25 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_go`
+- L29 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_makezip`
+- L16 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_setup`
+- L24 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_teardown`
+- L41 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_archive`
+- L49 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_duplicate_archive`
+- L39 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_exact_tree_crlf`
+- L51 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_link_member`
+- L59 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_nonempty_dest`
+- L53 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_reserved_paths`
+- L56 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_source_link`
+- L43 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_wrong_bytes`
+- L46 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_stage_test_wrong_manifest`
+- L86 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui`
+- L99 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_call`
+- L87 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_setup`
+- L94 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_teardown`
+- L129 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_approval_and_single_combined_attempt_fixture`
+- L115 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_cross_origin_denied`
+- L143 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_declined_approval_fixture`
+- L125 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_deterministic_child_fixture`
+- L109 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_idle_without_execution_and_token`
+- L121 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_preflight_holds`
+- L118 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_ui_test_unknown_action_denied`
+- L78 G01 `research_bce_executable_memory_bce_raca_mb1_test_mb1_wait`
+
+## research/bce-executable-memory/BCE-RACA/MB2/mb2_qualify.py
+
+- L26–27:0 `need` (FunctionDef)
+- L30–31:0 `sha` (FunctionDef)
+- L34–35:0 `ordinary` (FunctionDef)
+- L38–45:0 `load` (FunctionDef)
+- L48–49:0 `nums` (FunctionDef)
+- L52–66:0 `one_job` (FunctionDef)
+- L53–65:4 `one_job.QualificationJob` (ClassDef)
+- L54–55:8 `one_job.QualificationJob.__init__` (FunctionDef)
+- L56–62:8 `one_job.QualificationJob.start` (FunctionDef)
+- L63–65:8 `one_job.QualificationJob.state` (FunctionDef)
+- L69–117:0 `collect` (FunctionDef)
+- L120–152:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify`
+- L69 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_collect`
+- L38 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_load`
+- L120 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_main`
+- L26 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_need`
+- L48 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_nums`
+- L52 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_one_job`
+- L54 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_one_job_init`
+- L56 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_one_job_start`
+- L63 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_one_job_state`
+- L34 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_ordinary`
+- L1 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_rationale_1`
+- L30 G01 `research_bce_executable_memory_bce_raca_mb2_mb2_qualify_sha`
+
+## research/bce-executable-memory/BCE-RACA/REPORTS/adaptive.css
+
+
+## research/bce-executable-memory/BCE-RACA/REPORTS/test_reports.py
+
+- L14–77:0 `Reports` (ClassDef)
+- L15–27:4 `Reports.setUp` (FunctionDef)
+- L28–28:4 `Reports.tearDown` (FunctionDef)
+- L29–29:4 `Reports.a` (FunctionDef)
+- L30–34:4 `Reports.test_exact_json_and_path` (FunctionDef)
+- L35–38:4 `Reports.test_log_and_tail` (FunctionDef)
+- L39–43:4 `Reports.test_refuse_arbitrary_scope_action_and_path` (FunctionDef)
+- L44–48:4 `Reports.test_refuse_symlink_and_oversize` (FunctionDef)
+- L49–55:4 `Reports.test_previous_no_relaunch` (FunctionDef)
+- L56–59:4 `Reports.test_explorer_only_directory` (FunctionDef)
+- L60–77:4 `Reports.test_http_origin_and_token` (FunctionDef)
+- L65–69:8 `Reports.test_http_origin_and_token.req` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_reports_test_reports`
+- L14 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports`
+- L29 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_a`
+- L15 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_setup`
+- L28 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_teardown`
+- L30 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_exact_json_and_path`
+- L56 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_explorer_only_directory`
+- L60 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_http_origin_and_token`
+- L65 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_http_origin_and_token_req`
+- L35 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_log_and_tail`
+- L49 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_previous_no_relaunch`
+- L39 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_refuse_arbitrary_scope_action_and_path`
+- L44 G01 `research_bce_executable_memory_bce_raca_reports_test_reports_reports_test_refuse_symlink_and_oversize`
+
+## research/bce-executable-memory/BCE-RACA/dev010r2_generate.js
+
+- L2–33:0 `corpus` (function_declaration)
+- L5–5:48 `corpus.gcd` (arrow_function)
+- L6–6:9 `corpus.f` (arrow_function)
+- L7–7:13 `corpus.parse` (arrow_function)
+- L7–7:71 `corpus.str` (arrow_function)
+- L8–8:10 `corpus.op` (arrow_function)
+- L9–9:9 `corpus.F` (arrow_function)
+- L11–11:13 `corpus.shape` (arrow_function)
+- L14–14:1 `corpus.contract` (function_declaration)
+- L14–14:58 `corpus.contract.<callback@14:58>` (arrow_function)
+- L15–15:1 `corpus.shapeKey` (function_declaration)
+- L15–15:69 `corpus.shapeKey.<callback@15:69>` (arrow_function)
+- L16–16:302 `corpus.<callback@16:302>` (arrow_function)
+- L18–18:121 `corpus.rand` (arrow_function)
+- L19–28:1 `corpus.add` (function_declaration)
+- L21–21:192 `corpus.add.<callback@21:192>` (arrow_function)
+- L23–23:13 `corpus.add.value` (arrow_function)
+- L23–23:56 `corpus.add.value.<callback@23:56>` (arrow_function)
+- L24–24:106 `corpus.add.<callback@24:106>` (arrow_function)
+- L29–29:18 `corpus.<callback@29:18>` (arrow_function)
+- L1 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate`
+- L2 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate_corpus`
+- L19 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate_corpus_add`
+- L14 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate_corpus_contract`
+- L15 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate_corpus_shapekey`
+- L1 G01 `research_bce_executable_memory_bce_raca_dev010r2_generate_schema`
+
+## research/bce-executable-memory/BCE-RACA/executable_catalog.py
+
+- L4–14:0 `capture` (FunctionDef)
+- L16–20:0 `load` (FunctionDef)
+- L22–32:0 `refine` (FunctionDef)
+- L34–39:0 `route` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_executable_catalog`
+- L4 G01 `research_bce_executable_memory_bce_raca_executable_catalog_capture`
+- L16 G01 `research_bce_executable_memory_bce_raca_executable_catalog_load`
+- L1 G01 `research_bce_executable_memory_bce_raca_executable_catalog_rationale_1`
+- L23 G01 `research_bce_executable_memory_bce_raca_executable_catalog_rationale_23`
+- L22 G01 `research_bce_executable_memory_bce_raca_executable_catalog_refine`
+- L34 G01 `research_bce_executable_memory_bce_raca_executable_catalog_route`
+
+## research/bce-executable-memory/BCE-RACA/qualify_dag_r1.py
+
+- L15–16:0 `need` (FunctionDef)
+- L17–18:0 `native_id` (FunctionDef)
+- L19–20:0 `adapted` (FunctionDef)
+- L21–37:0 `read` (FunctionDef)
+- L26–26:4 `read.typed` (FunctionDef)
+- L27–27:4 `read.vectors` (FunctionDef)
+- L38–88:0 `worker_call` (FunctionDef)
+- L48–50:4 `worker_call.pump` (FunctionDef)
+- L89–97:0 `load_state` (FunctionDef)
+- L98–126:0 `controls` (FunctionDef)
+- L127–232:0 `run` (FunctionDef)
+- L139–140:4 `run.campaign_limit` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1`
+- L19 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_adapted`
+- L98 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_controls`
+- L89 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_load_state`
+- L17 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_native_id`
+- L15 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_need`
+- L1 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_rationale_1`
+- L21 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_read`
+- L26 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_read_typed`
+- L27 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_read_vectors`
+- L127 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_run`
+- L139 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_run_campaign_limit`
+- L38 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_worker_call`
+- L48 G01 `research_bce_executable_memory_bce_raca_qualify_dag_r1_worker_call_pump`
+
+## research/bce-executable-memory/BCE-RACA/qualify_executable_ci.py
+
+- L18–20:0 `check` (FunctionDef)
+- L22–24:0 `gitsha` (FunctionDef)
+- L26–27:0 `sha` (FunctionDef)
+- L29–30:0 `emit` (FunctionDef)
+- L32–113:0 `main` (FunctionDef)
+- L41–51:4 `main.run` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci`
+- L18 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_check`
+- L29 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_emit`
+- L22 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_gitsha`
+- L32 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_main`
+- L41 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_main_run`
+- L1 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_rationale_1`
+- L26 G01 `research_bce_executable_memory_bce_raca_qualify_executable_ci_sha`
+
+## research/bce-executable-memory/BCE-SDM-002/windows-build-private-delivery.yml.in
+
+
+## research/bce-executable-memory/BCE-UCA-002C/verify.py
+
+- L6–6:0 `oracle` (FunctionDef)
+- L7–11:0 `read` (FunctionDef)
+- L12–25:0 `proof` (FunctionDef)
+- L14–14:1 `proof.out` (FunctionDef)
+- L15–17:1 `proof.advance` (FunctionDef)
+- L26–37:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_uca_002c_verify`
+- L26 G01 `research_bce_executable_memory_bce_uca_002c_verify_main`
+- L6 G01 `research_bce_executable_memory_bce_uca_002c_verify_oracle`
+- L12 G01 `research_bce_executable_memory_bce_uca_002c_verify_proof`
+- L15 G01 `research_bce_executable_memory_bce_uca_002c_verify_proof_advance`
+- L14 G01 `research_bce_executable_memory_bce_uca_002c_verify_proof_out`
+- L1 G01 `research_bce_executable_memory_bce_uca_002c_verify_rationale_1`
+- L7 G01 `research_bce_executable_memory_bce_uca_002c_verify_read`
+
+## research/bce-executable-memory/BCE-UCA-003A-R1/converter.py
+
+- L12–12:0 `canonical` (FunctionDef)
+- L13–13:0 `sha` (FunctionDef)
+- L14–26:0 `calc` (FunctionDef)
+- L29–36:0 `prompt` (FunctionDef)
+- L38–57:0 `fixtures` (FunctionDef)
+- L59–67:0 `parse` (FunctionDef)
+- L69–69:0 `visible` (FunctionDef)
+- L70–73:0 `valid_observations` (FunctionDef)
+- L75–77:0 `passes` (FunctionDef)
+- L79–92:0 `select` (FunctionDef)
+- L94–103:0 `qualify` (FunctionDef)
+- L105–116:0 `evaluate` (FunctionDef)
+- L118–143:0 `run` (FunctionDef)
+- L122–122:4 `run.save` (FunctionDef)
+- L124–124:4 `run.collect` (FunctionDef)
+- L145–182:0 `local_teacher` (FunctionDef)
+- L157–175:4 `local_teacher.observe` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter`
+- L14 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_calc`
+- L12 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_canonical`
+- L105 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_evaluate`
+- L38 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_fixtures`
+- L145 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_local_teacher`
+- L157 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_local_teacher_observe`
+- L59 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_parse`
+- L75 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_passes`
+- L29 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_prompt`
+- L94 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_qualify`
+- L1 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_rationale_1`
+- L118 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_run`
+- L124 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_run_collect`
+- L122 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_run_save`
+- L79 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_select`
+- L13 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_sha`
+- L70 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_valid_observations`
+- L69 G01 `research_bce_executable_memory_bce_uca_003a_r1_converter_visible`
+
+## research/bce-executable-memory/BCL-MB1/registry.py
+
+- L19–25:0 `require_new_cell` (FunctionDef)
+- L27–163:0 `Store` (ClassDef)
+- L29–33:4 `Store.__init__` (FunctionDef)
+- L35–48:4 `Store.revision` (FunctionDef)
+- L50–53:4 `Store.open` (FunctionDef)
+- L55–79:4 `Store.publish` (FunctionDef)
+- L81–89:4 `Store.registry` (FunctionDef)
+- L91–115:4 `Store.preview_proposal` (FunctionDef)
+- L117–137:4 `Store.commit_proposal` (FunctionDef)
+- L139–158:4 `Store.consolidate` (FunctionDef)
+- L160–163:4 `Store.restore` (FunctionDef)
+- L165–170:0 `initialize_lab` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bcl_mb1_registry`
+- L165 G01 `research_bce_executable_memory_bcl_mb1_registry_initialize_lab`
+- L1 G01 `research_bce_executable_memory_bcl_mb1_registry_rationale_1`
+- L28 G01 `research_bce_executable_memory_bcl_mb1_registry_rationale_28`
+- L19 G01 `research_bce_executable_memory_bcl_mb1_registry_require_new_cell`
+- L27 G01 `research_bce_executable_memory_bcl_mb1_registry_store`
+- L117 G01 `research_bce_executable_memory_bcl_mb1_registry_store_commit_proposal`
+- L139 G01 `research_bce_executable_memory_bcl_mb1_registry_store_consolidate`
+- L29 G01 `research_bce_executable_memory_bcl_mb1_registry_store_init`
+- L50 G01 `research_bce_executable_memory_bcl_mb1_registry_store_open`
+- L91 G01 `research_bce_executable_memory_bcl_mb1_registry_store_preview_proposal`
+- L55 G01 `research_bce_executable_memory_bcl_mb1_registry_store_publish`
+- L81 G01 `research_bce_executable_memory_bcl_mb1_registry_store_registry`
+- L160 G01 `research_bce_executable_memory_bcl_mb1_registry_store_restore`
+- L35 G01 `research_bce_executable_memory_bcl_mb1_registry_store_revision`
+
+## research/bce-executable-memory/BCL-MB3/qualify.py
+
+- L23–75:0 `main` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bcl_mb3_qualify`
+- L23 G01 `research_bce_executable_memory_bcl_mb3_qualify_main`
+- L1 G01 `research_bce_executable_memory_bcl_mb3_qualify_rationale_1`
+
+## research/bce-executable-memory/BCL-MB4/development.py
+
+- L6–63:0 `fixture` (FunctionDef)
+- L15–32:4 `fixture.case` (FunctionDef)
+- L66–81:0 `write_fixture` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bcl_mb4_development`
+- L6 G01 `research_bce_executable_memory_bcl_mb4_development_fixture`
+- L15 G01 `research_bce_executable_memory_bcl_mb4_development_fixture_case`
+- L1 G01 `research_bce_executable_memory_bcl_mb4_development_rationale_1`
+- L66 G01 `research_bce_executable_memory_bcl_mb4_development_write_fixture`
+
+## research/bce-executable-memory/BCL-MB4/protocol.py
+
+- L29–31:0 `require` (FunctionDef)
+- L34–35:0 `canonical` (FunctionDef)
+- L38–39:0 `sha` (FunctionDef)
+- L42–44:0 `file_sha` (FunctionDef)
+- L47–48:0 `ordinary` (FunctionDef)
+- L51–56:0 `raw_file` (FunctionDef)
+- L59–60:0 `exact_fields` (FunctionDef)
+- L63–65:0 `text` (FunctionDef)
+- L68–69:0 `valid_sha` (FunctionDef)
+- L72–99:0 `strict` (FunctionDef)
+- L75–80:4 `strict.object_pairs` (FunctionDef)
+- L82–83:4 `strict.nonfinite` (FunctionDef)
+- L102–103:0 `json_file` (FunctionDef)
+- L106–108:0 `write_json` (FunctionDef)
+- L111–123:0 `read_lines` (FunctionDef)
+- L126–128:0 `eligibility` (FunctionDef)
+- L131–133:0 `atom` (FunctionDef)
+- L136–170:0 `ops` (FunctionDef)
+- L173–204:0 `statement` (FunctionDef)
+- L207–218:0 `learning` (FunctionDef)
+- L221–240:0 `gold` (FunctionDef)
+- L243–247:0 `matches` (FunctionDef)
+- L250–259:0 `validate_case_set` (FunctionDef)
+- L262–282:0 `input_seal` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bcl_mb4_protocol`
+- L131 G01 `research_bce_executable_memory_bcl_mb4_protocol_atom`
+- L34 G01 `research_bce_executable_memory_bcl_mb4_protocol_canonical`
+- L126 G01 `research_bce_executable_memory_bcl_mb4_protocol_eligibility`
+- L59 G01 `research_bce_executable_memory_bcl_mb4_protocol_exact_fields`
+- L42 G01 `research_bce_executable_memory_bcl_mb4_protocol_file_sha`
+- L221 G01 `research_bce_executable_memory_bcl_mb4_protocol_gold`
+- L262 G01 `research_bce_executable_memory_bcl_mb4_protocol_input_seal`
+- L102 G01 `research_bce_executable_memory_bcl_mb4_protocol_json_file`
+- L207 G01 `research_bce_executable_memory_bcl_mb4_protocol_learning`
+- L243 G01 `research_bce_executable_memory_bcl_mb4_protocol_matches`
+- L136 G01 `research_bce_executable_memory_bcl_mb4_protocol_ops`
+- L47 G01 `research_bce_executable_memory_bcl_mb4_protocol_ordinary`
+- L1 G01 `research_bce_executable_memory_bcl_mb4_protocol_rationale_1`
+- L51 G01 `research_bce_executable_memory_bcl_mb4_protocol_raw_file`
+- L111 G01 `research_bce_executable_memory_bcl_mb4_protocol_read_lines`
+- L29 G01 `research_bce_executable_memory_bcl_mb4_protocol_require`
+- L38 G01 `research_bce_executable_memory_bcl_mb4_protocol_sha`
+- L173 G01 `research_bce_executable_memory_bcl_mb4_protocol_statement`
+- L72 G01 `research_bce_executable_memory_bcl_mb4_protocol_strict`
+- L82 G01 `research_bce_executable_memory_bcl_mb4_protocol_strict_nonfinite`
+- L75 G01 `research_bce_executable_memory_bcl_mb4_protocol_strict_object_pairs`
+- L63 G01 `research_bce_executable_memory_bcl_mb4_protocol_text`
+- L68 G01 `research_bce_executable_memory_bcl_mb4_protocol_valid_sha`
+- L250 G01 `research_bce_executable_memory_bcl_mb4_protocol_validate_case_set`
+- L106 G01 `research_bce_executable_memory_bcl_mb4_protocol_write_json`
+
+## research/bce-executable-memory/BCL-MB5/common.py
+
+- L28–29:0 `millis` (FunctionDef)
+- L32–35:0 `identity` (FunctionDef)
+- L38–50:0 `typed` (FunctionDef)
+- L53–64:0 `fixture_body` (FunctionDef)
+- L67–77:0 `fresh_readback` (FunctionDef)
+- L80–99:0 `Controls` (ClassDef)
+- L81–82:4 `Controls.__init__` (FunctionDef)
+- L84–86:4 `Controls.check` (FunctionDef)
+- L88–96:4 `Controls.deny` (FunctionDef)
+- L98–99:4 `Controls.report` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_bcl_mb5_common`
+- L80 G01 `research_bce_executable_memory_bcl_mb5_common_controls`
+- L84 G01 `research_bce_executable_memory_bcl_mb5_common_controls_check`
+- L88 G01 `research_bce_executable_memory_bcl_mb5_common_controls_deny`
+- L81 G01 `research_bce_executable_memory_bcl_mb5_common_controls_init`
+- L98 G01 `research_bce_executable_memory_bcl_mb5_common_controls_report`
+- L53 G01 `research_bce_executable_memory_bcl_mb5_common_fixture_body`
+- L67 G01 `research_bce_executable_memory_bcl_mb5_common_fresh_readback`
+- L32 G01 `research_bce_executable_memory_bcl_mb5_common_identity`
+- L28 G01 `research_bce_executable_memory_bcl_mb5_common_millis`
+- L1 G01 `research_bce_executable_memory_bcl_mb5_common_rationale_1`
+- L54 G01 `research_bce_executable_memory_bcl_mb5_common_rationale_54`
+- L38 G01 `research_bce_executable_memory_bcl_mb5_common_typed`
+
+## research/bce-executable-memory/experiments/bce5_experiment.py
+
+- L13–24:0 `Address` (ClassDef)
+- L16–18:4 `Address.__post_init__` (FunctionDef)
+- L19–21:4 `Address.child` (FunctionDef)
+- L22–24:4 `Address.parent` (FunctionDef)
+- L27–37:0 `Gate` (ClassDef)
+- L31–33:4 `Gate.__post_init__` (FunctionDef)
+- L34–37:4 `Gate.evaluate` (FunctionDef)
+- L39–58:0 `Spark` (ClassDef)
+- L40–45:4 `Spark.__init__` (FunctionDef)
+- L46–58:4 `Spark.run` (FunctionDef)
+- L60–70:0 `induce` (FunctionDef)
+- L72–84:0 `circuit` (FunctionDef)
+- L86–92:0 `run_add` (FunctionDef)
+- L94–108:0 `bundle` (FunctionDef)
+- L110–111:0 `rank` (FunctionDef)
+- L113–124:0 `hdc_trial` (FunctionDef)
+- L126–148:0 `shard_trial` (FunctionDef)
+- L150–201:0 `main` (FunctionDef)
+- L177–181:8 `main.time_fn` (FunctionDef)
+- L1 G01 `research_bce_executable_memory_experiments_bce5_experiment`
+- L13 G01 `research_bce_executable_memory_experiments_bce5_experiment_address`
+- L19 G01 `research_bce_executable_memory_experiments_bce5_experiment_address_child`
+- L22 G01 `research_bce_executable_memory_experiments_bce5_experiment_address_parent`
+- L16 G01 `research_bce_executable_memory_experiments_bce5_experiment_address_post_init`
+- L94 G01 `research_bce_executable_memory_experiments_bce5_experiment_bundle`
+- L72 G01 `research_bce_executable_memory_experiments_bce5_experiment_circuit`
+- L27 G01 `research_bce_executable_memory_experiments_bce5_experiment_gate`
+- L34 G01 `research_bce_executable_memory_experiments_bce5_experiment_gate_evaluate`
+- L31 G01 `research_bce_executable_memory_experiments_bce5_experiment_gate_post_init`
+- L113 G01 `research_bce_executable_memory_experiments_bce5_experiment_hdc_trial`
+- L60 G01 `research_bce_executable_memory_experiments_bce5_experiment_induce`
+- L150 G01 `research_bce_executable_memory_experiments_bce5_experiment_main`
+- L177 G01 `research_bce_executable_memory_experiments_bce5_experiment_main_time_fn`
+- L110 G01 `research_bce_executable_memory_experiments_bce5_experiment_rank`
+- L1 G01 `research_bce_executable_memory_experiments_bce5_experiment_rationale_1`
+- L61 G01 `research_bce_executable_memory_experiments_bce5_experiment_rationale_61`
+- L95 G01 `research_bce_executable_memory_experiments_bce5_experiment_rationale_95`
+- L86 G01 `research_bce_executable_memory_experiments_bce5_experiment_run_add`
+- L126 G01 `research_bce_executable_memory_experiments_bce5_experiment_shard_trial`
+- L39 G01 `research_bce_executable_memory_experiments_bce5_experiment_spark`
+- L40 G01 `research_bce_executable_memory_experiments_bce5_experiment_spark_init`
+- L46 G01 `research_bce_executable_memory_experiments_bce5_experiment_spark_run`
+
+## research/mb2-neural/c11/c11b_custody.py
+
+- L9–10:0 `sha` (FunctionDef)
+- L11–12:0 `require` (FunctionDef)
+- L1 G01 `research_mb2_neural_c11_c11b_custody`
+- L1 G01 `research_mb2_neural_c11_c11b_custody_rationale_1`
+- L11 G01 `research_mb2_neural_c11_c11b_custody_require`
+- L9 G01 `research_mb2_neural_c11_c11b_custody_sha`
+
+## research/mb2-neural/c13/test_studio.py
+
+- L7–42:0 `StudioTests` (ClassDef)
+- L8–11:4 `StudioTests.setUp` (FunctionDef)
+- L12–12:4 `StudioTests.tearDown` (FunctionDef)
+- L13–14:4 `StudioTests.func` (FunctionDef)
+- L15–18:4 `StudioTests.isolated` (FunctionDef)
+- L19–24:4 `StudioTests.test_route_actual_function` (FunctionDef)
+- L25–30:4 `StudioTests.test_picker_callback_cancel_and_select` (FunctionDef)
+- L31–37:4 `StudioTests.test_cli_valid_and_refusal` (FunctionDef)
+- L38–42:4 `StudioTests.test_existing_route_buttons_preserved` (FunctionDef)
+- L1 G01 `research_mb2_neural_c13_test_studio`
+- L1 G01 `research_mb2_neural_c13_test_studio_rationale_1`
+- L7 G01 `research_mb2_neural_c13_test_studio_studiotests`
+- L13 G01 `research_mb2_neural_c13_test_studio_studiotests_func`
+- L15 G01 `research_mb2_neural_c13_test_studio_studiotests_isolated`
+- L8 G01 `research_mb2_neural_c13_test_studio_studiotests_setup`
+- L12 G01 `research_mb2_neural_c13_test_studio_studiotests_teardown`
+- L31 G01 `research_mb2_neural_c13_test_studio_studiotests_test_cli_valid_and_refusal`
+- L38 G01 `research_mb2_neural_c13_test_studio_studiotests_test_existing_route_buttons_preserved`
+- L25 G01 `research_mb2_neural_c13_test_studio_studiotests_test_picker_callback_cancel_and_select`
+- L19 G01 `research_mb2_neural_c13_test_studio_studiotests_test_route_actual_function`
+
+## research/mb2-neural/c14/test_brain.py
+
+- L9–112:0 `BrainTests` (ClassDef)
+- L10–13:4 `BrainTests.setUp` (FunctionDef)
+- L14–14:4 `BrainTests.tearDown` (FunctionDef)
+- L15–24:4 `BrainTests.test_roundtrip` (FunctionDef)
+- L25–32:4 `BrainTests.test_cancel_resume_determinism` (FunctionDef)
+- L33–36:4 `BrainTests.test_tamper_refusal` (FunctionDef)
+- L37–41:4 `BrainTests.test_no_overwrite` (FunctionDef)
+- L42–44:4 `BrainTests.test_unsupported` (FunctionDef)
+- L45–50:4 `BrainTests.test_safetensors` (FunctionDef)
+- L51–59:4 `BrainTests.test_crash_tail_and_changed_source` (FunctionDef)
+- L60–65:4 `BrainTests.test_corrupt_checkpoint_prefix` (FunctionDef)
+- L66–73:4 `BrainTests.test_exact_nonzero_bytes_and_index` (FunctionDef)
+- L74–78:4 `BrainTests.test_process_crash_resume` (FunctionDef)
+- L79–85:4 `BrainTests.test_tamper_manifest_without_expected` (FunctionDef)
+- L86–92:4 `BrainTests.test_stage_link_and_busy` (FunctionDef)
+- L93–100:4 `BrainTests.test_safetensors_malformed` (FunctionDef)
+- L101–112:4 `BrainTests.test_studio_dispatch_and_picker` (FunctionDef)
+- L104–106:8 `BrainTests.test_studio_dispatch_and_picker.fn` (FunctionDef)
+- L1 G01 `research_mb2_neural_c14_test_brain`
+- L9 G01 `research_mb2_neural_c14_test_brain_braintests`
+- L10 G01 `research_mb2_neural_c14_test_brain_braintests_setup`
+- L14 G01 `research_mb2_neural_c14_test_brain_braintests_teardown`
+- L25 G01 `research_mb2_neural_c14_test_brain_braintests_test_cancel_resume_determinism`
+- L60 G01 `research_mb2_neural_c14_test_brain_braintests_test_corrupt_checkpoint_prefix`
+- L51 G01 `research_mb2_neural_c14_test_brain_braintests_test_crash_tail_and_changed_source`
+- L66 G01 `research_mb2_neural_c14_test_brain_braintests_test_exact_nonzero_bytes_and_index`
+- L37 G01 `research_mb2_neural_c14_test_brain_braintests_test_no_overwrite`
+- L74 G01 `research_mb2_neural_c14_test_brain_braintests_test_process_crash_resume`
+- L15 G01 `research_mb2_neural_c14_test_brain_braintests_test_roundtrip`
+- L45 G01 `research_mb2_neural_c14_test_brain_braintests_test_safetensors`
+- L93 G01 `research_mb2_neural_c14_test_brain_braintests_test_safetensors_malformed`
+- L86 G01 `research_mb2_neural_c14_test_brain_braintests_test_stage_link_and_busy`
+- L101 G01 `research_mb2_neural_c14_test_brain_braintests_test_studio_dispatch_and_picker`
+- L104 G01 `research_mb2_neural_c14_test_brain_braintests_test_studio_dispatch_and_picker_fn`
+- L79 G01 `research_mb2_neural_c14_test_brain_braintests_test_tamper_manifest_without_expected`
+- L33 G01 `research_mb2_neural_c14_test_brain_braintests_test_tamper_refusal`
+- L42 G01 `research_mb2_neural_c14_test_brain_braintests_test_unsupported`
+
+## research/mb2-neural/c16/test_generation.py
+
+- L16–24:0 `ref_generate` (FunctionDef)
+- L26–153:0 `GenerationTests` (ClassDef)
+- L27–27:4 `GenerationTests.setUp` (FunctionDef)
+- L28–28:4 `GenerationTests.tearDown` (FunctionDef)
+- L29–32:4 `GenerationTests.make` (FunctionDef)
+- L33–48:4 `GenerationTests.test_autoregressive` (FunctionDef)
+- L49–55:4 `GenerationTests.test_cancel_and_reset` (FunctionDef)
+- L56–61:4 `GenerationTests.test_context_limit` (FunctionDef)
+- L62–69:4 `GenerationTests.test_refusals` (FunctionDef)
+- L70–87:4 `GenerationTests.test_eos_and_special` (FunctionDef)
+- L72–79:8 `GenerationTests.test_eos_and_special.Stub` (ClassDef)
+- L75–75:12 `GenerationTests.test_eos_and_special.Stub.__enter__` (FunctionDef)
+- L76–76:12 `GenerationTests.test_eos_and_special.Stub.__exit__` (FunctionDef)
+- L77–78:12 `GenerationTests.test_eos_and_special.Stub.step` (FunctionDef)
+- L79–79:12 `GenerationTests.test_eos_and_special.Stub.metrics` (FunctionDef)
+- L88–108:4 `GenerationTests.test_actual_eos_and_tie` (FunctionDef)
+- L109–139:4 `GenerationTests.test_fresh_isolated_process` (FunctionDef)
+- L140–153:4 `GenerationTests.test_studio_dispatch` (FunctionDef)
+- L1 G01 `research_mb2_neural_c16_test_generation`
+- L26 G01 `research_mb2_neural_c16_test_generation_generationtests`
+- L29 G01 `research_mb2_neural_c16_test_generation_generationtests_make`
+- L27 G01 `research_mb2_neural_c16_test_generation_generationtests_setup`
+- L28 G01 `research_mb2_neural_c16_test_generation_generationtests_teardown`
+- L88 G01 `research_mb2_neural_c16_test_generation_generationtests_test_actual_eos_and_tie`
+- L33 G01 `research_mb2_neural_c16_test_generation_generationtests_test_autoregressive`
+- L49 G01 `research_mb2_neural_c16_test_generation_generationtests_test_cancel_and_reset`
+- L56 G01 `research_mb2_neural_c16_test_generation_generationtests_test_context_limit`
+- L70 G01 `research_mb2_neural_c16_test_generation_generationtests_test_eos_and_special`
+- L75 G01 `research_mb2_neural_c16_test_generation_generationtests_test_eos_and_special_enter`
+- L76 G01 `research_mb2_neural_c16_test_generation_generationtests_test_eos_and_special_exit`
+- L79 G01 `research_mb2_neural_c16_test_generation_generationtests_test_eos_and_special_metrics`
+- L77 G01 `research_mb2_neural_c16_test_generation_generationtests_test_eos_and_special_step`
+- L109 G01 `research_mb2_neural_c16_test_generation_generationtests_test_fresh_isolated_process`
+- L62 G01 `research_mb2_neural_c16_test_generation_generationtests_test_refusals`
+- L140 G01 `research_mb2_neural_c16_test_generation_generationtests_test_studio_dispatch`
+- L1 G01 `research_mb2_neural_c16_test_generation_rationale_1`
+- L16 G01 `research_mb2_neural_c16_test_generation_ref_generate`
+
+## research/mb2-neural/c17/qualify.py
+
+- L13–15:0 `proc_io` (FunctionDef)
+- L16–22:0 `proc_memory` (FunctionDef)
+- L17–19:4 `proc_memory.fields` (FunctionDef)
+- L23–33:0 `worker` (FunctionDef)
+- L34–65:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c17_qualify`
+- L34 G01 `research_mb2_neural_c17_qualify_main`
+- L13 G01 `research_mb2_neural_c17_qualify_proc_io`
+- L16 G01 `research_mb2_neural_c17_qualify_proc_memory`
+- L17 G01 `research_mb2_neural_c17_qualify_proc_memory_fields`
+- L1 G01 `research_mb2_neural_c17_qualify_rationale_1`
+- L23 G01 `research_mb2_neural_c17_qualify_worker`
+
+## research/mb2-neural/c18/fixture.py
+
+- L2–16:0 `make_source` (FunctionDef)
+- L5–7:4 `make_source.hinge` (FunctionDef)
+- L17–20:0 `oracle` (FunctionDef)
+- L1 G01 `research_mb2_neural_c18_fixture`
+- L2 G01 `research_mb2_neural_c18_fixture_make_source`
+- L5 G01 `research_mb2_neural_c18_fixture_make_source_hinge`
+- L17 G01 `research_mb2_neural_c18_fixture_oracle`
+- L1 G01 `research_mb2_neural_c18_fixture_rationale_1`
+
+## research/mb2-neural/c18/test_progressive.py
+
+- L11–63:0 `Tests` (ClassDef)
+- L12–21:4 `Tests.test_progressive_and_ood` (FunctionDef)
+- L22–28:4 `Tests.test_source_refusal_and_sham` (FunctionDef)
+- L29–35:4 `Tests.test_forged_causal_and_missing_sham` (FunctionDef)
+- L36–44:4 `Tests.test_tamper` (FunctionDef)
+- L45–63:4 `Tests.test_studio` (FunctionDef)
+- L1 G01 `research_mb2_neural_c18_test_progressive`
+- L1 G01 `research_mb2_neural_c18_test_progressive_rationale_1`
+- L11 G01 `research_mb2_neural_c18_test_progressive_tests`
+- L29 G01 `research_mb2_neural_c18_test_progressive_tests_test_forged_causal_and_missing_sham`
+- L12 G01 `research_mb2_neural_c18_test_progressive_tests_test_progressive_and_ood`
+- L22 G01 `research_mb2_neural_c18_test_progressive_tests_test_source_refusal_and_sham`
+- L45 G01 `research_mb2_neural_c18_test_progressive_tests_test_studio`
+- L36 G01 `research_mb2_neural_c18_test_progressive_tests_test_tamper`
+
+## research/mb2-neural/c21/internal-f32/numerical-execution/numeric_experiment.py
+
+- L10–11:0 `req` (FunctionDef)
+- L12–13:0 `sha` (FunctionDef)
+- L14–15:0 `replace_exact` (FunctionDef)
+- L35–47:0 `patch_runtime` (FunctionDef)
+- L48–65:0 `load_trace` (FunctionDef)
+- L66–66:0 `error` (FunctionDef)
+- L67–83:0 `generic` (FunctionDef)
+- L84–123:0 `worker` (FunctionDef)
+- L96–100:12 `worker.obs` (FunctionDef)
+- L124–146:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment`
+- L66 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_error`
+- L67 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_generic`
+- L48 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_load_trace`
+- L124 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_main`
+- L35 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_patch_runtime`
+- L1 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_rationale_1`
+- L14 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_replace_exact`
+- L10 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_req`
+- L12 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_sha`
+- L84 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_worker`
+- L96 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_numeric_experiment_worker_obs`
+
+## research/mb2-neural/c21/internal-f32/numerical-execution/reference_envelope.py
+
+- L10–29:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_reference_envelope`
+- L10 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_reference_envelope_main`
+- L1 G01 `research_mb2_neural_c21_internal_f32_numerical_execution_reference_envelope_rationale_1`
+
+## research/mb2-neural/c21/internal-f32/root-cause/ux5_real.py
+
+- L7–8:0 `require` (FunctionDef)
+- L9–10:0 `digest` (FunctionDef)
+- L11–14:0 `refuses` (FunctionDef)
+- L15–33:0 `child` (FunctionDef)
+- L34–41:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real`
+- L15 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_child`
+- L9 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_digest`
+- L34 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_main`
+- L1 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_rationale_1`
+- L11 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_refuses`
+- L7 G01 `research_mb2_neural_c21_internal_f32_root_cause_ux5_real_require`
+
+## research/mb2-neural/c21/operator-kit/operational/campaign.py
+
+- L10–16:0 `Deadline` (ClassDef)
+- L11–13:4 `Deadline.__init__` (FunctionDef)
+- L14–14:4 `Deadline.begin` (FunctionDef)
+- L15–16:4 `Deadline.remaining` (FunctionDef)
+- L17–42:0 `hidden_cases` (FunctionDef)
+- L43–55:0 `plan` (FunctionDef)
+- L56–58:0 `write` (FunctionDef)
+- L59–61:0 `digest_file` (FunctionDef)
+- L62–84:0 `run` (FunctionDef)
+- L65–67:4 `run.limits` (FunctionDef)
+- L85–88:0 `binding` (FunctionDef)
+- L89–170:0 `main` (FunctionDef)
+- L110–112:8 `main.git_read` (FunctionDef)
+- L119–122:8 `main.check_deps` (FunctionDef)
+- L133–135:12 `main.loader` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_campaign`
+- L85 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_binding`
+- L10 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_deadline`
+- L14 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_deadline_begin`
+- L11 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_deadline_init`
+- L15 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_deadline_remaining`
+- L59 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_digest_file`
+- L17 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_hidden_cases`
+- L89 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_main`
+- L119 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_main_check_deps`
+- L110 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_main_git_read`
+- L133 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_main_loader`
+- L43 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_plan`
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_rationale_1`
+- L62 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_run`
+- L65 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_run_limits`
+- L56 G01 `research_mb2_neural_c21_operator_kit_operational_campaign_write`
+
+## research/mb2-neural/c21/operator-kit/operational/guardian.cpp
+
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_guardian`
+- L11 G01 `research_mb2_neural_c21_operator_kit_operational_guardian_wmain`
+
+## research/mb2-neural/c21/operator-kit/operational/test_guardian_root_cause.py
+
+- L10–72:0 `RootCause` (ClassDef)
+- L11–12:4 `RootCause.test_module_ascii_crlf` (FunctionDef)
+- L13–15:4 `RootCause.test_module_duplicate_and_path_refusal` (FunctionDef)
+- L16–18:4 `RootCause.test_module_empty_and_cap` (FunctionDef)
+- L19–29:4 `RootCause.test_ledger_independent_after_failure` (FunctionDef)
+- L22–22:12 `RootCause.test_ledger_independent_after_failure.bad` (FunctionDef)
+- L30–34:4 `RootCause.test_ledger_no_retry_and_all_pass` (FunctionDef)
+- L35–42:4 `RootCause.create_positive` (FunctionDef)
+- L43–46:4 `RootCause.test_positive_exact_receipt` (FunctionDef)
+- L47–52:4 `RootCause.test_positive_fail_on_missing_child_or_stage` (FunctionDef)
+- L53–59:4 `RootCause.test_positive_fail_on_metrics_and_share_refusal` (FunctionDef)
+- L60–72:4 `RootCause.test_native_source_invariants_not_runtime` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause`
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rationale_1`
+- L10 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause`
+- L35 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_create_positive`
+- L19 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_ledger_independent_after_failure`
+- L22 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_ledger_independent_after_failure_bad`
+- L30 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_ledger_no_retry_and_all_pass`
+- L11 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_module_ascii_crlf`
+- L13 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_module_duplicate_and_path_refusal`
+- L16 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_module_empty_and_cap`
+- L60 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_native_source_invariants_not_runtime`
+- L43 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_positive_exact_receipt`
+- L53 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_positive_fail_on_metrics_and_share_refusal`
+- L47 G01 `research_mb2_neural_c21_operator_kit_operational_test_guardian_root_cause_rootcause_test_positive_fail_on_missing_child_or_stage`
+
+## research/mb2-neural/c21/operator-kit/operational/windows_campaign.py
+
+- L9–81:0 `main` (FunctionDef)
+- L29–31:8 `main.git_read` (FunctionDef)
+- L40–41:8 `main.runtime_check` (FunctionDef)
+- L45–49:8 `main.run` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign`
+- L9 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign_main`
+- L29 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign_main_git_read`
+- L45 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign_main_run`
+- L40 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign_main_runtime_check`
+- L1 G01 `research_mb2_neural_c21_operator_kit_operational_windows_campaign_rationale_1`
+
+## research/mb2-neural/c21/operator-kit/synthetic/gguf.h
+
+- L1 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf`
+- L6 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_context`
+- L13 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_find_key`
+- L10 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_free`
+- L18 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_get_kv_type`
+- L12 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_get_n_tensors`
+- L19 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_get_val_str`
+- L20 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_get_val_u32`
+- L11 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_get_version`
+- L9 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_init_from_file`
+- L7 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_init_params`
+- L7 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_init_params_ctx`
+- L7 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_init_params_no_alloc`
+- L8 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_type`
+- L8 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_type_gguf_type_string`
+- L8 G01 `research_mb2_neural_c21_operator_kit_synthetic_gguf_gguf_type_gguf_type_uint32`
+
+## research/mb2-neural/c21/operator-kit/test_operator_kit.py
+
+- L8–8:0 `synthetic_case` (FunctionDef)
+- L9–14:0 `synthetic_auth` (FunctionDef)
+- L15–19:0 `synthetic_output` (FunctionDef)
+- L20–102:0 `Controls` (ClassDef)
+- L21–22:4 `Controls.setUp` (FunctionDef)
+- L23–23:4 `Controls.authorize` (FunctionDef)
+- L24–24:4 `Controls.check` (FunctionDef)
+- L25–25:4 `Controls.test_synthetic_authority` (FunctionDef)
+- L26–30:4 `Controls.test_no_o2` (FunctionDef)
+- L31–33:4 `Controls.test_scope` (FunctionDef)
+- L34–36:4 `Controls.test_wrong_case` (FunctionDef)
+- L37–39:4 `Controls.test_hidden_not_required_and_not_accepted` (FunctionDef)
+- L40–42:4 `Controls.test_wrong_evidence` (FunctionDef)
+- L43–45:4 `Controls.test_wrong_kit` (FunctionDef)
+- L46–48:4 `Controls.test_pin` (FunctionDef)
+- L49–54:4 `Controls.test_case_api` (FunctionDef)
+- L55–56:4 `Controls.test_duplicate_json` (FunctionDef)
+- L57–57:4 `Controls.test_result` (FunctionDef)
+- L58–60:4 `Controls.test_result_lengths` (FunctionDef)
+- L61–63:4 `Controls.test_result_id` (FunctionDef)
+- L64–66:4 `Controls.test_result_missing_piece` (FunctionDef)
+- L67–69:4 `Controls.test_result_duplicate_byte` (FunctionDef)
+- L70–72:4 `Controls.test_result_forward_refused` (FunctionDef)
+- L73–76:4 `Controls.test_result_non_ascii_scope` (FunctionDef)
+- L77–79:4 `Controls.test_result_wrong_attr` (FunctionDef)
+- L80–82:4 `Controls.test_result_evidence_not_hidden` (FunctionDef)
+- L83–90:4 `Controls.test_private_read` (FunctionDef)
+- L91–94:4 `Controls.test_windows_refusal_before_read` (FunctionDef)
+- L95–100:4 `Controls.test_preflight_has_no_private_fields` (FunctionDef)
+- L101–102:4 `Controls.test_build_not_fabricated` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit`
+- L20 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls`
+- L23 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_authorize`
+- L24 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_check`
+- L21 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_setup`
+- L101 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_build_not_fabricated`
+- L49 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_case_api`
+- L55 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_duplicate_json`
+- L37 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_hidden_not_required_and_not_accepted`
+- L26 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_no_o2`
+- L46 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_pin`
+- L95 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_preflight_has_no_private_fields`
+- L83 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_private_read`
+- L57 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result`
+- L67 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_duplicate_byte`
+- L80 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_evidence_not_hidden`
+- L70 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_forward_refused`
+- L61 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_id`
+- L58 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_lengths`
+- L64 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_missing_piece`
+- L73 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_non_ascii_scope`
+- L77 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_result_wrong_attr`
+- L31 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_scope`
+- L25 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_synthetic_authority`
+- L91 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_windows_refusal_before_read`
+- L34 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_wrong_case`
+- L40 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_wrong_evidence`
+- L43 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_controls_test_wrong_kit`
+- L1 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_rationale_1`
+- L9 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_synthetic_auth`
+- L8 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_synthetic_case`
+- L15 G01 `research_mb2_neural_c21_operator_kit_test_operator_kit_synthetic_output`
+
+## research/mb2-neural/c21/operator-kit/test_readiness.py
+
+- L15–54:0 `Readiness` (ClassDef)
+- L17–19:4 `Readiness.setUpClass` (FunctionDef)
+- L20–23:4 `Readiness.test_exact_archives` (FunctionDef)
+- L24–27:4 `Readiness.test_truncated_or_tampered_archive` (FunctionDef)
+- L28–30:4 `Readiness.test_wrong_platform` (FunctionDef)
+- L31–36:4 `Readiness.test_extra_member_refused_even_with_changed_outer_digest` (FunctionDef)
+- L37–43:4 `Readiness.test_corrected_identity_and_old_rejected` (FunctionDef)
+- L44–48:4 `Readiness.test_corrected_draft_still_not_executable` (FunctionDef)
+- L49–50:4 `Readiness.test_public_pin_mismatch` (FunctionDef)
+- L51–54:4 `Readiness.test_archive_receipt_mismatch` (FunctionDef)
+- L1 G01 `research_mb2_neural_c21_operator_kit_test_readiness`
+- L1 G01 `research_mb2_neural_c21_operator_kit_test_readiness_rationale_1`
+- L15 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness`
+- L17 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_setupclass`
+- L51 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_archive_receipt_mismatch`
+- L44 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_corrected_draft_still_not_executable`
+- L37 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_corrected_identity_and_old_rejected`
+- L20 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_exact_archives`
+- L31 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_extra_member_refused_even_with_changed_outer_digest`
+- L49 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_public_pin_mismatch`
+- L24 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_truncated_or_tampered_archive`
+- L28 G01 `research_mb2_neural_c21_operator_kit_test_readiness_readiness_test_wrong_platform`
+
+## research/mb2-neural/c21/reference-capture/test_core.cpp
+
+- L1 G01 `research_mb2_neural_c21_reference_capture_test_core`
+- L4 G01 `research_mb2_neural_c21_reference_capture_test_core_main`
+
+## research/mb2-neural/c25/assembly.py
+
+- L28–35:0 `scope_module` (FunctionDef)
+- L38–61:0 `recipe` (FunctionDef)
+- L64–71:0 `allowed_file` (FunctionDef)
+- L74–76:0 `check_scope` (FunctionDef)
+- L79–100:0 `seal_payload` (FunctionDef)
+- L103–110:0 `verify_payload` (FunctionDef)
+- L113–115:0 `read_limited` (FunctionDef)
+- L118–138:0 `verify_candidate` (FunctionDef)
+- L141–168:0 `assemble` (FunctionDef)
+- L172–195:0 `attach_arena_installer` (FunctionDef)
+- L198–234:0 `attach_arena_application` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_assembly`
+- L64 G01 `research_mb2_neural_c25_assembly_allowed_file`
+- L141 G01 `research_mb2_neural_c25_assembly_assemble`
+- L198 G01 `research_mb2_neural_c25_assembly_attach_arena_application`
+- L172 G01 `research_mb2_neural_c25_assembly_attach_arena_installer`
+- L74 G01 `research_mb2_neural_c25_assembly_check_scope`
+- L1 G01 `research_mb2_neural_c25_assembly_rationale_1`
+- L142 G01 `research_mb2_neural_c25_assembly_rationale_142`
+- L173 G01 `research_mb2_neural_c25_assembly_rationale_173`
+- L199 G01 `research_mb2_neural_c25_assembly_rationale_199`
+- L39 G01 `research_mb2_neural_c25_assembly_rationale_39`
+- L80 G01 `research_mb2_neural_c25_assembly_rationale_80`
+- L113 G01 `research_mb2_neural_c25_assembly_read_limited`
+- L38 G01 `research_mb2_neural_c25_assembly_recipe`
+- L28 G01 `research_mb2_neural_c25_assembly_scope_module`
+- L79 G01 `research_mb2_neural_c25_assembly_seal_payload`
+- L118 G01 `research_mb2_neural_c25_assembly_verify_candidate`
+- L103 G01 `research_mb2_neural_c25_assembly_verify_payload`
+
+## research/mb2-neural/c25/b03-reviewed-distribution.yml.in
+
+
+## research/mb2-neural/c25/distribution_entry.py
+
+- L29–44:0 `dispatch` (FunctionDef)
+- L47–50:0 `approvals` (FunctionDef)
+- L53–59:0 `read_limited` (FunctionDef)
+- L62–78:0 `verify_provenance` (FunctionDef)
+- L81–85:0 `verify_gate_runtime` (FunctionDef)
+- L88–100:0 `staged_root` (FunctionDef)
+- L103–109:0 `verify_checkout` (FunctionDef)
+- L112–125:0 `reviewed_stage` (FunctionDef)
+- L128–168:0 `execute` (FunctionDef)
+- L171–186:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_distribution_entry`
+- L47 G01 `research_mb2_neural_c25_distribution_entry_approvals`
+- L29 G01 `research_mb2_neural_c25_distribution_entry_dispatch`
+- L128 G01 `research_mb2_neural_c25_distribution_entry_execute`
+- L171 G01 `research_mb2_neural_c25_distribution_entry_main`
+- L1 G01 `research_mb2_neural_c25_distribution_entry_rationale_1`
+- L129 G01 `research_mb2_neural_c25_distribution_entry_rationale_129`
+- L30 G01 `research_mb2_neural_c25_distribution_entry_rationale_30`
+- L53 G01 `research_mb2_neural_c25_distribution_entry_read_limited`
+- L112 G01 `research_mb2_neural_c25_distribution_entry_reviewed_stage`
+- L88 G01 `research_mb2_neural_c25_distribution_entry_staged_root`
+- L103 G01 `research_mb2_neural_c25_distribution_entry_verify_checkout`
+- L81 G01 `research_mb2_neural_c25_distribution_entry_verify_gate_runtime`
+- L62 G01 `research_mb2_neural_c25_distribution_entry_verify_provenance`
+
+## research/mb2-neural/c25/test_build_governance.py
+
+- L10–69:0 `Gate` (ClassDef)
+- L11–23:4 `Gate.setUp` (FunctionDef)
+- L24–26:4 `Gate.git` (FunctionDef)
+- L27–28:4 `Gate.raw` (FunctionDef)
+- L29–32:4 `Gate.evidence` (FunctionDef)
+- L33–38:4 `Gate.test_inert_exact_reviewed_recipe` (FunctionDef)
+- L39–49:4 `Gate.test_deny_unreviewed_dirty_wrong_event_and_tampered_inputs` (FunctionDef)
+- L50–69:4 `Gate.test_failed_or_unbound_required_gate_blocks_assembly` (FunctionDef)
+- L52–55:8 `Gate.test_failed_or_unbound_required_gate_blocks_assembly.run` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_test_build_governance`
+- L10 G01 `research_mb2_neural_c25_test_build_governance_gate`
+- L29 G01 `research_mb2_neural_c25_test_build_governance_gate_evidence`
+- L24 G01 `research_mb2_neural_c25_test_build_governance_gate_git`
+- L27 G01 `research_mb2_neural_c25_test_build_governance_gate_raw`
+- L11 G01 `research_mb2_neural_c25_test_build_governance_gate_setup`
+- L39 G01 `research_mb2_neural_c25_test_build_governance_gate_test_deny_unreviewed_dirty_wrong_event_and_tampered_inputs`
+- L50 G01 `research_mb2_neural_c25_test_build_governance_gate_test_failed_or_unbound_required_gate_blocks_assembly`
+- L52 G01 `research_mb2_neural_c25_test_build_governance_gate_test_failed_or_unbound_required_gate_blocks_assembly_run`
+- L33 G01 `research_mb2_neural_c25_test_build_governance_gate_test_inert_exact_reviewed_recipe`
+- L1 G01 `research_mb2_neural_c25_test_build_governance_rationale_1`
+
+## research/mb2-neural/c25/test_distribution_entry.py
+
+- L14–182:0 `Distribution` (ClassDef)
+- L15–64:4 `Distribution.setUp` (FunctionDef)
+- L66–69:4 `Distribution.write` (FunctionDef)
+- L71–75:4 `Distribution.git` (FunctionDef)
+- L77–97:4 `Distribution.test_inert_dispatch_config_and_fixed_context` (FunctionDef)
+- L99–106:4 `Distribution.test_readonly_preflight_reuses_real_review_gates` (FunctionDef)
+- L108–123:4 `Distribution.test_provenance_and_approval_mismatch_refuse_before_assembly` (FunctionDef)
+- L125–136:4 `Distribution.test_required_evidence_bytes_gate_and_preserve_unknown_stage` (FunctionDef)
+- L138–161:4 `Distribution.test_hidden_checkout_and_failed_readback_are_not_admitted` (FunctionDef)
+- L150–152:8 `Distribution.test_hidden_checkout_and_failed_readback_are_not_admitted.simulated_assembly` (FunctionDef)
+- L164–182:4 `Distribution.test_single_reviewed_handoff_and_create_only_custody_receipt` (FunctionDef)
+- L166–168:8 `Distribution.test_single_reviewed_handoff_and_create_only_custody_receipt.simulated_assembly` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_test_distribution_entry`
+- L14 G01 `research_mb2_neural_c25_test_distribution_entry_distribution`
+- L71 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_git`
+- L15 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_setup`
+- L138 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_hidden_checkout_and_failed_readback_are_not_admitted`
+- L150 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_hidden_checkout_and_failed_readback_are_not_admitted_simulated_assembly`
+- L77 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_inert_dispatch_config_and_fixed_context`
+- L108 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_provenance_and_approval_mismatch_refuse_before_assembly`
+- L99 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_readonly_preflight_reuses_real_review_gates`
+- L125 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_required_evidence_bytes_gate_and_preserve_unknown_stage`
+- L164 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_single_reviewed_handoff_and_create_only_custody_receipt`
+- L166 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_single_reviewed_handoff_and_create_only_custody_receipt_simulated_assembly`
+- L66 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_write`
+- L1 G01 `research_mb2_neural_c25_test_distribution_entry_rationale_1`
+
+## research/mb2-neural/c3/qualify.py
+
+- L10–12:0 `check` (FunctionDef)
+- L13–16:0 `refused` (FunctionDef)
+- L17–18:0 `fragment` (FunctionDef)
+- L19–20:0 `packet` (FunctionDef)
+- L21–25:0 `seed` (FunctionDef)
+- L26–27:0 `semantic` (FunctionDef)
+- L29–122:0 `run` (FunctionDef)
+- L100–101:8 `run.change` (FunctionDef)
+- L108–112:8 `run.solve_goal` (FunctionDef)
+- L1 G01 `research_mb2_neural_c3_qualify`
+- L10 G01 `research_mb2_neural_c3_qualify_check`
+- L17 G01 `research_mb2_neural_c3_qualify_fragment`
+- L19 G01 `research_mb2_neural_c3_qualify_packet`
+- L1 G01 `research_mb2_neural_c3_qualify_rationale_1`
+- L13 G01 `research_mb2_neural_c3_qualify_refused`
+- L29 G01 `research_mb2_neural_c3_qualify_run`
+- L100 G01 `research_mb2_neural_c3_qualify_run_change`
+- L108 G01 `research_mb2_neural_c3_qualify_run_solve_goal`
+- L21 G01 `research_mb2_neural_c3_qualify_seed`
+- L26 G01 `research_mb2_neural_c3_qualify_semantic`
+
+## research/mb2-neural/c5/qualify.py
+
+- L14–25:0 `corpus` (FunctionDef)
+- L20–21:16 `corpus.sentence` (FunctionDef)
+- L27–29:0 `oracle` (FunctionDef)
+- L30–40:0 `compile_table` (FunctionDef)
+- L41–46:0 `metrics` (FunctionDef)
+- L47–47:0 `source_gate` (FunctionDef)
+- L48–48:0 `write` (FunctionDef)
+- L49–75:0 `check_source` (FunctionDef)
+- L76–112:0 `acquire` (FunctionDef)
+- L113–159:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c5_qualify`
+- L76 G01 `research_mb2_neural_c5_qualify_acquire`
+- L49 G01 `research_mb2_neural_c5_qualify_check_source`
+- L30 G01 `research_mb2_neural_c5_qualify_compile_table`
+- L14 G01 `research_mb2_neural_c5_qualify_corpus`
+- L20 G01 `research_mb2_neural_c5_qualify_corpus_sentence`
+- L113 G01 `research_mb2_neural_c5_qualify_main`
+- L41 G01 `research_mb2_neural_c5_qualify_metrics`
+- L27 G01 `research_mb2_neural_c5_qualify_oracle`
+- L1 G01 `research_mb2_neural_c5_qualify_rationale_1`
+- L47 G01 `research_mb2_neural_c5_qualify_source_gate`
+- L48 G01 `research_mb2_neural_c5_qualify_write`
+
+## research/mb2-neural/c6/recover.py
+
+- L16–19:0 `load` (FunctionDef)
+- L20–70:0 `main` (FunctionDef)
+- L30–38:4 `main.checked` (FunctionDef)
+- L63–65:4 `main.direct` (FunctionDef)
+- L1 G01 `research_mb2_neural_c6_recover`
+- L16 G01 `research_mb2_neural_c6_recover_load`
+- L20 G01 `research_mb2_neural_c6_recover_main`
+- L30 G01 `research_mb2_neural_c6_recover_main_checked`
+- L63 G01 `research_mb2_neural_c6_recover_main_direct`
+- L1 G01 `research_mb2_neural_c6_recover_rationale_1`
+
+## research/mb2-neural/c7/qualify.py
+
+- L30–36:0 `render` (FunctionDef)
+- L37–52:0 `protocol` (FunctionDef)
+- L53–53:0 `metric` (FunctionDef)
+- L54–55:0 `eligible` (FunctionDef)
+- L56–59:0 `pred` (FunctionDef)
+- L60–60:0 `save` (FunctionDef)
+- L61–169:0 `main` (FunctionDef)
+- L75–76:8 `main.artifact` (FunctionDef)
+- L121–124:12 `main.assess` (FunctionDef)
+- L1 G01 `research_mb2_neural_c7_qualify`
+- L54 G01 `research_mb2_neural_c7_qualify_eligible`
+- L61 G01 `research_mb2_neural_c7_qualify_main`
+- L75 G01 `research_mb2_neural_c7_qualify_main_artifact`
+- L121 G01 `research_mb2_neural_c7_qualify_main_assess`
+- L53 G01 `research_mb2_neural_c7_qualify_metric`
+- L56 G01 `research_mb2_neural_c7_qualify_pred`
+- L37 G01 `research_mb2_neural_c7_qualify_protocol`
+- L1 G01 `research_mb2_neural_c7_qualify_rationale_1`
+- L30 G01 `research_mb2_neural_c7_qualify_render`
+- L60 G01 `research_mb2_neural_c7_qualify_save`
+
+## tools/local-bridge/bce_panda_rule.py
+
+- L12–22:0 `panda_evidence_matches` (FunctionDef)
+- L25–38:0 `_panda_registration` (FunctionDef)
+- L41–53:0 `verify_pinned_panda` (FunctionDef)
+- L1 G01 `tools_local_bridge_bce_panda_rule`
+- L12 G01 `tools_local_bridge_bce_panda_rule_panda_evidence_matches`
+- L25 G01 `tools_local_bridge_bce_panda_rule_panda_registration`
+- L1 G01 `tools_local_bridge_bce_panda_rule_rationale_1`
+- L41 G01 `tools_local_bridge_bce_panda_rule_verify_pinned_panda`
+
