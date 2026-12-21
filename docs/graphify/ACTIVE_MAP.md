@@ -865,6 +865,16 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `research_mb2_neural_c25_build_governance_verify_plan` — research/mb2-neural/c25/build_governance.py:L34
 - `research_mb2_neural_c25_build_governance_reviewed_recipe` — research/mb2-neural/c25/build_governance.py:L73
 - `research_mb2_neural_c25_build_governance_verify_evidence` — research/mb2-neural/c25/build_governance.py:L85
+- `research_mb2_neural_c25_distribution_entry_verify_checkout` — research/mb2-neural/c25/distribution_entry.py:L103
+- `research_mb2_neural_c25_distribution_entry_reviewed_stage` — research/mb2-neural/c25/distribution_entry.py:L112
+- `research_mb2_neural_c25_distribution_entry_execute` — research/mb2-neural/c25/distribution_entry.py:L128
+- `research_mb2_neural_c25_distribution_entry_main` — research/mb2-neural/c25/distribution_entry.py:L171
+- `research_mb2_neural_c25_distribution_entry_dispatch` — research/mb2-neural/c25/distribution_entry.py:L29
+- `research_mb2_neural_c25_distribution_entry_approvals` — research/mb2-neural/c25/distribution_entry.py:L47
+- `research_mb2_neural_c25_distribution_entry_read_limited` — research/mb2-neural/c25/distribution_entry.py:L53
+- `research_mb2_neural_c25_distribution_entry_verify_provenance` — research/mb2-neural/c25/distribution_entry.py:L62
+- `research_mb2_neural_c25_distribution_entry_verify_gate_runtime` — research/mb2-neural/c25/distribution_entry.py:L81
+- `research_mb2_neural_c25_distribution_entry_staged_root` — research/mb2-neural/c25/distribution_entry.py:L88
 - `research_mb2_neural_c25_install_core_safe_dir` — research/mb2-neural/c25/install_core.py:L106
 - `research_mb2_neural_c25_install_core_file_hash` — research/mb2-neural/c25/install_core.py:L113
 - `research_mb2_neural_c25_install_core_raise_walk_error` — research/mb2-neural/c25/install_core.py:L123
