@@ -34,3 +34,6 @@ Stop rule: each batch closes only changed obligations; park unavailable independ
 
 ## Adaptive Instant execution (owner mandate)
 B01.1 A10 Unicode/enumeration; B01.2 A1 containment/staging; B01.3 A2 lease/publication; B01.4 A3 owned uninstall/recovery; B01.5 A4 identity/transaction; B01.6 A5 shell ownership; B01.7 A6 verified startup. Combine dependent slices where possible. Park unavailable tests as NOT_RUN; continue eligible source work. No admission before all affected gates. B01.1 native draft in research/mb2-neural/c25/native, not wired to setup or build. POSIX adapter and focused native tests still required. No historical replay.
+
+### B01.6 / B01.7 development progress (2026-12-21)
+B01.6 integrated Arena Start Menu ownership transaction and persistent CLI launch, checkpoint b447c79c67b2cb78d39da1dee0d37d8da95e0304. Seven new simulated fixtures PASS; two native Windows tests NOT_RUN. B01.7 CLI start is implemented; remaining work is real installer UI/package wiring to lifecycle.py, and Windows/native qualification parked separately. No B01 batch is certified by this change. Preserve legacy C25 GUI boundary and prior open obligations; continue eligible product work without replay.
