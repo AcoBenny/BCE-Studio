@@ -1,4 +1,4 @@
-"""BCE Arena source/installed launcher; no fallback or model service.
+"""BCE Arena source/installed launcher; explicit modes and no fallback.
 
 B01 installer entrypoint: --data DIR --engine native|reference --no-browser --port 0.
 The existing R2 Store and HTTP service are reused, not replaced.
@@ -113,23 +113,89 @@ def run(workspace, mode, port, no_browser, selftest=False):
                     core.require(not thread.is_alive(), "Arena service did not stop")
 
 
+def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget):
+    # Source-only development path. B01 installed launch remains symbolic.
+    if packaged_core.is_file():
+        raise ValueError("converter modes are not admitted to the installed candidate")
+    _, _, upstream = verified_sources()
+    import arena_converter as converter
+    product, redact = converter.source_product()
+    with converter.session(workspace, mode, profile, create, budget, product, brain, expected) as p:
+        adapter = converter.Adapter(mode, product, p, brain, expected, redact)
+        assets = []
+        for name in ("converter.html", "converter.js", "converter.css"):
+            path = APP / name
+            core.require(core.no_link(path).st_size <= 65536, "converter UI cap")
+            assets.append(path.read_bytes())
+        with arena_service.converter_server(adapter, port, upstream, *assets) as service:
+            thread = threading.Thread(target=service.serve_forever, daemon=True)
+            thread.start()
+            try:
+                conn = http.client.HTTPConnection("127.0.0.1", service.server_port, timeout=5)
+                try:
+                    conn.request("GET", "/")
+                    response = conn.getresponse(); page = response.read(65536)
+                    token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', page)
+                    core.require(response.status == 200 and token is not None, "converter UI not ready")
+                    conn.request("GET", "/converter-state",
+                                 headers={"X-BCE-Session": token[1].decode("ascii")})
+                    response = conn.getresponse(); state = json.loads(response.read(65536))
+                    core.require(response.status == 200 and state["mode"] == mode and
+                                 state["brain_sha256"] == expected and
+                                 state["status"] == "LOADED_EXPERIMENTAL", "converter not ready")
+                finally:
+                    conn.close()
+                url = "http://127.0.0.1:%d/" % service.server_port
+                print("BCE READY " + url, flush=True)
+                if not no_browser:
+                    try:
+                        webbrowser.open(url)
+                    except Exception:
+                        print("Open verified URL manually: " + url, flush=True)
+                print("BCE Arena: " + mode + " source-only; Ctrl+C stops service", flush=True)
+                while thread.is_alive():
+                    thread.join(.25)
+                raise RuntimeError("Arena converter HTTP service ended unexpectedly")
+            except KeyboardInterrupt:
+                return 0
+            finally:
+                service.shutdown()
+                thread.join(10)
+                core.require(not thread.is_alive(), "Arena converter service did not stop")
+
+
 def main(argv=None):
-    p = argparse.ArgumentParser(description="BCE Arena explicit symbolic workspace")
+    p = argparse.ArgumentParser(description="BCE Arena explicit symbolic or source-only converter mode")
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--data", type=Path, help="existing separate workspace directory")
     choice.add_argument("--selftest", action="store_true", help="readiness in a disposable workspace")
-    p.add_argument("--engine", choices=("native", "reference"), required=True)
+    p.add_argument("--product-mode", choices=("symbolic", "c17", "hybrid"), default="symbolic")
+    p.add_argument("--engine", choices=("native", "reference"))
+    p.add_argument("--brain", type=Path)
+    p.add_argument("--brain-sha")
+    p.add_argument("--profile")
+    p.add_argument("--create-profile", action="store_true")
+    p.add_argument("--budget-mib", type=int)
     p.add_argument("--port", type=int, default=0)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args(argv)
     if not 0 <= a.port <= 65535:
         p.error("invalid port")
+    if a.product_mode == "symbolic":
+        if not a.engine or any(v is not None for v in (a.brain, a.brain_sha, a.profile, a.budget_mib)) or a.create_profile:
+            p.error("symbolic mode needs --engine; converter options forbidden")
+    elif a.selftest or a.engine or not all((a.brain, a.brain_sha, a.profile)):
+        p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
     try:
+        if a.product_mode != "symbolic":
+            return run_converter(a.data, a.product_mode, a.port, a.no_browser, a.brain,
+                                 a.brain_sha, a.profile, a.create_profile,
+                                 4 if a.budget_mib is None else a.budget_mib)
         if a.selftest:
             with tempfile.TemporaryDirectory(prefix="bce-arena-selftest-") as tmp:
                 return run(Path(tmp), a.engine, a.port, True, selftest=True)
         return run(a.data, a.engine, a.port, a.no_browser)
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, ImportError) as exc:
         print("BCE HOLD: " + str(exc), file=sys.stderr, flush=True)
         return 2
 

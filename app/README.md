@@ -29,3 +29,20 @@ The launcher verifies the 29 source pins, opens the managed `arena-v1` subdirect
 A separate marked arena-v1 store is created only under the explicitly supplied existing workspace. No implicit adoption or migration of legacy stores. C25B kernel lease plus a managed session receipt permits removal of only a receipted empty legacy writer lock after process exit. Concurrent launcher rejected. Unowned/linked entries, nonempty or unreceipted writer lock, unknown leftover staging directories and invalid revisions fail closed; manual review, no recursive cleanup. This is a cooperative managed-launcher contract, not hostile local-account or native filesystem qualification.
 
 Future authorized packaging can call assembly.attach_arena_application and attach_arena_installer on a fresh payload and independently review the full C25B manifest. Application sources are raw pinned bytes; theme added only on responses. No runtime/native binaries or actual package were prepared. Source-layout and installed-source-layout fixture verified with existing host Python, not the Windows embedded runtime.
+
+## B02.2 — explicit source-only C17 and hybrid modes
+
+The symbolic mode above is unchanged; C25 installed candidate remains symbolic, with no new package or C19 admission. In an existing checkout with Python 3.12 and NumPy already installed, select a trusted local `.bcebrain` and independently known SHA-256. The Brain must be outside the chosen workspace; no HTTP path, model upload, download, conversion, generic CLI, profile restore/export, finite C18, GPU, or automatic migration route is exposed.
+
+```sh
+python -B app/launch.py --data PATH_TO_EXISTING_WORKSPACE --product-mode c17 --brain ABSOLUTE_BCEBRAIN_PATH --brain-sha TRUSTED_SHA256 --profile alpha --create-profile --budget-mib 4
+python -B app/launch.py --data PATH_TO_EXISTING_WORKSPACE --product-mode hybrid --brain ABSOLUTE_BCEBRAIN_PATH --brain-sha TRUSTED_SHA256 --profile alpha --create-profile --budget-mib 4
+```
+Omit `--create-profile` on subsequent launches; match its budget. Do not supply `--engine` for these CPU source-only modes. The separate marked `arena-c17-v1` and `arena-hybrid-v1` directories have cooperative C25B kernel leases; existing unknown entries or linked paths are preserved/refused. Profiles use the existing C20 settings and H3 registry validation, never the symbolic store or the legacy HOME. New profile creation is explicit; a failed Brain validation can leave the explicitly created empty profile for inspection/reuse. No files automatically deleted.
+
+| Mode | UI and authenticated routes | Authority |
+|---|---|---|
+| c17 | Verify Brain, Generate; /converter-state, /converter/validate, /converter/run | C20 load + C17 run, existing custody, resource plan, CPU-only, no registry/persistence |
+| hybrid | Same plus explicit activate, registry, rollback, invalidate; persistence opt-in unchecked by default | C20 run C19 + H1 generation-bound revision, H2 provisional/conflict/exact observations, H3 profile/registry/caps, H4 internal exploratory counters |
+
+Only the CLI-selected Brain/profile and fixed route can be used. The existing R2 loopback transport, Origin/session/CSP checks are reused without a symbolic Store. All other routes fail closed. No result is verified truth; no automatic copy into symbolic memory. Receipt redaction reuses C20; local terminal text is displayed via textContent. Confirm revisions explicitly; only the selected Brain's text revision may be rolled back/invalidated. No C19 fallback in C17 or when C19 is refused. Twenty converter module source pins checked before import. Native Windows, real-model/independent evidence, browser rendering and installed converter payload are NOT_RUN/OPEN. Four new Linux source integration tests PASS with the existing tiny synthetic Brain only. No historical replay, CI or build.

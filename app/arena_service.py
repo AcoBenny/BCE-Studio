@@ -57,3 +57,83 @@ def server(store, port, upstream_server, mode, theme_js, theme_css):
 
     h.RequestHandlerClass = Handler
     return h
+
+
+def converter_server(adapter, port, upstream_server, html, js, css):
+    """Reuse R2 host/session/origin/CSP and HTTP transport, without a symbolic Store."""
+    import re
+    import socket
+    import sqlite3
+
+    h = upstream_server(None, port)
+    Base = h.RequestHandlerClass
+    routes = {"/converter/" + op: op for op in adapter.operations}
+
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate key")
+            obj[key] = value
+        return obj
+
+    class Handler(Base):
+        def do_GET(self):
+            if not self.allowed():
+                return self.send({}, 403)
+            if self.path == "/":
+                # Request the existing evolution-session shell, then substitute
+                # only our static shell; its token is the one authorized() checks.
+                self.converter_shell = True
+                self.path = "/evolution"
+                return super().do_GET()
+            if self.path == "/converter.js":
+                return self.send(js, typ="text/javascript; charset=utf-8")
+            if self.path == "/converter.css":
+                return self.send(css, typ="text/css; charset=utf-8")
+            if self.path == "/converter-state":
+                if not self.authorized():
+                    return self.send({}, 403)
+                return self.send(adapter.state())
+            return self.send({"error": "Not in selected Arena mode"}, 404)
+
+        def send(self, data, code=200, typ="application/json"):
+            if getattr(self, "converter_shell", False) and code == 200 and isinstance(data, bytes):
+                token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', data)
+                if token is None:
+                    return super().send({"error": "Arena session unavailable"}, 503)
+                data = html.replace(b"__SESSION_TOKEN__", token[1])
+            return super().send(data, code, typ)
+
+        def do_POST(self):
+            if not self.authorized() or self.headers.get_all("Origin") != [
+                    "http://127.0.0.1:%d" % self.server.server_port]:
+                return self.send({}, 403)
+            if self.path not in routes:
+                return self.send({"error": "Not in selected Arena mode"}, 404)
+            try:
+                lengths = self.headers.get_all("Content-Length") or []
+                if (self.headers.get_all("Content-Type") != ["application/json"] or
+                    self.headers.get_all("Transfer-Encoding") or len(lengths) != 1 or
+                    not re.fullmatch(r"[0-9]{1,5}", lengths[0]) or
+                    not 1 <= int(lengths[0]) <= 16384):
+                    raise ValueError("request envelope")
+                raw = self.rfile.read(int(lengths[0]))
+                if len(raw) != int(lengths[0]):
+                    raise ValueError("incomplete body")
+                def no_constant(_):
+                    raise ValueError("nonfinite JSON")
+                body = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=no_constant)
+                return self.send(adapter.call(routes[self.path], body))
+            except (ValueError, TypeError, KeyError, OSError, RuntimeError,
+                    sqlite3.Error, socket.timeout, RecursionError) as exc:
+                # The local technical receipt is redacted by existing C20 policy.
+                receipt = getattr(exc, "receipt", {})
+                data = {"status": "REFUSED", "truth": None,
+                        "error": "Request refused by Arena or existing converter admission"}
+                if receipt:
+                    data["receipt"] = adapter.redact(receipt)
+                return self.send(data, 400)
+
+    h.RequestHandlerClass = Handler
+    return h
