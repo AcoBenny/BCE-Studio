@@ -1,0 +1,13 @@
+{
+  "schema": "BCE-GRAPHIFY-G01-1",
+  "branch": "development/bce-llm-converter",
+  "version": "0.9.132",
+  "wheel_sha256": "118465ee4112d4565f29d615279d7f500b53bf1b0a8f3fcea2d8dd9680bf6a18",
+  "publisher_commit": "2229fd5871a460d383406b889fe3ba1f7108a418",
+  "roots": ["app/", "research/", "tools/"],
+  "exclude_prefixes": ["tools/graphify/"],
+  "extensions": [".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".rs", ".c", ".h", ".cpp", ".hpp", ".cc", ".cxx", ".cu", ".cuh", ".ps1", ".psm1", ".sh", ".bash", ".css", ".sql"],
+  "max_workers": 4,
+  "query_budget": 900,
+  "query_depth": 2
+}
