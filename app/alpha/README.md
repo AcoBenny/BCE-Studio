@@ -1,0 +1,50 @@
+# BCE Alpha Automation — A01–A04
+Private Windows x64 source preview. No global installation, WSL, Hyper-V, CI,
+models or package build. From the delivered ZIP root, run Start_BCE.cmd; it
+offers one confirmation for the pinned dependencies, runs the diagnostics,
+and opens Start Center if successful. Run_Diagnostic.cmd repeats only the
+diagnostic/verification. Both create a fresh BCE_Diagnostic_<id>.zip in
+the extracted preview root; send that ZIP. On startup failure a HOLD report
+is also generated when possible. No blanket cleanup or automatic retry.
+Do not place real workspace data in the preview root.
+
+## A01
+PowerShell 5.1 x64; process-only execution policy; fixed official PyPI wheel
+URLs and published SHA256 for uv 0.13.15 and NumPy 2.5.5 cp312 win_amd64.
+uv exact managed CPython 3.12.16 key and release URL checked against the
+pinned executable's built-in metadata; uv handles portable Python download
+and extraction with its own integrity policy, not independently attested
+Python archive bytes. No-bin/no-registry, explicit private interpreter,
+local verified NumPy wheel, no index/deps, no inherited UV/PIP/PYTHON
+overrides. Private fresh GUID stage, cooperative exclusive kernel file lease,
+reparse refusal, source manifest check in delivery, hash inventory of all
+private Python files before reuse, create-only publication and runtime
+version/Tcl/NumPy probe after relocation. Unknown/partial roots preserved,
+not automatically removed; explicit download consent only on fresh setup.
+The exact Windows wheel extraction and uv install, Tcl/Tk and GUI still
+require the user's native Windows run. No dependency download executed
+in the development environment. The lock derives from official PyPI pages
+https://pypi.org/project/uv/0.13.15/ and https://pypi.org/project/numpy/2.5.5/
+and local pinned uv metadata (uv python list --all-platforms --all-versions
+--only-downloads --output-format json).
+
+## A02–A04
+Automated 21 historical Arena methods (owner-requested local diagnostic)
+and 29 continuous synthetic checks through actual Start Center supervision,
+GGUF conversion, C17, Hybrid/restart and separate workspace protection.
+Synthetic inputs only; no real user data / model files touched. Native Tk
+mapped-window probe (not visual acceptance). Existing C20/C21 Resource
+Governor and redacted operation receipts preserved; no weakened admission.
+Report includes exact source pin and preview manifest digests, hardware, each
+test result, timings, operation receipts and sampled process telemetry.
+Windows GetProcessMemoryInfo, GetProcessTimes, GetProcessIoCounters,
+GlobalMemoryStatusEx, GetSystemTimes via ctypes. Linux proc fallback is
+for development only. Optional system/vendor NVIDIA driver nvidia-smi,
+device-wide sampled values, not BCE-attributed VRAM. OS logical I/O is not
+physical SSD transfer. Nonstreaming HTTP means TTFT unavailable; selected
+tokens/request-second is end-to-end, not pure decode rate. Unavailable
+counters are marked null/UNAVAILABLE. Sampling may miss short peaks; Windows
+peak working set records the OS lifetime peak. No CPU temperature/physical
+SSD or GPU per-process claim. No automatic report upload.
+Real trained GGUF, GPU execution, hardware performance, independent
+HOLD_REFERENCE/O2/O3/R2 and final Windows installer remain unqualified.
