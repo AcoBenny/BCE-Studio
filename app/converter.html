@@ -3,14 +3,24 @@
 <meta name="bce-session" content="__SESSION_TOKEN__"><title>BCE Arena — Converter</title>
 <link rel="stylesheet" href="/converter.css"><script defer src="/converter.js"></script></head>
 <body><main><header><h1>BCE Arena</h1><p id="mode">Checking selected mode…</p></header>
-<section><h2>Selected Brain</h2><p id="brain"></p><p id="profile"></p>
+<section><h2 id="selected-heading">Selected Brain</h2><p id="brain"></p><p id="profile"></p>
 <button id="validate">Verify Brain</button><button id="activate" hidden>Activate selected Brain</button></section>
-<section><h2>Generate</h2><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
+<section id="generate-panel"><h2>Generate</h2><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
 <label for="limit">Output token limit</label><input id="limit" type="number" min="1" max="512" value="32">
 <label id="persist-label" hidden><input type="checkbox" id="persist"> Allow local exact observations / reuse (opt in)</label>
-<button id="run">Generate</button><p role="status" id="status"></p><pre id="result"></pre></section>
+<button id="run">Generate</button><pre id="result"></pre></section>
 <section id="registry-panel" hidden><h2>Hybrid registry</h2><button id="registry">Refresh registry</button>
 <label for="revision">Selected Brain revision</label><input id="revision" type="number" min="1" step="1">
 <button id="rollback">Roll back revision</button><button id="invalidate">Invalidate revision</button>
 <pre id="registry-result"></pre></section>
+<section id="gguf-panel" hidden><h2>Prepare a Brain from GGUF</h2>
+<button id="inspect">Inspect selected GGUF</button><p id="inspection-summary"></p>
+<div id="rights-controls" hidden><p id="rights-evidence"></p>
+<label><input type="checkbox" id="attest"> I reviewed the source evidence and authorize local conversion only.</label>
+<button id="confirm-rights">Confirm local rights</button><button id="revoke-rights">Revoke local rights</button></div>
+<p id="target-state"></p>
+<button id="convert" disabled>Convert to selected destination</button><button id="resume" disabled>Resume checkpoint</button>
+<button id="recover" disabled>Verify published Brain</button>
+<p id="brain-output"></p></section>
+<p role="status" id="status"></p>
 <section><h2>Experimental result / receipt</h2><p>Generated output is not verified truth. No automatic transfer to symbolic memory.</p><pre id="receipt"></pre></section></main></body></html>

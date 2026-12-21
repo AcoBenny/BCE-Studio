@@ -1,8 +1,28 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const token = document.querySelector('meta[name="bce-session"]').content;
-let mode, busy = false;
-function buttons(disabled) { document.querySelectorAll("button").forEach(b => b.disabled = disabled); }
+let mode, busy = false, inspection = null;
+function buttons(disabled) {
+  document.querySelectorAll("button").forEach(b => b.disabled = disabled);
+  if (!disabled && mode === "gguf") {
+    const allowed = inspection?.rights_status === "LOCAL_RIGHTS_CONFIRMED";
+    $("convert").disabled = !allowed || inspection.target_state !== "NEW";
+    $("resume").disabled = !allowed || inspection.target_state !== "CHECKPOINT_REVIEW_REQUIRED";
+    $("recover").disabled = !allowed || inspection.target_state !== "PUBLISHED_REVIEW_REQUIRED";
+    $("confirm-rights").disabled = !inspection?.rights_evidence_digest || allowed;
+    $("revoke-rights").disabled = !allowed;
+  }
+}
+function showInspection(data) {
+  inspection = data;
+  $("attest").checked = false;
+  $("inspection-summary").textContent = [data.architecture, data.decoder_status, data.rights_status,
+    data.source_bytes ? data.source_bytes + " bytes" : null].filter(Boolean).join(" · ");
+  $("rights-controls").hidden = !data.rights_evidence_digest;
+  $("rights-evidence").textContent = [data.rights_summary, data.rights_evidence_url,
+    "Evidence SHA-256: " + data.rights_evidence_digest].filter(Boolean).join("\n");
+  $("target-state").textContent = data.target_state;
+}
 async function request(path, body) {
   const headers = {"X-BCE-Session": token};
   const options = {headers, cache: "no-store"};
@@ -29,9 +49,23 @@ async function call(op, payload, registry = false) {
       data.provisional ? "Provisional — not confirmed" : null].filter(Boolean).join(" · ") || "Done";
     if (registry) $("registry-result").textContent = JSON.stringify(data, null, 2);
     if (op === "run") $("result").textContent = data.result?.text || data.status || data.route || "No output";
+    if (mode === "gguf") {
+      if (data.inspection) showInspection(data);
+      if (data.brain_sha256) {
+        $("brain-output").textContent = "Verified Brain SHA-256: " + data.brain_sha256 +
+          " — restart Arena in C17 or hybrid mode with the selected destination and this digest.";
+        inspection = null; $("rights-controls").hidden = true; $("target-state").textContent = data.target_state;
+      }
+    }
     const {result, ...details} = data;
     $("receipt").textContent = JSON.stringify(details, null, 2);
-  } catch (e) { $("status").textContent = e.message; }
+  } catch (e) {
+    $("status").textContent = e.message;
+    if (mode === "gguf") {
+      inspection = null; $("rights-controls").hidden = true;
+      $("target-state").textContent = "Inspect again before retrying.";
+    }
+  }
   finally { busy = false; buttons(false); }
 }
 $("validate").onclick = () => call("validate", {});
@@ -42,12 +76,34 @@ $("registry").onclick = () => call("registry", {}, true);
 for (const op of ["rollback", "invalidate"]) {
   $(op).onclick = () => { if (confirm(op + " the selected Brain revision?")) call(op, {revision:Number($("revision").value), confirm:true}); };
 }
+$("inspect").onclick = () => { inspection = null; $("brain-output").textContent = ""; call("inspect", {}); };
+$("confirm-rights").onclick = () => {
+  if (inspection && $("attest").checked) call("confirm-rights", {
+    inspection: inspection.inspection, evidence: inspection.rights_evidence_digest,
+    attestation: "I reviewed the source evidence and authorize local conversion only."
+  });
+};
+$("revoke-rights").onclick = () => {
+  if (inspection && confirm("Revoke local conversion rights?"))
+    call("revoke-rights", {inspection: inspection.inspection, confirm:true});
+};
+for (const op of ["convert", "resume", "recover"]) {
+  $(op).onclick = () => {
+    if (inspection && confirm(op + " the CLI-selected destination using the reviewed source?"))
+      call(op, {inspection:inspection.inspection, grant:inspection.rights_grant_id, confirm:true});
+  };
+}
 (async () => {
   buttons(true);
   try {
     const data = await request("/converter-state"); mode = data.mode;
     $("mode").textContent = data.engine + " · SOURCE ONLY / HOLD REFERENCE";
-    $("brain").textContent = "SHA-256: " + data.brain_sha256;
+    $("brain").textContent = "SHA-256: " + (data.brain_sha256 || data.source_sha256);
+    if (mode === "gguf") {
+      $("selected-heading").textContent = "Selected GGUF";
+      $("generate-panel").hidden = true; $("validate").hidden = true;
+      $("gguf-panel").hidden = false;
+    }
     $("profile").textContent = data.profile + " · " + data.budget_mib + " MiB array budget";
     if (mode === "hybrid") for (const id of ["activate", "persist-label", "registry-panel"]) $(id).hidden = false;
     buttons(false);

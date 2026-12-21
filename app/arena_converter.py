@@ -5,13 +5,15 @@ import os
 from pathlib import Path
 import re
 import sys
+import stat
 
 import install_core as core
 
 APP = Path(__file__).resolve().parent
-MODES = {"c17": "arena-c17-v1", "hybrid": "arena-hybrid-v1"}
+MODES = {"c17": "arena-c17-v1", "hybrid": "arena-hybrid-v1", "gguf": "arena-gguf-v1"}
 COMMON = frozenset(("validate", "run"))
 HYBRID = COMMON | {"activate", "registry", "rollback", "invalidate"}
+GGUF = frozenset(("inspect", "confirm-rights", "revoke-rights", "convert", "resume", "recover"))
 MODULES = frozenset("""adaptive_decoder brain_container brain_session c25_scope
 conversion_contracts gguf_inspector hybrid_cost hybrid_engine legion llama_decoder
 model_inventory model_plan neural_generation nli_operator operation_report
@@ -61,10 +63,10 @@ def session(workspace, mode, name, create, budget, product, brain, expected):
     name = profile_name(name)
     core.require(type(create) is bool and type(budget) is int and 1 <= budget <= 128,
                  "profile policy")
-    core.require(core.sha(expected), "trusted Brain SHA-256 required")
+    core.require(core.sha(expected), "trusted source SHA-256 required")
     brain = Path(brain)
-    core.require(brain.is_absolute() and ".." not in brain.parts and brain.suffix.lower() == ".bcebrain",
-                 "explicit absolute .bcebrain path required")
+    core.require(brain.is_absolute() and ".." not in brain.parts and brain.suffix.lower() == (".gguf" if mode == "gguf" else ".bcebrain"),
+                 "explicit absolute input path required")
     core.safe_dir(brain.parent)
     core.no_link(brain)
     core.require(not brain.is_relative_to(workspace), "Brain must be outside managed workspace")
@@ -90,8 +92,18 @@ def session(workspace, mode, name, create, budget, product, brain, expected):
                         "c19-registry.sqlite-journal", "c19-registry.sqlite-wal",
                         "c19-registry.sqlite-shm"}
         for entry in p.path.iterdir():
-            core.require(entry.name in allowed, "unknown profile entry; preserve")
-            core.no_link(entry)
+            if mode == "gguf" and entry.name == "local-rights":
+                # Existing rights authority validates grants, signature, permissions
+                # and binding. We only refuse unexpected/linked entries up front.
+                directory = core.safe_dir(entry)
+                for i, member in enumerate(directory.iterdir()):
+                    core.require(i < 1024 and (member.name in {"authority.key", "lock"} or
+                                 re.fullmatch(r"[0-9a-f]{64}\.(?:grant|active|revoked)", member.name)),
+                                 "unknown rights entry; preserve")
+                    core.no_link(member)
+            else:
+                core.require(entry.name in allowed, "unknown profile entry; preserve")
+                core.no_link(entry)
         config = p.config()
         core.require(create or budget == config["budget_mib"], "profile budget mismatch")
         yield p
@@ -159,4 +171,162 @@ class Adapter:
             result["receipt"] = self.redact(out["receipt"])
         if "hybrid_cost" in out:
             result["hybrid_cost"] = self.redact({"hybrid_cost": out["hybrid_cost"]}).get("hybrid_cost", {})
+        return result
+
+
+def selected_target(workspace, source, target):
+    """Fixed local destination; never write into the repository or profile storage."""
+    target = Path(target)
+    source = Path(source)
+    workspace = core.safe_dir(workspace)
+    core.require(target.is_absolute() and ".." not in target.parts and
+                 target.suffix.lower() == ".bcebrain", "explicit absolute .bcebrain destination")
+    core.safe_dir(target.parent)
+    for protected in (APP.parent, workspace):
+        core.require(not target.is_relative_to(protected), "destination overlaps protected tree")
+    core.require(target != source and not source.is_relative_to(Path(str(target)+".c14-work")),
+                 "destination aliases input or contains input in staging")
+    return target
+
+
+class ConversionAdapter:
+    """Explicit GGUF inspection/rights/publication path using existing C20/C14."""
+    operations = GGUF
+
+    def __init__(self, product, profile, source, expected, target, redact):
+        self.product, self.profile = product, profile
+        self.source, self.expected, self.target = Path(source), expected, Path(target)
+        self.redact = redact
+        self.inspected = None
+
+    def state(self):
+        return {"mode": "gguf", "engine": "GGUF → Brain", "status": "INSPECTION_REQUIRED",
+                "source_sha256": self.expected, "truth": None, "profile": self.profile.name,
+                "budget_mib": self.profile.config()["budget_mib"], "operations": sorted(self.operations),
+                "scope": "SOURCE_ONLY_HOLD_REFERENCE"}
+
+    def projection(self, out):
+        # The full receipt is private; only bounded selection and rights evidence is displayed.
+        fields = ("status", "sha256", "source_bytes", "architecture", "tensor_count",
+                  "decoder_status", "hash_status", "license_declared", "rights_status",
+                  "rights_evidence_digest", "rights_evidence_url", "rights_summary",
+                  "rights_scope", "rights_grant_id", "source_id", "inventory_id", "plan_id",
+                  "bytes", "reused_bytes", "manifest_sha256")
+        result = {k: out[k] for k in fields if k in out}
+        result["truth"] = None
+        if "receipt" in out:
+            result["receipt"] = self.redact(out["receipt"])
+        if "validation" in out:
+            validation = out["validation"]
+            result["validation"] = {k: validation[k] for k in ("status", "sha256", "source_sha256",
+                                     "plan_id", "semantic", "neural") if k in validation}
+        return result
+
+    def record(self, out):
+        self.inspected = None
+        core.require(out.get("status") == "INSPECTED" and out.get("hash_status") == "FULL_SHA256"
+                     and out.get("sha256") == self.expected, "trusted GGUF identity mismatch")
+        profile_digest = self.product.key(self.profile.config())
+        self.inspected = {"source_id": out.get("source_id"), "inventory_id": out.get("inventory_id"),
+                          "plan_id": out.get("plan_id"), "profile_digest": profile_digest,
+                          "rights_evidence_digest": out.get("rights_evidence_digest"),
+                          "rights_grant_id": out.get("rights_grant_id"),
+                          "decoder_status": out.get("decoder_status"),
+                          "rights_status": out.get("rights_status")}
+        result = self.projection(out)
+        result["inspection"] = self.product.key(self.inspected)
+        result["target_state"] = self.target_state()
+        return result
+
+    def target_state(self):
+        if os.path.lexists(self.target):
+            return "PUBLISHED_REVIEW_REQUIRED"
+        if os.path.lexists(Path(str(self.target)+".c14-work")):
+            return "CHECKPOINT_REVIEW_REQUIRED"
+        return "NEW"
+
+    def stage_preflight(self, operation):
+        target = self.target
+        core.safe_dir(target.parent)
+        work = Path(str(target)+".c14-work")
+        exists, staged = os.path.lexists(target), os.path.lexists(work)
+        if operation == "convert":
+            core.require(not exists and not staged, "new destination required; explicit resume/recover")
+            return
+        if operation == "resume":
+            core.require(not exists and staged, "resume requires existing checkpoint and no target")
+        else:
+            core.require(exists, "published target required for recovery")
+        if staged:
+            core.safe_dir(work)
+            entries = {p.name for p in work.iterdir()}
+            core.require(entries <= {"data", "journal.json", "lock"}, "unknown stage entry; preserve")
+            for name in entries - {"data"}:
+                core.no_link(work/name)
+            if operation == "resume":
+                core.require({"data", "journal.json"} <= entries, "checkpoint incomplete; preserve")
+                core.no_link(work/"data")
+        if operation == "recover":
+            info = target.lstat()
+            core.require(stat.S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 0x400,
+                         "published target is not an ordinary file")
+            if info.st_nlink != 1:
+                core.require(info.st_nlink == 2 and staged and os.path.lexists(work/"data"),
+                             "unowned target link; preserve")
+                stage_info = (work/"data").lstat()
+                core.require(stat.S_ISREG(stage_info.st_mode) and
+                             not getattr(stage_info, "st_file_attributes", 0) & 0x400 and
+                             stage_info.st_nlink == 2 and os.path.samestat(info, stage_info),
+                             "unowned target link; preserve")
+            elif staged and os.path.lexists(work/"data"):
+                # Do not silently adopt a distinct orphan data file.
+                raise ValueError("published target has unrelated staged data; manual review")
+
+    def call(self, operation, data):
+        core.require(operation in self.operations and type(data) is dict, "operation excluded")
+        p, sp = self.profile, self.product
+        core.safe_dir(self.source.parent)
+        core.no_link(self.source)
+        if operation == "inspect":
+            core.require(not data, "invalid inspection request")
+            self.inspected = None
+            return self.record(sp.inspect(p, self.source))
+        i = self.inspected
+        core.require(i is not None and data.get("inspection") == sp.key(i) and
+                     i["profile_digest"] == sp.key(p.config()), "fresh bound inspection required")
+        if operation == "confirm-rights":
+            core.require(set(data) == {"inspection", "evidence", "attestation"} and
+                         i["decoder_status"] == "SCHEMA_PASS" and
+                         core.sha(i["rights_evidence_digest"]) and
+                         data["evidence"] == i["rights_evidence_digest"] and
+                         data["attestation"] == sp.rights.ATTESTATION,
+                         "reviewed evidence and local-only attestation required")
+            return self.record(sp.confirm_rights(p, self.source, self.expected,
+                data["evidence"], data["attestation"], expected_profile=i["profile_digest"],
+                expected_plan=i["plan_id"], expected_inventory=i["inventory_id"]))
+        if operation == "revoke-rights":
+            core.require(set(data) == {"inspection", "confirm"} and data["confirm"] is True,
+                         "revocation confirmation required")
+            return self.record(sp.revoke_rights(p, self.source, self.expected,
+                                               expected_profile=i["profile_digest"]))
+        core.require(set(data) == {"inspection", "grant", "confirm"} and data["confirm"] is True and
+                     i["rights_status"] == "LOCAL_RIGHTS_CONFIRMED" and core.sha(i["rights_grant_id"]) and
+                     data["grant"] == i["rights_grant_id"], "active bound rights grant required")
+        self.stage_preflight(operation)
+        kw = {"expected_profile": i["profile_digest"], "expected_rights": i["rights_grant_id"]}
+        # C20 re-verifies the trusted source, rights, plan, resources and target.
+        # Fresh conversion cannot adopt an existing checkpoint. Recovery only
+        # validates the published handle and never deletes/recopies its bytes.
+        if operation == "recover":
+            out = sp.recover(p, self.source, self.target, self.expected, **kw)
+        else:
+            out = sp.convert(p, self.source, self.target, self.expected,
+                             resume_only=(operation == "resume"), **kw)
+        v = out.get("validation", {})
+        core.require(core.sha(out.get("sha256")) and v.get("status") == "DECODER_SCHEMA_PASS"
+                     and v.get("source_sha256") == self.expected and v.get("plan_id") == i["plan_id"],
+                     "published Brain validation mismatch")
+        result = self.projection(out)
+        result["brain_sha256"] = out["sha256"]
+        result["target_state"] = self.target_state()
         return result

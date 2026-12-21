@@ -113,15 +113,18 @@ def run(workspace, mode, port, no_browser, selftest=False):
                     core.require(not thread.is_alive(), "Arena service did not stop")
 
 
-def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget):
+def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget, target=None):
     # Source-only development path. B01 installed launch remains symbolic.
     if packaged_core.is_file():
         raise ValueError("converter modes are not admitted to the installed candidate")
     _, _, upstream = verified_sources()
     import arena_converter as converter
     product, redact = converter.source_product()
+    if mode == "gguf":
+        target = converter.selected_target(workspace, brain, target)
     with converter.session(workspace, mode, profile, create, budget, product, brain, expected) as p:
-        adapter = converter.Adapter(mode, product, p, brain, expected, redact)
+        adapter = (converter.ConversionAdapter(product, p, brain, expected, target, redact)
+                   if mode == "gguf" else converter.Adapter(mode, product, p, brain, expected, redact))
         assets = []
         for name in ("converter.html", "converter.js", "converter.css"):
             path = APP / name
@@ -140,9 +143,11 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
                     conn.request("GET", "/converter-state",
                                  headers={"X-BCE-Session": token[1].decode("ascii")})
                     response = conn.getresponse(); state = json.loads(response.read(65536))
+                    digest_field = "source_sha256" if mode == "gguf" else "brain_sha256"
+                    status = "INSPECTION_REQUIRED" if mode == "gguf" else "LOADED_EXPERIMENTAL"
                     core.require(response.status == 200 and state["mode"] == mode and
-                                 state["brain_sha256"] == expected and
-                                 state["status"] == "LOADED_EXPERIMENTAL", "converter not ready")
+                                 state[digest_field] == expected and
+                                 state["status"] == status, "converter not ready")
                 finally:
                     conn.close()
                 url = "http://127.0.0.1:%d/" % service.server_port
@@ -169,10 +174,13 @@ def main(argv=None):
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--data", type=Path, help="existing separate workspace directory")
     choice.add_argument("--selftest", action="store_true", help="readiness in a disposable workspace")
-    p.add_argument("--product-mode", choices=("symbolic", "c17", "hybrid"), default="symbolic")
+    p.add_argument("--product-mode", choices=("symbolic", "c17", "hybrid", "gguf"), default="symbolic")
     p.add_argument("--engine", choices=("native", "reference"))
     p.add_argument("--brain", type=Path)
     p.add_argument("--brain-sha")
+    p.add_argument("--source", type=Path)
+    p.add_argument("--source-sha")
+    p.add_argument("--target", type=Path)
     p.add_argument("--profile")
     p.add_argument("--create-profile", action="store_true")
     p.add_argument("--budget-mib", type=int)
@@ -181,16 +189,21 @@ def main(argv=None):
     a = p.parse_args(argv)
     if not 0 <= a.port <= 65535:
         p.error("invalid port")
+    gguf = (a.source, a.source_sha, a.target)
     if a.product_mode == "symbolic":
-        if not a.engine or any(v is not None for v in (a.brain, a.brain_sha, a.profile, a.budget_mib)) or a.create_profile:
+        if not a.engine or any(v is not None for v in (a.brain, a.brain_sha, a.profile, a.budget_mib, *gguf)) or a.create_profile:
             p.error("symbolic mode needs --engine; converter options forbidden")
-    elif a.selftest or a.engine or not all((a.brain, a.brain_sha, a.profile)):
+    elif a.product_mode == "gguf":
+        if a.selftest or a.engine or a.brain or a.brain_sha or not all((*gguf, a.profile)):
+            p.error("gguf mode needs --data, --source, --source-sha, --target and --profile only")
+    elif a.selftest or a.engine or any(v is not None for v in gguf) or not all((a.brain, a.brain_sha, a.profile)):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
     try:
         if a.product_mode != "symbolic":
-            return run_converter(a.data, a.product_mode, a.port, a.no_browser, a.brain,
-                                 a.brain_sha, a.profile, a.create_profile,
-                                 4 if a.budget_mib is None else a.budget_mib)
+            source, expected = (a.source, a.source_sha) if a.product_mode == "gguf" else (a.brain, a.brain_sha)
+            return run_converter(a.data, a.product_mode, a.port, a.no_browser, source,
+                                 expected, a.profile, a.create_profile,
+                                 4 if a.budget_mib is None else a.budget_mib, a.target)
         if a.selftest:
             with tempfile.TemporaryDirectory(prefix="bce-arena-selftest-") as tmp:
                 return run(Path(tmp), a.engine, a.port, True, selftest=True)
