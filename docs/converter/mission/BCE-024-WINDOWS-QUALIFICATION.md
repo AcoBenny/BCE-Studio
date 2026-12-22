@@ -268,3 +268,39 @@ wheel hashes for experimental wrapper build toolchain (candidate pins only).
 Dependency download/closure validation, build, EXE, notices review, distribution
 and physical qualification remain NOT_RUN/HOLD. Existing legacy C25/B03 reviewed
 recipe not relaxed; distinguish experimental Arena wrapper from legacy Studio.
+
+
+## Experimental Arena EXE wrapper — build and native probe evidence (2026-12-22)
+Distinct Arena-only entry 388b70af20ca79122c82ae9cd3df07c367a835a0, explicit
+externally supplied manifest digest, fixed separate known-folder roots, no
+legacy CLI dispatch. Source a6c6aa0200637cc68aa3c8bba6a5dac8eb0e3b81, run
+51039503691/job 157583771235, Windows-2022 standard public, first attempt,
+25-minute cap. Actual overall workflow FAILURE exit 1 despite end-of-script
+report WRAPPER_EXE_INTERNAL_PASS_PAYLOAD_RELEASE_HOLD with all 9 steps PASS.
+Observed negative case argparse refused install-candidate as intended; report
+saved legacy_refusal PASS, but outer PowerShell exit remained nonzero after the
+expected native failure (precise shell cause not independently demonstrated).
+Preserve workflow failure; do not replay solely to turn it green. Future
+package run must explicitly exit zero only after asserted negative exit and
+successful report write. All seven exact wheel hashes downloaded, offline
+installed, pip check PASS; CPython 3.12.10 / PyInstaller 6.16.0.
+Freeze 11.921s, observed PE x64 PASS, actual mapped Arena GUI PASS 2.147s,
+help PASS, legacy command refused. EXE 12106300 bytes, runner-reported SHA256
+c43aecc8d38f574f8abcc02bb69e9fe8e9ac3f86e5a1499dd81e30faa3f43c4c.
+Binary intentionally not uploaded pending distribution review; binary custody
+NOT_RUN, still not deliverable. Warning api-ms-win-core-path-l1-1-0.dll not
+resolved by analysis; observed startup passed, clean physical Windows
+compatibility not proven. Evidence artifact 17538079559, 1626 bytes,
+downloaded SHA256 95650fb362447fa141cc29c553d2adc555f36d6eebf4e4f86bf7a9032af81611,
+ZIP CRC verified; report and actual logs reconciled. WQ04 installed core and
+WQ05 remain PASS unchanged. Next distinct product task: assemble offline
+Arena runtime+wrapper+manifest and One-Click setup, collect exact third-party
+notices/provenance and separate review; qualify frozen wrapper actual setup,
+launch, verify and uninstall in clean Windows. No full diagnostic replay;
+new packaging bytes need scoped checks. No paid runner, model download,
+release, Stable or merge. Account billing not observed.
+Graphify next source update: run 51039503568/job 157583819757 SUCCESS, earlier
+run 51039333800 cancelled by newer push as intended; readback
+39bcdc235bd448b30370b4828c6ab12b636ea734, 738 files, 2 parsed/736 reused,
+5585/5681 Python AST matches, 508 cross-links. Graph-only publication
+did not recurse. Independent HOLD_REFERENCE/O2/O3/R2 and physical remain.
