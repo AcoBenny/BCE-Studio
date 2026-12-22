@@ -27,8 +27,19 @@ NATIVE_HOLD = "Native Rust unavailable: AR02 qualification, exact custody and pr
 
 NATIVE_ROUTE = ("Symbolic — native", "symbolic", "native", "Rust native")
 
+FCR_ROUTE = ("FCR015 — structured (source)", "fcr015", None, "FCR015 structured (source)")
+
+def fcr_available():
+    try:
+        import arena_fcr
+        return arena_fcr.available()
+    except ImportError:
+        return False
+
 def selectable_modes():
     routes = (NATIVE_ROUTE,) + ROUTES if native_runtime.available() else ROUTES
+    if fcr_available():
+        routes += (FCR_ROUTE,)
     return {label: (mode, engine) for label, mode, engine, _ in routes}
 
 
@@ -36,6 +47,10 @@ def require_route(mode, engine=None):
     if (mode, engine) == ("symbolic", "native"):
         native_runtime.require_exe()
         return NATIVE_ROUTE[3]
+    if (mode, engine) == ("fcr015", None):
+        if not fcr_available():
+            raise ValueError("FCR015 source route unavailable")
+        return FCR_ROUTE[3]
     for _, selected_mode, selected_engine, backend in ROUTES:
         if (mode, engine) == (selected_mode, selected_engine):
             return backend
@@ -95,7 +110,7 @@ def server(store, port, upstream_server, mode, theme_js, theme_css):
     return h
 
 
-def converter_server(adapter, port, upstream_server, html, js, css):
+def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/converter"):
     """Reuse R2 host/session/origin/CSP and HTTP transport, without a symbolic Store."""
     import re
     import socket
@@ -103,7 +118,7 @@ def converter_server(adapter, port, upstream_server, html, js, css):
 
     h = upstream_server(None, port)
     Base = h.RequestHandlerClass
-    routes = {"/converter/" + op: op for op in adapter.operations}
+    routes = {prefix + "/" + op: op for op in adapter.operations}
 
     def unique(pairs):
         obj = {}
@@ -123,14 +138,17 @@ def converter_server(adapter, port, upstream_server, html, js, css):
                 self.converter_shell = True
                 self.path = "/evolution"
                 return super().do_GET()
-            if self.path == "/converter.js":
+            if self.path == prefix + ".js":
                 return self.send(js, typ="text/javascript; charset=utf-8")
-            if self.path == "/converter.css":
+            if self.path == prefix + ".css":
                 return self.send(css, typ="text/css; charset=utf-8")
-            if self.path == "/converter-state":
+            if self.path == prefix + "-state":
                 if not self.authorized():
                     return self.send({}, 403)
-                return self.send(adapter.state())
+                try:
+                    return self.send(adapter.state())
+                except (ValueError,TypeError,KeyError,OSError,RuntimeError,sqlite3.Error):
+                    return self.send({"status":"REFUSED","truth":None},400)
             return self.send({"error": "Not in selected Arena mode"}, 404)
 
         def send(self, data, code=200, typ="application/json"):
