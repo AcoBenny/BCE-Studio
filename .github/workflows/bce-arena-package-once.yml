@@ -1,0 +1,78 @@
+name: BCE experimental Arena offline package (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-arena-package-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-arena-package-once
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '7879ecf395ba67a2b8f0b564acdd32b29701551d' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+      - name: Hash-pinned closure and experimental wrapper freeze
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne '7879ecf395ba67a2b8f0b564acdd32b29701551d') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $evidence = Join-Path $stage evidence
+          $wheels = Join-Path $stage wheels
+          New-Item -ItemType Directory -Path $evidence,$wheels | Out-Null
+          $lock = Join-Path $PWD 'research/mb2-neural/c25/arena-wrapper-build-requirements.txt'
+          $c25 = Join-Path $PWD 'research/mb2-neural/c25'
+          $report = [ordered]@{ schema='BCE-ARENA-EXE-INTERNAL-1'; source_commit=$env:GITHUB_SHA; status='HOLD'; distribution='NOT_REVIEWED'; steps=[ordered]@{}; lock_sha256=(Get-FileHash -Algorithm SHA256 $lock).Hash.ToLowerInvariant() }
+          function Save-Report { $report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $evidence qualification.json) }
+          function Native-Step($name,[scriptblock]$action) {
+            $sw=[Diagnostics.Stopwatch]::StartNew()
+            try { & $action; if ($LASTEXITCODE -ne 0) { throw "$name exit $LASTEXITCODE" }; $report.steps[$name]=@{status='PASS';seconds=$sw.Elapsed.TotalSeconds} }
+            catch { $report.steps[$name]=@{status='FAIL';detail=$_.Exception.Message}; throw }
+            finally { Save-Report }
+          }
+          Save-Report
+          Native-Step 'venv' { py -3.12 -m venv (Join-Path $stage venv) }
+          $py = Join-Path $stage 'venv/Scripts/python.exe'
+          Native-Step 'wheel_closure' { & $py -m pip download --disable-pip-version-check --require-hashes --only-binary=:all: -r $lock -d $wheels }
+          $report.wheels = @(Get-ChildItem $wheels -File | ForEach-Object { @{name=$_.Name;bytes=$_.Length;sha256=(Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()} })
+          Save-Report
+          Native-Step 'offline_install' { & $py -m pip install --no-index --find-links $wheels --require-hashes --only-binary=:all: -r $lock }
+          Native-Step 'pip_check' { & $py -m pip check }
+          & $py -VV | Set-Content -Encoding utf8 (Join-Path $evidence python-version.txt)
+          & $py -m pip list --format=json | Set-Content -Encoding utf8 (Join-Path $evidence build-packages.json)
+          Native-Step 'freeze' {
+            & $py -m PyInstaller --clean --noconfirm --noupx --onefile --name BCE-Arena-Installer --distpath (Join-Path $stage dist) --workpath (Join-Path $stage work) --specpath (Join-Path $stage spec) --paths $c25 (Join-Path $c25 arena_installer_entry.py)
+          }
+          $exe = Join-Path $stage 'dist/BCE-Arena-Installer.exe'
+          $report.exe = @{name='BCE-Arena-Installer.exe';bytes=(Get-Item $exe).Length;sha256=(Get-FileHash -Algorithm SHA256 $exe).Hash.ToLowerInvariant()}
+          Save-Report
+          Native-Step 'pe_x64' { & $py -c "import struct,sys; b=open(sys.argv[1],'rb').read(4096); p=struct.unpack_from('<I',b,60)[0]; assert b[:2]==b'MZ' and b[p:p+4]==b'PE\x00\x00' and struct.unpack_from('<H',b,p+4)[0]==0x8664" $exe }
+          # Prior UI/legacy PASS reused historically; new package tests verify the changed wrapper.
+          $report.status='WRAPPER_READY_FOR_PACKAGE'
+          Save-Report
+          # Freeze receipt explicitly carried into package and evidence.
+          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') '7879ecf395ba67a2b8f0b564acdd32b29701551d' $stage
+          if ($LASTEXITCODE -ne 0) { throw "Package qualification failed: $LASTEXITCODE" }
+          exit 0
+      - name: Preserve package evidence only (independent distribution gate)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-arena-package-evidence
+          path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/evidence/
+          retention-days: 1
+          if-no-files-found: warn
