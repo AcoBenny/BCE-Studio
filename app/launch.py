@@ -29,6 +29,7 @@ sys.path.insert(0, str(core_paths[0].parent))
 import install_core as core
 import arena_service
 import arena_workspace
+import second_brain
 import native_runtime
 
 PINS = APP / "pins.json"
@@ -83,7 +84,7 @@ def run(workspace, mode, port, no_browser, selftest=False, *, stop=None):
     theme_css = (root / "BCE-023" / "theme.css").read_bytes()
     with arena_workspace.session(workspace, protected=(REPO, root)) as data:
         with Store(data, exe) as store:
-            with arena_service.server(store, port, upstream_server, mode, theme_js, theme_css) as service:
+            with arena_service.server(second_brain.OwnedArena(store, data, arena_workspace.OWNER), port, upstream_server, mode, theme_js, theme_css) as service:
                 thread = threading.Thread(target=service.serve_forever, daemon=True)
                 thread.start()
                 try:
