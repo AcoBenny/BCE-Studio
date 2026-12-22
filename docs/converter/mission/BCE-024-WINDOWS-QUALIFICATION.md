@@ -109,3 +109,35 @@ public standard runner compute expected $0. EXE remains HOLD.
 Destination correction source 3ca21ead0014eb540714978eaede34374e5ef4cb;
 run 50992489919/job 157426097540, checkout PASS. G01/G02 FRESH, 729 files,
 5 parsed, 724 reused, 5563/5659 AST matches, 505 cross-layer links.
+
+## Run 4 verified SUCCESS — Windows source qualification
+Run 50992489919/job 157426097540 succeeded on Windows-2022 x64, source
+3ca21ead0014eb540714978eaede34374e5ef4cb. Artifact 17519561960 SHA-256
+473fc7aa76b24a3cf6a65acdc666782aa137d274c5b21e87e1f2de9909547075 verified
+against downloaded bytes and both ZIP CRCs. Exact preview SHA-256
+a3d066a819735190bc97c5e177fe76cfb3c00dc0653976013bf78f3d113e1613.
+CPython 3.12.16/NumPy 2.5.5, 29/29 actual synthetic checks PASS, Tk mapping
+PASS, 12.30665 s diagnostic wall, 82.656 s fresh bootstrap+diagnostic.
+Synthetic GGUF 62880 bytes -> verified Brain 66547 bytes, exact pinned digest,
+C17 generated without separate GGUF; Hybrid exact reuse and persistence
+across restart PASS; workspace roots and owner file preserved. Readiness
+seconds: symbolic .7031, GGUF .9543, C17 1.1016, Hybrid 1.0848/1.0861,
+symbolic restart .5385. No real-trained model, GPU, physical desktop or
+performance qualification. Independent historical 20 regression passes
+plus the failed C17 test fixed and passed and new parent-death control PASS
+at their original source scopes. WQ01 and WQ03 prior native evidence retained;
+WQ02 and WQ05 source E2E PASS. WQ04 real installer UI probe PASS (run 3),
+EXE build/installed converter HOLD. Canonicalization enabled conversion,
+but previous exact exception not captured, so root cause remains inferred.
+
+Next product work: separately admit converter source layout to the installed
+Arena candidate using externally trusted manifest/scope; current
+assembly.attach_arena_application attaches symbolic layout only, while
+launch.run_converter and start_center.command_for refuse packaged converter
+scope. Reuse C25B, not the legacy Studio EXE as installed Arena. Then compose
+reviewed/pinned runtime, wrapper/toolchain/notice inventory and perform
+experimental EXE build + isolated installed E2E, with remaining budget.
+Independent B03/R2/O2/O3 and HOLD_REFERENCE remain binding for release.
+No merge/Stable/real models. Four one-shot compute limits 35+35+30+25=125
+minutes, conservative taxable reservation $1.25, $0.75 remaining against
+$2; public standard compute expected $0, actual invoice/storage not observed.
