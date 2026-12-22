@@ -58,12 +58,12 @@ def main():
     payload.mkdir()
     lock = ROOT/"app/alpha/bootstrap-lock.json"
     ps = Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+    roles = step("arena_layout",lambda:assembly.attach_arena_application(payload,ROOT,converter=True))
+    roles.update(assembly.attach_arena_installer(payload))
     step("runtime_acquisition", lambda: execute([ps,"-NoLogo","-NoProfile","-NonInteractive",
         "-ExecutionPolicy","Bypass","-File",ROOT/"app/alpha/bootstrap.ps1",
         "-AcquireRuntimeOnly","-ApproveDependencyDownload"]))
     runtime = ROOT/(".bce-alpha-runtime-"+core.file_hash(lock)[1][:16])
-    roles = step("arena_layout",lambda:assembly.attach_arena_application(payload,ROOT,converter=True))
-    roles.update(assembly.attach_arena_installer(payload))
     rr, provenance = step("runtime_receipt",lambda:attach_runtime(payload,runtime,lock,
                                                    path_report=evidence/"runtime-paths.json"))
     roles.update(rr)
@@ -105,6 +105,8 @@ The frozen installer incorporates a separate build-host CPython and PyInstaller
 bootloader. Their actual notices and build metadata are collected below.
 """
     core.write_new(package/"README.txt",note.encode("utf-8"))
+    for name in ("qualification.json", "build-packages.json", "python-version.txt"):
+        core.write_new(package/("build-"+name), (evidence/name).read_bytes())
     def collect_notices():
         dest=package/"notices";dest.mkdir()
         entries=[]
