@@ -933,6 +933,7 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## research/mb2-neural/c25/
 
+- `research_mb2_neural_c25_arena_installer_entry_main` — research/mb2-neural/c25/arena_installer_entry.py:L17
 - `research_mb2_neural_c25_assembly_verify_payload` — research/mb2-neural/c25/assembly.py:L103
 - `research_mb2_neural_c25_assembly_read_limited` — research/mb2-neural/c25/assembly.py:L113
 - `research_mb2_neural_c25_assembly_verify_candidate` — research/mb2-neural/c25/assembly.py:L118

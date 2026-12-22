@@ -2242,6 +2242,13 @@
 - L34 G01 `research_mb2_neural_c24_test_registry_tests_test_text_reselection`
 - L37 G01 `research_mb2_neural_c24_test_registry_tests_test_text_reselection_complete`
 
+## research/mb2-neural/c25/arena_installer_entry.py
+
+- L17–55:0 `main` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_arena_installer_entry`
+- L17 G01 `research_mb2_neural_c25_arena_installer_entry_main`
+- L1 G01 `research_mb2_neural_c25_arena_installer_entry_rationale_1`
+
 ## research/mb2-neural/c25/installer_cli.py
 
 - L24–103:0 `_service` (FunctionDef)
