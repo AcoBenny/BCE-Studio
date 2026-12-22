@@ -232,3 +232,39 @@ G01/G02 refreshed 734 files, 4 parsed/730 reused, 5584/5680 AST matches,
 correction with explicit budget admission and exact installed E2E,
 then reviewed pinned wrapper toolchain/notice closure and authorized
 experimental EXE qualification. No repeated source diagnostic.
+
+
+## Run 7 — installed Windows qualification PASS (2026-12-22)
+Owner authorization: Free First, Paid Fallback, cumulative actual paid cap USD 5;
+public standard runner compute free per https://docs.github.com/en/actions/concepts/billing-and-usage.
+Historical USD 1.90 was a conservative hypothetical reservation, not confirmed charges.
+No paid runner used; account invoice/storage balance not observed. One-day small artifacts.
+Run 51038319028/job 157579744897, exact source 109ffc987b6aa5b4461729b2061cf9e410251c54,
+parent 2ba90a028198a2b174308ff940658e9aa8c396f2. Windows-2022 standard, first attempt,
+25-minute cap. Workflow and source guard verified, only new workflow added; existing driver
+unchanged, its parent pin explicitly rebound to authorized parent for this one-shot.
+SUCCESS; artifact 17538572492, 228718 bytes, downloaded archive SHA256
+33f2750eccc17690f9f388b1f2b50c13c3e805eb26d1dd87acbf16e16bc049ed and ZIP CRC verified.
+WQ04 INSTALLED_CONVERTER_PASS_EXE_HOLD, WQ05 INSTALLED_E2E_PASS, 29/29 installed
+synthetic controls PASS, all nine actual phase steps PASS, workspace_preserved=true.
+Private runtime 63.312s; layout .078s; inventory 7.203s; manifest 7.953s;
+setup and owned shortcut 53.516s; verification 3.969s; mapped Center 8.688s;
+installed converter E2E 19.953s; uninstall 11.750s. 4440-file manifest SHA256
+0891b61b35e0d1a833ac1e49781b499283f86076be151c9732c1411f56b40235.
+C17 generated without separate synthetic GGUF, Hybrid verified reuse and persistence,
+immutable payload verified after COM, owned shortcut removed and owner workspace unchanged.
+No historical source diagnostic replay, real model, physical GPU or independent review.
+
+## Graphify automation and EXE preparation
+Commit 44f7d576145d396746fc0be27db899785fe967bf introduces branch-only public
+Ubuntu standard push workflow, G01/G02 exact pinned local code-only checks,
+non-force graph-only commit after checking remote head, no docs-only trigger,
+no retry/PR input. Run 51038530886/job 157580460815 SUCCESS, readback
+857e31272d2d9230a924977c4c6b13b66adf8bb9: G02 736 files, 2 parsed/734 reused,
+5584/5680 AST matches, 508 cross-layer links. G01 unchanged and check passed,
+no semantic tokens. No new graph refresh needed for docs-only updates.
+Commit 9a97037e5c8f7cce2f2845f5dc00db209cd6174c records seven PyPI-published
+wheel hashes for experimental wrapper build toolchain (candidate pins only).
+Dependency download/closure validation, build, EXE, notices review, distribution
+and physical qualification remain NOT_RUN/HOLD. Existing legacy C25/B03 reviewed
+recipe not relaxed; distinguish experimental Arena wrapper from legacy Studio.
