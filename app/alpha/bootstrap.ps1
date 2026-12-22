@@ -1,6 +1,8 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
 param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly)
 $ErrorActionPreference = 'Stop'
+# Do not inherit PowerShell 7 module paths when executed by Windows PowerShell 5.1.
+$env:PSModulePath = Join-Path $PSHOME 'Modules'
 Set-StrictMode -Version Latest
 # Recovery launcher is placed at the root of the original preview. It never
 # replaces the previously hash-pinned preview files.
@@ -30,7 +32,14 @@ function Assert-Plain([string]$Path) {
         $p = $next
     }
 }
-function Hash([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Hash([string]$Path) {
+    $stream = [IO.File]::Open($Path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+    try {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try { ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-','').ToLowerInvariant() }
+        finally { $sha.Dispose() }
+    } finally { $stream.Dispose() }
+}
 function Invoke-Checked([string]$Exe,[string[]]$Arguments) {
     $script:nativeOutput = ''
     $script:nativeExit = $null

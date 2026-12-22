@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -174,8 +175,16 @@ def remove_shortcut(root, link, *, resuming=False):
 def native_link(candidate, target, system32, arguments="launch"):
     core.require(not os.path.lexists(candidate), "shortcut candidate already exists")
     native()
+    # Windows component-store hardlinks are legitimate only for this exact
+    # OS executable, never for manifests, payloads, roots or shortcut files.
+    buf = ctypes.create_unicode_buffer(32768)
+    size = ctypes.windll.kernel32.GetSystemDirectoryW(buf, len(buf))
+    core.require(0 < size < len(buf) and core.safe_dir(system32) == core.safe_dir(Path(buf.value)),
+                 "unexpected Windows system directory")
     powershell = core.safe_dir(system32 / "WindowsPowerShell" / "v1.0") / "powershell.exe"
-    core.no_link(powershell)
+    st = powershell.lstat()
+    core.require(stat.S_ISREG(st.st_mode) and not getattr(st, "st_file_attributes", 0) & 0x400
+                 and st.st_nlink >= 1, "unexpected system PowerShell file")
     # Paths only in environment, never interpolated into script.
     script = """$ErrorActionPreference='Stop'
 $w=New-Object -ComObject WScript.Shell
@@ -189,7 +198,8 @@ $r=$w.CreateShortcut($env:BCE_LINK)
 if ($r.TargetPath -ne $env:BCE_TARGET -or $r.Arguments -cne $env:BCE_ARGUMENTS -or $r.WorkingDirectory -ne [System.IO.Path]::GetDirectoryName($env:BCE_TARGET)) { throw 'Shortcut readback mismatch' }
 """
     env = clean_env(target.parent.parent, system32)
-    env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target), BCE_ARGUMENTS=arguments)
+    env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target), BCE_ARGUMENTS=arguments,
+               PSModulePath=str(powershell.parent / "Modules"))
     subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
                    cwd=target.parent, env=env, timeout=30, check=True)
 

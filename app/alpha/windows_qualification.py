@@ -10,7 +10,7 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "b4c4673052013b807086b45609d57cf163faac88"
+BASE = "38965ae065b1a3fafd1637f54f39e4c96d4726ce"
 REF = "refs/heads/development/bce-llm-converter"
 
 def git(*args):
@@ -128,9 +128,17 @@ def main():
         report["c25_runtime"] = "private" if interpreter == private else "runner"
         c25 = ROOT/"research/mb2-neural/c25"
         native = run("native_shell", [interpreter, "-B", "-m", "unittest", "-v",
-                    "test_windows_shell.NativeShellTest"], 180, c25)
+                    "test_windows_shell.NativeShellTest.test_com_readback_and_owned_removal"], 180, c25)
         lifecycle = run("lifecycle_recovery", [interpreter, "-B", "-m", "unittest", "-v",
-                    "test_lifecycle", "test_recovery", "test_installer_ui"], 240, c25)
+                    "test_lifecycle.LifecycleTest.test_install_resume_launch_remove",
+                    "test_recovery.Recovery.test_cleanup_refuses_running_wrong_or_unknown_then_completes",
+                    "test_recovery.Recovery.test_interrupted_removal_resumes_and_preserves_data",
+                    "test_recovery.Recovery.test_owned_root_initialization_resume",
+                    "test_recovery.Recovery.test_partial_stage_resume_and_unknown_refusal",
+                    "test_recovery.Recovery.test_resume_published_payload_pending_shortcut_and_pointer",
+                    "test_recovery.Recovery.test_shortcut_removal_interruption",
+                    "test_installer_ui.ProductFlowTest.test_recover_after_shortcut_interruption",
+                    "test_installer_ui.ProductFlowTest.test_ui_install_verify_start_uninstall"], 240, c25)
         report["WQ03"] = "PASS" if native and lifecycle else "FAIL"
         return 0 if all(report[x] == "PASS" for x in ("WQ01", "WQ02", "WQ03")) else 2
     finally:

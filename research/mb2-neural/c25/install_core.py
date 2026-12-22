@@ -6,6 +6,7 @@ native launch check and authorization. Serialized cooperative local user only.
 No downloads, shell commands, registry changes, models or dependency installation.
 """
 import contextlib
+import contextvars
 import hashlib
 import json
 import os
@@ -16,6 +17,7 @@ import stat
 
 SCHEMA = "BCE-C25-PACKAGE-1"
 MARKER = b"BCE-C25-APP-ROOT-1\n"
+_OWNER_HANDLES = contextvars.ContextVar("bce_owner_handles", default={})
 RESERVE = 16 * 1024**2
 MAX_FILES = 20000
 MAX_MANIFEST = 8 * 1024**2
@@ -177,8 +179,18 @@ def init(root):
 def checked_root(root):
     root = safe_dir(root)
     marker = root / ".bce-owner"
-    no_link(marker)
-    require(marker.read_bytes() == MARKER, "unowned application root")
+    st = no_link(marker)
+    # Windows byte-range locks prohibit reading the locked byte through a
+    # second handle, even in this process. Verify the same held lease handle.
+    handle = _OWNER_HANDLES.get().get(root)
+    if handle is None:
+        raw = marker.read_bytes()
+    else:
+        held = os.fstat(handle.fileno())
+        require(os.path.samestat(st, held) and held.st_nlink == 1, "owner identity changed")
+        handle.seek(0)
+        raw = handle.read(len(MARKER) + 1)
+    require(raw == MARKER, "unowned application root")
     safe_dir(root / "versions")
     return root
 
@@ -201,7 +213,7 @@ def lease(path):
             import fcntl
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            yield
+            yield f
         finally:
             if os.name == "nt":
                 f.seek(0)
@@ -215,8 +227,13 @@ def locked(root):
     root = checked_root(root)
     if os.path.lexists(root / ".operation-lock"):
         raise FileExistsError("legacy operation lock requires manual recovery")
-    with lease(root / ".bce-owner"):
-        yield root
+    with lease(root / ".bce-owner") as handle:
+        token = _OWNER_HANDLES.set({**_OWNER_HANDLES.get(), root: handle})
+        try:
+            checked_root(root)
+            yield root
+        finally:
+            _OWNER_HANDLES.reset(token)
 
 
 def write_new(path, raw):

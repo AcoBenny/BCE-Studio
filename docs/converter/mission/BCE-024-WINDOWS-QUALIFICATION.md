@@ -31,3 +31,24 @@ Source bccc4377b630c38a6a329925f5aad36ce64f1639; public GitHub run
 initial receipt. No second run authorized by this receipt.
 Graphify G01/G02 refreshed for exact source, 725 files (3 parsed, 722 reused),
 5554/5650 Python AST matches, 502 cross-layer links; FRESH.
+
+## Run 1 actual result — FAIL
+Run 50989610492, job 157416771184; checkout and preview composition PASS,
+bootstrap HOLD before dependency download (Windows PowerShell inherited
+module path; Get-FileHash unavailable), diagnostic export PASS (artifact
+17517368539, 1205 bytes, SHA-256 68314ef2486231b75f31c2b25bca13d948263d6740fc2eab9193b0a56081aac0).
+Native handle rename/collision/deletion PASS; COM shortcut failed system
+PowerShell file single-link check. Lifecycle 10/19 PASS, 9 same marker read
+PermissionError during Windows byte-range lease. GGUF/C17 NOT_RUN. Runner
+system Python 3.12.10 used for independent C25 tests, not private runtime.
+
+Material correction before second run: reset Windows PowerShell module path,
+stream SHA-256 using .NET; exact native system directory and regular non-reparse
+PowerShell permits OS component-store hardlinks only, not package files;
+reuse same leased owner handle for marker checks while preserving original
+byte-zero locking protocol and validate identity via stat. Three affected Linux
+methods PASS; native reread NOT_RUN pending second one-shot. Second attempt
+uses exact parent 38965ae065b1a3fafd1637f54f39e4c96d4726ce, 35-minute cap,
+only 10 failed C25 methods, full previously blocked diagnostic; aggregate
+70 minutes maximum and $0.70 conservative taxable compute reservation, public
+standard compute expected $0. No automatic retry.
