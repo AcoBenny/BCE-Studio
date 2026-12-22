@@ -194,3 +194,9 @@ Focused manifest path tests PASS, including refusal witnesses.
 One final 30 minute standard public runner cap, total 190 minutes and
 conservative $1.90 / $2 reserved, $0.10 remaining. No source E2E replay;
 previous runtime acquisition is required only on the fresh runner.
+
+Run 6 source bf8bcc966e4afb3fda119155d762154b44d9175b, run
+51003599580/job 157462329822, exact native checkout PASS. At this
+receipt qualification is in progress. G01/G02 refreshed: 734 files,
+4 parsed/730 reused, 5581/5677 matched AST, 507 cross-layer edges.
+No further runner initiated.

@@ -84,7 +84,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/mb2-neural/c20 | 22 |
 | research/mb2-neural/c21 | 1074 |
 | research/mb2-neural/c24 | 75 |
-| research/mb2-neural/c25 | 352 |
+| research/mb2-neural/c25 | 353 |
 | research/mb2-neural/c3 | 11 |
 | research/mb2-neural/c3-fix | 6 |
 | research/mb2-neural/c4 | 6 |
@@ -690,7 +690,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/test_build_governance.py` — 11 / 34
 - `research/mb2-neural/c25/test_distribution_entry.py` — 14 / 38
 - `research/mb2-neural/c25/test_install_core.py` — 15 / 56
-- `research/mb2-neural/c25/test_installed_converter.py` — 5 / 21
+- `research/mb2-neural/c25/test_installed_converter.py` — 6 / 27
 - `research/mb2-neural/c25/test_installer_ui.py` — 21 / 66
 - `research/mb2-neural/c25/test_lifecycle.py` — 4 / 15
 - `research/mb2-neural/c25/test_recovery.py` — 16 / 54
