@@ -1,0 +1,119 @@
+name: BCE AR02b Rust Native R2.1 targeted staging qualification (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-ar02b-stage-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-ar02b-stage-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'c4216b39ea5096e18fba2f42f83fee5e0ed64dfc' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          clean: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+      - name: Verify source identities and locked native build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne 'c4216b39ea5096e18fba2f42f83fee5e0ed64dfc') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $root = Join-Path $PWD 'research/bce-executable-memory'
+          $r2 = Join-Path $root 'BCE-022-R2'
+          $r21 = Join-Path $root 'BCE-022-R2.1'
+          py -3.12 -VV
+          if ($LASTEXITCODE -ne 0) { throw 'Python unavailable' }
+          rustc -Vv
+          if ($LASTEXITCODE -ne 0) { throw 'Rust unavailable' }
+          cargo --version
+          if ($LASTEXITCODE -ne 0) { throw 'Cargo unavailable' }
+          py -3.12 -B (Join-Path $root 'BCE-013/restore_frozen.py')
+          if ($LASTEXITCODE -ne 0) { throw 'Frozen checkout mismatch' }
+          $actual = py -3.12 -B (Join-Path $r21 'prepare_r21.py')
+          if ($LASTEXITCODE -ne 0) { throw 'Generator failed' }
+          $expected = Get-Content -Raw (Join-Path $r21 'generated.json')
+          $actualFile = Join-Path $env:RUNNER_TEMP 'ar02b-generated.json'
+          $actual | Set-Content -Encoding utf8 $actualFile
+          py -3.12 -B -c "import json,sys; from pathlib import Path; a,b=[json.loads(Path(p).read_text(encoding='utf-8-sig')) for p in sys.argv[1:]]; assert a==b and len(a['frozen_r2'])==14 and len(a['derived'])==2; print('AR02_GENERATED_16_PASS '+json.dumps(a,sort_keys=True))" $actualFile (Join-Path $r21 'generated.json')
+          if ($LASTEXITCODE -ne 0) { throw 'Generated SHA mismatch' }
+          $manifest = Join-Path $r2 'native/BCE-011-D/Cargo.toml'
+          $lock = Join-Path $r2 'native/BCE-011-D/Cargo.lock'
+          Write-Host "AR02_LOCK_SHA256 $((Get-FileHash -Algorithm SHA256 $lock).Hash.ToLowerInvariant())"
+          cargo build --manifest-path $manifest --locked --release
+          if ($LASTEXITCODE -ne 0) { throw 'Locked build failed' }
+          $buildExe = Join-Path $r2 'native/BCE-011-D/target/release/bce-native-runtime.exe'
+          $sha = (Get-FileHash -Algorithm SHA256 $buildExe).Hash.ToLowerInvariant()
+          Write-Host "AR02_BINARY_SHA256 $sha BYTES $((Get-Item $buildExe).Length)"
+          py -3.12 -B -c "import os,sys; from pathlib import Path; p=Path(sys.argv[1]); a=p.lstat(); f=p.open('rb'); b=os.fstat(f.fileno()); print('AR02_RAW_STAT',a,b,'attrs',getattr(a,'st_file_attributes',None)); f.close()" $buildExe
+          if ($LASTEXITCODE -ne 0) { throw 'Build stat failed' }
+          $stage = Join-Path $env:RUNNER_TEMP "bce-ar02-stage-$env:GITHUB_RUN_ID"
+          $receipt = py -3.12 -B app/native_stage.py --source $buildExe --stage-dir $stage --sha256 $sha
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate staging HOLD' }
+          Write-Host ('AR02_STAGE ' + ($receipt -join "`n"))
+          $exe = Join-Path $stage 'engine.exe'
+          Write-Host 'AR02_PE_X64_PASS'
+          "AR02_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "AR02_SHA=$sha" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Exact candidate paired Arena fixture and measured RAM
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $output = py -3.12 -B app/native_qualification.py --paired --exe $env:AR02_EXE --sha256 $env:AR02_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Arena paired candidate failed' }
+          Write-Host ("AR02_PAIRED " + ($output -join "`n"))
+          $r = ($output -join "`n") | ConvertFrom-Json
+          if ($r.status -ne 'PAIRED_FIXTURE_PASS_NOT_ADMITTED' -or $r.sha256 -ne $env:AR02_SHA) { throw 'Paired receipt invalid' }
+          if ($r.native.ram.status -eq 'NOT_OBSERVED' -or $r.reference.ram.status -eq 'NOT_OBSERVED') { Write-Host 'AR02_RAM_NOT_OBSERVED; no RAM claim' }
+      - name: Focused native recovery for new Windows binary
+        if: always() && env.AR02_EXE != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $previous = '2f553ac2f5103192570496ee9236ccc6deb74ff787ab1f9ab47596a71ec05358'
+          if ($env:AR02_SHA -eq $previous) {
+            Write-Host 'AR02_RECOVERY_REUSED exact historical R2.1 binary'
+          } else {
+            py -3.12 -B -u research/bce-executable-memory/BCE-022-R2.1/native_checks_r21.py --exe $env:AR02_EXE
+            if ($LASTEXITCODE -ne 0) { throw 'Changed binary focused recovery failed' }
+          }
+          if ((Get-FileHash -Algorithm SHA256 $env:AR02_EXE).Hash.ToLowerInvariant() -ne $env:AR02_SHA) { throw 'Candidate bytes changed' }
+          Write-Host 'AR02_RECOVERY_AND_DIGEST_PASS; binary ephemeral; no release or independent approval'
+      - name: Independent dependency inventory (not rights approval)
+        if: always() && env.AR02_EXE != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifest = Join-Path $PWD 'research/bce-executable-memory/BCE-022-R2/native/BCE-011-D/Cargo.toml'
+          $exe = $env:AR02_EXE
+          # Locked dependency metadata only; no new fetch or license approval claim.
+          $metadata = cargo metadata --manifest-path $manifest --locked --offline --filter-platform x86_64-pc-windows-msvc --format-version 1
+          if ($LASTEXITCODE -ne 0) { throw 'Offline dependency metadata failed' }
+          $m = ($metadata -join "`n") | ConvertFrom-Json
+          $inventory = @($m.packages | ForEach-Object { @{name=$_.name;version=$_.version;license=$_.license;source=$_.source} })
+          Write-Host ('AR02_DEPENDENCY_INVENTORY ' + ($inventory | ConvertTo-Json -Depth 4 -Compress))
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $dumpbin = Get-ChildItem (Join-Path $vs 'VC/Tools/MSVC') -Directory | Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName 'bin/Hostx64/x64/dumpbin.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $dumpbin) { throw 'PE dependency inspector unavailable' }
+          & $dumpbin /DEPENDENTS $exe
+          if ($LASTEXITCODE -ne 0) { throw 'Direct dependency inventory failed' }
+          Write-Host 'AR02_DEPENDENCY_INVENTORY_PASS; no rights clearance'
