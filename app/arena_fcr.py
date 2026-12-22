@@ -1,4 +1,4 @@
-"""AR04: source-only Main Brain route to the original FCR015 structured API."""
+"""AR04/05: source-only Main Brain route to original FCR015 and Carrier goals."""
 from contextlib import contextmanager
 import json
 import os
@@ -25,6 +25,28 @@ FILES = frozenset("BCE-FCR"+p for p in (
     "008/experiment.py", "012/prototype.py", "013/product.py", "014/pilot.py",
     "015/c25_scope.py", "015/studio.py"))
 CAP = 64 * 1024 * 1024
+GOAL_HANDLER = "BCE-FCR015/studio.py:operate(goal) -> execute_goal -> carrier_spark.solve_memory"
+GOAL_FILES = frozenset("BCE-FCR015/"+p for p in
+                       ("carrier_spark.py","cer_foundation.py","cognitive_ops.py"))
+
+def goal_pins():
+    """Optional narrow goal extension; the historical 15-file pin remains unchanged."""
+    path=APP/"fcr-goal-pins.json"
+    core.require(core.no_link(path).st_size<=4096,"goal pin cap")
+    pins=json.loads(path.read_bytes())
+    core.require(type(pins) is dict and set(pins)==GOAL_FILES,"goal source inventory")
+    for rel,row in pins.items():
+        p=ROOT/rel
+        core.safe_dir(p.parent)
+        core.require(type(row) is dict and set(row)=={"size","sha256"} and
+                     core.no_link(p).st_size<=128*1024 and
+                     core.file_hash(p)==(row["size"],row["sha256"]),"goal source pin mismatch")
+    return sb.key(pins)
+
+def goal_available():
+    try:return goal_pins()
+    except (OSError,ValueError,TypeError,KeyError):return None
+
 
 def verify():
     core.require(not (REPO/"installer"/"install_core.py").exists(), "FCR015 source mode only")
@@ -97,6 +119,51 @@ def packet(p):
                 core.require(type(r["revision"]) is int and 0<=r["revision"]<2**31 and
                              type(r["sign"]) is int and r["sign"] in (-1,1),"FCR evidence value")
 
+def goal_request(body):
+    """Only finite state8 programs deriving inputs from current FCR evidence.
+    No caller-supplied factual clues, C3 mutation/cache, arbitrary paths or models.
+    """
+    core.require(set(body)=={"program","memory","second_brain"},"goal envelope")
+    p,m=body["program"],body["memory"]
+    core.require(type(p) is dict and set(p)=={"goal","clues","rules","operators","budget"}
+                 and p["clues"]==[] and type(p["budget"]) is int and 1<=p["budget"]<=2000,
+                 "finite evidence-only program")
+    def ident(x):
+        name(x)
+        core.require(len(x)<=64,"goal identifier")
+    ident(p["goal"])
+    core.require(type(m) is list and 1<=len(m)<=4,"goal memory bindings")
+    inputs=set()
+    for b in m:
+        core.require(type(b) is dict and set(b)=={"input","seeds","fact"}
+                     and type(b["seeds"]) is list and 1<=len(b["seeds"])<=8,
+                     "goal binding")
+        ident(b["input"]);ident(b["fact"])
+        for seed in b["seeds"]:ident(seed)
+        core.require(b["input"] not in inputs,"duplicate goal input")
+        inputs.add(b["input"])
+    tables=p["operators"]
+    core.require(type(tables) is dict and 1<=len(tables)<=8,"goal operators")
+    for k,t in tables.items():
+        ident(k)
+        core.require(type(t) is list and len(t)==8 and all(type(v) is int for v in t)
+                     and sorted(t)==list(range(8)),"state8 permutation")
+    rules=p["rules"]
+    core.require(type(rules) is list and 1<=len(rules)<=16,"goal rule limit")
+    ids=set()
+    for r in rules:
+        core.require(type(r) is list and len(r)==7,"goal rule")
+        rid,out,unit,args,units,op,param=r
+        ident(rid);ident(out)
+        core.require(rid not in ids and out not in inputs and unit=="state8" and
+                     type(args) is list and len(args)==1 and units==["state8"] and
+                     op=="permute" and type(param) is list and 1<=len(param)<=8,
+                     "goal rule domain")
+        ident(args[0])
+        for k in param:
+            ident(k);core.require(k in tables,"unbound goal operator")
+        ids.add(rid)
+
 def request(op, body):
     core.require(type(body) is dict,"FCR request")
     if op=="import":
@@ -109,11 +176,13 @@ def request(op, body):
                      type(body["limit"]) is int and 1<=body["limit"]<=128,"FCR query fields")
         for s in body["seeds"]:name(s)
         name(body["fact"])
+    elif op=="goal":
+        goal_request(body)
     else:
         core.require(op=="verify" and not body,"FCR operation not admitted")
 
 class Adapter:
-    operations=("import","query")
+    operations=("import","query","goal")
     def __init__(self, owner, pins):
         self.owner=owner
         self.pins=pins
@@ -125,7 +194,7 @@ class Adapter:
         core.require(not self.held,"FCR recovery review required")
         return {"mode":"fcr015","engine":BACKEND,"status":"STRUCTURED_EXPERIMENTAL",
                 "source_sha256":self.pins,"initialized":(self.owner.root/"memory.db").exists(),
-                "second_brain":ref(self.owner),"native_fallback":False}
+                "second_brain":ref(self.owner),"goal_source_sha256":goal_available(),"native_fallback":False}
     def _execute(self,op,body):
         self.owner.check()
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(("PYTHON","FCR"))}
@@ -149,13 +218,19 @@ class Adapter:
         request(op,body)
         before=self.state()["second_brain"]
         sb.require_current(body["second_brain"],before)
-        if op=="query":
+        if op=="goal":goal_identity=goal_pins()
+        if op in ("query","goal"):
             core.require((self.owner.root/"memory.db").exists(),"FCR import first")
         out=self._execute(op,body)
         after=self.state()["second_brain"]
         core.require(out["source_sha256"]==self.pins and out["before"]==before and
                      out["after"]==after,"FCR worker identity changed")
-        if op=="query":core.require(before==after,"FCR query changed revision")
+        if op in ("query","goal"):core.require(before==after,"FCR read changed revision")
+        if op=="goal":
+            core.require(out["goal_source_sha256"]==goal_identity==goal_pins(),"goal source changed")
+            return {"mode":"fcr015","handler":GOAL_HANDLER,"source_sha256":self.pins,
+                    "goal_source_sha256":goal_identity,"before":before,
+                    "second_brain":after,"result":out["result"]}
         return {"mode":"fcr015","handler":HANDLER,"source_sha256":self.pins,
                 "before":before,"second_brain":after,"result":out["result"]}
 
@@ -204,11 +279,26 @@ def worker(root, incoming):
             path=Path(tmp)/"packet.json"
             path.write_bytes(core.canonical(body["packet"]))
             result=studio.operate("import",packet=str(path))
+    elif op=="goal":
+        core.require(db.exists(),"FCR import first")
+        goal_identity=goal_pins()
+        import carrier_spark
+        for rel in GOAL_FILES:
+            loaded=sys.modules.get(Path(rel).stem)
+            core.require(loaded is not None and Path(loaded.__file__).resolve()==ROOT/rel,
+                         "goal import closure mismatch")
+        with tempfile.TemporaryDirectory(prefix="bce-fcr-goal-") as tmp:
+            path=Path(tmp)/"program.json";target=Path(tmp)/"output.json"
+            path.write_bytes(core.canonical({**body["program"],"memory":body["memory"]}))
+            result=studio.operate("goal",path=str(path),target=str(target))
+        core.require(result.get("status") in ("OK","UNKNOWN","CONFLICT","HOLD"),
+                     "unexpected goal status")
     else:
         core.require(db.exists(),"FCR import first")
         result=studio.operate("ask",seed=body["seeds"],fact=body["fact"],word=None,limit=body["limit"])
     after=ref(owner)
-    return {"source_sha256":pins,"before":before,"after":after,"result":result}
+    return {"source_sha256":pins,"before":before,"after":after,"result":result,
+            **({"goal_source_sha256":goal_identity} if op=="goal" else {})}
 
 if __name__=="__main__":
     try:
