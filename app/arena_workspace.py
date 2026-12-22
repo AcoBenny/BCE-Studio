@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 import install_core as core
+import second_brain
 
 NAME = "arena-v1"
 OWNER = b"BCE-ARENA-WORKSPACE-1\n"
@@ -39,7 +40,7 @@ def check_entries(root):
 @contextmanager
 def session(workspace, protected=()):
     """Reuse C25B kernel lease and recover only our receipted empty legacy lock."""
-    workspace = core.safe_dir(workspace)
+    workspace = second_brain.external_directory(workspace)
     for path in protected:
         p = Path(path).absolute()
         core.require(not workspace.is_relative_to(p) and not p.is_relative_to(workspace),
