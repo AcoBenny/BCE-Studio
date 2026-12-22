@@ -123,9 +123,15 @@ def converter_ready(port, mode, expected):
         response = conn.getresponse(); page = response.read(65536)
         token = re.search(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"', page)
         core.require(response.status == 200 and token is not None, "converter UI not ready")
-        conn.request("GET", "/converter-state",
+        conn.request("GET", "/fcr-state" if mode == "fcr015" else "/converter-state",
                      headers={"X-BCE-Session": token[1].decode("ascii")})
         response = conn.getresponse(); state = json.loads(response.read(65536))
+        if mode == "fcr015":
+            core.require(response.status == 200 and state["mode"] == mode and
+                         state["engine"] == backend and state["status"] == "STRUCTURED_EXPERIMENTAL"
+                         and state["second_brain"]["namespace"] == "fcr015-structured"
+                         and state["source_sha256"] == expected, "FCR015 not ready")
+            return
         digest_field = "source_sha256" if mode == "gguf" else "brain_sha256"
         status = "INSPECTION_REQUIRED" if mode == "gguf" else "LOADED_EXPERIMENTAL"
         core.require(response.status == 200 and state["mode"] == mode and
@@ -146,21 +152,32 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
     if packaged_core.is_file():
         converter.installed_scope()
     phase("import_converter")
-    product, redact = converter.source_product()
-    phase("open_profile")
-    if mode == "gguf":
-        target = converter.selected_target(workspace, brain, target)
-    with converter.session(workspace, mode, profile, create, budget, product, brain, expected) as p:
+    if mode == "fcr015":
+        import arena_fcr
+        phase("open_profile")
+        context=arena_fcr.session(workspace,create)
+    else:
+        product, redact = converter.source_product()
+        phase("open_profile")
+        if mode == "gguf":
+            target = converter.selected_target(workspace, brain, target)
+        context=converter.session(workspace, mode, profile, create, budget, product, brain, expected)
+    with context as p:
         phase("create_adapter")
-        adapter = (converter.ConversionAdapter(product, p, brain, expected, target, redact)
-                   if mode == "gguf" else converter.Adapter(mode, product, p, brain, expected, redact))
+        if mode == "fcr015":
+            adapter=p
+            expected=p.pins
+        else:
+            adapter = (converter.ConversionAdapter(product, p, brain, expected, target, redact)
+                       if mode == "gguf" else converter.Adapter(mode, product, p, brain, expected, redact))
+        prefix = "fcr" if mode == "fcr015" else "converter"
         assets = []
-        for name in ("converter.html", "converter.js", "converter.css"):
+        for name in (prefix+".html", prefix+".js", prefix+".css"):
             path = APP / name
             core.require(core.no_link(path).st_size <= 65536, "converter UI cap")
             assets.append(path.read_bytes())
         phase("bind_http")
-        with arena_service.converter_server(adapter, port, upstream, *assets) as service:
+        with arena_service.converter_server(adapter, port, upstream, *assets, prefix="/"+prefix) as service:
             thread = threading.Thread(target=service.serve_forever, daemon=True)
             thread.start()
             try:
@@ -230,7 +247,7 @@ def main(argv=None):
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--data", type=Path, help="existing separate workspace directory")
     choice.add_argument("--selftest", action="store_true", help="readiness in a disposable workspace")
-    p.add_argument("--product-mode", choices=("symbolic", "c17", "hybrid", "gguf"), default="symbolic")
+    p.add_argument("--product-mode", choices=("symbolic", "c17", "hybrid", "gguf", "fcr015"), default="symbolic")
     p.add_argument("--engine", choices=("native", "reference"))
     p.add_argument("--brain", type=Path)
     p.add_argument("--brain-sha")
@@ -251,6 +268,9 @@ def main(argv=None):
     if a.product_mode == "symbolic":
         if not a.engine or any(v is not None for v in (a.brain, a.brain_sha, a.profile, a.budget_mib, *gguf)) or a.create_profile:
             p.error("symbolic mode needs --engine; converter options forbidden")
+    elif a.product_mode == "fcr015":
+        if a.selftest or a.engine or any(v is not None for v in (a.brain,a.brain_sha,a.profile,a.budget_mib,*gguf)):
+            p.error("FCR015 needs --data and optional --create-profile only")
     elif a.product_mode == "gguf":
         if a.selftest or a.engine or a.brain or a.brain_sha or not all((*gguf, a.profile)):
             p.error("gguf mode needs --data, --source, --source-sha, --target and --profile only")
