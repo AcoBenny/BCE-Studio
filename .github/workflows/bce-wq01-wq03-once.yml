@@ -1,0 +1,47 @@
+name: BCE Windows Qualification WQ01-WQ03 (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-wq01-wq03-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-wq01-wq03-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'b4c4673052013b807086b45609d57cf163faac88' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          ref: refs/heads/development/bce-llm-converter
+          fetch-depth: 2
+          clean: false
+          persist-credentials: false
+          lfs: false
+      - name: Native private-runtime and lifecycle qualification
+        shell: pwsh
+        run: |
+          python -B app/alpha/windows_qualification.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve synthetic qualification evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-wq-evidence
+          path: ${{ runner.temp }}/bce-wq-${{ github.run_id }}/evidence/
+          retention-days: 1
+          if-no-files-found: warn

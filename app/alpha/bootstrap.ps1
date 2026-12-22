@@ -1,5 +1,5 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
-param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime)
+param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 # Recovery launcher is placed at the root of the original preview. It never
@@ -133,6 +133,7 @@ function Check-Runtime([string]$Base) {
 }
 try {
     if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Windows x64 native required' }
+    if ($VerifyRuntimeOnly -and (-not $ReuseParentRuntime -or $RecoveryStage -or $ApproveDependencyDownload)) { throw 'Verify-only requires parent runtime reuse without download approval' }
     Assert-Plain $root
     Assert-Plain $lockFile
     $spec = Get-Content -LiteralPath $lockFile -Raw | ConvertFrom-Json
@@ -187,7 +188,7 @@ try {
     } else {
         $phase='consent'
         Write-Host 'BCE will download pinned uv, Python and NumPy into this private folder (no global install).'
-        if ((Read-Host 'Continue? [Y/N]') -notmatch '^[Yy]$') { throw 'Dependency download declined' }
+        if (-not $ApproveDependencyDownload -and (Read-Host 'Continue? [Y/N]') -notmatch '^[Yy]$') { throw 'Dependency download declined' }
         $stage = Join-Path $root ('.bce-alpha-stage-'+$runId)
         [IO.Directory]::CreateDirectory($stage) | Out-Null
         $phase='download_uv'
@@ -223,6 +224,7 @@ try {
         Publish-ExactRuntime (Split-Path -Parent $python)
         Check-Runtime $runtime
     }
+    if ($VerifyRuntimeOnly) { Write-Host 'Verified parent runtime; no download or diagnostic replay'; return }
     $phase='diagnostic'
     $nativeOutput = ''; $nativeExit = $null
     $env:BCE_ALPHA_RUNTIME_LOCK_SHA256=$lockHash
