@@ -15,7 +15,7 @@ import install_core as core
 import installer_cli as cli
 from lifecycle import Lifecycle
 
-BASE = "477381ad436c864da9edbea665f3714ff7c6b1e7"
+BASE = "eff1ef3bb8c56d132be45b61873ae12e306d2e90"
 VERSION = "1.0.0-wq04"
 REF = "refs/heads/development/bce-llm-converter"
 
@@ -33,7 +33,7 @@ def context():
                  "qualification lineage")
     return sha
 
-def attach_runtime(payload, runtime, lock):
+def attach_runtime(payload, runtime, lock, *, path_report=None):
     """Only copy receipt-owned verified bytes, with no test/model/data injection."""
     spec = json.loads(lock.read_bytes())
     lock_sha = core.file_hash(lock)[1]
@@ -42,6 +42,20 @@ def attach_runtime(payload, runtime, lock):
     core.require(r["schema"] == "BCE-ALPHA-RUNTIME-1" and r["lock_sha256"] == lock_sha, "runtime receipt")
     prefix = spec["python_key"] + "/"
     dest = payload/"runtime"
+    # Report every non-admitted upstream filename before writing any runtime
+    # bytes. These are public dependency members, never user paths.
+    rejected = []
+    for item in r["files"]:
+        name = item["path"]
+        try:
+            core.require(name.startswith(prefix), "runtime inventory scope")
+            core.relpath("runtime/" + name[len(prefix):])
+        except ValueError as exc:
+            rejected.append({"member": name, "reason": str(exc)})
+    if path_report is not None:
+        path_report.write_text(json.dumps({"rejected": rejected,"files":len(r["files"])},
+                                          indent=2),encoding="utf-8")
+    core.require(not rejected, "runtime filename admission refused; inspect runtime-paths.json")
     dest.mkdir()
     roles = {}
     seen = set()
@@ -51,8 +65,9 @@ def attach_runtime(payload, runtime, lock):
         seen.add(name)
         rel = name[len(prefix):]
         # All runtime files are subject to C25 path/model exclusions.
-        out = dest/core.relpath(rel)
-        source = runtime/"python"/core.relpath(name)
+        path = core.relpath("runtime/"+rel)
+        out = payload/path
+        source = runtime/"python"/spec["python_key"]/Path(*path.parts[1:])
         core.safe_dir(source.parent)
         raw = source.read_bytes()
         core.require(core.file_hash(source) == (item["size"], item["sha256"]) and
@@ -102,7 +117,7 @@ def main():
         payload=base/"prepared";payload.mkdir()
         roles=step("converter_layout",lambda:assembly.attach_arena_application(payload,ROOT,converter=True))
         roles.update(assembly.attach_arena_installer(payload))
-        runtime_roles,provenance=step("runtime_inventory",lambda:attach_runtime(payload,runtime,lock))
+        runtime_roles,provenance=step("runtime_inventory",lambda:attach_runtime(payload,runtime,lock,path_report=evidence/"runtime-paths.json"))
         roles.update(runtime_roles)
         raw=step("manifest",lambda:core.make_manifest(payload,VERSION,roles))
         manifest=base/"manifest.json";core.write_new(manifest,raw)

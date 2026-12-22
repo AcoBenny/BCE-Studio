@@ -55,9 +55,14 @@ def relpath(value):
     require(isinstance(value, str) and 0 < len(value) <= 240, "invalid path")
     path = PurePosixPath(value)
     require(bool(path.parts) and path.as_posix() == value and not path.is_absolute(), "noncanonical path")
+    # Runtime archives contain ordinary Windows names such as GMT+1 and
+    # script (dev).tmpl. Admit the additional ASCII punctuation only in
+    # the explicit runtime subtree; preserve all traversal, device, stream,
+    # suffix, link, collision and ownership checks.
+    pattern = r"[A-Za-z0-9_. +()\[\]@,=!'-]+" if path.parts[0] == "runtime" else r"[A-Za-z0-9_. -]+"
     for part in path.parts:
-        require(re.fullmatch(r"[A-Za-z0-9_. -]+", part) and part not in (".", "..")
-                and not part.endswith((".", " ")) and not DEVICE.fullmatch(part.split(".")[0]),
+        require(re.fullmatch(pattern, part) and part not in (".", "..")
+                and not part.endswith((".", " ")) and not DEVICE.fullmatch(part.split(".")[0].rstrip(" ")),
                 "unsafe Windows path")
     require(path.suffix.lower() not in FORBIDDEN, "model or user data forbidden")
     return path

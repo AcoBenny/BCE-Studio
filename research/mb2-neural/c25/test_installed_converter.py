@@ -31,6 +31,21 @@ class InstalledScope(unittest.TestCase):
                 cli.center_scope(payload,manifest)
             with self.assertRaises(ValueError):
                 core.verify_payload(payload,manifest)
+    def test_runtime_filename_admission_preserves_c25_boundaries(self):
+        names = ["runtime/tcl/tcl8.6/tzdata/Etc/GMT+1",
+                 "runtime/Lib/site-packages/script (dev).tmpl"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            for name in names:
+                p=root/core.relpath(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b"fixture")
+            raw=core.make_manifest(root,"1.0.0-test",{name:"runtime" for name in names})
+            core.verify_payload(root,core.parse_manifest(raw,core.digest(raw)))
+        for bad in ("app/GMT+1", "runtime/../escape", "runtime/aux.txt",
+                    "runtime/CON .txt", "runtime/stream:evil", "runtime/a.",
+                    "runtime/a ", "runtime/model.gguf", "runtime/x.pth", "runtime/a\\b"):
+            with self.subTest(path=bad), self.assertRaises(ValueError):
+                core.relpath(bad)
+
     def test_legacy_scope_not_admitted(self):
         with tempfile.TemporaryDirectory() as tmp:
             payload=pathlib.Path(tmp)

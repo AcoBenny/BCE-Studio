@@ -182,3 +182,15 @@ converter layout PASS; unsafe Windows path refused before manifest
 creation. The exact upstream filename was not reported. Native installed
 lifecycle/E2E NOT_RUN. Graphify 733 files, 13 parsed/720 reused,
 5580/5676 AST matches, 506 cross-layer edges. No EXE build.
+
+Run 6 material correction: runtime subtree admits ordinary safe ASCII
+filename punctuation (e.g. Tcl timezone GMT+1, script (dev).tmpl). The
+first runner's exact offending filename remains UNKNOWN, so this is a
+targeted compatibility correction rather than a demonstrated exact name.
+Generic paths remain strict. Windows device/ADS/traversal/trailing
+dot/space, model suffix, links, ownership, manifest SHA and case collision
+controls remain. All denied receipt filenames now exported before copying.
+Focused manifest path tests PASS, including refusal witnesses.
+One final 30 minute standard public runner cap, total 190 minutes and
+conservative $1.90 / $2 reserved, $0.10 remaining. No source E2E replay;
+previous runtime acquisition is required only on the fresh runner.
