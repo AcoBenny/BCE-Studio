@@ -1,0 +1,763 @@
+{
+  "schema": "BCE_AR02B_runner_receipt_v1",
+  "run_id": 51057069620,
+  "job_id": 157643531253,
+  "attempt": 1,
+  "source": "f966d0339cc3391aa65768433be1caf7caca7558",
+  "workflow": ".github/workflows/bce-ar02b-stage-once.yml",
+  "host": "windows-2022",
+  "runner_status": "success",
+  "eligibility": "public standard compute free; actual account billing not observed",
+  "build": {
+    "python": "3.12.10",
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "lock_sha256": "bdbf853a8a18c38539c6b28eb692de90eebbec36ca42f03d8f047ccc08a867d6",
+    "duration_seconds": 56.73,
+    "generated": {
+      "derived": {
+        "native_checks_r21.py": "78be989f5f05862ac7f128452a6731a40fb3b002",
+        "test_adapter_r21.py": "c0c18a5ff784a241224b6d875ecbfdac54ddff8b"
+      },
+      "frozen_r2": {
+        "cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de",
+        "imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+        "native/BCE-011-A/Cargo.toml": "f29bd4c3a45e86ad296452a9e805150e3850dfba",
+        "native/BCE-011-A/src/lib.rs": "e092bc42f0c57fbf3b014e1de3b6154b34f96dba",
+        "native/BCE-011-B/Cargo.toml": "c56cb3d710a1055da6e8accaeb0998146955b530",
+        "native/BCE-011-B/src/lib.rs": "dd64e2f27154fe6719b5ca7894765f41920f3915",
+        "native/BCE-011-D/Cargo.lock": "0417f439ea9efe274543d668b67ddc465be7a3b5",
+        "native/BCE-011-D/Cargo.toml": "dcaf8d864e186169db8480e2e9961ea2c7c79404",
+        "native/BCE-011-D/src/lib.rs": "857bb6914226bfcea29f32f5897f5251894842ec",
+        "native/BCE-011-D/src/main.rs": "324e59dc4e5d30d18f8dccf7f49f05a3cdf17848",
+        "plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+        "qualify_r2.py": "d3da2ff7b29303b325924bf909f59a118f2883d9",
+        "session_r2.py": "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6",
+        "test_port_r2.py": "af5410a0534c64a796b7d447a0890ff41de81707"
+      }
+    },
+    "sha256": "7abfebca4606f7b7fa292756240cd1f84a1db94832eace1496226f266327bd37",
+    "bytes": 2872832,
+    "raw_stat": "os.stat_result(st_mode=33279, st_ino=562949953424127, st_dev=6207186740807685721, st_nlink=2, st_uid=0, st_gid=0, st_size=2872832, st_atime=1797942456, st_mtime=1797942456, st_ctime=1797942455) os.stat_result(st_mode=33206, st_ino=562949953424127, st_dev=6207186740807685721, st_nlink=2, st_uid=0, st_gid=0, st_size=2872832, st_atime=1797942456, st_mtime=1797942456, st_ctime=1797942457) attrs 8224"
+  },
+  "stage": {
+    "bytes": 2872832,
+    "path": "D:\\a\\_temp\\bce-ar02-stage-51057069620\\engine.exe",
+    "sha256": "7abfebca4606f7b7fa292756240cd1f84a1db94832eace1496226f266327bd37",
+    "source_links": 2,
+    "staged_links": 1,
+    "status": "STAGED_EXACT_BYTES_NOT_QUALIFIED"
+  },
+  "pe": "x64 PE32+ PASS",
+  "paired": {
+    "host": "Windows-2022Server-10.0.20348-SP0",
+    "native": {
+      "engine": "Rust native",
+      "latency": {
+        "fixture_total_ms": 759.028399999977,
+        "median_ms": 8.62429999995129,
+        "verified_query_ms": [
+          10.009900000000016,
+          8.55010000003631,
+          8.637700000008408,
+          8.62429999995129,
+          8.565799999985302
+        ]
+      },
+      "ram": {
+        "definition": "20ms requested interval; observed simultaneous tree sum, lower bound",
+        "incomplete_samples": 1,
+        "max_sampled_processes": 2,
+        "peak_sampled_tree_private_bytes": 19488768,
+        "peak_sampled_tree_ws_bytes": 34754560,
+        "samples": 38,
+        "status": "SAMPLED_INCOMPLETE"
+      },
+      "semantic": {
+        "initial_rows": [
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "a",
+                "b"
+              ],
+              "kind": "fact"
+            },
+            "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+            "slot": 1,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "b",
+                "z"
+              ],
+              "kind": "fact"
+            },
+            "id": "571841a6ffcac7c854ed1c4daaf7f9f6d42dee425f8d4d71119f927aec8b06bb",
+            "slot": 2,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "edge",
+                  "?x",
+                  "?y"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?y"
+              ],
+              "kind": "rule"
+            },
+            "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+            "slot": 3,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "reach",
+                  "?x",
+                  "?y"
+                ],
+                [
+                  "edge",
+                  "?y",
+                  "?z"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?z"
+              ],
+              "kind": "rule"
+            },
+            "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+            "slot": 4,
+            "source": "AR02 owned synthetic fixture"
+          }
+        ],
+        "query": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "reopen": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "restored": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "restored_rows": [
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "a",
+                "b"
+              ],
+              "kind": "fact"
+            },
+            "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+            "slot": 1,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "b",
+                "z"
+              ],
+              "kind": "fact"
+            },
+            "id": "571841a6ffcac7c854ed1c4daaf7f9f6d42dee425f8d4d71119f927aec8b06bb",
+            "slot": 2,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "edge",
+                  "?x",
+                  "?y"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?y"
+              ],
+              "kind": "rule"
+            },
+            "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+            "slot": 3,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "reach",
+                  "?x",
+                  "?y"
+                ],
+                [
+                  "edge",
+                  "?y",
+                  "?z"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?z"
+              ],
+              "kind": "rule"
+            },
+            "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+            "slot": 4,
+            "source": "AR02 owned synthetic fixture"
+          }
+        ],
+        "revoked": {
+          "matches": [],
+          "status": "UNKNOWN",
+          "verified": false
+        },
+        "unknown": {
+          "matches": [],
+          "status": "UNKNOWN",
+          "verified": false
+        }
+      },
+      "status": "NATIVE_FIXTURE_ONLY_NOT_ADMITTED"
+    },
+    "reference": {
+      "engine": "Python reference",
+      "latency": {
+        "fixture_total_ms": 535.9046000000376,
+        "median_ms": 3.6476000000220665,
+        "verified_query_ms": [
+          3.8273000000117463,
+          3.7426999999752297,
+          3.4397000000012667,
+          3.6476000000220665,
+          3.4628000000225256
+        ]
+      },
+      "ram": {
+        "definition": "20ms requested interval; observed simultaneous tree sum, lower bound",
+        "incomplete_samples": 0,
+        "max_sampled_processes": 1,
+        "peak_sampled_tree_private_bytes": 18935808,
+        "peak_sampled_tree_ws_bytes": 30187520,
+        "samples": 51,
+        "status": "SAMPLED"
+      },
+      "semantic": {
+        "initial_rows": [
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "a",
+                "b"
+              ],
+              "kind": "fact"
+            },
+            "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+            "slot": 1,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "b",
+                "z"
+              ],
+              "kind": "fact"
+            },
+            "id": "571841a6ffcac7c854ed1c4daaf7f9f6d42dee425f8d4d71119f927aec8b06bb",
+            "slot": 2,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "edge",
+                  "?x",
+                  "?y"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?y"
+              ],
+              "kind": "rule"
+            },
+            "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+            "slot": 3,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "reach",
+                  "?x",
+                  "?y"
+                ],
+                [
+                  "edge",
+                  "?y",
+                  "?z"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?z"
+              ],
+              "kind": "rule"
+            },
+            "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+            "slot": 4,
+            "source": "AR02 owned synthetic fixture"
+          }
+        ],
+        "query": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "reopen": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "restored": {
+          "matches": [
+            [
+              "reach",
+              "a",
+              "z"
+            ]
+          ],
+          "status": "OK",
+          "verified": true
+        },
+        "restored_rows": [
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "a",
+                "b"
+              ],
+              "kind": "fact"
+            },
+            "id": "666a874e9fb50b5cedd22f59d4c5c728fa1a825ea8fce4db21a6b88d1948569b",
+            "slot": 1,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "atom": [
+                "edge",
+                "b",
+                "z"
+              ],
+              "kind": "fact"
+            },
+            "id": "571841a6ffcac7c854ed1c4daaf7f9f6d42dee425f8d4d71119f927aec8b06bb",
+            "slot": 2,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "edge",
+                  "?x",
+                  "?y"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?y"
+              ],
+              "kind": "rule"
+            },
+            "id": "4bc44f20c3029c4ba987f45a6788ab4a4706aec5653e5d15d251873d75080ef1",
+            "slot": 3,
+            "source": "AR02 owned synthetic fixture"
+          },
+          {
+            "active": true,
+            "body": {
+              "body": [
+                [
+                  "reach",
+                  "?x",
+                  "?y"
+                ],
+                [
+                  "edge",
+                  "?y",
+                  "?z"
+                ]
+              ],
+              "guards": [],
+              "head": [
+                "reach",
+                "?x",
+                "?z"
+              ],
+              "kind": "rule"
+            },
+            "id": "cf4c50731a144dfc24135ac7f23de55b1390eabc53ed45fea0e255dd1045ef0f",
+            "slot": 4,
+            "source": "AR02 owned synthetic fixture"
+          }
+        ],
+        "revoked": {
+          "matches": [],
+          "status": "UNKNOWN",
+          "verified": false
+        },
+        "unknown": {
+          "matches": [],
+          "status": "UNKNOWN",
+          "verified": false
+        }
+      },
+      "status": "REFERENCE_ONLY_NOT_QUALIFIED"
+    },
+    "sha256": "7abfebca4606f7b7fa292756240cd1f84a1db94832eace1496226f266327bd37",
+    "status": "PAIRED_FIXTURE_PASS_NOT_ADMITTED"
+  },
+  "recovery": {
+    "count": 11,
+    "exe_sha256": "7abfebca4606f7b7fa292756240cd1f84a1db94832eace1496226f266327bd37",
+    "status": "PASS_IN_SCOPE",
+    "tests": [
+      "invalid_tail",
+      "raw_macro",
+      "empty",
+      "count_cap",
+      "read_only",
+      "fixture_authority",
+      "revoked_tail",
+      "sql_abort",
+      "normal_duplicate",
+      "precommit",
+      "postcommit"
+    ]
+  },
+  "dependency_inventory": [
+    {
+      "license": "Apache-2.0 OR MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.5.1",
+      "name": "autocfg"
+    },
+    {
+      "license": null,
+      "source": null,
+      "version": "0.1.0",
+      "name": "bce-native-foundation"
+    },
+    {
+      "license": null,
+      "source": null,
+      "version": "0.1.0",
+      "name": "bce-native-memory"
+    },
+    {
+      "license": null,
+      "source": null,
+      "version": "0.1.0",
+      "name": "bce-native-runtime"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "2.13.2",
+      "name": "bitflags"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.10.4",
+      "name": "block-buffer"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.13.0",
+      "name": "cc"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.5",
+      "name": "cfg-if"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.2.17",
+      "name": "cpufeatures"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.1.7",
+      "name": "crypto-common"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.10.7",
+      "name": "digest"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.3.0",
+      "name": "fallible-iterator"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.1.9",
+      "name": "fallible-streaming-iterator"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.1.17",
+      "name": "find-msvc-tools"
+    },
+    {
+      "license": "MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.14.7",
+      "name": "generic-array"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.19",
+      "name": "itoa"
+    },
+    {
+      "license": "Apache-2.0 OR MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.1.6",
+      "name": "keccak"
+    },
+    {
+      "license": "MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.39.1",
+      "name": "libsqlite3-sys"
+    },
+    {
+      "license": "Unlicense OR MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "2.8.4",
+      "name": "memchr"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.4.6",
+      "name": "num-bigint"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.1.47",
+      "name": "num-integer"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.4.2",
+      "name": "num-rational"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.2.19",
+      "name": "num-traits"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.3.34",
+      "name": "pkg-config"
+    },
+    {
+      "license": "MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.41.0",
+      "name": "rusqlite"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.230",
+      "name": "serde_core"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.157",
+      "name": "serde_json"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.10.9",
+      "name": "sha2"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.10.8",
+      "name": "sha3"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "2.0.1",
+      "name": "shlex"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.16.6",
+      "name": "smallvec"
+    },
+    {
+      "license": "MIT OR Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.20.1",
+      "name": "typenum"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.2.15",
+      "name": "vcpkg"
+    },
+    {
+      "license": "MIT/Apache-2.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "0.9.5",
+      "name": "version_check"
+    },
+    {
+      "license": "MIT",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.23",
+      "name": "zmij"
+    }
+  ],
+  "direct_imports": [
+    "KERNEL32.dll",
+    "ntdll.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "VCRUNTIME140.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll"
+  ],
+  "decoded_log": {
+    "bytes": 63635,
+    "sha256": "4a131a0c60e804066d877cfb0bee2d96d3620d82a8a205f3596b3d42fdce797b"
+  },
+  "custody": "runner only, no artifact uploaded, not admitted",
+  "independent_rights": "HOLD; inventory not clearance",
+  "physical": "NOT_RUN",
+  "graphify": "STALE; canonical trigger restored"
+}
