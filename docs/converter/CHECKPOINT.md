@@ -912,3 +912,39 @@ Graphify latest 413db457f9e461f066287dcb9652a40ecd03aef5, source
 5b165b13ee75d64b7635b32e77f3dcf61f0e007f, 741 files 2 parsed/739 reused;
 no docs-only loop. AEGIS/UPI/AI-Psychiatry GUIDED, executable framework checks
 not run; no independent QA self-attestation.
+
+## Architecture Realignment Master Plan — ARMP-001 (2026-12-22)
+
+Owner planning-only mandate, input c925bb0af81189037eac3ae13d0d48bdf4b97a88.
+Reused ADR-001–003; [master plan](mission/ARCHITECTURE-REALIGNMENT.md)
+and [Mission Control](mission/README.md#realiniere-arhitecturală--mandat-22122026).
+Plan commit e0883eb534344f5b5467681735bac33b94c827fd, Mission Control d14abc8556d51df0958be53a90112013db71797b.
+60 original ASTRA index rows unchanged (exact equality); original detailed
+cards, P/N, gate thresholds and source remain unchanged. AR01–AR10 are
+supplementary implementation batches; PLAN READY, execution NOT_RUN.
+
+Target decisions: truthful capability dispatch first; Rust symbolic BCE/1
+opt-in only after exact binary identity and parity, Python reference explicit
+and preserved; Main Brain logical coordinator, Second Brain namespace and
+provenance with one authority per record, no forced database migration.
+Arena R2 and FCR015 remain distinct until typed adapters prove use.
+C17 NumPy/CPU neural executor and GGUF conversion retained; Hybrid exact
+observations are not symbolic truth; finite program C18 separate from
+C24 real extraction. RSM, Carrier, SPARK, AHCL, CCC, ELRAM adoption
+conditional on contract, utility, and proof. No forced port or integration.
+
+NEXT at separate implementation mandate: AR01 — Capability Contract &
+Truthful Runtime Dispatch; verify HEAD, impacted paths, reuse valid WQ and
+existing R1 scope. Then AR03/04/05/07a, AR02 optional native path,
+AR06 neural boundary and AR08 governor with stated prerequisites;
+AR09 scoped package, AR10 independent/physical acceptance. No replay.
+Previous E package review rights/provenance/API-set/custody remains an
+independent path; no installer downloadable from evidence archive.
+HOLD_REFERENCE/KQ/EOS/O2/O3/21C3/R1/R2 and physical/UHQ/25A–E not waived.
+T full realignment is not E experimental release; no Stable/merge.
+
+UPI/Graphify/Aegis Unified/AI-Psychiatry GUIDED planning, Anti-Loop and
+PARK–SKIP–CONTINUE; no executable framework checks, no self-certification.
+Docs-only, last graph receipt unchanged; no refresh or CI dispatch,
+no paid compute, no implementation and no model access. Historical
+budget not re-estimated or newly authorized.
