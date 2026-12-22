@@ -1,0 +1,81 @@
+name: BCE AR02D experimental native final integration (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-ar02d-product-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bce-ar02d-product-once
+  cancel-in-progress: false
+jobs:
+  product:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '43a21fa56fd176e60005e164acd5660f2f47c711' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          clean: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+      - name: Preflight exact public branch and write destination
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne '43a21fa56fd176e60005e164acd5660f2f47c711') { throw 'Unexpected parent' }
+          git config core.autocrlf false
+          git switch -C development/bce-llm-converter
+          py -3.12 -B app/ar02d_build.py preflight
+          if ($LASTEXITCODE -ne 0) { throw 'Destination preflight failed' }
+      - name: Collect source notices and build Rust R2.1 exactly once
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -B app/ar02d_build.py build
+          if ($LASTEXITCODE -ne 0) { throw 'Build or license collection failed' }
+      - name: Permanent Git custody and independent remote bytes readback
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -B app/ar02d_build.py save-build
+          if ($LASTEXITCODE -ne 0) { throw 'Custody failed; admission refused' }
+      - name: Qualify exact durable binary and focused recovery
+        id: qualify
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -B app/ar02d_build.py qualify
+          if ($LASTEXITCODE -ne 0) { throw 'Exact qualification failed' }
+      - name: Actual Arena Start Center C25 owned lifecycle and negative controls
+        id: probe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -B app/ar02d_build.py probe
+          if ($LASTEXITCODE -ne 0) { throw 'Product probe failed; no activation' }
+      - name: Publish qualification and admitted exact product only if probe passed
+        if: always() && steps.qualify.outcome == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -B app/ar02d_build.py save-result
+          if ($LASTEXITCODE -ne 0) { throw 'Publication failed' }
