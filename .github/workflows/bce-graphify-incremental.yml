@@ -1,0 +1,66 @@
+name: BCE Graphify incremental refresh
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths:
+      - 'app/**'
+      - 'research/**'
+      - 'tools/**'
+      - '.github/workflows/**'
+permissions:
+  contents: write
+concurrency:
+  group: bce-graphify-development
+  cancel-in-progress: true
+jobs:
+  refresh:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+      - name: Refresh committed code-only graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git switch -C development/bce-llm-converter
+          python3.12 -m venv "$RUNNER_TEMP/bce-graphify"
+          py="$RUNNER_TEMP/bce-graphify/bin/python"
+          "$py" -m pip install --disable-pip-version-check --only-binary=:all: --no-deps -r tools/graphify/requirements.txt
+          "$py" -m pip check
+          "$py" -B tools/graphify/g02.py refresh
+          "$py" -B tools/graphify/g01.py check
+          "$py" -B tools/graphify/g02.py check
+          git add -- docs/graphify
+          "$py" - <<'PY'
+          import subprocess
+          paths = subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(b'\0')
+          if any(p and not p.startswith(b'docs/graphify/') for p in paths):
+              raise SystemExit('Non-graph staged change refused')
+          PY
+          if git diff --cached --quiet; then
+            echo "Fresh: no graph delta"
+          else
+            git -c user.name='BCE Graphify' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs(graphify): incremental refresh [skip ci]'
+            "$py" -B tools/graphify/g02.py check
+          fi
+      - name: Publish graph-only fast-forward
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then exit 0; fi
+          gh auth setup-git
+          remote_sha="$(git ls-remote origin refs/heads/development/bce-llm-converter | cut -f1)"
+          test "$remote_sha" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/development/bce-llm-converter
