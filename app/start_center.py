@@ -41,6 +41,8 @@ def command_for(values):
             "--data", str(data), "--product-mode", mode, "--no-browser", "--supervised"]
     if engine:
         return args + ["--engine", engine]
+    if mode == "fcr015":
+        return args + (["--create-profile"] if values["create"] is True else [])
     name = arena_converter.profile_name(values["profile"])
     digest = values["digest"].strip()
     core.require(core.sha(digest), "Enter an independently trusted SHA-256")
@@ -76,7 +78,11 @@ class Session:
         self.mode = args[args.index("--product-mode")+1]
         self.engine = args[args.index("--engine")+1] if self.mode == "symbolic" else None
         digest_flag = "--source-sha" if self.mode == "gguf" else "--brain-sha"
-        self.digest = None if self.engine else args[args.index(digest_flag)+1]
+        if self.mode == "fcr015":
+            import arena_fcr
+            self.digest = arena_fcr.verify()
+        else:
+            self.digest = None if self.engine else args[args.index(digest_flag)+1]
         options = dict(cwd=APP.parent, env=env, stdout=subprocess.PIPE,
                        stderr=subprocess.STDOUT, text=True, errors="replace", shell=False)
         self.control = None
@@ -218,7 +224,9 @@ def run(workspace=None, *, probe=False):
     def controls():
         mode,_ = MODES[values["mode"].get()]
         enabled = {"mode"} | ({"workspace"} if workspace is None else set())
-        if mode != "symbolic":
+        if mode == "fcr015":
+            enabled.add("create")
+        elif mode != "symbolic":
             enabled |= {"input","digest","profile","budget","create"}
         if mode == "gguf":
             enabled.add("target")
