@@ -673,7 +673,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c24/test_h3.py` — 18 / 50
 - `research/mb2-neural/c24/test_h4.py` — 15 / 34
 - `research/mb2-neural/c24/test_registry.py` — 23 / 43
-- `research/mb2-neural/c25/arena_installer_entry.py` — 3 / 24
+- `research/mb2-neural/c25/arena_installer_entry.py` — 3 / 25
 - `research/mb2-neural/c25/assembly.py` — 18 / 85
 - `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66

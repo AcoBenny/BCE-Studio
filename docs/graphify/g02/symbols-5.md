@@ -2244,9 +2244,9 @@
 
 ## research/mb2-neural/c25/arena_installer_entry.py
 
-- L17–55:0 `main` (FunctionDef)
+- L18–67:0 `main` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry`
-- L17 G01 `research_mb2_neural_c25_arena_installer_entry_main`
+- L18 G01 `research_mb2_neural_c25_arena_installer_entry_main`
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry_rationale_1`
 
 ## research/mb2-neural/c25/installer_cli.py
