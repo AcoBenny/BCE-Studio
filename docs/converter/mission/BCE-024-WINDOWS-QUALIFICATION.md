@@ -24,3 +24,10 @@ performance, SmartScreen, Defender and interactive desktop UX remain NOT_RUN.
 Workflow is a one-shot qualification, not a recurrent CI pipeline; original
 workflows and inert B03 release template are unchanged. Any new attempt needs
 material evidence or an independent next stage and remaining budget.
+
+## Run receipt
+Source bccc4377b630c38a6a329925f5aad36ce64f1639; public GitHub run
+50989610492, job 157416771184, checkout PASS, qualification in progress at
+initial receipt. No second run authorized by this receipt.
+Graphify G01/G02 refreshed for exact source, 725 files (3 parsed, 722 reused),
+5554/5650 Python AST matches, 502 cross-layer links; FRESH.

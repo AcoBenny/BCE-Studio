@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 205 |
+| app | 216 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -103,6 +103,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/pack_preview.py` — 6 / 22
 - `app/alpha/telemetry.py` — 18 / 48
 - `app/alpha/tests/test_automation.py` — 10 / 29
+- `app/alpha/windows_qualification.py` — 11 / 31
 - `app/arena_converter.py` — 21 / 40
 - `app/arena_service.py` — 14 / 27
 - `app/arena_workspace.py` — 7 / 13

@@ -39,6 +39,15 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_alpha_telemetry_process_sample` — app/alpha/telemetry.py:L59
 - `app_alpha_telemetry_memory` — app/alpha/telemetry.py:L66
 - `app_alpha_telemetry_gpu` — app/alpha/telemetry.py:L82
+- `app_alpha_windows_qualification_main_boot` — app/alpha/windows_qualification.py:L110
+- `app_alpha_windows_qualification_git` — app/alpha/windows_qualification.py:L16
+- `app_alpha_windows_qualification_digest` — app/alpha/windows_qualification.py:L19
+- `app_alpha_windows_qualification_validate_context` — app/alpha/windows_qualification.py:L22
+- `app_alpha_windows_qualification_main` — app/alpha/windows_qualification.py:L33
+- `app_alpha_windows_qualification_main_save` — app/alpha/windows_qualification.py:L45
+- `app_alpha_windows_qualification_main_run` — app/alpha/windows_qualification.py:L48
+- `app_alpha_windows_qualification_main_extract` — app/alpha/windows_qualification.py:L63
+- `app_alpha_windows_qualification_main_reports` — app/alpha/windows_qualification.py:L86
 - `app_arena_converter_adapter` — app/arena_converter.py:L112
 - `app_arena_converter_adapter_init` — app/arena_converter.py:L113
 - `app_arena_converter_adapter_state` — app/arena_converter.py:L121

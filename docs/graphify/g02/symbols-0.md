@@ -63,6 +63,29 @@
 - L106 G01 `app_alpha_telemetry_system_cpu`
 - L12 G01 `app_alpha_telemetry_windows_process`
 
+## app/alpha/windows_qualification.py
+
+- L16–17:0 `git` (FunctionDef)
+- L19–20:0 `digest` (FunctionDef)
+- L22–31:0 `validate_context` (FunctionDef)
+- L33–137:0 `main` (FunctionDef)
+- L45–46:4 `main.save` (FunctionDef)
+- L48–61:4 `main.run` (FunctionDef)
+- L63–84:4 `main.extract` (FunctionDef)
+- L86–92:4 `main.reports` (FunctionDef)
+- L110–112:8 `main.boot` (FunctionDef)
+- L1 G01 `app_alpha_windows_qualification`
+- L19 G01 `app_alpha_windows_qualification_digest`
+- L16 G01 `app_alpha_windows_qualification_git`
+- L33 G01 `app_alpha_windows_qualification_main`
+- L110 G01 `app_alpha_windows_qualification_main_boot`
+- L63 G01 `app_alpha_windows_qualification_main_extract`
+- L86 G01 `app_alpha_windows_qualification_main_reports`
+- L48 G01 `app_alpha_windows_qualification_main_run`
+- L45 G01 `app_alpha_windows_qualification_main_save`
+- L1 G01 `app_alpha_windows_qualification_rationale_1`
+- L22 G01 `app_alpha_windows_qualification_validate_context`
+
 ## app/converter.js
 
 - L2–2:10 `$` (arrow_function)
