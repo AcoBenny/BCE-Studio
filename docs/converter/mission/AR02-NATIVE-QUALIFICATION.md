@@ -27,3 +27,22 @@ BCE-022-R2 adapter sends **add_batch** (atomic writes, one refresh). The origina
 
 ## Finish / handoff
 AR02a is preparation and reference fixture PASS; native execution, RAM benchmark, Windows product wiring and release NOT_RUN/HOLD. AR02b is immediate preferred next eligible action with authorization; if build unavailable, AR03 remains technically independent, no replay. Graphify canonical index stale; direct source/AST checked, refresh incremental when trusted checkout or approved Actions available.
+
+## AR02b first authorized run — material staging correction (22.12.2026)
+
+Run 51054764477 / job 157635652170 source 2e5dbda7c3d0f2b5f53fbf121907f7791663581e terminal FAIL after **actual locked release build PASS** (Rust/Cargo 1.100.1, x86_64-pc-windows-msvc, Python 3.12.10, 105 checkout bytes verified no EOL corrections, 16/16 generated). Build 56.57s; executable 2,872,832 bytes SHA256 41fdaf5e061122e7e8525ee860c88cabe57e90c71d52ebb9562cb10755184ae3 reported by Get-FileHash. PE validation failed before reading header: install_core.no_link -> unexpected file type (regular-file/single-link constraint). No link count/type logged. Cargo hardlinked release output is plausible, not confirmed. Native paired RAM/latency, dependency inventory, recovery and Arena admission NOT_RUN. No executable custody outside ephemeral runner.
+
+Added development-only app/native_stage.py and test_native_stage.py, no relaxed product no_link, no source modification or reliance on link alias. Copy only explicitly trusted build output into **fresh exclusive directory under safe runner temp**, reject symlink/reparse, require source identity/size stable, hash copied bytes equal independently retained build SHA, require strict destination file_hash/link count 1 and PE x64. Source may have >1 hardlinks; staged candidate may not. 4/4 Linux controls PASS (hardlink simulation rejected by current trusted_exe then byte-identical independent copy; unlinked input; wrong digest/no overwrite; symlink refusal), synthetic PE headers not executed. Actual Windows staging remains NOT_RUN. The failed historical workflow is retained unchanged.
+
+### Next authorized job, no automatic dispatch
+Reuse R2.1 exact source and first build evidence, but first binary not retrievable; new build only if exact admitted byte custody unavailable, using same locked generated crate and record actual new SHA. After build, before any trusted_exe call:
+```powershell
+$buildExe = Join-Path $r2 'native/BCE-011-D/target/release/bce-native-runtime.exe'
+$sha = (Get-FileHash -Algorithm SHA256 $buildExe).Hash.ToLowerInvariant()
+$stage = Join-Path $env:RUNNER_TEMP "bce-ar02-stage-$env:GITHUB_RUN_ID"
+$receipt = py -3.12 -B app/native_stage.py --source $buildExe --stage-dir $stage --sha256 $sha
+if ($LASTEXITCODE -ne 0) { throw 'Candidate staging HOLD' }
+Write-Host ('AR02_STAGE ' + ($receipt -join "`n"))
+$exe = Join-Path $stage 'engine.exe'
+```
+Then use only staged path for dependency inventory, paired qualification, focused recovery and digest readback. Record source link count even if stage refuses; no downgrade or manual link deletion. If exact file available, do not recompile. No new job authorized by this card; preserve one-job envelope, rights/custody and independent obligations, no native capability until candidate fully qualifies.
