@@ -21,7 +21,7 @@ ROUTES = (
     ("Hybrid — Brain", "hybrid", None, "C19 / H1–H4"),
     ("GGUF — prepare Brain", "gguf", None, "GGUF → Brain"),
 )
-NATIVE_HOLD = "Native Rust unavailable: AR02 binary identity and parity not admitted"
+NATIVE_HOLD = "Native Rust unavailable: AR02 qualification, exact custody and product admission required"
 
 
 def selectable_modes():
