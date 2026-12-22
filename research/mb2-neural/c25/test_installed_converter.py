@@ -33,18 +33,41 @@ class InstalledScope(unittest.TestCase):
                 core.verify_payload(payload,manifest)
     def test_runtime_filename_admission_preserves_c25_boundaries(self):
         names = ["runtime/tcl/tcl8.6/tzdata/Etc/GMT+1",
-                 "runtime/Lib/site-packages/script (dev).tmpl"]
+                 "runtime/tcl/tcl8.6/tzdata/GMT+0"]
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
             for name in names:
                 p=root/core.relpath(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b"fixture")
             raw=core.make_manifest(root,"1.0.0-test",{name:"runtime" for name in names})
             core.verify_payload(root,core.parse_manifest(raw,core.digest(raw)))
-        for bad in ("app/GMT+1", "runtime/../escape", "runtime/aux.txt",
+        for bad in ("app/GMT+1", "runtime/Lib/script (dev).tmpl", "runtime/tcl/GMT+1", "runtime/../escape", "runtime/aux.txt",
                     "runtime/CON .txt", "runtime/stream:evil", "runtime/a.",
                     "runtime/a ", "runtime/model.gguf", "runtime/x.pth", "runtime/a\\b"):
             with self.subTest(path=bad), self.assertRaises(ValueError):
                 core.relpath(bad)
+
+    def test_shortcut_process_caches_outside_immutable_payload(self):
+        import windows_installer as win
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp)
+            payload=root/"payload";runtime=payload/"runtime";runtime.mkdir(parents=True)
+            target=runtime/"python.exe";target.write_bytes(b"fixture")
+            called=[]
+            def run(args, *, cwd, env, timeout, check):
+                called.append(cwd)
+                for key in ("LOCALAPPDATA","APPDATA","TEMP","TMP","PSModuleAnalysisCachePath"):
+                    self.assertTrue(pathlib.Path(env[key]).is_relative_to(cwd))
+                    self.assertFalse(pathlib.Path(env[key]).is_relative_to(payload))
+                cache=pathlib.Path(env["LOCALAPPDATA"])/"Microsoft/Windows/PowerShell"
+                cache.mkdir(parents=True)
+                self.assertEqual(env["BCE_TARGET"],str(target))
+                self.assertEqual(env["BCE_ARGUMENTS"],"center")
+                self.assertEqual(env["BCE_LINK"],str(root/"owned.lnk"))
+            win.run_shortcut_process(root/"owned.lnk",target,root,root/"powershell.exe",
+                                     "center","fixture script",run=run)
+            self.assertEqual(list(payload.rglob("*")), [runtime,target])
+            self.assertEqual(len(called),1)
+            self.assertFalse(called[0].exists())
 
     def test_legacy_scope_not_admitted(self):
         with tempfile.TemporaryDirectory() as tmp:

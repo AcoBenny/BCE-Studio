@@ -197,11 +197,30 @@ $s.Save()
 $r=$w.CreateShortcut($env:BCE_LINK)
 if ($r.TargetPath -ne $env:BCE_TARGET -or $r.Arguments -cne $env:BCE_ARGUMENTS -or $r.WorkingDirectory -ne [System.IO.Path]::GetDirectoryName($env:BCE_TARGET)) { throw 'Shortcut readback mismatch' }
 """
-    env = clean_env(target.parent.parent, system32)
-    env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target), BCE_ARGUMENTS=arguments,
-               PSModulePath=str(powershell.parent / "Modules"))
-    subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
-                   cwd=target.parent, env=env, timeout=30, check=True)
+    run_shortcut_process(candidate, target, system32, powershell, arguments, script)
+
+
+def run_shortcut_process(candidate, target, system32, powershell, arguments, script, *, run=subprocess.run):
+    # COM shortcut publication must not write PowerShell caches into the
+    # manifest-owned immutable payload. Previously target.parent.parent was
+    # LOCALAPPDATA, which is the installed Arena payload for runtime/python.exe.
+    # Only the new disposable scratch is cleaned by TemporaryDirectory.
+    with tempfile.TemporaryDirectory(prefix="bce-link-") as tmp:
+        scratch = core.safe_dir(Path(tmp))
+        protected = (target.parent.parent if target.parent.name.casefold() == "runtime"
+                     else target.parent).resolve()
+        core.require(not scratch.is_relative_to(protected) and not protected.is_relative_to(scratch),
+                     "shortcut scratch overlaps target tree")
+        local, roaming, temp = (scratch / n for n in ("local", "roaming", "temp"))
+        for directory in (local, roaming, temp):
+            directory.mkdir()
+        env = clean_env(local, system32)
+        env.update(BCE_LINK=str(candidate), BCE_TARGET=str(target), BCE_ARGUMENTS=arguments,
+                   PSModulePath=str(powershell.parent / "Modules"), APPDATA=str(roaming),
+                   TEMP=str(temp), TMP=str(temp),
+                   PSModuleAnalysisCachePath=str(local / "ModuleAnalysisCache"))
+        run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
+            cwd=scratch, env=env, timeout=30, check=True)
 
 
 def install(root, link, source, raw, expected, wrapper, wrapper_sha, probe, make_link, *, resume=False):

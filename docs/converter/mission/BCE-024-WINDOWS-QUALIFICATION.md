@@ -200,3 +200,26 @@ Run 6 source bf8bcc966e4afb3fda119155d762154b44d9175b, run
 receipt qualification is in progress. G01/G02 refreshed: 734 files,
 4 parsed/730 reused, 5581/5677 matched AST, 507 cross-layer edges.
 No further runner initiated.
+
+Run 6 result: FAIL after installation. Downloaded artifact 17524391046
+SHA-256 2b7770cc45161573e7738e3f41f6557505024f1901f4427f515e71ecc0f28eec
+and ZIP CRC verified. Actual runtime inventory 4368 files, zero denied;
+C25B manifest 4440 files, SHA256
+9d368075be1a79563d4523f29aaf4e72998adfaa684b5894a10dfb0d7fc49f53.
+Runtime provenance/receipt SHA
+4bd5f3977fdd8d93d6729d2acbac36d90047ee2a8b834c9fbca1e2b634ee2419.
+Native setup + symbolic readiness + owned COM shortcut PASS (25.796s).
+Subsequent independent manifest verification FAIL unexpected directory;
+mapped Center, installed 29 E2E and uninstall NOT_RUN. The manifest confirms
+exactly fourteen Tcl timezone files with GMT+ names; narrowed path policy to
+that exact set, retaining all prior generic filename refusals. The observed
+post-shortcut mutation is consistent with the C25 COM helper's
+LOCALAPPDATA=target.parent.parent (Arena payload) and PowerShell cache;
+the exact added directory is not observed. Isolate COM process cwd,
+LOCALAPPDATA, APPDATA, TEMP/TMP and module analysis cache to fresh scratch;
+reverify installed manifest within the shortcut lease, expose relative
+unexpected directory on refusal. No unknown directory removed or admitted.
+Local scope/manifest and scratch write witness 4/4 PASS; native correction
+NOT_RUN. No further runner: conservative reserve $1.90, $0.10 remaining,
+actual billing not observed. Independent review, EXE, installed E2E remain
+HOLD/NOT_RUN. Final Graphify refresh required after source commit.

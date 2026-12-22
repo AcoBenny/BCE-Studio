@@ -176,10 +176,12 @@ def shortcut(app, a):
         directory, manifest = core.verify_installed(root, a.version, a.digest)
         payload = directory / "payload"
         python, _, cli = entrypoints(manifest, a, shell=True)
-        return shell.install(root, app.workspace, programs, a.version, a.digest,
+        link = shell.install(root, app.workspace, programs, a.version, a.digest,
                              payload / python, payload / cli, a.python_rel,
                              a.launcher_rel, a.engine, make_link=make_link,
                              action="center" if center_scope(payload, manifest) else "start")
+        core.verify_installed(root, a.version, a.digest)
+        return link
 
 
 def remove_shell(app, a):

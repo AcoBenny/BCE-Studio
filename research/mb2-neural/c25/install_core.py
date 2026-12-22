@@ -55,12 +55,11 @@ def relpath(value):
     require(isinstance(value, str) and 0 < len(value) <= 240, "invalid path")
     path = PurePosixPath(value)
     require(bool(path.parts) and path.as_posix() == value and not path.is_absolute(), "noncanonical path")
-    # Runtime archives contain ordinary Windows names such as GMT+1 and
-    # script (dev).tmpl. Admit the additional ASCII punctuation only in
-    # the explicit runtime subtree; preserve all traversal, device, stream,
-    # suffix, link, collision and ownership checks.
-    pattern = r"[A-Za-z0-9_. +()\[\]@,=!'-]+" if path.parts[0] == "runtime" else r"[A-Za-z0-9_. -]+"
+    # The actual verified Windows runtime contains exactly fourteen Tcl
+    # timezone names with a plus sign. No other path-policy expansion.
+    timezone = re.fullmatch(r"runtime/tcl/tcl8\.6/tzdata/(?:Etc/GMT\+(?:[0-9]|1[0-2])|GMT\+0)", value)
     for part in path.parts:
+        pattern = r"[A-Za-z0-9_. +-]+" if timezone else r"[A-Za-z0-9_. -]+"
         require(re.fullmatch(pattern, part) and part not in (".", "..")
                 and not part.endswith((".", " ")) and not DEVICE.fullmatch(part.split(".")[0].rstrip(" ")),
                 "unsafe Windows path")
@@ -142,7 +141,8 @@ def verify_payload(root, manifest):
         for d in dirs:
             p = Path(parent) / d
             no_link(p, directory=True)
-            require(p.relative_to(root).as_posix() in directories, "unexpected directory")
+            require(p.relative_to(root).as_posix() in directories,
+                    "unexpected directory: " + p.relative_to(root).as_posix())
         for f in files:
             p = Path(parent) / f
             name = p.relative_to(root).as_posix()
