@@ -13,7 +13,7 @@ import install_core as core
 
 SCHEMA = "BCE-SECOND-BRAIN-REF-1"
 ARENA = "arena-r2"
-NAMES = {"arena-v1", "arena-c17-v1", "arena-hybrid-v1", "arena-gguf-v1"}
+NAMES = {"arena-v1", "arena-c17-v1", "arena-hybrid-v1", "arena-gguf-v1", "arena-fcr-v1"}
 PROFILE_NS = {"c17": "c17-profile", "hybrid": "c19-profile", "gguf": "gguf-profile"}
 MAX_APPROVALS = 32
 
