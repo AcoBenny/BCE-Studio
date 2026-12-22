@@ -7,7 +7,6 @@ on:
       - 'research/**'
       - 'tools/**'
       - '.github/workflows/**'
-      - '!.github/workflows/bce-ar02b-native-once.yml'
 permissions:
   contents: write
 concurrency:
