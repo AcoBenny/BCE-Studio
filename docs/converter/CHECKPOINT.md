@@ -797,3 +797,19 @@ Parent 557b54dcc47f3f68edb8f06168190aad7855ab75. G01/G02 FRESH, G02 file-level i
 
 ## BCE Alpha automation A01–A04 (2026-12-21)
 Source 4e27e7935ab4cccdb7941340124b3d3dfd6e4709 from ab438f989b13590fbedd0021868e24867e75020f. [Automation handoff and evidence](mission/BCE-024-ALPHA-AUTOMATION.md): one-click private pinned dependency bootstrap, automated isolated E2E, native Windows telemetry source, redacted diagnostic ZIP and source portable delivery. Extracted package Linux 50/50 (21 regression + 29 synthetic controls); 3/3 focused automation tests. Windows bootstrap/desktop/native counters, real GGUF/GPU and physical installer NOT_RUN. Graphify refreshed (721 files, 8 parsed/713 reused), HOLD_REFERENCE/O2/O3/R2 preserved. No CI/build/merge/Stable. NEXT physical Windows report before further remediation or large-model qualification.
+
+
+## BCE Windows final product completion — 2026-12-22
+Owner authorized Free First, Paid Fallback (actual cumulative paid cap USD 5);
+public standard Actions compute free, invoice/storage balance not observed.
+[WQ qualification and exact evidence](mission/BCE-024-WINDOWS-QUALIFICATION.md#run-7--installed-windows-qualification-pass-2026-12-22).
+Run 51038319028/job 157579744897 SUCCESS, 29/29 installed synthetic checks,
+all 9 phase steps PASS, verified archive 33f2750eccc17690f9f388b1f2b50c13c3e805eb26d1dd87acbf16e16bc049ed;
+WQ04 installed converter PASS/EXE HOLD, WQ05 installed E2E PASS, workspace preserved.
+Graphify automated branch-only incremental workflow passed run 51038530886;
+readback 857e31272d2d9230a924977c4c6b13b66adf8bb9, 736 G02 inputs, 2 parsed/734 reused,
+G01 unchanged. No graph-only loop. Seven build-only wheel candidate pins saved
+9a97037e5c8f7cce2f2845f5dc00db209cd6174c; exact wheel/closure/license and EXE build
+NOT_RUN. NEXT separately scoped experimental Arena EXE build/qualification,
+not legacy C25 distribution substitution. HOLD_REFERENCE/O2/O3/R2 and physical
+Legion/GPU/real model/redistribution review remain binding. No merge or Stable.
