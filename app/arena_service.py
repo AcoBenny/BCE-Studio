@@ -12,8 +12,35 @@ POST = frozenset(("/preview", "/commit", "/query", "/revoke", "/navigate",
     "/cascade-preview", "/cascade", "/bundle-preview", "/bundle-import"))
 
 
+# One Arena product dispatch contract. Selectable is not readiness, model
+# qualification or a distribution decision. Native stays held until AR02
+# admits an exact binary and parity; finding an executable is not admission.
+ROUTES = (
+    ("Symbolic — reference", "symbolic", "reference", "Python reference"),
+    ("C17 — Brain", "c17", None, "C17 CPU"),
+    ("Hybrid — Brain", "hybrid", None, "C19 / H1–H4"),
+    ("GGUF — prepare Brain", "gguf", None, "GGUF → Brain"),
+)
+NATIVE_HOLD = "Native Rust unavailable: AR02 binary identity and parity not admitted"
+
+
+def selectable_modes():
+    return {label: (mode, engine) for label, mode, engine, _ in ROUTES}
+
+
+def require_route(mode, engine=None):
+    if (mode, engine) == ("symbolic", "native"):
+        raise ValueError(NATIVE_HOLD)
+    for _, selected_mode, selected_engine, backend in ROUTES:
+        if (mode, engine) == (selected_mode, selected_engine):
+            return backend
+    raise ValueError("Not an admitted Arena product route")
+
+
 def capabilities(mode):
+    backend = require_route("symbolic", mode)
     return {"product": "BCE Arena", "mode": "explicit-symbolic", "engine": mode,
+            "backend": backend, "native_available": False, "native_hold": NATIVE_HOLD,
             "workspace_format": "arena-v1", "capacity_max": 1024,
             "native_qualified": False, "model_service": False,
             "converter": False, "automatic_learning": False,
@@ -21,10 +48,13 @@ def capabilities(mode):
 
 
 def server(store, port, upstream_server, mode, theme_js, theme_css):
+    backend = require_route("symbolic", mode)
+    if store.engine != backend:
+        raise ValueError("Arena selected runtime does not match Store")
     h = upstream_server(store, port)
     Base = h.RequestHandlerClass
     # Deliberately static mode label. No token, filesystem path or user data.
-    label = json.dumps("Arena · " + ("Rust native" if mode == "native" else "Python reference"))
+    label = json.dumps("Arena · " + backend)
     mode_js = ("\n;(()=>{const h=document.querySelector('header');if(!h)return;"
                "const e=document.createElement('span');e.className='arena-mode';"
                "e.textContent=" + label + ";h.append(e)})();\n").encode()
