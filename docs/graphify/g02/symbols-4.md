@@ -19,7 +19,7 @@
 
 - L16–16:0 `sha` (FunctionDef)
 - L17–17:0 `git` (FunctionDef)
-- L18–88:0 `pack` (FunctionDef)
+- L18–90:0 `pack` (FunctionDef)
 - L23–23:4 `pack.blob` (FunctionDef)
 - L1 G01 `app_alpha_pack_preview`
 - L17 G01 `app_alpha_pack_preview_git`

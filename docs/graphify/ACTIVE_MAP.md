@@ -4,18 +4,18 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
-- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L101
-- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L149
-- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L164
-- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L177
-- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L212
+- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L107
+- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L155
+- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L172
+- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L185
+- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L220
 - `app_alpha_diagnostic_digest` — app/alpha/diagnostic.py:L29
 - `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L32
 - `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L33
 - `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L35
-- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L40
-- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L57
-- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L68
+- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L41
+- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L59
+- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L70
 - `app_alpha_install_numpy_plain` — app/alpha/install_numpy.py:L23
 - `app_alpha_install_numpy_parts` — app/alpha/install_numpy.py:L32
 - `app_alpha_install_numpy_unpack` — app/alpha/install_numpy.py:L39
@@ -76,28 +76,30 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_converter_buttons` — app/converter.js:L5
 - `app_launch_converter_ready` — app/launch.py:L118
 - `app_launch_run_converter` — app/launch.py:L138
-- `app_launch_supervisor_stop` — app/launch.py:L181
-- `app_launch_supervisor_stop_watch` — app/launch.py:L188
-- `app_launch_main` — app/launch.py:L199
+- `app_launch_run_converter_phase` — app/launch.py:L142
+- `app_launch_wait_parent_pipe` — app/launch.py:L194
+- `app_launch_supervisor_stop` — app/launch.py:L213
+- `app_launch_supervisor_stop_watch` — app/launch.py:L216
+- `app_launch_main` — app/launch.py:L227
 - `app_launch_verified_sources` — app/launch.py:L36
 - `app_launch_ready` — app/launch.py:L59
 - `app_launch_run` — app/launch.py:L77
-- `app_start_center_session_stop` — app/start_center.py:L111
-- `app_start_center_session_finish` — app/start_center.py:L119
-- `app_start_center_run` — app/start_center.py:L129
-- `app_start_center_run_browse` — app/start_center.py:L151
-- `app_start_center_run_controls` — app/start_center.py:L193
-- `app_start_center_run_change_mode` — app/start_center.py:L208
-- `app_start_center_run_open_browser` — app/start_center.py:L216
-- `app_start_center_run_launch_selected` — app/start_center.py:L224
-- `app_start_center_run_stop_selected` — app/start_center.py:L238
-- `app_start_center_run_tick` — app/start_center.py:L244
-- `app_start_center_run_close` — app/start_center.py:L278
+- `app_start_center_session_stop` — app/start_center.py:L119
+- `app_start_center_session_finish` — app/start_center.py:L127
+- `app_start_center_run` — app/start_center.py:L137
+- `app_start_center_run_browse` — app/start_center.py:L159
+- `app_start_center_run_controls` — app/start_center.py:L201
+- `app_start_center_run_change_mode` — app/start_center.py:L216
+- `app_start_center_run_open_browser` — app/start_center.py:L224
+- `app_start_center_run_launch_selected` — app/start_center.py:L232
+- `app_start_center_run_stop_selected` — app/start_center.py:L246
+- `app_start_center_run_tick` — app/start_center.py:L252
+- `app_start_center_run_close` — app/start_center.py:L286
 - `app_start_center_absolute` — app/start_center.py:L29
 - `app_start_center_command_for` — app/start_center.py:L35
 - `app_start_center_session` — app/start_center.py:L68
 - `app_start_center_session_init` — app/start_center.py:L74
-- `app_start_center_session_read` — app/start_center.py:L89
+- `app_start_center_session_read` — app/start_center.py:L91
 
 ## research/bce-executable-memory/BCE-022-R2/
 

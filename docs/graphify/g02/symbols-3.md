@@ -21,31 +21,31 @@
 ## app/alpha/diagnostic.py
 
 - L29–30:0 `digest` (FunctionDef)
-- L32–147:0 `Diagnostic` (ClassDef)
+- L32–153:0 `Diagnostic` (ClassDef)
 - L33–34:4 `Diagnostic.__init__` (FunctionDef)
-- L35–38:4 `Diagnostic.check` (FunctionDef)
-- L40–99:4 `Diagnostic.serve` (FunctionDef)
-- L57–63:12 `Diagnostic.serve.request` (FunctionDef)
-- L68–87:12 `Diagnostic.serve.call` (FunctionDef)
-- L101–147:4 `Diagnostic.e2e` (FunctionDef)
-- L149–162:0 `regression` (FunctionDef)
-- L164–175:0 `tkinter_probe` (FunctionDef)
-- L177–210:0 `run` (FunctionDef)
-- L212–220:0 `main` (FunctionDef)
+- L35–39:4 `Diagnostic.check` (FunctionDef)
+- L41–105:4 `Diagnostic.serve` (FunctionDef)
+- L59–65:12 `Diagnostic.serve.request` (FunctionDef)
+- L70–90:12 `Diagnostic.serve.call` (FunctionDef)
+- L107–153:4 `Diagnostic.e2e` (FunctionDef)
+- L155–170:0 `regression` (FunctionDef)
+- L172–183:0 `tkinter_probe` (FunctionDef)
+- L185–218:0 `run` (FunctionDef)
+- L220–228:0 `main` (FunctionDef)
 - L1 G01 `app_alpha_diagnostic`
 - L32 G01 `app_alpha_diagnostic_diagnostic`
 - L35 G01 `app_alpha_diagnostic_diagnostic_check`
-- L101 G01 `app_alpha_diagnostic_diagnostic_e2e`
+- L107 G01 `app_alpha_diagnostic_diagnostic_e2e`
 - L33 G01 `app_alpha_diagnostic_diagnostic_init`
-- L40 G01 `app_alpha_diagnostic_diagnostic_serve`
-- L68 G01 `app_alpha_diagnostic_diagnostic_serve_call`
-- L57 G01 `app_alpha_diagnostic_diagnostic_serve_request`
+- L41 G01 `app_alpha_diagnostic_diagnostic_serve`
+- L70 G01 `app_alpha_diagnostic_diagnostic_serve_call`
+- L59 G01 `app_alpha_diagnostic_diagnostic_serve_request`
 - L29 G01 `app_alpha_diagnostic_digest`
-- L212 G01 `app_alpha_diagnostic_main`
+- L220 G01 `app_alpha_diagnostic_main`
 - L1 G01 `app_alpha_diagnostic_rationale_1`
-- L149 G01 `app_alpha_diagnostic_regression`
-- L177 G01 `app_alpha_diagnostic_run`
-- L164 G01 `app_alpha_diagnostic_tkinter_probe`
+- L155 G01 `app_alpha_diagnostic_regression`
+- L185 G01 `app_alpha_diagnostic_run`
+- L172 G01 `app_alpha_diagnostic_tkinter_probe`
 
 ## app/arena_workspace.py
 

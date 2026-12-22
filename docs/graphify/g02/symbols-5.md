@@ -30,14 +30,14 @@
 ## app/alpha/bootstrap.ps1
 
 - L1 G01 `app_alpha_bootstrap`
-- L20 G01 `app_alpha_bootstrap_assert_plain`
-- L118 G01 `app_alpha_bootstrap_check_runtime`
-- L52 G01 `app_alpha_bootstrap_download_verified`
-- L32 G01 `app_alpha_bootstrap_hash`
-- L58 G01 `app_alpha_bootstrap_inventory`
-- L33 G01 `app_alpha_bootstrap_invoke_checked`
-- L77 G01 `app_alpha_bootstrap_probe`
-- L83 G01 `app_alpha_bootstrap_publish_exactruntime`
+- L21 G01 `app_alpha_bootstrap_assert_plain`
+- L119 G01 `app_alpha_bootstrap_check_runtime`
+- L53 G01 `app_alpha_bootstrap_download_verified`
+- L33 G01 `app_alpha_bootstrap_hash`
+- L59 G01 `app_alpha_bootstrap_inventory`
+- L34 G01 `app_alpha_bootstrap_invoke_checked`
+- L78 G01 `app_alpha_bootstrap_probe`
+- L84 G01 `app_alpha_bootstrap_publish_exactruntime`
 
 ## app/arena_service.py
 
@@ -78,23 +78,27 @@
 - L59–74:0 `ready` (FunctionDef)
 - L77–115:0 `run` (FunctionDef)
 - L118–135:0 `converter_ready` (FunctionDef)
-- L138–178:0 `run_converter` (FunctionDef)
-- L181–196:0 `supervisor_stop` (FunctionDef)
-- L188–194:4 `supervisor_stop.watch` (FunctionDef)
-- L199–244:0 `main` (FunctionDef)
+- L138–191:0 `run_converter` (FunctionDef)
+- L142–144:4 `run_converter.phase` (FunctionDef)
+- L194–210:0 `_wait_parent_pipe` (FunctionDef)
+- L213–224:0 `supervisor_stop` (FunctionDef)
+- L216–222:4 `supervisor_stop.watch` (FunctionDef)
+- L227–275:0 `main` (FunctionDef)
 - L1 G01 `app_launch`
 - L118 G01 `app_launch_converter_ready`
-- L199 G01 `app_launch_main`
+- L227 G01 `app_launch_main`
 - L1 G01 `app_launch_rationale_1`
 - L119 G01 `app_launch_rationale_119`
-- L182 G01 `app_launch_rationale_182`
+- L214 G01 `app_launch_rationale_214`
 - L60 G01 `app_launch_rationale_60`
 - L59 G01 `app_launch_ready`
 - L77 G01 `app_launch_run`
 - L138 G01 `app_launch_run_converter`
-- L181 G01 `app_launch_supervisor_stop`
-- L188 G01 `app_launch_supervisor_stop_watch`
+- L142 G01 `app_launch_run_converter_phase`
+- L213 G01 `app_launch_supervisor_stop`
+- L216 G01 `app_launch_supervisor_stop_watch`
 - L36 G01 `app_launch_verified_sources`
+- L194 G01 `app_launch_wait_parent_pipe`
 
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
