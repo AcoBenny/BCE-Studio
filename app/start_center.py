@@ -14,15 +14,10 @@ APP = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP))
 import launch
 import arena_converter
+import arena_service
 
 core = launch.core
-MODES = {
-    "Symbolic — reference": ("symbolic", "reference"),
-    "Symbolic — native": ("symbolic", "native"),
-    "C17 — Brain": ("c17", None),
-    "Hybrid — Brain": ("hybrid", None),
-    "GGUF — prepare Brain": ("gguf", None),
-}
+MODES = arena_service.selectable_modes()
 READY = re.compile(r"BCE READY (http://127\.0\.0\.1:(\d{1,5})/)\s*")
 
 
@@ -38,6 +33,7 @@ def command_for(values):
         arena_converter.installed_scope()
     core.require(values["mode"] in MODES, "Select a mode")
     mode, engine = MODES[values["mode"]]
+    arena_service.require_route(mode, engine)
     data = core.safe_dir(absolute(values["workspace"], "workspace"))
     core.require(not data.is_relative_to(arena_converter.application_tree()) and not arena_converter.application_tree().is_relative_to(data),
                  "Workspace must be outside the source tree")
@@ -168,7 +164,7 @@ def run(workspace=None, *, probe=False):
     panel.columnconfigure(1, weight=1)
     ttk.Label(panel, text="BCE Arena", font=("Segoe UI", 19, "bold")).grid(
         row=0, column=0, columnspan=3, sticky="w")
-    ttk.Label(panel, text="Local experimental candidate · HOLD_REFERENCE").grid(
+    ttk.Label(panel, text="Local experimental · HOLD_REFERENCE · Rust native: AR02 pending").grid(
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 12))
     values = {k: tk.StringVar(value=v) for k,v in {
         "mode":next(iter(MODES)), "workspace":str(workspace or ""),"input":"", "digest":"",
