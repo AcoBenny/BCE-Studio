@@ -12,6 +12,9 @@
 ## .github/workflows/bce-uca-003a-r1-once.yml
 
 
+## .github/workflows/bce-wq02-destination-once.yml
+
+
 ## .github/workflows/cog001-native-delivery.yml
 
 
@@ -31,33 +34,33 @@
 - L113–119:4 `Adapter.__init__` (FunctionDef)
 - L121–125:4 `Adapter.state` (FunctionDef)
 - L127–174:4 `Adapter.call` (FunctionDef)
-- L177–189:0 `selected_target` (FunctionDef)
-- L192–332:0 `ConversionAdapter` (ClassDef)
-- L196–200:4 `ConversionAdapter.__init__` (FunctionDef)
-- L202–206:4 `ConversionAdapter.state` (FunctionDef)
-- L208–223:4 `ConversionAdapter.projection` (FunctionDef)
-- L225–239:4 `ConversionAdapter.record` (FunctionDef)
-- L241–246:4 `ConversionAdapter.target_state` (FunctionDef)
-- L248–283:4 `ConversionAdapter.stage_preflight` (FunctionDef)
-- L285–332:4 `ConversionAdapter.call` (FunctionDef)
+- L177–201:0 `selected_target` (FunctionDef)
+- L204–344:0 `ConversionAdapter` (ClassDef)
+- L208–212:4 `ConversionAdapter.__init__` (FunctionDef)
+- L214–218:4 `ConversionAdapter.state` (FunctionDef)
+- L220–235:4 `ConversionAdapter.projection` (FunctionDef)
+- L237–251:4 `ConversionAdapter.record` (FunctionDef)
+- L253–258:4 `ConversionAdapter.target_state` (FunctionDef)
+- L260–295:4 `ConversionAdapter.stage_preflight` (FunctionDef)
+- L297–344:4 `ConversionAdapter.call` (FunctionDef)
 - L1 G01 `app_arena_converter`
 - L112 G01 `app_arena_converter_adapter`
 - L127 G01 `app_arena_converter_adapter_call`
 - L113 G01 `app_arena_converter_adapter_init`
 - L121 G01 `app_arena_converter_adapter_state`
-- L192 G01 `app_arena_converter_conversionadapter`
-- L285 G01 `app_arena_converter_conversionadapter_call`
-- L196 G01 `app_arena_converter_conversionadapter_init`
-- L208 G01 `app_arena_converter_conversionadapter_projection`
-- L225 G01 `app_arena_converter_conversionadapter_record`
-- L248 G01 `app_arena_converter_conversionadapter_stage_preflight`
-- L202 G01 `app_arena_converter_conversionadapter_state`
-- L241 G01 `app_arena_converter_conversionadapter_target_state`
+- L204 G01 `app_arena_converter_conversionadapter`
+- L297 G01 `app_arena_converter_conversionadapter_call`
+- L208 G01 `app_arena_converter_conversionadapter_init`
+- L220 G01 `app_arena_converter_conversionadapter_projection`
+- L237 G01 `app_arena_converter_conversionadapter_record`
+- L260 G01 `app_arena_converter_conversionadapter_stage_preflight`
+- L214 G01 `app_arena_converter_conversionadapter_state`
+- L253 G01 `app_arena_converter_conversionadapter_target_state`
 - L52 G01 `app_arena_converter_exact`
 - L45 G01 `app_arena_converter_profile_name`
 - L1 G01 `app_arena_converter_rationale_1`
 - L178 G01 `app_arena_converter_rationale_178`
-- L193 G01 `app_arena_converter_rationale_193`
+- L205 G01 `app_arena_converter_rationale_205`
 - L177 G01 `app_arena_converter_selected_target`
 - L58 G01 `app_arena_converter_session`
 - L23 G01 `app_arena_converter_source_product`

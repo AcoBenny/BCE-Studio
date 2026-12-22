@@ -24,31 +24,31 @@
 ## app/alpha/diagnostic.py
 
 - L29–30:0 `digest` (FunctionDef)
-- L32–153:0 `Diagnostic` (ClassDef)
+- L32–156:0 `Diagnostic` (ClassDef)
 - L33–34:4 `Diagnostic.__init__` (FunctionDef)
 - L35–39:4 `Diagnostic.check` (FunctionDef)
-- L41–105:4 `Diagnostic.serve` (FunctionDef)
+- L41–108:4 `Diagnostic.serve` (FunctionDef)
 - L59–65:12 `Diagnostic.serve.request` (FunctionDef)
-- L70–90:12 `Diagnostic.serve.call` (FunctionDef)
-- L107–153:4 `Diagnostic.e2e` (FunctionDef)
-- L155–170:0 `regression` (FunctionDef)
-- L172–183:0 `tkinter_probe` (FunctionDef)
-- L185–218:0 `run` (FunctionDef)
-- L220–228:0 `main` (FunctionDef)
+- L70–93:12 `Diagnostic.serve.call` (FunctionDef)
+- L110–156:4 `Diagnostic.e2e` (FunctionDef)
+- L158–173:0 `regression` (FunctionDef)
+- L175–186:0 `tkinter_probe` (FunctionDef)
+- L188–221:0 `run` (FunctionDef)
+- L223–231:0 `main` (FunctionDef)
 - L1 G01 `app_alpha_diagnostic`
 - L32 G01 `app_alpha_diagnostic_diagnostic`
 - L35 G01 `app_alpha_diagnostic_diagnostic_check`
-- L107 G01 `app_alpha_diagnostic_diagnostic_e2e`
+- L110 G01 `app_alpha_diagnostic_diagnostic_e2e`
 - L33 G01 `app_alpha_diagnostic_diagnostic_init`
 - L41 G01 `app_alpha_diagnostic_diagnostic_serve`
 - L70 G01 `app_alpha_diagnostic_diagnostic_serve_call`
 - L59 G01 `app_alpha_diagnostic_diagnostic_serve_request`
 - L29 G01 `app_alpha_diagnostic_digest`
-- L220 G01 `app_alpha_diagnostic_main`
+- L223 G01 `app_alpha_diagnostic_main`
 - L1 G01 `app_alpha_diagnostic_rationale_1`
-- L155 G01 `app_alpha_diagnostic_regression`
-- L185 G01 `app_alpha_diagnostic_run`
-- L172 G01 `app_alpha_diagnostic_tkinter_probe`
+- L158 G01 `app_alpha_diagnostic_regression`
+- L188 G01 `app_alpha_diagnostic_run`
+- L175 G01 `app_alpha_diagnostic_tkinter_probe`
 
 ## app/arena_workspace.py
 

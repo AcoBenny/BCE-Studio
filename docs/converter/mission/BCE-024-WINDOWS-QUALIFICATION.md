@@ -105,3 +105,7 @@ PASS. Run 4 only continued source E2E; runtime acquisition mandatory on
 fresh runner, no C25, C17 regression or UI replay. 25 minute cap; total
 125 minutes maximum conservative compute reservation $1.25 of $2.00,
 public standard runner compute expected $0. EXE remains HOLD.
+
+Destination correction source 3ca21ead0014eb540714978eaede34374e5ef4cb;
+run 50992489919/job 157426097540, checkout PASS. G01/G02 FRESH, 729 files,
+5 parsed, 724 reused, 5563/5659 AST matches, 505 cross-layer links.
