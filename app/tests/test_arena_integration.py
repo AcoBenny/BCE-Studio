@@ -138,10 +138,14 @@ class ArenaIntegration(unittest.TestCase):
             self.assertEqual(self.json_call(s, "/history", tokens["/evolution"])[0]["revision"], rev)
             state = self.json_call(s, "/state", tokens["/"])
             self.assertEqual(state["active"], 4)
+            before_handle=state["second_brain"]
+            self.assertEqual(before_handle["namespace"],"arena-r2")
+            self.assertEqual(before_handle["revision"],rev)
         with self.serving() as s:
             state = self.json_call(s, "/state", s.page("/"))
             self.assertEqual(state["revision"], rev)
             self.assertEqual(state["active"], 4)
+            self.assertEqual(state["second_brain"],before_handle)
         self.assertEqual((self.data / "keep.txt").read_text(), "owner data")
 
     def test_hypothetical_isolation_real_service(self):
