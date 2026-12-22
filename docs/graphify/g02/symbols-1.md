@@ -32,23 +32,23 @@
 
 ## app/alpha/one_click_package.py
 
-- L21–200:0 `main` (FunctionDef)
+- L21–202:0 `main` (FunctionDef)
 - L38–39:4 `main.save` (FunctionDef)
 - L40–50:4 `main.step` (FunctionDef)
 - L51–53:4 `main.execute` (FunctionDef)
-- L108–148:4 `main.collect_notices` (FunctionDef)
-- L164–176:4 `main.archive_roundtrip` (FunctionDef)
-- L185–186:4 `main.cmd` (FunctionDef)
-- L192–193:4 `main.workspace_snapshot` (FunctionDef)
+- L110–150:4 `main.collect_notices` (FunctionDef)
+- L166–178:4 `main.archive_roundtrip` (FunctionDef)
+- L187–188:4 `main.cmd` (FunctionDef)
+- L194–195:4 `main.workspace_snapshot` (FunctionDef)
 - L1 G01 `app_alpha_one_click_package`
 - L21 G01 `app_alpha_one_click_package_main`
-- L164 G01 `app_alpha_one_click_package_main_archive_roundtrip`
-- L185 G01 `app_alpha_one_click_package_main_cmd`
-- L108 G01 `app_alpha_one_click_package_main_collect_notices`
+- L166 G01 `app_alpha_one_click_package_main_archive_roundtrip`
+- L187 G01 `app_alpha_one_click_package_main_cmd`
+- L110 G01 `app_alpha_one_click_package_main_collect_notices`
 - L51 G01 `app_alpha_one_click_package_main_execute`
 - L38 G01 `app_alpha_one_click_package_main_save`
 - L40 G01 `app_alpha_one_click_package_main_step`
-- L192 G01 `app_alpha_one_click_package_main_workspace_snapshot`
+- L194 G01 `app_alpha_one_click_package_main_workspace_snapshot`
 - L1 G01 `app_alpha_one_click_package_rationale_1`
 
 ## research/bce-executable-memory/BCE-008-B/core.py
