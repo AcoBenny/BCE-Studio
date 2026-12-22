@@ -209,7 +209,14 @@ def arm(exe=None, digest=None):
                 finally:
                     if proc.poll() is None:
                         proc.kill(); proc.wait()
-        require(proc.returncode == 0, "fixture failed; no fallback or retry")
+        if proc.returncode != 0:
+            # Only the disposable synthetic fixture; preserve the first failing arm.
+            with errors.open("rb") as diagnostic:
+                diagnostic.seek(max(0, errors.stat().st_size-8192))
+                detail = diagnostic.read(8192).decode("utf-8", errors="replace")
+            print("AR02_FIXTURE_DIAGNOSTIC " + ("native" if exe else "reference")
+                  + " exit=" + str(proc.returncode) + " " + repr(detail), file=sys.stderr)
+            raise ValueError("fixture failed; no fallback or retry")
         require(output.stat().st_size <= 1024*1024, "fixture report cap")
         result = json.loads(output.read_text(encoding="utf-8"))
         child_observed = max((s["processes"] for s in samples), default=0) > 1
