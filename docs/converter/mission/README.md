@@ -12,6 +12,12 @@
 
 **Cum continui într-un chat nou.** Verifică HEAD pe `AcoBenny/BCE-Studio`, `development/bce-llm-converter`. Citește ultima intrare din [CHECKPOINT](../CHECKPOINT.md), apoi numai lotul indicat, fișele lui și [contractele](CONTRACTS.md) afectate. Dacă există o intrare mai nouă, aceasta decide punctul de reluare. [Mandatul din MISSION §9–10](../MISSION.md) și condițiile fiecărei fișe prevalează asupra sugestiilor vechi. Planul fixează ordinea, CHECKPOINT păstrează starea și probele. O actualizare de stare se scrie o singură dată în CHECKPOINT.
 
+## Realiniere arhitecturală — mandat 22.12.2026
+
+**[ARMP-001 — Architecture Realignment Master Plan](ARCHITECTURE-REALIGNMENT.md)** · PLAN READY, toate loturile de implementare NOT_RUN. Baseline `c925bb0af81189037eac3ae13d0d48bdf4b97a88`, ADR-001–003 reutilizate. Overlay de remediere, nu înlocuire a celor 60 de fișe, pragurilor, P/N sau dependențelor ASTRA. Main Brain dispatch explicit, Second Brain namespace/provenance, Rust simbolic numai admis, C17/Hybrid neuronal distinct; fără migrare sau integrare forțată.
+
+**NEXT (la mandat separat): AR01 — Capability Contract & Truthful Runtime Dispatch.** Ordinea: AR01 → AR03 → AR04 → AR05 → AR07a; AR02 native opțional calificat și AR06 neural după contractele necesare; AR08 resurse; AR09 pachet; AR10 calificări. Review independent al drepturilor/custodiei pachetului experimental rămâne separat și eligibil dacă există intrările; HOLD_REFERENCE/O2/O3/R2 și fizic neschimbate. Vezi planul pentru dependențele exacte, inclusiv 24A–E. Ultima intrare CHECKPOINT decide reluarea. Nicio autorizație de CI/build, cost sau Stable implicită.
+
 ## Următorul lot
 
 **Mandat proprietar 19.12.2026 — PARK–SKIP–CONTINUE / Development First, Certification Last.** Înlocuiește ordinea de execuție a lotului UX3–UX6 din [revizia istorică](https://github.com/AcoBenny/BCE-Studio/blob/4380c3c1317bd480c4cb7b1f5d669ca13c3ad56e/docs/converter/mission/README.md#urm%C4%83torul-lot), nu criteriile sale. Verifică ultima intrare din CHECKPOINT înainte de lucru. NativeCompletion 2/2 rămâne dovadă internă Windows, fără replay pe identitate neschimbată.
