@@ -8,6 +8,7 @@ import sys
 import stat
 
 import install_core as core
+import second_brain
 
 APP = Path(__file__).resolve().parent
 MODES = {"c17": "arena-c17-v1", "hybrid": "arena-hybrid-v1", "gguf": "arena-gguf-v1"}
@@ -83,7 +84,7 @@ def exact(path, raw):
 
 @contextmanager
 def session(workspace, mode, name, create, budget, product, brain, expected):
-    workspace = core.safe_dir(workspace)
+    workspace = second_brain.external_directory(workspace)
     repo = application_tree()
     core.require(not workspace.is_relative_to(repo) and not repo.is_relative_to(workspace),
                  "workspace overlaps application/source tree")
@@ -94,7 +95,7 @@ def session(workspace, mode, name, create, budget, product, brain, expected):
     brain = Path(brain)
     core.require(brain.is_absolute() and ".." not in brain.parts and brain.suffix.lower() == (".gguf" if mode == "gguf" else ".bcebrain"),
                  "explicit absolute input path required")
-    core.safe_dir(brain.parent)
+    second_brain.external_directory(brain.parent)
     core.no_link(brain)
     core.require(not brain.is_relative_to(workspace) and
                  (scope_label() == "SOURCE_ONLY_HOLD_REFERENCE" or not brain.is_relative_to(repo)),
@@ -144,22 +145,29 @@ class Adapter:
         self.brain, self.expected, self.redact = Path(brain), expected, redact
         self.operations = HYBRID if mode == "hybrid" else COMMON
         # The existing profile, custody and admission code is authoritative.
+        self.owner = second_brain.profile_owner(mode, profile)
         self.validation = self.product.load(profile, self.brain, expected)
+        self.validation_config = self.product.key(profile.config())
         core.require(self.validation["status"] == "LOADED_EXPERIMENTAL", "Brain not admitted")
 
     def state(self):
-        return {"mode": self.mode, "engine": "C17 CPU" if self.mode == "c17" else "C19 / H1–H4",
+        self.owner.check()
+        return {"second_brain":second_brain.brain_receipt(self.owner,self.profile,self.product,self.validation,self.expected,self.validation_config),
+                "mode": self.mode, "engine": "C17 CPU" if self.mode == "c17" else "C19 / H1–H4",
                 "status": "LOADED_EXPERIMENTAL", "truth": None, "profile": self.profile.name,
                 "brain_sha256": self.expected, "budget_mib": self.profile.config()["budget_mib"],
                 "operations": sorted(self.operations), "scope": scope_label()}
 
     def call(self, operation, data):
         core.require(operation in self.operations and type(data) is dict, "operation excluded")
+        self.owner.check()
         p, sp = self.profile, self.product
         # No client-supplied path, profile, route, budget, backend or generic CLI.
         if operation == "validate":
             core.require(not data, "invalid validation request")
             out = sp.load(p, self.brain, self.expected)
+            self.validation = out
+            self.validation_config = sp.key(p.config())
         elif operation == "run":
             core.require(set(data) == {"prompt", "limit", "persist"} and
                          type(data["prompt"]) is str and 0 < len(data["prompt"]) <= 4096 and
@@ -173,19 +181,25 @@ class Adapter:
             out = sp.activate(p, self.brain, self.expected)
         elif operation == "registry":
             core.require(not data, "invalid registry request")
-            if not os.path.lexists(p.db):
-                return {"status": "ACTIVATION_REQUIRED", "truth": None, "revisions": [], "heads": [], "entries": []}
-            with p.registry() as reg:
-                out = reg.status()
+            import hybrid_engine as he
+            import registry_validation as rv
+            return second_brain.registry_view(self.owner,p,self.expected,he,rv)
         else:
             core.require(set(data) == {"revision", "confirm"} and data["confirm"] is True
                          and type(data["revision"]) is int and 1 <= data["revision"] <= 2**31-1,
                          "revision confirmation required")
             core.require(os.path.lexists(p.db), "activation required")
+            import hybrid_engine as he
+            import registry_validation as rv
+            # Refuse a foreign/stale revision before opening the writer. Recheck
+            # through the original authority below before executing the mutation.
+            view=second_brain.registry_view(self.owner,p,self.expected,he,rv)
+            core.require(any(r["id"]==data["revision"] and r["eligible"] for r in view["revisions"]), "revision outside selected Brain")
             with p.registry() as reg:
                 # A selected Brain cannot roll back/invalidate another Brain or finite route.
                 row = next((r for r in reg.status()["revisions"] if r["id"] == data["revision"]
-                            and r["kind"] == "text" and r["source"] == self.expected), None)
+                            and r["kind"] == "text" and r["source"] == self.expected
+                            and r["valid"] == 1 and r["stamp"] == reg.stamp), None)
                 core.require(row is not None, "revision outside selected Brain")
                 out = (reg.rollback if operation == "rollback" else reg.invalidate)("text", data["revision"])
         # Expose only selected local result fields; no raw prompt, paths or private keys.
@@ -214,12 +228,12 @@ def selected_target(workspace, source, target):
     # C14 requires the canonical spelling. Check every lexical ancestor first,
     # then resolve and reverify the same directory identity. Do not follow links
     # or weaken C14's destination containment/alias checks.
-    parent = core.safe_dir(target.parent)
+    parent = second_brain.external_directory(target.parent)
     canonical = core.safe_dir(parent.resolve(strict=True))
     core.require(os.path.samestat(parent.lstat(), canonical.lstat()),
                  "destination parent identity changed")
     target = canonical / target.name
-    source_parent = core.safe_dir(source.parent)
+    source_parent = second_brain.external_directory(source.parent)
     source = core.safe_dir(source_parent.resolve(strict=True)) / source.name
     core.no_link(source)
     workspace = core.safe_dir(workspace.resolve(strict=True))
@@ -238,10 +252,15 @@ class ConversionAdapter:
         self.product, self.profile = product, profile
         self.source, self.expected, self.target = Path(source), expected, Path(target)
         self.redact = redact
+        self.owner = second_brain.profile_owner("gguf",profile)
         self.inspected = None
 
     def state(self):
-        return {"mode": "gguf", "engine": "GGUF → Brain", "status": "INSPECTION_REQUIRED",
+        self.owner.check()
+        config=self.product.key(self.profile.config())
+        return {"second_brain":{"profile":self.owner.ref(config,"profile-config",config),
+                                "source_sha256":self.expected,"status":"LAST_BOUND_INSPECTION" if self.inspected is not None and self.inspected["profile_digest"]==config else "INSPECTION_REQUIRED"},
+                "mode": "gguf", "engine": "GGUF → Brain", "status": "INSPECTION_REQUIRED",
                 "source_sha256": self.expected, "truth": None, "profile": self.profile.name,
                 "budget_mib": self.profile.config()["budget_mib"], "operations": sorted(self.operations),
                 "scope": scope_label()}
@@ -325,8 +344,10 @@ class ConversionAdapter:
 
     def call(self, operation, data):
         core.require(operation in self.operations and type(data) is dict, "operation excluded")
+        self.owner.check()
         p, sp = self.profile, self.product
-        core.safe_dir(self.source.parent)
+        second_brain.external_directory(self.source.parent)
+        second_brain.external_directory(self.target.parent)
         core.no_link(self.source)
         if operation == "inspect":
             core.require(not data, "invalid inspection request")
