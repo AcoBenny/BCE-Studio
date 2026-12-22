@@ -86,3 +86,22 @@ Third correction source 8eae3fd5e00fd9984bab2690d62a9daaa4aea539,
 run 50991823881/job 157423953592, checkout PASS, qualification in progress at
 receipt. G01/G02 FRESH: 728 files, 11 parsed, 717 reused, 5563/5659 AST
 matches, 504 cross-layer links.
+
+## Run 3 result and destination delta
+50991823881/job 157423953592: SHA-256 verified artifact 17519376404
+(7fa3d53a0360e8f30c0b7257d9e97d6af8b66a31b662dc7eb8be3e51864e4be2).
+GGUF actual ready in 0.6293 s, C17 failed regression + parent-death control
+2/2 PASS; installer real Tk UI probe 0.5 s PASS (WQ04 source UI).
+11/11 reached synthetic controls PASS, remaining blocked by convert HTTP
+400 with reason DESTINATION_BUSY, admitted disk/RAM and zero custody bytes.
+C14 checks destination existence/alias, extension and canonical directory
+before ledger; target absent after rights refusal and distinct from source.
+Noncanonical ordinary Windows path spelling is a plausible remaining cause,
+not confirmed exact exception. Canonicalize only after no-reparse ancestor
+verification and same parent identity check; validate protected trees by
+canonical name. C14 remains unchanged. Export only fixed failure-hint codes
+for precise verification if still refused. Four affected Linux GGUF tests
+PASS. Run 4 only continued source E2E; runtime acquisition mandatory on
+fresh runner, no C25, C17 regression or UI replay. 25 minute cap; total
+125 minutes maximum conservative compute reservation $1.25 of $2.00,
+public standard runner compute expected $0. EXE remains HOLD.

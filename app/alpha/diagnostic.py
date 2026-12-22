@@ -77,6 +77,9 @@ class Diagnostic:
                 except ValueError: result={}
                 if isinstance(result,dict):
                     # Existing C20/C21 redacted Resource Governor and hybrid receipts.
+                    if result.get("failure_hint") in ("DESTINATION_NONCANONICAL", "DESTINATION_OCCUPIED_OR_ALIAS",
+                            "DESTINATION_IDENTITY_CHANGED", "DESTINATION_PUBLICATION_COLLISION"):
+                        op["failure_hint"] = result["failure_hint"]
                     receipt=result.get("receipt")
                     if isinstance(receipt,dict): op["engine_receipt"]=sp.receipt.redact(receipt)
                     cost=result.get("hybrid_cost")

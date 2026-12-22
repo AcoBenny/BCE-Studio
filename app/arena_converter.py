@@ -181,8 +181,20 @@ def selected_target(workspace, source, target):
     workspace = core.safe_dir(workspace)
     core.require(target.is_absolute() and ".." not in target.parts and
                  target.suffix.lower() == ".bcebrain", "explicit absolute .bcebrain destination")
-    core.safe_dir(target.parent)
-    for protected in (APP.parent, workspace):
+    # Windows 8.3 path aliases can be ordinary, non-reparse directories.
+    # C14 requires the canonical spelling. Check every lexical ancestor first,
+    # then resolve and reverify the same directory identity. Do not follow links
+    # or weaken C14's destination containment/alias checks.
+    parent = core.safe_dir(target.parent)
+    canonical = core.safe_dir(parent.resolve(strict=True))
+    core.require(os.path.samestat(parent.lstat(), canonical.lstat()),
+                 "destination parent identity changed")
+    target = canonical / target.name
+    source_parent = core.safe_dir(source.parent)
+    source = core.safe_dir(source_parent.resolve(strict=True)) / source.name
+    core.no_link(source)
+    workspace = core.safe_dir(workspace.resolve(strict=True))
+    for protected in (APP.parent.resolve(strict=True), workspace):
         core.require(not target.is_relative_to(protected), "destination overlaps protected tree")
     core.require(target != source and not source.is_relative_to(Path(str(target)+".c14-work")),
                  "destination aliases input or contains input in staging")

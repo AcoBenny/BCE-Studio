@@ -131,6 +131,13 @@ def converter_server(adapter, port, upstream_server, html, js, css):
                 receipt = getattr(exc, "receipt", {})
                 data = {"status": "REFUSED", "truth": None,
                         "error": "Request refused by Arena or existing converter admission"}
+                # Fixed reason identifiers only; never export paths or raw errors.
+                cause = {"linked destination ancestor refused": "DESTINATION_NONCANONICAL",
+                         "destination exists or aliases source": "DESTINATION_OCCUPIED_OR_ALIAS",
+                         "destination directory changed": "DESTINATION_IDENTITY_CHANGED",
+                         "destination exists at publication": "DESTINATION_PUBLICATION_COLLISION"}.get(str(exc))
+                if cause:
+                    data["failure_hint"] = cause
                 if receipt:
                     data["receipt"] = adapter.redact(receipt)
                 return self.send(data, 400)

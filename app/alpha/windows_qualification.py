@@ -10,7 +10,7 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "b8bcaf0733204031b09aeff5d8d56482713e29e5"
+BASE = "83865e11caba316ac5945612da6a60c42c13e45f"
 REF = "refs/heads/development/bce-llm-converter"
 
 def git(*args):
@@ -39,7 +39,8 @@ def main():
     report = {"schema": "BCE-WQ-1", "source_commit": sha, "parent": BASE,
               "run_id": os.environ["GITHUB_RUN_ID"], "platform": sys.platform,
               "WQ01": "PASS_REUSED_50990253041", "WQ02": "NOT_RUN", "WQ03": "PASS_REUSED_50990253041",
-              "WQ04": "HOLD_REVIEWED_BUILD_INPUTS", "WQ05": "NOT_RUN",
+              "WQ04": "SOURCE_UI_PASS_REUSED_50991823881_BUILD_HOLD", "WQ05": "NOT_RUN",
+              "c17_and_parent_death": "PASS_REUSED_50991823881",
               "physical": "NOT_RUN", "steps": {}}
 
     def save():
@@ -111,18 +112,9 @@ def main():
         diagnostic = run("converter_e2e_delta", boot(parent, "-DiagnosticOnly", "-ApproveDependencyDownload", "-DeltaDiagnostic"), 1000)
         reports(parent, "delta-")
         if private.is_file() and (runtime/"receipt.json").is_file():
-            reg = run("c17_failed_regression", [private, "-B", "-m", "unittest", "-v",
-                      "test_start_center.StartCenter.test_real_c17_start_no_generation_and_graceful_stop",
-                      "test_start_center.StartCenter.test_converter_parent_death_signals_without_stdin"],
-                      120, parent/"app/tests")
-            report["WQ02"] = "PASS" if diagnostic and reg else "FAIL"
-            report["WQ05"] = "SOURCE_E2E_PASS" if diagnostic and reg else "FAIL"
-            # WQ04 advances independently: exercise the exact real installer
-            # UI entry point (also callable from the eventual frozen wrapper).
-            ui = run("wq04_installer_ui_probe", [private, "-B",
-                     ROOT/"research/mb2-neural/c25/windows_installer.py", "--arena-ui-probe"], 60)
-            report["WQ04"] = "SOURCE_UI_PASS_BUILD_HOLD" if ui else "SOURCE_UI_FAIL_BUILD_HOLD"
-        return 0 if report["WQ02"] == "PASS" and report["WQ04"] == "SOURCE_UI_PASS_BUILD_HOLD" else 2
+            report["WQ02"] = "PASS" if diagnostic else "FAIL"
+            report["WQ05"] = "SOURCE_E2E_PASS" if diagnostic else "FAIL"
+        return 0 if report["WQ02"] == "PASS" else 2
     finally:
         save()
 
