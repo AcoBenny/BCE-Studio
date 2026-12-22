@@ -813,3 +813,21 @@ G01 unchanged. No graph-only loop. Seven build-only wheel candidate pins saved
 NOT_RUN. NEXT separately scoped experimental Arena EXE build/qualification,
 not legacy C25 distribution substitution. HOLD_REFERENCE/O2/O3/R2 and physical
 Legion/GPU/real model/redistribution review remain binding. No merge or Stable.
+
+
+## BCE Arena experimental EXE — internal wrapper build and GUI proof (2026-12-22)
+[Exact evidence](mission/BCE-024-WINDOWS-QUALIFICATION.md#experimental-arena-exe-wrapper--build-and-native-probe-evidence-2026-12-22).
+Source a6c6aa0200637cc68aa3c8bba6a5dac8eb0e3b81, run 51039503691/job 157583771235:
+7/7 hash-pinned wheels, offline installation/pip check, onefile build, PE x64,
+mapped actual Arena GUI/help and legacy refusal all PASS in verified 9-step report;
+overall workflow failure exit 1 after expected argparse negative control, retained.
+EXE 12106300 bytes, runner SHA c43aecc8d38f574f8abcc02bb69e9fe8e9ac3f86e5a1499dd81e30faa3f43c4c;
+evidence archive 95650fb362447fa141cc29c553d2adc555f36d6eebf4e4f86bf7a9032af81611 verified.
+Binary deliberately not distributed; complete offline candidate, frozen wrapper
+setup/lifecycle/One-Click and notice/provenance/distribution review HOLD.
+Graphify automated run 51039503568 successful; 738 files, 2 parsed/736 reused,
+5585/5681 AST matched, latest graph readback 39bcdc235bd448b30370b4828c6ab12b636ea734.
+NEXT one distinct package assembly + frozen wrapper native qualification, explicit
+negative-case exit correction, preserve qualified installed 29/29 and no replay
+of unchanged source. Physical, HOLD_REFERENCE/O2/O3/R2 remain open. No Stable,
+merge, model downloads, paid runners or verified actual billing.
