@@ -1,5 +1,6 @@
 """Arena HTTP boundary: existing R2 handlers and store, explicit product scope."""
 import json
+import native_runtime
 
 PAGES = ("/", "/evolution", "/cognition", "/imagination", "/plasticity")
 GET = frozenset(PAGES + ("/studio.js", "/studio.css", "/evolution.js",
@@ -24,13 +25,17 @@ ROUTES = (
 NATIVE_HOLD = "Native Rust unavailable: AR02 qualification, exact custody and product admission required"
 
 
+NATIVE_ROUTE = ("Symbolic — native", "symbolic", "native", "Rust native")
+
 def selectable_modes():
-    return {label: (mode, engine) for label, mode, engine, _ in ROUTES}
+    routes = (NATIVE_ROUTE,) + ROUTES if native_runtime.available() else ROUTES
+    return {label: (mode, engine) for label, mode, engine, _ in routes}
 
 
 def require_route(mode, engine=None):
     if (mode, engine) == ("symbolic", "native"):
-        raise ValueError(NATIVE_HOLD)
+        native_runtime.require_exe()
+        return NATIVE_ROUTE[3]
     for _, selected_mode, selected_engine, backend in ROUTES:
         if (mode, engine) == (selected_mode, selected_engine):
             return backend
@@ -39,10 +44,11 @@ def require_route(mode, engine=None):
 
 def capabilities(mode):
     backend = require_route("symbolic", mode)
+    available = native_runtime.available()
     return {"product": "BCE Arena", "mode": "explicit-symbolic", "engine": mode,
-            "backend": backend, "native_available": False, "native_hold": NATIVE_HOLD,
+            "backend": backend, "native_available": available, "native_hold": None if available else NATIVE_HOLD,
             "workspace_format": "arena-v1", "capacity_max": 1024,
-            "native_qualified": False, "model_service": False,
+            "native_qualified": available, "model_service": False,
             "converter": False, "automatic_learning": False,
             "pages": list(PAGES), "routes": {"GET": sorted(GET), "POST": sorted(POST)}}
 
