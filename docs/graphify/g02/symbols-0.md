@@ -1899,15 +1899,19 @@
 
 ## research/mb2-neural/c25/test_installed_converter.py
 
-- L14–54:0 `InstalledScope` (ClassDef)
+- L14–77:0 `InstalledScope` (ClassDef)
 - L15–33:4 `InstalledScope.test_explicit_scope_layout_and_manifest_tamper` (FunctionDef)
 - L34–47:4 `InstalledScope.test_runtime_filename_admission_preserves_c25_boundaries` (FunctionDef)
-- L49–54:4 `InstalledScope.test_legacy_scope_not_admitted` (FunctionDef)
+- L49–70:4 `InstalledScope.test_shortcut_process_caches_outside_immutable_payload` (FunctionDef)
+- L56–65:12 `InstalledScope.test_shortcut_process_caches_outside_immutable_payload.run` (FunctionDef)
+- L72–77:4 `InstalledScope.test_legacy_scope_not_admitted` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_test_installed_converter`
 - L14 G01 `research_mb2_neural_c25_test_installed_converter_installedscope`
 - L15 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_explicit_scope_layout_and_manifest_tamper`
-- L49 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_legacy_scope_not_admitted`
+- L72 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_legacy_scope_not_admitted`
 - L34 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_runtime_filename_admission_preserves_c25_boundaries`
+- L49 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_shortcut_process_caches_outside_immutable_payload`
+- L56 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_shortcut_process_caches_outside_immutable_payload_run`
 - L1 G01 `research_mb2_neural_c25_test_installed_converter_rationale_1`
 
 ## research/mb2-neural/c3/qualify.py

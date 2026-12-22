@@ -223,3 +223,12 @@ Local scope/manifest and scratch write witness 4/4 PASS; native correction
 NOT_RUN. No further runner: conservative reserve $1.90, $0.10 remaining,
 actual billing not observed. Independent review, EXE, installed E2E remain
 HOLD/NOT_RUN. Final Graphify refresh required after source commit.
+
+Final source correction 9b5b78ef1d898b8de0f34baac251bcce1bdb5f7c.
+Actual downloaded 4440-file native manifest parses unchanged under the
+narrow exact Tcl filename policy, digest 9d368075be1a79563d4523f29aaf4e72998adfaa684b5894a10dfb0d7fc49f53.
+G01/G02 refreshed 734 files, 4 parsed/730 reused, 5584/5680 AST matches,
+507 cross-layer edges. No new runner or EXE. Next: use the COM isolation
+correction with explicit budget admission and exact installed E2E,
+then reviewed pinned wrapper toolchain/notice closure and authorized
+experimental EXE qualification. No repeated source diagnostic.
