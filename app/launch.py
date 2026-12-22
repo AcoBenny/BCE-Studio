@@ -139,12 +139,19 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
     # Source-only development path. B01 installed launch remains symbolic.
     if packaged_core.is_file():
         raise ValueError("converter modes are not admitted to the installed candidate")
+    def phase(name):
+        if stop is not None:
+            print("BCE PHASE " + name, flush=True)
+    phase("verify_sources")
     _, _, upstream = verified_sources()
     import arena_converter as converter
+    phase("import_converter")
     product, redact = converter.source_product()
+    phase("open_profile")
     if mode == "gguf":
         target = converter.selected_target(workspace, brain, target)
     with converter.session(workspace, mode, profile, create, budget, product, brain, expected) as p:
+        phase("create_adapter")
         adapter = (converter.ConversionAdapter(product, p, brain, expected, target, redact)
                    if mode == "gguf" else converter.Adapter(mode, product, p, brain, expected, redact))
         assets = []
@@ -152,11 +159,17 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
             path = APP / name
             core.require(core.no_link(path).st_size <= 65536, "converter UI cap")
             assets.append(path.read_bytes())
+        phase("bind_http")
         with arena_service.converter_server(adapter, port, upstream, *assets) as service:
             thread = threading.Thread(target=service.serve_forever, daemon=True)
             thread.start()
             try:
+                phase("authenticate_http")
                 converter_ready(service.server_port, mode, expected)
+                phase("ready")
+                if stop is not None:
+                    import faulthandler
+                    faulthandler.cancel_dump_traceback_later()
                 url = "http://127.0.0.1:%d/" % service.server_port
                 print("BCE READY " + url, flush=True)
                 if not no_browser:
@@ -178,16 +191,31 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
                 core.require(not thread.is_alive(), "Arena converter service did not stop")
 
 
-def supervisor_stop(stream):
-    """Private parent pipe: EOF/any data requests normal service shutdown.
+def _wait_parent_pipe(stream):
+    # On Windows, avoid a CRT descriptor lock held throughout a blocking
+    # os.read(stdin). Other native extensions may inspect the stdio descriptors
+    # during import. ReadFile blocks the OS pipe, not the CRT descriptor.
+    if os.name == "nt":
+        import ctypes as c
+        from ctypes import wintypes as w
+        import msvcrt
+        handle = msvcrt.get_osfhandle(stream.fileno())
+        read = c.WinDLL("kernel32", use_last_error=True).ReadFile
+        read.argtypes = [w.HANDLE, c.c_void_p, w.DWORD, c.POINTER(w.DWORD), c.c_void_p]
+        read.restype = w.BOOL
+        buffer = c.create_string_buffer(1)
+        count = w.DWORD()
+        read(handle, buffer, 1, c.byref(count), None)
+    else:
+        os.read(stream.fileno(), 1)
 
-    No HTTP control route, PID file, process-kill fallback or workspace writes.
-    The existing server shutdown drains its synchronous request before closing.
-    """
+
+def supervisor_stop(stream):
+    """Private parent pipe: EOF/any data requests normal service shutdown."""
     stop = threading.Event()
     def watch():
         try:
-            os.read(stream.fileno(), 1)
+            _wait_parent_pipe(stream)
         except OSError:
             pass
         finally:
@@ -228,6 +256,9 @@ def main(argv=None):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
     if a.supervised and (packaged_core.is_file() or a.selftest or not a.no_browser or a.port != 0):
         p.error("supervision is source-only with --no-browser and automatic port")
+    if a.supervised and a.product_mode != "symbolic":
+        import faulthandler
+        faulthandler.dump_traceback_later(20, repeat=False)
     stop = supervisor_stop(sys.stdin.buffer) if a.supervised else None
     try:
         if a.product_mode != "symbolic":

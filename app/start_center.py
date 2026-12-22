@@ -83,6 +83,8 @@ class Session:
                                      text=True, errors="replace", shell=False)
         self.events = queue.Queue(maxsize=32)
         self.stopping = False
+        self.startup_phases = []
+        self.startup_frames = []
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
 
@@ -100,7 +102,13 @@ class Session:
                         event = ("ready", m[1])
                 except (OSError,ValueError,RuntimeError,KeyError,http.client.HTTPException):
                     event = ("hold", "HOLD: parent readiness verification refused")
-            elif line.startswith("BCE HOLD:"):
+            elif re.fullmatch(r"BCE PHASE (verify_sources|import_converter|open_profile|create_adapter|bind_http|authenticate_http|ready)\s*", line):
+                self.startup_phases.append(line.strip().split()[-1])
+            elif len(self.startup_frames) < 40:
+                frame = re.match(r'\s*File "([^"]+)", line (\d+) in ([A-Za-z0-9_<>.]+)', line)
+                if frame:
+                    self.startup_frames.append({"file": Path(frame[1]).name, "line": int(frame[2]), "function": frame[3]})
+            if line.startswith("BCE HOLD:"):
                 event = ("hold", line.strip()[:500])
             if event:
                 try:

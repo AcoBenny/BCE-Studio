@@ -23,8 +23,8 @@ TOKEN = re.compile(rb'name="bce-session" content="([A-Za-z0-9_-]{43})"')
 class Server:
     def __init__(self, data):
         self.proc = subprocess.Popen([sys.executable, "-I", "-B", str(LAUNCH),
-            "--data", str(data), "--engine", "reference", "--no-browser", "--port", "0"],
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            "--data", str(data), "--engine", "reference", "--no-browser", "--port", "0", "--supervised"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         self.lines = queue.Queue()
         def drain():
             for line in self.proc.stdout:
@@ -51,10 +51,10 @@ class Server:
 
     def stop(self, abrupt=False):
         if self.proc.poll() is None:
-            if abrupt or os.name == "nt":
+            if abrupt:
                 self.proc.kill()
             else:
-                self.proc.send_signal(signal.SIGINT)
+                self.proc.stdin.close()
             try:
                 self.proc.wait(timeout=15)
             except subprocess.TimeoutExpired:
@@ -62,6 +62,7 @@ class Server:
                 self.proc.wait(timeout=5)
                 raise
         self.reader.join(2)
+        if not self.proc.stdin.closed: self.proc.stdin.close()
         self.proc.stdout.close()
 
     def call(self, path, *, token=None, data=None, headers=None):

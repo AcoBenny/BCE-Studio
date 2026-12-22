@@ -31,14 +31,16 @@ def digest(path):
 
 class Diagnostic:
     def __init__(self):
-        self.checks=[];self.sessions=[];self.operations=[]
+        self.checks=[];self.sessions=[];self.operations=[];self.failure=None;self.current_check=None
     def check(self,name,condition):
+        self.current_check=name
         self.checks.append({"name":name,"status":"PASS" if condition else "FAIL"})
         print(self.checks[-1]["status"],name,flush=True)
         if not condition: raise AssertionError(name)
     @contextmanager
     def serve(self,values):
         mode=values["mode"]; t=time.perf_counter()
+        self.current_check="readiness: "+mode
         session=center.Session(center.command_for(values))
         sample=tm.Sampler(session.proc.pid).start()
         record={"mode":mode,"start_gpu":tm.gpu()}
@@ -66,6 +68,7 @@ class Diagnostic:
             self.check("readiness + browser shell + CSP "+mode,status==200 and token is not None and "default-src 'none'" in heads.get("Content-Security-Policy",""))
             token=token[1].decode()
             def call(path,data=None,status=200,authorized=True):
+                self.current_check=mode+" "+path
                 start=time.perf_counter()
                 code,raw,_=request(path,data,token if authorized else None)
                 elapsed=time.perf_counter()-start
@@ -86,6 +89,9 @@ class Diagnostic:
                 if code!=status: raise RuntimeError("HTTP "+str(code)+" for "+path)
                 return result
             yield call,request
+        except Exception as exc:
+            self.failure={"mode":mode,"check":self.current_check,"type":type(exc).__name__}
+            raise
         finally:
             record["telemetry"]=sample.stop()
             record["end_gpu"]=tm.gpu()
@@ -95,7 +101,7 @@ class Diagnostic:
                 # Emergency stop only dedicated disposable diagnostic child.
                 session.proc.kill();session.proc.wait(timeout=10);rc=-1
             session.finish()
-            record["exit_code"]=rc;self.sessions.append(record)
+            record["exit_code"]=rc;record["startup_phases"]=list(session.startup_phases);record["startup_frames"]=list(session.startup_frames);self.sessions.append(record)
             self.check("cooperative stop "+mode,rc==0)
 
     def e2e(self,root):
@@ -148,10 +154,12 @@ class Diagnostic:
 
 def regression():
     # Existing 21 tests in a separate interpreter to avoid source module shadowing.
-    code="""import json,unittest,sys,io
+    code=r"""import json,unittest,sys,io,re,pathlib
 suite=unittest.defaultTestLoader.discover(sys.argv[1],pattern='test_*.py')
 result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)
-print(json.dumps(dict(run=result.testsRun,failures=[t.id() for t,_ in result.failures],errors=[t.id() for t,_ in result.errors],skipped=[t.id() for t,_ in result.skipped],success=result.wasSuccessful())))
+def frames(tb):
+    return [dict(file=pathlib.Path(p).name,line=int(n),function=f) for p,n,f in re.findall(r'File "([^"]+)", line (\d+) in ([A-Za-z0-9_<>.]+)',tb)][-12:]
+print(json.dumps(dict(details={t.id():frames(tb) for t,tb in result.failures+result.errors},run=result.testsRun,failures=[t.id() for t,_ in result.failures],errors=[t.id() for t,_ in result.errors],skipped=[t.id() for t,_ in result.skipped],success=result.wasSuccessful())))
 """
     try:
         p=subprocess.run([sys.executable,"-I","-B","-c",code,str(APP/"tests")],capture_output=True,text=True,timeout=300)
@@ -197,7 +205,7 @@ def run(report_path,skip_regression=False):
         report["sizes"]=d.sizes
         report["status"]="PASS" if len(d.checks)==29 and report["regression"]["status"] in ("PASS","NOT_RUN") and report["tk"]["status"]!="FAIL" else "FAIL"
     except Exception as e:
-        report.update(status="FAIL",error_type=type(e).__name__,failed_check=d.checks[-1]["name"] if d.checks else None)
+        report.update(status="FAIL",error_type=type(e).__name__,failed_check=(d.failure or {}).get("check",d.current_check),failure=d.failure)
     report["wall_seconds"]=time.perf_counter()-begin
     # Fresh file only. No raw stdout, local paths, account, prompt or user data.
     raw=json.dumps(report,indent=2,allow_nan=False).encode()

@@ -28,7 +28,7 @@ def pack(output,commit):
     paths+=["research/mb2-neural/c25/"+p for p in ("installer_cli.py","installer_ui.py","lifecycle.py","install_core.py","windows_shell.py","windows_installer.py","assembly.py","package_inventory.py")]
     paths += [BRAIN,"research/mb2-neural/c15/README.md"]
     paths += ["app/tests/"+p for p in ("test_arena_integration.py","test_converter_integration.py","test_gguf_integration.py","test_start_center.py")]
-    paths += ["app/alpha/"+p for p in ("bootstrap-lock.json","bootstrap.ps1","install_numpy.py","diagnostic.py","telemetry.py","README.md","Start_BCE.cmd","Run_Diagnostic.cmd")]
+    paths += ["app/alpha/"+p for p in ("bootstrap-lock.json","bootstrap.ps1","install_numpy.py","diagnostic.py","telemetry.py","README.md","Start_BCE.cmd","Run_Diagnostic.cmd","Start_BCE_Reuse.cmd")]
     data={p:blob(p) for p in paths}
     for prefix,mapping in (("research/bce-executable-memory/",pins),("research/bce-executable-memory/BCE-FCR015/",conv)):
         for path,meta in mapping.items():
@@ -49,12 +49,14 @@ def pack(output,commit):
         if sp.fixture_source(f,g)!=GGUF_SHA or sha(g.read_bytes())!=GGUF_SHA:raise ValueError("synthetic GGUF")
         data["demo/tiny.gguf"]=g.read_bytes()
     data["demo/tiny-mixed.bcebrain"]=data[BRAIN]
-    for name in ("Start_BCE.cmd","Run_Diagnostic.cmd"):
+    for name in ("Start_BCE.cmd","Run_Diagnostic.cmd","Start_BCE_Reuse.cmd"):
         data[name]=data["app/alpha/"+name].replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
     data["CITESTE.txt"]=(f"""BCE ALPHA AUTOMATION - OWNER SOURCE PREVIEW / HOLD_REFERENCE
 Cod sursa: {commit}
 1. Dezarhiveaza complet intr-un folder propriu, de exemplu C:\\BCE-Alpha.
-2. Dublu click Start_BCE.cmd. Pe Windows x64, confirma prima descarcare
+2. Daca ai runtime-ul recuperat, extrage ACEST folder in BCE-Alpha si ruleaza
+   Start_BCE_Reuse.cmd (fara descarcare). Pentru instalare noua:
+   Dublu click Start_BCE.cmd. Pe Windows x64, confirma prima descarcare
    (Y). uv, Python 3.12.16 si NumPy 2.5.5 raman in folderul privat BCE.
    Fara administrator, PATH, WSL, Hyper-V, instalare globala sau modele mari.
 3. Asteapta testele. Se genereaza BCE_Diagnostic_<id>.zip (sau Error).
@@ -80,11 +82,11 @@ Cod sursa: {commit}
     data["PREVIEW_MANIFEST.json"]=(json.dumps({"schema":"BCE-ALPHA-SOURCE-PREVIEW-1","source_commit":commit,
         "files":{p:sha(raw) for p,raw in sorted(data.items())}},sort_keys=True,indent=2)+"\n").encode()
     with zipfile.ZipFile(output,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-        for path,raw in sorted(data.items()): z.writestr("BCE-Alpha/"+path,raw)
+        for path,raw in sorted(data.items()): z.writestr("BCE-Alpha-Next/"+path,raw)
     with zipfile.ZipFile(output) as z:
         if z.testzip() is not None or len(z.namelist())!=len(data): raise OSError("archive integrity")
         for path,raw in data.items():
-            if z.read("BCE-Alpha/"+path)!=raw: raise OSError("archive readback")
+            if z.read("BCE-Alpha-Next/"+path)!=raw: raise OSError("archive readback")
     print(output,output.stat().st_size,sha(output.read_bytes()),len(data),"files")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--commit",required=True);p.add_argument("--output",required=True,type=Path)

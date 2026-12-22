@@ -8,6 +8,7 @@ import time
 import unittest
 from unittest.mock import patch
 import zipfile
+import types
 
 HERE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HERE))
@@ -24,6 +25,20 @@ class Automation(unittest.TestCase):
         for arg in ("--no-bin","--no-registry","install_numpy.py","--offline","native_output","[IO.Directory]::Move","[IO.FileShare]::None"):
             self.assertIn(arg,source)
         self.assertNotIn("Remove-Item -Recurse",source)
+
+    def test_native_pipe_branch_and_reuse_contract(self):
+        import ctypes
+        launch=d.center.launch
+        calls=[]
+        def read_file(*args):
+            calls.append(args[0])
+            return 0
+        with patch.object(launch.os,"name","nt"), patch.dict(sys.modules,{"msvcrt":types.SimpleNamespace(get_osfhandle=lambda fd:123)}), patch.object(ctypes,"WinDLL",return_value=types.SimpleNamespace(ReadFile=read_file),create=True), patch.object(launch.os,"read",side_effect=AssertionError("CRT read forbidden")):
+            launch._wait_parent_pipe(types.SimpleNamespace(fileno=lambda:0))
+        self.assertEqual(calls,[123])
+        source=(HERE/"bootstrap.ps1").read_text()
+        self.assertIn("Recovered parent runtime absent; no download attempted",source)
+        self.assertIn("$parentLease.Dispose()",source)
 
     def test_exact_runtime_publication_and_recovery_contract(self):
         source=(HERE/"bootstrap.ps1").read_text()

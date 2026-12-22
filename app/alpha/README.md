@@ -64,3 +64,18 @@ runtime with create-only writes, compares inventories, probes after relocation,
 and publishes the original receipt format. It preserves the failed stage and
 does not download. Reuse of that previously acquired Python is local custody,
 not independent upstream archive attestation. Native recovery NOT_RUN here.
+
+## Physical readiness incident
+Runtime recovery and Tk mapping passed on Windows; symbolic E2E passed but
+GGUF readiness timed out (120 seconds; supervised child stopped normally).
+C17 readiness and the abrupt-recovery regression also failed. The Windows
+regression harness had incorrectly killed even its normal-stop child; it now
+uses private pipe EOF except for the explicit abrupt case. On Windows the
+supervisor now waits with native ReadFile rather than blocking CRT stdin read
+(a plausible interaction with NumPy/native imports, not a proven root cause).
+Converter startup phases and bounded path-free stack frames identify any
+remaining stall; cleanup no longer replaces the reported failing operation.
+For an already recovered runtime, extract the new preview into the old BCE
+root and run Start_BCE_Reuse.cmd. The new source is isolated, the parent's
+receipt and same lock digest are checked, and both cooperative leases held;
+no new dependency download or overwrite of old source. Native rerun required.

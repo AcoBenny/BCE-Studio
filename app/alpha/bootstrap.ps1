@@ -1,5 +1,5 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
-param([switch]$DiagnosticOnly,[string]$RecoveryStage)
+param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 # Recovery launcher is placed at the root of the original preview. It never
@@ -13,6 +13,7 @@ $runtime = $null
 $runId = [Guid]::NewGuid().ToString('N')
 $report = Join-Path $root ('BCE_Diagnostic_' + $runId + '.zip')
 $lease = $null
+$parentLease = $null
 $stage = $null
 $phase = 'preflight'
 $nativeOutput = ''
@@ -136,7 +137,13 @@ try {
     Assert-Plain $lockFile
     $spec = Get-Content -LiteralPath $lockFile -Raw | ConvertFrom-Json
     $lockHash = (Hash $lockFile)
-    $runtime = Join-Path $root ('.bce-alpha-runtime-' + $lockHash.Substring(0,16))
+    $runtimeName = '.bce-alpha-runtime-' + $lockHash.Substring(0,16)
+    $runtime = Join-Path $root $runtimeName
+    if ($ReuseParentRuntime) {
+        if ($RecoveryStage) { throw 'Choose one recovery mode' }
+        $runtime = Join-Path ([IO.Path]::GetDirectoryName($root)) $runtimeName
+        if (-not (Test-Path -LiteralPath $runtime)) { throw 'Recovered parent runtime absent; no download attempted' }
+    }
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $preview = Join-Path $root 'PREVIEW_MANIFEST.json'
     if (Test-Path -LiteralPath $preview) {
@@ -152,6 +159,11 @@ try {
     $leasePath = Join-Path $root '.bce-alpha-bootstrap.lock'
     Assert-Plain $leasePath
     $lease = [IO.File]::Open($leasePath,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    if ($ReuseParentRuntime) {
+        $parentLock = Join-Path ([IO.Path]::GetDirectoryName($root)) '.bce-alpha-bootstrap.lock'
+        Assert-Plain $parentLock
+        $parentLease = [IO.File]::Open($parentLock,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    }
     # Do not let inherited package-manager override flags or Python paths select a different interpreter/index.
     Get-ChildItem Env: | Where-Object { $_.Name -match '^(UV_|PIP_|PYTHON)' } | ForEach-Object { Remove-Item -LiteralPath ('Env:'+$_.Name) }
     $env:PYTHONDONTWRITEBYTECODE='1'
@@ -247,4 +259,4 @@ try {
         } catch { Write-Host 'Automatic failure report unavailable; preserve console error.' }
     }
     exit 2
-} finally { if ($null -ne $lease) { $lease.Dispose() } }
+} finally { if ($null -ne $parentLease) { $parentLease.Dispose() }; if ($null -ne $lease) { $lease.Dispose() } }
