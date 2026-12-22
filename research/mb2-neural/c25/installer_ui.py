@@ -14,7 +14,7 @@ import installer_cli as cli
 
 def command_for(action, values, root):
     """Build the exact CLI request; never derive trust from local metadata."""
-    core.require(action in ("setup", "recover", "verify", "probe", "start",
+    core.require(action in ("setup", "recover", "verify", "probe", "start", "center",
                             "shortcut", "unshortcut", "uninstall"), "unknown action")
     v = {k: str(x).strip() for k, x in values.items()}
     core.require(core.sha(v["digest"]), "Enter the externally approved SHA-256 digest")
@@ -27,7 +27,7 @@ def command_for(action, values, root):
         for key in ("source", "manifest"):
             core.require(v[key] and Path(v[key]).is_absolute(), "Choose " + key)
             args += ["--" + key, v[key]]
-    if action in ("setup", "recover", "probe", "start", "shortcut"):
+    if action in ("setup", "recover", "probe", "start", "center", "shortcut"):
         core.require(v["engine"] in ("native", "reference"), "Choose an explicit engine")
         for key in ("python-rel", "launcher-rel"):
             core.relpath(v[key])
@@ -196,6 +196,7 @@ def run(local, dispatcher=cli.main, *, probe=False):
                     status.set({"setup": "Installed, verified and shortcut published.",
                                 "recover": "Recovery completed; owned shortcut verified.",
                                 "start": "Local service stopped.",
+                                "center": "Start Center closed.",
                                 "verify": "Installed payload verified.",
                                 "probe": "Isolated startup verified.",
                                 "uninstall": "Version removed; workspace preserved.",
@@ -207,7 +208,7 @@ def run(local, dispatcher=cli.main, *, probe=False):
         window.after(100, poll)
 
     for parent, items in ((actions, (("Install", "setup"), ("Recover", "recover"),
-                                     ("Verify", "verify"), ("Start", "start"))),
+                                     ("Verify", "verify"), ("Start", "start"), ("Converter", "center"))),
                           (actions2, (("Probe", "probe"), ("Create shortcut", "shortcut"),
                                       ("Remove shortcut", "unshortcut"), ("Uninstall", "uninstall")))):
         for label, action in items:

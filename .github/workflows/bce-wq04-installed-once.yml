@@ -1,0 +1,47 @@
+name: BCE WQ04 installed converter qualification (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-wq04-installed-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-wq04-installed-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '477381ad436c864da9edbea665f3714ff7c6b1e7' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          clean: false
+          persist-credentials: false
+          lfs: false
+      - name: Install verified runtime and Arena, qualify converter, uninstall
+        shell: pwsh
+        run: |
+          python -B app/alpha/installed_qualification.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-wq-installed-evidence
+          path: ${{ runner.temp }}/bce-wq-${{ github.run_id }}/evidence/
+          retention-days: 1
+          if-no-files-found: warn

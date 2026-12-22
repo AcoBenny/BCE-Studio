@@ -137,6 +137,36 @@ def entrypoints(manifest, a, *, shell=False):
     return python, launcher, cli
 
 
+def center_scope(payload, manifest=None):
+    marker = payload / "app" / "converter-scope.txt"
+    if not os.path.lexists(marker):
+        return False
+    expected = b"BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE\n"
+    core.require(core.file_hash(marker) == (len(expected), core.digest(expected)),
+                 "installed converter scope")
+    if manifest is not None:
+        names = {item["path"] for item in manifest["files"]}
+        core.require({"app/converter-scope.txt", "app/start_center.py", "app/arena_converter.py",
+                      "app/win_supervision.py"} <= names, "center entrypoints not manifest-owned")
+    return True
+
+
+def _center(payload, python_rel, launcher_rel, workspace, *, probe=False):
+    core.require(center_scope(payload), "converter scope absent")
+    core.require(launcher_rel == "app/launch.py" and python_rel == "runtime/python.exe",
+                 "explicit installed Arena runtime and launcher required")
+    python = payload / core.relpath(python_rel)
+    center = payload / "app" / "start_center.py"
+    core.no_link(python)
+    core.no_link(center)
+    env = {k:v for k,v in os.environ.items() if not k.upper().startswith("PYTHON")}
+    env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    args = [str(python), "-I", "-B", str(center), "--workspace", str(workspace)]
+    if probe:
+        args.append("--probe")
+    return subprocess.run(args, cwd=payload, env=env, shell=False).returncode == 0
+
+
 def shortcut(app, a):
     import windows_shell as shell
     programs, make_link = shell_paths(app)
@@ -148,7 +178,8 @@ def shortcut(app, a):
         python, _, cli = entrypoints(manifest, a, shell=True)
         return shell.install(root, app.workspace, programs, a.version, a.digest,
                              payload / python, payload / cli, a.python_rel,
-                             a.launcher_rel, a.engine, make_link=make_link)
+                             a.launcher_rel, a.engine, make_link=make_link,
+                             action="center" if center_scope(payload, manifest) else "start")
 
 
 def remove_shell(app, a):
@@ -166,7 +197,7 @@ def main(argv=None, *, report=None, stop=None):
     report = report or (lambda kind, message: None)
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=("init", "install", "setup", "recover", "verify",
-                                     "probe", "start", "shortcut", "unshortcut", "uninstall"))
+                                     "probe", "start", "center", "center-probe", "shortcut", "unshortcut", "uninstall"))
     p.add_argument("--root", required=True)
     p.add_argument("--workspace", required=True)
     p.add_argument("--version")
@@ -187,7 +218,7 @@ def main(argv=None, *, report=None, stop=None):
     installing = setup or a.action == "install"
     if a.action != "install" or a.version is not None:
         core.version(a.version)
-    if installing or a.action in ("probe", "start", "shortcut"):
+    if installing or a.action in ("probe", "start", "center", "center-probe", "shortcut"):
         core.require(a.python_rel and a.launcher_rel, "explicit launcher paths required")
     if setup or a.action == "shortcut":
         core.require(a.cli_rel, "explicit installed CLI path required")
@@ -250,6 +281,11 @@ def main(argv=None, *, report=None, stop=None):
             app.launch(a.version, a.digest, lambda payload: _service(
                 payload, a.python_rel, a.launcher_rel, a.engine, app.workspace,
                 persistent=True, report=report, stop=stop))
+        elif a.action in ("center", "center-probe"):
+            # Hold the same lifecycle and CLI leases for the entire Center
+            # session, including all supervised converter child processes.
+            app.launch(a.version, a.digest, lambda payload: _center(
+                payload, a.python_rel, a.launcher_rel, app.workspace, probe=a.action == "center-probe"))
         elif a.action == "shortcut":
             link = shortcut(app, a)
             report("progress", "Owned shortcut published: " + str(link))

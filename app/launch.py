@@ -136,15 +136,14 @@ def converter_ready(port, mode, expected):
 
 
 def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget, target=None, *, stop=None):
-    # Source-only development path. B01 installed launch remains symbolic.
-    if packaged_core.is_file():
-        raise ValueError("converter modes are not admitted to the installed candidate")
     def phase(name):
         if stop is not None:
             print("BCE PHASE " + name, flush=True)
     phase("verify_sources")
     _, _, upstream = verified_sources()
     import arena_converter as converter
+    if packaged_core.is_file():
+        converter.installed_scope()
     phase("import_converter")
     product, redact = converter.source_product()
     phase("open_profile")
@@ -178,7 +177,7 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
                         webbrowser.open(url)
                     except Exception:
                         print("Open verified URL manually: " + url, flush=True)
-                print("BCE Arena: " + mode + " source-only; Ctrl+C stops service", flush=True)
+                print("BCE Arena: " + mode + " experimental; Ctrl+C stops service", flush=True)
                 while thread.is_alive():
                     if stop is not None and stop.is_set():
                         return 0
@@ -226,7 +225,7 @@ def supervisor_stop(stream):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="BCE Arena explicit symbolic or source-only converter mode")
+    p = argparse.ArgumentParser(description="BCE Arena explicit symbolic or experimental converter mode")
     choice = p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--data", type=Path, help="existing separate workspace directory")
     choice.add_argument("--selftest", action="store_true", help="readiness in a disposable workspace")
@@ -256,8 +255,14 @@ def main(argv=None):
             p.error("gguf mode needs --data, --source, --source-sha, --target and --profile only")
     elif a.selftest or a.engine or any(v is not None for v in gguf) or not all((a.brain, a.brain_sha, a.profile)):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
-    if a.supervised and (packaged_core.is_file() or a.selftest or not a.no_browser or a.port != 0):
-        p.error("supervision is source-only with --no-browser and automatic port")
+    if packaged_core.is_file() and (a.supervised or a.product_mode != "symbolic"):
+        try:
+            import arena_converter
+            arena_converter.installed_scope()
+        except (OSError, ValueError, ImportError) as exc:
+            p.error("installed converter scope refused: " + str(exc))
+    if a.supervised and (a.selftest or not a.no_browser or a.port != 0):
+        p.error("supervision requires --no-browser and automatic port")
     if a.stop_handles and (os.name != "nt" or not a.supervised or a.product_mode == "symbolic"):
         p.error("private Windows converter supervision only")
     if os.name == "nt" and a.supervised and a.product_mode != "symbolic" and not a.stop_handles:

@@ -141,3 +141,35 @@ Independent B03/R2/O2/O3 and HOLD_REFERENCE remain binding for release.
 No merge/Stable/real models. Four one-shot compute limits 35+35+30+25=125
 minutes, conservative taxable reservation $1.25, $0.75 remaining against
 $2; public standard compute expected $0, actual invoice/storage not observed.
+
+## WQ04 installed converter delta — experimental only
+Parent 477381ad436c864da9edbea665f3714ff7c6b1e7, exact owner branch and
+existing WQ evidence reused. Graph First/Impact First verified. The C25B
+assembly opt-in adds exact converter pin inventory, Start Center,
+native supervision and browser assets with explicit
+BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE scope.
+Legacy symbolic layout and reviewed frozen Studio/B03 policies unchanged.
+The installer dispatcher and owned shortcut now open the Center under
+the existing lifecycle/CLI leases with a fixed separate workspace; ordinary
+symbolic start remains available. No implicit profile migration, model
+distribution, release or fallback. New runtime-acquire-only bootstrap uses
+the previously qualified pins without source diagnostic replay.
+The installed candidate manifest covers every copied runtime receipt byte
+and converter file; original upstream notices and actual runtime provenance
+recorded. This is an internal qualification manifest, not independently
+approved redistribution inventory. Historical PyInstaller 6.16.0 and
+NumPy 2.2.6 reviewed recipe cannot be silently replaced by the Alpha
+NumPy 2.5.5 runtime. The historical toolchain versions are known but the
+hash-pinned complete reviewed build closure and independent distribution
+admission are absent; EXE remains HOLD, not a legacy EXE substitute.
+Local new scope/manifest checks 2/2 PASS; historical installed-scope refusal
+delta PASS; exact installed source layout staged via real C25B and 29/29
+synthetic HTTP checks passed locally using host Python, followed by owned
+payload uninstall and unchanged workspace owner file. Native runtime,
+COM shortcut and installed Tk readiness require runner proof.
+One new Windows-2022 standard public job, 35 minute cap, first attempt and
+exact parent guard, one-day evidence only, no binary or model upload.
+Public visibility reverified, prior pricing/reservations reused: total
+160 minutes conservative $1.60 cap against $2, $0.40 remaining after
+activation. Actual billing/storage not observed. WQ04 EXE and independent
+review remain HOLD; physical NOT_RUN. No merge/Stable.

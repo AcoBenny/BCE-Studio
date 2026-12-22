@@ -107,8 +107,12 @@ class Diagnostic:
             record["exit_code"]=rc;record["startup_phases"]=list(session.startup_phases);record["startup_frames"]=list(session.startup_frames);self.sessions.append(record)
             self.check("cooperative stop "+mode,rc==0)
 
-    def e2e(self,root):
-        data=root/"workspace";data.mkdir()
+    def e2e(self,root,*,workspace=None):
+        data=root/"workspace" if workspace is None else center.core.safe_dir(workspace)
+        if workspace is None:
+            data.mkdir()
+        else:
+            center.core.require(not any(data.iterdir()), "installed diagnostic requires disposable empty workspace")
         owner=data/"owner.txt";owner.write_text("unchanged owner data")
         source=root/"tiny.gguf"; converted=root/"converted.bcebrain"
         sha=sp.fixture_source(FIXTURE,source)

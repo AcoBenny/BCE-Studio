@@ -195,7 +195,7 @@ def attach_arena_installer(payload, source_directory=None):
     return {"installer/" + name: "launcher" for name in INSTALLER_MODULES}
 
 
-def attach_arena_application(payload, repo):
+def attach_arena_application(payload, repo, *, converter=False):
     """Attach verified Arena source layout only; never build a runtime or engine.
 
     Use a separately authorized fresh payload. The returned roles must join the
@@ -223,6 +223,24 @@ def attach_arena_application(payload, repo):
     for name in ("launch.py", "arena_service.py", "arena_workspace.py"):
         contents[name] = read_limited(app / name)
     contents["pins.json"] = raw
+    if converter:
+        # Explicit experimental Arena candidate; legacy frozen Studio policy
+        # and reviewed distribution recipe remain unchanged.
+        conv_raw = read_limited(app / "converter-pins.json")
+        conv = json.loads(conv_raw)
+        modules = set("adaptive_decoder brain_container brain_session c25_scope conversion_contracts gguf_inspector hybrid_cost hybrid_engine legion llama_decoder model_inventory model_plan neural_generation nli_operator operation_report progressive_compiler registry_validation resource_plan studio_product studio_rights".split())
+        core.require(type(conv) is dict and set(conv) == {m + ".py" for m in modules},
+                     "converter inventory")
+        for name, metadata in conv.items():
+            data = read_limited(research / "BCE-FCR015" / core.relpath(name))
+            core.require(metadata == {"size": len(data), "sha256": core.digest(data)},
+                         "converter source pin mismatch")
+            contents["BCE-FCR015/" + name] = data
+        for name in ("arena_converter.py", "start_center.py", "win_supervision.py",
+                     "converter.html", "converter.js", "converter.css", "LICENSE.txt", "NOTICES.txt"):
+            contents[name] = read_limited(app / name)
+        contents["converter-pins.json"] = conv_raw
+        contents["converter-scope.txt"] = b"BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE\n"
     # Raw pinned bytes, not historical theme-mutated copies. The service applies
     # the theme to responses. No artifact or native-runtime acquisition here.
     target.mkdir()
@@ -230,5 +248,6 @@ def attach_arena_application(payload, repo):
         path = target / core.relpath(name)
         path.parent.mkdir(parents=True, exist_ok=True)
         core.write_new(path, data)
-    return {"app/" + name: ("launcher" if name.endswith(".py") and "/" not in name
+    return {"app/" + name: ("notice" if name in ("LICENSE.txt", "NOTICES.txt") else
+                            "launcher" if name.endswith(".py") and "/" not in name
                             else "runtime") for name in contents}

@@ -1,4 +1,4 @@
-"""Source-only Arena C17 and H1–H4 adapters; no generic dispatch or fallback."""
+"""Arena C17 and H1–H4 adapters; explicit experimental installed scope."""
 from contextlib import contextmanager
 import json
 import os
@@ -20,10 +20,37 @@ model_inventory model_plan neural_generation nli_operator operation_report
 progressive_compiler registry_validation resource_plan studio_product studio_rights""".split())
 
 
+INSTALLED_SCOPE = b"BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE\n"
+
+
+def installed_scope():
+    marker = APP / "converter-scope.txt"
+    core.require(marker.is_file(), "explicit installed converter scope required")
+    core.require(core.file_hash(marker) == (len(INSTALLED_SCOPE), core.digest(INSTALLED_SCOPE)),
+                 "explicit installed converter scope required")
+
+
+def application_tree():
+    payload = APP.parent
+    if (payload / "installer" / "install_core.py").is_file() and payload.name == "payload":
+        version = payload.parent
+        if version.parent.name == "versions":
+            return core.safe_dir(version.parent.parent)
+    return payload
+
+
+def scope_label():
+    return ("INSTALLED_EXPERIMENTAL_HOLD_REFERENCE" if
+            (APP.parent / "installer" / "install_core.py").is_file()
+            else "SOURCE_ONLY_HOLD_REFERENCE")
+
+
 def source_product():
-    # The installed C25 candidate excludes C19. Neither adapter is admitted to
-    # installed Arena until independent package/scope admission; no implicit imports.
-    root = core.safe_dir(APP.parent / "research" / "bce-executable-memory" / "BCE-FCR015")
+    if (APP.parent / "installer" / "install_core.py").is_file():
+        installed_scope()
+        root = core.safe_dir(APP / "BCE-FCR015")
+    else:
+        root = core.safe_dir(APP.parent / "research" / "bce-executable-memory" / "BCE-FCR015")
     pins_path = APP / "converter-pins.json"
     core.require(core.no_link(pins_path).st_size <= 16384, "converter pins cap")
     pins = json.loads(pins_path.read_bytes())
@@ -57,7 +84,7 @@ def exact(path, raw):
 @contextmanager
 def session(workspace, mode, name, create, budget, product, brain, expected):
     workspace = core.safe_dir(workspace)
-    repo = APP.parent
+    repo = application_tree()
     core.require(not workspace.is_relative_to(repo) and not repo.is_relative_to(workspace),
                  "workspace overlaps application/source tree")
     name = profile_name(name)
@@ -69,7 +96,9 @@ def session(workspace, mode, name, create, budget, product, brain, expected):
                  "explicit absolute input path required")
     core.safe_dir(brain.parent)
     core.no_link(brain)
-    core.require(not brain.is_relative_to(workspace), "Brain must be outside managed workspace")
+    core.require(not brain.is_relative_to(workspace) and
+                 (scope_label() == "SOURCE_ONLY_HOLD_REFERENCE" or not brain.is_relative_to(repo)),
+                 "Brain must be outside managed workspace and application")
     root = workspace / MODES[mode]
     owner = ("BCE-ARENA-CONVERTER-1:" + mode + "\n").encode()
     if not os.path.lexists(root):
@@ -122,7 +151,7 @@ class Adapter:
         return {"mode": self.mode, "engine": "C17 CPU" if self.mode == "c17" else "C19 / H1–H4",
                 "status": "LOADED_EXPERIMENTAL", "truth": None, "profile": self.profile.name,
                 "brain_sha256": self.expected, "budget_mib": self.profile.config()["budget_mib"],
-                "operations": sorted(self.operations), "scope": "SOURCE_ONLY_HOLD_REFERENCE"}
+                "operations": sorted(self.operations), "scope": scope_label()}
 
     def call(self, operation, data):
         core.require(operation in self.operations and type(data) is dict, "operation excluded")
@@ -194,7 +223,7 @@ def selected_target(workspace, source, target):
     source = core.safe_dir(source_parent.resolve(strict=True)) / source.name
     core.no_link(source)
     workspace = core.safe_dir(workspace.resolve(strict=True))
-    for protected in (APP.parent.resolve(strict=True), workspace):
+    for protected in (application_tree().resolve(strict=True), workspace):
         core.require(not target.is_relative_to(protected), "destination overlaps protected tree")
     core.require(target != source and not source.is_relative_to(Path(str(target)+".c14-work")),
                  "destination aliases input or contains input in staging")
@@ -215,7 +244,7 @@ class ConversionAdapter:
         return {"mode": "gguf", "engine": "GGUF → Brain", "status": "INSPECTION_REQUIRED",
                 "source_sha256": self.expected, "truth": None, "profile": self.profile.name,
                 "budget_mib": self.profile.config()["budget_mib"], "operations": sorted(self.operations),
-                "scope": "SOURCE_ONLY_HOLD_REFERENCE"}
+                "scope": scope_label()}
 
     def projection(self, out):
         # The full receipt is private; only bounded selection and rights evidence is displayed.

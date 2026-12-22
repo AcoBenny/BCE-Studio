@@ -1,4 +1,4 @@
-"""One local Arena entry point; source-only, no package admission or fallback."""
+"""One local Arena entry point; explicit experimental installed scope, no fallback."""
 import http.client
 import os
 from pathlib import Path
@@ -34,11 +34,12 @@ def absolute(value, label):
 
 def command_for(values):
     """Accept an independently supplied digest; never derive trust from a file."""
-    core.require(not launch.packaged_core.is_file(), "Start Center is source-only")
+    if launch.packaged_core.is_file():
+        arena_converter.installed_scope()
     core.require(values["mode"] in MODES, "Select a mode")
     mode, engine = MODES[values["mode"]]
     data = core.safe_dir(absolute(values["workspace"], "workspace"))
-    core.require(not data.is_relative_to(APP.parent) and not APP.parent.is_relative_to(data),
+    core.require(not data.is_relative_to(arena_converter.application_tree()) and not arena_converter.application_tree().is_relative_to(data),
                  "Workspace must be outside the source tree")
     args = [sys.executable, "-I", "-B", "-u", str(APP/"launch.py"),
             "--data", str(data), "--product-mode", mode, "--no-browser", "--supervised"]
@@ -50,7 +51,9 @@ def command_for(values):
     src = absolute(values["input"], "input")
     core.safe_dir(src.parent)
     core.no_link(src)
-    core.require(not src.is_relative_to(data), "Input must be outside managed workspace")
+    core.require(not src.is_relative_to(data) and
+                 (not launch.packaged_core.is_file() or not src.is_relative_to(arena_converter.application_tree())),
+                 "Input must be outside managed workspace and application")
     core.require(src.suffix.lower() == (".gguf" if mode == "gguf" else ".bcebrain"),
                  "Select the correct model/Brain format")
     budget = values["budget"].strip()
@@ -149,10 +152,13 @@ class Session:
         return self.proc.returncode
 
 
-def run():
+def run(workspace=None, *, probe=False):
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
+    if launch.packaged_core.is_file():
+        arena_converter.installed_scope()
+        core.require(workspace is not None, "installed Center requires verified workspace")
     win = tk.Tk()
     win.title("BCE Arena | Start Center")
     win.geometry("780x490")
@@ -162,10 +168,10 @@ def run():
     panel.columnconfigure(1, weight=1)
     ttk.Label(panel, text="BCE Arena", font=("Segoe UI", 19, "bold")).grid(
         row=0, column=0, columnspan=3, sticky="w")
-    ttk.Label(panel, text="Local source candidate · HOLD_REFERENCE").grid(
+    ttk.Label(panel, text="Local experimental candidate · HOLD_REFERENCE").grid(
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 12))
     values = {k: tk.StringVar(value=v) for k,v in {
-        "mode":next(iter(MODES)), "workspace":"", "input":"", "digest":"",
+        "mode":next(iter(MODES)), "workspace":str(workspace or ""),"input":"", "digest":"",
         "profile":"alpha", "budget":"4", "target":""}.items()}
     values["create"] = tk.BooleanVar(value=False)
     widgets = {}
@@ -215,7 +221,7 @@ def run():
 
     def controls():
         mode,_ = MODES[values["mode"].get()]
-        enabled = {"mode","workspace"}
+        enabled = {"mode"} | ({"workspace"} if workspace is None else set())
         if mode != "symbolic":
             enabled |= {"input","digest","profile","budget","create"}
         if mode == "gguf":
@@ -315,9 +321,23 @@ def run():
     values["mode"].trace_add("write",change_mode)
     win.protocol("WM_DELETE_WINDOW",close)
     controls()
+    if probe:
+        try:
+            win.update_idletasks()
+            win.update()
+            core.require(win.winfo_ismapped(), "Start Center not mapped")
+            print("BCE START CENTER READY", flush=True)
+            return
+        finally:
+            win.destroy()
     win.after(150,tick)
     win.mainloop()
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--probe", action="store_true")
+    args = parser.parse_args()
+    run(args.workspace, probe=args.probe)

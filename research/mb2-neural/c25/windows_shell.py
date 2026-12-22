@@ -137,11 +137,12 @@ def locations(root, workspace, programs):
 
 def install(root, workspace, programs, version, digest, python, cli, python_rel,
             launcher_rel, engine, *, make_link, identity=native_identity,
-            change=native_change):
+            change=native_change, action="start"):
+    core.require(action in ("start", "center"), "shortcut action")
     root = core.checked_root(root)
     link, pending = locations(root, workspace, programs)
     # Pinned digest and explicit engine; Python executes the manifest-owned CLI.
-    args = subprocess.list2cmdline(["-B", str(cli), "start", "--root", str(root),
+    args = subprocess.list2cmdline(["-B", str(cli), action, "--root", str(root),
                                     "--workspace", str(workspace), "--version", version,
                                     "--digest", digest, "--python-rel", python_rel,
                                     "--launcher-rel", launcher_rel, "--engine", engine])

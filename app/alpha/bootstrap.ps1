@@ -1,5 +1,5 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
-param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly,[switch]$DeltaDiagnostic)
+param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly,[switch]$DeltaDiagnostic,[switch]$AcquireRuntimeOnly)
 $ErrorActionPreference = 'Stop'
 # Do not inherit PowerShell 7 module paths when executed by Windows PowerShell 5.1.
 $env:PSModulePath = Join-Path $PSHOME 'Modules'
@@ -143,6 +143,7 @@ function Check-Runtime([string]$Base) {
 try {
     if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Windows x64 native required' }
     if ($DeltaDiagnostic -and (-not $DiagnosticOnly -or $VerifyRuntimeOnly)) { throw 'Delta diagnostic requires diagnostic-only mode' }
+    if ($AcquireRuntimeOnly -and (-not $ApproveDependencyDownload -or $RecoveryStage -or $ReuseParentRuntime -or $VerifyRuntimeOnly -or $DiagnosticOnly -or $DeltaDiagnostic)) { throw 'Acquire-only requires explicit fresh dependency approval' }
     if ($VerifyRuntimeOnly -and (-not $ReuseParentRuntime -or $RecoveryStage -or $ApproveDependencyDownload)) { throw 'Verify-only requires parent runtime reuse without download approval' }
     Assert-Plain $root
     Assert-Plain $lockFile
@@ -234,6 +235,7 @@ try {
         Publish-ExactRuntime (Split-Path -Parent $python)
         Check-Runtime $runtime
     }
+    if ($AcquireRuntimeOnly) { Write-Host 'Private runtime acquired and verified; no source diagnostic replay'; return }
     if ($VerifyRuntimeOnly) { Write-Host 'Verified parent runtime; no download or diagnostic replay'; return }
     $phase='diagnostic'
     $nativeOutput = ''; $nativeExit = $null
