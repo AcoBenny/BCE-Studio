@@ -11,6 +11,14 @@ import start_center
 
 
 class AR01(unittest.TestCase):
+    def setUp(self):
+        p = patch.object(routes.native_runtime, 'available', return_value=False)
+        p.start(); self.addCleanup(p.stop)
+        p = patch.object(routes.native_runtime, 'require_exe', side_effect=ValueError('AR02 unavailable'))
+        p.start(); self.addCleanup(p.stop)
+        p = patch.object(start_center, 'MODES', routes.selectable_modes())
+        p.start(); self.addCleanup(p.stop)
+
     def test_selectable_modes(self):
         self.assertEqual(set(start_center.MODES.values()), {
             ("symbolic", "reference"), ("c17", None), ("hybrid", None), ("gguf", None)})
