@@ -64,6 +64,9 @@ def recipe(repo, output, python):
 def allowed_file(name):
     p = core.relpath(name)
     parts = {x.casefold() for x in p.parts}
+    # AR02c reserves future native payload; current product remains reference-only.
+    core.require(not (len(p.parts) >= 2 and tuple(x.casefold() for x in p.parts[:2]) == ("app", "native")),
+                 "AR02 native payload not admitted")
     # Python standard library base_library.zip is the only allowed ZIP.
     core.require(not parts & EXCLUDED_PARTS and
                  (p.suffix.lower() not in EXCLUDED_SUFFIXES or p.name == "base_library.zip"),
