@@ -336,3 +336,51 @@ and no paid runner; standard compute expected $0, invoice/storage not observed.
 Graphify run 51041574759/job 157590828164 PASS, graph-only head 413db457f9e461f066287dcb9652a40ecd03aef5, 741 files,
 2 parsed/739 reused, 5593/5689 matched AST, 510 cross-layer links; G01/G02 FRESH.
 No recursive refresh or source E2E replay.
+
+## One-Click Windows — internal package qualification PASS (2026-12-22)
+Corrected run 51041574767/job 157590791143, exact source
+5b165b13ee75d64b7635b32e77f3dcf61f0e007f, parent c757e95b0202d911c5e8a16f7b9b9d0649e3781b.
+Windows-2022 standard public, first attempt, overall SUCCESS. Byte-preserving
+checkout fixed source pin admission (exact former mismatch file unknown).
+Six build phases PASS: hash-pinned seven-wheel closure, offline install,
+pip check, freeze and PE x64. Twelve new package phases PASS: Arena layout,
+private runtime acquisition 58.469s, runtime receipt 7.531s, manifest 7.110s,
+legacy negative exit2 1.656s (outer workflow exit0 only after all steps), actual
+wrapper Tk UI 2.578s, notice collection 4.500s, archive ZIP CRC and per-file
+roundtrip 9.969s, Install.cmd invoking real EXE 87.344s, Verify.cmd 5.640s,
+Diagnose.cmd actual installed Center readiness 9.047s, Uninstall.cmd 13.438s.
+Owned COM shortcut removed, active version absent, workspace bytes preserved.
+Test extracted path contains spaces; no real model or full 29-check replay.
+Launch.cmd persistent interactive session not exercised; mapped installed
+Center readiness PASS and historical 29/29 installed E2E retained.
+Payload 4440 files, SHA256 manifest
+264e7241d8846166e317734dcd8a144c9b714146fb0d0310fc11c9d226feac11;
+wrapper PE x64 12106861 bytes SHA256
+b3d3c2a70de6556e280dd08751366f9cfc574d6093b2ebba7cfc3bcc0e5478d9;
+package receipt 4580 listed files SHA256
+b0ba79624076f360b6917a105ac20864384f1f401554fd1fd6d7fd062b1ef923;
+49,497,562 byte internal ZIP SHA256
+5482ca9828667a1c6fea3edcc3b38a75af0212ebab5bb97ec537b772e0a468b7.
+128 exact notice/metadata files (66 runtime,57 build-site,5 build Python),
+actual runtime and wrapper build receipts carried; no independent rights
+approval. Warning unresolved api-ms-win-core-path-l1-1-0.dll in freeze analysis
+retained; native execution passed but physical compatibility NOT_RUN.
+Artifact 17539309527 evidence only 447661 bytes, downloaded archive SHA256
+93e76e93f6f80197ec133fbad695ac538eda8c93b0f30ae69ecd11fe266d6a5e,
+ZIP CRC verified; actual report reconciled with logs, all 4440 manifest entries
+and 128 notice hashes checked against package receipt, EXE and receipt digests
+matched. Saved evidence BCE-OneClick-Windows-evidence.zip in owner's Library.
+Package stored only on ephemeral runner, not uploaded; archive SHA observed
+on runner, actual binary custody outside runner NOT_RUN. No installer download
+until independent distribution/rights gate is satisfied; no public binary,
+no Stable, no merge. Independent HOLD_REFERENCE/O2/O3/R2 and physical remain.
+Next distinct work: have independent reviewer assess actual runtime/build
+provenance and notices inventory, rights, toolchain/API-set warning and owner-only
+experimental distribution admission; then build custody/delivery only if admitted,
+without replaying prior WQ, 12 package controls or Graphify unnecessarily.
+Budget Free First: public standard compute expected $0, no paid runner used;
+two 30 minute capped jobs, small one-day evidence, billing/storage actual not observed.
+Graphify latest 413db457f9e461f066287dcb9652a40ecd03aef5, source
+5b165b13ee75d64b7635b32e77f3dcf61f0e007f, 741 files 2 parsed/739 reused;
+no docs-only loop. AEGIS/UPI/AI-Psychiatry GUIDED, executable framework checks
+not run; no independent QA self-attestation.
