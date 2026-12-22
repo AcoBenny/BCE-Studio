@@ -29,6 +29,14 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_alpha_installed_qualification_main` — app/alpha/installed_qualification.py:L88
 - `app_alpha_installed_qualification_main_save` — app/alpha/installed_qualification.py:L95
 - `app_alpha_installed_qualification_main_step` — app/alpha/installed_qualification.py:L97
+- `app_alpha_one_click_package_main_collect_notices` — app/alpha/one_click_package.py:L108
+- `app_alpha_one_click_package_main_archive_roundtrip` — app/alpha/one_click_package.py:L164
+- `app_alpha_one_click_package_main_cmd` — app/alpha/one_click_package.py:L185
+- `app_alpha_one_click_package_main_workspace_snapshot` — app/alpha/one_click_package.py:L192
+- `app_alpha_one_click_package_main` — app/alpha/one_click_package.py:L21
+- `app_alpha_one_click_package_main_save` — app/alpha/one_click_package.py:L38
+- `app_alpha_one_click_package_main_step` — app/alpha/one_click_package.py:L40
+- `app_alpha_one_click_package_main_execute` — app/alpha/one_click_package.py:L51
 - `app_alpha_pack_preview_sha` — app/alpha/pack_preview.py:L16
 - `app_alpha_pack_preview_git` — app/alpha/pack_preview.py:L17
 - `app_alpha_pack_preview_pack` — app/alpha/pack_preview.py:L18
