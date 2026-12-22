@@ -164,7 +164,7 @@ def run(workspace=None, *, probe=False):
     panel.columnconfigure(1, weight=1)
     ttk.Label(panel, text="BCE Arena", font=("Segoe UI", 19, "bold")).grid(
         row=0, column=0, columnspan=3, sticky="w")
-    ttk.Label(panel, text="Local experimental · HOLD_REFERENCE · Rust native: AR02 pending").grid(
+    ttk.Label(panel, text="Local experimental · HOLD_REFERENCE · Rust native: " + ("admitted" if ("symbolic", "native") in MODES.values() else "unavailable")).grid(
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 12))
     values = {k: tk.StringVar(value=v) for k,v in {
         "mode":next(iter(MODES)), "workspace":str(workspace or ""),"input":"", "digest":"",
