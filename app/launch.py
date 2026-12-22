@@ -29,6 +29,7 @@ sys.path.insert(0, str(core_paths[0].parent))
 import install_core as core
 import arena_service
 import arena_workspace
+import native_runtime
 
 PINS = APP / "pins.json"
 
@@ -76,9 +77,8 @@ def ready(port, mode):
 
 def run(workspace, mode, port, no_browser, selftest=False, *, stop=None):
     arena_service.require_route("symbolic", mode)
+    exe = native_runtime.require_exe(APP) if mode == "native" else None
     root, Store, upstream_server = verified_sources()
-    # Only the explicit reference route is admitted in AR01. AR02 owns native.
-    exe = None
     theme_js = (root / "BCE-023" / "theme.js").read_bytes()
     theme_css = (root / "BCE-023" / "theme.css").read_bytes()
     with arena_workspace.session(workspace, protected=(REPO, root)) as data:
