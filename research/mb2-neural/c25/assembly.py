@@ -237,7 +237,7 @@ def attach_arena_application(payload, repo, *, converter=False, native=None):
         contents[name] = read_limited(path)
         core.require(len(contents[name]) == size and core.digest(contents[name]) == checksum,
                      "Arena source changed during read")
-    for name in ("launch.py", "arena_service.py", "arena_workspace.py", "native_runtime.py"):
+    for name in ("launch.py", "arena_service.py", "arena_workspace.py", "native_runtime.py", "second_brain.py"):
         contents[name] = read_limited(app / name)
     contents["pins.json"] = raw
     if native is True or (native is None and (app/"native-product.json").is_file()):
