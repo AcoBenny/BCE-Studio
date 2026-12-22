@@ -304,3 +304,35 @@ run 51039333800 cancelled by newer push as intended; readback
 39bcdc235bd448b30370b4828c6ab12b636ea734, 738 files, 2 parsed/736 reused,
 5585/5681 Python AST matches, 508 cross-links. Graph-only publication
 did not recurse. Independent HOLD_REFERENCE/O2/O3/R2 and physical remain.
+
+## One-Click offline Arena package (2026-12-22)
+Owner base 5041a772b2e872a6f575e6723643d6ce2aa22080, Free First / Paid Fallback
+actual cumulative paid cap USD 5, no Stable/merge/models/WSL/Hyper-V. Reuse 29/29
+installed E2E and historical wrapper 9/9 internal phase results; independent
+O2/O3/R2, HOLD_REFERENCE and physical obligations unchanged. AEGIS/UPI guided.
+Wrapper lifecycle commands (verify, center, center-probe, uninstall) scoped to
+fixed Arena known-folder roots, independent manifest SHA required, frozen child
+DLL search reset; commit e063123f23db1d8ae3011d77b5549c2182dbad96. Package driver
+7879ecf395ba67a2b8f0b564acdd32b29701551d builds exact pinned runtime and Arena
+payload, wrapper, 5 CMD commands, notice inventory, package receipt, ZIP CRC and
+per-file extraction checks, and scoped wrapper lifecycle. Historical notice
+text refers to different Python distribution; package documents that mismatch.
+No claim of rights or release qualification; archive stays on ephemeral runner.
+Run 51040995307/job 157588839592, source 29cac2c64d8d74526411a36312668a1c84a5231b,
+FAIL at Arena source pin mismatch after all six build controls PASS including
+PE x64, 7 pinned wheels, Python 3.12.10 freeze and private runtime acquisition
+70.344s. Wrapper 12105877 bytes SHA256
+72c38ce1b85a29db85a67285b0048b0d32f309901e4526c9cdca1b762356eb61.
+Evidence artifact 17540305268, 2095 bytes, archive SHA256
+8dc6cfddfc477d5567cd2681a88e8e58a691d0ee33cfd1d51d1eeba7ebadd2f6,
+download and ZIP CRC PASS. Missing core.autocrlf=false in checkout compared
+with successful 109ffc9 workflow is plausible cause; exact rejected file was
+not logged. No pin changes. Material correction c757e95b0202d911c5e8a16f7b9b9d0649e3781b:
+source integrity checked before dependency acquisition, actual build receipt
+included in package. New one-shot checkout config disables autocrlf and clean,
+run 51041574767/job 157590791143, source 5b165b13ee75d64b7635b32e77f3dcf61f0e007f,
+currently in progress. Both standard public Windows jobs capped at 30 min each
+and no paid runner; standard compute expected $0, invoice/storage not observed.
+Graphify run 51041574759/job 157590828164 PASS, graph-only head 413db457f9e461f066287dcb9652a40ecd03aef5, 741 files,
+2 parsed/739 reused, 5593/5689 matched AST, 510 cross-layer links; G01/G02 FRESH.
+No recursive refresh or source E2E replay.
