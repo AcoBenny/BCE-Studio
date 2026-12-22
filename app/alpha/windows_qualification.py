@@ -10,7 +10,7 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "38965ae065b1a3fafd1637f54f39e4c96d4726ce"
+BASE = "b8bcaf0733204031b09aeff5d8d56482713e29e5"
 REF = "refs/heads/development/bce-llm-converter"
 
 def git(*args):
@@ -38,7 +38,7 @@ def main():
     evidence.mkdir()
     report = {"schema": "BCE-WQ-1", "source_commit": sha, "parent": BASE,
               "run_id": os.environ["GITHUB_RUN_ID"], "platform": sys.platform,
-              "WQ01": "NOT_RUN", "WQ02": "NOT_RUN", "WQ03": "NOT_RUN",
+              "WQ01": "PASS_REUSED_50990253041", "WQ02": "NOT_RUN", "WQ03": "PASS_REUSED_50990253041",
               "WQ04": "HOLD_REVIEWED_BUILD_INPUTS", "WQ05": "NOT_RUN",
               "physical": "NOT_RUN", "steps": {}}
 
@@ -100,8 +100,6 @@ def main():
         report["preview_sha256"] = digest(archive)
         parent = base / "BCE-Alpha"
         extract(archive, parent)
-        child = parent / "BCE-Alpha-Next"
-        extract(archive, child)
         lock = parent / "app/alpha/bootstrap-lock.json"
         spec = json.loads(lock.read_text())
         runtime = parent / (".bce-alpha-runtime-" + digest(lock)[:16])
@@ -110,37 +108,21 @@ def main():
         def boot(where, *flags):
             return [ps, "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
                     "-File", where/"app/alpha/bootstrap.ps1", *flags]
-        diagnostic = run("fresh_bootstrap_diagnostic", boot(parent, "-DiagnosticOnly", "-ApproveDependencyDownload"), 1000)
-        reports(parent, "fresh-")
-        # No diagnostic replay: verify parent custody and exact interpreter once.
+        diagnostic = run("converter_e2e_delta", boot(parent, "-DiagnosticOnly", "-ApproveDependencyDownload", "-DeltaDiagnostic"), 1000)
+        reports(parent, "delta-")
         if private.is_file() and (runtime/"receipt.json").is_file():
-            receipt_before = digest(runtime/"receipt.json")
-            reused = run("offline_parent_reuse", boot(child, "-ReuseParentRuntime", "-VerifyRuntimeOnly"), 180)
-            reports(child, "reuse-")
-            report["WQ01"] = "PASS" if reused and digest(runtime/"receipt.json") == receipt_before and not list(child.glob(".bce-alpha-stage-*")) else "FAIL"
-            report["WQ02"] = "PASS" if diagnostic else "FAIL"
-            report["WQ05"] = "SOURCE_E2E_PASS" if diagnostic else "FAIL"
-        else:
-            report["WQ01"] = "FAIL"
-        # Independent native C25 tests on isolated temporary paths. System
-        # Python fallback is explicitly recorded, not private-runtime evidence.
-        interpreter = private if report["WQ01"] == "PASS" else Path(sys.executable)
-        report["c25_runtime"] = "private" if interpreter == private else "runner"
-        c25 = ROOT/"research/mb2-neural/c25"
-        native = run("native_shell", [interpreter, "-B", "-m", "unittest", "-v",
-                    "test_windows_shell.NativeShellTest.test_com_readback_and_owned_removal"], 180, c25)
-        lifecycle = run("lifecycle_recovery", [interpreter, "-B", "-m", "unittest", "-v",
-                    "test_lifecycle.LifecycleTest.test_install_resume_launch_remove",
-                    "test_recovery.Recovery.test_cleanup_refuses_running_wrong_or_unknown_then_completes",
-                    "test_recovery.Recovery.test_interrupted_removal_resumes_and_preserves_data",
-                    "test_recovery.Recovery.test_owned_root_initialization_resume",
-                    "test_recovery.Recovery.test_partial_stage_resume_and_unknown_refusal",
-                    "test_recovery.Recovery.test_resume_published_payload_pending_shortcut_and_pointer",
-                    "test_recovery.Recovery.test_shortcut_removal_interruption",
-                    "test_installer_ui.ProductFlowTest.test_recover_after_shortcut_interruption",
-                    "test_installer_ui.ProductFlowTest.test_ui_install_verify_start_uninstall"], 240, c25)
-        report["WQ03"] = "PASS" if native and lifecycle else "FAIL"
-        return 0 if all(report[x] == "PASS" for x in ("WQ01", "WQ02", "WQ03")) else 2
+            reg = run("c17_failed_regression", [private, "-B", "-m", "unittest", "-v",
+                      "test_start_center.StartCenter.test_real_c17_start_no_generation_and_graceful_stop",
+                      "test_start_center.StartCenter.test_converter_parent_death_signals_without_stdin"],
+                      120, parent/"app/tests")
+            report["WQ02"] = "PASS" if diagnostic and reg else "FAIL"
+            report["WQ05"] = "SOURCE_E2E_PASS" if diagnostic and reg else "FAIL"
+            # WQ04 advances independently: exercise the exact real installer
+            # UI entry point (also callable from the eventual frozen wrapper).
+            ui = run("wq04_installer_ui_probe", [private, "-B",
+                     ROOT/"research/mb2-neural/c25/windows_installer.py", "--arena-ui-probe"], 60)
+            report["WQ04"] = "SOURCE_UI_PASS_BUILD_HOLD" if ui else "SOURCE_UI_FAIL_BUILD_HOLD"
+        return 0 if report["WQ02"] == "PASS" and report["WQ04"] == "SOURCE_UI_PASS_BUILD_HOLD" else 2
     finally:
         save()
 

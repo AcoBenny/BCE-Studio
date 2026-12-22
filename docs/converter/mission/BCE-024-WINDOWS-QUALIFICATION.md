@@ -57,3 +57,27 @@ Correction source 1fd376a92f169da83bb0703ac88478168123b5b5, GitHub run
 50990253041, job 157418873717, checkout PASS at time of receipt. G01/G02
 FRESH for corrected source, 726 files (5 parsed, 721 reused), 5554/5650
 AST matches, 503 cross-layer links.
+
+## Run 2 result and WQ02/WQ04 delta
+50990253041/job 157418873717, source 1fd376a92f169da83bb0703ac88478168123b5b5:
+verified private bootstrap and offline parent reuse PASS, WQ01 PASS;
+COM shortcut + nine failed lifecycle methods now 10/10 PASS on the private
+Python, WQ03 PASS with earlier valid methods retained. WQ02/WQ05 FAIL:
+21 Arena regression methods 20 PASS, C17 Start Center readiness failure;
+six diagnostic controls PASS, GGUF readiness timed out. Artifact 17517902915,
+SHA-256 4a909bca54b43a372e6d5438bd0e89dae58b27b550e728bc7458a8aa10b22d66
+download and ZIP readback verified. Main thread in NumPy multiarray import,
+watcher blocked in ReadFile; after parent closes pipe all phases through ready
+appear. Causation not independently proven. Replace converter Windows supervision
+with inherited manual-reset event and SYNCHRONIZE-only actual parent handle;
+child stdin DEVNULL; wait on both kernel handles, no pending pipe read. Stop
+before readiness refuses publication. Existing symbolic and Unix pipe unchanged.
+New Windows parent-death control added; C17 affected test and full synthetic
+29-chain only, 20 previous regressions and C25 not replayed. Fresh ephemeral
+runner necessarily acquires private runtime once; no redundant reuse test.
+WQ04 independent source UI startup probe on a fresh isolated temporary root,
+no install or workspace creation. Existing EXE reviewed recipe remains HOLD
+for reviewed toolchain closure, installed converter scope and independent
+admission; no EXE claim. Local Start Center 5/5 PASS before adding native-only
+parent-death method. Third one-shot 30 minute cap, cumulative all three maximum
+100 minutes (conservative $1.00 / $2, standard public compute expected free).

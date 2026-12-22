@@ -166,6 +166,7 @@ def run_converter(workspace, mode, port, no_browser, brain, expected, profile, c
             try:
                 phase("authenticate_http")
                 converter_ready(service.server_port, mode, expected)
+                core.require(stop is None or not stop.is_set(), "supervisor stopped before readiness")
                 phase("ready")
                 if stop is not None:
                     import faulthandler
@@ -242,6 +243,7 @@ def main(argv=None):
     p.add_argument("--port", type=int, default=0)
     p.add_argument("--no-browser", action="store_true")
     p.add_argument("--supervised", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--stop-handles", nargs=2, type=int, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if not 0 <= a.port <= 65535:
         p.error("invalid port")
@@ -256,11 +258,19 @@ def main(argv=None):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
     if a.supervised and (packaged_core.is_file() or a.selftest or not a.no_browser or a.port != 0):
         p.error("supervision is source-only with --no-browser and automatic port")
+    if a.stop_handles and (os.name != "nt" or not a.supervised or a.product_mode == "symbolic"):
+        p.error("private Windows converter supervision only")
+    if os.name == "nt" and a.supervised and a.product_mode != "symbolic" and not a.stop_handles:
+        p.error("Windows converter supervision requires private kernel handles")
     if a.supervised and a.product_mode != "symbolic":
         import faulthandler
         faulthandler.dump_traceback_later(20, repeat=False)
-    stop = supervisor_stop(sys.stdin.buffer) if a.supervised else None
     try:
+        if a.stop_handles:
+            import win_supervision
+            stop = win_supervision.child_stop(a.stop_handles)
+        else:
+            stop = supervisor_stop(sys.stdin.buffer) if a.supervised else None
         if a.product_mode != "symbolic":
             source, expected = (a.source, a.source_sha) if a.product_mode == "gguf" else (a.brain, a.brain_sha)
             return run_converter(a.data, a.product_mode, a.port, a.no_browser, source,

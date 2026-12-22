@@ -190,7 +190,7 @@ def run(report_path,skip_regression=False):
             "python":sys.version.split()[0],"numpy":numpy.__version__,
             "runtime_lock_sha256":os.environ.get("BCE_ALPHA_RUNTIME_LOCK_SHA256"),
             "fixture_sha256":BRAIN_SHA,"source_sha256":SOURCE_SHA,"checks":d.checks,
-            "sessions":d.sessions,"operations":d.operations,"source_pins":{p:digest(APP/p) for p in ("pins.json","converter-pins.json","launch.py","start_center.py","alpha/diagnostic.py","alpha/telemetry.py","alpha/bootstrap-lock.json")}}
+            "sessions":d.sessions,"operations":d.operations,"source_pins":{p:digest(APP/p) for p in ("pins.json","converter-pins.json","launch.py","start_center.py","win_supervision.py","alpha/diagnostic.py","alpha/telemetry.py","alpha/bootstrap-lock.json")}}
     try:
         manifest=ROOT/"PREVIEW_MANIFEST.json"
         if manifest.is_file():

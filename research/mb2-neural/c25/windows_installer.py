@@ -314,6 +314,10 @@ def cleanup(root, link, external_wrapper, expected):
 def main(argv=None):
     native()
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv == ["--arena-ui-probe"]:
+        from installer_ui import run
+        with tempfile.TemporaryDirectory(prefix="bce-arena-installer-probe-") as tmp:
+            return run(Path(tmp), probe=True)
     if not argv or argv == ["arena-ui"]:
         # Arena has a distinct application/data root. Existing C25 commands
         # and their frozen GUI candidate contract remain unchanged.

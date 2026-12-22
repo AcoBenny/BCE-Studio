@@ -22,7 +22,7 @@ def pack(output,commit):
         raise ValueError("exact committed source required")
     def blob(path): return git("show",commit+":"+path)
     pins=json.loads(blob("app/pins.json"));conv=json.loads(blob("app/converter-pins.json"))
-    paths=["app/"+p for p in ("launch.py","start_center.py","arena_service.py","arena_workspace.py","arena_converter.py","pins.json","converter-pins.json","converter.html","converter.css","converter.js","LICENSE.txt","NOTICES.txt","README.md")]
+    paths=["app/"+p for p in ("launch.py","start_center.py","win_supervision.py","arena_service.py","arena_workspace.py","arena_converter.py","pins.json","converter-pins.json","converter.html","converter.css","converter.js","LICENSE.txt","NOTICES.txt","README.md")]
     paths+=["research/bce-executable-memory/"+p for p in pins]
     paths+=["research/bce-executable-memory/BCE-FCR015/"+p for p in conv]
     paths+=["research/mb2-neural/c25/"+p for p in ("installer_cli.py","installer_ui.py","lifecycle.py","install_core.py","windows_shell.py","windows_installer.py","assembly.py","package_inventory.py")]

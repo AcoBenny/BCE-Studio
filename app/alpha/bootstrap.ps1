@@ -1,5 +1,5 @@
 # Native Windows PowerShell 5.1+, no admin, registry/PATH edits, WSL or global Python.
-param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly)
+param([switch]$DiagnosticOnly,[string]$RecoveryStage,[switch]$ReuseParentRuntime,[switch]$ApproveDependencyDownload,[switch]$VerifyRuntimeOnly,[switch]$DeltaDiagnostic)
 $ErrorActionPreference = 'Stop'
 # Do not inherit PowerShell 7 module paths when executed by Windows PowerShell 5.1.
 $env:PSModulePath = Join-Path $PSHOME 'Modules'
@@ -142,6 +142,7 @@ function Check-Runtime([string]$Base) {
 }
 try {
     if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem -or -not [Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Windows x64 native required' }
+    if ($DeltaDiagnostic -and (-not $DiagnosticOnly -or $VerifyRuntimeOnly)) { throw 'Delta diagnostic requires diagnostic-only mode' }
     if ($VerifyRuntimeOnly -and (-not $ReuseParentRuntime -or $RecoveryStage -or $ApproveDependencyDownload)) { throw 'Verify-only requires parent runtime reuse without download approval' }
     Assert-Plain $root
     Assert-Plain $lockFile
@@ -238,7 +239,9 @@ try {
     $nativeOutput = ''; $nativeExit = $null
     $env:BCE_ALPHA_RUNTIME_LOCK_SHA256=$lockHash
     $python=Join-Path $runtime ('python\'+$spec.python_key+'\python.exe')
-    & $python -I -B (Join-Path $alphaRoot 'diagnostic.py') --report $report
+    $diagArgs = @('-I','-B',(Join-Path $alphaRoot 'diagnostic.py'),'--report',$report)
+    if ($DeltaDiagnostic) { $diagArgs += '--delta-only' }
+    & $python @diagArgs
     $code=$LASTEXITCODE
     Write-Host ('Diagnostic: '+$report)
     if ($code -ne 0) { throw ('Diagnostic did not pass (exit '+$code+')') }

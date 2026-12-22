@@ -78,9 +78,19 @@ class Session:
         self.engine = args[args.index("--engine")+1] if self.mode == "symbolic" else None
         digest_flag = "--source-sha" if self.mode == "gguf" else "--brain-sha"
         self.digest = None if self.engine else args[args.index(digest_flag)+1]
-        self.proc = subprocess.Popen(args, cwd=APP.parent, env=env, stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                     text=True, errors="replace", shell=False)
+        options = dict(cwd=APP.parent, env=env, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True, errors="replace", shell=False)
+        self.control = None
+        if os.name == "nt" and self.mode != "symbolic":
+            import win_supervision
+            self.control = win_supervision.Parent()
+            try:
+                self.proc = self.control.spawn(args, **options)
+            except BaseException:
+                self.control.close()
+                raise
+        else:
+            self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, **options)
         self.events = queue.Queue(maxsize=32)
         self.stopping = False
         self.startup_phases = []
@@ -120,7 +130,10 @@ class Session:
         if not self.stopping:
             self.stopping = True
             try:
-                self.proc.stdin.close()
+                if self.control is not None:
+                    self.control.stop()
+                else:
+                    self.proc.stdin.close()
             except OSError:
                 pass
 
@@ -128,6 +141,8 @@ class Session:
         if self.proc.poll() is None:
             raise RuntimeError("Arena is still running")
         self.stop()
+        if self.control is not None:
+            self.control.close()
         self.reader.join(timeout=1)
         if not self.reader.is_alive():
             self.proc.stdout.close()

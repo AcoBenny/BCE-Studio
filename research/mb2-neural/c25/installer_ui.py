@@ -39,13 +39,15 @@ def command_for(action, values, root):
     return args
 
 
-def run(local, dispatcher=cli.main):
+def run(local, dispatcher=cli.main, *, probe=False):
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
     local = core.safe_dir(local)
     app_root = local / "BCE-Studio-Arena-Application"
     default_workspace = local / "BCE-Studio-Arena-Workspace"
+    if probe:
+        core.require(not any(local.iterdir()), "installer probe requires empty isolated local root")
     window = tk.Tk()
     window.title("BCE Studio Arena | Installer")
     window.geometry("860x570")
@@ -214,6 +216,18 @@ def run(local, dispatcher=cli.main):
             controls.append((button, "normal"))
     stop_button = ttk.Button(actions, text="Stop", command=request_stop, state="disabled")
     stop_button.pack(side="left")
+    if probe:
+        try:
+            window.update_idletasks()
+            window.update()
+            core.require(window.winfo_ismapped() and len(controls) >= 8,
+                         "installer window not mapped")
+            core.require(not os.path.lexists(app_root) and not os.path.lexists(default_workspace),
+                         "probe must not create application or workspace")
+            print("BCE ARENA INSTALLER UI READY", flush=True)
+            return 0
+        finally:
+            window.destroy()
     window.protocol("WM_DELETE_WINDOW", close)
     window.after(100, poll)
     window.mainloop()
