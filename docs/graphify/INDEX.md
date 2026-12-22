@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 227 |
+| app | 244 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -84,7 +84,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/mb2-neural/c20 | 22 |
 | research/mb2-neural/c21 | 1074 |
 | research/mb2-neural/c24 | 75 |
-| research/mb2-neural/c25 | 345 |
+| research/mb2-neural/c25 | 352 |
 | research/mb2-neural/c3 | 11 |
 | research/mb2-neural/c3-fix | 6 |
 | research/mb2-neural/c4 | 6 |
@@ -100,17 +100,19 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/bootstrap.ps1` — 9 / 25
 - `app/alpha/diagnostic.py` — 14 / 58
 - `app/alpha/install_numpy.py` — 7 / 28
+- `app/alpha/installed_probe.py` — 3 / 6
+- `app/alpha/installed_qualification.py` — 11 / 35
 - `app/alpha/pack_preview.py` — 6 / 22
 - `app/alpha/telemetry.py` — 18 / 48
 - `app/alpha/tests/test_automation.py` — 10 / 29
 - `app/alpha/windows_qualification.py` — 11 / 31
-- `app/arena_converter.py` — 21 / 40
+- `app/arena_converter.py` — 24 / 49
 - `app/arena_service.py` — 14 / 27
 - `app/arena_workspace.py` — 7 / 13
 - `app/converter.css` — 0 / 0
 - `app/converter.js` — 5 / 9
 - `app/launch.py` — 15 / 60
-- `app/start_center.py` — 20 / 53
+- `app/start_center.py` — 20 / 57
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48
@@ -675,7 +677,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66
 - `research/mb2-neural/c25/install_core.py` — 35 / 141
-- `research/mb2-neural/c25/installer_cli.py` — 11 / 66
+- `research/mb2-neural/c25/installer_cli.py` — 13 / 78
 - `research/mb2-neural/c25/installer_ui.py` — 12 / 34
 - `research/mb2-neural/c25/lifecycle.py` — 9 / 32
 - `research/mb2-neural/c25/native/bce_core.c` — 39 / 119
@@ -688,6 +690,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/test_build_governance.py` — 11 / 34
 - `research/mb2-neural/c25/test_distribution_entry.py` — 14 / 38
 - `research/mb2-neural/c25/test_install_core.py` — 15 / 56
+- `research/mb2-neural/c25/test_installed_converter.py` — 5 / 21
 - `research/mb2-neural/c25/test_installer_ui.py` — 21 / 66
 - `research/mb2-neural/c25/test_lifecycle.py` — 4 / 15
 - `research/mb2-neural/c25/test_recovery.py` — 16 / 54

@@ -24,17 +24,17 @@
 ## app/alpha/diagnostic.py
 
 - L29–30:0 `digest` (FunctionDef)
-- L32–156:0 `Diagnostic` (ClassDef)
+- L32–160:0 `Diagnostic` (ClassDef)
 - L33–34:4 `Diagnostic.__init__` (FunctionDef)
 - L35–39:4 `Diagnostic.check` (FunctionDef)
 - L41–108:4 `Diagnostic.serve` (FunctionDef)
 - L59–65:12 `Diagnostic.serve.request` (FunctionDef)
 - L70–93:12 `Diagnostic.serve.call` (FunctionDef)
-- L110–156:4 `Diagnostic.e2e` (FunctionDef)
-- L158–173:0 `regression` (FunctionDef)
-- L175–186:0 `tkinter_probe` (FunctionDef)
-- L188–221:0 `run` (FunctionDef)
-- L223–231:0 `main` (FunctionDef)
+- L110–160:4 `Diagnostic.e2e` (FunctionDef)
+- L162–177:0 `regression` (FunctionDef)
+- L179–190:0 `tkinter_probe` (FunctionDef)
+- L192–225:0 `run` (FunctionDef)
+- L227–235:0 `main` (FunctionDef)
 - L1 G01 `app_alpha_diagnostic`
 - L32 G01 `app_alpha_diagnostic_diagnostic`
 - L35 G01 `app_alpha_diagnostic_diagnostic_check`
@@ -44,11 +44,18 @@
 - L70 G01 `app_alpha_diagnostic_diagnostic_serve_call`
 - L59 G01 `app_alpha_diagnostic_diagnostic_serve_request`
 - L29 G01 `app_alpha_diagnostic_digest`
-- L223 G01 `app_alpha_diagnostic_main`
+- L227 G01 `app_alpha_diagnostic_main`
 - L1 G01 `app_alpha_diagnostic_rationale_1`
-- L158 G01 `app_alpha_diagnostic_regression`
-- L188 G01 `app_alpha_diagnostic_run`
-- L175 G01 `app_alpha_diagnostic_tkinter_probe`
+- L162 G01 `app_alpha_diagnostic_regression`
+- L192 G01 `app_alpha_diagnostic_run`
+- L179 G01 `app_alpha_diagnostic_tkinter_probe`
+
+## app/alpha/installed_probe.py
+
+- L6–24:0 `main` (FunctionDef)
+- L1 G01 `app_alpha_installed_probe`
+- L6 G01 `app_alpha_installed_probe_main`
+- L1 G01 `app_alpha_installed_probe_rationale_1`
 
 ## app/arena_workspace.py
 
@@ -1920,8 +1927,8 @@
 - L93–95:12 `native_change.Rename` (ClassDef)
 - L109–127:0 `read_record` (FunctionDef)
 - L130–135:0 `locations` (FunctionDef)
-- L138–167:0 `install` (FunctionDef)
-- L170–190:0 `remove` (FunctionDef)
+- L138–168:0 `install` (FunctionDef)
+- L171–191:0 `remove` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_windows_shell`
 - L25 G01 `research_mb2_neural_c25_windows_shell_checked_link`
 - L138 G01 `research_mb2_neural_c25_windows_shell_install`
@@ -1932,7 +1939,7 @@
 - L26 G01 `research_mb2_neural_c25_windows_shell_rationale_26`
 - L80 G01 `research_mb2_neural_c25_windows_shell_rationale_80`
 - L109 G01 `research_mb2_neural_c25_windows_shell_read_record`
-- L170 G01 `research_mb2_neural_c25_windows_shell_remove`
+- L171 G01 `research_mb2_neural_c25_windows_shell_remove`
 
 ## research/mb2-neural/c4/qualify.py
 

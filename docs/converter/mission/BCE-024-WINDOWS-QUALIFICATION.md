@@ -173,3 +173,12 @@ Public visibility reverified, prior pricing/reservations reused: total
 160 minutes conservative $1.60 cap against $2, $0.40 remaining after
 activation. Actual billing/storage not observed. WQ04 EXE and independent
 review remain HOLD; physical NOT_RUN. No merge/Stable.
+
+Run 5 (51002758708/job 157459577133) failed at runtime inventory path
+admission. Artifact 17522578842 downloaded, SHA-256
+b71b327230dc0698f002c84644a7d150b3b689f3d083602b0dc6870525bbebc9 and
+ZIP CRC verified. Exact runtime acquisition verified in 51.891s and
+converter layout PASS; unsafe Windows path refused before manifest
+creation. The exact upstream filename was not reported. Native installed
+lifecycle/E2E NOT_RUN. Graphify 733 files, 13 parsed/720 reused,
+5580/5676 AST matches, 506 cross-layer edges. No EXE build.

@@ -2048,14 +2048,14 @@
 ## research/mb2-neural/c25/installer_ui.py
 
 - L15–39:0 `command_for` (FunctionDef)
-- L42–234:0 `run` (FunctionDef)
+- L42–235:0 `run` (FunctionDef)
 - L72–79:4 `run.choose` (FunctionDef)
 - L113–115:4 `run.change_controls` (FunctionDef)
 - L117–155:4 `run.launch` (FunctionDef)
 - L146–154:8 `run.launch.work` (FunctionDef)
 - L157–161:4 `run.request_stop` (FunctionDef)
 - L163–173:4 `run.close` (FunctionDef)
-- L175–207:4 `run.poll` (FunctionDef)
+- L175–208:4 `run.poll` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_installer_ui`
 - L15 G01 `research_mb2_neural_c25_installer_ui_command_for`
 - L1 G01 `research_mb2_neural_c25_installer_ui_rationale_1`

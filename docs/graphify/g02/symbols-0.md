@@ -1795,7 +1795,7 @@
 - L118–138:0 `verify_candidate` (FunctionDef)
 - L141–168:0 `assemble` (FunctionDef)
 - L172–195:0 `attach_arena_installer` (FunctionDef)
-- L198–234:0 `attach_arena_application` (FunctionDef)
+- L198–253:0 `attach_arena_application` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_assembly`
 - L64 G01 `research_mb2_neural_c25_assembly_allowed_file`
 - L141 G01 `research_mb2_neural_c25_assembly_assemble`
@@ -1896,6 +1896,17 @@
 - L166 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_test_single_reviewed_handoff_and_create_only_custody_receipt_simulated_assembly`
 - L66 G01 `research_mb2_neural_c25_test_distribution_entry_distribution_write`
 - L1 G01 `research_mb2_neural_c25_test_distribution_entry_rationale_1`
+
+## research/mb2-neural/c25/test_installed_converter.py
+
+- L14–39:0 `InstalledScope` (ClassDef)
+- L15–33:4 `InstalledScope.test_explicit_scope_layout_and_manifest_tamper` (FunctionDef)
+- L34–39:4 `InstalledScope.test_legacy_scope_not_admitted` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_test_installed_converter`
+- L14 G01 `research_mb2_neural_c25_test_installed_converter_installedscope`
+- L15 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_explicit_scope_layout_and_manifest_tamper`
+- L34 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_legacy_scope_not_admitted`
+- L1 G01 `research_mb2_neural_c25_test_installed_converter_rationale_1`
 
 ## research/mb2-neural/c3/qualify.py
 
