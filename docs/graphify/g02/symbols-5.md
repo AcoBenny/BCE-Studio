@@ -78,27 +78,48 @@
 - L59–74:0 `ready` (FunctionDef)
 - L77–115:0 `run` (FunctionDef)
 - L118–135:0 `converter_ready` (FunctionDef)
-- L138–191:0 `run_converter` (FunctionDef)
+- L138–192:0 `run_converter` (FunctionDef)
 - L142–144:4 `run_converter.phase` (FunctionDef)
-- L194–210:0 `_wait_parent_pipe` (FunctionDef)
-- L213–224:0 `supervisor_stop` (FunctionDef)
-- L216–222:4 `supervisor_stop.watch` (FunctionDef)
-- L227–275:0 `main` (FunctionDef)
+- L195–211:0 `_wait_parent_pipe` (FunctionDef)
+- L214–225:0 `supervisor_stop` (FunctionDef)
+- L217–223:4 `supervisor_stop.watch` (FunctionDef)
+- L228–285:0 `main` (FunctionDef)
 - L1 G01 `app_launch`
 - L118 G01 `app_launch_converter_ready`
-- L227 G01 `app_launch_main`
+- L228 G01 `app_launch_main`
 - L1 G01 `app_launch_rationale_1`
 - L119 G01 `app_launch_rationale_119`
-- L214 G01 `app_launch_rationale_214`
+- L215 G01 `app_launch_rationale_215`
 - L60 G01 `app_launch_rationale_60`
 - L59 G01 `app_launch_ready`
 - L77 G01 `app_launch_run`
 - L138 G01 `app_launch_run_converter`
 - L142 G01 `app_launch_run_converter_phase`
-- L213 G01 `app_launch_supervisor_stop`
-- L216 G01 `app_launch_supervisor_stop_watch`
+- L214 G01 `app_launch_supervisor_stop`
+- L217 G01 `app_launch_supervisor_stop_watch`
 - L36 G01 `app_launch_verified_sources`
-- L194 G01 `app_launch_wait_parent_pipe`
+- L195 G01 `app_launch_wait_parent_pipe`
+
+## app/win_supervision.py
+
+- L17–28:0 `api` (FunctionDef)
+- L31–65:0 `Parent` (ClassDef)
+- L32–36:4 `Parent.__init__` (FunctionDef)
+- L38–56:4 `Parent.spawn` (FunctionDef)
+- L58–60:4 `Parent.stop` (FunctionDef)
+- L62–65:4 `Parent.close` (FunctionDef)
+- L68–89:0 `child_stop` (FunctionDef)
+- L81–87:4 `child_stop.watch` (FunctionDef)
+- L1 G01 `app_win_supervision`
+- L17 G01 `app_win_supervision_api`
+- L68 G01 `app_win_supervision_child_stop`
+- L81 G01 `app_win_supervision_child_stop_watch`
+- L31 G01 `app_win_supervision_parent`
+- L62 G01 `app_win_supervision_parent_close`
+- L32 G01 `app_win_supervision_parent_init`
+- L38 G01 `app_win_supervision_parent_spawn`
+- L58 G01 `app_win_supervision_parent_stop`
+- L1 G01 `app_win_supervision_rationale_1`
 
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 

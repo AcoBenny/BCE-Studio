@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 216 |
+| app | 227 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -114,7 +114,8 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48
-- `app/tests/test_start_center.py` — 11 / 28
+- `app/tests/test_start_center.py` — 12 / 31
+- `app/win_supervision.py` — 10 / 20
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
 - `research/bce-executable-memory/BCE-008-B/genesis.py` — 23 / 64
@@ -675,7 +676,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66
 - `research/mb2-neural/c25/install_core.py` — 35 / 141
 - `research/mb2-neural/c25/installer_cli.py` — 11 / 66
-- `research/mb2-neural/c25/installer_ui.py` — 12 / 33
+- `research/mb2-neural/c25/installer_ui.py` — 12 / 34
 - `research/mb2-neural/c25/lifecycle.py` — 9 / 32
 - `research/mb2-neural/c25/native/bce_core.c` — 39 / 119
 - `research/mb2-neural/c25/native/bce_core.h` — 1 / 3
@@ -693,7 +694,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/test_walk_errors.py` — 5 / 13
 - `research/mb2-neural/c25/test_windows_integration.py` — 17 / 59
 - `research/mb2-neural/c25/test_windows_shell.py` — 22 / 63
-- `research/mb2-neural/c25/windows_installer.py` — 20 / 136
+- `research/mb2-neural/c25/windows_installer.py` — 20 / 137
 - `research/mb2-neural/c25/windows_shell.py` — 11 / 46
 - `research/mb2-neural/c3-fix/qualify.py` — 6 / 27
 - `research/mb2-neural/c3/qualify.py` — 11 / 39

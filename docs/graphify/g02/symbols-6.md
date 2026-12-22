@@ -21,6 +21,9 @@
 ## .github/workflows/bce-o2-windows-once.yml
 
 
+## .github/workflows/bce-wq02-wq04-once.yml
+
+
 ## app/alpha/tests/test_automation.py
 
 - L19–98:0 `Automation` (ClassDef)
@@ -2045,26 +2048,26 @@
 ## research/mb2-neural/c25/installer_ui.py
 
 - L15–39:0 `command_for` (FunctionDef)
-- L42–220:0 `run` (FunctionDef)
-- L70–77:4 `run.choose` (FunctionDef)
-- L111–113:4 `run.change_controls` (FunctionDef)
-- L115–153:4 `run.launch` (FunctionDef)
-- L144–152:8 `run.launch.work` (FunctionDef)
-- L155–159:4 `run.request_stop` (FunctionDef)
-- L161–171:4 `run.close` (FunctionDef)
-- L173–205:4 `run.poll` (FunctionDef)
+- L42–234:0 `run` (FunctionDef)
+- L72–79:4 `run.choose` (FunctionDef)
+- L113–115:4 `run.change_controls` (FunctionDef)
+- L117–155:4 `run.launch` (FunctionDef)
+- L146–154:8 `run.launch.work` (FunctionDef)
+- L157–161:4 `run.request_stop` (FunctionDef)
+- L163–173:4 `run.close` (FunctionDef)
+- L175–207:4 `run.poll` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_installer_ui`
 - L15 G01 `research_mb2_neural_c25_installer_ui_command_for`
 - L1 G01 `research_mb2_neural_c25_installer_ui_rationale_1`
 - L16 G01 `research_mb2_neural_c25_installer_ui_rationale_16`
 - L42 G01 `research_mb2_neural_c25_installer_ui_run`
-- L111 G01 `research_mb2_neural_c25_installer_ui_run_change_controls`
-- L70 G01 `research_mb2_neural_c25_installer_ui_run_choose`
-- L161 G01 `research_mb2_neural_c25_installer_ui_run_close`
-- L115 G01 `research_mb2_neural_c25_installer_ui_run_launch`
-- L144 G01 `research_mb2_neural_c25_installer_ui_run_launch_work`
-- L173 G01 `research_mb2_neural_c25_installer_ui_run_poll`
-- L155 G01 `research_mb2_neural_c25_installer_ui_run_request_stop`
+- L113 G01 `research_mb2_neural_c25_installer_ui_run_change_controls`
+- L72 G01 `research_mb2_neural_c25_installer_ui_run_choose`
+- L163 G01 `research_mb2_neural_c25_installer_ui_run_close`
+- L117 G01 `research_mb2_neural_c25_installer_ui_run_launch`
+- L146 G01 `research_mb2_neural_c25_installer_ui_run_launch_work`
+- L175 G01 `research_mb2_neural_c25_installer_ui_run_poll`
+- L157 G01 `research_mb2_neural_c25_installer_ui_run_request_stop`
 
 ## research/mb2-neural/c25/test_windows_integration.py
 
@@ -2119,7 +2122,7 @@
 - L242–249:0 `launch` (FunctionDef)
 - L252–283:0 `uninstall` (FunctionDef)
 - L286–311:0 `cleanup` (FunctionDef)
-- L314–382:0 `main` (FunctionDef)
+- L314–386:0 `main` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_windows_installer`
 - L132 G01 `research_mb2_neural_c25_windows_installer_check_shortcut`
 - L66 G01 `research_mb2_neural_c25_windows_installer_clean_env`
