@@ -1,0 +1,52 @@
+name: BCE WQ04 installed COM isolation and WQ05 (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-wq04-com-isolation-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-wq04-com-isolation-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '2ba90a028198a2b174308ff940658e9aa8c396f2' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          clean: false
+          persist-credentials: false
+          lfs: false
+      - name: Install verified runtime and Arena, qualify converter, uninstall
+        shell: pwsh
+        run: |
+          $parent = git rev-parse HEAD^
+          if ($parent -ne '2ba90a028198a2b174308ff940658e9aa8c396f2') { throw 'Unexpected parent' }
+          $driver = git rev-parse HEAD:app/alpha/installed_qualification.py
+          if ($driver -ne 'e5731a4cccad87195db99d780527e8413c6d7998') { throw 'Unexpected qualification driver' }
+          # Rebind only the one-shot lineage pin, not the qualification checks.
+          python -B -c "import sys; sys.path.insert(0, 'app/alpha'); import installed_qualification as q; q.BASE = '2ba90a028198a2b174308ff940658e9aa8c396f2'; sys.exit(q.main())"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-wq-installed-evidence
+          path: ${{ runner.temp }}/bce-wq-${{ github.run_id }}/evidence/
+          retention-days: 1
+          if-no-files-found: warn
