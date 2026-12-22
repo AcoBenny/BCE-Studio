@@ -58,6 +58,7 @@ def verified_sources():
 
 def ready(port, mode):
     """Readiness is a real UI and authenticated state read, not process creation."""
+    expected = arena_service.require_route("symbolic", mode)
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
     try:
         conn.request("GET", "/")
@@ -66,7 +67,6 @@ def ready(port, mode):
         core.require(r.status == 200 and token is not None, "Arena UI not ready")
         conn.request("GET", "/state", headers={"X-BCE-Session": token[1].decode("ascii")})
         r = conn.getresponse(); state = json.loads(r.read(2*1024*1024))
-        expected = "Rust native" if mode == "native" else "Python reference"
         core.require(r.status == 200 and state.get("engine") == expected
                      and core.sha(state.get("revision")), "Arena store not ready")
         return {"engine": expected, "revision": state["revision"], "active": state["active"]}
@@ -75,12 +75,10 @@ def ready(port, mode):
 
 
 def run(workspace, mode, port, no_browser, selftest=False, *, stop=None):
+    arena_service.require_route("symbolic", mode)
     root, Store, upstream_server = verified_sources()
+    # Only the explicit reference route is admitted in AR01. AR02 owns native.
     exe = None
-    if mode == "native":
-        # Native selection is explicit. Never try the reference engine on failure.
-        exe = APP / ("engine.exe" if os.name == "nt" else "engine")
-        core.no_link(exe)
     theme_js = (root / "BCE-023" / "theme.js").read_bytes()
     theme_css = (root / "BCE-023" / "theme.css").read_bytes()
     with arena_workspace.session(workspace, protected=(REPO, root)) as data:
@@ -117,6 +115,7 @@ def run(workspace, mode, port, no_browser, selftest=False, *, stop=None):
 
 def converter_ready(port, mode, expected):
     """Authenticated readiness for the selected source-only mode and digest."""
+    backend = arena_service.require_route(mode)
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
     try:
         conn.request("GET", "/")
@@ -130,12 +129,13 @@ def converter_ready(port, mode, expected):
         status = "INSPECTION_REQUIRED" if mode == "gguf" else "LOADED_EXPERIMENTAL"
         core.require(response.status == 200 and state["mode"] == mode and
                      state[digest_field] == expected and
-                     state["status"] == status, "converter not ready")
+                     state["status"] == status and state["engine"] == backend, "converter not ready")
     finally:
         conn.close()
 
 
 def run_converter(workspace, mode, port, no_browser, brain, expected, profile, create, budget, target=None, *, stop=None):
+    arena_service.require_route(mode)
     def phase(name):
         if stop is not None:
             print("BCE PHASE " + name, flush=True)
@@ -255,6 +255,10 @@ def main(argv=None):
             p.error("gguf mode needs --data, --source, --source-sha, --target and --profile only")
     elif a.selftest or a.engine or any(v is not None for v in gguf) or not all((a.brain, a.brain_sha, a.profile)):
         p.error("converter mode needs --data, --brain, --brain-sha and --profile; no --engine or --selftest")
+    try:
+        arena_service.require_route(a.product_mode, a.engine)
+    except ValueError as exc:
+        p.error(str(exc))
     if packaged_core.is_file() and (a.supervised or a.product_mode != "symbolic"):
         try:
             import arena_converter
