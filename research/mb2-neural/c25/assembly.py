@@ -64,15 +64,27 @@ def recipe(repo, output, python):
 def allowed_file(name):
     p = core.relpath(name)
     parts = {x.casefold() for x in p.parts}
-    # AR02c reserves future native payload; current product remains reference-only.
-    core.require(not (len(p.parts) >= 2 and tuple(x.casefold() for x in p.parts[:2]) == ("app", "native")),
-                 "AR02 native payload not admitted")
+    if len(p.parts) >= 2 and tuple(x.casefold() for x in p.parts[:2]) == ("app", "native"):
+        core.require(name in {"app/native/engine.exe", "app/native/qualification.json",
+                              "app/native/NOTICES.txt", "app/native/build.json"}, "unexpected AR02 native payload")
     # Python standard library base_library.zip is the only allowed ZIP.
     core.require(not parts & EXCLUDED_PARTS and
                  (p.suffix.lower() not in EXCLUDED_SUFFIXES or p.name == "base_library.zip"),
                  "excluded payload artifact: "+name)
     return p
 
+
+def check_native_payload(payload):
+    app = payload/"app"
+    if not os.path.lexists(app/"native") and not os.path.lexists(app/"native-product.json"):
+        return
+    # Load the verifier from trusted assembler source, never from candidate code.
+    import importlib.util
+    verifier = Path(__file__).resolve().parents[3]/"app"/"native_runtime.py"
+    spec = importlib.util.spec_from_file_location("ar02_payload_verifier", verifier)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.verify(app, windows=False)
 
 def check_scope(payload):
     p = payload / SCOPE_NAME
@@ -95,6 +107,7 @@ def seal_payload(payload):
             name = p.relative_to(payload).as_posix()
             allowed_file(name)
             entries[name] = core.file_hash(p)[1]
+    check_native_payload(payload)
     core.require("BCE-Studio.exe" in entries, "Studio missing")
     with (payload/SCOPE_NAME).open("xb") as f:
         f.write(scope_module().RAW)
@@ -110,6 +123,7 @@ def verify_payload(payload, raw, expected, version):
         allowed_file(f["path"])
         core.require(f["role"] != "legacy-runtime", "legacy payload role excluded")
     check_scope(payload)
+    check_native_payload(payload)
     return manifest
 
 
@@ -198,7 +212,7 @@ def attach_arena_installer(payload, source_directory=None):
     return {"installer/" + name: "launcher" for name in INSTALLER_MODULES}
 
 
-def attach_arena_application(payload, repo, *, converter=False):
+def attach_arena_application(payload, repo, *, converter=False, native=None):
     """Attach verified Arena source layout only; never build a runtime or engine.
 
     Use a separately authorized fresh payload. The returned roles must join the
@@ -223,9 +237,17 @@ def attach_arena_application(payload, repo, *, converter=False):
         contents[name] = read_limited(path)
         core.require(len(contents[name]) == size and core.digest(contents[name]) == checksum,
                      "Arena source changed during read")
-    for name in ("launch.py", "arena_service.py", "arena_workspace.py"):
+    for name in ("launch.py", "arena_service.py", "arena_workspace.py", "native_runtime.py"):
         contents[name] = read_limited(app / name)
     contents["pins.json"] = raw
+    if native is True or (native is None and (app/"native-product.json").is_file()):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("ar02_source_verifier", Path(__file__).resolve().parents[3]/"app"/"native_runtime.py")
+        verifier = importlib.util.module_from_spec(spec); spec.loader.exec_module(verifier)
+        verifier.verify(app, windows=False)
+        for name in ("native-product.json", *("native/"+x for x in verifier.FILES)):
+            contents[name] = read_limited(app/name)
+        verifier.verify(app, windows=False)
     if converter:
         # Explicit experimental Arena candidate; legacy frozen Studio policy
         # and reviewed distribution recipe remain unchanged.
@@ -251,6 +273,7 @@ def attach_arena_application(payload, repo, *, converter=False):
         path = target / core.relpath(name)
         path.parent.mkdir(parents=True, exist_ok=True)
         core.write_new(path, data)
-    return {"app/" + name: ("notice" if name in ("LICENSE.txt", "NOTICES.txt") else
+    check_native_payload(payload)
+    return {"app/" + name: ("notice" if name in ("LICENSE.txt", "NOTICES.txt", "native/NOTICES.txt", "native/build.json", "native/qualification.json") else
                             "launcher" if name.endswith(".py") and "/" not in name
                             else "runtime") for name in contents}
