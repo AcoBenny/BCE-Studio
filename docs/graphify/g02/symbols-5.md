@@ -30,14 +30,14 @@
 ## app/alpha/bootstrap.ps1
 
 - L1 G01 `app_alpha_bootstrap`
-- L21 G01 `app_alpha_bootstrap_assert_plain`
-- L119 G01 `app_alpha_bootstrap_check_runtime`
-- L53 G01 `app_alpha_bootstrap_download_verified`
-- L33 G01 `app_alpha_bootstrap_hash`
-- L59 G01 `app_alpha_bootstrap_inventory`
-- L34 G01 `app_alpha_bootstrap_invoke_checked`
-- L78 G01 `app_alpha_bootstrap_probe`
-- L84 G01 `app_alpha_bootstrap_publish_exactruntime`
+- L23 G01 `app_alpha_bootstrap_assert_plain`
+- L128 G01 `app_alpha_bootstrap_check_runtime`
+- L62 G01 `app_alpha_bootstrap_download_verified`
+- L35 G01 `app_alpha_bootstrap_hash`
+- L68 G01 `app_alpha_bootstrap_inventory`
+- L43 G01 `app_alpha_bootstrap_invoke_checked`
+- L87 G01 `app_alpha_bootstrap_probe`
+- L93 G01 `app_alpha_bootstrap_publish_exactruntime`
 
 ## app/arena_service.py
 

@@ -673,7 +673,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/assembly.py` — 18 / 85
 - `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66
-- `research/mb2-neural/c25/install_core.py` — 35 / 139
+- `research/mb2-neural/c25/install_core.py` — 35 / 141
 - `research/mb2-neural/c25/installer_cli.py` — 11 / 66
 - `research/mb2-neural/c25/installer_ui.py` — 12 / 33
 - `research/mb2-neural/c25/lifecycle.py` — 9 / 32
@@ -693,7 +693,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/test_walk_errors.py` — 5 / 13
 - `research/mb2-neural/c25/test_windows_integration.py` — 17 / 59
 - `research/mb2-neural/c25/test_windows_shell.py` — 22 / 63
-- `research/mb2-neural/c25/windows_installer.py` — 20 / 134
+- `research/mb2-neural/c25/windows_installer.py` — 20 / 136
 - `research/mb2-neural/c25/windows_shell.py` — 11 / 46
 - `research/mb2-neural/c3-fix/qualify.py` — 6 / 27
 - `research/mb2-neural/c3/qualify.py` — 11 / 39

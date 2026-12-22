@@ -4,7 +4,7 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 8146 nodes · 23452 edges · 339 communities (255 shown, 84 thin omitted)
+- 8146 nodes · 23456 edges · 339 communities (255 shown, 84 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1179 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
@@ -619,12 +619,12 @@ Cohesion: 0.18
 Nodes (24): bound(), canonical(), cli(), common(), freeze(), load_args(), native_source_digest(), packet() (+16 more)
 
 ### Community 61 - "Community 61"
-Cohesion: 0.11
-Nodes (10): macro_check(), manifest_capacity(), server(), do_GET(), do_POST(), send(), Store, validate_snapshot() (+2 more)
+Cohesion: 0.18
+Nodes (26): staged_root(), checked_root(), file_hash(), no_link(), partial_payload(), require(), safe_dir(), verify_installed() (+18 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.19
-Nodes (26): staged_root(), checked_root(), file_hash(), no_link(), partial_payload(), require(), safe_dir(), verify_installed() (+18 more)
+Cohesion: 0.11
+Nodes (10): macro_check(), manifest_capacity(), server(), do_GET(), do_POST(), send(), Store, validate_snapshot() (+2 more)
 
 ### Community 63 - "Community 63"
 Cohesion: 0.11
@@ -767,28 +767,28 @@ Cohesion: 0.17
 Nodes (10): macro_check(), manifest_capacity(), Store, validate_snapshot(), call(), need(), obj(), running() (+2 more)
 
 ### Community 99 - "Community 99"
-Cohesion: 0.14
-Nodes (12): lease(), locked(), entrypoints(), main(), readiness(), remove_shell(), _service(), shell_paths() (+4 more)
-
-### Community 100 - "Community 100"
 Cohesion: 0.20
 Nodes (11): clean_fact(), digest(), encode(), need(), server(), allowed(), do_GET(), do_POST() (+3 more)
 
-### Community 101 - "Community 101"
+### Community 100 - "Community 100"
 Cohesion: 0.23
 Nodes (15): check(), commitment(), continuity(), digest(), expand(), fixtures(), inspect_freeze(), reference() (+7 more)
 
-### Community 102 - "Community 102"
+### Community 101 - "Community 101"
 Cohesion: 0.16
 Nodes (16): Budget, Index, learn(), add_terms(), box(), charge(), consistent(), finish() (+8 more)
 
-### Community 103 - "Community 103"
+### Community 102 - "Community 102"
 Cohesion: 0.22
 Nodes (23): add_prior(), inc(), walk(), calc(), controls(), discover(), empty(), expr() (+15 more)
 
-### Community 104 - "Community 104"
+### Community 103 - "Community 103"
 Cohesion: 0.18
 Nodes (19): main(), digest(), eligible(), freeze(), inventory(), logit(), main(), mapping_digest() (+11 more)
+
+### Community 104 - "Community 104"
+Cohesion: 0.15
+Nodes (12): lease(), locked(), entrypoints(), main(), readiness(), remove_shell(), _service(), shell_paths() (+4 more)
 
 ### Community 105 - "Community 105"
 Cohesion: 0.14

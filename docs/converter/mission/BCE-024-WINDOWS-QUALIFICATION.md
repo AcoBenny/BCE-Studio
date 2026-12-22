@@ -52,3 +52,8 @@ uses exact parent 38965ae065b1a3fafd1637f54f39e4c96d4726ce, 35-minute cap,
 only 10 failed C25 methods, full previously blocked diagnostic; aggregate
 70 minutes maximum and $0.70 conservative taxable compute reservation, public
 standard compute expected $0. No automatic retry.
+
+Correction source 1fd376a92f169da83bb0703ac88478168123b5b5, GitHub run
+50990253041, job 157418873717, checkout PASS at time of receipt. G01/G02
+FRESH for corrected source, 726 files (5 parsed, 721 reused), 5554/5650
+AST matches, 503 cross-layer links.
