@@ -73,9 +73,17 @@ class Admission(unittest.TestCase):
         self.assertEqual({f["path"] for f in plan["files"]}, {n.PREFIX+k for k in n.ROLES})
         self.assertEqual(plan["entrypoint"], "app/native/engine.exe")
         self.assertEqual({f["component"] for f in plan["inventory_files"]}, {"rust-native"})
-        for path in ("app/native/engine.exe", "APP/Native/engine.exe", "app/native"):
-            with self.assertRaisesRegex(ValueError, "not admitted"):
+        # The public experimental namespace is now exact-name allowlisted;
+        # an allowlisted filename is not a complete payload admission.
+        self.assertEqual(str(assembly.allowed_file("app/native/engine.exe")).replace("\\", "/"), "app/native/engine.exe")
+        for path in ("APP/Native/engine.exe", "app/native", "app/native/extra.exe"):
+            with self.assertRaisesRegex(ValueError, "unexpected AR02"):
                 assembly.allowed_file(path)
+        payload = self.root/"payload"; native = payload/"app/native"
+        native.mkdir(parents=True)
+        (native/"engine.exe").write_bytes(self.exe)
+        with self.assertRaises((ValueError, OSError)):
+            assembly.check_native_payload(payload)
         self.assertEqual(str(assembly.allowed_file("app/launch.py")), "app/launch.py")
 
     def test_missing_and_wrong_independent_digest(self):
