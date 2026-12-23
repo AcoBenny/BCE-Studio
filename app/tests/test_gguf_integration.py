@@ -58,7 +58,7 @@ class GGUFIntegration(unittest.TestCase):
 
     def result(self, i):
         return {"status":"CONTAINER_PASS","sha256":RESULT_SHA,
-                "validation":{"status":"DECODER_SCHEMA_PASS","source_sha256":SOURCE,"plan_id":i["plan_id"]}}
+                "validation":{"status":"DECODER_SCHEMA_PASS","sha256":RESULT_SHA,"source_sha256":SOURCE,"plan_id":i["plan_id"]}}
 
     def test_real_inspection_rights_restart_and_revocation(self):
         with self.adapter() as a:
@@ -93,6 +93,10 @@ class GGUFIntegration(unittest.TestCase):
                 convert.assert_called_once_with(a.profile,self.source,self.target,SOURCE,
                     resume_only=False,expected_profile=sp.key(a.profile.config()),expected_rights=g["rights_grant_id"])
             self.assertFalse(self.target.exists())  # spy, not a build
+            wrong=self.result(g);wrong["validation"]["sha256"]="2"*64
+            with patch.object(sp,"convert",return_value=wrong):
+                with self.assertRaises(ValueError):a.call("convert",payload)
+            self.assertIsNone(a.state()["handoff"])
             stage=Path(str(self.target)+".c14-work");stage.mkdir()
             (stage/"data").write_bytes(b"synthetic dispatch only")
             (stage/"journal.json").write_bytes(b"{}")
@@ -103,7 +107,7 @@ class GGUFIntegration(unittest.TestCase):
                 self.assertTrue(convert.call_args.kwargs["resume_only"])
             # Simulate the published dual-link shape; recovery spy only.
             os.link(stage/"data",self.target)
-            with patch.object(sp,"recover",return_value=self.result(g)) as recover:
+            with patch.object(sp,"recover",return_value=dict(self.result(g),status="RECOVERED_PUBLISHED")) as recover:
                 out=a.call("recover",payload)
                 self.assertEqual(out["brain_sha256"],RESULT_SHA)
                 recover.assert_called_once_with(a.profile,self.source,self.target,SOURCE,

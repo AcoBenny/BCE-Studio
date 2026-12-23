@@ -66,6 +66,33 @@ def command_for(values):
     return args + ["--brain", str(src), "--brain-sha", digest]
 
 
+def handoff_values(args, state, mode):
+    """Prepare a separate route from a verified publication, never a UI path."""
+    core.require(mode in ("c17", "hybrid"), "Select C17 or Hybrid explicitly")
+    arena_service.require_route(mode)
+    def arg(flag):
+        return args[args.index(flag)+1]
+    core.require(arg("--product-mode") == "gguf" and state.get("mode") == "gguf"
+                 and state.get("source_sha256") == arg("--source-sha")
+                 and state.get("profile") == arg("--profile")
+                 and state.get("budget_mib") == int(arg("--budget-mib")),
+                 "Foreign conversion session")
+    receipt = state.get("handoff")
+    core.require(type(receipt) is dict and set(receipt) ==
+                 {"brain_sha256","source_sha256","plan_id","profile_digest"}
+                 and all(core.sha(v) for v in receipt.values())
+                 and receipt["source_sha256"] == arg("--source-sha")
+                 and receipt["profile_digest"] == state["second_brain"]["profile"]["revision"],
+                 "No current verified Brain publication; convert or recover first")
+    label = next(k for k,v in MODES.items() if v == (mode,None))
+    # Path is the original parent's locked destination, not received over HTTP.
+    # No creation consent is carried across namespaces, and no new process
+    # starts until the user explicitly selects Start Arena.
+    return dict(mode=label, workspace=arg("--data"), input=arg("--target"),
+                digest=receipt["brain_sha256"], target="", profile=arg("--profile"),
+                budget=arg("--budget-mib"), create=False)
+
+
 class Session:
     """One child; closing the private pipe requests cooperative shutdown.
 
@@ -75,6 +102,8 @@ class Session:
     def __init__(self, args):
         env = {k:v for k,v in os.environ.items() if not k.upper().startswith("PYTHON")}
         env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+        self.args = tuple(args)
+        self.ready_port = None
         self.mode = args[args.index("--product-mode")+1]
         self.engine = args[args.index("--engine")+1] if self.mode == "symbolic" else None
         digest_flag = "--source-sha" if self.mode == "gguf" else "--brain-sha"
@@ -114,6 +143,7 @@ class Session:
                     else:
                         launch.converter_ready(int(m[2]), self.mode, self.digest)
                     if self.proc.poll() is None:
+                        self.ready_port = int(m[2])
                         event = ("ready", m[1])
                 except (OSError,ValueError,RuntimeError,KeyError,http.client.HTTPException):
                     event = ("hold", "HOLD: parent readiness verification refused")
@@ -130,6 +160,14 @@ class Session:
                     self.events.put_nowait(event)
                 except queue.Full:
                     pass
+
+    def prepare_brain(self, mode):
+        core.require(self.mode == "gguf" and self.ready_port is not None
+                     and not self.stopping and self.proc.poll() is None,
+                     "No active verified GGUF session")
+        state = launch.converter_ready(self.ready_port, self.mode, self.digest)
+        core.require(self.proc.poll() is None and not self.stopping, "Conversion session stopped")
+        return handoff_values(self.args, state, mode)
 
     def stop(self):
         if not self.stopping:
@@ -220,6 +258,9 @@ def run(workspace=None, *, probe=False):
     close_after = False
     started = 0.0
     hold = ""
+    pending = None
+    handoff_busy = False
+    handoff_events = queue.Queue()
 
     def controls():
         mode,_ = MODES[values["mode"].get()]
@@ -237,6 +278,9 @@ def run(workspace=None, *, probe=False):
         start.configure(state="normal" if active is None else "disabled")
         stop.configure(state="normal" if active is not None and not active.stopping else "disabled")
         browser.configure(state="normal" if url and active is not None and not active.stopping else "disabled")
+        for button in (prepare_c17, prepare_hybrid):
+            button.configure(state="normal" if url and active is not None and active.mode == "gguf"
+                             and not active.stopping and not handoff_busy else "disabled")
 
     def change_mode(*_):
         # A digest is specific to its selected input; do not silently reuse
@@ -274,8 +318,42 @@ def run(workspace=None, *, probe=False):
             status.set("Stopping safely; waiting for current request and workspace closure…")
             controls()
 
+    def prepare_selected(mode):
+        nonlocal handoff_busy
+        if active is None or active.stopping or handoff_busy:
+            return
+        selected = active
+        handoff_busy = True
+        status.set("Checking verified Brain publication…")
+        controls()
+
+        def read_publication():
+            try:
+                config = selected.prepare_brain(mode)
+            except (OSError,ValueError,TypeError,KeyError,RuntimeError,http.client.HTTPException):
+                config = None
+            handoff_events.put((selected, config))
+        # A conversion may still be busy; do not block Tk on the HTTP read.
+        threading.Thread(target=read_publication, daemon=True).start()
+
     def tick():
-        nonlocal active, url, hold
+        nonlocal active, url, hold, pending, handoff_busy
+        while True:
+            try:
+                selected, config = handoff_events.get_nowait()
+            except queue.Empty:
+                break
+            if selected is not active:
+                continue  # never accept a result from a previous child
+            handoff_busy = False
+            if not active.stopping and active.proc.poll() is None:
+                if config is None:
+                    status.set("HOLD: no current verified Brain publication. Finish conversion or recover first.")
+                else:
+                    pending = config
+                    active.stop()
+                    status.set("Verified Brain selected; waiting for safe converter shutdown…")
+            controls()
         if active:
             while True:
                 try:
@@ -296,7 +374,16 @@ def run(workspace=None, *, probe=False):
             if active.proc.poll() is not None:
                 code = active.finish()
                 active, url = None, None
+                handoff_busy = False
                 status.set(hold or ("Stopped safely." if code == 0 else f"HOLD: Arena exited ({code}); no retry."))
+                if pending is not None:
+                    if code == 0 and not hold and not close_after:
+                        values["mode"].set(pending["mode"])  # change_mode clears prior selection first
+                        for key, value in pending.items():
+                            if key != "mode":
+                                values[key].set(value)
+                        status.set("Verified Brain selected. Choose an existing profile or explicitly create one, then Start Arena.")
+                    pending = None
                 controls()
                 if close_after:
                     win.destroy()
@@ -321,7 +408,11 @@ def run(workspace=None, *, probe=False):
     browser = ttk.Button(actions,text="Open Browser",command=open_browser)
     browser.pack(side="left",padx=(0,8))
     stop = ttk.Button(actions,text="Stop",command=stop_selected)
-    stop.pack(side="left")
+    stop.pack(side="left",padx=(0,8))
+    prepare_c17 = ttk.Button(actions,text="Use Brain · C17",command=lambda:prepare_selected("c17"))
+    prepare_c17.pack(side="left",padx=(0,8))
+    prepare_hybrid = ttk.Button(actions,text="Use Brain · Hybrid",command=lambda:prepare_selected("hybrid"))
+    prepare_hybrid.pack(side="left")
     values["mode"].trace_add("write",change_mode)
     win.protocol("WM_DELETE_WINDOW",close)
     controls()

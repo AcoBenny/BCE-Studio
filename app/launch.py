@@ -137,6 +137,7 @@ def converter_ready(port, mode, expected):
         core.require(response.status == 200 and state["mode"] == mode and
                      state[digest_field] == expected and
                      state["status"] == status and state["engine"] == backend, "converter not ready")
+        return state
     finally:
         conn.close()
 

@@ -2,6 +2,12 @@
 const $ = id => document.getElementById(id);
 const token = document.querySelector('meta[name="bce-session"]').content;
 let mode, busy = false, inspection = null;
+const transcript = [];
+function appendTurn(prompt, output) {
+  transcript.push("You: " + prompt + "\nAI (experimental): " + output);
+  if (transcript.length > 12) transcript.shift();
+  $("result").textContent = transcript.join("\n\n");
+}
 function buttons(disabled) {
   document.querySelectorAll("button").forEach(b => b.disabled = disabled);
   if (!disabled && mode === "gguf") {
@@ -41,19 +47,19 @@ async function request(path, body) {
 async function call(op, payload, registry = false) {
   if (busy || !mode) return;
   busy = true; buttons(true); $("status").textContent = "Working…";
-  if (op === "run") $("result").textContent = "";
   $("receipt").textContent = "";
   try {
     const data = await request("/converter/" + op, payload);
     $("status").textContent = [data.status, data.route, data.observation_state,
       data.provisional ? "Provisional — not confirmed" : null].filter(Boolean).join(" · ") || "Done";
     if (registry) $("registry-result").textContent = JSON.stringify(data, null, 2);
-    if (op === "run") $("result").textContent = data.result?.text || data.status || data.route || "No output";
+    if (op === "run") appendTurn(payload.prompt,
+      data.result?.text || ("No generated text · " + (data.status || data.route || "No output")));
     if (mode === "gguf") {
       if (data.inspection) showInspection(data);
       if (data.brain_sha256) {
         $("brain-output").textContent = "Verified Brain SHA-256: " + data.brain_sha256 +
-          " — restart Arena in C17 or hybrid mode with the selected destination and this digest.";
+          " — in Start Center choose Use Brain · C17 or Use Brain · Hybrid, then select the profile and Start Arena. For CLI-only use, restart explicitly with this digest.";
         inspection = null; $("rights-controls").hidden = true; $("target-state").textContent = data.target_state;
       }
     }
@@ -61,6 +67,7 @@ async function call(op, payload, registry = false) {
     $("receipt").textContent = JSON.stringify(details, null, 2);
   } catch (e) {
     $("status").textContent = e.message;
+    if (op === "run") appendTurn(payload.prompt, "REFUSED · " + e.message);
     if (mode === "gguf") {
       inspection = null; $("rights-controls").hidden = true;
       $("target-state").textContent = "Inspect again before retrying.";
@@ -68,6 +75,7 @@ async function call(op, payload, registry = false) {
   }
   finally { busy = false; buttons(false); }
 }
+$("clear").onclick = () => { transcript.length = 0; $("result").textContent = ""; };
 $("validate").onclick = () => call("validate", {});
 $("run").onclick = () => call("run", {prompt: $("prompt").value, limit: Number($("limit").value),
   persist: mode === "hybrid" && $("persist").checked});
@@ -97,7 +105,7 @@ for (const op of ["convert", "resume", "recover"]) {
   buttons(true);
   try {
     const data = await request("/converter-state"); mode = data.mode;
-    $("mode").textContent = data.engine + " · SOURCE ONLY / HOLD REFERENCE";
+    $("mode").textContent = data.engine + " · " + data.scope;
     $("brain").textContent = "SHA-256: " + (data.brain_sha256 || data.source_sha256);
     if (mode === "gguf") {
       $("selected-heading").textContent = "Selected GGUF";

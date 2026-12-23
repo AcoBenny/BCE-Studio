@@ -162,6 +162,9 @@ class Adapter:
         core.require(operation in self.operations and type(data) is dict, "operation excluded")
         self.owner.check()
         p, sp = self.profile, self.product
+        if operation != "validate":
+            core.require(sp.key(p.config()) == self.validation_config,
+                         "profile changed since authenticated Brain load; verify again")
         # No client-supplied path, profile, route, budget, backend or generic CLI.
         if operation == "validate":
             core.require(not data, "invalid validation request")
@@ -175,7 +178,8 @@ class Adapter:
                          type(data["persist"]) is bool and (self.mode == "hybrid" or not data["persist"]),
                          "invalid generation request")
             out = sp.run(p, self.brain, self.expected, data["prompt"], data["limit"],
-                         route="C17" if self.mode == "c17" else "C19", persist=data["persist"])
+                         route="C17" if self.mode == "c17" else "C19", persist=data["persist"],
+                         expected_profile=self.validation_config)
         elif operation == "activate":
             core.require(data == {"confirm": True} and data["confirm"] is True, "activation confirmation")
             out = sp.activate(p, self.brain, self.expected)
@@ -254,14 +258,20 @@ class ConversionAdapter:
         self.redact = redact
         self.owner = second_brain.profile_owner("gguf",profile)
         self.inspected = None
+        self.published = None
 
     def state(self):
         self.owner.check()
         config=self.product.key(self.profile.config())
+        # Last validated publication, not a live file lease. The next explicit
+        # Brain launch must authenticate the exact bytes again.
+        handoff = (dict(self.published) if self.published is not None
+                   and self.published["profile_digest"] == config else None)
         return {"second_brain":{"profile":self.owner.ref(config,"profile-config",config),
                                 "source_sha256":self.expected,"status":"LAST_BOUND_INSPECTION" if self.inspected is not None and self.inspected["profile_digest"]==config else "INSPECTION_REQUIRED"},
                 "mode": "gguf", "engine": "GGUF → Brain", "status": "INSPECTION_REQUIRED",
                 "source_sha256": self.expected, "truth": None, "profile": self.profile.name,
+                "handoff": handoff,
                 "budget_mib": self.profile.config()["budget_mib"], "operations": sorted(self.operations),
                 "scope": scope_label()}
 
@@ -346,6 +356,9 @@ class ConversionAdapter:
         core.require(operation in self.operations and type(data) is dict, "operation excluded")
         self.owner.check()
         p, sp = self.profile, self.product
+        # A new operation invalidates the previous handoff; refused attempts
+        # never publish a new receipt.
+        self.published = None
         second_brain.external_directory(self.source.parent)
         second_brain.external_directory(self.target.parent)
         core.no_link(self.source)
@@ -385,10 +398,15 @@ class ConversionAdapter:
             out = sp.convert(p, self.source, self.target, self.expected,
                              resume_only=(operation == "resume"), **kw)
         v = out.get("validation", {})
-        core.require(core.sha(out.get("sha256")) and v.get("status") == "DECODER_SCHEMA_PASS"
-                     and v.get("source_sha256") == self.expected and v.get("plan_id") == i["plan_id"],
+        core.require(out.get("status") == ("RECOVERED_PUBLISHED" if operation == "recover" else "CONTAINER_PASS")
+                     and core.sha(out.get("sha256")) and v.get("status") == "DECODER_SCHEMA_PASS"
+                     and v.get("sha256") == out["sha256"]
+                     and v.get("source_sha256") == self.expected and core.sha(i["plan_id"])
+                     and v.get("plan_id") == i["plan_id"],
                      "published Brain validation mismatch")
         result = self.projection(out)
         result["brain_sha256"] = out["sha256"]
         result["target_state"] = self.target_state()
+        self.published = {"brain_sha256": out["sha256"], "source_sha256": self.expected,
+                          "plan_id": i["plan_id"], "profile_digest": i["profile_digest"]}
         return result
