@@ -1,5 +1,5 @@
-# AR09b owner-authorized single native job; draft custody only until rights review.
-name: BCE AR09b experimental Windows package (once)
+# AR09b targeted owner-authorized single Windows job; experimental prerelease only after technical and notice gates.
+name: BCE AR09b targeted Windows final delivery (once)
 on:
   push:
     branches: [development/bce-llm-converter]
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '4da4aa81d0bb80535184b68e5949b29c0a7e430c' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'f37e9ada63b331c7c51acf1b3a491d998c13258a' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 30
     env:
@@ -35,7 +35,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD^) -ne '4da4aa81d0bb80535184b68e5949b29c0a7e430c') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD^) -ne 'f37e9ada63b331c7c51acf1b3a491d998c13258a') { throw 'Unexpected parent' }
           if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
           $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
           $evidence = Join-Path $stage evidence
@@ -72,10 +72,65 @@ jobs:
           $report.status='WRAPPER_READY_FOR_PACKAGE'
           Save-Report
           # Freeze receipt explicitly carried into package and evidence.
-          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') '4da4aa81d0bb80535184b68e5949b29c0a7e430c' $stage
+          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') 'f37e9ada63b331c7c51acf1b3a491d998c13258a' $stage
           if ($LASTEXITCODE -ne 0) { throw "Package qualification failed: $LASTEXITCODE" }
           exit 0
-      - name: Durable draft custody and actual download verification
+      - name: Actual notice and public experimental admission
+        id: admission
+        if: success()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $py = Join-Path $stage 'venv/Scripts/python.exe'
+          @'
+          import hashlib,json,pathlib,re,sys
+          p=pathlib.Path(sys.argv[1])
+          e=p/"evidence"
+          package=p/"package"
+          qual=json.loads((e/"package-qualification.json").read_text(encoding="utf-8-sig"))
+          assert qual["status"]=="INTERNAL_PACKAGE_PASS_DISTRIBUTION_HOLD" and qual["installed_diagnostic"]["checks"]==34
+          assert qual["workspace_preserved"] is True
+          assert qual["powershell_negative_exit"]==37
+          assert qual["modified_native_exit"]!=0 and qual["missing_runtime_exit"]!=0
+          inv=json.loads((e/"notice-inventory.json").read_text(encoding="utf-8-sig"))
+          checks={}
+          def check(name,value):
+              checks[name]=bool(value)
+          def read_notice(entry):
+              b=(package/"notices"/entry["file"]).read_bytes()
+              if len(b)!=entry["bytes"] or hashlib.sha256(b).hexdigest()!=entry["sha256"]: raise ValueError("notice integrity")
+              return b.decode("utf-8",errors="replace")
+          entries=inv["entries"]
+          texts=[(x,read_notice(x)) for x in entries]
+          check("notice_inventory_exact",len(entries)==qual["notice_entries"] and len({x["file"] for x in entries})==len(entries))
+          numpy=[t for x,t in texts if x["component"]=="runtime" and x["source"].endswith("numpy-2.5.5.dist-info/licenses/LICENSE.txt")]
+          check("numpy_wheel_license",len(numpy)==1 and "redistribution" in numpy[0].lower() and "openblas" in numpy[0].lower())
+          # The installed wheel's actual bundled notices are authoritative; do not
+          # treat an unresolved separately named LGPL component as cleared.
+          check("numpy_no_unresolved_lgpl_component",len(numpy)==1 and not re.search(r"(?im)^\s*Name:\s*libquadmath\b",numpy[0]))
+          check("gcc_exception_if_named",len(numpy)==1 and ("gcc runtime" not in numpy[0].lower() or "runtime library exception" in numpy[0].lower() or "gcc-exception" in numpy[0].lower()))
+          py=[t for x,t in texts if x["component"]=="runtime" and x["source"]=="LICENSE.txt"]
+          check("python_license",len(py)==1 and "python software foundation" in py[0].lower())
+          check("build_python_notices",any(x["component"]=="build_python" and "python software foundation" in t.lower() for x,t in texts))
+          check("pyinstaller_license",any(x["component"]=="build_site" and "pyinstaller" in x["source"].lower() and ("license" in x["source"].lower() or "copying" in x["source"].lower()) for x,t in texts))
+          check("native_notices",(package/"payload/app/native/NOTICES.txt").is_file())
+          manifest=json.loads((e/"package-manifest.json").read_text(encoding="utf-8-sig"))
+          files=manifest["files"]
+          dlls=sorted(x["path"] for x in files if x["path"].lower().endswith(".dll"))
+          known={"runtime/DLLs/libcrypto-3-x64.dll","runtime/DLLs/libffi-8.dll","runtime/DLLs/libssl-3-x64.dll","runtime/DLLs/sqlite3.dll","runtime/DLLs/tcl86t.dll","runtime/DLLs/tk86t.dll","runtime/DLLs/zlib1.dll","runtime/Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll","runtime/Lib/site-packages/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll","runtime/python3.dll","runtime/python312.dll","runtime/tcl/dde1.4/tcldde14.dll","runtime/tcl/reg1.3/tclreg13.dll","runtime/tcl/tix8.4.3/tix84.dll","runtime/vcruntime140.dll","runtime/vcruntime140_1.dll"}
+          check("known_runtime_dll_inventory",set(dlls)==known)
+          engine=[x for x in files if x["path"]=="app/native/engine.exe"]
+          check("unchanged_native",len(engine)==1 and engine[0]["sha256"]=="af0bb3dceecf854b8abff99b116b60426599608e66f52e4cddb3b8db0bc7cca4")
+          check("no_model_or_keys",not any((x["path"].lower().endswith((".gguf",".bcebrain",".pem",".key",".pfx",".sqlite")) and x["path"]!="runtime/Lib/site-packages/pip/_vendor/certifi/cacert.pem") or pathlib.PurePosixPath(x["path"]).name.lower() in (".env","id_rsa","id_ed25519") for x in files))
+          check("public_ca_bundle_only",b"PRIVATE KEY" not in (package/"payload/runtime/Lib/site-packages/pip/_vendor/certifi/cacert.pem").read_bytes())
+          result={"schema":"BCE-AR09B-EXPERIMENTAL-NOTICE-ADMISSION-1","status":"OWNER_EXPERIMENTAL_ELIGIBLE" if all(checks.values()) else "HOLD","checks":checks,"actual_dlls":dlls,"owner_msvc_redistribution_confirmed":True,"scope":"owner-authorized experimental distribution, internal artifact-specific notice checks, not independent legal review","sources":{"python_build":"https://github.com/astral-sh/python-build-standalone/tree/20261211","python_license":"https://docs.python.org/3.12/license.html","numpy":"https://github.com/numpy/numpy/tree/v2.5.5","openblas":"https://github.com/OpenMathLib/OpenBLAS","openblas_wheel_builds":"https://github.com/MacPython/openblas-libs","gcc_runtime":"https://gcc.gnu.org/git/","pyinstaller":"https://pyinstaller.org/en/stable/license.html","msvc":"https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files"},"independent_review":"NOT_RUN","physical":"NOT_RUN","real_model":"HOLD_REFERENCE"}
+          (e/"experimental-admission.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
+          print("Experimental admission:",result["status"],checks)
+          if result["status"]!="OWNER_EXPERIMENTAL_ELIGIBLE": raise SystemExit(1)
+          '@ | & $py - $stage
+          if ($LASTEXITCODE -ne 0) { throw 'Experimental admission failed; no public upload' }
+      - name: Durable prerelease custody and actual download verification
         id: custody
         if: success()
         shell: pwsh
@@ -87,14 +142,16 @@ jobs:
           $evidence = Join-Path $stage evidence
           $archive = Join-Path $stage BCE-Arena-Windows-x64-experimental.zip
           $report = Get-Content -Raw (Join-Path $evidence package-qualification.json) | ConvertFrom-Json
-          if ($report.status -ne 'INTERNAL_PACKAGE_PASS_DISTRIBUTION_HOLD' -or $report.installed_diagnostic.checks -ne 34) { throw 'Qualification not eligible for custody' }
+          $admission = Get-Content -Raw (Join-Path $evidence experimental-admission.json) | ConvertFrom-Json
+          if ($report.status -ne 'INTERNAL_PACKAGE_PASS_DISTRIBUTION_HOLD' -or $report.installed_diagnostic.checks -ne 34 -or $admission.status -ne 'OWNER_EXPERIMENTAL_ELIGIBLE') { throw 'Qualification not eligible for public experimental custody' }
           $hash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
           if ($hash -ne $report.archive.sha256) { throw 'Archive identity mismatch' }
           $tag = "bce-ar09b-experimental-$env:GITHUB_RUN_ID"
           $checksum = Join-Path $evidence SHA256SUMS.txt
           "$hash  BCE-Arena-Windows-x64-experimental.zip" | Set-Content -Encoding ascii $checksum
-          $assets = @($archive,$checksum,(Join-Path $evidence package-qualification.json),(Join-Path $evidence package-manifest.json),(Join-Path $evidence source-manifest.json),(Join-Path $evidence installed-diagnostic.zip),(Join-Path $evidence notice-inventory.json))
-          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --title "BCE Arena AR09b Windows x64 experimental" --notes "Owner-authorized draft custody of technically qualified offline candidate. NOT Stable; unsigned; real-model, independent and physical gates open. Public distribution requires artifact-specific license review. Extract archive and run Install.cmd."
+          $notes = "Owner-authorized experimental offline Windows x64 candidate. NOT Stable; unsigned; real-model, independent and physical gates open. Extract to a new folder and run Install.cmd. Verify SHA-256 with the separate checksum. Runtime and build license notices included; owner confirms applicable Microsoft redistribution rights. Independent legal review not performed. No model weights included."
+          $assets = @($archive,$checksum,(Join-Path $evidence package-qualification.json),(Join-Path $evidence package-manifest.json),(Join-Path $evidence source-manifest.json),(Join-Path $evidence installed-diagnostic.zip),(Join-Path $evidence notice-inventory.json),(Join-Path $evidence experimental-admission.json),(Join-Path $evidence qualification.json))
+          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --latest=false --title "BCE Arena AR09b Windows x64 experimental" --notes $notes
           if ($LASTEXITCODE -ne 0) { throw 'Draft release creation/upload failed' }
           $view = & gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName,isDraft,isPrerelease,url,assets
           if ($LASTEXITCODE -ne 0) { throw 'Draft release readback failed' }
@@ -109,7 +166,21 @@ jobs:
           if ($got -ne $hash -or (Get-Item $retrieved).Length -ne (Get-Item $archive).Length) { throw 'Retrieved archive mismatch' }
           $proof = [ordered]@{ status='DRAFT_CUSTODY_VERIFIED'; tag=$tag; url=$info.url; source_commit=$env:GITHUB_SHA; archive_sha256=$got; bytes=(Get-Item $retrieved).Length; actual_download=$true; draft=$true; prerelease=$true; public=$false; assets=$info.assets }
           $proof | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 (Join-Path $evidence release-custody.json)
-          Write-Host "Draft custody verified SHA256 $got"
+          & gh release edit $tag --repo $env:GITHUB_REPOSITORY --draft=false --prerelease --latest=false
+          if ($LASTEXITCODE -ne 0) { throw 'Public prerelease publication failed' }
+          $view = & gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName,isDraft,isPrerelease,url,assets
+          if ($LASTEXITCODE -ne 0) { throw 'Published release readback failed' }
+          $info = ($view -join "`n") | ConvertFrom-Json
+          if ($info.isDraft -or -not $info.isPrerelease -or $info.tagName -ne $tag) { throw 'Unexpected public release state' }
+          $publicURL = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/BCE-Arena-Windows-x64-experimental.zip"
+          $publicFile = Join-Path $readback public-archive.zip
+          & curl.exe -fLsS --max-time 180 --output $publicFile $publicURL
+          if ($LASTEXITCODE -ne 0) { throw 'Anonymous public download failed' }
+          $publicHash = (Get-FileHash -Algorithm SHA256 $publicFile).Hash.ToLowerInvariant()
+          if ($publicHash -ne $hash -or (Get-Item $publicFile).Length -ne (Get-Item $archive).Length) { throw 'Public downloaded archive mismatch' }
+          $proof = [ordered]@{ status='PUBLIC_EXPERIMENTAL_CUSTODY_VERIFIED'; tag=$tag; url=$info.url; direct_download_url=$publicURL; source_commit=$env:GITHUB_SHA; archive_sha256=$publicHash; bytes=(Get-Item $publicFile).Length; actual_download=$true; anonymous_download=$true; draft=$false; prerelease=$true; public=$true; assets=$info.assets }
+          $proof | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 (Join-Path $evidence release-custody.json)
+          Write-Host "Public experimental custody verified SHA256 $publicHash"
       - name: Preserve build/qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -118,8 +189,8 @@ jobs:
           path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/evidence/
           retention-days: 7
           if-no-files-found: warn
-      - name: Stage qualified archive only if durable draft custody failed
-        if: always() && steps.qualification.outcome == 'success' && steps.custody.outcome != 'success'
+      - name: Stage eligible archive only if durable prerelease custody failed
+        if: always() && steps.qualification.outcome == 'success' && steps.admission.outcome == 'success' && steps.custody.outcome != 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bce-ar09b-candidate-fallback
