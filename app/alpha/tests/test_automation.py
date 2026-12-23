@@ -17,6 +17,25 @@ import telemetry as t
 import install_numpy as n
 
 class Automation(unittest.TestCase):
+    def test_canonical_handoff_checks_preserve_negative_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            brain=Path(tmp)/"converted.bcebrain"
+            brain.write_bytes(b"fixture")
+            modes={v[0]:k for k,v in d.center.MODES.items() if v[0] in ("c17","hybrid")}
+            def values(mode):
+                return {"mode":modes[mode],"input":str(brain.resolve()),"digest":d.BRAIN_SHA,"create":False}
+            c,h=values("c17"),values("hybrid")
+            self.assertTrue(all(all(x.values()) for x in d.handoff_checks(brain,c,h).values()))
+            for field,value,check in (("input",str(brain.with_name("other.bcebrain")),"path"),
+                                      ("digest","0"*64,"digest"),("create",True,"create_refused"),
+                                      ("mode",modes["hybrid"],"explicit_mode")):
+                changed=dict(c,**{field:value})
+                self.assertFalse(d.handoff_checks(brain,changed,h)["c17"][check])
+            # An alias or link cannot substitute a different object.
+            other=brain.with_name("other.bcebrain");other.write_bytes(b"fixture")
+            with patch.object(Path,"resolve",return_value=other):
+                with self.assertRaises(ValueError):d.handoff_checks(brain,c,h)
+
     def test_exact_pins_and_private_commands(self):
         lock=json.loads((HERE/"bootstrap-lock.json").read_text())
         for key in ("uv_sha256","numpy_sha256"):

@@ -1,0 +1,1919 @@
+{
+  "schema": "BCE-AR09B-RUNNER-RECEIPT-1",
+  "status": "HOLD_INSTALLED_NATIVE_DIAGNOSTIC",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "development/bce-llm-converter",
+  "source_commit": "2302e549274ebee69abc19d721276fdb81cf2887",
+  "workflow": {
+    "run_id": 51329838443,
+    "job_id": 158573918065,
+    "attempt": 1,
+    "runner": "windows-2022",
+    "status": "failure",
+    "started_utc": "2026-12-23T12:15:44Z",
+    "completed_utc_approx": "2026-12-23T12:19:00Z",
+    "paid_fallback_used": false,
+    "billing_not_independently_read": true
+  },
+  "evidence_artifact": {
+    "id": 17661098903,
+    "sha256": "5f85f59aa18e980aab9fb140afe3f2f48ba6667d858457e736ad8d4467fbb489",
+    "bytes": 459411,
+    "readback_sha256_verified": true,
+    "expires_utc": "2026-12-30T12:18:58Z"
+  },
+  "artifact_member_sha256": {
+    "build-packages.json": "cf6ec5b791100b49e6117c0b2d13fa5879054ca258284c3c84cc422903cdbe83",
+    "installed-diagnostic.zip": "98af4a64b7504f93d6d997366b9070bedb0d6eb66c9e1b4ff281c781fba2010d",
+    "notice-inventory.json": "9c76788537641499def22662810e7c87bba32438ebe4c684022dec36ecab700c",
+    "package-manifest.json": "13871244e30aef86666c9644d6db1241b9428f33b97db07cf1bdc08f9eaa7ef5",
+    "package-qualification.json": "d3a346369fdc3fbd7a100a0a23bd5f79de70dc834b9adb6a2f8e628b9fcfad05",
+    "package-receipt.json": "414f0d53beea6c7faa1636cbf170f774e7c43aff809aae130a13e050f5cc7741",
+    "python-version.txt": "523968d9382d05205a1e703d2f8288ca2f7304670648818b9a2f959d0470ee15",
+    "qualification.json": "8200cff86209a21f4858fb898d7f2534f1854101839ba3741b2f93acec72c0dc",
+    "runtime-paths.json": "099017ae0e8df952bb58ea5d613a5abb190914a6cdd2bb90b83a6855437f44d2",
+    "source-manifest.json": "aca9d05f8fb47aa67fa1d1a5d0a44c5fb224ce4a61c096d145816d106f0fce3e"
+  },
+  "wrapper": {
+    "schema": "BCE-ARENA-EXE-INTERNAL-1",
+    "source_commit": "2302e549274ebee69abc19d721276fdb81cf2887",
+    "status": "WRAPPER_READY_FOR_PACKAGE",
+    "distribution": "NOT_REVIEWED",
+    "steps": {
+      "venv": {
+        "seconds": 7.1971565,
+        "status": "PASS"
+      },
+      "wheel_closure": {
+        "seconds": 1.8036345,
+        "status": "PASS"
+      },
+      "offline_install": {
+        "seconds": 3.1564239,
+        "status": "PASS"
+      },
+      "pip_check": {
+        "seconds": 0.3014513,
+        "status": "PASS"
+      },
+      "freeze": {
+        "seconds": 9.202159,
+        "status": "PASS"
+      },
+      "pe_x64": {
+        "seconds": 0.0236152,
+        "status": "PASS"
+      }
+    },
+    "lock_sha256": "4818b14e3a4fb10ef0cb328073ac133cbdd2bd186114a2ede8a1cf5c0f1307c2",
+    "wheels": [
+      {
+        "sha256": "642743b4750de17e655e6711601b077bc6598dbfa3ba5fa2b2a35ce12b508dff",
+        "bytes": 21212,
+        "name": "altgraph-0.17.4-py2.py3-none-any.whl"
+      },
+      {
+        "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+        "bytes": 66469,
+        "name": "packaging-25.0-py3-none-any.whl"
+      },
+      {
+        "sha256": "da185cd2af68c08a6cd4481f7325ed600a88f6a813bad9dea07ab3ef73d8d8d6",
+        "bytes": 71791,
+        "name": "pefile-2023.2.7-py3-none-any.whl"
+      },
+      {
+        "sha256": "ccbfaa49399ef6b18486a165810155e5a8d4c59b41f20dc5da81af7482aaf038",
+        "bytes": 444283,
+        "name": "pyinstaller_hooks_contrib-2025.9-py3-none-any.whl"
+      },
+      {
+        "sha256": "bc10eb1a787f99fea613509f55b902fbd2d8b73ff5f51ff245ea29a481d97d41",
+        "bytes": 1374706,
+        "name": "pyinstaller-6.16.0-py3-none-win_amd64.whl"
+      },
+      {
+        "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+        "bytes": 30756,
+        "name": "pywin32_ctypes-0.2.3-py3-none-any.whl"
+      },
+      {
+        "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+        "bytes": 1201486,
+        "name": "setuptools-80.9.0-py3-none-any.whl"
+      }
+    ],
+    "exe": {
+      "sha256": "62e079a4f85e1d475fa10dace9d7cbb58fdab8340557c6a97b78fc14827ced09",
+      "bytes": 12109408,
+      "name": "BCE-Arena-Installer.exe"
+    }
+  },
+  "package": {
+    "schema": "BCE-ARENA-PACKAGE-1",
+    "source_commit": "2302e549274ebee69abc19d721276fdb81cf2887",
+    "parent": "4da4aa81d0bb80535184b68e5949b29c0a7e430c",
+    "status": "HOLD",
+    "steps": {
+      "arena_layout": {
+        "status": "PASS",
+        "seconds": 0.078
+      },
+      "source_manifest": {
+        "status": "PASS",
+        "seconds": 0.094
+      },
+      "runtime_acquisition": {
+        "status": "PASS",
+        "seconds": 36.328
+      },
+      "runtime_receipt": {
+        "status": "PASS",
+        "seconds": 4.484
+      },
+      "payload_manifest": {
+        "status": "PASS",
+        "seconds": 4.984
+      },
+      "legacy_negative": {
+        "status": "PASS",
+        "seconds": 1.89
+      },
+      "frozen_ui": {
+        "status": "PASS",
+        "seconds": 2.141
+      },
+      "notice_collection": {
+        "status": "PASS",
+        "seconds": 3.031
+      },
+      "archive_roundtrip": {
+        "status": "PASS",
+        "seconds": 6.906
+      },
+      "one_click_install": {
+        "status": "PASS",
+        "seconds": 73.719
+      },
+      "installed_verify": {
+        "status": "PASS",
+        "seconds": 4.516
+      },
+      "installed_center_readiness": {
+        "status": "PASS",
+        "seconds": 7.265
+      },
+      "installed_native_diagnostic": {
+        "status": "FAIL",
+        "detail": "native exit 1"
+      }
+    },
+    "distribution": "INDEPENDENT_REVIEW_HOLD",
+    "physical": "NOT_RUN",
+    "reused": {
+      "installed_synthetic": "29/29 at 109ffc987b6aa5b4461729b2061cf9e410251c54",
+      "wrapper_prior": "9/9 internal, workflow failed"
+    },
+    "source_manifest_sha256": "aca9d05f8fb47aa67fa1d1a5d0a44c5fb224ce4a61c096d145816d106f0fce3e",
+    "manifest_sha256": "13871244e30aef86666c9644d6db1241b9428f33b97db07cf1bdc08f9eaa7ef5",
+    "manifest_files": 4451,
+    "runtime_provenance": {
+      "schema": "BCE-ARENA-WQ-INTERNAL-1",
+      "status": "EXPERIMENTAL_HOLD_REFERENCE",
+      "runtime_lock": {
+        "schema": "BCE-ALPHA-DEPS-1",
+        "platform": "windows-x64",
+        "uv_version": "0.13.15",
+        "uv_wheel": "uv-0.13.15-py3-none-win_amd64.whl",
+        "uv_url": "https://files.pythonhosted.org/packages/c6/3b/0c1e2fe29bb0d87f6ba80b278c70f1d6b773646b548c56e8c99c5e48ac4c/uv-0.13.15-py3-none-win_amd64.whl",
+        "uv_sha256": "6183584b554ee33119f58fde4fb7b30bbabc31515a8b4f6bcc7933dc9810c97b",
+        "python_version": "3.12.16",
+        "python_key": "cpython-3.12.16-windows-x86_64-none",
+        "python_url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "numpy_version": "2.5.5",
+        "numpy_wheel": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+        "numpy_url": "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+        "numpy_sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30"
+      },
+      "lock_sha256": "7f1ca47fb6f9ac574c9c0996284f4f1dcdbb85b6ab57bddda7dc106bb566ff18",
+      "runtime_receipt_sha256": "4bd5f3977fdd8d93d6729d2acbac36d90047ee2a8b834c9fbca1e2b634ee2419",
+      "source_commit": "2302e549274ebee69abc19d721276fdb81cf2887",
+      "release_review": "NOT_RUN",
+      "notice": "Private python-build-standalone runtime, not the historical CPython embeddable package. Upstream license files retained; independent distribution review not performed."
+    },
+    "wrapper": {
+      "bytes": 12109408,
+      "sha256": "62e079a4f85e1d475fa10dace9d7cbb58fdab8340557c6a97b78fc14827ced09"
+    },
+    "notice_entries": 128,
+    "package_receipt_sha256": "414f0d53beea6c7faa1636cbf170f774e7c43aff809aae130a13e050f5cc7741",
+    "archive": {
+      "bytes": 50975629,
+      "sha256": "8f4549fe874283e2fe7832497332cb40fe93840f2494c051b87a1988771ca6b3",
+      "public_upload": false
+    }
+  },
+  "installed_diagnostic": {
+    "schema": "BCE-ALPHA-DIAGNOSTIC-1",
+    "scope": "synthetic local Alpha; no admission, real LLM, GPU inference or build",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "runtime_lock_sha256": null,
+    "fixture_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "checks": [
+      {
+        "name": "pinned synthetic GGUF identity",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit primary backend and no fallback",
+        "status": "PASS"
+      },
+      {
+        "name": "symbolic import -> persisted revision -> proof",
+        "status": "PASS"
+      },
+      {
+        "name": "anonymous state refused",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP GGUF \u2014 prepare Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "GGUF route scope",
+        "status": "PASS"
+      },
+      {
+        "name": "actual inspection and rights requirement",
+        "status": "PASS"
+      },
+      {
+        "name": "conversion without grant refused",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit fixture rights grant",
+        "status": "PASS"
+      },
+      {
+        "name": "actual GGUF conversion and published digest",
+        "status": "PASS"
+      },
+      {
+        "name": "published decoder schema",
+        "status": "PASS"
+      },
+      {
+        "name": "verified Start Center handoff",
+        "status": "FAIL"
+      },
+      {
+        "name": "cooperative stop GGUF \u2014 prepare Brain",
+        "status": "PASS"
+      }
+    ],
+    "sessions": [
+      {
+        "mode": "Symbolic \u2014 native",
+        "start_gpu": {
+          "status": "UNAVAILABLE",
+          "scope": "device-wide"
+        },
+        "readiness_seconds": 0.6864661000000751,
+        "telemetry": {
+          "scope": "exact supervised service process, sampled; IO counters not physical SSD",
+          "samples": 5,
+          "sample_interval_seconds": 0.2,
+          "sample_cap": 1500,
+          "counter_scope": "OS process counters; peak working set is lifetime; page faults cumulative; Linux storage bytes are not device attribution",
+          "columns": {
+            "rss_bytes": {
+              "initial": 1810432,
+              "last": 33038336,
+              "max": 33038336,
+              "mean": 23366860.8,
+              "delta": 31227904,
+              "count": 5
+            },
+            "peak_working_set_bytes": {
+              "initial": 1810432,
+              "last": 35086336,
+              "max": 35086336,
+              "mean": 25101107.2,
+              "delta": 33275904,
+              "count": 5
+            },
+            "private_bytes": {
+              "initial": 430080,
+              "last": 21086208,
+              "max": 22147072,
+              "mean": 15867904.0,
+              "delta": 20656128,
+              "count": 5
+            },
+            "process_cpu_seconds": {
+              "initial": 0.0,
+              "last": 0.53125,
+              "max": 0.53125,
+              "mean": 0.321875,
+              "delta": 0.53125,
+              "count": 5
+            },
+            "process_read_bytes": {
+              "initial": 0,
+              "last": 48518462,
+              "max": 48518462,
+              "mean": 19327051.0,
+              "delta": 48518462,
+              "count": 5
+            },
+            "process_write_bytes": {
+              "initial": 0,
+              "last": 259784,
+              "max": 259784,
+              "mean": 66803.8,
+              "delta": 259784,
+              "count": 5
+            },
+            "available_ram_bytes": {
+              "initial": 13850492928,
+              "last": 13809639424,
+              "max": 13850492928,
+              "mean": 13823157862.4,
+              "delta": -40853504,
+              "count": 5
+            },
+            "rss_anon_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "rss_file_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "page_faults_total": {
+              "initial": 481,
+              "last": 57728,
+              "max": 57728,
+              "mean": 31430.2,
+              "delta": 57247,
+              "count": 5
+            },
+            "page_faults_minor": {
+              "status": "UNAVAILABLE"
+            },
+            "page_faults_major": {
+              "status": "UNAVAILABLE"
+            },
+            "process_storage_read_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "process_storage_write_bytes": {
+              "status": "UNAVAILABLE"
+            }
+          },
+          "series": [
+            {
+              "seconds": 0.000851,
+              "rss_bytes": 1810432,
+              "peak_working_set_bytes": 1810432,
+              "private_bytes": 430080,
+              "page_faults_total": 481,
+              "process_read_bytes": 0,
+              "process_write_bytes": 0,
+              "process_cpu_seconds": 0.0,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13850492928,
+              "system_cpu_total_seconds": 2580.125,
+              "system_cpu_idle_seconds": 2383.328125
+            },
+            {
+              "seconds": 0.201839,
+              "rss_bytes": 20942848,
+              "peak_working_set_bytes": 22761472,
+              "private_bytes": 15028224,
+              "page_faults_total": 16641,
+              "process_read_bytes": 2385877,
+              "process_write_bytes": 0,
+              "process_cpu_seconds": 0.203125,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13829644288,
+              "system_cpu_total_seconds": 2580.9375,
+              "system_cpu_idle_seconds": 2383.734375
+            },
+            {
+              "seconds": 0.405298,
+              "rss_bytes": 28872704,
+              "peak_working_set_bytes": 32923648,
+              "private_bytes": 22147072,
+              "page_faults_total": 40186,
+              "process_read_bytes": 22706649,
+              "process_write_bytes": 0,
+              "process_cpu_seconds": 0.421875,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13816119296,
+              "system_cpu_total_seconds": 2581.75,
+              "system_cpu_idle_seconds": 2384.125
+            },
+            {
+              "seconds": 0.608184,
+              "rss_bytes": 32169984,
+              "peak_working_set_bytes": 32923648,
+              "private_bytes": 20647936,
+              "page_faults_total": 42115,
+              "process_read_bytes": 23024267,
+              "process_write_bytes": 74235,
+              "process_cpu_seconds": 0.453125,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13809893376,
+              "system_cpu_total_seconds": 2582.5625,
+              "system_cpu_idle_seconds": 2384.65625
+            },
+            {
+              "seconds": 0.811941,
+              "rss_bytes": 33038336,
+              "peak_working_set_bytes": 35086336,
+              "private_bytes": 21086208,
+              "page_faults_total": 57728,
+              "process_read_bytes": 48518462,
+              "process_write_bytes": 259784,
+              "process_cpu_seconds": 0.53125,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13809639424,
+              "system_cpu_total_seconds": 2583.375,
+              "system_cpu_idle_seconds": 2385.171875
+            }
+          ],
+          "process_cpu_percent_one_core_equivalent": 65.49828009222158,
+          "system_cpu_percent": 43.26923076923077,
+          "gpu_device_sampled_summary": "UNAVAILABLE",
+          "gpu_series": [
+            {
+              "seconds": 0.000346,
+              "status": "UNAVAILABLE",
+              "scope": "device-wide"
+            }
+          ],
+          "ttft": "UNAVAILABLE (nonstreaming HTTP)",
+          "physical_ssd_io": "UNAVAILABLE",
+          "cpu_temperature": "UNAVAILABLE",
+          "gpu_process_vram": "UNAVAILABLE"
+        },
+        "end_gpu": {
+          "status": "UNAVAILABLE",
+          "scope": "device-wide"
+        },
+        "exit_code": 0,
+        "startup_phases": [],
+        "startup_frames": []
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "start_gpu": {
+          "status": "UNAVAILABLE",
+          "scope": "device-wide"
+        },
+        "readiness_seconds": 1.116019499999993,
+        "telemetry": {
+          "scope": "exact supervised service process, sampled; IO counters not physical SSD",
+          "samples": 10,
+          "sample_interval_seconds": 0.2,
+          "sample_cap": 1500,
+          "counter_scope": "OS process counters; peak working set is lifetime; page faults cumulative; Linux storage bytes are not device attribution",
+          "columns": {
+            "rss_bytes": {
+              "initial": 1617920,
+              "last": 41381888,
+              "max": 41381888,
+              "mean": 33606041.6,
+              "delta": 39763968,
+              "count": 10
+            },
+            "peak_working_set_bytes": {
+              "initial": 1617920,
+              "last": 43823104,
+              "max": 43823104,
+              "mean": 36013670.4,
+              "delta": 42205184,
+              "count": 10
+            },
+            "private_bytes": {
+              "initial": 417792,
+              "last": 131330048,
+              "max": 131330048,
+              "mean": 95554764.8,
+              "delta": 130912256,
+              "count": 10
+            },
+            "process_cpu_seconds": {
+              "initial": 0.0,
+              "last": 1.0,
+              "max": 1.0,
+              "mean": 0.63125,
+              "delta": 1.0,
+              "count": 10
+            },
+            "process_read_bytes": {
+              "initial": 0,
+              "last": 9063929,
+              "max": 9063929,
+              "mean": 6685648.1,
+              "delta": 9063929,
+              "count": 10
+            },
+            "process_write_bytes": {
+              "initial": 0,
+              "last": 69858,
+              "max": 69858,
+              "mean": 7258.9,
+              "delta": 69858,
+              "count": 10
+            },
+            "available_ram_bytes": {
+              "initial": 13843771392,
+              "last": 14129209344,
+              "max": 14146654208,
+              "mean": 13938099814.4,
+              "delta": 285437952,
+              "count": 10
+            },
+            "rss_anon_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "rss_file_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "page_faults_total": {
+              "initial": 433,
+              "last": 63058,
+              "max": 63058,
+              "mean": 49404.7,
+              "delta": 62625,
+              "count": 10
+            },
+            "page_faults_minor": {
+              "status": "UNAVAILABLE"
+            },
+            "page_faults_major": {
+              "status": "UNAVAILABLE"
+            },
+            "process_storage_read_bytes": {
+              "status": "UNAVAILABLE"
+            },
+            "process_storage_write_bytes": {
+              "status": "UNAVAILABLE"
+            }
+          },
+          "series": [
+            {
+              "seconds": 0.000398,
+              "rss_bytes": 1617920,
+              "peak_working_set_bytes": 1617920,
+              "private_bytes": 417792,
+              "page_faults_total": 433,
+              "process_read_bytes": 0,
+              "process_write_bytes": 0,
+              "process_cpu_seconds": 0.0,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13843771392,
+              "system_cpu_total_seconds": 2585.4375,
+              "system_cpu_idle_seconds": 2386.8125
+            },
+            {
+              "seconds": 0.211599,
+              "rss_bytes": 25001984,
+              "peak_working_set_bytes": 25001984,
+              "private_bytes": 18944000,
+              "page_faults_total": 19246,
+              "process_read_bytes": 2803306,
+              "process_write_bytes": 0,
+              "process_cpu_seconds": 0.234375,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13828820992,
+              "system_cpu_total_seconds": 2586.3125,
+              "system_cpu_idle_seconds": 2387.234375
+            },
+            {
+              "seconds": 0.416029,
+              "rss_bytes": 28508160,
+              "peak_working_set_bytes": 32378880,
+              "private_bytes": 20488192,
+              "page_faults_total": 43554,
+              "process_read_bytes": 4940324,
+              "process_write_bytes": 54,
+              "process_cpu_seconds": 0.4375,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13806997504,
+              "system_cpu_total_seconds": 2587.125,
+              "system_cpu_idle_seconds": 2387.640625
+            },
+            {
+              "seconds": 0.618584,
+              "rss_bytes": 37048320,
+              "peak_working_set_bytes": 38199296,
+              "private_bytes": 129228800,
+              "page_faults_total": 55166,
+              "process_read_bytes": 7218906,
+              "process_write_bytes": 54,
+              "process_cpu_seconds": 0.640625,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13795831808,
+              "system_cpu_total_seconds": 2587.9375,
+              "system_cpu_idle_seconds": 2388.046875
+            },
+            {
+              "seconds": 0.821735,
+              "rss_bytes": 39452672,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 131096576,
+              "page_faults_total": 61775,
+              "process_read_bytes": 8237841,
+              "process_write_bytes": 105,
+              "process_cpu_seconds": 0.75,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13786624000,
+              "system_cpu_total_seconds": 2588.75,
+              "system_cpu_idle_seconds": 2388.640625
+            },
+            {
+              "seconds": 1.026022,
+              "rss_bytes": 39452672,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 131096576,
+              "page_faults_total": 61775,
+              "process_read_bytes": 8237841,
+              "process_write_bytes": 105,
+              "process_cpu_seconds": 0.75,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 13813100544,
+              "system_cpu_total_seconds": 2589.5625,
+              "system_cpu_idle_seconds": 2389.4375
+            },
+            {
+              "seconds": 1.229758,
+              "rss_bytes": 41189376,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 130981888,
+              "page_faults_total": 63011,
+              "process_read_bytes": 8711848,
+              "process_write_bytes": 403,
+              "process_cpu_seconds": 0.8125,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 14100299776,
+              "system_cpu_total_seconds": 2590.4375,
+              "system_cpu_idle_seconds": 2390.078125
+            },
+            {
+              "seconds": 1.433349,
+              "rss_bytes": 41189376,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 130981888,
+              "page_faults_total": 63011,
+              "process_read_bytes": 8711848,
+              "process_write_bytes": 403,
+              "process_cpu_seconds": 0.8125,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 14129688576,
+              "system_cpu_total_seconds": 2591.25,
+              "system_cpu_idle_seconds": 2390.875
+            },
+            {
+              "seconds": 1.636451,
+              "rss_bytes": 41218048,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 130981888,
+              "page_faults_total": 63018,
+              "process_read_bytes": 8930638,
+              "process_write_bytes": 1607,
+              "process_cpu_seconds": 0.875,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 14146654208,
+              "system_cpu_total_seconds": 2592.0625,
+              "system_cpu_idle_seconds": 2391.515625
+            },
+            {
+              "seconds": 1.839568,
+              "rss_bytes": 41381888,
+              "peak_working_set_bytes": 43823104,
+              "private_bytes": 131330048,
+              "page_faults_total": 63058,
+              "process_read_bytes": 9063929,
+              "process_write_bytes": 69858,
+              "process_cpu_seconds": 1.0,
+              "total_ram_bytes": 17174360064,
+              "available_ram_bytes": 14129209344,
+              "system_cpu_total_seconds": 2592.875,
+              "system_cpu_idle_seconds": 2392.0
+            }
+          ],
+          "process_cpu_percent_one_core_equivalent": 54.37235274607567,
+          "system_cpu_percent": 30.252100840336134,
+          "gpu_device_sampled_summary": "UNAVAILABLE",
+          "gpu_series": [
+            {
+              "seconds": 0.000581,
+              "status": "UNAVAILABLE",
+              "scope": "device-wide"
+            },
+            {
+              "seconds": 1.009782,
+              "status": "UNAVAILABLE",
+              "scope": "device-wide"
+            }
+          ],
+          "ttft": "UNAVAILABLE (nonstreaming HTTP)",
+          "physical_ssd_io": "UNAVAILABLE",
+          "cpu_temperature": "UNAVAILABLE",
+          "gpu_process_vram": "UNAVAILABLE"
+        },
+        "end_gpu": {
+          "status": "UNAVAILABLE",
+          "scope": "device-wide"
+        },
+        "exit_code": 0,
+        "startup_phases": [
+          "verify_sources",
+          "import_converter",
+          "open_profile",
+          "create_adapter",
+          "bind_http",
+          "authenticate_http",
+          "ready"
+        ],
+        "startup_frames": []
+      }
+    ],
+    "operations": [
+      {
+        "mode": "Symbolic \u2014 native",
+        "route": "/arena-info",
+        "http_status": 200,
+        "request_seconds": 0.017010400000003756
+      },
+      {
+        "mode": "Symbolic \u2014 native",
+        "route": "/preview",
+        "http_status": 200,
+        "request_seconds": 0.0034162000000605985
+      },
+      {
+        "mode": "Symbolic \u2014 native",
+        "route": "/commit",
+        "http_status": 200,
+        "request_seconds": 0.07911960000001272
+      },
+      {
+        "mode": "Symbolic \u2014 native",
+        "route": "/query",
+        "http_status": 200,
+        "request_seconds": 0.019520199999988108
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "route": "/converter-state",
+        "http_status": 200,
+        "request_seconds": 0.018618500000002314
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "route": "/converter/inspect",
+        "http_status": 200,
+        "request_seconds": 0.01918990000001486,
+        "engine_receipt": {
+          "brain_sha256": null,
+          "emitted_count": null,
+          "evidence": "LOCAL_OPERATION_NOT_INDEPENDENT",
+          "inventory_id": "0931edd6e28ebef4d6de0310e33182be2cf79a5e28788e839486fe455d78a0ec",
+          "operation": "inspect",
+          "operation_id": "ef68eae9480b497096d6009e567bfafca995cd0ad6ac4ad2b5d14dd3b58af63f",
+          "parent_operation_id": null,
+          "phase": "terminal",
+          "plan_id": "855fd8c8b36ff7aa0304a69830662ade2dad8b12017ebcde1ef42fd371aa5fe9",
+          "profile_digest": "488e6440b0cd9ea07b3c2cffd79b516fdb0317b1830ab0577d4ec701d31724b1",
+          "reason_code": "OK",
+          "rights_evidence_digest": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+          "rights_scope": "LOCAL_CONVERT_ONLY",
+          "rights_status": "RIGHTS_CONFIRMATION_REQUIRED",
+          "runtime": "C21-B-1",
+          "runtime_digest": "9751d148c75a935e00d42a37f8aa01d3e579e1785fae8f7a1b01096b9d8359a8",
+          "selected_count": null,
+          "source_id": "6599513bb58defcaf0581da7d237cf732130e7917972c4a185302baac1d80b56",
+          "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+          "special_stop_count": null,
+          "status": "INSPECTED",
+          "technical_id": "b7d744f6e9e618e2963eeee748cdc992da53712d25f3999291b8a3b5d5588536",
+          "wall_seconds": 0.014132000000017797
+        }
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "route": "/converter/convert",
+        "http_status": 400,
+        "request_seconds": 0.011169699999982186
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "route": "/converter/confirm-rights",
+        "http_status": 200,
+        "request_seconds": 0.4169164999999566,
+        "engine_receipt": {
+          "brain_sha256": null,
+          "emitted_count": null,
+          "evidence": "LOCAL_OPERATION_NOT_INDEPENDENT",
+          "inventory_id": "0931edd6e28ebef4d6de0310e33182be2cf79a5e28788e839486fe455d78a0ec",
+          "operation": "confirm_rights",
+          "operation_id": "abd0e1d0285e4dbb9b6e9e382a1da0fd1ef486f363df40a98254efcd9bcffa6b",
+          "parent_operation_id": null,
+          "phase": "terminal",
+          "plan_id": "855fd8c8b36ff7aa0304a69830662ade2dad8b12017ebcde1ef42fd371aa5fe9",
+          "profile_digest": "488e6440b0cd9ea07b3c2cffd79b516fdb0317b1830ab0577d4ec701d31724b1",
+          "reason_code": "OK",
+          "rights_evidence_digest": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+          "rights_scope": "LOCAL_CONVERT_ONLY",
+          "rights_status": "LOCAL_RIGHTS_CONFIRMED",
+          "runtime": "C21-B-1",
+          "runtime_digest": "9751d148c75a935e00d42a37f8aa01d3e579e1785fae8f7a1b01096b9d8359a8",
+          "selected_count": null,
+          "source_id": "6599513bb58defcaf0581da7d237cf732130e7917972c4a185302baac1d80b56",
+          "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+          "special_stop_count": null,
+          "status": "INSPECTED",
+          "technical_id": "22b3c6cb5c0a1250544b5887f5c9513ff27f519b60ccd3146bfc564cde57d369",
+          "wall_seconds": 0.4124176999999918
+        }
+      },
+      {
+        "mode": "GGUF \u2014 prepare Brain",
+        "route": "/converter/convert",
+        "http_status": 200,
+        "request_seconds": 0.24918479999996634,
+        "engine_receipt": {
+          "brain_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+          "custody": {
+            "auth_index_bytes": 64,
+            "authenticated_pages": 0,
+            "copy_read_bytes": 62880,
+            "copy_write_bytes": 62880,
+            "full_scans": 1,
+            "integrity_read_bytes": 66547,
+            "manifest_read_bytes": 48,
+            "metadata_read_bytes": 2260,
+            "metadata_requested_bytes": 7871,
+            "payload_hash_bytes": 62880,
+            "resume_read_bytes": 0,
+            "source_hash_bytes": 62880,
+            "tensor_read_bytes": 0,
+            "tensor_requested_bytes": 0,
+            "volume_probe_bytes": 7,
+            "whole_hash_bytes": 66547
+          },
+          "emitted_count": null,
+          "evidence": "LOCAL_OPERATION_NOT_INDEPENDENT",
+          "inventory_id": "0931edd6e28ebef4d6de0310e33182be2cf79a5e28788e839486fe455d78a0ec",
+          "operation": "convert",
+          "operation_id": "6ce97edecc32465f87ad1f6f3c442c17bdf0db2417ca48a09682df83132842d3",
+          "parent_operation_id": null,
+          "phase": "terminal",
+          "plan_id": "855fd8c8b36ff7aa0304a69830662ade2dad8b12017ebcde1ef42fd371aa5fe9",
+          "profile_digest": "488e6440b0cd9ea07b3c2cffd79b516fdb0317b1830ab0577d4ec701d31724b1",
+          "reason_code": "OK",
+          "request_id": "e10064b6d0c07f8dc3f81914f3e1db254ba0cb3d4f39f521ca6ca1104b9f4eda",
+          "resource_plan": {
+            "activation_bytes": 76160,
+            "additional_disk_bytes": 33629657,
+            "additional_ram_bytes": 319045664,
+            "admission_phase": "preflight",
+            "already_allocated_disk_bytes": 0,
+            "available_disk_bytes": 82260398080,
+            "available_ram_bytes": 14146392064,
+            "cache_budget_bytes": 0,
+            "context": 16,
+            "device": "cpu",
+            "estimated_array_bytes": 117632,
+            "horizon": 1,
+            "kv_bytes": 512,
+            "measurement_source": "HOST_AVAILABLE_AT_ADMISSION",
+            "model_full_kv_bytes": 8192,
+            "output_limit": 1,
+            "prefetch_bytes": 16384,
+            "prompt_tokens": 1,
+            "reserve_disk_bytes": 67108864,
+            "reserve_ram_bytes": 536870912,
+            "scope": "REFERENCE_REQUEST_ESTIMATE_NOT_RSS_CAP",
+            "tile_bytes": 24576
+          },
+          "rights_evidence_digest": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+          "rights_scope": "LOCAL_CONVERT_ONLY",
+          "rights_status": "LOCAL_RIGHTS_CONFIRMED",
+          "runtime": "C21-B-1",
+          "runtime_digest": "9751d148c75a935e00d42a37f8aa01d3e579e1785fae8f7a1b01096b9d8359a8",
+          "selected_count": null,
+          "source_id": "6599513bb58defcaf0581da7d237cf732130e7917972c4a185302baac1d80b56",
+          "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+          "special_stop_count": null,
+          "status": "CONTAINER_PASS",
+          "technical_id": "18191b65163c48184d912072de28feb16d64ddc2624add33377a51b7c5ed9323",
+          "wall_seconds": 0.24486419999993814
+        },
+        "product_resources": {
+          "process_before": {
+            "workingSet": 41218048,
+            "peakWorkingSet": 43823104,
+            "privateBytes": 130981888,
+            "readTransfer": 8859566,
+            "writeTransfer": 1607,
+            "availPhys": 14146654208,
+            "totalPhys": 17174360064,
+            "loadPercent": 17
+          },
+          "process_after": {
+            "workingSet": 41381888,
+            "peakWorkingSet": 43823104,
+            "privateBytes": 131330048,
+            "readTransfer": 9061043,
+            "writeTransfer": 69858,
+            "availPhys": 14130454528,
+            "totalPhys": 17174360064,
+            "loadPercent": 17
+          },
+          "wall_seconds": 0.23607140000001436,
+          "cpu_seconds": 0.171875,
+          "scope": "WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK",
+          "io_scope": "OS_PROCESS_COUNTERS_NOT_PHYSICAL_SSD",
+          "counter_units": "BYTES_EXCEPT_loadPercent_PERCENT",
+          "timing_scope": "MEASURED_C20_INNER_OPERATION"
+        }
+      }
+    ],
+    "source_pins": {
+      "pins.json": "cfe7000428c337e6101913070ad9372786d7efacac8570ac54f56021e51cf3af",
+      "converter-pins.json": "58f857963b9145030e29179fdc4d64e67deb2fe48da914840318cdce6e23b5dd",
+      "launch.py": "d07d5490193a3ab9f1fc9955786458c537bc656444f36caf75e301c79cdbc039",
+      "start_center.py": "a56855f943f1fc3d4155438f124c1f45fedb130b89ae8e95e78db299851f1753",
+      "win_supervision.py": "a8de36f4267e8a4141ae749dd5424e897cdac3cfbc253ae3b415584be3deafcf",
+      "alpha/diagnostic.py": "7bd17d27e06dbad19f1f8133a5520886c217bcf7ac0f2dd2ad6d07fba34fe445",
+      "alpha/telemetry.py": "643edeab13a94d2453d26a6f894b989f14a23fe73d41d222889fa17d5e678528",
+      "alpha/bootstrap-lock.json": "7f1ca47fb6f9ac574c9c0996284f4f1dcdbb85b6ab57bddda7dc106bb566ff18"
+    },
+    "hardware": {
+      "os": "Windows",
+      "release": "2022Server",
+      "machine": "AMD64",
+      "cpu_logical": 4,
+      "cpu_model": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+      "disk_total_bytes": 236205371392,
+      "disk_free_bytes": 235098210304,
+      "total_ram_bytes": 17174360064,
+      "available_ram_bytes": 13863116800,
+      "gpu": {
+        "status": "UNAVAILABLE",
+        "scope": "device-wide"
+      }
+    },
+    "tk": {
+      "status": "PASS",
+      "scope": "Tk mapping only; no visual acceptance"
+    },
+    "regression": {
+      "status": "NOT_RUN"
+    },
+    "status": "FAIL",
+    "error_type": "AssertionError",
+    "failed_check": "verified Start Center handoff",
+    "failure": {
+      "mode": "GGUF \u2014 prepare Brain",
+      "check": "verified Start Center handoff",
+      "type": "AssertionError"
+    },
+    "wall_seconds": 3.919168099999979
+  },
+  "notice_inventory": {
+    "entries": [
+      {
+        "bytes": 25066,
+        "component": "runtime",
+        "file": "0000-LICENSE.txt",
+        "sha256": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+        "source": "LICENSE.txt"
+      },
+      {
+        "bytes": 6635,
+        "component": "runtime",
+        "file": "0001-METADATA",
+        "sha256": "b184c8d5951f32a8b8b080ff80744e0b80523783061402446a5dcaf52dc40bff",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/METADATA"
+      },
+      {
+        "bytes": 4634,
+        "component": "runtime",
+        "file": "0002-METADATA",
+        "sha256": "7cfe8627ed0649dc275e12fcfecd0fa3e8c2f30c80008b5b6f92827bf41115d6",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1616,
+        "component": "runtime",
+        "file": "0003-LICENSE",
+        "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+        "source": "Lib/site-packages/numpy/ma/LICENSE"
+      },
+      {
+        "bytes": 3582,
+        "component": "runtime",
+        "file": "0004-LICENSE.md",
+        "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+        "source": "Lib/site-packages/numpy/random/LICENSE.md"
+      },
+      {
+        "bytes": 1039,
+        "component": "runtime",
+        "file": "0005-LICENSE.txt",
+        "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+        "source": "Lib/site-packages/numpy/_core/include/numpy/random/LICENSE.txt"
+      },
+      {
+        "bytes": 45831,
+        "component": "runtime",
+        "file": "0006-LICENSE.txt",
+        "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/LICENSE.txt"
+      },
+      {
+        "bytes": 1616,
+        "component": "runtime",
+        "file": "0007-LICENSE",
+        "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE"
+      },
+      {
+        "bytes": 3582,
+        "component": "runtime",
+        "file": "0008-LICENSE.md",
+        "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md"
+      },
+      {
+        "bytes": 1523,
+        "component": "runtime",
+        "file": "0009-LICENSE.md",
+        "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md"
+      },
+      {
+        "bytes": 2314,
+        "component": "runtime",
+        "file": "0010-LICENSE.txt",
+        "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt"
+      },
+      {
+        "bytes": 2805,
+        "component": "runtime",
+        "file": "0011-LICENSE.md",
+        "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md"
+      },
+      {
+        "bytes": 2986,
+        "component": "runtime",
+        "file": "0012-LICENSE.md",
+        "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md"
+      },
+      {
+        "bytes": 1176,
+        "component": "runtime",
+        "file": "0013-LICENSE.md",
+        "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md"
+      },
+      {
+        "bytes": 1540,
+        "component": "runtime",
+        "file": "0014-LICENSE.md",
+        "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md"
+      },
+      {
+        "bytes": 1253,
+        "component": "runtime",
+        "file": "0015-LICENSE.md",
+        "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md"
+      },
+      {
+        "bytes": 340,
+        "component": "runtime",
+        "file": "0016-LICENSE.md",
+        "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+      },
+      {
+        "bytes": 1039,
+        "component": "runtime",
+        "file": "0017-LICENSE.txt",
+        "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt"
+      },
+      {
+        "bytes": 21155,
+        "component": "runtime",
+        "file": "0018-LICENSE",
+        "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE"
+      },
+      {
+        "bytes": 1441,
+        "component": "runtime",
+        "file": "0019-dragon4_LICENSE.txt",
+        "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt"
+      },
+      {
+        "bytes": 704,
+        "component": "runtime",
+        "file": "0020-COPYING",
+        "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING"
+      },
+      {
+        "bytes": 1542,
+        "component": "runtime",
+        "file": "0021-LICENSE.md",
+        "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md"
+      },
+      {
+        "bytes": 1573,
+        "component": "runtime",
+        "file": "0022-LICENSE",
+        "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+        "source": "Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE"
+      },
+      {
+        "bytes": 558,
+        "component": "runtime",
+        "file": "0023-LICENSE.txt",
+        "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+        "source": "Lib/site-packages/pip/_vendor/cachecontrol/LICENSE.txt"
+      },
+      {
+        "bytes": 989,
+        "component": "runtime",
+        "file": "0024-LICENSE",
+        "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+        "source": "Lib/site-packages/pip/_vendor/certifi/LICENSE"
+      },
+      {
+        "bytes": 14531,
+        "component": "runtime",
+        "file": "0025-LICENSE.txt",
+        "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+        "source": "Lib/site-packages/pip/_vendor/distlib/LICENSE.txt"
+      },
+      {
+        "bytes": 11325,
+        "component": "runtime",
+        "file": "0026-LICENSE",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+        "source": "Lib/site-packages/pip/_vendor/distro/LICENSE"
+      },
+      {
+        "bytes": 1541,
+        "component": "runtime",
+        "file": "0027-LICENSE.md",
+        "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+        "source": "Lib/site-packages/pip/_vendor/idna/LICENSE.md"
+      },
+      {
+        "bytes": 614,
+        "component": "runtime",
+        "file": "0028-COPYING",
+        "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+        "source": "Lib/site-packages/pip/_vendor/msgpack/COPYING"
+      },
+      {
+        "bytes": 197,
+        "component": "runtime",
+        "file": "0029-LICENSE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "source": "Lib/site-packages/pip/_vendor/packaging/LICENSE"
+      },
+      {
+        "bytes": 10174,
+        "component": "runtime",
+        "file": "0030-LICENSE.APACHE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "source": "Lib/site-packages/pip/_vendor/packaging/LICENSE.APACHE"
+      },
+      {
+        "bytes": 1344,
+        "component": "runtime",
+        "file": "0031-LICENSE.BSD",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "source": "Lib/site-packages/pip/_vendor/packaging/LICENSE.BSD"
+      },
+      {
+        "bytes": 1023,
+        "component": "runtime",
+        "file": "0032-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "Lib/site-packages/pip/_vendor/pkg_resources/LICENSE"
+      },
+      {
+        "bytes": 1089,
+        "component": "runtime",
+        "file": "0033-LICENSE",
+        "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "source": "Lib/site-packages/pip/_vendor/platformdirs/LICENSE"
+      },
+      {
+        "bytes": 1331,
+        "component": "runtime",
+        "file": "0034-LICENSE",
+        "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+        "source": "Lib/site-packages/pip/_vendor/pygments/LICENSE"
+      },
+      {
+        "bytes": 1081,
+        "component": "runtime",
+        "file": "0035-LICENSE",
+        "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+        "source": "Lib/site-packages/pip/_vendor/pyproject_hooks/LICENSE"
+      },
+      {
+        "bytes": 10142,
+        "component": "runtime",
+        "file": "0036-LICENSE",
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+        "source": "Lib/site-packages/pip/_vendor/requests/LICENSE"
+      },
+      {
+        "bytes": 751,
+        "component": "runtime",
+        "file": "0037-LICENSE",
+        "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+        "source": "Lib/site-packages/pip/_vendor/resolvelib/LICENSE"
+      },
+      {
+        "bytes": 1056,
+        "component": "runtime",
+        "file": "0038-LICENSE",
+        "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+        "source": "Lib/site-packages/pip/_vendor/rich/LICENSE"
+      },
+      {
+        "bytes": 1072,
+        "component": "runtime",
+        "file": "0039-LICENSE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "source": "Lib/site-packages/pip/_vendor/tomli/LICENSE"
+      },
+      {
+        "bytes": 1072,
+        "component": "runtime",
+        "file": "0040-LICENSE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "source": "Lib/site-packages/pip/_vendor/tomli_w/LICENSE"
+      },
+      {
+        "bytes": 1086,
+        "component": "runtime",
+        "file": "0041-LICENSE",
+        "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+        "source": "Lib/site-packages/pip/_vendor/truststore/LICENSE"
+      },
+      {
+        "bytes": 1093,
+        "component": "runtime",
+        "file": "0042-LICENSE.txt",
+        "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+        "source": "Lib/site-packages/pip/_vendor/urllib3/LICENSE.txt"
+      },
+      {
+        "bytes": 1093,
+        "component": "runtime",
+        "file": "0043-LICENSE.txt",
+        "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/LICENSE.txt"
+      },
+      {
+        "bytes": 558,
+        "component": "runtime",
+        "file": "0044-LICENSE.txt",
+        "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt"
+      },
+      {
+        "bytes": 989,
+        "component": "runtime",
+        "file": "0045-LICENSE",
+        "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE"
+      },
+      {
+        "bytes": 14531,
+        "component": "runtime",
+        "file": "0046-LICENSE.txt",
+        "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt"
+      },
+      {
+        "bytes": 11325,
+        "component": "runtime",
+        "file": "0047-LICENSE",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distro/LICENSE"
+      },
+      {
+        "bytes": 1541,
+        "component": "runtime",
+        "file": "0048-LICENSE.md",
+        "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md"
+      },
+      {
+        "bytes": 614,
+        "component": "runtime",
+        "file": "0049-COPYING",
+        "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING"
+      },
+      {
+        "bytes": 197,
+        "component": "runtime",
+        "file": "0050-LICENSE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE"
+      },
+      {
+        "bytes": 10174,
+        "component": "runtime",
+        "file": "0051-LICENSE.APACHE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE"
+      },
+      {
+        "bytes": 1344,
+        "component": "runtime",
+        "file": "0052-LICENSE.BSD",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD"
+      },
+      {
+        "bytes": 1023,
+        "component": "runtime",
+        "file": "0053-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE"
+      },
+      {
+        "bytes": 1089,
+        "component": "runtime",
+        "file": "0054-LICENSE",
+        "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE"
+      },
+      {
+        "bytes": 1331,
+        "component": "runtime",
+        "file": "0055-LICENSE",
+        "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE"
+      },
+      {
+        "bytes": 1081,
+        "component": "runtime",
+        "file": "0056-LICENSE",
+        "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE"
+      },
+      {
+        "bytes": 10142,
+        "component": "runtime",
+        "file": "0057-LICENSE",
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/requests/LICENSE"
+      },
+      {
+        "bytes": 751,
+        "component": "runtime",
+        "file": "0058-LICENSE",
+        "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE"
+      },
+      {
+        "bytes": 1056,
+        "component": "runtime",
+        "file": "0059-LICENSE",
+        "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/rich/LICENSE"
+      },
+      {
+        "bytes": 1072,
+        "component": "runtime",
+        "file": "0060-LICENSE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE"
+      },
+      {
+        "bytes": 1072,
+        "component": "runtime",
+        "file": "0061-LICENSE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE"
+      },
+      {
+        "bytes": 1086,
+        "component": "runtime",
+        "file": "0062-LICENSE",
+        "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE"
+      },
+      {
+        "bytes": 1093,
+        "component": "runtime",
+        "file": "0063-LICENSE.txt",
+        "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+        "source": "Lib/site-packages/pip-26.3.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+      },
+      {
+        "bytes": 2307,
+        "component": "runtime",
+        "file": "0064-license.terms",
+        "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+        "source": "tcl/tk8.6/license.terms"
+      },
+      {
+        "bytes": 2307,
+        "component": "runtime",
+        "file": "0065-license.terms",
+        "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+        "source": "tcl/tk8.6/demos/license.terms"
+      },
+      {
+        "bytes": 1002,
+        "component": "build_site",
+        "file": "0066-LICENSE",
+        "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+        "source": "altgraph-0.17.4.dist-info/LICENSE"
+      },
+      {
+        "bytes": 7264,
+        "component": "build_site",
+        "file": "0067-METADATA",
+        "sha256": "691116cb60e4b1dd5554077804932fd0290357120fc9921f03d27664526b1295",
+        "source": "altgraph-0.17.4.dist-info/METADATA"
+      },
+      {
+        "bytes": 3281,
+        "component": "build_site",
+        "file": "0068-METADATA",
+        "sha256": "5b611a609c38fefc3d616bf45d20aec98fb7d53f245daca9e2c30fc85c7ac282",
+        "source": "packaging-25.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 1083,
+        "component": "build_site",
+        "file": "0069-LICENSE",
+        "sha256": "bfd4b5e4f8a99c961fd6f94d708e38396cc146bfe8fbc5d2a86e63aa29fb4208",
+        "source": "pefile-2023.2.7.dist-info/LICENSE"
+      },
+      {
+        "bytes": 1352,
+        "component": "build_site",
+        "file": "0070-METADATA",
+        "sha256": "363f5c2c30558bf0245a1676e86a86af94186e4821e1fe9ace3eff1d7ef91204",
+        "source": "pefile-2023.2.7.dist-info/METADATA"
+      },
+      {
+        "bytes": 1093,
+        "component": "build_site",
+        "file": "0071-LICENSE.txt",
+        "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+        "source": "pip-25.0.1.dist-info/LICENSE.txt"
+      },
+      {
+        "bytes": 3677,
+        "component": "build_site",
+        "file": "0072-METADATA",
+        "sha256": "4fa7318cf30f979db7cec45c12cbbc2b4f88a15f12eefbf59a6291d0a03af926",
+        "source": "pip-25.0.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 8472,
+        "component": "build_site",
+        "file": "0073-METADATA",
+        "sha256": "41f952b63083c2ff04ad4001d12816f7ca915e2ae0b23b6b9ff7ec6596cf871d",
+        "source": "pyinstaller-6.16.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 16077,
+        "component": "build_site",
+        "file": "0074-METADATA",
+        "sha256": "194363f632fcfba6ec227e2c4728568030121ff97b64e33b0f75070638f65fb0",
+        "source": "pyinstaller_hooks_contrib-2025.9.dist-info/METADATA"
+      },
+      {
+        "bytes": 1644,
+        "component": "build_site",
+        "file": "0075-LICENSE.txt",
+        "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+        "source": "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt"
+      },
+      {
+        "bytes": 3909,
+        "component": "build_site",
+        "file": "0076-METADATA",
+        "sha256": "1e3767d3faff4d5b9c347160883831098d1f25acf4306b02c9acdcc6bfb5883b",
+        "source": "pywin32_ctypes-0.2.3.dist-info/METADATA"
+      },
+      {
+        "bytes": 6572,
+        "component": "build_site",
+        "file": "0077-METADATA",
+        "sha256": "7f890ca8dbc16b63b568c89312ed6a7f9f0a79d0b2b7f3c83bf796ac3d930615",
+        "source": "setuptools-80.9.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 197,
+        "component": "build_site",
+        "file": "0078-LICENSE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "source": "packaging-25.0.dist-info/licenses/LICENSE"
+      },
+      {
+        "bytes": 10174,
+        "component": "build_site",
+        "file": "0079-LICENSE.APACHE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "source": "packaging-25.0.dist-info/licenses/LICENSE.APACHE"
+      },
+      {
+        "bytes": 1344,
+        "component": "build_site",
+        "file": "0080-LICENSE.BSD",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "source": "packaging-25.0.dist-info/licenses/LICENSE.BSD"
+      },
+      {
+        "bytes": 32138,
+        "component": "build_site",
+        "file": "0081-COPYING.txt",
+        "sha256": "dcf75fdb959db1e3b41c0f8505069d2ece781b5ec6b3d0a4d30975cfc6580245",
+        "source": "pyinstaller-6.16.0.dist-info/licenses/COPYING.txt"
+      },
+      {
+        "bytes": 27666,
+        "component": "build_site",
+        "file": "0082-LICENSE",
+        "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+        "source": "pyinstaller_hooks_contrib-2025.9.dist-info/licenses/LICENSE"
+      },
+      {
+        "bytes": 493,
+        "component": "build_site",
+        "file": "0083-NOTICE",
+        "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+        "source": "setuptools/config/NOTICE"
+      },
+      {
+        "bytes": 18737,
+        "component": "build_site",
+        "file": "0084-NOTICE",
+        "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8",
+        "source": "setuptools/config/_validate_pyproject/NOTICE"
+      },
+      {
+        "bytes": 7634,
+        "component": "build_site",
+        "file": "0085-LICENSE",
+        "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+        "source": "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE"
+      },
+      {
+        "bytes": 15006,
+        "component": "build_site",
+        "file": "0086-METADATA",
+        "sha256": "3800d9b91dceea2065a6ed6279383362e97ac38b8e56b9343f404ee531860099",
+        "source": "setuptools/_vendor/autocommand-2.2.2.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0087-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 2020,
+        "component": "build_site",
+        "file": "0088-METADATA",
+        "sha256": "8215c54ead77d9dc5a108a25c6bdc72b5999aa6f62c9499a440359412afa5a51",
+        "source": "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 11358,
+        "component": "build_site",
+        "file": "0089-LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source": "setuptools/_vendor/importlib_metadata-8.0.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 4648,
+        "component": "build_site",
+        "file": "0090-METADATA",
+        "sha256": "6a7b90effee1e09d5b484cdf7232016a43e2d9cc9543bcbb8e494b1ec05e1f59",
+        "source": "setuptools/_vendor/importlib_metadata-8.0.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0091-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/inflect-7.3.1.dist-info/LICENSE"
+      },
+      {
+        "bytes": 21079,
+        "component": "build_site",
+        "file": "0092-METADATA",
+        "sha256": "66030d634580651b3e53cc19895d9231f8d22aa06b327817c8332cfc20303308",
+        "source": "setuptools/_vendor/inflect-7.3.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0093-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/jaraco.collections-5.1.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 3933,
+        "component": "build_site",
+        "file": "0094-METADATA",
+        "sha256": "20c51a96236c0395f53b1f4c5d458e6a0721e51e16c1bff733b7aba76f5d06d8",
+        "source": "setuptools/_vendor/jaraco.collections-5.1.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0095-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/jaraco.context-5.3.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 4020,
+        "component": "build_site",
+        "file": "0096-METADATA",
+        "sha256": "c43b60b897a3d2d37d8845c252fc44261d9aef171e21154111a9012d2afffed6",
+        "source": "setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0097-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/jaraco.functools-4.0.1.dist-info/LICENSE"
+      },
+      {
+        "bytes": 2891,
+        "component": "build_site",
+        "file": "0098-METADATA",
+        "sha256": "8b86946900d7fa38dd1102b9c1ebe17a0cb1f09c8b7e29f61f2bda4a4dc51eca",
+        "source": "setuptools/_vendor/jaraco.functools-4.0.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0099-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/jaraco.text-3.12.1.dist-info/LICENSE"
+      },
+      {
+        "bytes": 3658,
+        "component": "build_site",
+        "file": "0100-METADATA",
+        "sha256": "03359d9ba56231f0ce3e840c7cb5a7db380141218949ccaa78ddbd4dcb965d52",
+        "source": "setuptools/_vendor/jaraco.text-3.12.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1053,
+        "component": "build_site",
+        "file": "0101-LICENSE",
+        "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+        "source": "setuptools/_vendor/more_itertools-10.3.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 36293,
+        "component": "build_site",
+        "file": "0102-METADATA",
+        "sha256": "0453bdd0ef9f2cd89540ca63ee8212e73b73809514419dd3037d8fe471f737e0",
+        "source": "setuptools/_vendor/more_itertools-10.3.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 197,
+        "component": "build_site",
+        "file": "0103-LICENSE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "source": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE"
+      },
+      {
+        "bytes": 10174,
+        "component": "build_site",
+        "file": "0104-LICENSE.APACHE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "source": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.APACHE"
+      },
+      {
+        "bytes": 1344,
+        "component": "build_site",
+        "file": "0105-LICENSE.BSD",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "source": "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.BSD"
+      },
+      {
+        "bytes": 3204,
+        "component": "build_site",
+        "file": "0106-METADATA",
+        "sha256": "a211fceacea4e6621f4316364d2d0b7127c00de3856b8062082f9bc5957ea4db",
+        "source": "setuptools/_vendor/packaging-24.2.dist-info/METADATA"
+      },
+      {
+        "bytes": 11429,
+        "component": "build_site",
+        "file": "0107-METADATA",
+        "sha256": "ce6b227b4d46d4cb57474c2022fe57a557933bb89daf4596bdf9b12ac296b869",
+        "source": "setuptools/_vendor/platformdirs-4.2.2.dist-info/METADATA"
+      },
+      {
+        "bytes": 1072,
+        "component": "build_site",
+        "file": "0108-LICENSE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "source": "setuptools/_vendor/tomli-2.0.1.dist-info/LICENSE"
+      },
+      {
+        "bytes": 8875,
+        "component": "build_site",
+        "file": "0109-METADATA",
+        "sha256": "ccf0dc78a98fc0918b5ad67292b1e2c4bed65575a6246cd9d63c914f9942a0f2",
+        "source": "setuptools/_vendor/tomli-2.0.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1130,
+        "component": "build_site",
+        "file": "0110-LICENSE",
+        "sha256": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758",
+        "source": "setuptools/_vendor/typeguard-4.3.0.dist-info/LICENSE"
+      },
+      {
+        "bytes": 3717,
+        "component": "build_site",
+        "file": "0111-METADATA",
+        "sha256": "cf675c1c0a744f08580855390de87cc77d676b312582e8d4cfdb5bb8fd298d21",
+        "source": "setuptools/_vendor/typeguard-4.3.0.dist-info/METADATA"
+      },
+      {
+        "bytes": 13936,
+        "component": "build_site",
+        "file": "0112-LICENSE",
+        "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+        "source": "setuptools/_vendor/typing_extensions-4.12.2.dist-info/LICENSE"
+      },
+      {
+        "bytes": 3018,
+        "component": "build_site",
+        "file": "0113-METADATA",
+        "sha256": "05e51021af1c9d86eb8d6c7e37c4cece733d5065b91a6d8389c5690ed440f16d",
+        "source": "setuptools/_vendor/typing_extensions-4.12.2.dist-info/METADATA"
+      },
+      {
+        "bytes": 1107,
+        "component": "build_site",
+        "file": "0114-LICENSE.txt",
+        "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+        "source": "setuptools/_vendor/wheel-0.45.1.dist-info/LICENSE.txt"
+      },
+      {
+        "bytes": 2313,
+        "component": "build_site",
+        "file": "0115-METADATA",
+        "sha256": "98acfce07ee6ee3b31272cde21c4d53918936f434f315dfd2af3886211a09a30",
+        "source": "setuptools/_vendor/wheel-0.45.1.dist-info/METADATA"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0116-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools/_vendor/zipp-3.19.2.dist-info/LICENSE"
+      },
+      {
+        "bytes": 3575,
+        "component": "build_site",
+        "file": "0117-METADATA",
+        "sha256": "508ae4fe43081c64b0b0a2828588b3a8cc3430c6693d1676662569400b0dfdb1",
+        "source": "setuptools/_vendor/zipp-3.19.2.dist-info/METADATA"
+      },
+      {
+        "bytes": 1089,
+        "component": "build_site",
+        "file": "0118-LICENSE",
+        "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "source": "setuptools/_vendor/platformdirs-4.2.2.dist-info/licenses/LICENSE"
+      },
+      {
+        "bytes": 197,
+        "component": "build_site",
+        "file": "0119-LICENSE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "source": "setuptools/_vendor/wheel/vendored/packaging/LICENSE"
+      },
+      {
+        "bytes": 10174,
+        "component": "build_site",
+        "file": "0120-LICENSE.APACHE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "source": "setuptools/_vendor/wheel/vendored/packaging/LICENSE.APACHE"
+      },
+      {
+        "bytes": 1344,
+        "component": "build_site",
+        "file": "0121-LICENSE.BSD",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "source": "setuptools/_vendor/wheel/vendored/packaging/LICENSE.BSD"
+      },
+      {
+        "bytes": 1023,
+        "component": "build_site",
+        "file": "0122-LICENSE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "source": "setuptools-80.9.0.dist-info/licenses/LICENSE"
+      },
+      {
+        "bytes": 36874,
+        "component": "build_python",
+        "file": "0123-LICENSE.txt",
+        "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+        "source": "LICENSE.txt"
+      },
+      {
+        "bytes": 12987,
+        "component": "build_python",
+        "file": "0124-copyright.html",
+        "sha256": "2a27338f315735a6ab5d5583de51d86b1d42bd2a33dbc0db5d4418282f64039f",
+        "source": "Doc/html/copyright.html"
+      },
+      {
+        "bytes": 83478,
+        "component": "build_python",
+        "file": "0125-license.html",
+        "sha256": "4633449165a1a6f16f5e2497458ecbf94f1f9a20f08606553ee5d3d948c1a12a",
+        "source": "Doc/html/license.html"
+      },
+      {
+        "bytes": 2307,
+        "component": "build_python",
+        "file": "0126-license.terms",
+        "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+        "source": "tcl/tk8.6/license.terms"
+      },
+      {
+        "bytes": 2307,
+        "component": "build_python",
+        "file": "0127-license.terms",
+        "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+        "source": "tcl/tk8.6/demos/license.terms"
+      }
+    ],
+    "limitations": [
+      "MSVC and bundled native library redistribution review open",
+      "Python source/archive rights and toolchain closure review open",
+      "artifact-specific legal review not independently performed"
+    ],
+    "status": "OBSERVED_NOT_INDEPENDENTLY_REVIEWED"
+  },
+  "distribution": {
+    "owner_confirmed_applicable_msvc_redistribution_rights": true,
+    "independent_review": "NOT_RUN",
+    "public_candidate": "NOT_PUBLISHED",
+    "archive_readback_external": "NOT_RUN",
+    "remaining_lifecycle_checks": "NOT_RUN"
+  },
+  "repair": {
+    "scope": "diagnostic only; likely Windows canonical target spelling mismatch, actual failing operands not logged; do not claim root cause proven",
+    "source_manifest_sha256": "55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4",
+    "focused_linux_checks": "2/2 PASS",
+    "windows_confirmation": "NOT_RUN",
+    "graphify": "PENDING_NEW_AUTHORIZATION"
+  }
+}

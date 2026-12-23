@@ -35,6 +35,21 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def handoff_checks(converted, c17, hybrid):
+    """Check the canonical published file, not its temporary 8.3 spelling."""
+    center.core.safe_dir(converted.parent)
+    original = center.core.no_link(converted)
+    canonical = converted.resolve(strict=True)
+    center.core.safe_dir(canonical.parent)
+    center.core.require(os.path.samestat(original, center.core.no_link(canonical)),
+                        "diagnostic publication identity changed")
+    return {mode: {"digest": v["digest"] == BRAIN_SHA,
+                   "path": Path(v["input"]) == canonical,
+                   "explicit_mode": center.MODES.get(v["mode"]) == (mode, None),
+                   "create_refused": v["create"] is False}
+            for mode, v in (("c17", c17), ("hybrid", hybrid))}
+
+
 def operation_evidence(result, elapsed):
     """Same allowlisted engine receipt and measured projection as Arena."""
     op={}
@@ -67,9 +82,10 @@ def operation_evidence(result, elapsed):
 class Diagnostic:
     def __init__(self):
         self.checks=[];self.sessions=[];self.operations=[];self.failure=None;self.current_check=None
-    def check(self,name,condition):
+    def check(self,name,condition,detail=None):
         self.current_check=name
         self.checks.append({"name":name,"status":"PASS" if condition else "FAIL"})
+        if detail is not None: self.checks[-1]["detail"]=detail
         print(self.checks[-1]["status"],name,flush=True)
         if not condition: raise AssertionError(name)
     @contextmanager
@@ -170,7 +186,8 @@ class Diagnostic:
             self.sizes={"source_bytes":source.stat().st_size,"brain_bytes":converted.stat().st_size}
             if product:
                 cv=session.prepare_brain("c17");hv=session.prepare_brain("hybrid")
-                self.check("verified Start Center handoff",all(v["digest"]==BRAIN_SHA and v["input"]==str(converted) and v["create"] is False for v in (cv,hv)))
+                handoff=handoff_checks(converted,cv,hv)
+                self.check("verified Start Center handoff",all(all(row.values()) for row in handoff.values()),detail=handoff)
                 cv["create"]=True;hv["create"]=True
                 self.check("conversion resource observation",out.get("product_resources",{}).get("scope")=="WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK")
         source.unlink()
