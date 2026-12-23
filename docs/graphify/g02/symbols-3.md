@@ -125,6 +125,26 @@
 ## app/native/build.json
 
 
+## app/tests/test_ar06_transcript.js
+
+- L9–44:0 `scenario` (function_declaration)
+- L11–14:18 `scenario.element` (arrow_function)
+- L16–16:57 `scenario.<callback@16:57>` (arrow_function)
+- L17–17:21 `scenario.<callback@17:21>` (arrow_function)
+- L18–26:16 `scenario.fetch` (arrow_function)
+- L20–22:57 `scenario.fetch.<callback@20:57>` (arrow_function)
+- L25–25:25 `scenario.fetch.<callback@25:25>` (arrow_function)
+- L28–28:20 `scenario.<callback@28:20>` (arrow_function)
+- L45–45:1 `<callback@45:1>` (arrow_function)
+- L46–46:9 `<callback@46:9>` (arrow_function)
+- L1 G01 `app_tests_test_ar06_transcript`
+- L3 G01 `app_tests_test_ar06_transcript_assert`
+- L7 G01 `app_tests_test_ar06_transcript_code`
+- L4 G01 `app_tests_test_ar06_transcript_fs`
+- L5 G01 `app_tests_test_ar06_transcript_path`
+- L9 G01 `app_tests_test_ar06_transcript_scenario`
+- L6 G01 `app_tests_test_ar06_transcript_vm`
+
 ## app/tests/test_start_center.py
 
 - L21–136:0 `StartCenter` (ClassDef)

@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 422 |
+| app | 445 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -114,7 +114,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/arena_service.py` — 17 / 38
 - `app/arena_workspace.py` — 7 / 15
 - `app/converter.css` — 0 / 0
-- `app/converter.js` — 5 / 9
+- `app/converter.js` — 7 / 12
 - `app/fcr.css` — 0 / 0
 - `app/fcr.js` — 5 / 10
 - `app/launch.py` — 15 / 69
@@ -122,13 +122,15 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/native_runtime.py` — 5 / 15
 - `app/native_stage.py` — 5 / 21
 - `app/second_brain.py` — 30 / 60
-- `app/start_center.py` — 20 / 59
+- `app/start_center.py` — 26 / 72
 - `app/test_ar01_capabilities.py` — 12 / 34
 - `app/test_ar03_second_brain.py` — 13 / 50
 - `app/test_ar04_main_brain.py` — 14 / 52
 - `app/test_ar05_carrier_goal.py` — 7 / 23
+- `app/test_ar06_handoff.py` — 8 / 28
 - `app/test_native_qualification.py` — 6 / 13
 - `app/test_native_stage.py` — 8 / 28
+- `app/tests/test_ar06_transcript.js` — 7 / 11
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48

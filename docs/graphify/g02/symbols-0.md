@@ -92,26 +92,30 @@
 ## app/converter.js
 
 - L2–2:10 `$` (arrow_function)
-- L5–15:0 `buttons` (function_declaration)
-- L6–6:46 `buttons.<callback@6:46>` (arrow_function)
-- L16–25:0 `showInspection` (function_declaration)
-- L26–40:0 `request` (function_declaration)
-- L41–70:0 `call` (function_declaration)
-- L71–71:24 `<callback@71:24>` (arrow_function)
-- L72–73:19 `<callback@72:19>` (arrow_function)
-- L74–74:24 `<callback@74:24>` (arrow_function)
-- L75–75:24 `<callback@75:24>` (arrow_function)
-- L77–77:18 `<callback@77:18>` (arrow_function)
-- L79–79:23 `<callback@79:23>` (arrow_function)
-- L80–85:30 `<callback@80:30>` (arrow_function)
-- L86–89:29 `<callback@86:29>` (arrow_function)
-- L91–94:18 `<callback@91:18>` (arrow_function)
-- L96–111:1 `<callback@96:1>` (arrow_function)
+- L6–10:0 `appendTurn` (function_declaration)
+- L11–21:0 `buttons` (function_declaration)
+- L12–12:46 `buttons.<callback@12:46>` (arrow_function)
+- L22–31:0 `showInspection` (function_declaration)
+- L32–46:0 `request` (function_declaration)
+- L47–77:0 `call` (function_declaration)
+- L78–78:21 `<callback@78:21>` (arrow_function)
+- L79–79:24 `<callback@79:24>` (arrow_function)
+- L80–81:19 `<callback@80:19>` (arrow_function)
+- L82–82:24 `<callback@82:24>` (arrow_function)
+- L83–83:24 `<callback@83:24>` (arrow_function)
+- L85–85:18 `<callback@85:18>` (arrow_function)
+- L87–87:23 `<callback@87:23>` (arrow_function)
+- L88–93:30 `<callback@88:30>` (arrow_function)
+- L94–97:29 `<callback@94:29>` (arrow_function)
+- L99–102:18 `<callback@99:18>` (arrow_function)
+- L104–119:1 `<callback@104:1>` (arrow_function)
 - L1 G01 `app_converter`
-- L5 G01 `app_converter_buttons`
-- L41 G01 `app_converter_call`
-- L26 G01 `app_converter_request`
-- L16 G01 `app_converter_showinspection`
+- L6 G01 `app_converter_appendturn`
+- L11 G01 `app_converter_buttons`
+- L47 G01 `app_converter_call`
+- L32 G01 `app_converter_request`
+- L22 G01 `app_converter_showinspection`
+- L5 G01 `app_converter_transcript`
 
 ## app/native-product-evidence.json
 
@@ -182,20 +186,37 @@
 - L195 G01 `app_second_brain_registry_view`
 - L97 G01 `app_second_brain_require_current`
 
+## app/test_ar06_handoff.py
+
+- L19–119:0 `AR06` (ClassDef)
+- L20–27:4 `AR06.setUp` (FunctionDef)
+- L30–38:4 `AR06.serving` (FunctionDef)
+- L40–46:4 `AR06.request` (FunctionDef)
+- L48–49:4 `AR06.token` (FunctionDef)
+- L51–119:4 `AR06.test_actual_handoff_source_free_and_hybrid` (FunctionDef)
+- L1 G01 `app_test_ar06_handoff`
+- L19 G01 `app_test_ar06_handoff_ar06`
+- L40 G01 `app_test_ar06_handoff_ar06_request`
+- L30 G01 `app_test_ar06_handoff_ar06_serving`
+- L20 G01 `app_test_ar06_handoff_ar06_setup`
+- L51 G01 `app_test_ar06_handoff_ar06_test_actual_handoff_source_free_and_hybrid`
+- L48 G01 `app_test_ar06_handoff_ar06_token`
+- L1 G01 `app_test_ar06_handoff_rationale_1`
+
 ## app/tests/test_gguf_integration.py
 
-- L33–183:0 `GGUFIntegration` (ClassDef)
+- L33–187:0 `GGUFIntegration` (ClassDef)
 - L34–42:4 `GGUFIntegration.setUp` (FunctionDef)
 - L45–48:4 `GGUFIntegration.adapter` (FunctionDef)
 - L50–54:4 `GGUFIntegration.grant` (FunctionDef)
 - L56–57:4 `GGUFIntegration.payload` (FunctionDef)
 - L59–61:4 `GGUFIntegration.result` (FunctionDef)
 - L63–82:4 `GGUFIntegration.test_real_inspection_rights_restart_and_revocation` (FunctionDef)
-- L84–111:4 `GGUFIntegration.test_bound_new_resume_recover_dispatch_no_build` (FunctionDef)
-- L113–129:4 `GGUFIntegration.test_protected_paths_unknown_stage_and_unbound_source` (FunctionDef)
-- L131–183:4 `GGUFIntegration.test_http_selected_source_admission` (FunctionDef)
-- L137–139:8 `GGUFIntegration.test_http_selected_source_admission.drain` (FunctionDef)
-- L150–157:12 `GGUFIntegration.test_http_selected_source_admission.request` (FunctionDef)
+- L84–115:4 `GGUFIntegration.test_bound_new_resume_recover_dispatch_no_build` (FunctionDef)
+- L117–133:4 `GGUFIntegration.test_protected_paths_unknown_stage_and_unbound_source` (FunctionDef)
+- L135–187:4 `GGUFIntegration.test_http_selected_source_admission` (FunctionDef)
+- L141–143:8 `GGUFIntegration.test_http_selected_source_admission.drain` (FunctionDef)
+- L154–161:12 `GGUFIntegration.test_http_selected_source_admission.request` (FunctionDef)
 - L1 G01 `app_tests_test_gguf_integration`
 - L33 G01 `app_tests_test_gguf_integration_ggufintegration`
 - L45 G01 `app_tests_test_gguf_integration_ggufintegration_adapter`
@@ -204,10 +225,10 @@
 - L59 G01 `app_tests_test_gguf_integration_ggufintegration_result`
 - L34 G01 `app_tests_test_gguf_integration_ggufintegration_setup`
 - L84 G01 `app_tests_test_gguf_integration_ggufintegration_test_bound_new_resume_recover_dispatch_no_build`
-- L131 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission`
-- L137 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_drain`
-- L150 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_request`
-- L113 G01 `app_tests_test_gguf_integration_ggufintegration_test_protected_paths_unknown_stage_and_unbound_source`
+- L135 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission`
+- L141 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_drain`
+- L154 G01 `app_tests_test_gguf_integration_ggufintegration_test_http_selected_source_admission_request`
+- L117 G01 `app_tests_test_gguf_integration_ggufintegration_test_protected_paths_unknown_stage_and_unbound_source`
 - L63 G01 `app_tests_test_gguf_integration_ggufintegration_test_real_inspection_rights_restart_and_revocation`
 - L1 G01 `app_tests_test_gguf_integration_rationale_1`
 
