@@ -72,11 +72,21 @@ def main():
                  "checkout lineage")
     stage = Path(sys.argv[2])
     evidence = stage/"evidence"
+    phase=sys.argv[3] if len(sys.argv)==4 else ""
+    core.require(phase in ("prepare","lifecycle"),"explicit runner phase required")
+    if phase=="prepare":
+        prepare(sha,stage,evidence)
+    else:
+        lifecycle(sha,stage,evidence)
+
+
+def prepare(sha,stage,evidence):
     report = {"schema": "BCE-ARENA-PACKAGE-1", "source_commit": sha,
               "parent": sys.argv[1], "status": "HOLD", "steps": {},
               "distribution": "INDEPENDENT_REVIEW_HOLD", "physical": "NOT_RUN",
               "reused": {"installed_synthetic": "29/29 at 109ffc987b6aa5b4461729b2061cf9e410251c54",
-                         "wrapper_prior": "9/9 internal, workflow failed"}}
+                         "wrapper_prior": "6/6 run 51348650228; fresh wrapper required because old bytes unavailable",
+                         "installed_native_prior": "34/34 run 51348650228; prior exact artifact unavailable"}}
     def save():
         (evidence/"package-qualification.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     def step(name, f):
@@ -122,6 +132,14 @@ def main():
     expected=core.digest(raw)
     (evidence/"package-manifest.json").write_bytes(raw)
     report.update(manifest_sha256=expected,manifest_files=len(roles),runtime_provenance=provenance)
+    normalized=json.loads(raw)
+    normalized["files"]=[x for x in normalized["files"] if x["path"]!="runtime-provenance.json"]
+    fingerprint=core.digest(json.dumps(normalized,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8"))
+    report["payload_equivalence"]={"files":len(normalized["files"]),"sha256":fingerprint,
+        "previous_4450_sha256":"5ada646fe722bc3e34c616ba848aa925b94d55859235be08145094aae8ae3042",
+        "matches_previous":fingerprint=="5ada646fe722bc3e34c616ba848aa925b94d55859235be08145094aae8ae3042",
+        "runtime_receipt_matches_previous":provenance["runtime_receipt_sha256"]=="4bd5f3977fdd8d93d6729d2acbac36d90047ee2a8b834c9fbca1e2b634ee2419"}
+    save()
     exe=package/"BCE-Arena-Installer.exe"
     shutil.copyfile(stage/"dist"/exe.name,exe)
     report["wrapper"]={"bytes":core.file_hash(exe)[0],"sha256":core.file_hash(exe)[1]}
@@ -249,7 +267,8 @@ bootloader. Their actual notices and build metadata are collected below.
     core.require(result["status"]=="PASS" and result["product_mode"]=="installed-native"
                  and len(result["checks"])==34 and all(c["status"]=="PASS" for c in result["checks"]),
                  "installed Native diagnostic gate")
-    report["installed_diagnostic"]={"checks":34,"sha256":core.file_hash(diag)[1]}
+    report["installed_diagnostic"]={"checks":34,"sha256":core.file_hash(diag)[1],
+        "scope":"fresh exact candidate: previous archive not recoverable; previous diagnostic 34/34 retained as historical proof"}
     # Only the ephemeral runner-owned installed tree is modified by these
     # targeted negative controls. Always restore exact original bytes before
     # any subsequent operation; no user workspace or package archive mutation.
@@ -259,6 +278,8 @@ bootloader. Their actual notices and build metadata are collected below.
     def workspace_snapshot():
         return {p.relative_to(workspace).as_posix():core.file_hash(p) for p in workspace.rglob("*") if p.is_file()}
     before=workspace_snapshot()
+    core.require("owner.txt" in before and witness.read_bytes()==b"unchanged owner data", "owner witness changed before controls")
+    core.require(initial=={"version":VERSION,"manifest_sha256":expected},"active version before controls")
     def refused(argv):
         proc=subprocess.run([str(x) for x in argv],timeout=120,cwd=extracted,
                             stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -278,6 +299,78 @@ bootloader. Their actual notices and build metadata are collected below.
         core.verify_installed(root,VERSION,expected)
         report["modified_native_exit"]=code
     step("modified_native_refused",reject_modified_native)
+    report.update(technical_status="TECHNICAL_PASS",status="TECHNICAL_PASS_LIFECYCLE_PENDING",
+                  workspace_baseline={k:list(v) for k,v in before.items()})
+    save()
+    return
+
+
+def lifecycle(sha,stage,evidence):
+    report=json.loads((evidence/"package-qualification.json").read_text(encoding="utf-8-sig"))
+    def save():
+        (evidence/"package-qualification.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    def step(name, f):
+        start = time.monotonic()
+        try:
+            result = f()
+            report["steps"][name] = {"status":"PASS","seconds":round(time.monotonic()-start,3)}
+            return result
+        except BaseException as e:
+            report["steps"][name] = {"status":"FAIL","detail":str(e)[:400]}
+            raise
+        finally:
+            save()
+    def execute(args, expected=0, **kwargs):
+        result = subprocess.run([str(x) for x in args], timeout=450, **kwargs)
+        core.require(result.returncode == expected, "native exit "+str(result.returncode))
+    core.require(report["status"]=="TECHNICAL_PASS_LIFECYCLE_PENDING" and
+                 report["technical_status"]=="TECHNICAL_PASS" and
+                 report["source_commit"]==sha and report["parent"]==sys.argv[1],
+                 "lifecycle requires exact technical phase")
+    custody=json.loads((evidence/"release-custody.json").read_text(encoding="utf-8-sig"))
+    core.require(custody["status"]=="DRAFT_CUSTODY_VERIFIED" and custody["draft"] is True
+                 and custody["prerelease"] is True and custody["source_commit"]==sha
+                 and custody["archive_sha256"]==report["archive"]["sha256"]
+                 and custody["bytes"]==report["archive"]["bytes"], "verified draft custody required")
+    admission=json.loads((evidence/"experimental-admission.json").read_text(encoding="utf-8-sig"))
+    core.require(admission["status"]=="OWNER_EXPERIMENTAL_ELIGIBLE" and
+                 all(admission["checks"].values()), "experimental notices required")
+    archive=stage/"BCE-Arena-Windows-x64-experimental.zip"
+    core.require(core.file_hash(archive)==(report["archive"]["bytes"],report["archive"]["sha256"]),
+                 "archive changed between phases")
+    raw=(evidence/"package-manifest.json").read_bytes()
+    expected=core.digest(raw)
+    core.require(expected==report["manifest_sha256"],"manifest changed between phases")
+    extracted=core.safe_dir(stage/"extracted candidate")
+    exe=extracted/"BCE-Arena-Installer.exe"
+    core.require(core.file_hash(exe)==(report["wrapper"]["bytes"],report["wrapper"]["sha256"]),
+                 "wrapper changed between phases")
+    ps=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+    local=known_folder("F1B32785-6FBA-4FCF-9D55-7B8E7F157091")
+    root=core.safe_dir(local/"BCE-Studio-Arena-Application")
+    workspace=core.safe_dir(local/"BCE-Studio-Arena-Workspace")
+    witness=workspace/"owner.txt"
+    record=windows_shell.read_record(root)
+    core.require(record is not None and " center " in record["contract"]["arguments"], "owned Center shortcut")
+    def cmd(name):
+        execute([Path(os.environ["SystemRoot"])/"System32/cmd.exe","/d","/c",name],cwd=extracted)
+    # Only the ephemeral runner-owned installed tree is modified by these
+    # targeted negative controls. Always restore exact original bytes before
+    # any subsequent operation; no user workspace or package archive mutation.
+    directory,_=core.verify_installed(root,VERSION,expected)
+    installed=directory/"payload"
+    initial=core.active(root)
+    def workspace_snapshot():
+        return {p.relative_to(workspace).as_posix():core.file_hash(p) for p in workspace.rglob("*") if p.is_file()}
+    before=workspace_snapshot()
+    core.require({k:list(v) for k,v in before.items()}==report["workspace_baseline"],
+                 "owner workspace changed between phases")
+    core.require(initial=={"version":VERSION,"manifest_sha256":expected},"active version changed between phases")
+    def refused(argv):
+        proc=subprocess.run([str(x) for x in argv],timeout=120,cwd=extracted,
+                            stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        core.require(proc.returncode!=0,"negative operation unexpectedly accepted")
+        return proc.returncode
     def reject_missing_runtime():
         python=installed/"runtime/python.exe"
         old=core.file_hash(python)
