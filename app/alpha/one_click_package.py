@@ -21,6 +21,20 @@ import windows_shell
 VERSION = "1.0.0-ar09-experimental"
 
 
+def package_command(action, expected):
+    """Visual user entry; explicit headless opt-in for CI and automation."""
+    core.require(action in ("setup","center","verify","uninstall","diagnose","center-probe") and core.sha(expected), "package command identity")
+    extra = ' --payload "%~dp0payload" --manifest "%~dp0manifest.json"' if action=="setup" else ""
+    visual = ('if /i "%~1"=="--headless" goto headless\r\n'
+              '"%~dp0BCE Studio.exe" guided --intent '+action+' --version '+VERSION+' --digest '+expected+'\r\n'
+              'exit /b %errorlevel%\r\n:headless\r\n') if action in ("setup","center","uninstall") else ""
+    cmd = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'+visual+
+           '"%~dp0BCE Studio.exe" '+action+extra+
+           ' --version '+VERSION+' --digest '+expected+'\r\n'
+           'exit /b %errorlevel%\r\n')
+    return cmd.encode("ascii")
+
+
 @contextmanager
 def missing_runtime_probe(python, root, workspace):
     """Temporarily withdraw only the runner-owned runtime on its own volume.
@@ -140,27 +154,22 @@ def prepare(sha,stage,evidence):
         "matches_previous":fingerprint=="5ada646fe722bc3e34c616ba848aa925b94d55859235be08145094aae8ae3042",
         "runtime_receipt_matches_previous":provenance["runtime_receipt_sha256"]=="4bd5f3977fdd8d93d6729d2acbac36d90047ee2a8b834c9fbca1e2b634ee2419"}
     save()
-    exe=package/"BCE-Arena-Installer.exe"
-    shutil.copyfile(stage/"dist"/exe.name,exe)
+    exe=package/"BCE Studio.exe"
+    shutil.copyfile(stage/"dist"/"BCE-Arena-Installer.exe",exe)
     report["wrapper"]={"bytes":core.file_hash(exe)[0],"sha256":core.file_hash(exe)[1]}
     step("legacy_negative",lambda:execute([exe,"install-candidate"],expected=2))
     step("frozen_ui",lambda:execute([exe,"probe"]))
     # The package-side digest is a consistency pin only; trust must originate
     # outside the package. User must retain package for maintenance commands.
+    core.write_new(package/"bce-launch.json", json.dumps({"version":VERSION,"digest":expected},sort_keys=True).encode("ascii"))
     for name,action in (("Install.cmd","setup"),("Launch.cmd","center"),
                         ("Verify.cmd","verify"),("Uninstall.cmd","uninstall"),
                         ("Diagnose.cmd","diagnose"),("CenterProbe.cmd","center-probe")):
-        extra = ' --payload "%~dp0payload" --manifest "%~dp0manifest.json"' if action=="setup" else ""
-        cmd = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
-               '"%~dp0BCE-Arena-Installer.exe" '+action+extra+
-               ' --version '+VERSION+' --digest '+expected+'\r\n'
-               'exit /b %errorlevel%\r\n')
-        core.write_new(package/name,cmd.encode("ascii"))
+        core.write_new(package/name,package_command(action,expected))
     note = """BCE Arena Windows x64 - experimental internal owner-test candidate.
 Verify the archive SHA-256 independently before extracting; the digest in
 the commands is not a signature or independent trust anchor.
-Extract to a new ordinary folder; double-click Install.cmd, then use Start
-Menu BCE Studio or Launch.cmd. CenterProbe.cmd checks mapped Center readiness; Diagnose.cmd runs the full
+Extract to a new ordinary folder; double-click BCE Studio.exe and confirm the published archive checksum was verified. Select Install or Open BCE Studio. Install.cmd and Launch.cmd open the same guided window; --headless retains the automation interface. CenterProbe.cmd checks mapped Center readiness; Diagnose.cmd runs the full
 disposable installed Native / GGUF / C17 / Hybrid diagnostic and writes a ZIP;
 Verify.cmd checks installed integrity. Close BCE before Uninstall.cmd.
 Keep this extracted package for maintenance; uninstall preserves workspace.
@@ -253,7 +262,7 @@ bootloader. Their actual notices and build metadata are collected below.
     witness=workspace/"owner.txt"
     core.write_new(witness,b"unchanged owner data")
     def cmd(name):
-        execute([Path(os.environ["SystemRoot"])/"System32/cmd.exe","/d","/c",name],cwd=extracted)
+        execute([Path(os.environ["SystemRoot"])/"System32/cmd.exe","/d","/c",name,"--headless"],cwd=extracted)
     step("one_click_install",lambda:cmd("Install.cmd"))
     step("installed_verify",lambda:cmd("Verify.cmd"))
     record=windows_shell.read_record(root)
@@ -342,7 +351,7 @@ def lifecycle(sha,stage,evidence):
     expected=core.digest(raw)
     core.require(expected==report["manifest_sha256"],"manifest changed between phases")
     extracted=core.safe_dir(stage/"extracted candidate")
-    exe=extracted/"BCE-Arena-Installer.exe"
+    exe=extracted/"BCE Studio.exe"
     core.require(core.file_hash(exe)==(report["wrapper"]["bytes"],report["wrapper"]["sha256"]),
                  "wrapper changed between phases")
     ps=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
@@ -353,7 +362,7 @@ def lifecycle(sha,stage,evidence):
     record=windows_shell.read_record(root)
     core.require(record is not None and " center " in record["contract"]["arguments"], "owned Center shortcut")
     def cmd(name):
-        execute([Path(os.environ["SystemRoot"])/"System32/cmd.exe","/d","/c",name],cwd=extracted)
+        execute([Path(os.environ["SystemRoot"])/"System32/cmd.exe","/d","/c",name,"--headless"],cwd=extracted)
     # Only the ephemeral runner-owned installed tree is modified by these
     # targeted negative controls. Always restore exact original bytes before
     # any subsequent operation; no user workspace or package archive mutation.

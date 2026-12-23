@@ -233,3 +233,202 @@ def run(local, dispatcher=cli.main, *, probe=False):
     window.after(100, poll)
     window.mainloop()
     return 0
+
+
+def run_guided(dispatch, *, actions, initial=None, verify_archive=False, preferred=None):
+    """Normal one-click UI. Dispatch is the existing guarded CLI, not a second installer."""
+    import tempfile
+    import time
+    import json
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+
+    win = tk.Tk()
+    win.title("BCE Studio")
+    win.geometry("680x520")
+    win.minsize(620, 480)
+    frame = ttk.Frame(win, padding=24)
+    frame.pack(fill="both", expand=True)
+    ttk.Label(frame, text="BCE Studio", font=("Segoe UI", 22, "bold")).pack(anchor="w")
+    ttk.Label(frame, text="Local · Windows Native · Experimental").pack(anchor="w", pady=(0, 15))
+    status = tk.StringVar(value="Select an operation. Existing user data is preserved." if preferred is None else preferred)
+    ttk.Label(frame, textvariable=status, wraplength=540, justify="left").pack(anchor="w", fill="x")
+    bar = ttk.Progressbar(frame, mode="indeterminate")
+    bar.pack(fill="x", pady=12)
+    timer = tk.StringVar(value="")
+    ttk.Label(frame, textvariable=timer).pack(anchor="w")
+    confirmed = tk.BooleanVar(value=not verify_archive)
+    if verify_archive:
+        ttk.Checkbutton(frame, variable=confirmed, text="I verified the downloaded archive against its published SHA-256").pack(anchor="w", pady=8)
+    auto = tk.BooleanVar(value=True)
+    if "setup" in actions:
+        ttk.Checkbutton(frame, variable=auto, text="Open BCE Studio after successful installation").pack(anchor="w")
+    events = queue.Queue()
+    stop = threading.Event()
+    active = None
+    started = 0.0
+    timed_out = False
+    mapped = False
+    buttons = {}
+    log = None
+    log_open_error = False
+    final_exit = 0
+    last_heartbeat = 0
+    try:
+        # Exclusive unique file in OS temp; never write into the application or workspace.
+        log = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix="BCE-lifecycle-", suffix=".jsonl", delete=False)
+    except OSError:
+        log_open_error = True
+
+    def journal(event, action, detail=""):
+        # Persist only known event kinds and action, never raw exception paths or user input.
+        if log is not None:
+            try:
+                log.write(json.dumps({"utc_seconds": time.time(), "event": event, "action": action,
+                                      "detail": detail}, ensure_ascii=True) + "\n")
+                log.flush()
+                os.fsync(log.fileno())
+            except OSError:
+                timer.set("Diagnostic journal unavailable")
+
+    if log is not None:
+        ttk.Label(frame, text="Diagnostic journal: " + log.name, wraplength=540).pack(anchor="w", pady=4)
+    elif log_open_error:
+        ttk.Label(frame, text="Diagnostic journal unavailable").pack(anchor="w")
+
+    def controls():
+        for button in buttons.values():
+            button.configure(state="normal" if active is None else "disabled")
+        cancel.configure(state="normal" if active in ("setup", "recover") and not stop.is_set() else "disabled")
+
+    def start(action):
+        nonlocal active, started, timed_out, mapped, last_heartbeat
+        if active is not None:
+            return
+        if not confirmed.get():
+            status.set("Verify the downloaded ZIP using the published checksum before continuing.")
+            return
+        if action == "uninstall" and not messagebox.askyesno("Uninstall", "Remove this verified version and owned shortcut? Your workspace is preserved.", parent=win):
+            return
+        active, started, timed_out, mapped = action, time.monotonic(), False, False
+        last_heartbeat = 0
+        stop.clear()
+        controls()
+        status.set("Starting " + labels[action] + "…")
+        bar.configure(mode="indeterminate")
+        bar.start(15)
+        journal("begin", action)
+        def work():
+            try:
+                code = dispatch(action, lambda kind, message: events.put((kind, message)), stop)
+                if code != 0:
+                    raise RuntimeError("Operation returned exit " + str(code))
+                events.put(("done", ""))
+            except (Exception, SystemExit) as exc:
+                events.put(("error", str(exc)[:800]))
+        threading.Thread(target=work, daemon=False).start()
+
+    def cancel_request():
+        if active in ("setup", "recover"):
+            stop.set()
+            journal("cancel_requested", active)
+            status.set("Cancellation requested. Waiting for a safe staging boundary; activation already in progress may finish.")
+            controls()
+
+    def export_log():
+        if log is None:
+            return
+        target = filedialog.asksaveasfilename(parent=win, defaultextension=".jsonl", filetypes=[("Diagnostic journal","*.jsonl")])
+        if target:
+            try:
+                log.flush()
+                with open(log.name, "rb") as src, open(target, "xb") as dst:
+                    dst.write(src.read())
+            except OSError as exc:
+                messagebox.showerror("Export failed",str(exc),parent=win)
+
+    def close():
+        if active is None:
+            if log is not None:
+                log.close()
+            win.destroy()
+        else:
+            status.set("Operation still owns its resources. Close the Start Center if open, or wait for a safe completion.")
+
+    def poll():
+        nonlocal active, timed_out, mapped, final_exit, last_heartbeat
+        while True:
+            try:
+                kind, value = events.get_nowait()
+            except queue.Empty:
+                break
+            if kind == "copy" and active in ("setup", "recover"):
+                done,total = value
+                if type(done) is int and type(total) is int and 0 <= done <= total:
+                    bar.stop()
+                    bar.configure(mode="determinate", maximum=max(1,total), value=done)
+                    status.set(f"Copying payload · {done:,} / {total:,} bytes (verification follows)")
+                    journal("copy", active, f"{done}/{total}")
+            elif kind in ("progress", "ready", "mapped", "timeout"):
+                if active is None:
+                    continue
+                status.set(value)
+                if kind == "progress":
+                    bar.configure(mode="indeterminate")
+                    bar.start(15)
+                allowed = {"Checking package identity","Verifying package and isolated service startup",
+                           "Verifying source and staging payload","Verifying existing version",
+                           "Verifying staged version and testing Native startup","Version activated and verified",
+                           "Verifying installed payload","Opening verified Start Center"}
+                journal(kind, active, value if value in allowed else "")  # no private paths/URLs
+                if kind in ("mapped", "ready"):
+                    mapped = True
+                    bar.stop()
+                if kind == "timeout":
+                    timed_out = True
+            elif kind in ("done", "error"):
+                previous = active
+                active = None
+                bar.stop()
+                journal(kind, previous)
+                controls()
+                final_exit = 1 if kind == "error" else 0
+                if kind == "error":
+                    status.set("Not completed: " + value + "\nUse Recover for the same verified package if needed.")
+                    messagebox.showerror("BCE operation not completed", value, parent=win)
+                else:
+                    status.set({"setup":"Installed and verified; shortcut published.", "recover":"Recovery completed.",
+                                "center":"Start Center closed.", "verify":"Installed payload verified.",
+                                "uninstall":"Version removed; workspace preserved."}[previous])
+                    if previous in ("setup", "recover") and auto.get() and not stop.is_set() and "center" in actions:
+                        win.after(200, lambda: start("center"))
+        if active is not None:
+            elapsed = int(time.monotonic() - started)
+            timer.set(f"Elapsed: {elapsed} s · " + ("Start Center open" if mapped else "Operation running; progress is phase-based"))
+            if elapsed-last_heartbeat >= 15:
+                journal("ui_heartbeat", active, str(elapsed))
+                last_heartbeat = elapsed
+            if not mapped and elapsed >= (120 if active == "center" else 450) and not timed_out:
+                timed_out = True
+                journal("timeout_warning", active)
+                status.set("Taking longer than expected. No automatic retry or forced termination; waiting for a safe result.")
+        win.after(100, poll)
+
+    labels = {"setup":"Install", "center":"Open BCE Studio", "recover":"Recover", "verify":"Verify", "uninstall":"Uninstall"}
+    row = ttk.Frame(frame)
+    row.pack(fill="x", pady=(14, 4))
+    for action in actions:
+        button = ttk.Button(row, text=labels[action], command=lambda a=action: start(a))
+        button.pack(side="left", padx=(0, 5))
+        buttons[action] = button
+    cancel = ttk.Button(frame, text="Cancel safely", command=cancel_request)
+    cancel.pack(anchor="w")
+    if log is not None:
+        ttk.Button(frame, text="Export diagnostic journal", command=export_log).pack(anchor="w", pady=4)
+    controls()
+    win.protocol("WM_DELETE_WINDOW", close)
+    win.after(100, poll)
+    if initial is not None:
+        win.after(100, lambda: start(initial))
+    win.mainloop()
+    return final_exit

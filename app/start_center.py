@@ -192,7 +192,7 @@ class Session:
         return self.proc.returncode
 
 
-def run(workspace=None, *, probe=False):
+def run(workspace=None, *, probe=False, auto_start=False):
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
@@ -395,6 +395,9 @@ def run(workspace=None, *, probe=False):
                 hold = "HOLD: readiness timeout; no retry."
                 status.set(hold+" Waiting for safe shutdown.")
                 controls()
+        if active and not url and not active.stopping and not hold:
+            phase = active.startup_phases[-1] if active.startup_phases else "starting process"
+            status.set(f"Starting Arena · {phase} · {int(time.monotonic()-started)} s (waiting for verified readiness)")
         win.after(150,tick)
 
     def close():
@@ -428,6 +431,18 @@ def run(workspace=None, *, probe=False):
         finally:
             win.destroy()
     win.after(150,tick)
+    win.update_idletasks()
+    win.update()
+    core.require(win.winfo_ismapped(), "Start Center not mapped")
+    print("BCE START CENTER READY", flush=True)
+    if auto_start:
+        # Explicit launch from the guided entry; never silently choose Reference.
+        native = next((name for name, mode in MODES.items() if mode == ("symbolic", "native")), None)
+        if native is not None:
+            values["mode"].set(native)
+            win.after(100, launch_selected)
+        else:
+            status.set("Native unavailable; select an available route explicitly.")
     win.mainloop()
 
 
@@ -436,5 +451,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--probe", action="store_true")
+    parser.add_argument("--auto-start", action="store_true")
     args = parser.parse_args()
-    run(args.workspace, probe=args.probe)
+    run(args.workspace, probe=args.probe, auto_start=args.auto_start)

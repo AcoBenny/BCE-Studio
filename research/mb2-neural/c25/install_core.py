@@ -305,7 +305,7 @@ def active(root):
     return obj
 
 
-def stage(root, source, raw, expected, *, cancelled=lambda: False):
+def stage(root, source, raw, expected, *, cancelled=lambda: False, progress=None):
     manifest = parse_manifest(raw, expected)
     source = safe_dir(source)
     with locked(root) as root:
@@ -342,7 +342,12 @@ def stage(root, source, raw, expected, *, cancelled=lambda: False):
         write_new(candidate / "manifest.json", raw)
         payload = candidate / "payload"
         payload.mkdir()
+        copied = 0
+        total = sum(item["bytes"] for item in manifest["files"])
+        last_report = 0
         try:
+            if progress is not None:
+                progress(copied, total)
             for item in manifest["files"]:
                 require(not cancelled(), "cancelled")
                 src = source / item["path"]
@@ -359,9 +364,15 @@ def stage(root, source, raw, expected, *, cancelled=lambda: False):
                         require(len(block) <= remaining, "source grew during copy")
                         remaining -= len(block)
                         out.write(block)
+                        copied += len(block)
+                        if progress is not None and (copied-last_report >= 8*1024*1024 or copied == total):
+                            progress(copied,total)
+                            last_report = copied
                     require(remaining == 0, "source shrank during copy")
                     out.flush()
                     os.fsync(out.fileno())
+            if progress is not None:
+                progress(copied,total)
             verify_payload(payload, manifest)
             require(not cancelled(), "cancelled")
             require(not os.path.lexists(dest), "version already exists")

@@ -151,7 +151,7 @@ def center_scope(payload, manifest=None):
     return True
 
 
-def _center(payload, python_rel, launcher_rel, workspace, *, probe=False):
+def _center(payload, python_rel, launcher_rel, workspace, *, probe=False, report=None, auto_start=False):
     core.require(center_scope(payload), "converter scope absent")
     core.require(launcher_rel == "app/launch.py" and python_rel == "runtime/python.exe",
                  "explicit installed Arena runtime and launcher required")
@@ -164,7 +164,35 @@ def _center(payload, python_rel, launcher_rel, workspace, *, probe=False):
     args = [str(python), "-I", "-B", str(center), "--workspace", str(workspace)]
     if probe:
         args.append("--probe")
-    return subprocess.run(args, cwd=payload, env=env, shell=False).returncode == 0
+    if auto_start and not probe:
+        args.append("--auto-start")
+    if report is None or probe:
+        return subprocess.run(args, cwd=payload, env=env, shell=False).returncode == 0
+    report("progress", "Opening verified Start Center")
+    proc = subprocess.Popen(args, cwd=payload, env=env, shell=False,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, errors="replace")
+    mapped = threading.Event()
+    def drain():
+        for line in iter(lambda: proc.stdout.readline(65536), ""):
+            if line.strip() == "BCE START CENTER READY":
+                mapped.set()
+                report("mapped", "Start Center visible; Arena readiness is shown there")
+    reader = threading.Thread(target=drain, daemon=True)
+    reader.start()
+    # Do not terminate an owner session on startup timeout: the child may be
+    # crossing its readiness boundary. UI reports timeout and retains ownership.
+    deadline = time.monotonic() + 120
+    warned = False
+    while proc.poll() is None:
+        if not mapped.is_set() and not warned and time.monotonic() >= deadline:
+            report("timeout", "Start Center not mapped after 120 seconds; waiting safely")
+            warned = True
+        time.sleep(0.1)
+    reader.join(timeout=1)
+    if not reader.is_alive():
+        proc.stdout.close()
+    return mapped.is_set() and proc.returncode == 0
 
 
 def _diagnose(payload, python_rel, launcher_rel, workspace, report):
@@ -212,7 +240,7 @@ def remove_shell(app, a):
         shell.remove(root, app.workspace, programs, a.version, a.digest)
 
 
-def main(argv=None, *, report=None, stop=None):
+def main(argv=None, *, report=None, stop=None, visual=False):
     """Single dispatcher for CLI, graphical installer and installed shortcut."""
     report = report or (lambda kind, message: None)
     p = argparse.ArgumentParser()
@@ -283,7 +311,8 @@ def main(argv=None, *, report=None, stop=None):
                                      "remove previous owned shortcut before changing version")
                         core.require(c["link"] == str(link), "shortcut location changed")
             report("progress", "Verifying package and isolated service startup")
-            app.install(source, raw, a.digest, check)
+            app.install(source, raw, a.digest, check, report=report,
+                        cancelled=stop.is_set if stop is not None else lambda: False)
             report("progress", "Version activated and verified")
             if setup:
                 try:
@@ -305,8 +334,10 @@ def main(argv=None, *, report=None, stop=None):
         elif a.action in ("center", "center-probe"):
             # Hold the same lifecycle and CLI leases for the entire Center
             # session, including all supervised converter child processes.
+            report("progress", "Verifying installed payload")
             app.launch(a.version, a.digest, lambda payload: _center(
-                payload, a.python_rel, a.launcher_rel, app.workspace, probe=a.action == "center-probe"))
+                payload, a.python_rel, a.launcher_rel, app.workspace, probe=a.action == "center-probe",
+                report=report if visual else None, auto_start=visual))
         elif a.action == "diagnose":
             core.require(a.report is not None, "fresh diagnostic report required")
             app.launch(a.version,a.digest,lambda payload:_diagnose(
@@ -324,4 +355,12 @@ def main(argv=None, *, report=None, stop=None):
 
 
 if __name__ == "__main__":
+    # Existing owned Start Menu shortcut passes center; keep the exact
+    # shortcut contract and add the visible launch boundary here.
+    if len(sys.argv) > 1 and sys.argv[1] == "center" and os.name == "nt":
+        import installer_ui
+        request = tuple(sys.argv[1:])
+        raise SystemExit(installer_ui.run_guided(
+            lambda action, report, stop: main([action, *request[1:]], report=report, stop=stop, visual=True),
+            actions=("center",), initial="center"))
     raise SystemExit(main())

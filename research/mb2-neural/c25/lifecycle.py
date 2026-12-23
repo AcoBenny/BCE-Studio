@@ -22,16 +22,22 @@ class Lifecycle:
     def initialize(self):
         return core.init(self.root)
 
-    def install(self, source, raw, expected, launch_check):
+    def install(self, source, raw, expected, launch_check, *, report=None, cancelled=lambda: False):
+        report = report or (lambda kind, message: None)
         manifest = core.parse_manifest(raw, expected)
         ver = manifest["version"]
         root = core.checked_root(self.root)
         dest = root / "versions" / ver
         if os.path.lexists(dest):
             # Resume after publication, never adopt a different package.
+            report("progress", "Verifying existing version")
             core.verify_installed(root, ver, expected)
         else:
-            core.stage(root, source, raw, expected)
+            report("progress", "Verifying source and staging payload")
+            core.stage(root, source, raw, expected, cancelled=cancelled,
+                       progress=lambda done, total: report("copy", (done, total)))
+        core.require(not cancelled(), "cancelled before activation")
+        report("progress", "Verifying staged version and testing Native startup")
         return core.activate(root, ver, expected, launch_check)
 
     def verify(self, ver, expected):

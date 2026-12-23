@@ -5,6 +5,8 @@ No automatic download, model handling, legacy fallback, or release approval.
 """
 import argparse
 import ctypes
+import json
+import sys
 import os
 from pathlib import Path
 import tempfile
@@ -32,7 +34,21 @@ def main(argv=None):
     setup.add_argument("--manifest", required=True, type=Path)
     setup.add_argument("--digest", required=True)
     setup.add_argument("--version", required=True)
+    guided = sub.add_parser("guided")
+    guided.add_argument("--version", required=True)
+    guided.add_argument("--digest", required=True)
+    guided.add_argument("--intent", choices=("setup", "center", "uninstall"))
     args = parser.parse_args(argv)
+    # The package descriptor is a consistency pin shipped inside the externally
+    # verified ZIP, not independent evidence and never a digest of local manifest.
+    bundle = Path(sys.executable).parent if getattr(sys, "frozen", False) else None
+    if args.action is None and bundle is not None:
+        descriptor = bundle / "bce-launch.json"
+        if os.path.lexists(descriptor):
+            core.require(core.no_link(descriptor).st_size <= 1024, "package descriptor size")
+            config = json.loads(descriptor.read_bytes())
+            core.require(type(config) is dict and set(config) == {"version", "digest"}, "package descriptor schema")
+            args = parser.parse_args(["guided", "--version", config["version"], "--digest", config["digest"]])
     if args.action == "probe":
         with tempfile.TemporaryDirectory(prefix="bce-arena-wrapper-probe-") as tmp:
             return installer_ui.run(Path(tmp), probe=True)
@@ -51,6 +67,33 @@ def main(argv=None):
               "--version", args.version, "--digest", args.digest,
               "--python-rel", "runtime/python.exe", "--launcher-rel", "app/launch.py",
               "--cli-rel", "installer/installer_cli.py", "--engine", "native"]
+    if args.action == "guided":
+        core.require(bundle is not None, "guided entry requires packaged executable")
+        def dispatch(action, report, stop):
+            extra = []
+            if action in ("setup", "recover"):
+                report("progress", "Checking package identity")
+                payload = core.safe_dir(bundle / "payload")
+                manifest = bundle / "manifest.json"
+                core.require(core.no_link(manifest).st_size <= core.MAX_MANIFEST, "manifest size")
+                obj = core.parse_manifest(manifest.read_bytes(), args.digest)
+                core.require(obj["version"] == args.version, "version mismatch")
+                core.require(not payload.is_relative_to(root) and not root.is_relative_to(payload)
+                             and not payload.is_relative_to(workspace) and not workspace.is_relative_to(payload),
+                             "payload overlaps owned roots")
+                if not os.path.lexists(workspace):
+                    workspace.mkdir()
+                extra = ["--source", str(payload), "--manifest", str(manifest)]
+            core.safe_dir(workspace)
+            return cli.main([action, *common, *extra], report=report, stop=stop, visual=True)
+        suggestion = {"setup":"Install BCE Studio from this verified package.",
+                      "center":"Open the installed BCE Studio.",
+                      "uninstall":"Uninstall this verified version; workspace is preserved."}.get(args.intent)
+        if suggestion is None:
+            suggestion = ("Installation files detected. Choose Open or Verify; integrity is checked before launch."
+                          if os.path.lexists(root) else "No application root detected. Choose Install to begin.")
+        return installer_ui.run_guided(dispatch, actions=("setup", "center", "recover", "verify", "uninstall"),
+                                       verify_archive=True, preferred=suggestion)
     if args.action == "diagnose":
         core.safe_dir(workspace)
         report=args.report or local/("BCE-Diagnostic-"+uuid.uuid4().hex+".zip")
@@ -75,4 +118,15 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (ValueError, OSError, RuntimeError, TypeError) as exc:
+        if len(sys.argv) == 1 or sys.argv[1] == "guided":
+            import tkinter as tk
+            from tkinter import messagebox
+            window = tk.Tk()
+            window.withdraw()
+            messagebox.showerror("BCE Studio could not start", str(exc), parent=window)
+            window.destroy()
+            raise SystemExit(1)
+        raise
