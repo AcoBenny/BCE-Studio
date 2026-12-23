@@ -1,0 +1,20 @@
+BCE Arena AR09 experimental package — third-party provenance
+Owner software remains all rights reserved (app/LICENSE.txt); the owner permits
+public experimental storage, not a new third-party license grant. Unsigned,
+HOLD_REFERENCE and independent/physical distribution review remain open.
+
+Actual private runtime: python-build-standalone CPython 3.12.16 from
+app/alpha/bootstrap-lock.json, uv-pinned acquisition URL, NumPy 2.5.5 wheel
+SHA-256 pinned there. Exact extracted file inventory, runtime receipt digest
+and source commit are in runtime-provenance.json and the C25 manifest.
+Runtime original licenses and notices are retained; package notice-inventory
+also records actual runtime/build Python/PyInstaller notice bytes.
+The frozen installer has its own build Python and hash-locked PyInstaller
+dependencies; build qualification and packages receipts identify them.
+Rust Native R2.1: app/native-product.json pins exact public PE x64 plus
+app/native/build.json, qualification.json and NOTICES.txt (crate notices).
+No recompilation; Python Reference is explicit, never silent fallback.
+MSVC/BLAS and upstream redistributed component rights require actual
+artifact-specific review; do not infer clearance or signature from hashes.
+No trained model or user data is shipped. Diagnostic creates a small
+deterministic synthetic fixture from the existing C13/C15 source locally.

@@ -167,6 +167,24 @@ def _center(payload, python_rel, launcher_rel, workspace, *, probe=False):
     return subprocess.run(args, cwd=payload, env=env, shell=False).returncode == 0
 
 
+def _diagnose(payload, python_rel, launcher_rel, workspace, report):
+    """Run the manifest-owned private diagnostic, never owner models/data."""
+    core.require(center_scope(payload) and python_rel == "runtime/python.exe"
+                 and launcher_rel == "app/launch.py", "explicit Arena diagnostic scope")
+    python=payload/core.relpath(python_rel)
+    diagnostic=payload/"app/alpha/diagnostic.py"
+    core.no_link(python);core.no_link(diagnostic)
+    report=Path(report)
+    core.require(report.is_absolute() and report.suffix.lower()==".zip" and not os.path.lexists(report),
+                 "fresh absolute diagnostic ZIP required")
+    core.safe_dir(report.parent)
+    core.require(not report.is_relative_to(payload.parent.parent.parent) and
+                 not report.is_relative_to(workspace), "diagnostic report outside managed roots")
+    env={k:v for k,v in os.environ.items() if not k.upper().startswith("PYTHON")}
+    env.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
+    return subprocess.run([str(python),"-I","-B",str(diagnostic),"--report",str(report)],
+                          cwd=payload,env=env,shell=False,timeout=420).returncode==0
+
 def shortcut(app, a):
     import windows_shell as shell
     programs, make_link = shell_paths(app)
@@ -199,7 +217,7 @@ def main(argv=None, *, report=None, stop=None):
     report = report or (lambda kind, message: None)
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=("init", "install", "setup", "recover", "verify",
-                                     "probe", "start", "center", "center-probe", "shortcut", "unshortcut", "uninstall"))
+                                     "probe", "start", "center", "center-probe", "diagnose", "shortcut", "unshortcut", "uninstall"))
     p.add_argument("--root", required=True)
     p.add_argument("--workspace", required=True)
     p.add_argument("--version")
@@ -209,6 +227,7 @@ def main(argv=None, *, report=None, stop=None):
     p.add_argument("--python-rel")
     p.add_argument("--launcher-rel")
     p.add_argument("--cli-rel")
+    p.add_argument("--report", type=Path)
     p.add_argument("--engine", choices=("native", "reference"), default="native")
     a = p.parse_args(argv)
     app = Lifecycle(a.root, a.workspace)
@@ -220,7 +239,7 @@ def main(argv=None, *, report=None, stop=None):
     installing = setup or a.action == "install"
     if a.action != "install" or a.version is not None:
         core.version(a.version)
-    if installing or a.action in ("probe", "start", "center", "center-probe", "shortcut"):
+    if installing or a.action in ("probe", "start", "center", "center-probe", "diagnose", "shortcut"):
         core.require(a.python_rel and a.launcher_rel, "explicit launcher paths required")
     if setup or a.action == "shortcut":
         core.require(a.cli_rel, "explicit installed CLI path required")
@@ -288,6 +307,10 @@ def main(argv=None, *, report=None, stop=None):
             # session, including all supervised converter child processes.
             app.launch(a.version, a.digest, lambda payload: _center(
                 payload, a.python_rel, a.launcher_rel, app.workspace, probe=a.action == "center-probe"))
+        elif a.action == "diagnose":
+            core.require(a.report is not None, "fresh diagnostic report required")
+            app.launch(a.version,a.digest,lambda payload:_diagnose(
+                payload,a.python_rel,a.launcher_rel,app.workspace,a.report))
         elif a.action == "shortcut":
             link = shortcut(app, a)
             report("progress", "Owned shortcut published: " + str(link))

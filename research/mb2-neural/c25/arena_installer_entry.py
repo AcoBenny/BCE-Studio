@@ -8,6 +8,7 @@ import ctypes
 import os
 from pathlib import Path
 import tempfile
+import uuid
 
 import install_core as core
 import installer_cli as cli
@@ -21,10 +22,11 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="action")
     sub.add_parser("ui")
     sub.add_parser("probe")
-    for action in ("verify", "center-probe", "center", "uninstall"):
+    for action in ("verify", "center-probe", "center", "diagnose", "uninstall"):
         command = sub.add_parser(action)
         command.add_argument("--digest", required=True)
         command.add_argument("--version", required=True)
+        if action=="diagnose": command.add_argument("--report",type=Path)
     setup = sub.add_parser("setup")
     setup.add_argument("--payload", required=True, type=Path)
     setup.add_argument("--manifest", required=True, type=Path)
@@ -48,7 +50,12 @@ def main(argv=None):
     common = ["--root", str(root), "--workspace", str(workspace),
               "--version", args.version, "--digest", args.digest,
               "--python-rel", "runtime/python.exe", "--launcher-rel", "app/launch.py",
-              "--cli-rel", "installer/installer_cli.py", "--engine", "reference"]
+              "--cli-rel", "installer/installer_cli.py", "--engine", "native"]
+    if args.action == "diagnose":
+        core.safe_dir(workspace)
+        report=args.report or local/("BCE-Diagnostic-"+uuid.uuid4().hex+".zip")
+        print("BCE diagnostic report: "+str(report),flush=True)
+        return cli.main(["diagnose",*common,"--report",str(report)])
     if args.action != "setup":
         core.safe_dir(workspace)
         return cli.main([args.action, *common])
@@ -63,7 +70,7 @@ def main(argv=None):
     if not os.path.lexists(workspace):
         workspace.mkdir()
     core.safe_dir(workspace)
-    # This candidate ships the qualified reference route; no implicit native fallback.
+    # Exact admitted Native readiness is mandatory; Reference remains explicit in Center.
     return cli.main(["setup", *common, "--source", str(payload), "--manifest", str(manifest)])
 
 

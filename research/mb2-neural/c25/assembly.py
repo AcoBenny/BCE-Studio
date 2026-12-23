@@ -212,7 +212,7 @@ def attach_arena_installer(payload, source_directory=None):
     return {"installer/" + name: "launcher" for name in INSTALLER_MODULES}
 
 
-def attach_arena_application(payload, repo, *, converter=False, native=None):
+def attach_arena_application(payload, repo, *, converter=False, native=None, diagnostic=False):
     """Attach verified Arena source layout only; never build a runtime or engine.
 
     Use a separately authorized fresh payload. The returned roles must join the
@@ -266,6 +266,11 @@ def attach_arena_application(payload, repo, *, converter=False, native=None):
             contents[name] = read_limited(app / name)
         contents["converter-pins.json"] = conv_raw
         contents["converter-scope.txt"] = b"BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE\n"
+    if diagnostic:
+        core.require(converter and native is True, "AR09 exact native and converter scope required")
+        for name in ("diagnostic.py", "telemetry.py", "synthetic_fixture.py", "bootstrap-lock.json"):
+            contents["alpha/"+name] = read_limited(app/"alpha"/name)
+        contents["NOTICES.txt"] = read_limited(app/"alpha/PRODUCT-NOTICES.txt")
     # Raw pinned bytes, not historical theme-mutated copies. The service applies
     # the theme to responses. No artifact or native-runtime acquisition here.
     target.mkdir()

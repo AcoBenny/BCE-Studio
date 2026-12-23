@@ -20,7 +20,12 @@ ROOT=APP.parent
 sys.path[:0]=[str(HERE),str(APP),str(ROOT/"research/bce-executable-memory/BCE-FCR015")]
 import start_center as center
 import telemetry as tm
-import studio_product as sp
+INSTALLED=(ROOT/"installer/install_core.py").is_file()
+if INSTALLED:
+    sp,_=center.arena_converter.source_product()
+    import synthetic_fixture
+else:
+    import studio_product as sp
 
 FIXTURE=ROOT/"research/mb2-neural/c15/tiny-mixed.bcebrain"
 BRAIN_SHA="233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911"
@@ -68,7 +73,7 @@ class Diagnostic:
         print(self.checks[-1]["status"],name,flush=True)
         if not condition: raise AssertionError(name)
     @contextmanager
-    def serve(self,values):
+    def serve(self,values,*,handoff=False):
         mode=values["mode"]; t=time.perf_counter()
         self.current_check="readiness: "+mode
         session=center.Session(center.command_for(values))
@@ -109,7 +114,7 @@ class Diagnostic:
                 self.operations.append(op)
                 if code!=status: raise RuntimeError("HTTP "+str(code)+" for "+path)
                 return result
-            yield call,request
+            yield (call,request,session) if handoff else (call,request)
         except Exception as exc:
             self.failure={"mode":mode,"check":self.current_check,"type":type(exc).__name__}
             raise
@@ -125,7 +130,7 @@ class Diagnostic:
             record["exit_code"]=rc;record["startup_phases"]=list(session.startup_phases);record["startup_frames"]=list(session.startup_frames);self.sessions.append(record)
             self.check("cooperative stop "+mode,rc==0)
 
-    def e2e(self,root,*,workspace=None):
+    def e2e(self,root,*,workspace=None,product=False,primary="reference"):
         data=root/"workspace" if workspace is None else center.core.safe_dir(workspace)
         if workspace is None:
             data.mkdir()
@@ -133,10 +138,17 @@ class Diagnostic:
             center.core.require(not any(data.iterdir()), "installed diagnostic requires disposable empty workspace")
         owner=data/"owner.txt";owner.write_text("unchanged owner data")
         source=root/"tiny.gguf"; converted=root/"converted.bcebrain"
-        sha=sp.fixture_source(FIXTURE,source)
+        if INSTALLED:
+            synthetic_fixture.fixture_model(source,True)
+            sha=digest(source)
+        else:
+            sha=sp.fixture_source(FIXTURE,source)
         self.check("pinned synthetic GGUF identity",sha==SOURCE_SHA)
-        values=dict(mode="Symbolic — reference",workspace=str(data),input="",digest="",profile="alpha",budget="4",target="",create=False)
+        values=dict(mode="Symbolic — "+primary,workspace=str(data),input="",digest="",profile="alpha",budget="4",target="",create=False)
         with self.serve(values) as (call,request):
+            if product:
+                info=call("/arena-info")
+                self.check("explicit primary backend and no fallback",info["engine"]==primary and info["backend"]==("Rust native" if primary=="native" else "Python reference") and center.MODES.get("Symbolic — reference")==("symbolic","reference"))
             facts={"source":"Final isolated synthetic graph","facts":[["edge","alpha","beta"],["edge","beta","gamma"]],"rules":["reach-direct","reach-recursive"]}
             p=call("/preview",facts);rev=call("/commit",{"data":facts,"digest":p["digest"],"rights":True})["revision"]
             q=call("/query",["reach","alpha","gamma"])
@@ -144,7 +156,7 @@ class Diagnostic:
             self.check("anonymous state refused",request("/state")[0] in (403,404))
         symdb=data/"arena-v1"/("rev-"+rev)/"store.db";dbhash=digest(symdb)
         gg=dict(values,mode="GGUF — prepare Brain",input=str(source),digest=sha,target=str(converted),create=True)
-        with self.serve(gg) as (call,request):
+        with self.serve(gg,handoff=True) as (call,request,session):
             self.check("GGUF route scope",call("/converter-state")["mode"]=="gguf")
             i=call("/converter/inspect",{})
             self.check("actual inspection and rights requirement",i["sha256"]==sha and i["decoder_status"]=="SCHEMA_PASS" and i["rights_status"]=="RIGHTS_CONFIRMATION_REQUIRED")
@@ -156,21 +168,31 @@ class Diagnostic:
             self.check("actual GGUF conversion and published digest",converted.is_file() and out["brain_sha256"]==BRAIN_SHA and digest(converted)==BRAIN_SHA)
             self.check("published decoder schema",out["validation"]["status"]=="DECODER_SCHEMA_PASS")
             self.sizes={"source_bytes":source.stat().st_size,"brain_bytes":converted.stat().st_size}
+            if product:
+                cv=session.prepare_brain("c17");hv=session.prepare_brain("hybrid")
+                self.check("verified Start Center handoff",all(v["digest"]==BRAIN_SHA and v["input"]==str(converted) and v["create"] is False for v in (cv,hv)))
+                cv["create"]=True;hv["create"]=True
+                self.check("conversion resource observation",out.get("product_resources",{}).get("scope")=="WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK")
         source.unlink()
         self.check("separate synthetic GGUF no longer present",not source.exists())
-        cv=dict(values,mode="C17 — Brain",input=str(converted),digest=BRAIN_SHA,create=True)
+        if not product: cv=dict(values,mode="C17 — Brain",input=str(converted),digest=BRAIN_SHA,create=True)
         with self.serve(cv) as (call,request):
             self.check("converted Brain admitted",call("/converter-state")["brain_sha256"]==BRAIN_SHA)
             o=call("/converter/run",{"prompt":"ab","limit":3,"persist":False})
             self.check("actual C17 synthetic generation with no separate GGUF",o["route"]=="NEURAL_C17" and o["result"]["selected_ids"]==[9,3,5] and o["truth"] is None)
+            if product:
+                self.check("C17 measured vs estimate and live evaluation",o.get("product_resources",{}).get("scope")=="WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK" and o["receipt"]["resource_plan"]["scope"]=="EXACT_REQUEST_ESTIMATE_NOT_RSS_CAP" and o["receipt"]["evaluated_count"]>0)
             call("/converter/registry",{},status=404)
             self.check("C17 refuses hybrid registry",not (data/"arena-c17-v1/alpha/c19-registry.sqlite").exists())
-        hv=dict(cv,mode="Hybrid — Brain")
+        if not product: hv=dict(cv,mode="Hybrid — Brain")
         with self.serve(hv) as (call,request):
             call("/converter/activate",{"confirm":True})
             payload={"prompt":"ab","limit":3,"persist":True}
             a=call("/converter/run",payload);b=call("/converter/run",payload);c=call("/converter/run",payload)
             self.check("hybrid verified exact reuse",a["observation_state"]=="PENDING" and b["observation_state"]=="VERIFIED" and c["route"]=="EXACT_NEURAL_REUSE" and c["hybrid_cost"]["neural_calls_avoided"]==1)
+            # Exact reuse is not live neural throughput.
+            if product:
+                self.check("Hybrid exact reuse zero evaluations",c["receipt"]["evaluated_count"]==0 and c.get("product_resources",{}).get("scope")=="WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK")
         with self.serve(dict(hv,create=False)) as (call,request):
             self.check("hybrid persistence across Start Center restart",call("/converter/run",payload)["route"]=="EXACT_NEURAL_REUSE")
         with self.serve(values) as (call,request):
@@ -224,11 +246,14 @@ def run(report_path,skip_regression=False):
             report["preview_manifest_sha256"]=digest(manifest)
         report["hardware"]=tm.hardware(report_path.parent)
         report["tk"]=tkinter_probe()
-        report["regression"]={"status":"NOT_RUN"} if skip_regression else regression()
+        if INSTALLED:
+            center.core.require(Path(sys.executable).resolve()==(ROOT/"runtime/python.exe").resolve() and center.launch.native_runtime.available(),"installed Native/private runtime required")
+        report["regression"]={"status":"NOT_RUN"} if skip_regression or INSTALLED else regression()
         with tempfile.TemporaryDirectory(prefix="bce-alpha-diagnostic-") as tmp:
-            d.e2e(Path(tmp))
+            d.e2e(Path(tmp),product=INSTALLED,primary="native" if INSTALLED else "reference")
         report["sizes"]=d.sizes
-        report["status"]="PASS" if len(d.checks)==29 and report["regression"]["status"] in ("PASS","NOT_RUN") and report["tk"]["status"]!="FAIL" else "FAIL"
+        report["product_mode"]="installed-native" if INSTALLED else "source-reference"
+        report["status"]="PASS" if len(d.checks)==(34 if INSTALLED else 29) and report["regression"]["status"] in ("PASS","NOT_RUN") and report["tk"]["status"]!="FAIL" else "FAIL"
     except Exception as e:
         report.update(status="FAIL",error_type=type(e).__name__,failed_check=(d.failure or {}).get("check",d.current_check),failure=d.failure)
     report["wall_seconds"]=time.perf_counter()-begin

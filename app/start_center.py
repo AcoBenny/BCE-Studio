@@ -199,6 +199,8 @@ def run(workspace=None, *, probe=False):
     if launch.packaged_core.is_file():
         arena_converter.installed_scope()
         core.require(workspace is not None, "installed Center requires verified workspace")
+        if (APP/"alpha/diagnostic.py").is_file():
+            core.require(("symbolic","native") in MODES.values(), "AR09 Native unavailable; installed Center held")
     win = tk.Tk()
     win.title("BCE Arena | Start Center")
     win.geometry("780x490")

@@ -16,7 +16,7 @@ from installed_qualification import ROOT, C25, attach_runtime, core, assembly, g
 from windows_installer import known_folder
 import windows_shell
 
-VERSION = "1.0.0-wq04-package"
+VERSION = "1.0.0-ar09-experimental"
 
 def main():
     wanted = {"GITHUB_REPOSITORY": "AcoBenny/BCE-Studio",
@@ -58,8 +58,15 @@ def main():
     payload.mkdir()
     lock = ROOT/"app/alpha/bootstrap-lock.json"
     ps = Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
-    roles = step("arena_layout",lambda:assembly.attach_arena_application(payload,ROOT,converter=True))
+    roles = step("arena_layout",lambda:assembly.attach_arena_application(payload,ROOT,converter=True,native=True,diagnostic=True))
     roles.update(assembly.attach_arena_installer(payload))
+    def source_closure():
+        actual=core.make_manifest(payload,VERSION,roles)
+        pinned=(ROOT/"app/ar09-source-manifest.json").read_bytes()
+        core.require(actual==pinned,"AR09 exact source manifest mismatch")
+        report["source_manifest_sha256"]=core.digest(actual)
+        (evidence/"source-manifest.json").write_bytes(actual)
+    step("source_manifest",source_closure)
     step("runtime_acquisition", lambda: execute([ps,"-NoLogo","-NoProfile","-NonInteractive",
         "-ExecutionPolicy","Bypass","-File",ROOT/"app/alpha/bootstrap.ps1",
         "-AcquireRuntimeOnly","-ApproveDependencyDownload"]))
@@ -82,7 +89,7 @@ def main():
     # outside the package. User must retain package for maintenance commands.
     for name,action in (("Install.cmd","setup"),("Launch.cmd","center"),
                         ("Verify.cmd","verify"),("Uninstall.cmd","uninstall"),
-                        ("Diagnose.cmd","center-probe")):
+                        ("Diagnose.cmd","diagnose"),("CenterProbe.cmd","center-probe")):
         extra = ' --payload "%~dp0payload" --manifest "%~dp0manifest.json"' if action=="setup" else ""
         cmd = ('@echo off\r\nsetlocal DisableDelayedExpansion\r\n'
                '"%~dp0BCE-Arena-Installer.exe" '+action+extra+
@@ -93,19 +100,20 @@ def main():
 Verify the archive SHA-256 independently before extracting; the digest in
 the commands is not a signature or independent trust anchor.
 Extract to a new ordinary folder; double-click Install.cmd, then use Start
-Menu BCE Studio or Launch.cmd. Diagnose.cmd checks mapped Center readiness;
+Menu BCE Studio or Launch.cmd. CenterProbe.cmd checks mapped Center readiness; Diagnose.cmd runs the full
+disposable installed Native / GGUF / C17 / Hybrid diagnostic and writes a ZIP;
 Verify.cmd checks installed integrity. Close BCE before Uninstall.cmd.
 Keep this extracted package for maintenance; uninstall preserves workspace.
 No model weights, cloud inference, global Python install or automatic download.
-Reference route only; real model/physical GPU/independent review not qualified.
-No public redistribution or signing approval. Historical app/NOTICES.txt
-describes a different embeddable Python package; the actual runtime here is
-python-build-standalone + NumPy, with original notice files retained.
+Rust Native R2.1 primary; Python Reference explicitly selectable.
+Real model/physical GPU/independent review not qualified.
+Owner-authorized public experimental storage; no new redistribution license or signing approval.
+The actual runtime is python-build-standalone + NumPy, with original notice files retained.
 The frozen installer incorporates a separate build-host CPython and PyInstaller
 bootloader. Their actual notices and build metadata are collected below.
 """
     core.write_new(package/"README.txt",note.encode("utf-8"))
-    for name in ("qualification.json", "build-packages.json", "python-version.txt"):
+    for name in ("qualification.json", "build-packages.json", "python-version.txt", "source-manifest.json"):
         core.write_new(package/("build-"+name), (evidence/name).read_bytes())
     def collect_notices():
         dest=package/"notices";dest.mkdir()
@@ -142,7 +150,7 @@ bootloader. Their actual notices and build metadata are collected below.
         inv={"status":"OBSERVED_NOT_INDEPENDENTLY_REVIEWED","entries":entries,
              "limitations":["MSVC and bundled native library redistribution review open",
                             "Python source/archive rights and toolchain closure review open",
-                            "historical notices differ from actual runtime"]}
+                            "artifact-specific legal review not independently performed"]}
         data=core.canonical(inv)
         core.write_new(package/"notice-inventory.json",data)
         (evidence/"notice-inventory.json").write_bytes(data)
@@ -190,7 +198,16 @@ bootloader. Their actual notices and build metadata are collected below.
     step("installed_verify",lambda:cmd("Verify.cmd"))
     record=windows_shell.read_record(root)
     core.require(record is not None and " center " in record["contract"]["arguments"],"owned Center shortcut")
-    step("installed_center_readiness",lambda:cmd("Diagnose.cmd"))
+    step("installed_center_readiness",lambda:cmd("CenterProbe.cmd"))
+    diag=evidence/"installed-diagnostic.zip"
+    step("installed_native_diagnostic",lambda:execute([extracted/exe.name,"diagnose",
+         "--version",VERSION,"--digest",expected,"--report",diag]))
+    with zipfile.ZipFile(diag) as z:
+        result=json.loads(z.read("report.json"))
+    core.require(result["status"]=="PASS" and result["product_mode"]=="installed-native"
+                 and len(result["checks"])==34 and all(c["status"]=="PASS" for c in result["checks"]),
+                 "installed Native diagnostic gate")
+    report["installed_diagnostic"]={"checks":34,"sha256":core.file_hash(diag)[1]}
     def workspace_snapshot():
         return {p.relative_to(workspace).as_posix():core.file_hash(p) for p in workspace.rglob("*") if p.is_file()}
     before=workspace_snapshot()
