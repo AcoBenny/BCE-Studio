@@ -24,31 +24,34 @@
 ## app/alpha/diagnostic.py
 
 - L29–30:0 `digest` (FunctionDef)
-- L32–160:0 `Diagnostic` (ClassDef)
-- L33–34:4 `Diagnostic.__init__` (FunctionDef)
-- L35–39:4 `Diagnostic.check` (FunctionDef)
-- L41–108:4 `Diagnostic.serve` (FunctionDef)
-- L59–65:12 `Diagnostic.serve.request` (FunctionDef)
-- L70–93:12 `Diagnostic.serve.call` (FunctionDef)
-- L110–160:4 `Diagnostic.e2e` (FunctionDef)
-- L162–177:0 `regression` (FunctionDef)
-- L179–190:0 `tkinter_probe` (FunctionDef)
-- L192–225:0 `run` (FunctionDef)
-- L227–235:0 `main` (FunctionDef)
+- L33–60:0 `operation_evidence` (FunctionDef)
+- L62–178:0 `Diagnostic` (ClassDef)
+- L63–64:4 `Diagnostic.__init__` (FunctionDef)
+- L65–69:4 `Diagnostic.check` (FunctionDef)
+- L71–126:4 `Diagnostic.serve` (FunctionDef)
+- L89–95:12 `Diagnostic.serve.request` (FunctionDef)
+- L100–111:12 `Diagnostic.serve.call` (FunctionDef)
+- L128–178:4 `Diagnostic.e2e` (FunctionDef)
+- L180–195:0 `regression` (FunctionDef)
+- L197–208:0 `tkinter_probe` (FunctionDef)
+- L210–243:0 `run` (FunctionDef)
+- L245–253:0 `main` (FunctionDef)
 - L1 G01 `app_alpha_diagnostic`
-- L32 G01 `app_alpha_diagnostic_diagnostic`
-- L35 G01 `app_alpha_diagnostic_diagnostic_check`
-- L110 G01 `app_alpha_diagnostic_diagnostic_e2e`
-- L33 G01 `app_alpha_diagnostic_diagnostic_init`
-- L41 G01 `app_alpha_diagnostic_diagnostic_serve`
-- L70 G01 `app_alpha_diagnostic_diagnostic_serve_call`
-- L59 G01 `app_alpha_diagnostic_diagnostic_serve_request`
+- L62 G01 `app_alpha_diagnostic_diagnostic`
+- L65 G01 `app_alpha_diagnostic_diagnostic_check`
+- L128 G01 `app_alpha_diagnostic_diagnostic_e2e`
+- L63 G01 `app_alpha_diagnostic_diagnostic_init`
+- L71 G01 `app_alpha_diagnostic_diagnostic_serve`
+- L100 G01 `app_alpha_diagnostic_diagnostic_serve_call`
+- L89 G01 `app_alpha_diagnostic_diagnostic_serve_request`
 - L29 G01 `app_alpha_diagnostic_digest`
-- L227 G01 `app_alpha_diagnostic_main`
+- L245 G01 `app_alpha_diagnostic_main`
+- L33 G01 `app_alpha_diagnostic_operation_evidence`
 - L1 G01 `app_alpha_diagnostic_rationale_1`
-- L162 G01 `app_alpha_diagnostic_regression`
-- L192 G01 `app_alpha_diagnostic_run`
-- L179 G01 `app_alpha_diagnostic_tkinter_probe`
+- L34 G01 `app_alpha_diagnostic_rationale_34`
+- L180 G01 `app_alpha_diagnostic_regression`
+- L210 G01 `app_alpha_diagnostic_run`
+- L197 G01 `app_alpha_diagnostic_tkinter_probe`
 
 ## app/alpha/installed_probe.py
 

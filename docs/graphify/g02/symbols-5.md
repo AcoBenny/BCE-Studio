@@ -192,6 +192,23 @@
 - L13 G01 `app_test_ar05_carrier_goal_program`
 - L1 G01 `app_test_ar05_carrier_goal_rationale_1`
 
+## app/test_ar08_resources.py
+
+- L22–113:0 `AR08` (ClassDef)
+- L29–62:4 `AR08.test_existing_conversion_and_neural_observation_through_http` (FunctionDef)
+- L64–73:4 `AR08.check_measured` (FunctionDef)
+- L75–88:4 `AR08.test_projection_and_missing_metrics` (FunctionDef)
+- L90–99:4 `AR08.test_existing_governor_refuses_pressure_without_writes` (FunctionDef)
+- L101–113:4 `AR08.test_existing_sampler_page_fault_counters_and_missing` (FunctionDef)
+- L1 G01 `app_test_ar08_resources`
+- L22 G01 `app_test_ar08_resources_ar08`
+- L64 G01 `app_test_ar08_resources_ar08_check_measured`
+- L29 G01 `app_test_ar08_resources_ar08_test_existing_conversion_and_neural_observation_through_http`
+- L90 G01 `app_test_ar08_resources_ar08_test_existing_governor_refuses_pressure_without_writes`
+- L101 G01 `app_test_ar08_resources_ar08_test_existing_sampler_page_fault_counters_and_missing`
+- L75 G01 `app_test_ar08_resources_ar08_test_projection_and_missing_metrics`
+- L1 G01 `app_test_ar08_resources_rationale_1`
+
 ## app/test_native_qualification.py
 
 - L11–39:0 `CandidateIdentity` (ClassDef)
