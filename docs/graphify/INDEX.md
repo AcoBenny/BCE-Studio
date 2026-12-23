@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 555 |
+| app | 592 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -105,18 +105,19 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/one_click_package.py` — 28 / 75
 - `app/alpha/pack_preview.py` — 6 / 22
 - `app/alpha/synthetic_fixture.py` — 10 / 31
-- `app/alpha/telemetry.py` — 18 / 48
+- `app/alpha/telemetry.py` — 31 / 73
 - `app/alpha/tests/test_ar09b_lifecycle_boundary.py` — 5 / 13
 - `app/alpha/tests/test_ar09b_negative.py` — 6 / 14
 - `app/alpha/tests/test_ar09c1_commands.py` — 6 / 12
 - `app/alpha/tests/test_ar09c2_ux.py` — 13 / 30
+- `app/alpha/tests/test_ar09c3_diagnostics.py` — 24 / 55
 - `app/alpha/tests/test_automation.py` — 12 / 33
 - `app/alpha/windows_qualification.py` — 11 / 31
 - `app/ar02d_build.py` — 18 / 75
 - `app/ar02d_product_probe.py` — 4 / 26
 - `app/arena_converter.py` — 29 / 68
 - `app/arena_fcr.py` — 24 / 70
-- `app/arena_service.py` — 17 / 38
+- `app/arena_service.py` — 17 / 41
 - `app/arena_workspace.py` — 7 / 15
 - `app/converter.css` — 0 / 0
 - `app/converter.js` — 11 / 19
