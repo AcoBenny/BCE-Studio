@@ -151,3 +151,8 @@ Aceste AR sunt un overlay de remediere, nu fișe suplimentare de acceptare ASTRA
 ## 6. Reluare
 
 **NEXT AR01 — Capability Contract & Truthful Runtime Dispatch**, numai după solicitarea de execuție. La reluare verifică HEAD și CHECKPOINT; folosește prioritar Instant. Restul AR sunt planificate NOT_RUN. Fluxul experimental E de review drepturi/custodie rămâne independent și nu trebuie repetat din motive de realiniere. Acest document păstrează originalul și propune autoritățile țintă (Rust simbolic opt-in calificat, Main/Second Brain logice, namespaces fără migrare, C17 neural CPU explicit); acestea nu constituie rezultate tehnice observate sau autorizare de distribuție.
+
+
+## 7. Execution handoff — 2026-12-23 (status overlay, original plan preserved)
+
+AR01–AR09a implementation records and scope remain in Mission Control/CHECKPOINT. AR09b owner-authorized experimental delivery PASS; exact Windows candidate publicly downloadable, 18/18 package stages, 34/34 installed diagnostic, 12/12 owner experimental admission. [Final receipt](AR09B-FINAL-RECEIPT.json) and [qualification](AR09B-WINDOWS-QUALIFICATION.md). Rust R2.1 unchanged; C17/Hybrid remain distinct; no real-model qualification. NEXT AR10 physical/independent completion parked until actual target-machine evidence and distinct authorization. Original 60 ASTRA, HOLD_REFERENCE/O2/O3/R2 obligations, independent judgment and Stable gates unchanged. Historical plan above is not a new execution order.

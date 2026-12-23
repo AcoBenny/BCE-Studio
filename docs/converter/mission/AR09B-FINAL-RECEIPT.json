@@ -1,0 +1,663 @@
+{
+  "schema": "BCE-AR09B-FINAL-EXPERIMENTAL-CUSTODY-1",
+  "status": "AR09B_EXPERIMENTAL_DELIVERED",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "development/bce-llm-converter",
+  "source_commit": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+  "workflow": {
+    "run_id": 51380607894,
+    "job_id": 158749067836,
+    "attempt": 1,
+    "runner": "windows-2022",
+    "status": "success",
+    "started_utc": "2026-12-23T16:22:19Z",
+    "completed_utc_approx": "2026-12-23T16:26:44Z",
+    "paid_fallback_used": false,
+    "billing_not_independently_read": true
+  },
+  "evidence_artifact": {
+    "id": 17681439515,
+    "sha256": "6cf62ca3f465671abbf1dcc56a5db983a336716a3717e3e235a5c10ba135d235",
+    "bytes": 470612,
+    "readback_sha256_verified": true,
+    "expires_utc": "2026-12-30T16:26:42Z"
+  },
+  "artifact_member_sha256": {
+    "SHA256SUMS.txt": "54fbbe24e177728899da942af1a4cc132f662a00c5cfd7dc4a71273e567abaed",
+    "build-packages.json": "cf6ec5b791100b49e6117c0b2d13fa5879054ca258284c3c84cc422903cdbe83",
+    "experimental-admission.json": "c19a694fed1b61ac354ecec9a0b448148c98b3812aaeefaa0b730cef856dfed9",
+    "installed-diagnostic.zip": "c511941d0287e48d7edaf6f2a89725ba0bffddba64a0785a4cf573ba24a97f79",
+    "notice-inventory.json": "9c76788537641499def22662810e7c87bba32438ebe4c684022dec36ecab700c",
+    "package-manifest.json": "e38f854277a563b6fa87f359b05418d9a8bf8e401869f5038b59bd13ffa587ad",
+    "package-qualification.json": "a44fa1e15f807ae737a958d37f7ab3d2ad4cf2531e3bc8680b1bc506b3fcbfab",
+    "package-receipt.json": "9c464f40615d51cd97879b226bb1662f5f9876af7619963eccfa32c55da6099b",
+    "python-version.txt": "523968d9382d05205a1e703d2f8288ca2f7304670648818b9a2f959d0470ee15",
+    "qualification.json": "f74dfb991373ce56e1885f1b5f96bb81c4afe988b5e1fdb3656bb170f83143d3",
+    "release-custody.json": "3be7dbb04040b4f31b118f5bb209ffcac4dceb68bb3d1c70b7556251383d6e92",
+    "runtime-paths.json": "099017ae0e8df952bb58ea5d613a5abb190914a6cdd2bb90b83a6855437f44d2",
+    "source-manifest.json": "55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4",
+    "technical-qualification.json": "c0422d4ff6ab5c46e3c23c7826f071f1872cc75fd51d9d1535a8c735f9fc381f"
+  },
+  "wrapper": {
+    "schema": "BCE-ARENA-EXE-INTERNAL-1",
+    "source_commit": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+    "status": "WRAPPER_READY_FOR_PACKAGE",
+    "distribution": "NOT_REVIEWED",
+    "steps": {
+      "venv": {
+        "seconds": 5.0931446,
+        "status": "PASS"
+      },
+      "wheel_closure": {
+        "seconds": 1.9205333,
+        "status": "PASS"
+      },
+      "offline_install": {
+        "seconds": 2.7477648,
+        "status": "PASS"
+      },
+      "pip_check": {
+        "seconds": 0.2346548,
+        "status": "PASS"
+      },
+      "freeze": {
+        "seconds": 9.3117373,
+        "status": "PASS"
+      },
+      "pe_x64": {
+        "seconds": 0.0226073,
+        "status": "PASS"
+      }
+    },
+    "lock_sha256": "4818b14e3a4fb10ef0cb328073ac133cbdd2bd186114a2ede8a1cf5c0f1307c2",
+    "wheels": [
+      {
+        "name": "altgraph-0.17.4-py2.py3-none-any.whl",
+        "sha256": "642743b4750de17e655e6711601b077bc6598dbfa3ba5fa2b2a35ce12b508dff",
+        "bytes": 21212
+      },
+      {
+        "name": "packaging-25.0-py3-none-any.whl",
+        "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+        "bytes": 66469
+      },
+      {
+        "name": "pefile-2023.2.7-py3-none-any.whl",
+        "sha256": "da185cd2af68c08a6cd4481f7325ed600a88f6a813bad9dea07ab3ef73d8d8d6",
+        "bytes": 71791
+      },
+      {
+        "name": "pyinstaller_hooks_contrib-2025.9-py3-none-any.whl",
+        "sha256": "ccbfaa49399ef6b18486a165810155e5a8d4c59b41f20dc5da81af7482aaf038",
+        "bytes": 444283
+      },
+      {
+        "name": "pyinstaller-6.16.0-py3-none-win_amd64.whl",
+        "sha256": "bc10eb1a787f99fea613509f55b902fbd2d8b73ff5f51ff245ea29a481d97d41",
+        "bytes": 1374706
+      },
+      {
+        "name": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+        "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+        "bytes": 30756
+      },
+      {
+        "name": "setuptools-80.9.0-py3-none-any.whl",
+        "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+        "bytes": 1201486
+      }
+    ],
+    "exe": {
+      "name": "BCE-Arena-Installer.exe",
+      "sha256": "531acaee6a90017611b83559ad4713e1a2ce9e285c2a05acd40a53c3041db3fc",
+      "bytes": 12109076
+    }
+  },
+  "package": {
+    "schema": "BCE-ARENA-PACKAGE-1",
+    "source_commit": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+    "parent": "1374fff4f4250b66492a8e6f016cfb479db17dc0",
+    "status": "INTERNAL_PACKAGE_PASS_DISTRIBUTION_HOLD",
+    "steps": {
+      "arena_layout": {
+        "status": "PASS",
+        "seconds": 0.062
+      },
+      "source_manifest": {
+        "status": "PASS",
+        "seconds": 0.078
+      },
+      "runtime_acquisition": {
+        "status": "PASS",
+        "seconds": 36.516
+      },
+      "runtime_receipt": {
+        "status": "PASS",
+        "seconds": 4.437
+      },
+      "payload_manifest": {
+        "status": "PASS",
+        "seconds": 4.86
+      },
+      "legacy_negative": {
+        "status": "PASS",
+        "seconds": 1.5
+      },
+      "frozen_ui": {
+        "status": "PASS",
+        "seconds": 1.89
+      },
+      "notice_collection": {
+        "status": "PASS",
+        "seconds": 2.969
+      },
+      "archive_roundtrip": {
+        "status": "PASS",
+        "seconds": 6.766
+      },
+      "one_click_install": {
+        "status": "PASS",
+        "seconds": 66.609
+      },
+      "installed_verify": {
+        "status": "PASS",
+        "seconds": 4.203
+      },
+      "installed_center_readiness": {
+        "status": "PASS",
+        "seconds": 6.485
+      },
+      "installed_native_diagnostic": {
+        "status": "PASS",
+        "seconds": 16.156
+      },
+      "modified_native_refused": {
+        "status": "PASS",
+        "seconds": 3.766
+      },
+      "missing_runtime_refused": {
+        "status": "PASS",
+        "seconds": 5.875
+      },
+      "powershell_negative": {
+        "status": "PASS",
+        "seconds": 2.406
+      },
+      "owned_shortcut_recovery": {
+        "status": "PASS",
+        "seconds": 27.86
+      },
+      "one_click_uninstall": {
+        "status": "PASS",
+        "seconds": 9.171
+      }
+    },
+    "distribution": "INDEPENDENT_REVIEW_HOLD",
+    "physical": "NOT_RUN",
+    "reused": {
+      "installed_synthetic": "29/29 at 109ffc987b6aa5b4461729b2061cf9e410251c54",
+      "wrapper_prior": "6/6 run 51348650228; fresh wrapper required because old bytes unavailable",
+      "installed_native_prior": "34/34 run 51348650228; prior exact artifact unavailable"
+    },
+    "source_manifest_sha256": "55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4",
+    "manifest_sha256": "e38f854277a563b6fa87f359b05418d9a8bf8e401869f5038b59bd13ffa587ad",
+    "manifest_files": 4451,
+    "runtime_provenance": {
+      "schema": "BCE-ARENA-WQ-INTERNAL-1",
+      "status": "EXPERIMENTAL_HOLD_REFERENCE",
+      "runtime_lock": {
+        "schema": "BCE-ALPHA-DEPS-1",
+        "platform": "windows-x64",
+        "uv_version": "0.13.15",
+        "uv_wheel": "uv-0.13.15-py3-none-win_amd64.whl",
+        "uv_url": "https://files.pythonhosted.org/packages/c6/3b/0c1e2fe29bb0d87f6ba80b278c70f1d6b773646b548c56e8c99c5e48ac4c/uv-0.13.15-py3-none-win_amd64.whl",
+        "uv_sha256": "6183584b554ee33119f58fde4fb7b30bbabc31515a8b4f6bcc7933dc9810c97b",
+        "python_version": "3.12.16",
+        "python_key": "cpython-3.12.16-windows-x86_64-none",
+        "python_url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261211/cpython-3.12.16%2B20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "numpy_version": "2.5.5",
+        "numpy_wheel": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+        "numpy_url": "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+        "numpy_sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30"
+      },
+      "lock_sha256": "7f1ca47fb6f9ac574c9c0996284f4f1dcdbb85b6ab57bddda7dc106bb566ff18",
+      "runtime_receipt_sha256": "4bd5f3977fdd8d93d6729d2acbac36d90047ee2a8b834c9fbca1e2b634ee2419",
+      "source_commit": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+      "release_review": "NOT_RUN",
+      "notice": "Private python-build-standalone runtime, not the historical CPython embeddable package. Upstream license files retained; independent distribution review not performed."
+    },
+    "payload_equivalence": {
+      "files": 4450,
+      "sha256": "5ada646fe722bc3e34c616ba848aa925b94d55859235be08145094aae8ae3042",
+      "previous_4450_sha256": "5ada646fe722bc3e34c616ba848aa925b94d55859235be08145094aae8ae3042",
+      "matches_previous": true,
+      "runtime_receipt_matches_previous": true
+    },
+    "wrapper": {
+      "bytes": 12109076,
+      "sha256": "531acaee6a90017611b83559ad4713e1a2ce9e285c2a05acd40a53c3041db3fc"
+    },
+    "notice_entries": 128,
+    "package_receipt_sha256": "9c464f40615d51cd97879b226bb1662f5f9876af7619963eccfa32c55da6099b",
+    "archive": {
+      "bytes": 50975911,
+      "sha256": "8768ab9e17d759b847e341c09d23e9430ecc75c75db6133a512a4a7b83618b14",
+      "public_upload": false
+    },
+    "installed_diagnostic": {
+      "checks": 34,
+      "sha256": "c511941d0287e48d7edaf6f2a89725ba0bffddba64a0785a4cf573ba24a97f79",
+      "scope": "fresh exact candidate: previous archive not recoverable; previous diagnostic 34/34 retained as historical proof"
+    },
+    "modified_native_exit": 1,
+    "technical_status": "TECHNICAL_PASS",
+    "workspace_baseline": {
+      "owner.txt": [
+        20,
+        "bdc6626cb080bbaacba89caae9800ecbeb6c41fcade3bcd1e55135d550a5e39e"
+      ]
+    },
+    "missing_runtime_exit": 1,
+    "powershell_negative_exit": 37,
+    "workspace_preserved": true
+  },
+  "diagnostic": {
+    "status": "PASS",
+    "product_mode": "installed-native",
+    "checks": [
+      {
+        "name": "pinned synthetic GGUF identity",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit primary backend and no fallback",
+        "status": "PASS"
+      },
+      {
+        "name": "symbolic import -> persisted revision -> proof",
+        "status": "PASS"
+      },
+      {
+        "name": "anonymous state refused",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP GGUF \u2014 prepare Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "GGUF route scope",
+        "status": "PASS"
+      },
+      {
+        "name": "actual inspection and rights requirement",
+        "status": "PASS"
+      },
+      {
+        "name": "conversion without grant refused",
+        "status": "PASS"
+      },
+      {
+        "name": "explicit fixture rights grant",
+        "status": "PASS"
+      },
+      {
+        "name": "actual GGUF conversion and published digest",
+        "status": "PASS"
+      },
+      {
+        "name": "published decoder schema",
+        "status": "PASS"
+      },
+      {
+        "name": "verified Start Center handoff",
+        "status": "PASS",
+        "detail": {
+          "c17": {
+            "digest": true,
+            "path": true,
+            "explicit_mode": true,
+            "create_refused": true
+          },
+          "hybrid": {
+            "digest": true,
+            "path": true,
+            "explicit_mode": true,
+            "create_refused": true
+          }
+        }
+      },
+      {
+        "name": "conversion resource observation",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop GGUF \u2014 prepare Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "separate synthetic GGUF no longer present",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP C17 \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "converted Brain admitted",
+        "status": "PASS"
+      },
+      {
+        "name": "actual C17 synthetic generation with no separate GGUF",
+        "status": "PASS"
+      },
+      {
+        "name": "C17 measured vs estimate and live evaluation",
+        "status": "PASS"
+      },
+      {
+        "name": "C17 refuses hybrid registry",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop C17 \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP Hybrid \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "hybrid verified exact reuse",
+        "status": "PASS"
+      },
+      {
+        "name": "Hybrid exact reuse zero evaluations",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop Hybrid \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP Hybrid \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "hybrid persistence across Start Center restart",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop Hybrid \u2014 Brain",
+        "status": "PASS"
+      },
+      {
+        "name": "readiness + browser shell + CSP Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "symbolic revision preserved after other modes",
+        "status": "PASS"
+      },
+      {
+        "name": "cooperative stop Symbolic \u2014 native",
+        "status": "PASS"
+      },
+      {
+        "name": "separate workspace roots and owner file",
+        "status": "PASS"
+      }
+    ],
+    "fixture_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+    "source_sha256": "4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6",
+    "full_report": "release asset installed-diagnostic.zip; exact SHA256 in package report"
+  },
+  "experimental_admission": {
+    "schema": "BCE-AR09B-EXPERIMENTAL-NOTICE-ADMISSION-1",
+    "status": "OWNER_EXPERIMENTAL_ELIGIBLE",
+    "checks": {
+      "notice_inventory_exact": true,
+      "numpy_wheel_license": true,
+      "numpy_no_unresolved_lgpl_component": true,
+      "gcc_exception_if_named": true,
+      "python_license": true,
+      "build_python_notices": true,
+      "pyinstaller_license": true,
+      "native_notices": true,
+      "known_runtime_dll_inventory": true,
+      "unchanged_native": true,
+      "no_model_or_keys": true,
+      "public_ca_bundle_only": true
+    },
+    "actual_dlls": [
+      "runtime/DLLs/libcrypto-3-x64.dll",
+      "runtime/DLLs/libffi-8.dll",
+      "runtime/DLLs/libssl-3-x64.dll",
+      "runtime/DLLs/sqlite3.dll",
+      "runtime/DLLs/tcl86t.dll",
+      "runtime/DLLs/tk86t.dll",
+      "runtime/DLLs/zlib1.dll",
+      "runtime/Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "runtime/Lib/site-packages/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "runtime/python3.dll",
+      "runtime/python312.dll",
+      "runtime/tcl/dde1.4/tcldde14.dll",
+      "runtime/tcl/reg1.3/tclreg13.dll",
+      "runtime/tcl/tix8.4.3/tix84.dll",
+      "runtime/vcruntime140.dll",
+      "runtime/vcruntime140_1.dll"
+    ],
+    "owner_msvc_redistribution_confirmed": true,
+    "scope": "owner-authorized experimental distribution, internal artifact-specific notice checks, not independent legal review",
+    "sources": {
+      "python_build": "https://github.com/astral-sh/python-build-standalone/tree/20261211",
+      "python_license": "https://docs.python.org/3.12/license.html",
+      "numpy": "https://github.com/numpy/numpy/tree/v2.5.5",
+      "openblas": "https://github.com/OpenMathLib/OpenBLAS",
+      "openblas_wheel_builds": "https://github.com/MacPython/openblas-libs",
+      "gcc_runtime": "https://gcc.gnu.org/git/",
+      "pyinstaller": "https://pyinstaller.org/en/stable/license.html",
+      "msvc": "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files"
+    },
+    "independent_review": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "real_model": "HOLD_REFERENCE"
+  },
+  "release_custody": {
+    "status": "PUBLIC_EXPERIMENTAL_CUSTODY_VERIFIED",
+    "tag": "bce-ar09b-experimental-51380607894",
+    "url": "https://github.com/AcoBenny/BCE-Studio/releases/tag/bce-ar09b-experimental-51380607894",
+    "direct_download_url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/BCE-Arena-Windows-x64-experimental.zip",
+    "source_commit": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+    "archive_sha256": "8768ab9e17d759b847e341c09d23e9430ecc75c75db6133a512a4a7b83618b14",
+    "bytes": 50975911,
+    "actual_download": true,
+    "anonymous_download": true,
+    "draft": false,
+    "prerelease": true,
+    "public": true,
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099313",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-23T16:25:39Z",
+        "digest": "sha256:8768ab9e17d759b847e341c09d23e9430ecc75c75db6133a512a4a7b83618b14",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO4x",
+        "label": "",
+        "name": "BCE-Arena-Windows-x64-experimental.zip",
+        "size": 50975911,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:43Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/BCE-Arena-Windows-x64-experimental.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099428",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:40Z",
+        "digest": "sha256:c19a694fed1b61ac354ecec9a0b448148c98b3812aaeefaa0b730cef856dfed9",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO6k",
+        "label": "",
+        "name": "experimental-admission.json",
+        "size": 2116,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:40Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/experimental-admission.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099424",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-23T16:25:40Z",
+        "digest": "sha256:c511941d0287e48d7edaf6f2a89725ba0bffddba64a0785a4cf573ba24a97f79",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO6g",
+        "label": "",
+        "name": "installed-diagnostic.zip",
+        "size": 11850,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:40Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/installed-diagnostic.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099430",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:40Z",
+        "digest": "sha256:9c76788537641499def22662810e7c87bba32438ebe4c684022dec36ecab700c",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO6m",
+        "label": "",
+        "name": "notice-inventory.json",
+        "size": 26837,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:40Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/notice-inventory.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099321",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:39Z",
+        "digest": "sha256:e38f854277a563b6fa87f359b05418d9a8bf8e401869f5038b59bd13ffa587ad",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO45",
+        "label": "",
+        "name": "package-manifest.json",
+        "size": 742964,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:44Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/package-manifest.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929104750",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:26:38Z",
+        "digest": "sha256:a44fa1e15f807ae737a958d37f7ab3d2ad4cf2531e3bc8680b1bc506b3fcbfab",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YQNu",
+        "label": "",
+        "name": "package-qualification.json",
+        "size": 5329,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:26:39Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/package-qualification.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099497",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:40Z",
+        "digest": "sha256:f74dfb991373ce56e1885f1b5f96bb81c4afe988b5e1fdb3656bb170f83143d3",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO7p",
+        "label": "",
+        "name": "qualification.json",
+        "size": 2213,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:41Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/qualification.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099322",
+        "contentType": "text/plain; charset=utf-8",
+        "createdAt": "2026-12-23T16:25:39Z",
+        "digest": "sha256:54fbbe24e177728899da942af1a4cc132f662a00c5cfd7dc4a71273e567abaed",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO46",
+        "label": "",
+        "name": "SHA256SUMS.txt",
+        "size": 106,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:39Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/SHA256SUMS.txt"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099319",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:39Z",
+        "digest": "sha256:55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO43",
+        "label": "",
+        "name": "source-manifest.json",
+        "size": 11864,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:39Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/source-manifest.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/929099334",
+        "contentType": "application/json",
+        "createdAt": "2026-12-23T16:25:39Z",
+        "digest": "sha256:c0422d4ff6ab5c46e3c23c7826f071f1872cc75fd51d9d1535a8c735f9fc381f",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm843YO5G",
+        "label": "",
+        "name": "technical-qualification.json",
+        "size": 4869,
+        "state": "uploaded",
+        "updatedAt": "2026-12-23T16:25:39Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/technical-qualification.json"
+      }
+    ]
+  },
+  "release_api": {
+    "id": 494881638,
+    "asset_id": 929099313,
+    "tag": "bce-ar09b-experimental-51380607894",
+    "target_commitish": "278db427488b567e7ebc0c9370eb3d40a6c520bf",
+    "draft": false,
+    "prerelease": true,
+    "all_10_asset_sha256_size_matches": true
+  },
+  "graphify": {
+    "run": 51380688472,
+    "source": "ca3a5113b480de6ef07158532623587319acc6c8",
+    "graph_commit": "0a34147a0fe20e210416426359439f90a430f759",
+    "status": "PASS_FRESH",
+    "nodes": 8493,
+    "links": 25470,
+    "g02_files": 780,
+    "g02_parsed": 4,
+    "g02_reused": 776,
+    "cross_links": 531,
+    "graph_sha256": "639351ca33dadea9935dffb0c41919c5c727429047223e1bc05ae3c3aaebd69f",
+    "semantic_tokens": 0
+  },
+  "limitations": {
+    "stable": false,
+    "signed": false,
+    "real_model": "HOLD_REFERENCE",
+    "independent": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "artifact_specific_independent_legal_review": "NOT_RUN",
+    "persistent_interactive_user_acceptance": "NOT_RUN",
+    "scope": "internal hosted Windows synthetic package; no claim about large GGUF, physical machine, independent qualification or Stable"
+  }
+}
