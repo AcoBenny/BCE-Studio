@@ -29,6 +29,36 @@ SOURCE_SHA="4eb9bb6c24bfc58e2ccd7e857ba8d464149041f837f6893ea954e10b7468e3b6"
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+
+def operation_evidence(result, elapsed):
+    """Same allowlisted engine receipt and measured projection as Arena."""
+    op={}
+    if type(result) is not dict:
+        return op
+    if result.get("failure_hint") in ("DESTINATION_NONCANONICAL", "DESTINATION_OCCUPIED_OR_ALIAS",
+            "DESTINATION_IDENTITY_CHANGED", "DESTINATION_PUBLICATION_COLLISION"):
+        op["failure_hint"] = result["failure_hint"]
+    receipt=result.get("receipt")
+    if type(receipt) is dict:
+        op["engine_receipt"]=sp.receipt.redact(receipt)
+        evaluated=op["engine_receipt"].get("evaluated_count")
+        if type(evaluated) is int:
+            op["evaluated_positions"]=evaluated
+            op["evaluated_positions_per_request_second"]=evaluated/max(elapsed,1e-9)
+            op["evaluation_rate_scope"]="live evaluated positions per whole HTTP request; includes prompt"
+    cost=result.get("hybrid_cost")
+    if type(cost) is dict:
+        op["hybrid_cost"]=sp.receipt.redact({"hybrid_cost":cost}).get("hybrid_cost",{})
+    observed=center.arena_converter.measured_resources(result.get("product_resources"))
+    if observed is not None:
+        op["product_resources"]=observed
+    generated=result.get("result")
+    if type(generated) is dict and type(generated.get("selected_ids")) is list:
+        op["selected_tokens"]=len(generated["selected_ids"])
+        op["selected_tokens_per_request_second"]=op["selected_tokens"]/max(elapsed,1e-9)
+        op["selected_rate_scope"]="returned selections per whole HTTP request; not decoder throughput"
+    return op
+
 class Diagnostic:
     def __init__(self):
         self.checks=[];self.sessions=[];self.operations=[];self.failure=None;self.current_check=None
@@ -75,19 +105,7 @@ class Diagnostic:
                 op={"mode":mode,"route":path,"http_status":code,"request_seconds":elapsed}
                 try: result=json.loads(raw)
                 except ValueError: result={}
-                if isinstance(result,dict):
-                    # Existing C20/C21 redacted Resource Governor and hybrid receipts.
-                    if result.get("failure_hint") in ("DESTINATION_NONCANONICAL", "DESTINATION_OCCUPIED_OR_ALIAS",
-                            "DESTINATION_IDENTITY_CHANGED", "DESTINATION_PUBLICATION_COLLISION"):
-                        op["failure_hint"] = result["failure_hint"]
-                    receipt=result.get("receipt")
-                    if isinstance(receipt,dict): op["engine_receipt"]=sp.receipt.redact(receipt)
-                    cost=result.get("hybrid_cost")
-                    if isinstance(cost,dict): op["hybrid_cost"]=sp.receipt.redact({"hybrid_cost":cost}).get("hybrid_cost",{})
-                    generated=result.get("result")
-                    if isinstance(generated,dict) and isinstance(generated.get("selected_ids"),list):
-                        op["selected_tokens"]=len(generated["selected_ids"])
-                        op["selected_tokens_per_request_second"]=op["selected_tokens"]/max(elapsed,1e-9)
+                op.update(operation_evidence(result,elapsed))
                 self.operations.append(op)
                 if code!=status: raise RuntimeError("HTTP "+str(code)+" for "+path)
                 return result

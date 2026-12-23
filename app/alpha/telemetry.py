@@ -29,7 +29,8 @@ def windows_process(pid):
         out={}
         m=Memory();m.cb=C.sizeof(m)
         if p.GetProcessMemoryInfo(h,C.byref(m),m.cb):
-            out.update(rss_bytes=m.ws,peak_working_set_bytes=m.peak_ws,private_bytes=m.private)
+            out.update(rss_bytes=m.ws,peak_working_set_bytes=m.peak_ws,private_bytes=m.private,
+                       page_faults_total=m.faults)
         io=Io()
         if k.GetProcessIoCounters(h,C.byref(io)):
             out.update(process_read_bytes=io.read_bytes,process_write_bytes=io.write_bytes)
@@ -45,14 +46,22 @@ def linux_process(pid):
     try:
         for line in Path(f"/proc/{pid}/status").read_text().splitlines():
             key,_,value=line.partition(":")
-            if key in ("VmRSS","VmHWM"):
-                out[{"VmRSS":"rss_bytes","VmHWM":"peak_working_set_bytes"}[key]]=int(value.split()[0])*1024
+            names={"VmRSS":"rss_bytes","VmHWM":"peak_working_set_bytes",
+                   "RssAnon":"rss_anon_bytes","RssFile":"rss_file_bytes"}
+            if key in names:
+                out[names[key]]=int(value.split()[0])*1024
         fields=Path(f"/proc/{pid}/stat").read_text().rsplit(")",1)[1].split()
         out["process_cpu_seconds"]=(int(fields[11])+int(fields[12]))/os.sysconf("SC_CLK_TCK")
+        # /proc stat starts at field 3 after the parenthesized comm.
+        out["page_faults_minor"]=int(fields[7])
+        out["page_faults_major"]=int(fields[9])
+        out["page_faults_total"]=out["page_faults_minor"]+out["page_faults_major"]
         for line in Path(f"/proc/{pid}/io").read_text().splitlines():
             key,_,value=line.partition(":")
-            if key in ("rchar","wchar"):
-                out[{"rchar":"process_read_bytes","wchar":"process_write_bytes"}[key]]=int(value)
+            names={"rchar":"process_read_bytes","wchar":"process_write_bytes",
+                   "read_bytes":"process_storage_read_bytes","write_bytes":"process_storage_write_bytes"}
+            if key in names:
+                out[names[key]]=int(value)
     except (OSError,ValueError,IndexError): pass
     return out
 
@@ -156,7 +165,9 @@ class Sampler:
     def summary(self):
         cols={}
         for key in ("rss_bytes","peak_working_set_bytes","private_bytes","process_cpu_seconds",
-                    "process_read_bytes","process_write_bytes","available_ram_bytes"):
+                    "process_read_bytes","process_write_bytes","available_ram_bytes",
+                    "rss_anon_bytes","rss_file_bytes","page_faults_total","page_faults_minor","page_faults_major",
+                    "process_storage_read_bytes","process_storage_write_bytes"):
             nums=[x[key] for x in self.samples if key in x]
             if nums: cols[key]={"initial":nums[0],"last":nums[-1],"max":max(nums),"mean":sum(nums)/len(nums),"delta":nums[-1]-nums[0],"count":len(nums)}
             else: cols[key]={"status":"UNAVAILABLE"}
@@ -180,6 +191,7 @@ class Sampler:
         gpu_summary={k:{f:{"max":max(v),"mean":sum(v)/len(v),"count":len(v)} for f,v in fields.items()} for k,fields in gpu_summary.items()}
         return {"scope":"exact supervised service process, sampled; IO counters not physical SSD",
                 "samples":len(self.samples),"sample_interval_seconds":self.interval,"sample_cap":self.max_samples,
+                "counter_scope":"OS process counters; peak working set is lifetime; page faults cumulative; Linux storage bytes are not device attribution",
                 "columns":cols,"series":self.samples,"process_cpu_percent_one_core_equivalent":cpu_percent,"system_cpu_percent":system_pct,
                 "gpu_device_sampled_summary":gpu_summary or "UNAVAILABLE","gpu_series":self.gpu_samples,"ttft":"UNAVAILABLE (nonstreaming HTTP)",
                 "physical_ssd_io":"UNAVAILABLE","cpu_temperature":"UNAVAILABLE","gpu_process_vram":"UNAVAILABLE"}

@@ -1,6 +1,7 @@
 """Arena C17 and H1–H4 adapters; explicit experimental installed scope."""
 from contextlib import contextmanager
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -22,6 +23,39 @@ progressive_compiler registry_validation resource_plan studio_product studio_rig
 
 
 INSTALLED_SCOPE = b"BCE-ARENA-INSTALLED-CONVERTER-1:EXPERIMENTAL_HOLD_REFERENCE\n"
+
+
+def measured_resources(raw):
+    """Project existing C20 observations, not a second sampler or RAM governor.
+
+    Native counter names/units are retained so Windows transfer counters are
+    never equated with Linux storage accounting. No paths, prompts, arbitrary
+    strings or nonfinite measurements are admitted into the shareable result.
+    The same projection is safe to apply again in Alpha diagnostics.
+    """
+    if type(raw) is not dict:
+        return None
+    counters = ("VmRSS","VmHWM","RssAnon","RssFile","read_bytes","write_bytes",
+                "rchar","wchar","workingSet","peakWorkingSet","privateBytes",
+                "readTransfer","writeTransfer","availPhys","totalPhys","loadPercent")
+    def snapshot(value):
+        if type(value) is not dict:
+            return {}
+        return {k:value[k] for k in counters if type(value.get(k)) is int
+                and 0 <= value[k] <= (100 if k == "loadPercent" else 2**63-1)}
+    result = {"process_before":snapshot(raw.get("process_before")),
+              "process_after":snapshot(raw.get("process_after"))}
+    for key in ("wall_seconds","cpu_seconds"):
+        value=raw.get(key)
+        if type(value) in (int,float) and 0 <= value <= 2**63-1 and math.isfinite(value):
+            result[key]=value
+    if not any(result.values()) and not any(k in result for k in ("wall_seconds","cpu_seconds")):
+        return None
+    result.update(scope="WHOLE_PROCESS_BEFORE_AFTER_NOT_OPERATION_PEAK",
+                  io_scope="OS_PROCESS_COUNTERS_NOT_PHYSICAL_SSD",
+                  counter_units="BYTES_EXCEPT_loadPercent_PERCENT",
+                  timing_scope="MEASURED_C20_INNER_OPERATION")
+    return result
 
 
 def installed_scope():
@@ -216,6 +250,9 @@ class Adapter:
                                "selected_ids", "generated_ids") if k in out["result"]}
         if "receipt" in out:
             result["receipt"] = self.redact(out["receipt"])
+        observed = measured_resources(out.get("product_resources"))
+        if observed is not None:
+            result["product_resources"] = observed
         if "hybrid_cost" in out:
             result["hybrid_cost"] = self.redact({"hybrid_cost": out["hybrid_cost"]}).get("hybrid_cost", {})
         return result
@@ -286,6 +323,9 @@ class ConversionAdapter:
         result["truth"] = None
         if "receipt" in out:
             result["receipt"] = self.redact(out["receipt"])
+        observed = measured_resources(out.get("product_resources"))
+        if observed is not None:
+            result["product_resources"] = observed
         if "validation" in out:
             validation = out["validation"]
             result["validation"] = {k: validation[k] for k in ("status", "sha256", "source_sha256",

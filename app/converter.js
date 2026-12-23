@@ -29,6 +29,34 @@ function showInspection(data) {
     "Evidence SHA-256: " + data.rights_evidence_digest].filter(Boolean).join("\n");
   $("target-state").textContent = data.target_state;
 }
+
+function renderResources(data) {
+  const measured = data.product_resources, receipt = data.receipt || {}, plan = receipt.resource_plan;
+  const mib = value => Number.isFinite(value) && value >= 0 ? (value / 1048576).toFixed(2) + " MiB" : "Unavailable";
+  const seconds = value => Number.isFinite(value) && value >= 0 ? value.toFixed(3) + " s" : "Unavailable";
+  const lines = [];
+  if (Number.isFinite(receipt.wall_seconds)) lines.push("Operation elapsed: " + seconds(receipt.wall_seconds));
+  if (plan) {
+    lines.push("Estimated additional RAM: " + mib(plan.additional_ram_bytes) +
+      " · reserve: " + mib(plan.reserve_ram_bytes) + " (not an RSS cap)");
+    lines.push("Estimated KV: " + mib(plan.kv_bytes) + " · cache limit: " + mib(plan.cache_budget_bytes));
+    lines.push("Estimated additional disk: " + mib(plan.additional_disk_bytes) +
+      " · already allocated: " + mib(plan.already_allocated_disk_bytes));
+  }
+  if (measured) {
+    const before = measured.process_before || {}, after = measured.process_after || {};
+    lines.push("Observed process RAM before → after: " + mib(before.VmRSS ?? before.workingSet) +
+      " → " + mib(after.VmRSS ?? after.workingSet));
+    lines.push("Observed lifetime peak: " + mib(after.VmHWM ?? after.peakWorkingSet) +
+      " · private bytes: " + mib(after.privateBytes));
+    lines.push("Measured inner work: " + seconds(measured.wall_seconds) + " · CPU: " + seconds(measured.cpu_seconds));
+  } else lines.push("Process observations unavailable for this request.");
+  if (Number.isInteger(receipt.evaluated_count)) lines.push("Live evaluated positions: " + receipt.evaluated_count +
+      (data.route === "EXACT_NEURAL_REUSE" ? " (exact reuse)" : ""));
+  if (receipt.reason_code && receipt.reason_code !== "OK") lines.push("Admission / result: " + receipt.reason_code);
+  $("resources").textContent = lines.join("\n");
+}
+
 async function request(path, body) {
   const headers = {"X-BCE-Session": token};
   const options = {headers, cache: "no-store"};
@@ -38,6 +66,7 @@ async function request(path, body) {
   }
   const response = await fetch(path, options);
   const data = await response.json();
+  if (body !== undefined) renderResources(data);
   if (!response.ok) {
     $("receipt").textContent = JSON.stringify(data.receipt || {}, null, 2);
     throw new Error(data.error || "Request refused");
@@ -48,6 +77,7 @@ async function call(op, payload, registry = false) {
   if (busy || !mode) return;
   busy = true; buttons(true); $("status").textContent = "Working…";
   $("receipt").textContent = "";
+  $("resources").textContent = "";
   try {
     const data = await request("/converter/" + op, payload);
     $("status").textContent = [data.status, data.route, data.observation_state,
