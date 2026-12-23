@@ -1,0 +1,128 @@
+# AR09b owner-authorized single native job; draft custody only until rights review.
+name: BCE AR09b experimental Windows package (once)
+on:
+  push:
+    branches: [development/bce-llm-converter]
+    paths: ['.github/workflows/bce-ar09b-windows-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bce-ar09b-windows-once
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '4da4aa81d0bb80535184b68e5949b29c0a7e430c' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          clean: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+      - name: Hash-pinned closure and experimental wrapper freeze
+        id: qualification
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne '4da4aa81d0bb80535184b68e5949b29c0a7e430c') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $evidence = Join-Path $stage evidence
+          $wheels = Join-Path $stage wheels
+          New-Item -ItemType Directory -Path $evidence,$wheels | Out-Null
+          $lock = Join-Path $PWD 'research/mb2-neural/c25/arena-wrapper-build-requirements.txt'
+          $c25 = Join-Path $PWD 'research/mb2-neural/c25'
+          $report = [ordered]@{ schema='BCE-ARENA-EXE-INTERNAL-1'; source_commit=$env:GITHUB_SHA; status='HOLD'; distribution='NOT_REVIEWED'; steps=[ordered]@{}; lock_sha256=(Get-FileHash -Algorithm SHA256 $lock).Hash.ToLowerInvariant() }
+          function Save-Report { $report | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $evidence qualification.json) }
+          function Native-Step($name,[scriptblock]$action) {
+            $sw=[Diagnostics.Stopwatch]::StartNew()
+            try { & $action; if ($LASTEXITCODE -ne 0) { throw "$name exit $LASTEXITCODE" }; $report.steps[$name]=@{status='PASS';seconds=$sw.Elapsed.TotalSeconds} }
+            catch { $report.steps[$name]=@{status='FAIL';detail=$_.Exception.Message}; throw }
+            finally { Save-Report }
+          }
+          Save-Report
+          Native-Step 'venv' { py -3.12 -m venv (Join-Path $stage venv) }
+          $py = Join-Path $stage 'venv/Scripts/python.exe'
+          Native-Step 'wheel_closure' { & $py -m pip download --disable-pip-version-check --require-hashes --only-binary=:all: -r $lock -d $wheels }
+          $report.wheels = @(Get-ChildItem $wheels -File | ForEach-Object { @{name=$_.Name;bytes=$_.Length;sha256=(Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLowerInvariant()} })
+          Save-Report
+          Native-Step 'offline_install' { & $py -m pip install --no-index --find-links $wheels --require-hashes --only-binary=:all: -r $lock }
+          Native-Step 'pip_check' { & $py -m pip check }
+          & $py -VV | Set-Content -Encoding utf8 (Join-Path $evidence python-version.txt)
+          & $py -m pip list --format=json | Set-Content -Encoding utf8 (Join-Path $evidence build-packages.json)
+          Native-Step 'freeze' {
+            & $py -m PyInstaller --clean --noconfirm --noupx --onefile --name BCE-Arena-Installer --distpath (Join-Path $stage dist) --workpath (Join-Path $stage work) --specpath (Join-Path $stage spec) --paths $c25 (Join-Path $c25 arena_installer_entry.py)
+          }
+          $exe = Join-Path $stage 'dist/BCE-Arena-Installer.exe'
+          $report.exe = @{name='BCE-Arena-Installer.exe';bytes=(Get-Item $exe).Length;sha256=(Get-FileHash -Algorithm SHA256 $exe).Hash.ToLowerInvariant()}
+          Save-Report
+          Native-Step 'pe_x64' { & $py -c "import struct,sys; b=open(sys.argv[1],'rb').read(4096); p=struct.unpack_from('<I',b,60)[0]; assert b[:2]==b'MZ' and b[p:p+4]==b'PE\x00\x00' and struct.unpack_from('<H',b,p+4)[0]==0x8664" $exe }
+          # Prior UI/legacy PASS reused historically; new package tests verify the changed wrapper.
+          $report.status='WRAPPER_READY_FOR_PACKAGE'
+          Save-Report
+          # Freeze receipt explicitly carried into package and evidence.
+          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') '4da4aa81d0bb80535184b68e5949b29c0a7e430c' $stage
+          if ($LASTEXITCODE -ne 0) { throw "Package qualification failed: $LASTEXITCODE" }
+          exit 0
+      - name: Durable draft custody and actual download verification
+        id: custody
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $evidence = Join-Path $stage evidence
+          $archive = Join-Path $stage BCE-Arena-Windows-x64-experimental.zip
+          $report = Get-Content -Raw (Join-Path $evidence package-qualification.json) | ConvertFrom-Json
+          if ($report.status -ne 'INTERNAL_PACKAGE_PASS_DISTRIBUTION_HOLD' -or $report.installed_diagnostic.checks -ne 34) { throw 'Qualification not eligible for custody' }
+          $hash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($hash -ne $report.archive.sha256) { throw 'Archive identity mismatch' }
+          $tag = "bce-ar09b-experimental-$env:GITHUB_RUN_ID"
+          $checksum = Join-Path $evidence SHA256SUMS.txt
+          "$hash  BCE-Arena-Windows-x64-experimental.zip" | Set-Content -Encoding ascii $checksum
+          $assets = @($archive,$checksum,(Join-Path $evidence package-qualification.json),(Join-Path $evidence package-manifest.json),(Join-Path $evidence source-manifest.json),(Join-Path $evidence installed-diagnostic.zip),(Join-Path $evidence notice-inventory.json))
+          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --title "BCE Arena AR09b Windows x64 experimental" --notes "Owner-authorized draft custody of technically qualified offline candidate. NOT Stable; unsigned; real-model, independent and physical gates open. Public distribution requires artifact-specific license review. Extract archive and run Install.cmd."
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release creation/upload failed' }
+          $view = & gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName,isDraft,isPrerelease,url,assets
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release readback failed' }
+          $info = ($view -join "`n") | ConvertFrom-Json
+          if (-not $info.isDraft -or -not $info.isPrerelease -or $info.tagName -ne $tag) { throw 'Unexpected release state' }
+          $readback = Join-Path $stage custody-readback
+          New-Item -ItemType Directory -Path $readback | Out-Null
+          & gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern BCE-Arena-Windows-x64-experimental.zip --dir $readback
+          if ($LASTEXITCODE -ne 0) { throw 'Actual draft archive retrieval failed' }
+          $retrieved = Join-Path $readback BCE-Arena-Windows-x64-experimental.zip
+          $got = (Get-FileHash -Algorithm SHA256 $retrieved).Hash.ToLowerInvariant()
+          if ($got -ne $hash -or (Get-Item $retrieved).Length -ne (Get-Item $archive).Length) { throw 'Retrieved archive mismatch' }
+          $proof = [ordered]@{ status='DRAFT_CUSTODY_VERIFIED'; tag=$tag; url=$info.url; source_commit=$env:GITHUB_SHA; archive_sha256=$got; bytes=(Get-Item $retrieved).Length; actual_download=$true; draft=$true; prerelease=$true; public=$false; assets=$info.assets }
+          $proof | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 (Join-Path $evidence release-custody.json)
+          Write-Host "Draft custody verified SHA256 $got"
+      - name: Preserve build/qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-ar09b-evidence
+          path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/evidence/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Stage qualified archive only if durable draft custody failed
+        if: always() && steps.qualification.outcome == 'success' && steps.custody.outcome != 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bce-ar09b-candidate-fallback
+          path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/BCE-Arena-Windows-x64-experimental.zip
+          retention-days: 7
+          if-no-files-found: error
