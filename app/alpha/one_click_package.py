@@ -4,11 +4,13 @@ Internal evidence only until distribution rights and independent gates are admit
 Run only in the authorized ephemeral Windows Actions job.
 """
 import json
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -17,6 +19,46 @@ from windows_installer import known_folder
 import windows_shell
 
 VERSION = "1.0.0-ar09-experimental"
+
+
+@contextmanager
+def missing_runtime_probe(python, root, workspace):
+    """Temporarily withdraw only the runner-owned runtime on its own volume.
+
+    Runner temp can be D: while LocalAppData is C:. Use a unique sibling
+    directory outside both managed trees so the refusal is due to the missing
+    manifest member, not an unexpected file inside the payload.
+    """
+    python = Path(python)
+    root, workspace = core.safe_dir(root), core.safe_dir(workspace)
+    core.require(python.is_relative_to(root) and not python.is_relative_to(workspace),
+                 "negative probe outside installed runtime")
+    old = core.file_hash(python)
+    backup = Path(tempfile.mkdtemp(prefix="bce-negative-runtime-", dir=root.parent))
+    saved = backup / "python.exe"
+    moved = False
+    try:
+        core.safe_dir(backup)
+        core.require(not backup.is_relative_to(root) and not backup.is_relative_to(workspace)
+                     and not root.is_relative_to(backup) and not workspace.is_relative_to(backup),
+                     "negative backup overlaps managed tree")
+        core.require(core.no_link(python).st_dev == backup.stat().st_dev,
+                     "negative backup must be on installed runtime volume")
+        core.require(not os.path.lexists(saved), "negative backup occupied")
+        python.rename(saved)
+        moved = True
+        core.require(not os.path.lexists(python) and core.file_hash(saved) == old,
+                     "negative runtime withdrawal identity")
+        yield
+    finally:
+        if moved:
+            # Never overwrite an unexpected replacement. Retain the exact
+            # backup rather than deleting it if restoration itself fails.
+            core.require(not os.path.lexists(python), "negative runtime replacement appeared")
+            saved.rename(python)
+            core.require(core.file_hash(python) == old, "negative runtime restore identity")
+        backup.rmdir()
+
 
 def main():
     wanted = {"GITHUB_REPOSITORY": "AcoBenny/BCE-Studio",
@@ -237,14 +279,10 @@ bootloader. Their actual notices and build metadata are collected below.
         report["modified_native_exit"]=code
     step("modified_native_refused",reject_modified_native)
     def reject_missing_runtime():
-        python=installed/"runtime/python.exe"; saved=stage/"negative-python.exe"
-        core.require(not saved.exists(),"negative path occupied")
+        python=installed/"runtime/python.exe"
         old=core.file_hash(python)
-        python.rename(saved)
-        try:
+        with missing_runtime_probe(python,root,workspace):
             code=refused([extracted/exe.name,"center-probe","--version",VERSION,"--digest",expected])
-        finally:
-            saved.rename(python)
         core.require(core.file_hash(python)==old and core.active(root)==initial,"runtime restore/active identity")
         core.verify_installed(root,VERSION,expected)
         report["missing_runtime_exit"]=code
@@ -287,3 +325,4 @@ bootloader. Their actual notices and build metadata are collected below.
 
 if __name__=="__main__":
     main()
+
