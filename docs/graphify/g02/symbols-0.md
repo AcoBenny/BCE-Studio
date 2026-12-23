@@ -66,6 +66,17 @@
 - L115 G01 `app_alpha_telemetry_system_cpu`
 - L12 G01 `app_alpha_telemetry_windows_process`
 
+## app/alpha/tests/test_ar09b_lifecycle_boundary.py
+
+- L11–31:0 `LifecycleAdmission` (ClassDef)
+- L12–18:4 `LifecycleAdmission.test_refuses_missing_technical_status` (FunctionDef)
+- L20–31:4 `LifecycleAdmission.test_refuses_wrong_draft_digest_before_install_access` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09b_lifecycle_boundary`
+- L11 G01 `app_alpha_tests_test_ar09b_lifecycle_boundary_lifecycleadmission`
+- L12 G01 `app_alpha_tests_test_ar09b_lifecycle_boundary_lifecycleadmission_test_refuses_missing_technical_status`
+- L20 G01 `app_alpha_tests_test_ar09b_lifecycle_boundary_lifecycleadmission_test_refuses_wrong_draft_digest_before_install_access`
+- L1 G01 `app_alpha_tests_test_ar09b_lifecycle_boundary_rationale_1`
+
 ## app/alpha/windows_qualification.py
 
 - L16–17:0 `git` (FunctionDef)

@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 497 |
+| app | 518 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -102,10 +102,12 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/install_numpy.py` — 7 / 28
 - `app/alpha/installed_probe.py` — 3 / 6
 - `app/alpha/installed_qualification.py` — 11 / 35
-- `app/alpha/one_click_package.py` — 16 / 50
+- `app/alpha/one_click_package.py` — 26 / 72
 - `app/alpha/pack_preview.py` — 6 / 22
 - `app/alpha/synthetic_fixture.py` — 10 / 31
 - `app/alpha/telemetry.py` — 18 / 48
+- `app/alpha/tests/test_ar09b_lifecycle_boundary.py` — 5 / 13
+- `app/alpha/tests/test_ar09b_negative.py` — 6 / 14
 - `app/alpha/tests/test_automation.py` — 12 / 33
 - `app/alpha/windows_qualification.py` — 11 / 31
 - `app/ar02d_build.py` — 18 / 75

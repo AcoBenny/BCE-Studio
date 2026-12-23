@@ -48,6 +48,19 @@
 - L87 G01 `app_alpha_bootstrap_probe`
 - L93 G01 `app_alpha_bootstrap_publish_exactruntime`
 
+## app/alpha/tests/test_ar09b_negative.py
+
+- L10–43:0 `MissingRuntimeProbe` (ClassDef)
+- L11–17:4 `MissingRuntimeProbe.make_layout` (FunctionDef)
+- L19–32:4 `MissingRuntimeProbe.test_same_volume_withdrawal_and_exact_restore` (FunctionDef)
+- L34–43:4 `MissingRuntimeProbe.test_exception_restores_exact_original` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09b_negative`
+- L10 G01 `app_alpha_tests_test_ar09b_negative_missingruntimeprobe`
+- L11 G01 `app_alpha_tests_test_ar09b_negative_missingruntimeprobe_make_layout`
+- L34 G01 `app_alpha_tests_test_ar09b_negative_missingruntimeprobe_test_exception_restores_exact_original`
+- L19 G01 `app_alpha_tests_test_ar09b_negative_missingruntimeprobe_test_same_volume_withdrawal_and_exact_restore`
+- L1 G01 `app_alpha_tests_test_ar09b_negative_rationale_1`
+
 ## app/arena_fcr.py
 
 - L32–44:0 `goal_pins` (FunctionDef)
