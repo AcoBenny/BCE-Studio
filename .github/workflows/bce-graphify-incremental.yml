@@ -6,7 +6,9 @@ on:
       - 'app/**'
       - 'research/**'
       - 'tools/**'
-      - '.github/workflows/**'
+      # Source batches may use [skip ci]; finish with a separate request commit without it.
+      - '.github/workflows/bce-graphify-incremental.yml'
+      - 'docs/converter/graphify-refresh.request'
 permissions:
   contents: write
 concurrency:
