@@ -32,7 +32,7 @@
 
 ## app/alpha/one_click_package.py
 
-- L21–219:0 `main` (FunctionDef)
+- L21–286:0 `main` (FunctionDef)
 - L38–39:4 `main.save` (FunctionDef)
 - L40–50:4 `main.step` (FunctionDef)
 - L51–53:4 `main.execute` (FunctionDef)
@@ -40,17 +40,27 @@
 - L118–158:4 `main.collect_notices` (FunctionDef)
 - L174–186:4 `main.archive_roundtrip` (FunctionDef)
 - L195–196:4 `main.cmd` (FunctionDef)
-- L211–212:4 `main.workspace_snapshot` (FunctionDef)
+- L217–218:4 `main.workspace_snapshot` (FunctionDef)
+- L220–224:4 `main.refused` (FunctionDef)
+- L225–237:4 `main.reject_modified_native` (FunctionDef)
+- L239–250:4 `main.reject_missing_runtime` (FunctionDef)
+- L252–263:4 `main.powershell_negative` (FunctionDef)
+- L265–278:4 `main.recover_shortcut` (FunctionDef)
 - L1 G01 `app_alpha_one_click_package`
 - L21 G01 `app_alpha_one_click_package_main`
 - L174 G01 `app_alpha_one_click_package_main_archive_roundtrip`
 - L195 G01 `app_alpha_one_click_package_main_cmd`
 - L118 G01 `app_alpha_one_click_package_main_collect_notices`
 - L51 G01 `app_alpha_one_click_package_main_execute`
+- L252 G01 `app_alpha_one_click_package_main_powershell_negative`
+- L265 G01 `app_alpha_one_click_package_main_recover_shortcut`
+- L220 G01 `app_alpha_one_click_package_main_refused`
+- L239 G01 `app_alpha_one_click_package_main_reject_missing_runtime`
+- L225 G01 `app_alpha_one_click_package_main_reject_modified_native`
 - L38 G01 `app_alpha_one_click_package_main_save`
 - L63 G01 `app_alpha_one_click_package_main_source_closure`
 - L40 G01 `app_alpha_one_click_package_main_step`
-- L211 G01 `app_alpha_one_click_package_main_workspace_snapshot`
+- L217 G01 `app_alpha_one_click_package_main_workspace_snapshot`
 - L1 G01 `app_alpha_one_click_package_rationale_1`
 
 ## app/fcr-goal-pins.json

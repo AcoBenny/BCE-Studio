@@ -32,25 +32,29 @@
 
 ## app/alpha/tests/test_automation.py
 
-- L19–98:0 `Automation` (ClassDef)
-- L20–27:4 `Automation.test_exact_pins_and_private_commands` (FunctionDef)
-- L29–41:4 `Automation.test_native_pipe_branch_and_reuse_contract` (FunctionDef)
-- L33–35:8 `Automation.test_native_pipe_branch_and_reuse_contract.read_file` (FunctionDef)
-- L43–51:4 `Automation.test_exact_runtime_publication_and_recovery_contract` (FunctionDef)
-- L53–74:4 `Automation.test_pinned_wheel_extraction_and_refusal` (FunctionDef)
-- L60–63:12 `Automation.test_pinned_wheel_extraction_and_refusal.make` (FunctionDef)
-- L76–84:4 `Automation.test_sampler_measured_or_explicitly_unavailable` (FunctionDef)
-- L86–98:4 `Automation.test_failure_report_readback_and_no_overwrite` (FunctionDef)
+- L19–117:0 `Automation` (ClassDef)
+- L20–37:4 `Automation.test_canonical_handoff_checks_preserve_negative_controls` (FunctionDef)
+- L25–26:12 `Automation.test_canonical_handoff_checks_preserve_negative_controls.values` (FunctionDef)
+- L39–46:4 `Automation.test_exact_pins_and_private_commands` (FunctionDef)
+- L48–60:4 `Automation.test_native_pipe_branch_and_reuse_contract` (FunctionDef)
+- L52–54:8 `Automation.test_native_pipe_branch_and_reuse_contract.read_file` (FunctionDef)
+- L62–70:4 `Automation.test_exact_runtime_publication_and_recovery_contract` (FunctionDef)
+- L72–93:4 `Automation.test_pinned_wheel_extraction_and_refusal` (FunctionDef)
+- L79–82:12 `Automation.test_pinned_wheel_extraction_and_refusal.make` (FunctionDef)
+- L95–103:4 `Automation.test_sampler_measured_or_explicitly_unavailable` (FunctionDef)
+- L105–117:4 `Automation.test_failure_report_readback_and_no_overwrite` (FunctionDef)
 - L1 G01 `app_alpha_tests_test_automation`
 - L19 G01 `app_alpha_tests_test_automation_automation`
-- L20 G01 `app_alpha_tests_test_automation_automation_test_exact_pins_and_private_commands`
-- L43 G01 `app_alpha_tests_test_automation_automation_test_exact_runtime_publication_and_recovery_contract`
-- L86 G01 `app_alpha_tests_test_automation_automation_test_failure_report_readback_and_no_overwrite`
-- L29 G01 `app_alpha_tests_test_automation_automation_test_native_pipe_branch_and_reuse_contract`
-- L33 G01 `app_alpha_tests_test_automation_automation_test_native_pipe_branch_and_reuse_contract_read_file`
-- L53 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal`
-- L60 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal_make`
-- L76 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
+- L20 G01 `app_alpha_tests_test_automation_automation_test_canonical_handoff_checks_preserve_negative_controls`
+- L25 G01 `app_alpha_tests_test_automation_automation_test_canonical_handoff_checks_preserve_negative_controls_values`
+- L39 G01 `app_alpha_tests_test_automation_automation_test_exact_pins_and_private_commands`
+- L62 G01 `app_alpha_tests_test_automation_automation_test_exact_runtime_publication_and_recovery_contract`
+- L105 G01 `app_alpha_tests_test_automation_automation_test_failure_report_readback_and_no_overwrite`
+- L48 G01 `app_alpha_tests_test_automation_automation_test_native_pipe_branch_and_reuse_contract`
+- L52 G01 `app_alpha_tests_test_automation_automation_test_native_pipe_branch_and_reuse_contract_read_file`
+- L72 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal`
+- L79 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal_make`
+- L95 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
 
 ## app/fcr.css
 

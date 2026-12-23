@@ -4,19 +4,20 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
-- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L105
-- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L133
-- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L202
-- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L219
-- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L232
-- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L270
+- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L110
+- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L121
+- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L149
+- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L219
+- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L236
+- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L249
+- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L287
 - `app_alpha_diagnostic_digest` — app/alpha/diagnostic.py:L34
-- `app_alpha_diagnostic_operation_evidence` — app/alpha/diagnostic.py:L38
-- `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L67
-- `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L68
-- `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L70
-- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L76
-- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L94
+- `app_alpha_diagnostic_handoff_checks` — app/alpha/diagnostic.py:L38
+- `app_alpha_diagnostic_operation_evidence` — app/alpha/diagnostic.py:L53
+- `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L82
+- `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L83
+- `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L85
+- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L92
 - `app_alpha_install_numpy_plain` — app/alpha/install_numpy.py:L23
 - `app_alpha_install_numpy_parts` — app/alpha/install_numpy.py:L32
 - `app_alpha_install_numpy_unpack` — app/alpha/install_numpy.py:L39
@@ -34,7 +35,12 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_alpha_one_click_package_main_archive_roundtrip` — app/alpha/one_click_package.py:L174
 - `app_alpha_one_click_package_main_cmd` — app/alpha/one_click_package.py:L195
 - `app_alpha_one_click_package_main` — app/alpha/one_click_package.py:L21
-- `app_alpha_one_click_package_main_workspace_snapshot` — app/alpha/one_click_package.py:L211
+- `app_alpha_one_click_package_main_workspace_snapshot` — app/alpha/one_click_package.py:L217
+- `app_alpha_one_click_package_main_refused` — app/alpha/one_click_package.py:L220
+- `app_alpha_one_click_package_main_reject_modified_native` — app/alpha/one_click_package.py:L225
+- `app_alpha_one_click_package_main_reject_missing_runtime` — app/alpha/one_click_package.py:L239
+- `app_alpha_one_click_package_main_powershell_negative` — app/alpha/one_click_package.py:L252
+- `app_alpha_one_click_package_main_recover_shortcut` — app/alpha/one_click_package.py:L265
 - `app_alpha_one_click_package_main_save` — app/alpha/one_click_package.py:L38
 - `app_alpha_one_click_package_main_step` — app/alpha/one_click_package.py:L40
 - `app_alpha_one_click_package_main_execute` — app/alpha/one_click_package.py:L51
