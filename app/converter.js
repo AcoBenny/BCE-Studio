@@ -1,7 +1,38 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const token = document.querySelector('meta[name="bce-session"]').content;
-let mode, busy = false, inspection = null;
+let mode, busy = false, inspection = null, view = "dashboard";
+function selectView(next) {
+  view = next;
+  document.querySelectorAll("[data-panel]").forEach(panel => {
+    panel.hidden = panel.dataset.panel !== view ||
+      (panel.id === "registry-panel" && mode !== "hybrid") ||
+      (panel.id === "generate-panel" && mode === "gguf") ||
+      (panel.id === "gguf-panel" && mode !== "gguf");
+  });
+  document.querySelectorAll("[data-view]").forEach(b => {
+    if (b.dataset.view === view) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+}
+function navAvailability() {
+  document.querySelectorAll("[data-view]").forEach(b => {
+    b.disabled = busy || !mode || (b.dataset.view === "convert" && mode !== "gguf") ||
+      (b.dataset.view === "chat" && mode === "gguf");
+  });
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => selectView(b.dataset.view));
+$("primary-task").onclick = () => selectView(mode === "gguf" ? "convert" : "chat");
+const reasonMessages = {
+  ARCHITECTURE_UNSUPPORTED:"Architecture not supported by this decoder.",
+  SHARDS_UNSUPPORTED:"Only a single GGUF shard is eligible.",
+  TENSOR_TYPE_UNSUPPORTED:"At least one tensor type is not supported.",
+  TOKENIZER_UNSUPPORTED:"Tokenizer or chat template is unsupported.",
+  QUANT_VERSION_UNSUPPORTED:"Quantization version is not qualified.",
+  METADATA_MISSING:"Required metadata is missing.",
+  METADATA_UNSUPPORTED:"Model metadata contains unsupported features.",
+  DECODER_CONSTRAINT:"Model geometry or decoder contract was refused."
+};
 const transcript = [];
 function appendTurn(prompt, output) {
   transcript.push("You: " + prompt + "\nAI (experimental): " + output);
@@ -11,19 +42,24 @@ function appendTurn(prompt, output) {
 function buttons(disabled) {
   document.querySelectorAll("button").forEach(b => b.disabled = disabled);
   if (!disabled && mode === "gguf") {
-    const allowed = inspection?.rights_status === "LOCAL_RIGHTS_CONFIRMED";
+    const allowed = inspection?.rights_status === "LOCAL_RIGHTS_CONFIRMED" && inspection?.decoder_status === "SCHEMA_PASS";
     $("convert").disabled = !allowed || inspection.target_state !== "NEW";
     $("resume").disabled = !allowed || inspection.target_state !== "CHECKPOINT_REVIEW_REQUIRED";
     $("recover").disabled = !allowed || inspection.target_state !== "PUBLISHED_REVIEW_REQUIRED";
-    $("confirm-rights").disabled = !inspection?.rights_evidence_digest || allowed;
+    $("confirm-rights").disabled = !inspection?.rights_evidence_digest || inspection?.decoder_status !== "SCHEMA_PASS" || allowed;
     $("revoke-rights").disabled = !allowed;
   }
+  navAvailability();
 }
 function showInspection(data) {
   inspection = data;
   $("attest").checked = false;
   $("inspection-summary").textContent = [data.architecture, data.decoder_status, data.rights_status,
     data.source_bytes ? data.source_bytes + " bytes" : null].filter(Boolean).join(" · ");
+  const messages = (data.reason_codes || []).map(code => reasonMessages[code] || "Decoder refused this model.");
+  if (data.rights_status === "RIGHTS_UNAVAILABLE") messages.push("No verified local rights evidence for this exact file. Conversion is blocked.");
+  if (data.ram_estimate?.eligible === false) messages.push("Existing resource estimator refused the model. Review diagnostics.");
+  $("compatibility").textContent = messages.join(" ") || "Check decoder admission and explicit rights before converting.";
   $("rights-controls").hidden = !data.rights_evidence_digest;
   $("rights-evidence").textContent = [data.rights_summary, data.rights_evidence_url,
     "Evidence SHA-256: " + data.rights_evidence_digest].filter(Boolean).join("\n");
@@ -43,6 +79,7 @@ function renderResources(data) {
     lines.push("Estimated additional disk: " + mib(plan.additional_disk_bytes) +
       " · already allocated: " + mib(plan.already_allocated_disk_bytes));
   }
+  if (data.ram_estimate) lines.push("RAM preflight estimate (not a measurement): " + mib(data.ram_estimate.required_ram_bytes) + " required; " + mib(data.ram_estimate.available_ram_bytes) + " available; " + (data.ram_estimate.eligible ? "eligible" : "held"));
   if (measured) {
     const before = measured.process_before || {}, after = measured.process_after || {};
     lines.push("Observed process RAM before → after: " + mib(before.VmRSS ?? before.workingSet) +
@@ -136,6 +173,8 @@ for (const op of ["convert", "resume", "recover"]) {
   try {
     const data = await request("/converter-state"); mode = data.mode;
     $("mode").textContent = data.engine + " · " + data.scope;
+    $("dashboard-summary").textContent = mode === "gguf" ? "Selected GGUF · Inspect → review local rights → convert. Chat requires a separately verified Brain." : "Verified Brain session · Chat is available; no original GGUF required.";
+    $("primary-task").textContent = mode === "gguf" ? "Inspect & Convert" : "Open Chat";
     $("brain").textContent = "SHA-256: " + (data.brain_sha256 || data.source_sha256);
     if (mode === "gguf") {
       $("selected-heading").textContent = "Selected GGUF";
@@ -144,6 +183,7 @@ for (const op of ["convert", "resume", "recover"]) {
     }
     $("profile").textContent = data.profile + " · " + data.budget_mib + " MiB array budget";
     if (mode === "hybrid") for (const id of ["activate", "persist-label", "registry-panel"]) $(id).hidden = false;
+    selectView("dashboard");
     buttons(false);
   } catch (e) { $("status").textContent = e.message; }
 })();

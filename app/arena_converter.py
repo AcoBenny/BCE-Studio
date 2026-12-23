@@ -285,6 +285,33 @@ def selected_target(workspace, source, target):
     return target
 
 
+def inspection_diagnostics(out):
+    """Bounded, safe UI categories; never reflect tensor names or arbitrary metadata."""
+    reasons = out.get("reasons")
+    codes = set()
+    prefixes = (("architecture:", "ARCHITECTURE_UNSUPPORTED"), ("shards:", "SHARDS_UNSUPPORTED"),
+                ("type:", "TENSOR_TYPE_UNSUPPORTED"), ("tokenizer:", "TOKENIZER_UNSUPPORTED"),
+                ("quantization version:", "QUANT_VERSION_UNSUPPORTED"),
+                ("missing metadata:", "METADATA_MISSING"), ("unsupported metadata:", "METADATA_UNSUPPORTED"))
+    if isinstance(reasons, list):
+        for reason in reasons:
+            code = next((code for prefix,code in prefixes if isinstance(reason,str) and reason.startswith(prefix)),
+                        "DECODER_CONSTRAINT")
+            codes.add(code)
+    if out.get("decoder_status") == "UNSUPPORTED_FEATURE" and not codes:
+        codes.add("DECODER_CONSTRAINT")
+    preview = out.get("conversion_preview")
+    result = {"reason_codes": sorted(codes)}
+    if type(preview) is dict:
+        item = {"eligible": preview.get("eligible") is True}
+        for key in ("required_ram_bytes","available_ram_bytes"):
+            value = preview.get(key)
+            if type(value) is int and 0 <= value <= 2**63-1:
+                item[key] = value
+        result["ram_estimate"] = item
+    return result
+
+
 class ConversionAdapter:
     """Explicit GGUF inspection/rights/publication path using existing C20/C14."""
     operations = GGUF
@@ -320,6 +347,7 @@ class ConversionAdapter:
                   "rights_scope", "rights_grant_id", "source_id", "inventory_id", "plan_id",
                   "bytes", "reused_bytes", "manifest_sha256")
         result = {k: out[k] for k in fields if k in out}
+        result.update(inspection_diagnostics(out))
         result["truth"] = None
         if "receipt" in out:
             result["receipt"] = self.redact(out["receipt"])

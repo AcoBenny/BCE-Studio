@@ -7,3 +7,5 @@ textarea,input,button{font:inherit;border:1px solid #385680;border-radius:7px;ba
 textarea{width:100%;box-sizing:border-box}input[type=number]{width:100px}button{background:#174d88;margin:6px 6px 6px 0;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #88c4ff}
 [hidden]{display:none!important}pre{max-height:350px;overflow:auto;color:#b5d5fc}#status{color:#8ac8ff}
+
+nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #233b5b;padding-bottom:12px}nav button{background:#101827;margin:0}nav button[aria-current=page]{background:#174d88;border-color:#88c4ff}button:disabled{cursor:not-allowed}#compatibility{color:#f5cd85}#dashboard-summary{font-size:1.1rem}#primary-task{padding:12px 18px}details{margin:14px 0;color:#b5d5fc}#status{min-height:1.5em}

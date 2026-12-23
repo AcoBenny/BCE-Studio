@@ -1,5 +1,7 @@
 """One local Arena entry point; explicit experimental installed scope, no fallback."""
 import http.client
+import hashlib
+import stat
 import os
 from pathlib import Path
 import queue
@@ -27,8 +29,70 @@ def absolute(value, label):
     return path
 
 
+def local_identity(path, expected="", progress=lambda done,total: None):
+    """Compute local identity, not provenance; compare external digest if supplied."""
+    path = absolute(str(path), "input")
+    core.safe_dir(path.parent)
+    before = core.no_link(path)
+    core.require(0 < before.st_size <= 64 * 1024**3, "Input outside supported size")
+    core.require(not expected or core.sha(expected), "Invalid independently supplied SHA-256")
+    def stamp(info):
+        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    h = hashlib.sha256()
+    done = 0
+    with path.open("rb") as f:
+        opened = os.fstat(f.fileno())
+        core.require(stat.S_ISREG(opened.st_mode) and stamp(opened) == stamp(before),
+                     "Input changed before hashing")
+        if path.suffix.lower() == ".gguf":
+            core.require(f.read(4) == b"GGUF", "Not a GGUF header")
+            f.seek(0)
+        while chunk := f.read(1024 * 1024):
+            h.update(chunk)
+            done += len(chunk)
+            core.require(done <= before.st_size, "Input changed while hashing")
+            progress(done, before.st_size)
+        core.require(stamp(os.fstat(f.fileno())) == stamp(before), "Input changed while hashing")
+    core.safe_dir(path.parent)
+    core.require(stamp(core.no_link(path)) == stamp(before) and done == before.st_size,
+                 "Input changed while hashing")
+    digest = h.hexdigest()
+    core.require(not expected or digest == expected, "External SHA-256 mismatch")
+    return digest
+
+
+def suggested_target(source, workspace):
+    """Choose a free sibling without reserving or overwriting anything."""
+    source = absolute(str(source), "input")
+    for n in range(100):
+        name = source.stem + ("" if n == 0 else f"-{n}") + ".bcebrain"
+        target = arena_converter.selected_target(Path(workspace), source, source.with_name(name))
+        if not os.path.lexists(target) and not os.path.lexists(Path(str(target)+".c14-work")):
+            return str(target)
+    raise ValueError("No free destination; choose one explicitly")
+
+
+def profile_suggestion(workspace, mode, name="alpha"):
+    """Read-only suggestion; original session validates ownership and budget."""
+    root = core.safe_dir(Path(workspace)) / arena_converter.MODES[mode]
+    profile = root / arena_converter.profile_name(name)
+    if not os.path.lexists(profile):
+        return "4", True
+    core.safe_dir(profile)
+    owner = ("BCE-ARENA-CONVERTER-1:" + mode + "\n").encode()
+    arena_converter.exact(root/".arena-owner", owner)
+    arena_converter.exact(profile/".arena-profile", owner)
+    import json
+    config_path = profile/"config.json"
+    core.require(core.no_link(config_path).st_size <= 16384, "Profile config too large")
+    config = json.loads(config_path.read_bytes())
+    budget = config.get("budget_mib")
+    core.require(type(budget) is int and 1 <= budget <= 128, "Profile budget invalid")
+    return str(budget), False
+
+
 def command_for(values):
-    """Accept an independently supplied digest; never derive trust from a file."""
+    """Bind an exact digest; GGUF rights remain independently checked in C20."""
     if launch.packaged_core.is_file():
         arena_converter.installed_scope()
     core.require(values["mode"] in MODES, "Select a mode")
@@ -45,7 +109,7 @@ def command_for(values):
         return args + (["--create-profile"] if values["create"] is True else [])
     name = arena_converter.profile_name(values["profile"])
     digest = values["digest"].strip()
-    core.require(core.sha(digest), "Enter an independently trusted SHA-256")
+    core.require(core.sha(digest), "Select a verified Brain digest or calculate GGUF identity first")
     src = absolute(values["input"], "input")
     core.safe_dir(src.parent)
     core.no_link(src)
@@ -202,9 +266,9 @@ def run(workspace=None, *, probe=False, auto_start=False):
         if (APP/"alpha/diagnostic.py").is_file():
             core.require(("symbolic","native") in MODES.values(), "AR09 Native unavailable; installed Center held")
     win = tk.Tk()
-    win.title("BCE Arena | Start Center")
-    win.geometry("780x490")
-    win.minsize(700, 470)
+    win.title("BCE Studio | Local Dashboard")
+    win.geometry("860x610")
+    win.minsize(740, 540)
     panel = ttk.Frame(win, padding=20)
     panel.pack(fill="both", expand=True)
     panel.columnconfigure(1, weight=1)
@@ -232,10 +296,19 @@ def run(workspace=None, *, probe=False, auto_start=False):
             selected = filedialog.askopenfilename(parent=win, filetypes=[("Selected input",suffix)])
         if selected:
             values[key].set(selected)
+            if key == "input":
+                values["digest"].set("")
+                if MODES[values["mode"].get()][0] == "gguf":
+                    try:
+                        values["target"].set(suggested_target(selected, values["workspace"].get()))
+                    except (OSError,ValueError,RuntimeError):
+                        values["target"].set("")
+                recommend_profile()
+
 
     for row,(key,label) in enumerate((("mode","Mode"),("workspace","Workspace"),
-          ("input","Brain / GGUF"),("digest","Trusted SHA-256"),("target","Brain destination"),
-          ("profile","Profile"),("budget","Budget (MiB)"),("create","New profile")),2):
+          ("input","Choose model / Brain"),("digest","External SHA-256 (optional for GGUF)"),("target","Brain destination"),
+          ("profile","Profile"),("budget","Advanced: array budget (MiB)"),("create","New profile")),2):
         labels[key] = ttk.Label(panel,text=label)
         labels[key].grid(row=row,column=0,sticky="w",pady=4,padx=(0,12))
         if key == "mode":
@@ -250,7 +323,10 @@ def run(workspace=None, *, probe=False, auto_start=False):
             btn = ttk.Button(panel,text="Browse…",command=lambda k=key:browse(k))
             btn.grid(row=row,column=2,padx=(8,0))
             widgets[key].append(btn)
-    status = tk.StringVar(value="Select an existing separate workspace.")
+    status = tk.StringVar(value="Choose Convert GGUF or Chat with a verified Brain. Rust is the symbolic route.")
+    progress = ttk.Progressbar(panel, mode="determinate", maximum=100)
+    progress.grid(row=12,column=0,columnspan=3,sticky="ew",pady=4)
+    progress.grid_remove()
     ttk.Label(panel,textvariable=status,wraplength=680,justify="left").grid(
         row=11,column=0,columnspan=3,sticky="w",pady=(12,6))
     actions = ttk.Frame(panel)
@@ -263,6 +339,23 @@ def run(workspace=None, *, probe=False, auto_start=False):
     pending = None
     handoff_busy = False
     handoff_events = queue.Queue()
+    hash_events = queue.Queue()
+    hashing = False
+
+    def recommend_profile():
+        mode,_ = MODES[values["mode"].get()]
+        if mode not in arena_converter.MODES:
+            return
+        try:
+            budget, new = profile_suggestion(values["workspace"].get(), mode, values["profile"].get())
+            values["budget"].set(budget)
+            values["create"].set(False)
+            status.set("New profile: tick Create to consent." if new else
+                       "Existing owned profile suggested; original admission will verify.")
+            return new
+        except (OSError,ValueError,RuntimeError,KeyError):
+            status.set("Choose a valid workspace/profile. Existing data will not be overwritten.")
+
 
     def controls():
         mode,_ = MODES[values["mode"].get()]
@@ -276,8 +369,9 @@ def run(workspace=None, *, probe=False, auto_start=False):
         for key, items in widgets.items():
             for item in items:
                 item.configure(state=("readonly" if key=="mode" else "normal")
-                               if key in enabled and active is None else "disabled")
-        start.configure(state="normal" if active is None else "disabled")
+                               if key in enabled and active is None and not hashing else "disabled")
+        start.configure(state="normal" if active is None and not hashing else "disabled")
+        suggest.configure(state="normal" if active is None and not hashing else "disabled")
         stop.configure(state="normal" if active is not None and not active.stopping else "disabled")
         browser.configure(state="normal" if url and active is not None and not active.stopping else "disabled")
         for button in (prepare_c17, prepare_hybrid):
@@ -300,12 +394,9 @@ def run(workspace=None, *, probe=False, auto_start=False):
             except Exception:
                 status.set("Open verified URL manually: "+url)
 
-    def launch_selected():
+    def start_config(config):
         nonlocal active, url, started, hold
-        if active is not None:
-            return
         try:
-            config = {k:v.get() for k,v in values.items()}
             args = command_for(config)
             active = Session(args)
             url, hold, started = None, "", time.monotonic()
@@ -313,6 +404,36 @@ def run(workspace=None, *, probe=False, auto_start=False):
         except (OSError,ValueError,RuntimeError) as exc:
             status.set("HOLD: "+str(exc))
         controls()
+
+    def launch_selected():
+        nonlocal hashing
+        if active is not None or hashing:
+            return
+        config = {k:v.get() for k,v in values.items()}
+        mode,_ = MODES[config["mode"]]
+        if mode != "gguf":
+            start_config(config)
+            return
+        # The local digest is an identity only. C20 rehashes and its exact
+        # catalog, plan and explicit rights attestation remain authoritative.
+        hashing = True
+        status.set("Calculating local file identity (not a rights approval)…")
+        progress["value"] = 0
+        progress.grid()
+        controls()
+        def worker():
+            try:
+                def report(done,total):
+                    # At most 101 progress events, including large models.
+                    pct = done*100//total
+                    if pct != getattr(report,"last",-1):
+                        report.last = pct
+                        hash_events.put(("progress",pct))
+                config["digest"] = local_identity(config["input"], config["digest"].strip(), report)
+                hash_events.put(("finished",config))
+            except (OSError,ValueError,RuntimeError) as exc:
+                hash_events.put(("error",str(exc)))
+        threading.Thread(target=worker,daemon=True).start()
 
     def stop_selected():
         if active:
@@ -339,7 +460,23 @@ def run(workspace=None, *, probe=False, auto_start=False):
         threading.Thread(target=read_publication, daemon=True).start()
 
     def tick():
-        nonlocal active, url, hold, pending, handoff_busy
+        nonlocal active, url, hold, pending, handoff_busy, hashing
+        while True:
+            try:
+                kind, value = hash_events.get_nowait()
+            except queue.Empty:
+                break
+            if kind == "progress":
+                progress["value"] = value
+                status.set(f"Hashing GGUF · {value}% · identity only")
+            else:
+                hashing = False
+                progress.grid_remove()
+                if kind == "finished":
+                    start_config(value)
+                else:
+                    status.set("HOLD: "+value)
+                controls()
         while True:
             try:
                 selected, config = handoff_events.get_nowait()
@@ -384,7 +521,16 @@ def run(workspace=None, *, probe=False, auto_start=False):
                         for key, value in pending.items():
                             if key != "mode":
                                 values[key].set(value)
-                        status.set("Verified Brain selected. Choose an existing profile or explicitly create one, then Start Arena.")
+                        new = recommend_profile()
+                        status.set("Verified Brain selected. Confirm profile and start Chat; no GGUF required.")
+                        if new is not None and messagebox.askyesno(
+                                "Open verified Brain",
+                                ("Create a new separate Chat profile and open the verified Brain?"
+                                 if new else "Open the verified Brain in the existing Chat profile?"),
+                                parent=win):
+                            values["create"].set(new)
+                            win.after(0, launch_selected)
+
                     pending = None
                 controls()
                 if close_after:
@@ -402,13 +548,17 @@ def run(workspace=None, *, probe=False, auto_start=False):
 
     def close():
         nonlocal close_after
-        if active is None:
+        if hashing:
+            status.set("Hash in progress; wait for its safe completion.")
+        elif active is None:
             win.destroy()
         elif messagebox.askyesno("Stop Arena","Stop Arena and wait for its current operation?",parent=win):
             close_after = True
             stop_selected()
 
-    start = ttk.Button(actions,text="Start Arena",command=launch_selected)
+    suggest = ttk.Button(panel,text="Suggest profile",command=recommend_profile)
+    suggest.grid(row=7,column=2,padx=(8,0))
+    start = ttk.Button(actions,text="Open selected task",command=launch_selected)
     start.pack(side="left",padx=(0,8))
     browser = ttk.Button(actions,text="Open Browser",command=open_browser)
     browser.pack(side="left",padx=(0,8))

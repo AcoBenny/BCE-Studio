@@ -2,19 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="bce-session" content="__SESSION_TOKEN__"><title>BCE Arena — Converter</title>
 <link rel="stylesheet" href="/converter.css"><script defer src="/converter.js"></script></head>
-<body><main><header><h1>BCE Arena</h1><p id="mode">Checking selected mode…</p></header>
-<section><h2 id="selected-heading">Selected Brain</h2><p id="brain"></p><p id="profile"></p>
+<body><main><header><h1>BCE Studio</h1><p id="mode">Checking selected mode…</p></header>
+<nav aria-label="Studio"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="models">Models</button><button data-view="convert">Convert</button><button data-view="chat">Chat</button><button data-view="diagnostics">Diagnostics</button><button data-view="advanced">Advanced</button></nav>
+<section data-panel="dashboard"><h2>Local workspace</h2><p id="dashboard-summary">Checking session…</p><p>Choose models and change runtime using the local Dashboard (Start Center). Only this verified session can perform operations.</p><button id="primary-task">Open current task</button></section>
+<section data-panel="models" hidden><h2 id="selected-heading">Selected Brain</h2><p id="brain"></p><p id="profile"></p>
 <button id="validate">Verify Brain</button><button id="activate" hidden>Activate selected Brain</button></section>
-<section id="generate-panel"><h2>Local AI interaction</h2><p>Each prompt is independent. This session transcript stays in this page; previous turns are not sent to the model.</p><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
+<section data-panel="chat" id="generate-panel" hidden><h2>Local AI interaction</h2><p>Each prompt is independent. This session transcript stays in this page; previous turns are not sent to the model.</p><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
 <label for="limit">Output token limit</label><input id="limit" type="number" min="1" max="512" value="32">
 <label id="persist-label" hidden><input type="checkbox" id="persist"> Allow local exact observations / reuse (opt in)</label>
 <button id="run">Send prompt</button><button id="clear">Clear transcript</button><pre id="result" aria-live="polite"></pre></section>
-<section id="registry-panel" hidden><h2>Hybrid registry</h2><button id="registry">Refresh registry</button>
+<section data-panel="advanced" id="registry-panel" hidden><h2>Hybrid registry</h2><button id="registry">Refresh registry</button>
 <label for="revision">Selected Brain revision</label><input id="revision" type="number" min="1" step="1">
 <button id="rollback">Roll back revision</button><button id="invalidate">Invalidate revision</button>
 <pre id="registry-result"></pre></section>
-<section id="gguf-panel" hidden><h2>Prepare a Brain from GGUF</h2>
-<button id="inspect">Inspect selected GGUF</button><p id="inspection-summary"></p>
+<section data-panel="convert" id="gguf-panel" hidden><h2>Prepare a Brain from GGUF</h2>
+<button id="inspect">Inspect selected GGUF</button><p id="inspection-summary" aria-live="polite"></p><p id="compatibility"></p>
+<details><summary>Supported experimental compatibility</summary><p>Dense single-shard Llama only; F32/F16/Q4_0/Q8_0 subset; qualified tokenizer, tensors and geometry required. CPU C17/Hybrid share this decoder. Gemma4 and multimodal weights are not admitted. License metadata and local SHA-256 are not verified rights.</p></details>
 <div id="rights-controls" hidden><p id="rights-evidence"></p>
 <label><input type="checkbox" id="attest"> I reviewed the source evidence and authorize local conversion only.</label>
 <button id="confirm-rights">Confirm local rights</button><button id="revoke-rights">Revoke local rights</button></div>
@@ -23,4 +26,4 @@
 <button id="recover" disabled>Verify published Brain</button>
 <p id="brain-output"></p></section>
 <p role="status" id="status"></p>
-<section><h2>Experimental result / receipt</h2><p>Generated output is not verified truth. No automatic transfer to symbolic memory.</p><pre id="resources" aria-live="polite"></pre><pre id="receipt"></pre></section></main></body></html>
+<section data-panel="diagnostics" hidden><h2>Diagnostics and operation receipt</h2><p>Generated output is not verified truth. No automatic transfer to symbolic memory.</p><pre id="resources" aria-live="polite"></pre><pre id="receipt"></pre></section><section data-panel="advanced" hidden><h2>Runtime boundaries</h2><p>Change profile, budget or runtime in the local Dashboard. No silent fallback or automatic permission.</p></section></main></body></html>
