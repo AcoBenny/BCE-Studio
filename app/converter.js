@@ -71,6 +71,22 @@ function renderResources(data) {
   const mib = value => Number.isFinite(value) && value >= 0 ? (value / 1048576).toFixed(2) + " MiB" : "Unavailable";
   const seconds = value => Number.isFinite(value) && value >= 0 ? value.toFixed(3) + " s" : "Unavailable";
   const lines = [];
+  const diag = data.operation_diagnostics;
+  if (diag) {
+    const read = (metric, format) => metric?.status === "OBSERVED" || metric?.status === "ESTIMATED"
+      ? metric.status + ": " + format(metric.value) : "UNAVAILABLE";
+    lines.push("Operation " + diag.outcome + " · wall " + read(diag.wall_seconds, seconds) +
+      " · service CPU " + read(diag.process_cpu_seconds, seconds));
+    for (const phase of diag.phases || []) lines.push(phase.name + ": " + read(phase.elapsed_seconds, seconds));
+    const o = diag.observations || {};
+    lines.push("Sampled service RAM max: " + read(o.rss_bytes?.sampled_max,mib) +
+      " · " + diag.sample_count + " samples" + (diag.sample_cap_reached ? " (cap reached)" : ""));
+    lines.push("OS process read/write delta: " + read(o.process_read_bytes?.delta,mib) + " / " + read(o.process_write_bytes?.delta,mib));
+    lines.push("OS storage-accounting delta: " + read(o.process_storage_read_bytes?.delta,mib) + " / " + read(o.process_storage_write_bytes?.delta,mib));
+    lines.push("Physical SSD I/O, process-tree peak, BCE GPU VRAM, first-token latency: UNAVAILABLE");
+    lines.push("Scope: whole service process; concurrent activity possible. Sampled max is not an isolated operation peak.");
+    for (const [key,value] of Object.entries(diag.estimates || {})) lines.push(key + ": " + read(value,mib));
+  }
   if (Number.isFinite(receipt.wall_seconds)) lines.push("Operation elapsed: " + seconds(receipt.wall_seconds));
   if (plan) {
     lines.push("Estimated additional RAM: " + mib(plan.additional_ram_bytes) +
@@ -87,7 +103,7 @@ function renderResources(data) {
     lines.push("Observed lifetime peak: " + mib(after.VmHWM ?? after.peakWorkingSet) +
       " · private bytes: " + mib(after.privateBytes));
     lines.push("Measured inner work: " + seconds(measured.wall_seconds) + " · CPU: " + seconds(measured.cpu_seconds));
-  } else lines.push("Process observations unavailable for this request.");
+  } else if (!diag) lines.push("Process observations unavailable for this request.");
   if (Number.isInteger(receipt.evaluated_count)) lines.push("Live evaluated positions: " + receipt.evaluated_count +
       (data.route === "EXACT_NEURAL_REUSE" ? " (exact reuse)" : ""));
   if (receipt.reason_code && receipt.reason_code !== "OK") lines.push("Admission / result: " + receipt.reason_code);
@@ -142,6 +158,22 @@ async function call(op, payload, registry = false) {
   }
   finally { busy = false; buttons(false); }
 }
+$("export-diagnostics").onclick = async () => {
+  if (busy || !mode) return;
+  try {
+    const response = await fetch("/converter-diagnostics", {
+      headers:{"X-BCE-Session":token}, cache:"no-store"
+    });
+    if (!response.ok || !(response.headers.get("Content-Type") || "").startsWith("application/zip"))
+      throw new Error("Diagnostic export unavailable");
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement("a");
+    link.href=url; link.download="BCE-diagnostics.zip";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    $("status").textContent="Redacted ZIP prepared for download.";
+  } catch(e) { $("status").textContent=e.message; }
+};
 $("clear").onclick = () => { transcript.length = 0; $("result").textContent = ""; };
 $("validate").onclick = () => call("validate", {});
 $("run").onclick = () => call("run", {prompt: $("prompt").value, limit: Number($("limit").value),

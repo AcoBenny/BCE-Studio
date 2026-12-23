@@ -119,6 +119,11 @@ def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/
     h = upstream_server(None, port)
     Base = h.RequestHandlerClass
     routes = {prefix + "/" + op: op for op in adapter.operations}
+    # Only the existing neural/convert route gets the diagnostic export.
+    history = None
+    if prefix == "/converter":
+        from alpha import telemetry
+        history = telemetry.OperationHistory()
 
     def unique(pairs):
         obj = {}
@@ -142,6 +147,10 @@ def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/
                 return self.send(js, typ="text/javascript; charset=utf-8")
             if self.path == prefix + ".css":
                 return self.send(css, typ="text/css; charset=utf-8")
+            if self.path == prefix + "-diagnostics" and history is not None:
+                if not self.authorized():
+                    return self.send({}, 403)
+                return self.send(history.archive(), typ="application/zip")
             if self.path == prefix + "-state":
                 if not self.authorized():
                     return self.send({}, 403)
@@ -165,6 +174,7 @@ def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/
                 return self.send({}, 403)
             if self.path not in routes:
                 return self.send({"error": "Not in selected Arena mode"}, 404)
+            monitor = telemetry.OperationMonitor(getattr(adapter,"mode",None),routes[self.path]) if history is not None else None
             try:
                 lengths = self.headers.get_all("Content-Length") or []
                 if (self.headers.get_all("Content-Type") != ["application/json"] or
@@ -178,7 +188,15 @@ def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/
                 def no_constant(_):
                     raise ValueError("nonfinite JSON")
                 body = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=no_constant)
-                return self.send(adapter.call(routes[self.path], body))
+                if monitor is not None:
+                    monitor.phase("REQUEST_DECODE")
+                data = adapter.call(routes[self.path], body)
+                if monitor is not None:
+                    monitor.phase("ADAPTER_EXECUTION")
+                    report = monitor.finish("COMPLETED", data)
+                    history.append(report)
+                    data = dict(data, operation_diagnostics=report)
+                code = 200
             except (ValueError, TypeError, KeyError, OSError, RuntimeError,
                     sqlite3.Error, socket.timeout, RecursionError) as exc:
                 # The local technical receipt is redacted by existing C20 policy.
@@ -194,7 +212,19 @@ def converter_server(adapter, port, upstream_server, html, js, css, *, prefix="/
                     data["failure_hint"] = cause
                 if receipt:
                     data["receipt"] = adapter.redact(receipt)
-                return self.send(data, 400)
+                if monitor is not None:
+                    # If request decode failed this is the only recorded phase.
+                    phase = "ADAPTER_EXECUTION" if monitor.phases else "REQUEST_DECODE"
+                    monitor.phase(phase)
+                    report = monitor.finish("REFUSED",data)
+                    history.append(report)
+                    data["operation_diagnostics"] = report
+                code = 400
+            finally:
+                # The sampler must not survive unexpected adapter failures.
+                if monitor is not None and monitor.sampler is not None:
+                    monitor.sampler.stop_event.set()
+            return self.send(data, code)
 
     h.RequestHandlerClass = Handler
     return h

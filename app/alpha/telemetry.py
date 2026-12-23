@@ -2,6 +2,11 @@
 import ctypes as C
 from ctypes import wintypes as W
 import os
+import io
+import json
+import math
+import zipfile
+from collections import deque
 from pathlib import Path
 import platform
 import shutil
@@ -136,8 +141,9 @@ def hardware(path):
 
 class Sampler:
     """Single exact service child. No process enumeration or private user data."""
-    def __init__(self,pid,interval=.2,max_samples=1500):
+    def __init__(self,pid,interval=.2,max_samples=1500,*,capture_gpu=True):
         self.pid=pid; self.interval=interval;self.max_samples=max_samples
+        self.capture_gpu=capture_gpu
         self.samples=[];self.gpu_samples=[];self.stop_event=threading.Event();self.begin=time.perf_counter()
         self.thread=threading.Thread(target=self._run,daemon=True)
         self.gpu_thread=threading.Thread(target=self._gpu_run,daemon=True)
@@ -156,7 +162,7 @@ class Sampler:
             if self.stop_event.wait(1): break
     def start(self):
         self.thread.start()
-        if os.name=="nt": self.gpu_thread.start()
+        if os.name=="nt" and self.capture_gpu: self.gpu_thread.start()
         return self
     def stop(self):
         self.stop_event.set();self.thread.join(3)
@@ -195,3 +201,137 @@ class Sampler:
                 "columns":cols,"series":self.samples,"process_cpu_percent_one_core_equivalent":cpu_percent,"system_cpu_percent":system_pct,
                 "gpu_device_sampled_summary":gpu_summary or "UNAVAILABLE","gpu_series":self.gpu_samples,"ttft":"UNAVAILABLE (nonstreaming HTTP)",
                 "physical_ssd_io":"UNAVAILABLE","cpu_temperature":"UNAVAILABLE","gpu_process_vram":"UNAVAILABLE"}
+
+
+# Operation diagnostics reuse the existing OS sampler. Never sample GPU or
+# enumerate unrelated processes from the interactive service.
+OPERATIONS = frozenset(("inspect","confirm-rights","revoke-rights","convert","resume","recover",
+                        "validate","run","activate","registry","rollback","invalidate"))
+MODES = frozenset(("gguf","c17","hybrid"))
+REASON_CODES = frozenset(("ARCHITECTURE_UNSUPPORTED","SHARDS_UNSUPPORTED","TENSOR_TYPE_UNSUPPORTED",
+                          "TOKENIZER_UNSUPPORTED","QUANT_VERSION_UNSUPPORTED","METADATA_MISSING",
+                          "METADATA_UNSUPPORTED","DECODER_CONSTRAINT"))
+ESTIMATE_KEYS = ("additional_ram_bytes","reserve_ram_bytes","kv_bytes","cache_budget_bytes",
+                 "additional_disk_bytes","already_allocated_disk_bytes","required_ram_bytes")
+COUNTERS = ("rss_bytes","private_bytes","process_read_bytes","process_write_bytes",
+            "process_storage_read_bytes","process_storage_write_bytes","available_ram_bytes")
+
+
+def number(value):
+    return value if type(value) in (int,float) and 0 <= value <= 2**63-1 and math.isfinite(value) else None
+
+
+def metric(value, status="OBSERVED"):
+    value = number(value)
+    return {"status":status,"value":value} if value is not None else {"status":"UNAVAILABLE","value":None}
+
+
+def delta(initial, final):
+    a,b=number(initial),number(final)
+    return metric(b-a if a is not None and b is not None and b>=a else None)
+
+
+class OperationMonitor:
+    """Bounded whole-service process observations, not isolated operation or tree peak."""
+    def __init__(self, mode, operation, *, sampler_factory=Sampler):
+        self.mode=mode if mode in MODES else "OTHER"
+        self.operation=operation if operation in OPERATIONS else "OTHER"
+        self.begin=time.perf_counter()
+        self.cpu_begin=time.process_time()
+        self.phase_start=self.begin
+        self.phases=[]
+        self.sampler=None
+        try:
+            self.sampler=sampler_factory(os.getpid(),interval=.2,max_samples=1500,capture_gpu=False)
+            self.sampler.start()
+        except (OSError,ValueError,RuntimeError,AttributeError):
+            if self.sampler is not None:
+                self.sampler.stop_event.set()
+            self.sampler=None
+
+    def phase(self, name):
+        if name not in ("REQUEST_DECODE","ADAPTER_EXECUTION") or len(self.phases)>=2:
+            return
+        now=time.perf_counter()
+        self.phases.append({"name":name,"elapsed_seconds":metric(now-self.phase_start)})
+        self.phase_start=now
+
+    def finish(self, outcome, data=None):
+        wall=time.perf_counter()-self.begin
+        cpu=time.process_time()-self.cpu_begin
+        data=data if type(data) is dict else {}
+        observed={}
+        samples=0
+        capped=False
+        if self.sampler is not None:
+            try:
+                self.sampler.stop_event.set()
+                self.sampler.thread.join(3)
+                # End sample only if the background sampler has finished.
+                if not self.sampler.thread.is_alive():
+                    self.sampler._sample()
+                    summary=self.sampler.summary()
+                    cols=summary.get("columns",{})
+                    samples=summary.get("samples",0)
+                    capped=samples>=self.sampler.max_samples
+                    for key in COUNTERS:
+                        row=cols.get(key,{})
+                        observed[key]={"initial":metric(row.get("initial")),
+                                       "last":metric(row.get("last")),
+                                       "sampled_max":metric(row.get("max"))}
+                        if "read_bytes" in key or "write_bytes" in key:
+                            observed[key]["delta"]=delta(row.get("initial"),row.get("last")) if row.get("count",0)>=2 else metric(None)
+            except (OSError,ValueError,RuntimeError,AttributeError,TypeError):
+                observed={}
+        for key in COUNTERS:
+            observed.setdefault(key,{"initial":metric(None),"last":metric(None),"sampled_max":metric(None)})
+        estimates={}
+        receipt=data.get("receipt")
+        preview=data.get("ram_estimate")
+        plan=receipt.get("resource_plan") if type(receipt) is dict else None
+        for source in (plan,preview):
+            if type(source) is dict:
+                for key in ESTIMATE_KEYS:
+                    if key in source:
+                        estimates[key]=metric(source[key],"ESTIMATED")
+        # Available RAM in the estimator is a snapshot input, not a measured
+        # operation peak; do not promote it to an estimate or duplicate it.
+        reasons=data.get("reason_codes")
+        reasons=sorted({x for x in reasons if type(x) is str and x in REASON_CODES}) if type(reasons) is list else []
+        if outcome=="COMPLETED" and data.get("status")=="REFUSED":
+            outcome="REFUSED"
+        if outcome=="COMPLETED" and (data.get("decoder_status")=="UNSUPPORTED_FEATURE" or
+                                     data.get("rights_status")=="RIGHTS_UNAVAILABLE" or
+                                     data.get("status") in ("HOLD","UNSUPPORTED_FEATURE","RESOURCE_LIMIT","RIGHTS_UNAVAILABLE")):
+            outcome="ADMISSION_HELD"
+        return {"schema":"BCE-OPERATION-DIAGNOSTIC-1","mode":self.mode,"operation":self.operation,
+                "outcome":outcome if outcome in ("COMPLETED","REFUSED","ADMISSION_HELD") else "REFUSED",
+                "scope":"whole service process; concurrent activity possible; sampled maxima are not isolated or lifetime peaks",
+                "io_scope":"OS process counters; not physical SSD attribution",
+                "wall_seconds":metric(wall),"process_cpu_seconds":metric(cpu),
+                "phases":list(self.phases),"sample_count":samples,"sample_interval_seconds":.2,
+                "sample_cap":1500,"sample_cap_reached":capped,"observations":observed,
+                "estimates":estimates,"reason_codes":reasons,
+                "physical_ssd_io":metric(None),"gpu_process_vram":metric(None),
+                "process_tree_peak":metric(None),"time_to_first_token":metric(None)}
+
+
+class OperationHistory:
+    """Session-only bounded diagnostic export. Only generated projections retained."""
+    def __init__(self):
+        self.records=deque(maxlen=32)
+        self.lock=threading.Lock()
+
+    def append(self, report):
+        with self.lock:
+            self.records.append(report)
+
+    def archive(self):
+        with self.lock:
+            records=list(self.records)
+        raw=json.dumps({"schema":"BCE-DIAGNOSTIC-EXPORT-1","scope":"local session; no payloads, paths, prompts, hashes or credentials",
+                        "operations":records},allow_nan=False,sort_keys=True).encode()
+        out=io.BytesIO()
+        with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("diagnostics.json",raw)
+        return out.getvalue()
