@@ -30,6 +30,34 @@
 ## .github/workflows/bce-wq02-wq04-once.yml
 
 
+## app/alpha/tests/test_ar09c2_ux.py
+
+- L11–79:0 `UXTests` (ClassDef)
+- L12–19:4 `UXTests.setUp` (FunctionDef)
+- L21–26:4 `UXTests.test_hash_progress_and_external_match` (FunctionDef)
+- L28–30:4 `UXTests.test_external_mismatch` (FunctionDef)
+- L32–38:4 `UXTests.test_changed_during_hash` (FunctionDef)
+- L33–36:8 `UXTests.test_changed_during_hash.mutate` (FunctionDef)
+- L40–43:4 `UXTests.test_non_gguf` (FunctionDef)
+- L45–49:4 `UXTests.test_collision_safe_target` (FunctionDef)
+- L51–53:4 `UXTests.test_profile_suggestion_no_create` (FunctionDef)
+- L55–65:4 `UXTests.test_owned_profile_suggestion_and_refusal` (FunctionDef)
+- L67–73:4 `UXTests.test_diagnostics_no_untrusted_strings` (FunctionDef)
+- L75–79:4 `UXTests.test_no_brain_self_trust` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09c2_ux`
+- L11 G01 `app_alpha_tests_test_ar09c2_ux_uxtests`
+- L12 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_setup`
+- L32 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_changed_during_hash`
+- L33 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_changed_during_hash_mutate`
+- L45 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_collision_safe_target`
+- L67 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_diagnostics_no_untrusted_strings`
+- L28 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_external_mismatch`
+- L21 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_hash_progress_and_external_match`
+- L75 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_no_brain_self_trust`
+- L40 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_non_gguf`
+- L55 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_owned_profile_suggestion_and_refusal`
+- L51 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_profile_suggestion_no_create`
+
 ## app/alpha/tests/test_automation.py
 
 - L19–117:0 `Automation` (ClassDef)
