@@ -60,8 +60,7 @@ Unchanged fingerprints skip extraction, including graph-only commits; a
 changed source inventory currently triggers full extraction, not per-file
 incremental updates. No automatic git commit or hooks: review and commit
 generated artifacts deliberately, only on the allowed development branch.
-If unavailable, PARK refresh as NOT_RUN and continue with direct source reads;
-do not query a stale graph as if it were current.
+If unavailable, use exact source reads and follow the mandatory sync gate below; do not query a stale graph as current.
 
 ## Evidence
 
@@ -110,3 +109,10 @@ Neither refresh runs CI or invokes a semantic API. The GitHub-readable sharded
 symbol index is separate from compressed complete facts. The CLI exposes facts
 and direct file-level dependencies; G01 impact remains available for deep node
 traversal. All outputs are under docs/graphify/g02; commit them together.
+
+## Graphify Mandatory Sync — owner mandate 2026-12-23
+
+- A source batch is not DONE until both G01 and G02 checks pass against the actual committed admitted blob inventories and the graph artifacts are durably published on the same development branch. A documentation/graph-only commit does not require extraction when both checks pass.
+- Local first: exact committed checkout, pinned requirements; run `python -B tools/graphify/g02.py refresh`, then both checks, commit only docs/graphify, and verify remote HEAD/inventory. G01 re-extracts its code-only graph on change; G02 reuses unchanged per-file facts and rebuilds global candidate links. No semantic API.
+- If local is unavailable, the owner authorizes the existing public-repository standard Ubuntu Graphify workflow only, free compute, no paid fallback, no artifacts/cache purchase. Source commits using [skip ci] suppress Graphify too; immediately make a separate non-skip commit changing only `docs/converter/graphify-refresh.request` to identify the exact source SHA. If already stale, request once. Do not start another source batch before successful graph custody and readback. Ordinary non-skip source pushes trigger the existing workflow directly; do not send a duplicate request for a running refresh.
+- Check run outcome, graph-only fast-forward and both receipts against final source inventory (not simple HEAD equality because graph and checkpoint commits do not change indexed source). If the graph run fails or is unavailable, mark GRAPH_SYNC_HOLD, report actual reason, do not claim DONE or repeat unchanged retries. No paid compute, builds, merge or Stable authorization. Graph-only commits never trigger indexing. Direct source inspection remains required for correctness; graph links are not runtime evidence.

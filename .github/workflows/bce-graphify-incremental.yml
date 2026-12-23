@@ -6,8 +6,9 @@ on:
       - 'app/**'
       - 'research/**'
       - 'tools/**'
-      # Source batches may use [skip ci]; finish with a separate request commit without it.
-      - '.github/workflows/bce-graphify-incremental.yml'
+      # G02 also indexes workflow configuration. Local-first batches may use
+      # [skip ci]; if local sync fails, commit the request without skip markers.
+      - '.github/workflows/**'
       - 'docs/converter/graphify-refresh.request'
 permissions:
   contents: write
@@ -35,6 +36,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git switch -C development/bce-llm-converter
+          if python3.12 -B tools/graphify/g01.py check && python3.12 -B tools/graphify/g02.py check; then
+            echo "Both graphs already fresh; no dependency install or extraction"
+            exit 0
+          fi
           python3.12 -m venv "$RUNNER_TEMP/bce-graphify"
           py="$RUNNER_TEMP/bce-graphify/bin/python"
           "$py" -m pip install --disable-pip-version-check --only-binary=:all: --no-deps -r tools/graphify/requirements.txt
