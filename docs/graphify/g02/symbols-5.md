@@ -45,66 +45,165 @@
 - L87 G01 `app_alpha_bootstrap_probe`
 - L93 G01 `app_alpha_bootstrap_publish_exactruntime`
 
+## app/arena_fcr.py
+
+- L32–44:0 `goal_pins` (FunctionDef)
+- L46–48:0 `goal_available` (FunctionDef)
+- L51–62:0 `verify` (FunctionDef)
+- L64–69:0 `available` (FunctionDef)
+- L71–77:0 `inventory` (FunctionDef)
+- L79–80:0 `owner_for` (FunctionDef)
+- L82–92:0 `revision` (FunctionDef)
+- L94–97:0 `ref` (FunctionDef)
+- L99–101:0 `name` (FunctionDef)
+- L103–120:0 `packet` (FunctionDef)
+- L122–165:0 `goal_request` (FunctionDef)
+- L131–133:4 `goal_request.ident` (FunctionDef)
+- L167–182:0 `request` (FunctionDef)
+- L184–235:0 `Adapter` (ClassDef)
+- L186–192:4 `Adapter.__init__` (FunctionDef)
+- L193–197:4 `Adapter.state` (FunctionDef)
+- L198–216:4 `Adapter._execute` (FunctionDef)
+- L217–235:4 `Adapter.call` (FunctionDef)
+- L238–253:0 `session` (FunctionDef)
+- L255–301:0 `worker` (FunctionDef)
+- L1 G01 `app_arena_fcr`
+- L184 G01 `app_arena_fcr_adapter`
+- L217 G01 `app_arena_fcr_adapter_call`
+- L198 G01 `app_arena_fcr_adapter_execute`
+- L186 G01 `app_arena_fcr_adapter_init`
+- L193 G01 `app_arena_fcr_adapter_state`
+- L64 G01 `app_arena_fcr_available`
+- L46 G01 `app_arena_fcr_goal_available`
+- L32 G01 `app_arena_fcr_goal_pins`
+- L122 G01 `app_arena_fcr_goal_request`
+- L131 G01 `app_arena_fcr_goal_request_ident`
+- L71 G01 `app_arena_fcr_inventory`
+- L99 G01 `app_arena_fcr_name`
+- L79 G01 `app_arena_fcr_owner_for`
+- L103 G01 `app_arena_fcr_packet`
+- L1 G01 `app_arena_fcr_rationale_1`
+- L123 G01 `app_arena_fcr_rationale_123`
+- L33 G01 `app_arena_fcr_rationale_33`
+- L94 G01 `app_arena_fcr_ref`
+- L167 G01 `app_arena_fcr_request`
+- L82 G01 `app_arena_fcr_revision`
+- L238 G01 `app_arena_fcr_session`
+- L51 G01 `app_arena_fcr_verify`
+- L255 G01 `app_arena_fcr_worker`
+
 ## app/arena_service.py
 
-- L15–20:0 `capabilities` (FunctionDef)
-- L23–59:0 `server` (FunctionDef)
-- L33–56:4 `server.Handler` (ClassDef)
-- L34–41:8 `server.Handler.do_GET` (FunctionDef)
-- L43–48:8 `server.Handler.do_POST` (FunctionDef)
-- L50–56:8 `server.Handler.send` (FunctionDef)
-- L62–146:0 `converter_server` (FunctionDef)
-- L72–78:4 `converter_server.unique` (FunctionDef)
-- L80–143:4 `converter_server.Handler` (ClassDef)
-- L81–98:8 `converter_server.Handler.do_GET` (FunctionDef)
-- L100–106:8 `converter_server.Handler.send` (FunctionDef)
-- L108–143:8 `converter_server.Handler.do_POST` (FunctionDef)
-- L124–125:16 `converter_server.Handler.do_POST.no_constant` (FunctionDef)
+- L32–37:0 `fcr_available` (FunctionDef)
+- L39–43:0 `selectable_modes` (FunctionDef)
+- L46–57:0 `require_route` (FunctionDef)
+- L60–68:0 `capabilities` (FunctionDef)
+- L71–110:0 `server` (FunctionDef)
+- L84–107:4 `server.Handler` (ClassDef)
+- L85–92:8 `server.Handler.do_GET` (FunctionDef)
+- L94–99:8 `server.Handler.do_POST` (FunctionDef)
+- L101–107:8 `server.Handler.send` (FunctionDef)
+- L113–200:0 `converter_server` (FunctionDef)
+- L123–129:4 `converter_server.unique` (FunctionDef)
+- L131–197:4 `converter_server.Handler` (ClassDef)
+- L132–152:8 `converter_server.Handler.do_GET` (FunctionDef)
+- L154–160:8 `converter_server.Handler.send` (FunctionDef)
+- L162–197:8 `converter_server.Handler.do_POST` (FunctionDef)
+- L178–179:16 `converter_server.Handler.do_POST.no_constant` (FunctionDef)
 - L1 G01 `app_arena_service`
-- L15 G01 `app_arena_service_capabilities`
-- L62 G01 `app_arena_service_converter_server`
-- L81 G01 `app_arena_service_converter_server_do_get`
-- L108 G01 `app_arena_service_converter_server_do_post`
-- L124 G01 `app_arena_service_converter_server_do_post_no_constant`
-- L100 G01 `app_arena_service_converter_server_send`
-- L72 G01 `app_arena_service_converter_server_unique`
+- L60 G01 `app_arena_service_capabilities`
+- L113 G01 `app_arena_service_converter_server`
+- L132 G01 `app_arena_service_converter_server_do_get`
+- L162 G01 `app_arena_service_converter_server_do_post`
+- L178 G01 `app_arena_service_converter_server_do_post_no_constant`
+- L154 G01 `app_arena_service_converter_server_send`
+- L123 G01 `app_arena_service_converter_server_unique`
+- L32 G01 `app_arena_service_fcr_available`
 - L1 G01 `app_arena_service_rationale_1`
-- L63 G01 `app_arena_service_rationale_63`
-- L23 G01 `app_arena_service_server`
-- L34 G01 `app_arena_service_server_do_get`
-- L43 G01 `app_arena_service_server_do_post`
-- L50 G01 `app_arena_service_server_send`
+- L114 G01 `app_arena_service_rationale_114`
+- L46 G01 `app_arena_service_require_route`
+- L39 G01 `app_arena_service_selectable_modes`
+- L71 G01 `app_arena_service_server`
+- L85 G01 `app_arena_service_server_do_get`
+- L94 G01 `app_arena_service_server_do_post`
+- L101 G01 `app_arena_service_server_send`
 
 ## app/converter.css
 
 
+## app/fcr.js
+
+- L2–2:8 `$` (arrow_function)
+- L5–5:0 `controls` (function_declaration)
+- L6–14:0 `call` (function_declaration)
+- L15–15:0 `refresh` (function_declaration)
+- L16–25:0 `action` (function_declaration)
+- L26–26:37 `<callback@26:37>` (arrow_function)
+- L27–27:36 `<callback@27:36>` (arrow_function)
+- L28–28:35 `<callback@28:35>` (arrow_function)
+- L29–29:16 `<callback@29:16>` (arrow_function)
+- L29–29:64 `<callback@29:64>` (arrow_function)
+- L1 G01 `app_fcr`
+- L16 G01 `app_fcr_action`
+- L6 G01 `app_fcr_call`
+- L5 G01 `app_fcr_controls`
+- L15 G01 `app_fcr_refresh`
+
 ## app/launch.py
 
-- L36–56:0 `verified_sources` (FunctionDef)
-- L59–74:0 `ready` (FunctionDef)
-- L77–115:0 `run` (FunctionDef)
-- L118–135:0 `converter_ready` (FunctionDef)
-- L138–191:0 `run_converter` (FunctionDef)
-- L139–141:4 `run_converter.phase` (FunctionDef)
-- L194–210:0 `_wait_parent_pipe` (FunctionDef)
-- L213–224:0 `supervisor_stop` (FunctionDef)
-- L216–222:4 `supervisor_stop.watch` (FunctionDef)
-- L227–290:0 `main` (FunctionDef)
+- L38–58:0 `verified_sources` (FunctionDef)
+- L61–76:0 `ready` (FunctionDef)
+- L79–114:0 `run` (FunctionDef)
+- L117–141:0 `converter_ready` (FunctionDef)
+- L144–209:0 `run_converter` (FunctionDef)
+- L146–148:4 `run_converter.phase` (FunctionDef)
+- L212–228:0 `_wait_parent_pipe` (FunctionDef)
+- L231–242:0 `supervisor_stop` (FunctionDef)
+- L234–240:4 `supervisor_stop.watch` (FunctionDef)
+- L245–315:0 `main` (FunctionDef)
 - L1 G01 `app_launch`
-- L118 G01 `app_launch_converter_ready`
-- L227 G01 `app_launch_main`
+- L117 G01 `app_launch_converter_ready`
+- L245 G01 `app_launch_main`
 - L1 G01 `app_launch_rationale_1`
-- L119 G01 `app_launch_rationale_119`
-- L214 G01 `app_launch_rationale_214`
-- L60 G01 `app_launch_rationale_60`
-- L59 G01 `app_launch_ready`
-- L77 G01 `app_launch_run`
-- L138 G01 `app_launch_run_converter`
-- L139 G01 `app_launch_run_converter_phase`
-- L213 G01 `app_launch_supervisor_stop`
-- L216 G01 `app_launch_supervisor_stop_watch`
-- L36 G01 `app_launch_verified_sources`
-- L194 G01 `app_launch_wait_parent_pipe`
+- L118 G01 `app_launch_rationale_118`
+- L232 G01 `app_launch_rationale_232`
+- L62 G01 `app_launch_rationale_62`
+- L61 G01 `app_launch_ready`
+- L79 G01 `app_launch_run`
+- L144 G01 `app_launch_run_converter`
+- L146 G01 `app_launch_run_converter_phase`
+- L231 G01 `app_launch_supervisor_stop`
+- L234 G01 `app_launch_supervisor_stop_watch`
+- L38 G01 `app_launch_verified_sources`
+- L212 G01 `app_launch_wait_parent_pipe`
+
+## app/test_ar05_carrier_goal.py
+
+- L13–18:0 `program` (FunctionDef)
+- L20–111:0 `AR05` (ClassDef)
+- L21–27:4 `AR05.setUp` (FunctionDef)
+- L29–92:4 `AR05.test_original_goal_route_and_revision_refusal` (FunctionDef)
+- L94–111:4 `AR05.test_goal_pin_absence_does_not_promote_or_break_ar04` (FunctionDef)
+- L1 G01 `app_test_ar05_carrier_goal`
+- L20 G01 `app_test_ar05_carrier_goal_ar05`
+- L21 G01 `app_test_ar05_carrier_goal_ar05_setup`
+- L94 G01 `app_test_ar05_carrier_goal_ar05_test_goal_pin_absence_does_not_promote_or_break_ar04`
+- L29 G01 `app_test_ar05_carrier_goal_ar05_test_original_goal_route_and_revision_refusal`
+- L13 G01 `app_test_ar05_carrier_goal_program`
+- L1 G01 `app_test_ar05_carrier_goal_rationale_1`
+
+## app/test_native_qualification.py
+
+- L11–39:0 `CandidateIdentity` (ClassDef)
+- L12–19:4 `CandidateIdentity.test_digest_and_header_refusals` (FunctionDef)
+- L21–35:4 `CandidateIdentity.test_x64_header_only_and_wrong_machine` (FunctionDef)
+- L37–39:4 `CandidateIdentity.test_production_native_remains_held` (FunctionDef)
+- L1 G01 `app_test_native_qualification`
+- L11 G01 `app_test_native_qualification_candidateidentity`
+- L12 G01 `app_test_native_qualification_candidateidentity_test_digest_and_header_refusals`
+- L37 G01 `app_test_native_qualification_candidateidentity_test_production_native_remains_held`
+- L21 G01 `app_test_native_qualification_candidateidentity_test_x64_header_only_and_wrong_machine`
+- L1 G01 `app_test_native_qualification_rationale_1`
 
 ## app/win_supervision.py
 

@@ -3,6 +3,9 @@
 ## .github/workflows/bce-21b1-reference-build-once.yml
 
 
+## .github/workflows/bce-ar02d-product-once.yml
+
+
 ## .github/workflows/bce-arena-package-crlf-once.yml
 
 
@@ -49,6 +52,65 @@
 - L60 G01 `app_alpha_tests_test_automation_automation_test_pinned_wheel_extraction_and_refusal_make`
 - L76 G01 `app_alpha_tests_test_automation_automation_test_sampler_measured_or_explicitly_unavailable`
 
+## app/fcr.css
+
+
+## app/native-product.json
+
+
+## app/native_qualification.py
+
+- L21–23:0 `require` (FunctionDef)
+- L26–45:0 `trusted_exe` (FunctionDef)
+- L48–50:0 `rows` (FunctionDef)
+- L53–59:0 `answer` (FunctionDef)
+- L62–111:0 `fixture` (FunctionDef)
+- L114–183:0 `windows_sample` (FunctionDef)
+- L123–127:4 `windows_sample.Entry` (ClassDef)
+- L129–133:4 `windows_sample.Counters` (ClassDef)
+- L135–137:4 `windows_sample.api` (FunctionDef)
+- L186–231:0 `arm` (FunctionDef)
+- L234–263:0 `main` (FunctionDef)
+- L1 G01 `app_native_qualification`
+- L53 G01 `app_native_qualification_answer`
+- L186 G01 `app_native_qualification_arm`
+- L62 G01 `app_native_qualification_fixture`
+- L234 G01 `app_native_qualification_main`
+- L1 G01 `app_native_qualification_rationale_1`
+- L115 G01 `app_native_qualification_rationale_115`
+- L187 G01 `app_native_qualification_rationale_187`
+- L63 G01 `app_native_qualification_rationale_63`
+- L21 G01 `app_native_qualification_require`
+- L48 G01 `app_native_qualification_rows`
+- L26 G01 `app_native_qualification_trusted_exe`
+- L114 G01 `app_native_qualification_windows_sample`
+- L135 G01 `app_native_qualification_windows_sample_api`
+
+## app/test_ar01_capabilities.py
+
+- L13–104:0 `AR01` (ClassDef)
+- L14–22:4 `AR01.setUp` (FunctionDef)
+- L24–30:4 `AR01.test_selectable_modes` (FunctionDef)
+- L32–39:4 `AR01.test_unknown_and_native_denied` (FunctionDef)
+- L41–45:4 `AR01.test_native_direct_run_before_source_or_workspace` (FunctionDef)
+- L47–61:4 `AR01.test_native_cli_refusal_even_with_file_and_restored_selection` (FunctionDef)
+- L63–67:4 `AR01.test_reference_command_unchanged` (FunctionDef)
+- L69–75:4 `AR01.test_service_rejects_mismatch_and_native_before_bind` (FunctionDef)
+- L77–97:4 `AR01.test_converter_backend_readiness` (FunctionDef)
+- L99–104:4 `AR01.test_converter_direct_wrong_mode_before_import` (FunctionDef)
+- L1 G01 `app_test_ar01_capabilities`
+- L13 G01 `app_test_ar01_capabilities_ar01`
+- L14 G01 `app_test_ar01_capabilities_ar01_setup`
+- L77 G01 `app_test_ar01_capabilities_ar01_test_converter_backend_readiness`
+- L99 G01 `app_test_ar01_capabilities_ar01_test_converter_direct_wrong_mode_before_import`
+- L47 G01 `app_test_ar01_capabilities_ar01_test_native_cli_refusal_even_with_file_and_restored_selection`
+- L41 G01 `app_test_ar01_capabilities_ar01_test_native_direct_run_before_source_or_workspace`
+- L63 G01 `app_test_ar01_capabilities_ar01_test_reference_command_unchanged`
+- L24 G01 `app_test_ar01_capabilities_ar01_test_selectable_modes`
+- L69 G01 `app_test_ar01_capabilities_ar01_test_service_rejects_mismatch_and_native_before_bind`
+- L32 G01 `app_test_ar01_capabilities_ar01_test_unknown_and_native_denied`
+- L1 G01 `app_test_ar01_capabilities_rationale_1`
+
 ## app/tests/test_arena_integration.py
 
 - L23–86:0 `Server` (ClassDef)
@@ -57,33 +119,33 @@
 - L52–66:4 `Server.stop` (FunctionDef)
 - L68–81:4 `Server.call` (FunctionDef)
 - L83–86:4 `Server.page` (FunctionDef)
-- L89–243:0 `ArenaIntegration` (ClassDef)
+- L89–247:0 `ArenaIntegration` (ClassDef)
 - L90–95:4 `ArenaIntegration.setUp` (FunctionDef)
 - L98–103:4 `ArenaIntegration.serving` (FunctionDef)
 - L105–108:4 `ArenaIntegration.json_call` (FunctionDef)
 - L110–116:4 `ArenaIntegration.populate` (FunctionDef)
-- L118–145:4 `ArenaIntegration.test_ui_routes_real_engine_storage_and_restart` (FunctionDef)
-- L147–161:4 `ArenaIntegration.test_hypothetical_isolation_real_service` (FunctionDef)
-- L163–171:4 `ArenaIntegration.test_scope_and_session_denials` (FunctionDef)
-- L173–186:4 `ArenaIntegration.test_abrupt_exit_recovery_and_exclusive_writer` (FunctionDef)
-- L188–196:4 `ArenaIntegration.test_unowned_workspace_refusal` (FunctionDef)
-- L198–220:4 `ArenaIntegration.test_installed_source_layout_and_pin_tamper` (FunctionDef)
-- L222–233:4 `ArenaIntegration.test_selftest_cannot_target_owner_workspace` (FunctionDef)
-- L237–243:4 `ArenaIntegration.test_native_missing_no_fallback_or_workspace_mutation` (FunctionDef)
+- L118–149:4 `ArenaIntegration.test_ui_routes_real_engine_storage_and_restart` (FunctionDef)
+- L151–165:4 `ArenaIntegration.test_hypothetical_isolation_real_service` (FunctionDef)
+- L167–175:4 `ArenaIntegration.test_scope_and_session_denials` (FunctionDef)
+- L177–190:4 `ArenaIntegration.test_abrupt_exit_recovery_and_exclusive_writer` (FunctionDef)
+- L192–200:4 `ArenaIntegration.test_unowned_workspace_refusal` (FunctionDef)
+- L202–224:4 `ArenaIntegration.test_installed_source_layout_and_pin_tamper` (FunctionDef)
+- L226–237:4 `ArenaIntegration.test_selftest_cannot_target_owner_workspace` (FunctionDef)
+- L241–247:4 `ArenaIntegration.test_native_missing_no_fallback_or_workspace_mutation` (FunctionDef)
 - L1 G01 `app_tests_test_arena_integration`
 - L89 G01 `app_tests_test_arena_integration_arenaintegration`
 - L105 G01 `app_tests_test_arena_integration_arenaintegration_json_call`
 - L110 G01 `app_tests_test_arena_integration_arenaintegration_populate`
 - L98 G01 `app_tests_test_arena_integration_arenaintegration_serving`
 - L90 G01 `app_tests_test_arena_integration_arenaintegration_setup`
-- L173 G01 `app_tests_test_arena_integration_arenaintegration_test_abrupt_exit_recovery_and_exclusive_writer`
-- L147 G01 `app_tests_test_arena_integration_arenaintegration_test_hypothetical_isolation_real_service`
-- L198 G01 `app_tests_test_arena_integration_arenaintegration_test_installed_source_layout_and_pin_tamper`
-- L237 G01 `app_tests_test_arena_integration_arenaintegration_test_native_missing_no_fallback_or_workspace_mutation`
-- L163 G01 `app_tests_test_arena_integration_arenaintegration_test_scope_and_session_denials`
-- L222 G01 `app_tests_test_arena_integration_arenaintegration_test_selftest_cannot_target_owner_workspace`
+- L177 G01 `app_tests_test_arena_integration_arenaintegration_test_abrupt_exit_recovery_and_exclusive_writer`
+- L151 G01 `app_tests_test_arena_integration_arenaintegration_test_hypothetical_isolation_real_service`
+- L202 G01 `app_tests_test_arena_integration_arenaintegration_test_installed_source_layout_and_pin_tamper`
+- L241 G01 `app_tests_test_arena_integration_arenaintegration_test_native_missing_no_fallback_or_workspace_mutation`
+- L167 G01 `app_tests_test_arena_integration_arenaintegration_test_scope_and_session_denials`
+- L226 G01 `app_tests_test_arena_integration_arenaintegration_test_selftest_cannot_target_owner_workspace`
 - L118 G01 `app_tests_test_arena_integration_arenaintegration_test_ui_routes_real_engine_storage_and_restart`
-- L188 G01 `app_tests_test_arena_integration_arenaintegration_test_unowned_workspace_refusal`
+- L192 G01 `app_tests_test_arena_integration_arenaintegration_test_unowned_workspace_refusal`
 - L1 G01 `app_tests_test_arena_integration_rationale_1`
 - L23 G01 `app_tests_test_arena_integration_server`
 - L68 G01 `app_tests_test_arena_integration_server_call`
@@ -2071,6 +2133,26 @@
 - L146 G01 `research_mb2_neural_c25_installer_ui_run_launch_work`
 - L175 G01 `research_mb2_neural_c25_installer_ui_run_poll`
 - L157 G01 `research_mb2_neural_c25_installer_ui_run_request_stop`
+
+## research/mb2-neural/c25/native_admission.py
+
+- L28–35:0 `read` (FunctionDef)
+- L38–42:0 `canonical_record` (FunctionDef)
+- L45–70:0 `check_qualification` (FunctionDef)
+- L73–87:0 `check_pe` (FunctionDef)
+- L90–138:0 `reviewed_entries` (FunctionDef)
+- L141–159:0 `check_manifest` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_native_admission`
+- L38 G01 `research_mb2_neural_c25_native_admission_canonical_record`
+- L141 G01 `research_mb2_neural_c25_native_admission_check_manifest`
+- L73 G01 `research_mb2_neural_c25_native_admission_check_pe`
+- L45 G01 `research_mb2_neural_c25_native_admission_check_qualification`
+- L1 G01 `research_mb2_neural_c25_native_admission_rationale_1`
+- L142 G01 `research_mb2_neural_c25_native_admission_rationale_142`
+- L46 G01 `research_mb2_neural_c25_native_admission_rationale_46`
+- L91 G01 `research_mb2_neural_c25_native_admission_rationale_91`
+- L28 G01 `research_mb2_neural_c25_native_admission_read`
+- L90 G01 `research_mb2_neural_c25_native_admission_reviewed_entries`
 
 ## research/mb2-neural/c25/test_windows_integration.py
 

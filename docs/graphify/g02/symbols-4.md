@@ -1,5 +1,8 @@
 # Micro symbols (source line ranges; G01 IDs where available)
 
+## .github/workflows/bce-ar02b-stage-once.yml
+
+
 ## .github/workflows/bce-mb2-inventory-once.yml
 
 
@@ -55,6 +58,50 @@
 
 ## app/pins.json
 
+
+## app/test_ar03_second_brain.py
+
+- L22–26:0 `symbolic` (FunctionDef)
+- L28–197:0 `AR03` (ClassDef)
+- L29–35:4 `AR03.setUp` (FunctionDef)
+- L37–49:4 `AR03.test_c25_reference_payload_carries_contract` (FunctionDef)
+- L51–74:4 `AR03.test_owner_scoped_approval_and_revision_restore_reopen` (FunctionDef)
+- L76–85:4 `AR03.test_namespace_nesting_and_external_target_refusal` (FunctionDef)
+- L87–99:4 `AR03.test_owner_marker_replacement_refused` (FunctionDef)
+- L101–109:4 `AR03.test_preview_kind_one_use_and_reopen` (FunctionDef)
+- L111–153:4 `AR03.test_registry_readonly_scope_rollback_invalidate` (FunctionDef)
+- L155–176:4 `AR03.test_actual_committed_brain_receipt_and_c19_admission` (FunctionDef)
+- L178–197:4 `AR03.test_profile_isolation_and_loaded_receipt` (FunctionDef)
+- L1 G01 `app_test_ar03_second_brain`
+- L28 G01 `app_test_ar03_second_brain_ar03`
+- L29 G01 `app_test_ar03_second_brain_ar03_setup`
+- L155 G01 `app_test_ar03_second_brain_ar03_test_actual_committed_brain_receipt_and_c19_admission`
+- L37 G01 `app_test_ar03_second_brain_ar03_test_c25_reference_payload_carries_contract`
+- L76 G01 `app_test_ar03_second_brain_ar03_test_namespace_nesting_and_external_target_refusal`
+- L87 G01 `app_test_ar03_second_brain_ar03_test_owner_marker_replacement_refused`
+- L51 G01 `app_test_ar03_second_brain_ar03_test_owner_scoped_approval_and_revision_restore_reopen`
+- L101 G01 `app_test_ar03_second_brain_ar03_test_preview_kind_one_use_and_reopen`
+- L178 G01 `app_test_ar03_second_brain_ar03_test_profile_isolation_and_loaded_receipt`
+- L111 G01 `app_test_ar03_second_brain_ar03_test_registry_readonly_scope_rollback_invalidate`
+- L1 G01 `app_test_ar03_second_brain_rationale_1`
+- L22 G01 `app_test_ar03_second_brain_symbolic`
+
+## app/test_native_stage.py
+
+- L13–20:0 `pe` (FunctionDef)
+- L23–64:0 `Stage` (ClassDef)
+- L24–37:4 `Stage.test_hardlinked_build_output_copied_not_admitted` (FunctionDef)
+- L39–48:4 `Stage.test_wrong_digest_and_no_overwrite` (FunctionDef)
+- L50–55:4 `Stage.test_unlinked_source_regular_stage` (FunctionDef)
+- L58–64:4 `Stage.test_symlink_source_refused_before_stage` (FunctionDef)
+- L1 G01 `app_test_native_stage`
+- L13 G01 `app_test_native_stage_pe`
+- L1 G01 `app_test_native_stage_rationale_1`
+- L23 G01 `app_test_native_stage_stage`
+- L24 G01 `app_test_native_stage_stage_test_hardlinked_build_output_copied_not_admitted`
+- L58 G01 `app_test_native_stage_stage_test_symlink_source_refused_before_stage`
+- L50 G01 `app_test_native_stage_stage_test_unlinked_source_regular_stage`
+- L39 G01 `app_test_native_stage_stage_test_wrong_digest_and_no_overwrite`
 
 ## app/tests/test_converter_integration.py
 

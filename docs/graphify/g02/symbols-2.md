@@ -41,44 +41,61 @@
 - L40 G01 `app_alpha_install_numpy_rationale_40`
 - L39 G01 `app_alpha_install_numpy_unpack`
 
+## app/fcr.html
+
+
+## app/native-c25-manifest.json
+
+
+## app/native_stage.py
+
+- L18–21:0 `source_stat` (FunctionDef)
+- L24–56:0 `materialize` (FunctionDef)
+- L59–69:0 `main` (FunctionDef)
+- L1 G01 `app_native_stage`
+- L59 G01 `app_native_stage_main`
+- L24 G01 `app_native_stage_materialize`
+- L1 G01 `app_native_stage_rationale_1`
+- L18 G01 `app_native_stage_source_stat`
+
 ## app/start_center.py
 
-- L29–32:0 `absolute` (FunctionDef)
-- L35–68:0 `command_for` (FunctionDef)
-- L71–152:0 `Session` (ClassDef)
-- L77–102:4 `Session.__init__` (FunctionDef)
-- L104–130:4 `Session._read` (FunctionDef)
-- L132–141:4 `Session.stop` (FunctionDef)
-- L143–152:4 `Session.finish` (FunctionDef)
-- L155–334:0 `run` (FunctionDef)
-- L180–192:4 `run.browse` (FunctionDef)
-- L222–235:4 `run.controls` (FunctionDef)
-- L237–243:4 `run.change_mode` (FunctionDef)
-- L245–251:4 `run.open_browser` (FunctionDef)
-- L253–265:4 `run.launch_selected` (FunctionDef)
-- L267–271:4 `run.stop_selected` (FunctionDef)
-- L273–305:4 `run.tick` (FunctionDef)
-- L307–313:4 `run.close` (FunctionDef)
+- L24–27:0 `absolute` (FunctionDef)
+- L30–66:0 `command_for` (FunctionDef)
+- L69–154:0 `Session` (ClassDef)
+- L75–104:4 `Session.__init__` (FunctionDef)
+- L106–132:4 `Session._read` (FunctionDef)
+- L134–143:4 `Session.stop` (FunctionDef)
+- L145–154:4 `Session.finish` (FunctionDef)
+- L157–338:0 `run` (FunctionDef)
+- L182–194:4 `run.browse` (FunctionDef)
+- L224–239:4 `run.controls` (FunctionDef)
+- L241–247:4 `run.change_mode` (FunctionDef)
+- L249–255:4 `run.open_browser` (FunctionDef)
+- L257–269:4 `run.launch_selected` (FunctionDef)
+- L271–275:4 `run.stop_selected` (FunctionDef)
+- L277–309:4 `run.tick` (FunctionDef)
+- L311–317:4 `run.close` (FunctionDef)
 - L1 G01 `app_start_center`
-- L29 G01 `app_start_center_absolute`
-- L35 G01 `app_start_center_command_for`
+- L24 G01 `app_start_center_absolute`
+- L30 G01 `app_start_center_command_for`
 - L1 G01 `app_start_center_rationale_1`
-- L36 G01 `app_start_center_rationale_36`
-- L72 G01 `app_start_center_rationale_72`
-- L155 G01 `app_start_center_run`
-- L180 G01 `app_start_center_run_browse`
-- L237 G01 `app_start_center_run_change_mode`
-- L307 G01 `app_start_center_run_close`
-- L222 G01 `app_start_center_run_controls`
-- L253 G01 `app_start_center_run_launch_selected`
-- L245 G01 `app_start_center_run_open_browser`
-- L267 G01 `app_start_center_run_stop_selected`
-- L273 G01 `app_start_center_run_tick`
-- L71 G01 `app_start_center_session`
-- L143 G01 `app_start_center_session_finish`
-- L77 G01 `app_start_center_session_init`
-- L104 G01 `app_start_center_session_read`
-- L132 G01 `app_start_center_session_stop`
+- L31 G01 `app_start_center_rationale_31`
+- L70 G01 `app_start_center_rationale_70`
+- L157 G01 `app_start_center_run`
+- L182 G01 `app_start_center_run_browse`
+- L241 G01 `app_start_center_run_change_mode`
+- L311 G01 `app_start_center_run_close`
+- L224 G01 `app_start_center_run_controls`
+- L257 G01 `app_start_center_run_launch_selected`
+- L249 G01 `app_start_center_run_open_browser`
+- L271 G01 `app_start_center_run_stop_selected`
+- L277 G01 `app_start_center_run_tick`
+- L69 G01 `app_start_center_session`
+- L145 G01 `app_start_center_session_finish`
+- L75 G01 `app_start_center_session_init`
+- L106 G01 `app_start_center_session_read`
+- L134 G01 `app_start_center_session_stop`
 
 ## research/bce-executable-memory/BCE-007/BCE-007_Cognitive_Navigation_Lab.html
 

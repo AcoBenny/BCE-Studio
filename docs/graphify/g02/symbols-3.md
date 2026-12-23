@@ -57,20 +57,72 @@
 - L6 G01 `app_alpha_installed_probe_main`
 - L1 G01 `app_alpha_installed_probe_rationale_1`
 
+## app/ar02d_build.py
+
+- L26–28:0 `run` (FunctionDef)
+- L29–29:0 `read` (FunctionDef)
+- L30–30:0 `write` (FunctionDef)
+- L31–31:0 `digest` (FunctionDef)
+- L32–32:0 `git` (FunctionDef)
+- L33–33:0 `branch` (FunctionDef)
+- L34–34:0 `remote` (FunctionDef)
+- L35–39:0 `preflight` (FunctionDef)
+- L41–64:0 `notices` (FunctionDef)
+- L66–97:0 `build` (FunctionDef)
+- L99–107:0 `publish` (FunctionDef)
+- L109–124:0 `recover` (FunctionDef)
+- L126–130:0 `save_build` (FunctionDef)
+- L132–144:0 `qualify` (FunctionDef)
+- L146–155:0 `probe` (FunctionDef)
+- L157–165:0 `save_result` (FunctionDef)
+- L1 G01 `app_ar02d_build`
+- L33 G01 `app_ar02d_build_branch`
+- L66 G01 `app_ar02d_build_build`
+- L31 G01 `app_ar02d_build_digest`
+- L32 G01 `app_ar02d_build_git`
+- L41 G01 `app_ar02d_build_notices`
+- L35 G01 `app_ar02d_build_preflight`
+- L146 G01 `app_ar02d_build_probe`
+- L99 G01 `app_ar02d_build_publish`
+- L132 G01 `app_ar02d_build_qualify`
+- L1 G01 `app_ar02d_build_rationale_1`
+- L29 G01 `app_ar02d_build_read`
+- L109 G01 `app_ar02d_build_recover`
+- L34 G01 `app_ar02d_build_remote`
+- L26 G01 `app_ar02d_build_run`
+- L126 G01 `app_ar02d_build_save_build`
+- L157 G01 `app_ar02d_build_save_result`
+- L30 G01 `app_ar02d_build_write`
+
+## app/ar02d_product_probe.py
+
+- L21–25:0 `check` (FunctionDef)
+- L27–80:0 `main` (FunctionDef)
+- L1 G01 `app_ar02d_product_probe`
+- L21 G01 `app_ar02d_product_probe_check`
+- L27 G01 `app_ar02d_product_probe_main`
+- L1 G01 `app_ar02d_product_probe_rationale_1`
+
 ## app/arena_workspace.py
 
-- L15–17:0 `exact` (FunctionDef)
-- L20–36:0 `check_entries` (FunctionDef)
-- L40–78:0 `session` (FunctionDef)
+- L16–18:0 `exact` (FunctionDef)
+- L21–37:0 `check_entries` (FunctionDef)
+- L41–79:0 `session` (FunctionDef)
 - L1 G01 `app_arena_workspace`
-- L20 G01 `app_arena_workspace_check_entries`
-- L15 G01 `app_arena_workspace_exact`
+- L21 G01 `app_arena_workspace_check_entries`
+- L16 G01 `app_arena_workspace_exact`
 - L1 G01 `app_arena_workspace_rationale_1`
-- L21 G01 `app_arena_workspace_rationale_21`
-- L41 G01 `app_arena_workspace_rationale_41`
-- L40 G01 `app_arena_workspace_session`
+- L22 G01 `app_arena_workspace_rationale_22`
+- L42 G01 `app_arena_workspace_rationale_42`
+- L41 G01 `app_arena_workspace_session`
 
 ## app/converter-pins.json
+
+
+## app/fcr-pins.json
+
+
+## app/native/build.json
 
 
 ## app/tests/test_start_center.py

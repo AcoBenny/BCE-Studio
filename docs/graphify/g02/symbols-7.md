@@ -29,53 +29,82 @@
 
 ## app/arena_converter.py
 
-- L26–30:0 `installed_scope` (FunctionDef)
-- L33–39:0 `application_tree` (FunctionDef)
-- L42–45:0 `scope_label` (FunctionDef)
-- L48–69:0 `source_product` (FunctionDef)
-- L72–76:0 `profile_name` (FunctionDef)
-- L79–81:0 `exact` (FunctionDef)
-- L85–138:0 `session` (FunctionDef)
-- L141–203:0 `Adapter` (ClassDef)
-- L142–148:4 `Adapter.__init__` (FunctionDef)
-- L150–154:4 `Adapter.state` (FunctionDef)
-- L156–203:4 `Adapter.call` (FunctionDef)
-- L206–230:0 `selected_target` (FunctionDef)
-- L233–373:0 `ConversionAdapter` (ClassDef)
-- L237–241:4 `ConversionAdapter.__init__` (FunctionDef)
-- L243–247:4 `ConversionAdapter.state` (FunctionDef)
-- L249–264:4 `ConversionAdapter.projection` (FunctionDef)
-- L266–280:4 `ConversionAdapter.record` (FunctionDef)
-- L282–287:4 `ConversionAdapter.target_state` (FunctionDef)
-- L289–324:4 `ConversionAdapter.stage_preflight` (FunctionDef)
-- L326–373:4 `ConversionAdapter.call` (FunctionDef)
+- L27–31:0 `installed_scope` (FunctionDef)
+- L34–40:0 `application_tree` (FunctionDef)
+- L43–46:0 `scope_label` (FunctionDef)
+- L49–70:0 `source_product` (FunctionDef)
+- L73–77:0 `profile_name` (FunctionDef)
+- L80–82:0 `exact` (FunctionDef)
+- L86–139:0 `session` (FunctionDef)
+- L142–217:0 `Adapter` (ClassDef)
+- L143–151:4 `Adapter.__init__` (FunctionDef)
+- L153–159:4 `Adapter.state` (FunctionDef)
+- L161–217:4 `Adapter.call` (FunctionDef)
+- L220–244:0 `selected_target` (FunctionDef)
+- L247–394:0 `ConversionAdapter` (ClassDef)
+- L251–256:4 `ConversionAdapter.__init__` (FunctionDef)
+- L258–266:4 `ConversionAdapter.state` (FunctionDef)
+- L268–283:4 `ConversionAdapter.projection` (FunctionDef)
+- L285–299:4 `ConversionAdapter.record` (FunctionDef)
+- L301–306:4 `ConversionAdapter.target_state` (FunctionDef)
+- L308–343:4 `ConversionAdapter.stage_preflight` (FunctionDef)
+- L345–394:4 `ConversionAdapter.call` (FunctionDef)
 - L1 G01 `app_arena_converter`
-- L141 G01 `app_arena_converter_adapter`
-- L156 G01 `app_arena_converter_adapter_call`
-- L142 G01 `app_arena_converter_adapter_init`
-- L150 G01 `app_arena_converter_adapter_state`
-- L33 G01 `app_arena_converter_application_tree`
-- L233 G01 `app_arena_converter_conversionadapter`
-- L326 G01 `app_arena_converter_conversionadapter_call`
-- L237 G01 `app_arena_converter_conversionadapter_init`
-- L249 G01 `app_arena_converter_conversionadapter_projection`
-- L266 G01 `app_arena_converter_conversionadapter_record`
-- L289 G01 `app_arena_converter_conversionadapter_stage_preflight`
-- L243 G01 `app_arena_converter_conversionadapter_state`
-- L282 G01 `app_arena_converter_conversionadapter_target_state`
-- L79 G01 `app_arena_converter_exact`
-- L26 G01 `app_arena_converter_installed_scope`
-- L72 G01 `app_arena_converter_profile_name`
+- L142 G01 `app_arena_converter_adapter`
+- L161 G01 `app_arena_converter_adapter_call`
+- L143 G01 `app_arena_converter_adapter_init`
+- L153 G01 `app_arena_converter_adapter_state`
+- L34 G01 `app_arena_converter_application_tree`
+- L247 G01 `app_arena_converter_conversionadapter`
+- L345 G01 `app_arena_converter_conversionadapter_call`
+- L251 G01 `app_arena_converter_conversionadapter_init`
+- L268 G01 `app_arena_converter_conversionadapter_projection`
+- L285 G01 `app_arena_converter_conversionadapter_record`
+- L308 G01 `app_arena_converter_conversionadapter_stage_preflight`
+- L258 G01 `app_arena_converter_conversionadapter_state`
+- L301 G01 `app_arena_converter_conversionadapter_target_state`
+- L80 G01 `app_arena_converter_exact`
+- L27 G01 `app_arena_converter_installed_scope`
+- L73 G01 `app_arena_converter_profile_name`
 - L1 G01 `app_arena_converter_rationale_1`
-- L207 G01 `app_arena_converter_rationale_207`
-- L234 G01 `app_arena_converter_rationale_234`
-- L42 G01 `app_arena_converter_scope_label`
-- L206 G01 `app_arena_converter_selected_target`
-- L85 G01 `app_arena_converter_session`
-- L48 G01 `app_arena_converter_source_product`
+- L221 G01 `app_arena_converter_rationale_221`
+- L248 G01 `app_arena_converter_rationale_248`
+- L43 G01 `app_arena_converter_scope_label`
+- L220 G01 `app_arena_converter_selected_target`
+- L86 G01 `app_arena_converter_session`
+- L49 G01 `app_arena_converter_source_product`
 
 ## app/converter.html
 
+
+## app/test_ar04_main_brain.py
+
+- L21–23:0 `snapshot` (FunctionDef)
+- L26–59:0 `center` (FunctionDef)
+- L35–44:8 `center.req` (FunctionDef)
+- L48–50:8 `center.api` (FunctionDef)
+- L61–148:0 `AR04` (ClassDef)
+- L62–67:4 `AR04.setUp` (FunctionDef)
+- L69–118:4 `AR04.test_real_main_brain_flow_and_reopen` (FunctionDef)
+- L81–82:12 `AR04.test_real_main_brain_flow_and_reopen.query` (FunctionDef)
+- L83–84:12 `AR04.test_real_main_brain_flow_and_reopen.imp` (FunctionDef)
+- L120–126:4 `AR04.test_route_availability_and_pin_refusal` (FunctionDef)
+- L128–138:4 `AR04.test_owner_lease_and_foreign_entry` (FunctionDef)
+- L140–148:4 `AR04.test_worker_invalid_update_rollback` (FunctionDef)
+- L1 G01 `app_test_ar04_main_brain`
+- L61 G01 `app_test_ar04_main_brain_ar04`
+- L62 G01 `app_test_ar04_main_brain_ar04_setup`
+- L128 G01 `app_test_ar04_main_brain_ar04_test_owner_lease_and_foreign_entry`
+- L69 G01 `app_test_ar04_main_brain_ar04_test_real_main_brain_flow_and_reopen`
+- L83 G01 `app_test_ar04_main_brain_ar04_test_real_main_brain_flow_and_reopen_imp`
+- L81 G01 `app_test_ar04_main_brain_ar04_test_real_main_brain_flow_and_reopen_query`
+- L120 G01 `app_test_ar04_main_brain_ar04_test_route_availability_and_pin_refusal`
+- L140 G01 `app_test_ar04_main_brain_ar04_test_worker_invalid_update_rollback`
+- L26 G01 `app_test_ar04_main_brain_center`
+- L48 G01 `app_test_ar04_main_brain_center_api`
+- L35 G01 `app_test_ar04_main_brain_center_req`
+- L1 G01 `app_test_ar04_main_brain_rationale_1`
+- L21 G01 `app_test_ar04_main_brain_snapshot`
 
 ## research/bce-executable-memory/BCE-008-C/adaptive.py
 

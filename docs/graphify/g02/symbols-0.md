@@ -3,6 +3,9 @@
 ## .github/workflows/bce-21b1-capture-build-once.yml
 
 
+## .github/workflows/bce-ar02b-native-once.yml
+
+
 ## .github/workflows/bce-mb1-custody-once.yml
 
 
@@ -109,6 +112,75 @@
 - L41 G01 `app_converter_call`
 - L26 G01 `app_converter_request`
 - L16 G01 `app_converter_showinspection`
+
+## app/native-product-evidence.json
+
+
+## app/native_runtime.py
+
+- L13–50:0 `verify` (FunctionDef)
+- L52–57:0 `available` (FunctionDef)
+- L59–63:0 `require_exe` (FunctionDef)
+- L1 G01 `app_native_runtime`
+- L52 G01 `app_native_runtime_available`
+- L1 G01 `app_native_runtime_rationale_1`
+- L59 G01 `app_native_runtime_require_exe`
+- L13 G01 `app_native_runtime_verify`
+
+## app/second_brain.py
+
+- L21–22:0 `key` (FunctionDef)
+- L25–39:0 `external_directory` (FunctionDef)
+- L42–51:0 `bounded_read` (FunctionDef)
+- L54–57:0 `identity` (FunctionDef)
+- L60–87:0 `Owner` (ClassDef)
+- L62–67:4 `Owner.__init__` (FunctionDef)
+- L69–78:4 `Owner.observe` (FunctionDef)
+- L80–83:4 `Owner.check` (FunctionDef)
+- L85–87:4 `Owner.ref` (FunctionDef)
+- L90–94:0 `reference` (FunctionDef)
+- L97–102:0 `require_current` (FunctionDef)
+- L105–111:0 `profile_owner` (FunctionDef)
+- L114–175:0 `OwnedArena` (ClassDef)
+- L125–131:4 `OwnedArena.__init__` (FunctionDef)
+- L133–137:4 `OwnedArena.state` (FunctionDef)
+- L139–143:4 `OwnedArena.revoke` (FunctionDef)
+- L145–154:4 `OwnedArena._preview` (FunctionDef)
+- L156–165:4 `OwnedArena._mutate` (FunctionDef)
+- L167–175:4 `OwnedArena.__getattr__` (FunctionDef)
+- L171–173:12 `OwnedArena.__getattr__.read` (FunctionDef)
+- L178–192:0 `brain_receipt` (FunctionDef)
+- L195–248:0 `registry_view` (FunctionDef)
+- L1 G01 `app_second_brain`
+- L42 G01 `app_second_brain_bounded_read`
+- L178 G01 `app_second_brain_brain_receipt`
+- L25 G01 `app_second_brain_external_directory`
+- L54 G01 `app_second_brain_identity`
+- L21 G01 `app_second_brain_key`
+- L114 G01 `app_second_brain_ownedarena`
+- L167 G01 `app_second_brain_ownedarena_getattr`
+- L171 G01 `app_second_brain_ownedarena_getattr_read`
+- L125 G01 `app_second_brain_ownedarena_init`
+- L156 G01 `app_second_brain_ownedarena_mutate`
+- L145 G01 `app_second_brain_ownedarena_preview`
+- L139 G01 `app_second_brain_ownedarena_revoke`
+- L133 G01 `app_second_brain_ownedarena_state`
+- L60 G01 `app_second_brain_owner`
+- L80 G01 `app_second_brain_owner_check`
+- L62 G01 `app_second_brain_owner_init`
+- L69 G01 `app_second_brain_owner_observe`
+- L85 G01 `app_second_brain_owner_ref`
+- L105 G01 `app_second_brain_profile_owner`
+- L1 G01 `app_second_brain_rationale_1`
+- L115 G01 `app_second_brain_rationale_115`
+- L179 G01 `app_second_brain_rationale_179`
+- L196 G01 `app_second_brain_rationale_196`
+- L26 G01 `app_second_brain_rationale_26`
+- L61 G01 `app_second_brain_rationale_61`
+- L98 G01 `app_second_brain_rationale_98`
+- L90 G01 `app_second_brain_reference`
+- L195 G01 `app_second_brain_registry_view`
+- L97 G01 `app_second_brain_require_current`
 
 ## app/tests/test_gguf_integration.py
 
@@ -1787,33 +1859,35 @@
 
 - L28–35:0 `scope_module` (FunctionDef)
 - L38–61:0 `recipe` (FunctionDef)
-- L64–71:0 `allowed_file` (FunctionDef)
-- L74–76:0 `check_scope` (FunctionDef)
-- L79–100:0 `seal_payload` (FunctionDef)
-- L103–110:0 `verify_payload` (FunctionDef)
-- L113–115:0 `read_limited` (FunctionDef)
-- L118–138:0 `verify_candidate` (FunctionDef)
-- L141–168:0 `assemble` (FunctionDef)
-- L172–195:0 `attach_arena_installer` (FunctionDef)
-- L198–253:0 `attach_arena_application` (FunctionDef)
+- L64–74:0 `allowed_file` (FunctionDef)
+- L77–87:0 `check_native_payload` (FunctionDef)
+- L89–91:0 `check_scope` (FunctionDef)
+- L94–116:0 `seal_payload` (FunctionDef)
+- L119–127:0 `verify_payload` (FunctionDef)
+- L130–132:0 `read_limited` (FunctionDef)
+- L135–155:0 `verify_candidate` (FunctionDef)
+- L158–185:0 `assemble` (FunctionDef)
+- L189–212:0 `attach_arena_installer` (FunctionDef)
+- L215–279:0 `attach_arena_application` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_assembly`
 - L64 G01 `research_mb2_neural_c25_assembly_allowed_file`
-- L141 G01 `research_mb2_neural_c25_assembly_assemble`
-- L198 G01 `research_mb2_neural_c25_assembly_attach_arena_application`
-- L172 G01 `research_mb2_neural_c25_assembly_attach_arena_installer`
-- L74 G01 `research_mb2_neural_c25_assembly_check_scope`
+- L158 G01 `research_mb2_neural_c25_assembly_assemble`
+- L215 G01 `research_mb2_neural_c25_assembly_attach_arena_application`
+- L189 G01 `research_mb2_neural_c25_assembly_attach_arena_installer`
+- L77 G01 `research_mb2_neural_c25_assembly_check_native_payload`
+- L89 G01 `research_mb2_neural_c25_assembly_check_scope`
 - L1 G01 `research_mb2_neural_c25_assembly_rationale_1`
-- L142 G01 `research_mb2_neural_c25_assembly_rationale_142`
-- L173 G01 `research_mb2_neural_c25_assembly_rationale_173`
-- L199 G01 `research_mb2_neural_c25_assembly_rationale_199`
+- L159 G01 `research_mb2_neural_c25_assembly_rationale_159`
+- L190 G01 `research_mb2_neural_c25_assembly_rationale_190`
+- L216 G01 `research_mb2_neural_c25_assembly_rationale_216`
 - L39 G01 `research_mb2_neural_c25_assembly_rationale_39`
-- L80 G01 `research_mb2_neural_c25_assembly_rationale_80`
-- L113 G01 `research_mb2_neural_c25_assembly_read_limited`
+- L95 G01 `research_mb2_neural_c25_assembly_rationale_95`
+- L130 G01 `research_mb2_neural_c25_assembly_read_limited`
 - L38 G01 `research_mb2_neural_c25_assembly_recipe`
 - L28 G01 `research_mb2_neural_c25_assembly_scope_module`
-- L79 G01 `research_mb2_neural_c25_assembly_seal_payload`
-- L118 G01 `research_mb2_neural_c25_assembly_verify_candidate`
-- L103 G01 `research_mb2_neural_c25_assembly_verify_payload`
+- L94 G01 `research_mb2_neural_c25_assembly_seal_payload`
+- L135 G01 `research_mb2_neural_c25_assembly_verify_candidate`
+- L119 G01 `research_mb2_neural_c25_assembly_verify_payload`
 
 ## research/mb2-neural/c25/b03-reviewed-distribution.yml.in
 
@@ -1913,6 +1987,35 @@
 - L49 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_shortcut_process_caches_outside_immutable_payload`
 - L56 G01 `research_mb2_neural_c25_test_installed_converter_installedscope_test_shortcut_process_caches_outside_immutable_payload_run`
 - L1 G01 `research_mb2_neural_c25_test_installed_converter_rationale_1`
+
+## research/mb2-neural/c25/test_native_admission.py
+
+- L17–147:0 `Admission` (ClassDef)
+- L18–41:4 `Admission.setUp` (FunctionDef)
+- L43–63:4 `Admission.write_fixture` (FunctionDef)
+- L65–68:4 `Admission.test_existing_runner_receipt_without_claiming_custody` (FunctionDef)
+- L70–87:4 `Admission.test_reviewed_binding_is_not_admission` (FunctionDef)
+- L89–92:4 `Admission.test_missing_and_wrong_independent_digest` (FunctionDef)
+- L94–101:4 `Admission.test_changed_binary_and_missing_custody` (FunctionDef)
+- L103–106:4 `Admission.test_link_refused` (FunctionDef)
+- L108–112:4 `Admission.test_wrong_parity_even_with_consistent_binding` (FunctionDef)
+- L114–120:4 `Admission.test_rights_and_custody_hold` (FunctionDef)
+- L122–135:4 `Admission.test_exact_manifest_binding_and_tamper` (FunctionDef)
+- L137–147:4 `Admission.test_manifest_extra_native_file_denied` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_test_native_admission`
+- L17 G01 `research_mb2_neural_c25_test_native_admission_admission`
+- L18 G01 `research_mb2_neural_c25_test_native_admission_admission_setup`
+- L94 G01 `research_mb2_neural_c25_test_native_admission_admission_test_changed_binary_and_missing_custody`
+- L122 G01 `research_mb2_neural_c25_test_native_admission_admission_test_exact_manifest_binding_and_tamper`
+- L65 G01 `research_mb2_neural_c25_test_native_admission_admission_test_existing_runner_receipt_without_claiming_custody`
+- L103 G01 `research_mb2_neural_c25_test_native_admission_admission_test_link_refused`
+- L137 G01 `research_mb2_neural_c25_test_native_admission_admission_test_manifest_extra_native_file_denied`
+- L89 G01 `research_mb2_neural_c25_test_native_admission_admission_test_missing_and_wrong_independent_digest`
+- L70 G01 `research_mb2_neural_c25_test_native_admission_admission_test_reviewed_binding_is_not_admission`
+- L114 G01 `research_mb2_neural_c25_test_native_admission_admission_test_rights_and_custody_hold`
+- L108 G01 `research_mb2_neural_c25_test_native_admission_admission_test_wrong_parity_even_with_consistent_binding`
+- L43 G01 `research_mb2_neural_c25_test_native_admission_admission_write_fixture`
+- L1 G01 `research_mb2_neural_c25_test_native_admission_rationale_1`
 
 ## research/mb2-neural/c3/qualify.py
 

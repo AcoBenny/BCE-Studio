@@ -51,6 +51,12 @@
 - L194 G01 `app_alpha_one_click_package_main_workspace_snapshot`
 - L1 G01 `app_alpha_one_click_package_rationale_1`
 
+## app/fcr-goal-pins.json
+
+
+## app/native/qualification.json
+
+
 ## research/bce-executable-memory/BCE-008-B/core.py
 
 - L7–7:0 `var` (FunctionDef)
