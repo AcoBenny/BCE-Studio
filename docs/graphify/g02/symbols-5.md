@@ -61,6 +61,19 @@
 - L19 G01 `app_alpha_tests_test_ar09b_negative_missingruntimeprobe_test_same_volume_withdrawal_and_exact_restore`
 - L1 G01 `app_alpha_tests_test_ar09b_negative_rationale_1`
 
+## app/alpha/tests/test_ar09c1_commands.py
+
+- L8–27:0 `VisualCommands` (ClassDef)
+- L9–16:4 `VisualCommands.test_interactive_and_headless_routes` (FunctionDef)
+- L18–23:4 `VisualCommands.test_automation_commands_stay_headless` (FunctionDef)
+- L25–27:4 `VisualCommands.test_required_digest` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09c1_commands`
+- L1 G01 `app_alpha_tests_test_ar09c1_commands_rationale_1`
+- L8 G01 `app_alpha_tests_test_ar09c1_commands_visualcommands`
+- L18 G01 `app_alpha_tests_test_ar09c1_commands_visualcommands_test_automation_commands_stay_headless`
+- L9 G01 `app_alpha_tests_test_ar09c1_commands_visualcommands_test_interactive_and_headless_routes`
+- L25 G01 `app_alpha_tests_test_ar09c1_commands_visualcommands_test_required_digest`
+
 ## app/arena_fcr.py
 
 - L32–44:0 `goal_pins` (FunctionDef)
@@ -2376,9 +2389,11 @@
 
 ## research/mb2-neural/c25/arena_installer_entry.py
 
-- L19–74:0 `main` (FunctionDef)
+- L21–117:0 `main` (FunctionDef)
+- L72–88:8 `main.dispatch` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry`
-- L19 G01 `research_mb2_neural_c25_arena_installer_entry_main`
+- L21 G01 `research_mb2_neural_c25_arena_installer_entry_main`
+- L72 G01 `research_mb2_neural_c25_arena_installer_entry_main_dispatch`
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry_rationale_1`
 
 ## research/mb2-neural/c25/installer_cli.py
@@ -2389,44 +2404,46 @@
 - L111–116:0 `shell_paths` (FunctionDef)
 - L125–137:0 `entrypoints` (FunctionDef)
 - L140–151:0 `center_scope` (FunctionDef)
-- L154–167:0 `_center` (FunctionDef)
-- L170–186:0 `_diagnose` (FunctionDef)
-- L188–202:0 `shortcut` (FunctionDef)
-- L205–212:0 `remove_shell` (FunctionDef)
-- L215–323:0 `main` (FunctionDef)
+- L154–195:0 `_center` (FunctionDef)
+- L176–180:4 `_center.drain` (FunctionDef)
+- L198–214:0 `_diagnose` (FunctionDef)
+- L216–230:0 `shortcut` (FunctionDef)
+- L233–240:0 `remove_shell` (FunctionDef)
+- L243–354:0 `main` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_installer_cli`
 - L154 G01 `research_mb2_neural_c25_installer_cli_center`
+- L176 G01 `research_mb2_neural_c25_installer_cli_center_drain`
 - L140 G01 `research_mb2_neural_c25_installer_cli_center_scope`
-- L170 G01 `research_mb2_neural_c25_installer_cli_diagnose`
+- L198 G01 `research_mb2_neural_c25_installer_cli_diagnose`
 - L125 G01 `research_mb2_neural_c25_installer_cli_entrypoints`
-- L215 G01 `research_mb2_neural_c25_installer_cli_main`
+- L243 G01 `research_mb2_neural_c25_installer_cli_main`
 - L1 G01 `research_mb2_neural_c25_installer_cli_rationale_1`
-- L171 G01 `research_mb2_neural_c25_installer_cli_rationale_171`
-- L216 G01 `research_mb2_neural_c25_installer_cli_rationale_216`
+- L199 G01 `research_mb2_neural_c25_installer_cli_rationale_199`
+- L244 G01 `research_mb2_neural_c25_installer_cli_rationale_244`
 - L106 G01 `research_mb2_neural_c25_installer_cli_readiness`
-- L205 G01 `research_mb2_neural_c25_installer_cli_remove_shell`
+- L233 G01 `research_mb2_neural_c25_installer_cli_remove_shell`
 - L24 G01 `research_mb2_neural_c25_installer_cli_service`
 - L41 G01 `research_mb2_neural_c25_installer_cli_service_drain`
 - L111 G01 `research_mb2_neural_c25_installer_cli_shell_paths`
-- L188 G01 `research_mb2_neural_c25_installer_cli_shortcut`
+- L216 G01 `research_mb2_neural_c25_installer_cli_shortcut`
 
 ## research/mb2-neural/c25/lifecycle.py
 
-- L9–59:0 `Lifecycle` (ClassDef)
+- L9–65:0 `Lifecycle` (ClassDef)
 - L10–20:4 `Lifecycle.__init__` (FunctionDef)
 - L22–23:4 `Lifecycle.initialize` (FunctionDef)
-- L25–35:4 `Lifecycle.install` (FunctionDef)
-- L37–39:4 `Lifecycle.verify` (FunctionDef)
-- L41–49:4 `Lifecycle.uninstall` (FunctionDef)
-- L51–59:4 `Lifecycle.launch` (FunctionDef)
+- L25–41:4 `Lifecycle.install` (FunctionDef)
+- L43–45:4 `Lifecycle.verify` (FunctionDef)
+- L47–55:4 `Lifecycle.uninstall` (FunctionDef)
+- L57–65:4 `Lifecycle.launch` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_lifecycle`
 - L9 G01 `research_mb2_neural_c25_lifecycle_lifecycle`
 - L10 G01 `research_mb2_neural_c25_lifecycle_lifecycle_init`
 - L22 G01 `research_mb2_neural_c25_lifecycle_lifecycle_initialize`
 - L25 G01 `research_mb2_neural_c25_lifecycle_lifecycle_install`
-- L51 G01 `research_mb2_neural_c25_lifecycle_lifecycle_launch`
-- L41 G01 `research_mb2_neural_c25_lifecycle_lifecycle_uninstall`
-- L37 G01 `research_mb2_neural_c25_lifecycle_lifecycle_verify`
+- L57 G01 `research_mb2_neural_c25_lifecycle_lifecycle_launch`
+- L47 G01 `research_mb2_neural_c25_lifecycle_lifecycle_uninstall`
+- L43 G01 `research_mb2_neural_c25_lifecycle_lifecycle_verify`
 - L1 G01 `research_mb2_neural_c25_lifecycle_rationale_1`
 
 ## research/mb2-neural/c25/native/bce_core.h

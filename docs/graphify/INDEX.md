@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 518 |
+| app | 526 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -84,7 +84,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/mb2-neural/c20 | 22 |
 | research/mb2-neural/c21 | 1074 |
 | research/mb2-neural/c24 | 75 |
-| research/mb2-neural/c25 | 387 |
+| research/mb2-neural/c25 | 413 |
 | research/mb2-neural/c3 | 11 |
 | research/mb2-neural/c3-fix | 6 |
 | research/mb2-neural/c4 | 6 |
@@ -102,12 +102,13 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/install_numpy.py` — 7 / 28
 - `app/alpha/installed_probe.py` — 3 / 6
 - `app/alpha/installed_qualification.py` — 11 / 35
-- `app/alpha/one_click_package.py` — 26 / 72
+- `app/alpha/one_click_package.py` — 28 / 75
 - `app/alpha/pack_preview.py` — 6 / 22
 - `app/alpha/synthetic_fixture.py` — 10 / 31
 - `app/alpha/telemetry.py` — 18 / 48
 - `app/alpha/tests/test_ar09b_lifecycle_boundary.py` — 5 / 13
 - `app/alpha/tests/test_ar09b_negative.py` — 6 / 14
+- `app/alpha/tests/test_ar09c1_commands.py` — 6 / 12
 - `app/alpha/tests/test_automation.py` — 12 / 33
 - `app/alpha/windows_qualification.py` — 11 / 31
 - `app/ar02d_build.py` — 18 / 75
@@ -697,14 +698,14 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c24/test_h3.py` — 18 / 50
 - `research/mb2-neural/c24/test_h4.py` — 15 / 34
 - `research/mb2-neural/c24/test_registry.py` — 23 / 43
-- `research/mb2-neural/c25/arena_installer_entry.py` — 3 / 27
+- `research/mb2-neural/c25/arena_installer_entry.py` — 4 / 40
 - `research/mb2-neural/c25/assembly.py` — 19 / 89
 - `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66
 - `research/mb2-neural/c25/install_core.py` — 35 / 141
-- `research/mb2-neural/c25/installer_cli.py` — 15 / 87
-- `research/mb2-neural/c25/installer_ui.py` — 12 / 34
-- `research/mb2-neural/c25/lifecycle.py` — 9 / 32
+- `research/mb2-neural/c25/installer_cli.py` — 16 / 92
+- `research/mb2-neural/c25/installer_ui.py` — 22 / 58
+- `research/mb2-neural/c25/lifecycle.py` — 9 / 33
 - `research/mb2-neural/c25/native/bce_core.c` — 39 / 119
 - `research/mb2-neural/c25/native/bce_core.h` — 1 / 3
 - `research/mb2-neural/c25/native/bce_lifecycle_win.c` — 6 / 25
@@ -724,6 +725,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c25/test_walk_errors.py` — 5 / 13
 - `research/mb2-neural/c25/test_windows_integration.py` — 17 / 59
 - `research/mb2-neural/c25/test_windows_shell.py` — 22 / 63
+- `research/mb2-neural/c25/tests/test_ar09c1_visual_lifecycle.py` — 14 / 40
 - `research/mb2-neural/c25/windows_installer.py` — 21 / 141
 - `research/mb2-neural/c25/windows_shell.py` — 11 / 46
 - `research/mb2-neural/c3-fix/qualify.py` — 6 / 27

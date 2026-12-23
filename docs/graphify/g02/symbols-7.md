@@ -1863,3 +1863,32 @@
 - L1 G01 `research_mb2_neural_c21_reference_capture_test_contract_cpp_research_mb2_neural_c21_reference_capture_test_contract`
 - L4 G01 `research_mb2_neural_c21_reference_capture_test_contract_main`
 
+## research/mb2-neural/c25/tests/test_ar09c1_visual_lifecycle.py
+
+- L17–104:0 `VisualLifecycle` (ClassDef)
+- L18–32:4 `VisualLifecycle.setUp` (FunctionDef)
+- L34–42:4 `VisualLifecycle.test_actual_copy_phases_and_verified_activation` (FunctionDef)
+- L44–49:4 `VisualLifecycle.test_cancel_before_activation_preserves_owner` (FunctionDef)
+- L51–55:4 `VisualLifecycle.test_tamper_no_activation` (FunctionDef)
+- L57–63:4 `VisualLifecycle.test_recover_same_version_no_copy` (FunctionDef)
+- L65–68:4 `VisualLifecycle.test_failed_readiness_no_active` (FunctionDef)
+- L70–78:4 `VisualLifecycle.center_fixture` (FunctionDef)
+- L80–83:4 `VisualLifecycle.test_center_mapped_signal` (FunctionDef)
+- L85–88:4 `VisualLifecycle.test_center_exit_without_mapping_is_failure` (FunctionDef)
+- L90–92:4 `VisualLifecycle.test_center_nonzero_is_failure_even_if_mapped` (FunctionDef)
+- L94–104:4 `VisualLifecycle.test_guided_pins_pass_to_ui_no_mutation` (FunctionDef)
+- L1 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle`
+- L1 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_rationale_1`
+- L17 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle`
+- L70 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_center_fixture`
+- L18 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_setup`
+- L34 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_actual_copy_phases_and_verified_activation`
+- L44 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_cancel_before_activation_preserves_owner`
+- L85 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_center_exit_without_mapping_is_failure`
+- L80 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_center_mapped_signal`
+- L90 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_center_nonzero_is_failure_even_if_mapped`
+- L65 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_failed_readiness_no_active`
+- L94 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_guided_pins_pass_to_ui_no_mutation`
+- L57 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_recover_same_version_no_copy`
+- L51 G01 `research_mb2_neural_c25_tests_test_ar09c1_visual_lifecycle_visuallifecycle_test_tamper_no_activation`
+
