@@ -1,0 +1,48 @@
+{
+  "schema": "BCE-PHYSICAL-OWNER-REPORT-1",
+  "date": "2026-12-23",
+  "origin": "owner supplied screenshots, narrative and pasted operation JSON; not an agent-executed physical test or independent certification",
+  "base": "1219a7c60743b01c1e4d85db6afd713483e7c7ea",
+  "release": "bce-ar09b-experimental-51380607894",
+  "release_install_identity": "reported candidate; local archive checksum not supplied",
+  "host": "owner Lenovo Legion Windows target; exact current OS/hardware metrics NOT_MEASURED",
+  "observations": {
+    "install": "CMD blank then disappeared; subsequently Start Center appeared; full installed integrity not independently observed",
+    "launch": "CMD blank, eventually Start Center visible",
+    "arena": "browser converter reachable",
+    "manual_sha": true,
+    "manual_profile": true,
+    "ux": "FAIL owner acceptance; controls and technical entrypoints confusing",
+    "telemetry": "Process observations unavailable for this request."
+  },
+  "inspection": {
+    "model_reported": "Gemma 4 E2B Q4_0 (quantization label supplied by owner, not independently established for all tensors)",
+    "architecture": "gemma4",
+    "source_bytes": 2841481184,
+    "tensor_count": 541,
+    "hash_status": "FULL_SHA256",
+    "source_sha256": "8e30dff3ac4c8434c49a7036fa15564bdbb6044e42bf04550bf1a096ad7e6a52",
+    "inspection": "a4afbe40513c66444b6c279a970c56fa055468b7cc926b2513cb500c8bdfb985",
+    "inventory_id": "9a1f5ff0936d89207b29c4fd8e5797c63955c4d8175dd86ef5944a5fb6b7cbca",
+    "source_id": "024b255b7063a64b424c48e08f8d8e8ce4385068b0a1dff19618f2dc75a0bfd7",
+    "technical_id": "2f77e3bc51d9cd6723ae85b093720d9b19a846a7be1c1012440eba4cf2f58819",
+    "runtime": "C21-B-1",
+    "runtime_digest": "9751d148c75a935e00d42a37f8aa01d3e579e1785fae8f7a1b01096b9d8359a8",
+    "status": "INSPECTED",
+    "decoder_status": "UNSUPPORTED_FEATURE",
+    "rights_status": "RIGHTS_UNAVAILABLE",
+    "license_declared": "apache-2.0",
+    "plan_id": null,
+    "brain_sha256": null,
+    "target_state": "NEW",
+    "wall_seconds": 15.889052799961064,
+    "truth": null
+  },
+  "remaining": {
+    "conversion": "NOT_RUN",
+    "generation": "NOT_RUN",
+    "physical_performance": "NOT_MEASURED",
+    "independent": "NOT_RUN"
+  },
+  "redaction": "No screenshot files, owner paths, local profile digest, operation nonce, prompts or user data published."
+}
