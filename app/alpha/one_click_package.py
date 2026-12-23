@@ -208,9 +208,76 @@ bootloader. Their actual notices and build metadata are collected below.
                  and len(result["checks"])==34 and all(c["status"]=="PASS" for c in result["checks"]),
                  "installed Native diagnostic gate")
     report["installed_diagnostic"]={"checks":34,"sha256":core.file_hash(diag)[1]}
+    # Only the ephemeral runner-owned installed tree is modified by these
+    # targeted negative controls. Always restore exact original bytes before
+    # any subsequent operation; no user workspace or package archive mutation.
+    directory,_=core.verify_installed(root,VERSION,expected)
+    installed=directory/"payload"
+    initial=core.active(root)
     def workspace_snapshot():
         return {p.relative_to(workspace).as_posix():core.file_hash(p) for p in workspace.rglob("*") if p.is_file()}
     before=workspace_snapshot()
+    def refused(argv):
+        proc=subprocess.run([str(x) for x in argv],timeout=120,cwd=extracted,
+                            stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        core.require(proc.returncode!=0,"negative operation unexpectedly accepted")
+        return proc.returncode
+    def reject_modified_native():
+        engine=installed/"app/native/engine.exe"
+        old=core.file_hash(engine)
+        with engine.open("r+b") as h:
+            h.seek(-1,os.SEEK_END);b=h.read(1);h.seek(-1,os.SEEK_END);h.write(bytes([b[0]^1]))
+        try:
+            code=refused([extracted/exe.name,"center-probe","--version",VERSION,"--digest",expected])
+        finally:
+            with engine.open("r+b") as h:
+                h.seek(-1,os.SEEK_END);h.write(b)
+        core.require(core.file_hash(engine)==old and core.active(root)==initial,"native restore/active identity")
+        core.verify_installed(root,VERSION,expected)
+        report["modified_native_exit"]=code
+    step("modified_native_refused",reject_modified_native)
+    def reject_missing_runtime():
+        python=installed/"runtime/python.exe"; saved=stage/"negative-python.exe"
+        core.require(not saved.exists(),"negative path occupied")
+        old=core.file_hash(python)
+        python.rename(saved)
+        try:
+            code=refused([extracted/exe.name,"center-probe","--version",VERSION,"--digest",expected])
+        finally:
+            saved.rename(python)
+        core.require(core.file_hash(python)==old and core.active(root)==initial,"runtime restore/active identity")
+        core.verify_installed(root,VERSION,expected)
+        report["missing_runtime_exit"]=code
+    step("missing_runtime_refused",reject_missing_runtime)
+    def powershell_negative():
+        from windows_installer import run_shortcut_process
+        system32=Path(os.environ["SystemRoot"])/"System32"
+        candidate=stage/"negative-shell.lnk"
+        try:
+            run_shortcut_process(candidate,installed/"runtime/python.exe",system32,ps,"","exit 37")
+        except subprocess.CalledProcessError as e:
+            core.require(e.returncode==37 and not candidate.exists(),"PowerShell negative exit/side effect")
+        else:
+            raise ValueError("PowerShell negative returned success")
+        core.verify_installed(root,VERSION,expected)
+        report["powershell_negative_exit"]=37
+    step("powershell_negative",powershell_negative)
+    def recover_shortcut():
+        nonlocal record
+        link=Path(record["contract"]["link"])
+        args=[installed/"runtime/python.exe","-I","-B",installed/"installer/installer_cli.py",
+              "unshortcut","--root",root,"--workspace",workspace,"--version",VERSION,"--digest",expected]
+        execute(args)
+        core.require(not link.exists() and windows_shell.read_record(root) is None and
+                     core.active(root)==initial,"owned shortcut removal did not preserve activation")
+        cmd("Install.cmd")  # same admitted version: existing payload reused; recover owned link
+        record=windows_shell.read_record(root)
+        core.require(record is not None and Path(record["contract"]["link"])==link and
+                     windows_shell.native_identity(link)==record["identity"] and
+                     core.active(root)==initial,"owned shortcut recovery failed")
+        core.verify_installed(root,VERSION,expected)
+    step("owned_shortcut_recovery",recover_shortcut)
+    core.require(workspace_snapshot()==before,"negative/recovery changed owner workspace")
     step("one_click_uninstall",lambda:cmd("Uninstall.cmd"))
     core.require(core.active(root) is None and not (root/"versions"/VERSION).exists()
                  and not os.path.lexists(record["contract"]["link"]), "owned uninstall incomplete")
