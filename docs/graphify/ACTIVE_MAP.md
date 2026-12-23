@@ -4,19 +4,19 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## app/
 
-- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L100
-- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L128
-- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L180
-- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L197
-- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L210
-- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L245
-- `app_alpha_diagnostic_digest` — app/alpha/diagnostic.py:L29
-- `app_alpha_diagnostic_operation_evidence` — app/alpha/diagnostic.py:L33
-- `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L62
-- `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L63
-- `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L65
-- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L71
-- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L89
+- `app_alpha_diagnostic_diagnostic_serve_call` — app/alpha/diagnostic.py:L105
+- `app_alpha_diagnostic_diagnostic_e2e` — app/alpha/diagnostic.py:L133
+- `app_alpha_diagnostic_regression` — app/alpha/diagnostic.py:L202
+- `app_alpha_diagnostic_tkinter_probe` — app/alpha/diagnostic.py:L219
+- `app_alpha_diagnostic_run` — app/alpha/diagnostic.py:L232
+- `app_alpha_diagnostic_main` — app/alpha/diagnostic.py:L270
+- `app_alpha_diagnostic_digest` — app/alpha/diagnostic.py:L34
+- `app_alpha_diagnostic_operation_evidence` — app/alpha/diagnostic.py:L38
+- `app_alpha_diagnostic_diagnostic` — app/alpha/diagnostic.py:L67
+- `app_alpha_diagnostic_diagnostic_init` — app/alpha/diagnostic.py:L68
+- `app_alpha_diagnostic_diagnostic_check` — app/alpha/diagnostic.py:L70
+- `app_alpha_diagnostic_diagnostic_serve` — app/alpha/diagnostic.py:L76
+- `app_alpha_diagnostic_diagnostic_serve_request` — app/alpha/diagnostic.py:L94
 - `app_alpha_install_numpy_plain` — app/alpha/install_numpy.py:L23
 - `app_alpha_install_numpy_parts` — app/alpha/install_numpy.py:L32
 - `app_alpha_install_numpy_unpack` — app/alpha/install_numpy.py:L39
@@ -30,18 +30,27 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_alpha_installed_qualification_main` — app/alpha/installed_qualification.py:L88
 - `app_alpha_installed_qualification_main_save` — app/alpha/installed_qualification.py:L95
 - `app_alpha_installed_qualification_main_step` — app/alpha/installed_qualification.py:L97
-- `app_alpha_one_click_package_main_collect_notices` — app/alpha/one_click_package.py:L110
-- `app_alpha_one_click_package_main_archive_roundtrip` — app/alpha/one_click_package.py:L166
-- `app_alpha_one_click_package_main_cmd` — app/alpha/one_click_package.py:L187
-- `app_alpha_one_click_package_main_workspace_snapshot` — app/alpha/one_click_package.py:L194
+- `app_alpha_one_click_package_main_collect_notices` — app/alpha/one_click_package.py:L118
+- `app_alpha_one_click_package_main_archive_roundtrip` — app/alpha/one_click_package.py:L174
+- `app_alpha_one_click_package_main_cmd` — app/alpha/one_click_package.py:L195
 - `app_alpha_one_click_package_main` — app/alpha/one_click_package.py:L21
+- `app_alpha_one_click_package_main_workspace_snapshot` — app/alpha/one_click_package.py:L211
 - `app_alpha_one_click_package_main_save` — app/alpha/one_click_package.py:L38
 - `app_alpha_one_click_package_main_step` — app/alpha/one_click_package.py:L40
 - `app_alpha_one_click_package_main_execute` — app/alpha/one_click_package.py:L51
+- `app_alpha_one_click_package_main_source_closure` — app/alpha/one_click_package.py:L63
 - `app_alpha_pack_preview_sha` — app/alpha/pack_preview.py:L16
 - `app_alpha_pack_preview_git` — app/alpha/pack_preview.py:L17
 - `app_alpha_pack_preview_pack` — app/alpha/pack_preview.py:L18
 - `app_alpha_pack_preview_pack_blob` — app/alpha/pack_preview.py:L23
+- `app_alpha_synthetic_fixture_s` — app/alpha/synthetic_fixture.py:L10
+- `app_alpha_synthetic_fixture_meta` — app/alpha/synthetic_fixture.py:L13
+- `app_alpha_synthetic_fixture_tensor` — app/alpha/synthetic_fixture.py:L14
+- `app_alpha_synthetic_fixture_fixture` — app/alpha/synthetic_fixture.py:L16
+- `app_alpha_synthetic_fixture_f` — app/alpha/synthetic_fixture.py:L21
+- `app_alpha_synthetic_fixture_fixture_model` — app/alpha/synthetic_fixture.py:L22
+- `app_alpha_synthetic_fixture_u` — app/alpha/synthetic_fixture.py:L8
+- `app_alpha_synthetic_fixture_i` — app/alpha/synthetic_fixture.py:L9
 - `app_alpha_telemetry_system_cpu` — app/alpha/telemetry.py:L115
 - `app_alpha_telemetry_windows_process` — app/alpha/telemetry.py:L12
 - `app_alpha_telemetry_hardware` — app/alpha/telemetry.py:L131
@@ -206,18 +215,18 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `app_start_center_session_stop` — app/start_center.py:L172
 - `app_start_center_session_finish` — app/start_center.py:L183
 - `app_start_center_run` — app/start_center.py:L195
-- `app_start_center_run_browse` — app/start_center.py:L220
+- `app_start_center_run_browse` — app/start_center.py:L222
 - `app_start_center_absolute` — app/start_center.py:L24
-- `app_start_center_run_controls` — app/start_center.py:L265
-- `app_start_center_run_change_mode` — app/start_center.py:L285
-- `app_start_center_run_open_browser` — app/start_center.py:L293
+- `app_start_center_run_controls` — app/start_center.py:L267
+- `app_start_center_run_change_mode` — app/start_center.py:L287
+- `app_start_center_run_open_browser` — app/start_center.py:L295
 - `app_start_center_command_for` — app/start_center.py:L30
-- `app_start_center_run_launch_selected` — app/start_center.py:L301
-- `app_start_center_run_stop_selected` — app/start_center.py:L315
-- `app_start_center_run_prepare_selected` — app/start_center.py:L321
-- `app_start_center_run_prepare_selected_read_publication` — app/start_center.py:L330
-- `app_start_center_run_tick` — app/start_center.py:L339
-- `app_start_center_run_close` — app/start_center.py:L398
+- `app_start_center_run_launch_selected` — app/start_center.py:L303
+- `app_start_center_run_stop_selected` — app/start_center.py:L317
+- `app_start_center_run_prepare_selected` — app/start_center.py:L323
+- `app_start_center_run_prepare_selected_read_publication` — app/start_center.py:L332
+- `app_start_center_run_tick` — app/start_center.py:L341
+- `app_start_center_run_close` — app/start_center.py:L400
 - `app_start_center_handoff_values` — app/start_center.py:L69
 - `app_start_center_handoff_values_arg` — app/start_center.py:L73
 - `app_start_center_session` — app/start_center.py:L96
@@ -1033,7 +1042,7 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 
 ## research/mb2-neural/c25/
 
-- `research_mb2_neural_c25_arena_installer_entry_main` — research/mb2-neural/c25/arena_installer_entry.py:L18
+- `research_mb2_neural_c25_arena_installer_entry_main` — research/mb2-neural/c25/arena_installer_entry.py:L19
 - `research_mb2_neural_c25_assembly_verify_payload` — research/mb2-neural/c25/assembly.py:L119
 - `research_mb2_neural_c25_assembly_read_limited` — research/mb2-neural/c25/assembly.py:L130
 - `research_mb2_neural_c25_assembly_verify_candidate` — research/mb2-neural/c25/assembly.py:L135
@@ -1093,9 +1102,10 @@ Use these paths for targeted source reads and local query/impact; all inferred r
 - `research_mb2_neural_c25_installer_cli_entrypoints` — research/mb2-neural/c25/installer_cli.py:L125
 - `research_mb2_neural_c25_installer_cli_center_scope` — research/mb2-neural/c25/installer_cli.py:L140
 - `research_mb2_neural_c25_installer_cli_center` — research/mb2-neural/c25/installer_cli.py:L154
-- `research_mb2_neural_c25_installer_cli_shortcut` — research/mb2-neural/c25/installer_cli.py:L170
-- `research_mb2_neural_c25_installer_cli_remove_shell` — research/mb2-neural/c25/installer_cli.py:L187
-- `research_mb2_neural_c25_installer_cli_main` — research/mb2-neural/c25/installer_cli.py:L197
+- `research_mb2_neural_c25_installer_cli_diagnose` — research/mb2-neural/c25/installer_cli.py:L170
+- `research_mb2_neural_c25_installer_cli_shortcut` — research/mb2-neural/c25/installer_cli.py:L188
+- `research_mb2_neural_c25_installer_cli_remove_shell` — research/mb2-neural/c25/installer_cli.py:L205
+- `research_mb2_neural_c25_installer_cli_main` — research/mb2-neural/c25/installer_cli.py:L215
 - `research_mb2_neural_c25_installer_cli_service` — research/mb2-neural/c25/installer_cli.py:L24
 - `research_mb2_neural_c25_installer_cli_service_drain` — research/mb2-neural/c25/installer_cli.py:L41
 - `research_mb2_neural_c25_installer_ui_run_change_controls` — research/mb2-neural/c25/installer_ui.py:L113

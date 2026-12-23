@@ -2360,9 +2360,9 @@
 
 ## research/mb2-neural/c25/arena_installer_entry.py
 
-- L18–67:0 `main` (FunctionDef)
+- L19–74:0 `main` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry`
-- L18 G01 `research_mb2_neural_c25_arena_installer_entry_main`
+- L19 G01 `research_mb2_neural_c25_arena_installer_entry_main`
 - L1 G01 `research_mb2_neural_c25_arena_installer_entry_rationale_1`
 
 ## research/mb2-neural/c25/installer_cli.py
@@ -2374,22 +2374,25 @@
 - L125–137:0 `entrypoints` (FunctionDef)
 - L140–151:0 `center_scope` (FunctionDef)
 - L154–167:0 `_center` (FunctionDef)
-- L170–184:0 `shortcut` (FunctionDef)
-- L187–194:0 `remove_shell` (FunctionDef)
-- L197–300:0 `main` (FunctionDef)
+- L170–186:0 `_diagnose` (FunctionDef)
+- L188–202:0 `shortcut` (FunctionDef)
+- L205–212:0 `remove_shell` (FunctionDef)
+- L215–323:0 `main` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_installer_cli`
 - L154 G01 `research_mb2_neural_c25_installer_cli_center`
 - L140 G01 `research_mb2_neural_c25_installer_cli_center_scope`
+- L170 G01 `research_mb2_neural_c25_installer_cli_diagnose`
 - L125 G01 `research_mb2_neural_c25_installer_cli_entrypoints`
-- L197 G01 `research_mb2_neural_c25_installer_cli_main`
+- L215 G01 `research_mb2_neural_c25_installer_cli_main`
 - L1 G01 `research_mb2_neural_c25_installer_cli_rationale_1`
-- L198 G01 `research_mb2_neural_c25_installer_cli_rationale_198`
+- L171 G01 `research_mb2_neural_c25_installer_cli_rationale_171`
+- L216 G01 `research_mb2_neural_c25_installer_cli_rationale_216`
 - L106 G01 `research_mb2_neural_c25_installer_cli_readiness`
-- L187 G01 `research_mb2_neural_c25_installer_cli_remove_shell`
+- L205 G01 `research_mb2_neural_c25_installer_cli_remove_shell`
 - L24 G01 `research_mb2_neural_c25_installer_cli_service`
 - L41 G01 `research_mb2_neural_c25_installer_cli_service_drain`
 - L111 G01 `research_mb2_neural_c25_installer_cli_shell_paths`
-- L170 G01 `research_mb2_neural_c25_installer_cli_shortcut`
+- L188 G01 `research_mb2_neural_c25_installer_cli_shortcut`
 
 ## research/mb2-neural/c25/lifecycle.py
 

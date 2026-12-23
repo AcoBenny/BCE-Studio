@@ -1880,6 +1880,9 @@
 - L1 G01 `research_mb2_neural_c21_reference_capture_test_core`
 - L4 G01 `research_mb2_neural_c21_reference_capture_test_core_main`
 
+## research/mb2-neural/c25/ar09b-windows-package.yml.in
+
+
 ## research/mb2-neural/c25/assembly.py
 
 - L28–35:0 `scope_module` (FunctionDef)
@@ -1893,7 +1896,7 @@
 - L135–155:0 `verify_candidate` (FunctionDef)
 - L158–185:0 `assemble` (FunctionDef)
 - L189–212:0 `attach_arena_installer` (FunctionDef)
-- L215–279:0 `attach_arena_application` (FunctionDef)
+- L215–284:0 `attach_arena_application` (FunctionDef)
 - L1 G01 `research_mb2_neural_c25_assembly`
 - L64 G01 `research_mb2_neural_c25_assembly_allowed_file`
 - L158 G01 `research_mb2_neural_c25_assembly_assemble`

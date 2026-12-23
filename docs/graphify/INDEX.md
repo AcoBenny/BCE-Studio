@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 469 |
+| app | 488 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -84,7 +84,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/mb2-neural/c20 | 22 |
 | research/mb2-neural/c21 | 1074 |
 | research/mb2-neural/c24 | 75 |
-| research/mb2-neural/c25 | 385 |
+| research/mb2-neural/c25 | 387 |
 | research/mb2-neural/c3 | 11 |
 | research/mb2-neural/c3-fix | 6 |
 | research/mb2-neural/c4 | 6 |
@@ -98,12 +98,13 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 ## File index — node / edge counts
 
 - `app/alpha/bootstrap.ps1` — 9 / 25
-- `app/alpha/diagnostic.py` — 16 / 61
+- `app/alpha/diagnostic.py` — 16 / 64
 - `app/alpha/install_numpy.py` — 7 / 28
 - `app/alpha/installed_probe.py` — 3 / 6
 - `app/alpha/installed_qualification.py` — 11 / 35
-- `app/alpha/one_click_package.py` — 10 / 35
+- `app/alpha/one_click_package.py` — 11 / 39
 - `app/alpha/pack_preview.py` — 6 / 22
+- `app/alpha/synthetic_fixture.py` — 10 / 31
 - `app/alpha/telemetry.py` — 18 / 48
 - `app/alpha/tests/test_automation.py` — 10 / 29
 - `app/alpha/windows_qualification.py` — 11 / 31
@@ -129,6 +130,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/test_ar05_carrier_goal.py` — 7 / 23
 - `app/test_ar06_handoff.py` — 8 / 28
 - `app/test_ar08_resources.py` — 8 / 25
+- `app/test_ar09_package.py` — 8 / 18
 - `app/test_native_qualification.py` — 6 / 13
 - `app/test_native_stage.py` — 8 / 28
 - `app/tests/test_ar06_transcript.js` — 7 / 11
@@ -693,12 +695,12 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c24/test_h3.py` — 18 / 50
 - `research/mb2-neural/c24/test_h4.py` — 15 / 34
 - `research/mb2-neural/c24/test_registry.py` — 23 / 43
-- `research/mb2-neural/c25/arena_installer_entry.py` — 3 / 25
+- `research/mb2-neural/c25/arena_installer_entry.py` — 3 / 27
 - `research/mb2-neural/c25/assembly.py` — 19 / 89
 - `research/mb2-neural/c25/build_governance.py` — 11 / 45
 - `research/mb2-neural/c25/distribution_entry.py` — 14 / 66
 - `research/mb2-neural/c25/install_core.py` — 35 / 141
-- `research/mb2-neural/c25/installer_cli.py` — 13 / 78
+- `research/mb2-neural/c25/installer_cli.py` — 15 / 87
 - `research/mb2-neural/c25/installer_ui.py` — 12 / 34
 - `research/mb2-neural/c25/lifecycle.py` — 9 / 32
 - `research/mb2-neural/c25/native/bce_core.c` — 39 / 119

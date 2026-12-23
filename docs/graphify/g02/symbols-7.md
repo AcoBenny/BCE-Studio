@@ -27,6 +27,9 @@
 ## app/alpha/bootstrap-lock.json
 
 
+## app/ar09-source-manifest.json
+
+
 ## app/arena_converter.py
 
 - L28–58:0 `measured_resources` (FunctionDef)

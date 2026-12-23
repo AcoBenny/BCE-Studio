@@ -32,23 +32,25 @@
 
 ## app/alpha/one_click_package.py
 
-- L21–202:0 `main` (FunctionDef)
+- L21–219:0 `main` (FunctionDef)
 - L38–39:4 `main.save` (FunctionDef)
 - L40–50:4 `main.step` (FunctionDef)
 - L51–53:4 `main.execute` (FunctionDef)
-- L110–150:4 `main.collect_notices` (FunctionDef)
-- L166–178:4 `main.archive_roundtrip` (FunctionDef)
-- L187–188:4 `main.cmd` (FunctionDef)
-- L194–195:4 `main.workspace_snapshot` (FunctionDef)
+- L63–68:4 `main.source_closure` (FunctionDef)
+- L118–158:4 `main.collect_notices` (FunctionDef)
+- L174–186:4 `main.archive_roundtrip` (FunctionDef)
+- L195–196:4 `main.cmd` (FunctionDef)
+- L211–212:4 `main.workspace_snapshot` (FunctionDef)
 - L1 G01 `app_alpha_one_click_package`
 - L21 G01 `app_alpha_one_click_package_main`
-- L166 G01 `app_alpha_one_click_package_main_archive_roundtrip`
-- L187 G01 `app_alpha_one_click_package_main_cmd`
-- L110 G01 `app_alpha_one_click_package_main_collect_notices`
+- L174 G01 `app_alpha_one_click_package_main_archive_roundtrip`
+- L195 G01 `app_alpha_one_click_package_main_cmd`
+- L118 G01 `app_alpha_one_click_package_main_collect_notices`
 - L51 G01 `app_alpha_one_click_package_main_execute`
 - L38 G01 `app_alpha_one_click_package_main_save`
+- L63 G01 `app_alpha_one_click_package_main_source_closure`
 - L40 G01 `app_alpha_one_click_package_main_step`
-- L194 G01 `app_alpha_one_click_package_main_workspace_snapshot`
+- L211 G01 `app_alpha_one_click_package_main_workspace_snapshot`
 - L1 G01 `app_alpha_one_click_package_rationale_1`
 
 ## app/fcr-goal-pins.json
@@ -56,6 +58,23 @@
 
 ## app/native/qualification.json
 
+
+## app/test_ar09_package.py
+
+- L21–77:0 `AR09` (ClassDef)
+- L22–29:4 `AR09.setUp` (FunctionDef)
+- L31–42:4 `AR09.test_exact_manifest_and_native_custody` (FunctionDef)
+- L44–49:4 `AR09.test_missing_native_is_refused_without_reference_fallback` (FunctionDef)
+- L51–63:4 `AR09.test_wrapper_native_and_diagnostic_dispatch` (FunctionDef)
+- L65–77:4 `AR09.test_installed_shape_real_diagnostic_reference_on_linux` (FunctionDef)
+- L1 G01 `app_test_ar09_package`
+- L21 G01 `app_test_ar09_package_ar09`
+- L22 G01 `app_test_ar09_package_ar09_setup`
+- L31 G01 `app_test_ar09_package_ar09_test_exact_manifest_and_native_custody`
+- L65 G01 `app_test_ar09_package_ar09_test_installed_shape_real_diagnostic_reference_on_linux`
+- L44 G01 `app_test_ar09_package_ar09_test_missing_native_is_refused_without_reference_fallback`
+- L51 G01 `app_test_ar09_package_ar09_test_wrapper_native_and_diagnostic_dispatch`
+- L1 G01 `app_test_ar09_package_rationale_1`
 
 ## research/bce-executable-memory/BCE-008-B/core.py
 
