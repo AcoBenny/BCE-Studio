@@ -58,6 +58,31 @@
 - L55 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_owned_profile_suggestion_and_refusal`
 - L51 G01 `app_alpha_tests_test_ar09c2_ux_uxtests_test_profile_suggestion_no_create`
 
+## app/alpha/tests/test_ar09d4_product.py
+
+- L12–86:0 `ProductTests` (ClassDef)
+- L13–17:4 `ProductTests.setUp` (FunctionDef)
+- L19–23:4 `ProductTests.write_model` (FunctionDef)
+- L25–33:4 `ProductTests.test_header_only_no_digest_or_admission` (FunctionDef)
+- L35–42:4 `ProductTests.test_eligible_header_still_hashes_and_checks_external_identity` (FunctionDef)
+- L44–53:4 `ProductTests.test_gemma_and_unknown_never_hash` (FunctionDef)
+- L55–60:4 `ProductTests.test_sharded_never_hashes` (FunctionDef)
+- L62–67:4 `ProductTests.test_malformed_header_never_hashes` (FunctionDef)
+- L69–73:4 `ProductTests.test_child_timeout_is_hold` (FunctionDef)
+- L75–86:4 `ProductTests.test_updated_manifest_matches_ux_payload` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09d4_product`
+- L12 G01 `app_alpha_tests_test_ar09d4_product_producttests`
+- L13 G01 `app_alpha_tests_test_ar09d4_product_producttests_setup`
+- L69 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_child_timeout_is_hold`
+- L35 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_eligible_header_still_hashes_and_checks_external_identity`
+- L44 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_gemma_and_unknown_never_hash`
+- L25 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_header_only_no_digest_or_admission`
+- L62 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_malformed_header_never_hashes`
+- L55 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_sharded_never_hashes`
+- L75 G01 `app_alpha_tests_test_ar09d4_product_producttests_test_updated_manifest_matches_ux_payload`
+- L19 G01 `app_alpha_tests_test_ar09d4_product_producttests_write_model`
+- L1 G01 `app_alpha_tests_test_ar09d4_product_rationale_1`
+
 ## app/alpha/tests/test_automation.py
 
 - L19–117:0 `Automation` (ClassDef)

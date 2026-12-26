@@ -162,16 +162,19 @@
 
 ## app/tests/test_ar06_transcript.js
 
-- L9–44:0 `scenario` (function_declaration)
+- L9–52:0 `scenario` (function_declaration)
 - L11–14:18 `scenario.element` (arrow_function)
-- L16–16:57 `scenario.<callback@16:57>` (arrow_function)
-- L17–17:21 `scenario.<callback@17:21>` (arrow_function)
-- L18–26:16 `scenario.fetch` (arrow_function)
-- L20–22:57 `scenario.fetch.<callback@20:57>` (arrow_function)
-- L25–25:25 `scenario.fetch.<callback@25:25>` (arrow_function)
-- L28–28:20 `scenario.<callback@28:20>` (arrow_function)
-- L45–45:1 `<callback@45:1>` (arrow_function)
-- L46–46:9 `<callback@46:9>` (arrow_function)
+- L17–17:57 `scenario.<callback@17:57>` (arrow_function)
+- L18–18:21 `scenario.<callback@18:21>` (arrow_function)
+- L19–31:16 `scenario.fetch` (arrow_function)
+- L21–23:57 `scenario.fetch.<callback@21:57>` (arrow_function)
+- L26–26:27 `scenario.fetch.<callback@26:27>` (arrow_function)
+- L30–30:25 `scenario.fetch.<callback@30:25>` (arrow_function)
+- L32–32:50 `scenario.<callback@32:50>` (arrow_function)
+- L33–33:20 `scenario.<callback@33:20>` (arrow_function)
+- L36–36:74 `scenario.<callback@36:74>` (arrow_function)
+- L53–53:1 `<callback@53:1>` (arrow_function)
+- L54–54:9 `<callback@54:9>` (arrow_function)
 - L1 G01 `app_tests_test_ar06_transcript`
 - L3 G01 `app_tests_test_ar06_transcript_assert`
 - L7 G01 `app_tests_test_ar06_transcript_code`

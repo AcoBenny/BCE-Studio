@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 606 |
+| app | 624 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -113,11 +113,12 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/tests/test_ar09c2_ux.py` — 13 / 30
 - `app/alpha/tests/test_ar09c3_diagnostics.py` — 24 / 55
 - `app/alpha/tests/test_ar09d1_adapter_contract.py` — 14 / 37
+- `app/alpha/tests/test_ar09d4_product.py` — 12 / 44
 - `app/alpha/tests/test_automation.py` — 12 / 33
 - `app/alpha/windows_qualification.py` — 11 / 31
 - `app/ar02d_build.py` — 18 / 75
 - `app/ar02d_product_probe.py` — 4 / 26
-- `app/arena_converter.py` — 29 / 68
+- `app/arena_converter.py` — 32 / 73
 - `app/arena_fcr.py` — 24 / 70
 - `app/arena_service.py` — 17 / 41
 - `app/arena_workspace.py` — 7 / 15
@@ -130,7 +131,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/native_runtime.py` — 5 / 15
 - `app/native_stage.py` — 5 / 21
 - `app/second_brain.py` — 30 / 60
-- `app/start_center.py` — 37 / 103
+- `app/start_center.py` — 40 / 110
 - `app/test_ar01_capabilities.py` — 12 / 34
 - `app/test_ar03_second_brain.py` — 13 / 50
 - `app/test_ar04_main_brain.py` — 14 / 52
