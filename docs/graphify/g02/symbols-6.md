@@ -228,9 +228,15 @@
 - L66–66:18 `<callback@66:18>` (arrow_function)
 - L67–67:19 `<callback@67:19>` (arrow_function)
 - L68–68:22 `<callback@68:22>` (arrow_function)
+- L73–89:41 `<callback@73:41>` (arrow_function)
+- L90–96:18 `<callback@90:18>` (arrow_function)
+- L97–104:18 `<callback@97:18>` (arrow_function)
+- L100–100:14 `<callback@97:18>.mib` (arrow_function)
+- L102–102:56 `<callback@97:18>.<callback@102:56>` (arrow_function)
 - L1 G01 `docs_ann_ann_ui`
 - L6 G01 `docs_ann_ann_ui_api`
 - L13 G01 `docs_ann_ann_ui_bubble`
+- L72 G01 `docs_ann_ann_ui_candidates`
 - L23 G01 `docs_ann_ann_ui_display`
 - L19 G01 `docs_ann_ann_ui_metric`
 - L12 G01 `docs_ann_ann_ui_notice`
@@ -373,6 +379,24 @@
 - L54 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity`
 - L55 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity_memory`
 - L1 G01 `docs_ann_test_ggml_native_probe_rationale_1`
+
+## docs/ann/test_product_discovery.py
+
+- L7–58:0 `DiscoveryTests` (ClassDef)
+- L8–16:4 `DiscoveryTests.test_candidates_no_execution` (FunctionDef)
+- L17–24:4 `DiscoveryTests.test_bounds_and_empty` (FunctionDef)
+- L25–27:4 `DiscoveryTests.test_bad_path` (FunctionDef)
+- L28–35:4 `DiscoveryTests.test_link_skip` (FunctionDef)
+- L37–58:4 `DiscoveryTests.test_http_authenticated_discovery` (FunctionDef)
+- L45–52:16 `DiscoveryTests.test_http_authenticated_discovery.post` (FunctionDef)
+- L1 G01 `docs_ann_test_product_discovery`
+- L7 G01 `docs_ann_test_product_discovery_discoverytests`
+- L25 G01 `docs_ann_test_product_discovery_discoverytests_test_bad_path`
+- L17 G01 `docs_ann_test_product_discovery_discoverytests_test_bounds_and_empty`
+- L8 G01 `docs_ann_test_product_discovery_discoverytests_test_candidates_no_execution`
+- L37 G01 `docs_ann_test_product_discovery_discoverytests_test_http_authenticated_discovery`
+- L45 G01 `docs_ann_test_product_discovery_discoverytests_test_http_authenticated_discovery_post`
+- L28 G01 `docs_ann_test_product_discovery_discoverytests_test_link_skip`
 
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 

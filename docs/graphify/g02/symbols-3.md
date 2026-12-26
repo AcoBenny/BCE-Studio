@@ -289,28 +289,28 @@
 
 ## docs/ann/product_server.py
 
-- L22–32:0 `Server` (ClassDef)
-- L26–32:4 `Server.__init__` (FunctionDef)
-- L35–141:0 `Handler` (ClassDef)
-- L36–37:4 `Handler.log_message` (FunctionDef)
-- L39–52:4 `Handler.send` (FunctionDef)
-- L54–63:4 `Handler.permitted` (FunctionDef)
-- L65–82:4 `Handler.do_GET` (FunctionDef)
-- L84–94:4 `Handler.body` (FunctionDef)
-- L96–141:4 `Handler.do_POST` (FunctionDef)
-- L144–171:0 `main` (FunctionDef)
+- L23–33:0 `Server` (ClassDef)
+- L27–33:4 `Server.__init__` (FunctionDef)
+- L36–153:0 `Handler` (ClassDef)
+- L37–38:4 `Handler.log_message` (FunctionDef)
+- L40–53:4 `Handler.send` (FunctionDef)
+- L55–64:4 `Handler.permitted` (FunctionDef)
+- L66–83:4 `Handler.do_GET` (FunctionDef)
+- L85–95:4 `Handler.body` (FunctionDef)
+- L97–153:4 `Handler.do_POST` (FunctionDef)
+- L156–183:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_product_server`
-- L35 G01 `docs_ann_product_server_handler`
-- L84 G01 `docs_ann_product_server_handler_body`
-- L65 G01 `docs_ann_product_server_handler_do_get`
-- L96 G01 `docs_ann_product_server_handler_do_post`
-- L36 G01 `docs_ann_product_server_handler_log_message`
-- L54 G01 `docs_ann_product_server_handler_permitted`
-- L39 G01 `docs_ann_product_server_handler_send`
-- L144 G01 `docs_ann_product_server_main`
+- L36 G01 `docs_ann_product_server_handler`
+- L85 G01 `docs_ann_product_server_handler_body`
+- L66 G01 `docs_ann_product_server_handler_do_get`
+- L97 G01 `docs_ann_product_server_handler_do_post`
+- L37 G01 `docs_ann_product_server_handler_log_message`
+- L55 G01 `docs_ann_product_server_handler_permitted`
+- L40 G01 `docs_ann_product_server_handler_send`
+- L156 G01 `docs_ann_product_server_main`
 - L1 G01 `docs_ann_product_server_rationale_1`
-- L22 G01 `docs_ann_product_server_server`
-- L26 G01 `docs_ann_product_server_server_init`
+- L23 G01 `docs_ann_product_server_server`
+- L27 G01 `docs_ann_product_server_server_init`
 
 ## docs/ann/test_brain.py
 

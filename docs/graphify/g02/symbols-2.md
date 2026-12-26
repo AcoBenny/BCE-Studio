@@ -244,6 +244,17 @@
 - L56 G01 `docs_ann_package_alpha_stage`
 - L39 G01 `docs_ann_package_alpha_verify`
 
+## docs/ann/product_discovery.py
+
+- L14–26:0 `plain_path` (FunctionDef)
+- L28–60:0 `discover` (FunctionDef)
+- L62–68:0 `hardware` (FunctionDef)
+- L1 G01 `docs_ann_product_discovery`
+- L28 G01 `docs_ann_product_discovery_discover`
+- L62 G01 `docs_ann_product_discovery_hardware`
+- L14 G01 `docs_ann_product_discovery_plain_path`
+- L1 G01 `docs_ann_product_discovery_rationale_1`
+
 ## docs/ann/test_backend_bridge.py
 
 - L17–260:0 `BridgeTests` (ClassDef)
