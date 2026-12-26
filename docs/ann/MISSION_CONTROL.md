@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 8/10 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 8/10 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-03c | in\_progress | Implement bounded SSD-first persistent policy observations, exact model/map/runtime/hardware/workload and route identities, atomic write and stale invalidation, no prompts or tensor payloads; synthetic cold/warm/restart tests. | ANS-03b |  | [af8e5f30](https://github.com/AcoBenny/BCE-Studio/blob/af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d/docs/ann/HARDWARE_GOVERNOR_CONTRACT.md) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-03c | planned | Implement bounded SSD-first persistent policy observations, exact model/map/runtime/hardware/workload and route identities, atomic write and stale invalidation, no prompts or tensor payloads; synthetic cold/warm/restart tests. | ANS-03b |  | [af8e5f30](https://github.com/AcoBenny/BCE-Studio/blob/af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d/docs/ann/HARDWARE_GOVERNOR_CONTRACT.md) |
 
 ## Waiting
 

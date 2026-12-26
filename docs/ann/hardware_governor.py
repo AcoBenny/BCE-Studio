@@ -237,6 +237,7 @@ class Governor:
                           prompt_tokens=workload.prompt_tokens, output_tokens=workload.output_tokens,
                           schedule=r.schedule, need_bytes=r.backend(lambda: {}).need_bytes,
                           resident_bytes=r.backend(lambda: {}).resident_bytes, io_policy=r.io_policy,
+                          planned_moves=r.moves,
                           cache_bytes=r.cache_bytes, prefetch_bytes=r.prefetch_bytes,
                           estimate_ms=score, estimate_origin="DECLARED_NOT_MEASURED",
                           candidate_estimates={x.name: v for x, v in fitted},
