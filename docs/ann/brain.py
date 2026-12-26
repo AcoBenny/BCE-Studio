@@ -42,6 +42,12 @@ def validate(d):
     for r in rows:
         if r["id"] in r["links"] or not set(r["links"]) <= ids:
             raise ValueError("Invalid reference")
+    tasks = {r["id"]: r for r in rows if r["type"] == "task"}
+    for r in tasks.values():
+        if r["status"] == "done" and any(
+            i in tasks and tasks[i]["status"] != "done" for i in r["links"]
+        ):
+            raise ValueError("Unfinished dependency")
     return d
 
 def search(d, query, limit=20):
@@ -88,20 +94,71 @@ def render(d):
         lines.append("| " + " | ".join(esc(s) for s in (r["id"],r["type"],r["status"],r["summary"],", ".join(r["links"]))) + " |")
     return "\n".join(lines)+"\n"
 
+def locator():
+    """UPI guided locator; not a graph freshness or readiness assertion."""
+    return {
+        "repository": "AcoBenny/BCE-Studio",
+        "branch": BRANCH,
+        "checkpoint": "docs/ann/CHECKPOINT.md",
+        "mission": "docs/ann/MISSION_CONTROL.md",
+        "ledger": "docs/ann/brain.json",
+        "g01_receipt": "docs/graphify/receipt.json",
+        "g01_index": "docs/graphify/INDEX.md",
+        "g02_receipt": "docs/graphify/g02/receipt.json",
+        "g02_index": "docs/graphify/g02/MICRO_INDEX.md",
+        "graph_freshness": "UNKNOWN",
+    }
+
+def atomic_write(path, data):
+    fd, name = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data); f.flush(); os.fsync(f.fileno())
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name): os.unlink(name)
+
+def branch_guard(ledger):
+    import subprocess
+    branch = subprocess.check_output(
+        ["git", "-C", str(ledger.resolve().parent), "branch", "--show-current"],
+        text=True).strip()
+    if branch != BRANCH:
+        raise ValueError("Wrong checkout branch")
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--ledger", type=Path, default=Path(__file__).with_name("brain.json"))
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
-    sub.add_parser("mission")
+    sub.add_parser("locator")
+    m = sub.add_parser("mission")
+    modes = m.add_mutually_exclusive_group()
+    modes.add_argument("--write", action="store_true")
+    modes.add_argument("--check", action="store_true")
     s = sub.add_parser("search"); s.add_argument("query")
     t = sub.add_parser("traverse"); t.add_argument("id")
     u = sub.add_parser("status"); u.add_argument("id"); u.add_argument("state")
     a = p.parse_args()
+    if a.cmd == "locator":
+        print(json.dumps(locator(), ensure_ascii=False))
+        return
     raw = a.ledger.read_bytes()
     d = validate(json.loads(raw))
+    mission = a.ledger.with_name("MISSION_CONTROL.md")
     if a.cmd == "mission":
-        print(render(d), end="")
+        view = render(d).encode("utf-8")
+        if a.check:
+            if not mission.is_file() or mission.read_bytes() != view:
+                p.exit(1, "Mission Control stale or missing; run mission --write\n")
+            print("FRESH")
+        elif a.write:
+            branch_guard(a.ledger)
+            if a.ledger.read_bytes() != raw:
+                raise ValueError("Concurrent change")
+            atomic_write(mission, view)
+        else:
+            print(render(d), end="")
     elif a.cmd == "validate":
         print("VALID", len(d["records"]))
     elif a.cmd == "search":
@@ -109,20 +166,13 @@ def main():
     elif a.cmd == "traverse":
         print(json.dumps(traverse(d,a.id),ensure_ascii=False))
     else:
-        import subprocess
-        branch = subprocess.check_output(["git","-C",str(a.ledger.resolve().parent),"branch","--show-current"],text=True).strip()
-        if branch != BRANCH:
-            raise ValueError("Wrong checkout branch")
+        branch_guard(a.ledger)
         updated = set_status(d,a.id,a.state)
-        fd,name = tempfile.mkstemp(dir=a.ledger.parent)
-        try:
-            with os.fdopen(fd,"w",encoding="utf-8") as f:
-                json.dump(updated,f,indent=2,ensure_ascii=False); f.write("\n"); f.flush(); os.fsync(f.fileno())
-            if a.ledger.read_bytes() != raw:
-                raise ValueError("Concurrent change")
-            os.replace(name,a.ledger)
-        finally:
-            if os.path.exists(name): os.unlink(name)
+        if a.ledger.read_bytes() != raw:
+            raise ValueError("Concurrent change")
+        # Ledger is canonical; a crash between writes is repaired by mission --write.
+        atomic_write(a.ledger, (json.dumps(updated,indent=2,ensure_ascii=False)+"\n").encode())
+        atomic_write(mission, render(updated).encode("utf-8"))
 
 if __name__ == "__main__":
     main()

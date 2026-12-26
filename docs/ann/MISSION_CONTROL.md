@@ -15,3 +15,5 @@ Generated from brain.json; do not edit manually.
 | I-001 | idea | parked | Neural and Hermes adapters | D-001 |
 | N-001 | note | active | Stop expanding research; prioritize working GitHub memory | ANS-M02a |
 | E-001 | evidence | active | Prior research checkpoint | ANS-M01 |
+| E-002 | evidence | active | Original nine ANN tests passed locally after exact Git blob recovery | ANS-M02a |
+| N-002 | note | active | GMM sync HOLD: original policy excluded ANN; branch policy corrected, exact full checkout and pinned Graphify runtime still required | ANS-M02a |

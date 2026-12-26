@@ -139,6 +139,32 @@
         "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
         "path": "docs/ann/CHECKPOINT.md"
       }
+    },
+    {
+      "id": "E-002",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Original nine ANN tests passed locally after exact Git blob recovery",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "38f7e607fb037ad0bb3d028ede2c251beaba7ef9",
+        "path": "docs/ann/test_brain.py"
+      }
+    },
+    {
+      "id": "N-002",
+      "type": "note",
+      "status": "active",
+      "summary": "GMM sync HOLD: original policy excluded ANN; branch policy corrected, exact full checkout and pinned Graphify runtime still required",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "38f7e607fb037ad0bb3d028ede2c251beaba7ef9",
+        "path": "tools/graphify/policy.json"
+      }
     }
   ]
 }
