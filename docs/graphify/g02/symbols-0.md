@@ -337,6 +337,61 @@
 - L63 G01 `app_tests_test_gguf_integration_ggufintegration_test_real_inspection_rights_restart_and_revocation`
 - L1 G01 `app_tests_test_gguf_integration_rationale_1`
 
+## docs/ann/test_policy_memory.py
+
+- L16–245:0 `PolicyTests` (ClassDef)
+- L17–30:4 `PolicyTests.setUp` (FunctionDef)
+- L32–37:4 `PolicyTests.plan` (FunctionDef)
+- L39–43:4 `PolicyTests.receipt` (FunctionDef)
+- L45–46:4 `PolicyTests.observe` (FunctionDef)
+- L48–49:4 `PolicyTests.lookup` (FunctionDef)
+- L51–63:4 `PolicyTests.test_empty_cold_warm_restart` (FunctionDef)
+- L65–71:4 `PolicyTests.test_zero_cache` (FunctionDef)
+- L73–85:4 `PolicyTests.test_recommend_requires_two_per_candidate` (FunctionDef)
+- L87–98:4 `PolicyTests.test_identity_change_misses` (FunctionDef)
+- L100–106:4 `PolicyTests.test_origin_isolated` (FunctionDef)
+- L108–110:4 `PolicyTests.test_no_cross_scope_ranking` (FunctionDef)
+- L112–121:4 `PolicyTests.test_incremental_invalidation` (FunctionDef)
+- L123–131:4 `PolicyTests.test_duplicate_event_and_bounded_window` (FunctionDef)
+- L133–141:4 `PolicyTests.test_eviction_count_and_disk_bound` (FunctionDef)
+- L143–151:4 `PolicyTests.test_byte_budget_eviction` (FunctionDef)
+- L153–167:4 `PolicyTests.test_atomic_interruption_restart` (FunctionDef)
+- L169–174:4 `PolicyTests.test_first_write_interrupted` (FunctionDef)
+- L176–190:4 `PolicyTests.test_corruption_fail_closed` (FunctionDef)
+- L192–195:4 `PolicyTests.test_oversized_store` (FunctionDef)
+- L197–206:4 `PolicyTests.test_lock_contention_and_multi_instance_freshness` (FunctionDef)
+- L208–215:4 `PolicyTests.test_refuse_noncompletion_or_wrong_binding` (FunctionDef)
+- L217–226:4 `PolicyTests.test_privacy_and_canonical_snapshot` (FunctionDef)
+- L228–234:4 `PolicyTests.test_resource_holds` (FunctionDef)
+- L236–245:4 `PolicyTests.test_symlink_stage_refused` (FunctionDef)
+- L1 G01 `docs_ann_test_policy_memory`
+- L16 G01 `docs_ann_test_policy_memory_policytests`
+- L48 G01 `docs_ann_test_policy_memory_policytests_lookup`
+- L45 G01 `docs_ann_test_policy_memory_policytests_observe`
+- L32 G01 `docs_ann_test_policy_memory_policytests_plan`
+- L39 G01 `docs_ann_test_policy_memory_policytests_receipt`
+- L17 G01 `docs_ann_test_policy_memory_policytests_setup`
+- L153 G01 `docs_ann_test_policy_memory_policytests_test_atomic_interruption_restart`
+- L143 G01 `docs_ann_test_policy_memory_policytests_test_byte_budget_eviction`
+- L176 G01 `docs_ann_test_policy_memory_policytests_test_corruption_fail_closed`
+- L123 G01 `docs_ann_test_policy_memory_policytests_test_duplicate_event_and_bounded_window`
+- L51 G01 `docs_ann_test_policy_memory_policytests_test_empty_cold_warm_restart`
+- L133 G01 `docs_ann_test_policy_memory_policytests_test_eviction_count_and_disk_bound`
+- L169 G01 `docs_ann_test_policy_memory_policytests_test_first_write_interrupted`
+- L87 G01 `docs_ann_test_policy_memory_policytests_test_identity_change_misses`
+- L112 G01 `docs_ann_test_policy_memory_policytests_test_incremental_invalidation`
+- L197 G01 `docs_ann_test_policy_memory_policytests_test_lock_contention_and_multi_instance_freshness`
+- L108 G01 `docs_ann_test_policy_memory_policytests_test_no_cross_scope_ranking`
+- L100 G01 `docs_ann_test_policy_memory_policytests_test_origin_isolated`
+- L192 G01 `docs_ann_test_policy_memory_policytests_test_oversized_store`
+- L217 G01 `docs_ann_test_policy_memory_policytests_test_privacy_and_canonical_snapshot`
+- L73 G01 `docs_ann_test_policy_memory_policytests_test_recommend_requires_two_per_candidate`
+- L208 G01 `docs_ann_test_policy_memory_policytests_test_refuse_noncompletion_or_wrong_binding`
+- L228 G01 `docs_ann_test_policy_memory_policytests_test_resource_holds`
+- L236 G01 `docs_ann_test_policy_memory_policytests_test_symlink_stage_refused`
+- L65 G01 `docs_ann_test_policy_memory_policytests_test_zero_cache`
+- L1 G01 `docs_ann_test_policy_memory_rationale_1`
+
 ## research/bce-executable-memory/BCE-008-C/test_reader_c.py
 
 - L9–9:0 `check` (FunctionDef)
