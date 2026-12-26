@@ -549,7 +549,7 @@
     {
       "id": "ANS-07",
       "type": "task",
-      "status": "in_progress",
+      "status": "blocked",
       "summary": "Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay.",
       "links": [
         "ANS-06"
@@ -583,6 +583,45 @@
       "source": {
         "commit": "71c6bf1afc54368ec7794e8036a6a06565607a2e",
         "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-023",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07 preparation: 28/28 focused PASS (17 new pilot, 5 Governor, 6 bridge); real Linux executor Python ELF file identity and running process witness verified, no neural engine. ABI, true engine budgets and residency remain HOLD; no real dispatch.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "00347303d3489d7ace6f87c25192256e2d377874",
+        "path": "docs/ann/test_pilot_qualification.py"
+      }
+    },
+    {
+      "id": "E-024",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07 Graphify local FRESH and remote identical tree: G01 674 admitted/667 modeled, 9160 nodes/27417 links; G02 810 files, 4 parsed/806 reused. 14 graph blobs verified; exact assess_engine_observation micro retrieval 4698 bytes, zero omissions.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "00347303d3489d7ace6f87c25192256e2d377874",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-004",
+      "type": "note",
+      "status": "active",
+      "summary": "Physical pilot HOLD: connected desktop client offline; current executor Linux, bounded PATH check no qualified neural backend and no owner GGUF/runtime paths. Resume only on available local computer or owner-provided redacted preflight/provider/version; qualify actual provider-specific read-only ABI/session, engine budget and residency. No synthetic replay or inference.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "00347303d3489d7ace6f87c25192256e2d377874",
+        "path": "docs/ann/PILOT_QUALIFICATION_CONTRACT.md"
       }
     }
   ]
