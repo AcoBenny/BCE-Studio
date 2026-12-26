@@ -189,6 +189,31 @@
 - L282 G01 `app_start_center_session_stop`
 - L110 G01 `app_start_center_suggested_target`
 
+## docs/ann/model_map.py
+
+- L31–33:0 `require` (FunctionDef)
+- L36–37:0 `_integer` (FunctionDef)
+- L40–99:0 `_topology` (FunctionDef)
+- L69–71:4 `_topology.node` (FunctionDef)
+- L102–131:0 `build_map` (FunctionDef)
+- L134–142:0 `block_range` (FunctionDef)
+- L145–154:0 `row_ranges` (FunctionDef)
+- L157–179:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_model_map`
+- L134 G01 `docs_ann_model_map_block_range`
+- L102 G01 `docs_ann_model_map_build_map`
+- L36 G01 `docs_ann_model_map_integer`
+- L157 G01 `docs_ann_model_map_main`
+- L1 G01 `docs_ann_model_map_rationale_1`
+- L103 G01 `docs_ann_model_map_rationale_103`
+- L135 G01 `docs_ann_model_map_rationale_135`
+- L146 G01 `docs_ann_model_map_rationale_146`
+- L41 G01 `docs_ann_model_map_rationale_41`
+- L31 G01 `docs_ann_model_map_require`
+- L145 G01 `docs_ann_model_map_row_ranges`
+- L40 G01 `docs_ann_model_map_topology`
+- L69 G01 `docs_ann_model_map_topology_node`
+
 ## docs/ann/test_mission.py
 
 - L14–103:0 `MissionTests` (ClassDef)
@@ -213,6 +238,55 @@
 - L21 G01 `docs_ann_test_mission_missiontests_test_queue_dependency_transition`
 - L59 G01 `docs_ann_test_mission_missiontests_test_render_sections_and_escaping`
 - L1 G01 `docs_ann_test_mission_rationale_1`
+
+## docs/ann/test_model_map.py
+
+- L16–18:0 `string` (FunctionDef)
+- L21–33:0 `dense` (FunctionDef)
+- L36–75:0 `fixture` (FunctionDef)
+- L78–216:0 `TestMap` (ClassDef)
+- L79–82:4 `TestMap.setUp` (FunctionDef)
+- L84–97:4 `TestMap.test_exact_dependencies_and_coverage` (FunctionDef)
+- L99–101:4 `TestMap.test_untied` (FunctionDef)
+- L103–108:4 `TestMap.test_unknown_architecture_metadata` (FunctionDef)
+- L110–112:4 `TestMap.test_unknown_llama_variant` (FunctionDef)
+- L114–116:4 `TestMap.test_shard_hold` (FunctionDef)
+- L118–120:4 `TestMap.test_wrong_role` (FunctionDef)
+- L122–126:4 `TestMap.test_wrong_shape` (FunctionDef)
+- L128–130:4 `TestMap.test_geometry_hold` (FunctionDef)
+- L132–140:4 `TestMap.test_ranges_geometry` (FunctionDef)
+- L142–151:4 `TestMap.test_range_rejections` (FunctionDef)
+- L153–161:4 `TestMap.test_large_lazy_header` (FunctionDef)
+- L163–177:4 `TestMap.test_full_hash_and_determinism` (FunctionDef)
+- L179–184:4 `TestMap.test_header_only_provisional` (FunctionDef)
+- L186–195:4 `TestMap.test_mutation_during_hash` (FunctionDef)
+- L189–193:8 `TestMap.test_mutation_during_hash.mutate` (FunctionDef)
+- L197–205:4 `TestMap.test_bad_sources` (FunctionDef)
+- L207–216:4 `TestMap.test_cli` (FunctionDef)
+- L1 G01 `docs_ann_test_model_map`
+- L21 G01 `docs_ann_test_model_map_dense`
+- L36 G01 `docs_ann_test_model_map_fixture`
+- L1 G01 `docs_ann_test_model_map_rationale_1`
+- L16 G01 `docs_ann_test_model_map_string`
+- L78 G01 `docs_ann_test_model_map_testmap`
+- L79 G01 `docs_ann_test_model_map_testmap_setup`
+- L197 G01 `docs_ann_test_model_map_testmap_test_bad_sources`
+- L207 G01 `docs_ann_test_model_map_testmap_test_cli`
+- L84 G01 `docs_ann_test_model_map_testmap_test_exact_dependencies_and_coverage`
+- L163 G01 `docs_ann_test_model_map_testmap_test_full_hash_and_determinism`
+- L128 G01 `docs_ann_test_model_map_testmap_test_geometry_hold`
+- L179 G01 `docs_ann_test_model_map_testmap_test_header_only_provisional`
+- L153 G01 `docs_ann_test_model_map_testmap_test_large_lazy_header`
+- L186 G01 `docs_ann_test_model_map_testmap_test_mutation_during_hash`
+- L189 G01 `docs_ann_test_model_map_testmap_test_mutation_during_hash_mutate`
+- L142 G01 `docs_ann_test_model_map_testmap_test_range_rejections`
+- L132 G01 `docs_ann_test_model_map_testmap_test_ranges_geometry`
+- L114 G01 `docs_ann_test_model_map_testmap_test_shard_hold`
+- L103 G01 `docs_ann_test_model_map_testmap_test_unknown_architecture_metadata`
+- L110 G01 `docs_ann_test_model_map_testmap_test_unknown_llama_variant`
+- L99 G01 `docs_ann_test_model_map_testmap_test_untied`
+- L118 G01 `docs_ann_test_model_map_testmap_test_wrong_role`
+- L122 G01 `docs_ann_test_model_map_testmap_test_wrong_shape`
 
 ## research/bce-executable-memory/BCE-007/BCE-007_Cognitive_Navigation_Lab.html
 
