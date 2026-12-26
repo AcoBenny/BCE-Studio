@@ -36,3 +36,22 @@ exact restoration of shared host available memory, GPU release or workload perfo
 Cleanup verifies disposable stage absent. No route lease or execution authority.
 Separate physical owner host and actual inference workload remain HOLD; no policy learning
 from this load-only observation. Context7 PARK.
+
+## First actual acquisition and material correction
+Job 52003409055 / 160788716792: runtime archive verified 27,763,086 bytes; exact
+GGUF verified 144,811,072 bytes (below 150 MB). Seven local/Windows guard checks PASS;
+C13 full fingerprint/map and runtime PE preflight reached successfully, then stopped at
+HOLD_RUNTIME_OPTIONS before server launch. Model load/resource/release NOT_RUN;
+zero dispatches, cleanup PASS. No model bytes remain. No replay or second model download.
+
+Root cause from exact pinned source, not latest documentation:
+https://github.com/ggml-org/llama.cpp/blob/b13667/common/arg.cpp and
+https://github.com/ggml-org/llama.cpp/blob/b13667/tools/server/README.md .
+The b13667 parser exposes load-mode rather than the old no-mmap option. Correct explicit
+load mode = none, lazy mode = off, fit = off, no UI, no warmup, offline; exact option
+tokens (not substring matches), named missing option HOLD. Check corrected actual
+binary using help and parser-only version exit (pinned source calls exit(0) inside
+version argument handler). Eight focused guard tests PASS locally. A separate one-shot
+public standard 7 minute diagnostic acquires only same runtime archive, no model,
+no allocator or physical load replay. Future authorized model qualification must run
+this runtime preflight before model acquisition; original one-shot remains inert.

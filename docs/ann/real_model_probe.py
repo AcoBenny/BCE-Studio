@@ -32,8 +32,13 @@ JOB_LIMIT=2*h.GIB  # explicit pilot guard, not a supported hardware ceiling
 MAX_REPLY=1024*1024
 ALIAS="bce-ann-smollm2-load-only"
 GET_PATHS=("/health","/v1/models","/metrics")
-FLAGS=("--model","--alias","--host","--port","--api-key","--no-warmup","--no-mmap",
-       "--no-webui","--offline","--ctx-size","--parallel","--n-gpu-layers","--threads","--metrics")
+# b13667 removed --no-mmap in favor of --load-mode none. Keep the explicit
+# non-lazy, no-fit, no-warmup policy, using the exact pinned parser spellings.
+LOAD_FLAGS=("--no-warmup","--load-mode","none","--lazy-mode","off","--fit","off",
+            "--no-ui","--offline","--ctx-size",str(CONTEXT),"--parallel","1",
+            "--n-gpu-layers","0","--threads","2","--metrics")
+FLAGS=("--model","--alias","--host","--port","--api-key","--version")+tuple(
+    flag for flag in LOAD_FLAGS if flag.startswith("--"))
 
 
 class Perf(C.Structure):
@@ -194,6 +199,40 @@ def environment(cache):
     return env
 
 
+def check_options(server, runtime_folder, env):
+    """No model, server, or inference: exact option names and parser-only version exit."""
+    def call(args):
+        return subprocess.run([str(server),*args],cwd=runtime_folder,env=env,
+                              stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                              timeout=20,check=True)
+    help_text=call(["--help"]).stdout.decode("utf-8",errors="replace")
+    found=set(re.findall(r"(?<![\w-])--[a-z][a-z0-9-]*(?![\w-])",help_text))
+    missing=sorted(set(FLAGS)-found)
+    h.require(not missing,"HOLD_RUNTIME_OPTIONS:"+",".join(missing))
+    # Source-confirmed --version exits inside argument parsing before server init.
+    call([*LOAD_FLAGS,"--version"])
+    return dict(status="PINNED_RUNTIME_OPTIONS_PASS",options=list(FLAGS),
+                load_flags=list(LOAD_FLAGS),version_exit=True)
+
+
+def runtime_preflight(archive, work_dir):
+    h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
+              "HOLD_PINNED_BUILD_HOST")
+    h.require(Path(work_dir).is_dir(),"HOLD_WORK_DIRECTORY")
+    scratch=Path(tempfile.mkdtemp(prefix="ann-options-",dir=work_dir))
+    folder=native.extract_verified(archive,scratch/"runtime")
+    cache=scratch/"empty-cache";cache.mkdir()
+    with bridge.HeldFile(folder/"llama-server.exe",runtime_max_bytes=bridge.gg.MAX_FILE) as runtime:
+        header=pilot.native_header(runtime.stream,runtime.initial[2])
+        h.require(pilot.native_match(header,"Windows",platform.machine()) and header["kind"]=="EXECUTABLE",
+                  "HOLD_RUNTIME_HEADER")
+        options=check_options(runtime.path,folder,environment(cache))
+        runtime.check(full=True)
+        return dict(options,schema=SCHEMA,runtime_release=native.TAG,
+                    runtime_sha256=runtime.sha256,archive_sha256=native.ARCHIVE_SHA,
+                    model_downloads=0,model_loads=0,requests_inference=0,real_dispatches=0,authority=False)
+
+
 def run_pilot(archive,model_path,work_dir):
     h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
               "HOLD_PINNED_BUILD_HOST")
@@ -214,11 +253,7 @@ def run_pilot(archive,model_path,work_dir):
                   "HOLD_RUNTIME_HEADER")
         # No model argument for help; exact pinned executable must support every guard flag.
         env=environment(cache)
-        help_run=subprocess.run([str(server),"--help"],cwd=runtime_folder,env=env,
-                                stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                                timeout=20,check=True)
-        help_text=help_run.stdout.decode("utf-8",errors="replace")
-        h.require(all(flag in help_text for flag in FLAGS),"HOLD_RUNTIME_OPTIONS")
+        option_receipt=check_options(server,runtime_folder,env)
         before=host_memory()
         reserve,_=h.margins(before,True)
         h.require(reserve["ram"] is not None and reserve["ram"]>=JOB_LIMIT and
@@ -228,9 +263,7 @@ def run_pilot(archive,model_path,work_dir):
             sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
         key=secrets.token_urlsafe(32)
         cmd=[str(server),"--model",str(Path(model_path).resolve()),"--alias",ALIAS,
-             "--host","127.0.0.1","--port",str(port),"--api-key",key,"--no-warmup","--no-mmap",
-             "--no-webui","--offline","--ctx-size",str(CONTEXT),"--parallel","1",
-             "--n-gpu-layers","0","--threads","2","--metrics"]
+             "--host","127.0.0.1","--port",str(port),"--api-key",key,*LOAD_FLAGS]
         job=WinJob();proc=None;assigned=False;result=None;release=None
         with (scratch/"server.log").open("xb") as log:
             try:
@@ -273,7 +306,8 @@ def run_pilot(archive,model_path,work_dir):
                             load_ms=load_ms,host_before=before,loaded_process=observed,
                             host_loaded=host_memory(),token_counters=token_report,
                             model_loads=1,requests_inference=0,real_dispatches=0,
-                            warmup="DISABLED",mmap="DISABLED",gpu_layers=0,authority=False)
+                            warmup="DISABLED",load_mode="none",lazy_mode="off",fit="off",
+                            options=option_receipt["status"],gpu_layers=0,authority=False)
             finally:
                 # Close only our owned subprocess; kill-on-close is fallback, never another provider.
                 try:
@@ -312,11 +346,14 @@ def run_pilot(archive,model_path,work_dir):
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive",required=True,type=Path)
-    parser.add_argument("--model",required=True,type=Path)
+    parser.add_argument("--model",type=Path)
+    parser.add_argument("--runtime-preflight",action="store_true")
     parser.add_argument("--work-dir",required=True,type=Path)
     a=parser.parse_args(argv)
     try:
-        r=run_pilot(a.archive,a.model,a.work_dir)
+        h.require(a.runtime_preflight != (a.model is not None),"HOLD_EXPLICIT_MODE")
+        r=(runtime_preflight(a.archive,a.work_dir) if a.runtime_preflight else
+           run_pilot(a.archive,a.model,a.work_dir))
         print(json.dumps(r,sort_keys=True,allow_nan=False))
         return 0
     except (ValueError,OSError,TypeError,KeyError,AttributeError,subprocess.SubprocessError,

@@ -136,3 +136,15 @@ loading/resources/release and cleanup PENDING. Brain task ANS-07b in_progress.
 See REAL_MODEL_RESOURCE_CONTRACT.md. No paid fallback, model custody, Rust build,
 converter edits, merge or inference. ANS-07 actual owner-host/workload remains HOLD.
 Context7 PARK. Graphify Mandatory Sync local after exact source publish.
+
+### ANS-07b first actual acquisition and targeted correction
+Source ba7b4a0fed891b679f3dc799bae8e17dd29b12bc; run 52003409055 / job
+160788716792: 7 guard tests PASS, actual exact SHA verified model 144811072 bytes,
+runtime 27763086 bytes; parser/PE checks reached, runtime options HOLD before load,
+cleanup PASS. Load/resource/release NOT_RUN; no inference. Exact b13667 common/arg.cpp
+and server README confirm old no-mmap absent, replaced by load-mode none; explicit
+lazy-mode off, fit off, no-ui, no-warmup, offline, exact option token checks, named
+missing-option failure. Eight focused guards PASS locally. New runtime-options-only
+preflight with version exit that cannot load a model, standard public Windows only,
+7 min, no second model download or ABI replay. Future model acquisition requires
+preflight before download and separate new owner authorization; no model replay now.
