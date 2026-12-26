@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 19/23 done. Ready: 0. In progress: 0. Waiting: 0.
+Tasks: 20/23 done. Ready: 0. In progress: 0. Waiting: 0.
 
 ## In Progress
 
@@ -20,8 +20,7 @@ None.
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| ANS-13 | blocked | Verified durable source-only Alpha fallback ZIP; 6/6 real clean-extract UI/API smoke on Linux, Node JS syntax PASS. Windows x64 build request e3fef392422ccfd4db9c03619db5aa475a0b9a63 pushed once; no workflow run registered during bounded polling. BUILD\_HOLD\_NO\_REGISTERED\_RUN; no compiled EXE, Windows smoke or cost receipt. Do not retry unchanged; resume on actual registered job or owner Windows build. | ANS-12 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
-| ANS-13Q | blocked | Owner physical acceptance only: once actual existing runtime/model available after ANS-13, bounded real completion + confirmed owned release, test real configured roles and optional GPU/Hermes if admitted, equivalent baseline/adaptive measurement before learning promotion. Owner desktop offline at prior audit; no replay preflight, no model downloads. Does not block source/build delivery. | ANS-13 | ANS-13 | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/ALPHA_PILOT.md) |
+| ANS-13Q | blocked | Windows Alpha delivered; await owner local compatible GGUF and exact existing b13667 llama.cpp CPU archive on Windows. One bounded real completion and owned-process release, then additional actually configured role/GPU/Hermes paths only if admitted. Physical inference, performance, learning and GPU NOT\_RUN; no replay/research needed. | ANS-13 |  | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/ALPHA_PILOT.md) |
 
 ## Parked
 
@@ -53,6 +52,7 @@ None.
 | ANS-10 | done | One-command owner-local preflight and Windows One-Click launcher after explicit private config; create-only digest-protected JSON report, existing process image witness, selected host metadata, strict in-process candidate observation binding to ANS-07 ABI/budget/lifecycle validator. Implementation PASS; real provider and owner host HOLD, no inference. | ANS-09 |  | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/local_preflight.py) |
 | ANS-11 | done | Source implementation: dedicated Web UI and real owned CPU completion controller, configurable prompt, identity/lease/resource/cancel/release, no synthetic production route. Actual owner inference NOT\_RUN; exact b13667 archive and compatible model required. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 | ANS-12 | done | Source implementation: partial three-role configuration, deterministic AUTO/MANUAL/HYBRID selection, one owned request/residency per controller, opt-in SSD lookup and measured observation, local Hermes API subset, no policy promotion. GPU HOLD, owner inference and actual Hermes NOT\_RUN. | ANS-11 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-13 | done | Windows native Alpha PASS. Recovery via Contents API marker-only commit 8ae36693e4dd53bd53fefe7d7b35a05b4cb09726; run 52026006532/job 160861040334 SUCCESS, Windows 9/9 focused and clean-extracted 6/6 smoke. BCE-ANN-Alpha.exe x64 and portable ZIP 41837508 bytes, bundled Python, prerelease ann-alpha-8ae36693e4dd, release digest matches verified runner SHA256. No model or llama runtime shipped, no real inference/GPU/Hermes owner certification. | ANS-12 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Ideas
 
@@ -135,3 +135,4 @@ None.
 | E-042 | active | Focused Linux source checks: 9/9 new product tests, 22/22 impacted Governor, 8/8 impacted pilot, plus actual clean-extracted Python fallback 6/6 API/UI no-model smoke. Real Windows/GPU/inference NOT\_RUN. Prior 213/213 inherited; tests mocked for inference but not HTTP smoke. | ANS-11, ANS-12, ANS-13 | [c313b973](https://github.com/AcoBenny/BCE-Studio/blob/c313b9730315603acedb532ffd73669dd5cba850/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 | E-043 | active | Graphify local refresh and both checks FRESH on exact source tree 12e36c11; 693/834 G01/G02 files, 10 parsed/824 reused. Source portable ZIP 6/6 clean-extract UI/auth/no-model/no-dispatch/Hermes-empty/shutdown checks, SHA256 e9fd8776c37797f09e85cf487e11c233ba45d168ac0fafbcc39f5bd50bd84e63; Windows EXE pending. | ANS-13 | [12e36c11](https://github.com/AcoBenny/BCE-Studio/blob/12e36c11c4dca1d15fe69cdc348dee593d4177a1/docs/ann/package_alpha.py) |
 | E-044 | active | Verified remote source fallback ZIP decoded and SHA256 matched e9fd8776c37797f09e85cf487e11c233ba45d168ac0fafbcc39f5bd50bd84e63; one standard public Windows build request pushed, no registered workflow run after bounded polling. Visual browser smoke NOT\_RUN (Chromium binary missing); actual HTTP assets and JS syntax verified. | ANS-13 | [5502f56e](https://github.com/AcoBenny/BCE-Studio/blob/5502f56ee9751652a09ffd34d837a4405e93c403/docs/ann/artifacts/build-evidence.json) |
+| E-045 | active | One Contents API marker-only recovery registered Windows run 52026006532, job 160861040334 SUCCESS. 9/9 focused Windows tests, actual x64 PE launcher and bundled runtime, 6/6 clean-extract UI/auth/no-model/no-dispatch/Hermes-empty/shutdown checks, durable experimental prerelease. ZIP SHA256 743696ea7645ec4729d74b675f071de034778c22dd69fe23aa6d7bf42687c701 matches release metadata; client independent download NOT\_RUN. Public standard runner, no paid job requested, billing receipt unavailable. | ANS-13 | [8ae36693](https://github.com/AcoBenny/BCE-Studio/blob/8ae36693e4dd53bd53fefe7d7b35a05b4cb09726/.github/workflows/bce-ann-alpha-build-once.yml) |

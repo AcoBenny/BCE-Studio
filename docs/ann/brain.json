@@ -1011,8 +1011,8 @@
     {
       "id": "ANS-13",
       "type": "task",
-      "status": "blocked",
-      "summary": "Verified durable source-only Alpha fallback ZIP; 6/6 real clean-extract UI/API smoke on Linux, Node JS syntax PASS. Windows x64 build request e3fef392422ccfd4db9c03619db5aa475a0b9a63 pushed once; no workflow run registered during bounded polling. BUILD_HOLD_NO_REGISTERED_RUN; no compiled EXE, Windows smoke or cost receipt. Do not retry unchanged; resume on actual registered job or owner Windows build.",
+      "status": "done",
+      "summary": "Windows native Alpha PASS. Recovery via Contents API marker-only commit 8ae36693e4dd53bd53fefe7d7b35a05b4cb09726; run 52026006532/job 160861040334 SUCCESS, Windows 9/9 focused and clean-extracted 6/6 smoke. BCE-ANN-Alpha.exe x64 and portable ZIP 41837508 bytes, bundled Python, prerelease ann-alpha-8ae36693e4dd, release digest matches verified runner SHA256. No model or llama runtime shipped, no real inference/GPU/Hermes owner certification.",
       "links": [
         "ANS-12"
       ],
@@ -1052,7 +1052,7 @@
       "id": "ANS-13Q",
       "type": "task",
       "status": "blocked",
-      "summary": "Owner physical acceptance only: once actual existing runtime/model available after ANS-13, bounded real completion + confirmed owned release, test real configured roles and optional GPU/Hermes if admitted, equivalent baseline/adaptive measurement before learning promotion. Owner desktop offline at prior audit; no replay preflight, no model downloads. Does not block source/build delivery.",
+      "summary": "Windows Alpha delivered; await owner local compatible GGUF and exact existing b13667 llama.cpp CPU archive on Windows. One bounded real completion and owned-process release, then additional actually configured role/GPU/Hermes paths only if admitted. Physical inference, performance, learning and GPU NOT_RUN; no replay/research needed.",
       "links": [
         "ANS-13"
       ],
@@ -1116,6 +1116,19 @@
       "source": {
         "commit": "5502f56ee9751652a09ffd34d837a4405e93c403",
         "path": "docs/ann/artifacts/build-evidence.json"
+      }
+    },
+    {
+      "id": "E-045",
+      "type": "evidence",
+      "status": "active",
+      "summary": "One Contents API marker-only recovery registered Windows run 52026006532, job 160861040334 SUCCESS. 9/9 focused Windows tests, actual x64 PE launcher and bundled runtime, 6/6 clean-extract UI/auth/no-model/no-dispatch/Hermes-empty/shutdown checks, durable experimental prerelease. ZIP SHA256 743696ea7645ec4729d74b675f071de034778c22dd69fe23aa6d7bf42687c701 matches release metadata; client independent download NOT_RUN. Public standard runner, no paid job requested, billing receipt unavailable.",
+      "links": [
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "8ae36693e4dd53bd53fefe7d7b35a05b4cb09726",
+        "path": ".github/workflows/bce-ann-alpha-build-once.yml"
       }
     }
   ]
