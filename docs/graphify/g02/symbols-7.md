@@ -1,5 +1,8 @@
 # Micro symbols (source line ranges; G01 IDs where available)
 
+## .github/workflows/bce-ann07-native-pilot-once.yml
+
+
 ## .github/workflows/bce-c21-product-execution-once.yml
 
 

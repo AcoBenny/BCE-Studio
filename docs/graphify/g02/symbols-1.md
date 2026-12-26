@@ -108,6 +108,25 @@
 - L51 G01 `app_test_ar09_package_ar09_test_wrapper_native_and_diagnostic_dispatch`
 - L1 G01 `app_test_ar09_package_rationale_1`
 
+## docs/ann/ggml_native_probe.py
+
+- L28–30:0 `file_sha` (FunctionDef)
+- L33–69:0 `extract_verified` (FunctionDef)
+- L72–76:0 `function` (FunctionDef)
+- L79–85:0 `memory` (FunctionDef)
+- L88–159:0 `native_probe` (FunctionDef)
+- L162–179:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_ggml_native_probe`
+- L33 G01 `docs_ann_ggml_native_probe_extract_verified`
+- L28 G01 `docs_ann_ggml_native_probe_file_sha`
+- L72 G01 `docs_ann_ggml_native_probe_function`
+- L162 G01 `docs_ann_ggml_native_probe_main`
+- L79 G01 `docs_ann_ggml_native_probe_memory`
+- L88 G01 `docs_ann_ggml_native_probe_native_probe`
+- L1 G01 `docs_ann_ggml_native_probe_rationale_1`
+- L34 G01 `docs_ann_ggml_native_probe_rationale_34`
+- L89 G01 `docs_ann_ggml_native_probe_rationale_89`
+
 ## docs/ann/hardware_governor.py
 
 - L29–32:0 `plan_contract_sha256` (FunctionDef)
