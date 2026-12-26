@@ -298,29 +298,31 @@
 
 ## docs/ann/test_ggml_native_probe.py
 
-- L13–62:0 `ProbeTests` (ClassDef)
+- L13–66:0 `ProbeTests` (ClassDef)
 - L14–20:4 `ProbeTests.setUp` (FunctionDef)
 - L22–26:4 `ProbeTests.archive_with` (FunctionDef)
 - L28–32:4 `ProbeTests.test_digest_mismatch_refused_before_extract` (FunctionDef)
 - L34–37:4 `ProbeTests.test_verified_layout_fixture_only` (FunctionDef)
-- L39–43:4 `ProbeTests.test_escape_refused` (FunctionDef)
-- L45–48:4 `ProbeTests.test_models_refused` (FunctionDef)
-- L50–54:4 `ProbeTests.test_zero_unknown_not_zero_capacity` (FunctionDef)
-- L51–53:8 `ProbeTests.test_zero_unknown_not_zero_capacity.memory` (FunctionDef)
-- L56–62:4 `ProbeTests.test_valid_engine_device_report_not_model_budget` (FunctionDef)
-- L57–59:8 `ProbeTests.test_valid_engine_device_report_not_model_budget.memory` (FunctionDef)
+- L39–41:4 `ProbeTests.test_missing_export_named` (FunctionDef)
+- L43–47:4 `ProbeTests.test_escape_refused` (FunctionDef)
+- L49–52:4 `ProbeTests.test_models_refused` (FunctionDef)
+- L54–58:4 `ProbeTests.test_zero_unknown_not_zero_capacity` (FunctionDef)
+- L55–57:8 `ProbeTests.test_zero_unknown_not_zero_capacity.memory` (FunctionDef)
+- L60–66:4 `ProbeTests.test_valid_engine_device_report_not_model_budget` (FunctionDef)
+- L61–63:8 `ProbeTests.test_valid_engine_device_report_not_model_budget.memory` (FunctionDef)
 - L1 G01 `docs_ann_test_ggml_native_probe`
 - L13 G01 `docs_ann_test_ggml_native_probe_probetests`
 - L22 G01 `docs_ann_test_ggml_native_probe_probetests_archive_with`
 - L14 G01 `docs_ann_test_ggml_native_probe_probetests_setup`
 - L28 G01 `docs_ann_test_ggml_native_probe_probetests_test_digest_mismatch_refused_before_extract`
-- L39 G01 `docs_ann_test_ggml_native_probe_probetests_test_escape_refused`
-- L45 G01 `docs_ann_test_ggml_native_probe_probetests_test_models_refused`
-- L56 G01 `docs_ann_test_ggml_native_probe_probetests_test_valid_engine_device_report_not_model_budget`
-- L57 G01 `docs_ann_test_ggml_native_probe_probetests_test_valid_engine_device_report_not_model_budget_memory`
+- L43 G01 `docs_ann_test_ggml_native_probe_probetests_test_escape_refused`
+- L39 G01 `docs_ann_test_ggml_native_probe_probetests_test_missing_export_named`
+- L49 G01 `docs_ann_test_ggml_native_probe_probetests_test_models_refused`
+- L60 G01 `docs_ann_test_ggml_native_probe_probetests_test_valid_engine_device_report_not_model_budget`
+- L61 G01 `docs_ann_test_ggml_native_probe_probetests_test_valid_engine_device_report_not_model_budget_memory`
 - L34 G01 `docs_ann_test_ggml_native_probe_probetests_test_verified_layout_fixture_only`
-- L50 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity`
-- L51 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity_memory`
+- L54 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity`
+- L55 G01 `docs_ann_test_ggml_native_probe_probetests_test_zero_unknown_not_zero_capacity_memory`
 - L1 G01 `docs_ann_test_ggml_native_probe_rationale_1`
 
 ## research/bce-executable-memory/BCE-008-B/test_core.py
