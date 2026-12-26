@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 7/9 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 7/9 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-03b | in\_progress | Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage. | ANS-03a |  | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/ann/MODEL_MAP_CONTRACT.md) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-03b | planned | Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage. | ANS-03a |  | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/ann/MODEL_MAP_CONTRACT.md) |
 
 ## Waiting
 

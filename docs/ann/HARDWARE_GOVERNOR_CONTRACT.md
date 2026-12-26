@@ -1,0 +1,60 @@
+# ANS-03b — BCE-ANN-HARDWARE-1
+
+Offline reference planner; **no dispatch**, model loading, real device sampling, or allocation.
+Reuse COG004 Backend/Router.fit/margins/estimate and canonical identity without modifying them.
+ELRAM direct-slice/prefetch and SPARK metadata-cache budget contracts are represented; existing
+C17 numeric scheduler is not imported or executed. Model.from_map consumes only the trusted
+in-process full-fingerprint BCE-ANN-MAP-1 result, verifies its canonical digest, dependency order
+and tensor coverage, stores model/map identities and ordered operator IDs, not another tensor index.
+No import of untrusted route/map JSON as authority. Trusted backend admission is independent of
+the model map; a structural template is never a runtime admission. Synthetic fixture-admitted
+routes are not physical backend qualifications.
+
+## Target and admission
+Legion design target: 16 GiB RAM and 8 GiB VRAM maximum; actual visible totals/free budgets must
+be known and no higher than the target. Hardware, runtime, volume, exact request workload and
+model/map SHA identities supplied in-process by the trusted host; no hardware autodetection or
+attestation. Fresh sample <=2 seconds per COG004, exact engine/process/session scope, actual engine
+GPU budget for GPU/HYBRID (OS-only telemetry is insufficient). CPU can omit VRAM. SSD type and
+volume binding must be known, free storage and engine commit margin are required.
+COG004 floors: RAM max(3 GiB, ceil(20% of visible total)), commit 2 GiB, VRAM 1 GiB for GPU,
+storage 256 MiB, even when incremental need is zero. At 16/8 GiB nominal these are approximately
+3.2 GiB and 1 GiB reserves, not guaranteed usable capacity. Incremental allocation is a trusted
+worst-case backend declaration: cold resident RAM/VRAM accounted, RAM covered by commit,
+existing source file size included in SSD resident accounting (not charged twice to free space),
+new storage separate. RESIDENT route conservatively covers source size in RAM+VRAM; DIRECT_SLICES
+needs bounded buffers. Metadata cache <=16 MiB and prefetch <=8 MiB, included in incremental RAM
+above resident RAM. These are policy maxima, not measured RSS caps or guarantees.
+Placement schedule is exactly all admitted macro node IDs in order, CPU/GPU assignments explicit;
+HYBRID requires both. No operator omission, cross-model state reuse or approximation. Runtime
+arithmetic and tensor residency are still backend responsibilities.
+
+## Selection and lifecycle
+Caller maps exact model identities to Rapid/Mediu/Complex; auto requires explicit workload
+complexity simple/medium/complex (caller classification, no hidden AI classifier). Manual requires
+exact role + route and same prompt/output token counts and workload identifier. Auto compares
+eligible routes only for the same role/model/workload/runtime; known declared compute+verification+
+transfer cost wins, unknown estimates cannot rank against each other, ties by route name.
+Different runtime versions HOLD, no cross-role fallback. Returned rejection reasons and candidate
+estimates make within-role selection explicit; estimates are not measured performance.
+Recheck selected route once immediately before reservation; if stale or insufficient HOLD with
+zero dispatch, no retry/fallback. At most one logical reservation per Governor instance protected
+by a lock; release requires exact lease and explicit trusted confirmed_unloaded=True.
+No physical process/allocator/OS lease or persistence, no reload of models, no automatic eviction,
+no claim of global enforcement across instances. Actual backend dispatch must later revalidate
+source/handle, admission, scope, current resources and physical residency at boundary. Unknown
+hardware, capability, runtime, volume or topology fails closed.
+
+## Minimal interface
+`Model.from_map(build_map(path))` -> trusted structural binding;
+`Workload(id, prompt_tokens, output_tokens)`, immutable `Route` descriptors;
+`Governor({role: model}, routes, hardware_sha256)`;
+`reserve(mode="manual", role="Rapid", route_name="...", workload=workload)` or
+`reserve(mode="auto", complexity="simple", workload=workload)`;
+`release(lease, confirmed_unloaded=True)` with trusted host acknowledgment.
+See test_hardware_governor.py for fully synthetic executable usage:
+```sh
+python -B -m unittest discover -s docs/ann -p test_hardware_governor.py -v
+```
+ANS-03c may persist measured policy receipts keyed to exact identities; do not persist a logical
+reservation as proof of physical residency. No new database or index. Context7 PARK.
