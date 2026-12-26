@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 20/30 done. Ready: 1. In progress: 0. Waiting: 6.
+Tasks: 21/30 done. Ready: 1. In progress: 0. Waiting: 5.
 
 ## In Progress
 
@@ -12,13 +12,12 @@ None.
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| A2-01 | planned | Bounded local model/runtime discovery and OS hardware telemetry; explicit selection; no automatic execution. | ANS-13 |  | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-02 | planned | Persist private configuration and revalidate; provider identity and real CPU/GPU admission. GPU HOLD without actual engine budget. | A2-01 |  | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 
 ## Waiting
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| A2-02 | planned | Persist private configuration and revalidate; provider identity and real CPU/GPU admission. GPU HOLD without actual engine budget. | A2-01 | A2-01 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 | A2-03 | planned | Contextual chat, bounded tokenization, provider streaming and owned residency lifecycle. | A2-02 | A2-02 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 | A2-04 | planned | Adaptive Navigator, Model Map and exact Carrier/SPARK scheduling where supported; no neural skipping. | A2-03 | A2-03 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 | A2-05 | planned | SSD policy measurements and equivalence-gated promotion; no synthetic speed claims. | A2-04 | A2-04 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
@@ -62,6 +61,7 @@ None.
 | ANS-11 | done | Source implementation: dedicated Web UI and real owned CPU completion controller, configurable prompt, identity/lease/resource/cancel/release, no synthetic production route. Actual owner inference NOT\_RUN; exact b13667 archive and compatible model required. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 | ANS-12 | done | Source implementation: partial three-role configuration, deterministic AUTO/MANUAL/HYBRID selection, one owned request/residency per controller, opt-in SSD lookup and measured observation, local Hermes API subset, no policy promotion. GPU HOLD, owner inference and actual Hermes NOT\_RUN. | ANS-11 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 | ANS-13 | done | Windows native Alpha PASS. Recovery via Contents API marker-only commit 8ae36693e4dd53bd53fefe7d7b35a05b4cb09726; run 52026006532/job 160861040334 SUCCESS, Windows 9/9 focused and clean-extracted 6/6 smoke. BCE-ANN-Alpha.exe x64 and portable ZIP 41837508 bytes, bundled Python, prerelease ann-alpha-8ae36693e4dd, release digest matches verified runner SHA256. No model or llama runtime shipped, no real inference/GPU/Hermes owner certification. | ANS-12 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| A2-01 | done | Bounded opt-in folder discovery, selectable candidates and OS hardware metadata connected to authenticated UI/API. Five focused tests and clean-source package smoke 6/6 PASS; no actual owner runtime admission. | ANS-13 |  | [38a293bc](https://github.com/AcoBenny/BCE-Studio/blob/38a293bc988d2ec895d61205b1522a55ee1a3679/docs/ann/product_discovery.py) |
 
 ## Ideas
 
@@ -146,3 +146,4 @@ None.
 | E-043 | active | Graphify local refresh and both checks FRESH on exact source tree 12e36c11; 693/834 G01/G02 files, 10 parsed/824 reused. Source portable ZIP 6/6 clean-extract UI/auth/no-model/no-dispatch/Hermes-empty/shutdown checks, SHA256 e9fd8776c37797f09e85cf487e11c233ba45d168ac0fafbcc39f5bd50bd84e63; Windows EXE pending. | ANS-13 | [12e36c11](https://github.com/AcoBenny/BCE-Studio/blob/12e36c11c4dca1d15fe69cdc348dee593d4177a1/docs/ann/package_alpha.py) |
 | E-044 | active | Verified remote source fallback ZIP decoded and SHA256 matched e9fd8776c37797f09e85cf487e11c233ba45d168ac0fafbcc39f5bd50bd84e63; one standard public Windows build request pushed, no registered workflow run after bounded polling. Visual browser smoke NOT\_RUN (Chromium binary missing); actual HTTP assets and JS syntax verified. | ANS-13 | [5502f56e](https://github.com/AcoBenny/BCE-Studio/blob/5502f56ee9751652a09ffd34d837a4405e93c403/docs/ann/artifacts/build-evidence.json) |
 | E-045 | active | One Contents API marker-only recovery registered Windows run 52026006532, job 160861040334 SUCCESS. 9/9 focused Windows tests, actual x64 PE launcher and bundled runtime, 6/6 clean-extract UI/auth/no-model/no-dispatch/Hermes-empty/shutdown checks, durable experimental prerelease. ZIP SHA256 743696ea7645ec4729d74b675f071de034778c22dd69fe23aa6d7bf42687c701 matches release metadata; client independent download NOT\_RUN. Public standard runner, no paid job requested, billing receipt unavailable. | ANS-13 | [8ae36693](https://github.com/AcoBenny/BCE-Studio/blob/8ae36693e4dd53bd53fefe7d7b35a05b4cb09726/.github/workflows/bce-ann-alpha-build-once.yml) |
+| E-046 | active | A2-01 five focused tests PASS, JS syntax PASS, actual localhost auth/discovery. Clean source package smoke initially exposed shutdown IncompleteRead race; send/flush before server shutdown fixed, clean extract 6/6 PASS. Graph G01/G02 locally FRESH 695/836 source inventory, 13 graph blobs matched and exact tree verified. No Windows native A2 build or inference. | A2-01 | [d68b7ba8](https://github.com/AcoBenny/BCE-Studio/blob/d68b7ba87534acac0b8fb74ea7e5cb883168960d/docs/graphify/g02/receipt.json) |
