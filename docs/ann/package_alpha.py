@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[2]
 ANN=ROOT/"docs/ann"
 MODULES=("alpha_pilot","backend_bridge","hardware_governor","hardware_discovery","ggml_native_probe",
          "pilot_qualification","local_preflight","local_registration","provider_observer","model_map",
-         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery")
+         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings")
 EXTRA=("ann_ui.html","ann_ui.css","ann_ui.js","ALPHA_PRODUCT.md")
 DEPS=("research/bce-executable-memory/BCE-RACA/cognitive_frames.py",
       "research/bce-executable-memory/BCE-RACA/cog004_resources.py",
@@ -91,7 +91,7 @@ def smoke(folder,windows):
     with tempfile.TemporaryDirectory(prefix="ann smoke ") as tmp:
         temp=Path(tmp);tokenfile=temp/"private-session.json"
         exe=[str(folder/"BCE-ANN-Alpha.exe")] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
-        proc=subprocess.Popen(exe+["--no-browser","--api-token-file",str(tokenfile)],cwd=temp,
+        proc=subprocess.Popen(exe+["--session-only","--no-browser","--api-token-file",str(tokenfile)],cwd=temp,
                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
             end=time.monotonic()+20

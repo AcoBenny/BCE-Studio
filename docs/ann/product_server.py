@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from product_controller import Controller, hold
 import product_discovery as discovery
+from product_settings import Settings, default_settings
 
 ASSETS={"/":("ann_ui.html","text/html; charset=utf-8"),
         "/ann_ui.css":("ann_ui.css","text/css; charset=utf-8"),
@@ -75,6 +76,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path=="/api/status":
             self.send(200,self.server.controller.status())
+        elif path=="/api/config":
+            self.send(200,self.server.controller.configuration())
         elif path=="/v1/models" and self.server.hermes:
             roles=self.server.controller.status()["roles"]
             self.send(200,{"object":"list","data":[{"id":r,"object":"model","owned_by":"local",
@@ -158,10 +161,19 @@ def main(argv=None):
     p.add_argument("--port",type=int,default=0)
     p.add_argument("--no-browser",action="store_true")
     p.add_argument("--api-token-file",type=Path,help="Opt in to minimal local Hermes API; create new private file")
+    p.add_argument("--session-only",action="store_true",help="Disable persistent configuration")
     a=p.parse_args(argv)
     if a.no_browser and a.api_token_file is None:
         p.error("--no-browser requires explicit token file")
-    server=Server(port=a.port,hermes=a.api_token_file is not None)
+    settings=None
+    path=None if a.session_only else default_settings()
+    try:
+        if path is not None:settings=Settings(path)
+    except (ValueError,OSError):
+        pass
+    controller=Controller(settings)
+    if path is not None and settings is None:controller.settings_status="HOLD_SETTINGS_PATH"
+    server=Server(controller,port=a.port,hermes=a.api_token_file is not None)
     if a.api_token_file is not None:
         try:
             fd=os.open(a.api_token_file,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)

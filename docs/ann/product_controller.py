@@ -53,7 +53,9 @@ def choose(prompt, mode, role=None, allowed=None):
 
 
 class Controller:
-    def __init__(self):
+    def __init__(self, settings=None):
+        self.settings=settings
+        self.settings_status="SESSION_ONLY" if settings is None else "NOT_SAVED"
         self.lock=threading.RLock()
         self.bridge=bridge.OwnedLocalBridge()
         self.config=None
@@ -62,6 +64,14 @@ class Controller:
         self.thread=None
         self.closing=False
         self.quarantined=False
+        if settings is not None:
+            try:
+                saved=settings.load()
+                if saved is not None:
+                    result=self.configure(saved,persist=False)
+                    self.settings_status="RESTORED_NOT_ADMITTED" if "roles" in result else result["status"]
+            except (OSError,ValueError,TypeError):
+                self.settings_status="HOLD_SETTINGS_READ"
 
     def busy(self):
         return self.thread is not None and self.thread.is_alive()
@@ -76,9 +86,17 @@ class Controller:
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
                     "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
                     "task":dict(self.task) if self.task else None,"active":self.busy(),
-                    "memory_policy":"ADVISORY_ONLY"}
+                    "memory_policy":"ADVISORY_ONLY","settings":self.settings_status}
 
-    def configure(self, body):
+    def configuration(self):
+        with self.lock:
+            if self.config is None:return {"status":self.settings_status,"config":None}
+            return {"status":self.settings_status,"config":dict(
+                archive=str(self.config["archive"]),work_dir=str(self.config["work"]),
+                models={k:str(v) for k,v in self.config["models"].items()},
+                policy_dir=str(self.config["policy"]) if self.config["policy"] else "")}
+
+    def configure(self, body, *, persist=True):
         with self.lock:
             if self.busy() or self.closing or self.quarantined:
                 return hold("HOLD_CONTROLLER_OCCUPIED")
@@ -98,6 +116,14 @@ class Controller:
             except (ValueError,TypeError,KeyError,OSError) as exc:
                 reason=str(exc)
                 return hold(reason if re.fullmatch("HOLD_[A-Z0-9_]+",reason) else "HOLD_CONFIG")
+            if persist and self.settings is not None:
+                saved=dict(archive=str(archive),work_dir=str(work),models={k:str(v) for k,v in models.items()},
+                           policy_dir=str(policy) if policy else "")
+                try:
+                    self.settings.save(saved)
+                    self.settings_status="SAVED_NOT_ADMITTED"
+                except (OSError,ValueError,TypeError):
+                    return hold("HOLD_SETTINGS_WRITE")
             self.config=dict(archive=archive,work=work,models=models,policy=policy)
             self.task=None
             return self.status()

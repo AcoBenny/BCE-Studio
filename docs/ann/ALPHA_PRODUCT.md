@@ -9,3 +9,6 @@ Start BCE-ANN-Alpha.exe (or Start_BCE_ANN.cmd) from the extracted portable folde
 5. On missing/unsupported runtime, model, resources, or identity, the app returns HOLD, not a fabricated answer. App can open without model. UI diagnostics distinguish configuration from physical admission. No model conversion or modification.
 
 Source/build package provenance in manifest. Runtime bundle is owner-provided; no runtime archive redistribution. Python's included license applies to bundled CPython; original repository source remains under its existing terms. Experimental personal test, no Stable promotion.
+
+## Alpha 2 development: configuration and discovery
+Use the explicit local folder scan to select GGUF/runtime candidates; unsupported runtime stays HOLD. OS hardware metadata is separate from engine admission. On Windows configuration is saved in the current user's LOCALAPPDATA/BCE-ANN/settings.json, outside the package. Existing paths are revalidated on startup; no auto load or inference. Use --session-only to disable persistence. Browser reload retains the current tab session token only; new server launch uses a new token. GPU admission and expanded runtime support are not yet implemented.

@@ -1,7 +1,11 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const token=location.hash.slice(1);
-if(token)history.replaceState(null,"",location.pathname);
+let token=location.hash.slice(1);
+try{
+  if(token)sessionStorage.setItem("bce-ann-session",token);
+  else token=sessionStorage.getItem("bce-ann-session")||"";
+}catch(e){}
+if(location.hash)history.replaceState(null,"",location.pathname);
 let seen=null,active=false,configured=false,closed=false;
 async function api(path,body){
   const opts={headers:{Authorization:"Bearer "+token}};
@@ -35,6 +39,7 @@ function display(s){
   $("route").textContent=t.role?t.role+" · "+(t.selection||""): "Nicio rută activă";
   $("resources").replaceChildren();
   metric("GPU","HOLD · engine nevalidat");
+  metric("Configurare",s.settings||"—");
   metric("RAM proces",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
   metric("VRAM","—");
   metric("Încărcare",t.load_ms!=null?t.load_ms+" ms":"—");
@@ -65,9 +70,19 @@ $("message").addEventListener("submit",async e=>{
 });
 $("stop").onclick=async()=>{try{const r=await api("/api/stop",{});notice(r.status);}catch(e){notice("Oprire neconfirmată");}};
 $("clear").onclick=()=>$("transcript").replaceChildren();
-$("shutdown").onclick=async()=>{try{await api("/api/shutdown",{});closed=true;$("status").textContent="Închidere solicitată · eliberarea este verificată de proces";$("send").disabled=true;$("stop").disabled=true;}catch(e){notice("Închidere neconfirmată");}};
+$("shutdown").onclick=async()=>{try{await api("/api/shutdown",{});closed=true;try{sessionStorage.removeItem("bce-ann-session");}catch(e){}$("status").textContent="Închidere solicitată · eliberarea este verificată de proces";$("send").disabled=true;$("stop").disabled=true;}catch(e){notice("Închidere neconfirmată");}};
 $("send").disabled=true;
-if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizată.");}else{refresh();setInterval(refresh,1000);}
+if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizată.");}else{
+  api("/api/config").then(r=>{
+    if(r.config){
+      $("archive").value=r.config.archive;$("work").value=r.config.work_dir;
+      $("policy").value=r.config.policy_dir;
+      for(const role of ["Rapid","Mediu","Complex"])$(role).value=r.config.models[role]||"";
+    }
+    if(r.status&&r.status.startsWith("HOLD"))notice(r.status+" · configurează din nou fișierele.");
+  }).catch(()=>notice("Restaurarea configurației nu a reușit"));
+  refresh();setInterval(refresh,1000);
+}
 
 let candidates=[];
 $("discovery").addEventListener("submit",async e=>{
