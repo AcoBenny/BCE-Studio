@@ -65,7 +65,7 @@
     {
       "id": "ANS-M03",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Mission Control view",
       "links": [
         "ANS-M02a",
@@ -206,6 +206,45 @@
       "source": {
         "commit": "7bdbd76de992357ae39bffa8e25a305992d6a730",
         "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-006",
+      "type": "evidence",
+      "status": "active",
+      "summary": "M03 focused suite 27/27 PASS; single-ledger operations and generated task lanes",
+      "links": [
+        "ANS-M03"
+      ],
+      "source": {
+        "commit": "ede60fa265d76cd8c460cb84fe93773bc0a23b8f",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "E-007",
+      "type": "evidence",
+      "status": "active",
+      "summary": "M03 GMM FRESH on remote graph commit; G02 parsed 5 / reused 791; micro queue source verified",
+      "links": [
+        "ANS-M03"
+      ],
+      "source": {
+        "commit": "f38d8744b9c7886f7a0b63802e7261621155c6cc",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-003",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-03 next: recover only relevant original Rust Native / Python Reference / Hybrid navigator mechanisms; compare exact capabilities and hardware-aware model mapping; ANS-01 remains partial",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "ede60fa265d76cd8c460cb84fe93773bc0a23b8f",
+        "path": "docs/ann/CHECKPOINT.md"
       }
     }
   ]
