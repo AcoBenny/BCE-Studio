@@ -55,3 +55,13 @@ version argument handler). Eight focused guard tests PASS locally. A separate on
 public standard 7 minute diagnostic acquires only same runtime archive, no model,
 no allocator or physical load replay. Future authorized model qualification must run
 this runtime preflight before model acquisition; original one-shot remains inert.
+
+Corrected options-only run 52003731553 / job 160789759627 SUCCESS. Eight focused
+Windows checks PASS; exact archive verified, binary SHA-256
+9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81;
+all required exact option names present and corrected values accepted by parser-only
+version exit, cleanup PASS. No model downloads/loads in second job, no inference.
+Verified root blocker closed; real model load/resource and process release remain
+NOT_RUN, requiring new authorization after first authorized acquisition was deleted.
+Actual evidence: real-model-resource-evidence.json. Standard public runner compute
+expected free; account billing ledger not verified, no paid fallback or artifact purchases.

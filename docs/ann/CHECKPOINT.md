@@ -148,3 +148,28 @@ missing-option failure. Eight focused guards PASS locally. New runtime-options-o
 preflight with version exit that cannot load a model, standard public Windows only,
 7 min, no second model download or ABI replay. Future model acquisition requires
 preflight before download and separate new owner authorization; no model replay now.
+
+### ANS-07b closure — corrected runtime options PASS / model resource HOLD
+Source d761d26f126ae8703f8b9dce49634e0c46b16d9a corrected options-only run 52003731553 / 160789759627 SUCCESS;
+8/8 focused guards PASS locally and on Windows, actual pinned b13667 server binary
+accepted corrected load-mode none, lazy-mode off, fit off, no-ui, offline, no-warmup,
+exact option names and parser-only version exit. Second runtime archive 27763086 bytes;
+zero model downloads/loads, inference requests and dispatches; cleanup PASS.
+First actual GGUF acquisition 144811072 bytes verified and deleted; no second model
+download. No actual model process residency/resource measurement or process release
+witness (server never launched). Actual model load-only qualification remains HOLD;
+for future attempt require new explicit model acquisition authorization and execute
+corrected runtime-only preflight prior to download. No ABI replay, no token generation,
+no model artifact custody, no hardware-specific restrictions. Prior CPU ABI/allocator
+PASS retained. ANS-07 owner/workload/GPU HOLD unchanged. Two one-shot public standard
+Windows jobs (12/7 min bounds); expected standard public runner compute USD 0, actual
+billing dashboard not verified; no paid fallback or artifacts/cache purchases.
+Graph-only 6f9bbb5041e31897ca2aa6e930b421fa0e6186bd, 14 blobs matched, identical tree 0f9a851194c0029a374f08d1785d609d668478a0; both G01/G02
+FRESH after remote fetch. G01 678 admitted/671 modeled, 9224 nodes, 27633 links, zero
+semantic tokens; inventory 4481976ff571c93ce549fc7747eda96e727110914592ec45810f6d57d1b398bf,
+graph 27033e140cf4c9de2de88e1417177cfe49739ee14aa4e92a497616bd7e1627b7. G02 817 files,
+3 parsed/814 reused, 6501 symbols/6397 matched, inventory
+367937940fdea12083edc37412175269cf74032100f46826116ad362d0f4a85a. Exact selective
+check_options retrieval 1577 bytes, zero omissions. E-028/E-029/E-030/N-006 recorded;
+ANS-07b blocked and Mission Control regenerated. Evidence saved in
+real-model-resource-evidence.json. Context7 PARK; no Rust build, merge or converter edits.

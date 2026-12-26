@@ -1,0 +1,180 @@
+{
+  "schema": "BCE-ANN-07B-EVIDENCE-1",
+  "date": "2026-12-26",
+  "model": {
+    "repo": "lmstudio-community/SmolLM2-135M-Instruct-GGUF",
+    "revision": "91e94c6d3178482531fc34c5532744446f584317",
+    "filename": "SmolLM2-135M-Instruct-Q8_0.gguf",
+    "sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "license": "Apache-2.0",
+    "observed_file_bytes": 144811072,
+    "limit_bytes": 150000000,
+    "downloads": 1,
+    "sha256_verified": true,
+    "load": "NOT_RUN",
+    "resource_measurement": "NOT_RUN",
+    "owned_process_release": "NOT_RUN"
+  },
+  "prior_abi": {
+    "run_id": 52001515284,
+    "status": "PASS_REUSED"
+  },
+  "first": {
+    "source": "ba7b4a0fed891b679f3dc799bae8e17dd29b12bc",
+    "run_id": 52003409055,
+    "job_id": 160788716792,
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Bind exact source and public standard runner",
+        "conclusion": "success"
+      },
+      {
+        "name": "Acquire verified runtime and one exact GGUF",
+        "conclusion": "success"
+      },
+      {
+        "name": "Real model load, resource witness and owned process release",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Clean model, runtime and private scratch",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "runtime_archive_bytes": 27763086,
+    "guard_tests_pass": 7,
+    "cleanup": "PASS",
+    "result": {
+      "schema": "BCE-ANN-REAL-MODEL-RESOURCE-1",
+      "status": "HOLD_REAL_MODEL_PILOT",
+      "error_type": "ValueError",
+      "reason": "HOLD_RUNTIME_OPTIONS",
+      "requests_inference": 0,
+      "real_dispatches": 0,
+      "authority": false
+    }
+  },
+  "correction": {
+    "source": "d761d26f126ae8703f8b9dce49634e0c46b16d9a",
+    "run_id": 52003731553,
+    "job_id": 160789759627,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Bind exact source and public standard runner",
+        "conclusion": "success"
+      },
+      {
+        "name": "Acquire verified runtime only",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify corrected options with no model or inference",
+        "conclusion": "success"
+      },
+      {
+        "name": "Clean runtime and private scratch",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "runtime_archive_bytes": 27763086,
+    "guard_tests_pass": 8,
+    "cleanup": "PASS",
+    "result": {
+      "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "authority": false,
+      "load_flags": [
+        "--no-warmup",
+        "--load-mode",
+        "none",
+        "--lazy-mode",
+        "off",
+        "--fit",
+        "off",
+        "--no-ui",
+        "--offline",
+        "--ctx-size",
+        "256",
+        "--parallel",
+        "1",
+        "--n-gpu-layers",
+        "0",
+        "--threads",
+        "2",
+        "--metrics"
+      ],
+      "model_downloads": 0,
+      "model_loads": 0,
+      "options": [
+        "--model",
+        "--alias",
+        "--host",
+        "--port",
+        "--api-key",
+        "--version",
+        "--no-warmup",
+        "--load-mode",
+        "--lazy-mode",
+        "--fit",
+        "--no-ui",
+        "--offline",
+        "--ctx-size",
+        "--parallel",
+        "--n-gpu-layers",
+        "--threads",
+        "--metrics"
+      ],
+      "real_dispatches": 0,
+      "requests_inference": 0,
+      "runtime_release": "b13667",
+      "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+      "schema": "BCE-ANN-REAL-MODEL-RESOURCE-1",
+      "status": "PINNED_RUNTIME_OPTIONS_PASS",
+      "version_exit": true
+    },
+    "source_contract": "https://github.com/ggml-org/llama.cpp/blob/b13667/common/arg.cpp",
+    "root_cause": "Legacy --no-mmap absent in pinned b13667 parser; replaced by --load-mode none; explicit lazy-mode off, fit off, no-ui."
+  },
+  "cost": {
+    "public_standard_runner": true,
+    "paid_fallback": false,
+    "account_billing_dashboard": "NOT_VERIFIED",
+    "expected_compute_usd": 0
+  },
+  "overall": "HOLD_REAL_MODEL_LOAD_NOT_RUN",
+  "next": "New owner authorization for another acquisition required; preflight before model download. No replay.",
+  "context7": "PARK"
+}

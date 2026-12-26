@@ -679,7 +679,7 @@
     {
       "id": "ANS-07b",
       "type": "task",
-      "status": "in_progress",
+      "status": "blocked",
       "summary": "Qualify actual pinned tiny open-source GGUF CPU model load, resource witness and owned process exit, without warmup or inference. Separate from owner host and workload admission.",
       "links": [
         "ANS-06"
@@ -687,6 +687,58 @@
       "source": {
         "commit": "2db561710c991f22f7c3480b44c6da096927372e",
         "path": "docs/ann/NATIVE_CPU_PILOT_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-028",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07b run 52003409055: one verified Apache-2.0 Q8_0 GGUF 144811072 bytes, seven guards PASS; pinned runtime options HOLD before launch; no model load or inference, cleanup PASS.",
+      "links": [
+        "ANS-07b"
+      ],
+      "source": {
+        "commit": "ba7b4a0fed891b679f3dc799bae8e17dd29b12bc",
+        "path": "docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-029",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07b correction run 52003731553: 8/8 Windows guard tests PASS, actual exact b13667 binary accepts corrected load-mode none/lazy-mode off/fit off/no-ui/no-warmup options; parser-only version exit, no model download/load, cleanup PASS.",
+      "links": [
+        "ANS-07b"
+      ],
+      "source": {
+        "commit": "d761d26f126ae8703f8b9dce49634e0c46b16d9a",
+        "path": "docs/ann/real_model_probe.py"
+      }
+    },
+    {
+      "id": "E-030",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07b Graphify G01/G02 locally FRESH and remote identical tree: G01 678 admitted/9224 nodes/27633 links; G02 817 files, 3 parsed/814 reused; 14 blobs matched; exact check_options micro retrieval 1577 bytes, zero omissions.",
+      "links": [
+        "ANS-07b"
+      ],
+      "source": {
+        "commit": "6f9bbb5041e31897ca2aa6e930b421fa0e6186bd",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-006",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-07b blocked on actual load/resource/process release only: single model acquisition authorization consumed and disposable model deleted. Runtime options blocker rectified and actual binary PASS. Do not retry acquisition without new owner authorization; run corrected runtime-only preflight BEFORE download. No inference and no owner/GPU workload admission.",
+      "links": [
+        "ANS-07b"
+      ],
+      "source": {
+        "commit": "d761d26f126ae8703f8b9dce49634e0c46b16d9a",
+        "path": "docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md"
       }
     }
   ]
