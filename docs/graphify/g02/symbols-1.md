@@ -241,6 +241,23 @@
 - L28 G01 `docs_ann_policy_memory_scope_binding`
 - L65 G01 `docs_ann_policy_memory_signature`
 
+## docs/ann/product_settings.py
+
+- L10–17:0 `safe_chain` (FunctionDef)
+- L19–48:0 `Settings` (ClassDef)
+- L20–22:4 `Settings.__init__` (FunctionDef)
+- L24–33:4 `Settings.load` (FunctionDef)
+- L35–48:4 `Settings.save` (FunctionDef)
+- L50–55:0 `default_settings` (FunctionDef)
+- L1 G01 `docs_ann_product_settings`
+- L50 G01 `docs_ann_product_settings_default_settings`
+- L1 G01 `docs_ann_product_settings_rationale_1`
+- L10 G01 `docs_ann_product_settings_safe_chain`
+- L19 G01 `docs_ann_product_settings_settings`
+- L20 G01 `docs_ann_product_settings_settings_init`
+- L24 G01 `docs_ann_product_settings_settings_load`
+- L35 G01 `docs_ann_product_settings_settings_save`
+
 ## docs/ann/retrieval.py
 
 - L18–20:0 `encode` (FunctionDef)

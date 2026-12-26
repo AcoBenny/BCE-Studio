@@ -289,28 +289,28 @@
 
 ## docs/ann/product_server.py
 
-- L23–33:0 `Server` (ClassDef)
-- L27–33:4 `Server.__init__` (FunctionDef)
-- L36–153:0 `Handler` (ClassDef)
-- L37–38:4 `Handler.log_message` (FunctionDef)
-- L40–53:4 `Handler.send` (FunctionDef)
-- L55–64:4 `Handler.permitted` (FunctionDef)
-- L66–83:4 `Handler.do_GET` (FunctionDef)
-- L85–95:4 `Handler.body` (FunctionDef)
-- L97–153:4 `Handler.do_POST` (FunctionDef)
-- L156–183:0 `main` (FunctionDef)
+- L24–34:0 `Server` (ClassDef)
+- L28–34:4 `Server.__init__` (FunctionDef)
+- L37–156:0 `Handler` (ClassDef)
+- L38–39:4 `Handler.log_message` (FunctionDef)
+- L41–54:4 `Handler.send` (FunctionDef)
+- L56–65:4 `Handler.permitted` (FunctionDef)
+- L67–86:4 `Handler.do_GET` (FunctionDef)
+- L88–98:4 `Handler.body` (FunctionDef)
+- L100–156:4 `Handler.do_POST` (FunctionDef)
+- L159–195:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_product_server`
-- L36 G01 `docs_ann_product_server_handler`
-- L85 G01 `docs_ann_product_server_handler_body`
-- L66 G01 `docs_ann_product_server_handler_do_get`
-- L97 G01 `docs_ann_product_server_handler_do_post`
-- L37 G01 `docs_ann_product_server_handler_log_message`
-- L55 G01 `docs_ann_product_server_handler_permitted`
-- L40 G01 `docs_ann_product_server_handler_send`
-- L156 G01 `docs_ann_product_server_main`
+- L37 G01 `docs_ann_product_server_handler`
+- L88 G01 `docs_ann_product_server_handler_body`
+- L67 G01 `docs_ann_product_server_handler_do_get`
+- L100 G01 `docs_ann_product_server_handler_do_post`
+- L38 G01 `docs_ann_product_server_handler_log_message`
+- L56 G01 `docs_ann_product_server_handler_permitted`
+- L41 G01 `docs_ann_product_server_handler_send`
+- L159 G01 `docs_ann_product_server_main`
 - L1 G01 `docs_ann_product_server_rationale_1`
-- L23 G01 `docs_ann_product_server_server`
-- L27 G01 `docs_ann_product_server_server_init`
+- L24 G01 `docs_ann_product_server_server`
+- L28 G01 `docs_ann_product_server_server_init`
 
 ## docs/ann/test_brain.py
 
@@ -347,6 +347,22 @@
 - L41 G01 `docs_ann_test_brain_braintests_test_status`
 - L37 G01 `docs_ann_test_brain_braintests_test_traverse`
 - L24 G01 `docs_ann_test_brain_braintests_test_valid`
+
+## docs/ann/test_product_settings.py
+
+- L9–39:0 `SettingsTests` (ClassDef)
+- L10–16:4 `SettingsTests.setUp` (FunctionDef)
+- L17–24:4 `SettingsTests.test_roundtrip_no_admission` (FunctionDef)
+- L25–29:4 `SettingsTests.test_stale_path` (FunctionDef)
+- L30–34:4 `SettingsTests.test_corruption` (FunctionDef)
+- L35–39:4 `SettingsTests.test_save_failure_preserves_state` (FunctionDef)
+- L1 G01 `docs_ann_test_product_settings`
+- L9 G01 `docs_ann_test_product_settings_settingstests`
+- L10 G01 `docs_ann_test_product_settings_settingstests_setup`
+- L30 G01 `docs_ann_test_product_settings_settingstests_test_corruption`
+- L17 G01 `docs_ann_test_product_settings_settingstests_test_roundtrip_no_admission`
+- L35 G01 `docs_ann_test_product_settings_settingstests_test_save_failure_preserves_state`
+- L25 G01 `docs_ann_test_product_settings_settingstests_test_stale_path`
 
 ## research/bce-executable-memory/BCE-008-B/serve.py
 
