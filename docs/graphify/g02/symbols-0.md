@@ -389,6 +389,59 @@
 - L147 G01 `docs_ann_hardware_discovery_windowsprobe_collect`
 - L149 G01 `docs_ann_hardware_discovery_windowsprobe_collect_ps`
 
+## docs/ann/local_registration.py
+
+- L19–21:0 `_path` (FunctionDef)
+- L24–30:0 `_host` (FunctionDef)
+- L33–133:0 `register` (FunctionDef)
+- L136–163:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_local_registration`
+- L24 G01 `docs_ann_local_registration_host`
+- L136 G01 `docs_ann_local_registration_main`
+- L19 G01 `docs_ann_local_registration_path`
+- L1 G01 `docs_ann_local_registration_rationale_1`
+- L35 G01 `docs_ann_local_registration_rationale_35`
+- L33 G01 `docs_ann_local_registration_register`
+
+## docs/ann/test_local_registration.py
+
+- L15–141:0 `RegistrationTests` (ClassDef)
+- L16–32:4 `RegistrationTests.setUp` (FunctionDef)
+- L34–37:4 `RegistrationTests.call` (FunctionDef)
+- L39–51:4 `RegistrationTests.test_explicit_modes_no_fallback_no_admission` (FunctionDef)
+- L53–58:4 `RegistrationTests.test_invalid_requests` (FunctionDef)
+- L60–65:4 `RegistrationTests.test_unknown_selected_architecture_does_not_fallback` (FunctionDef)
+- L67–72:4 `RegistrationTests.test_expected_digest_mismatch_and_absent_file` (FunctionDef)
+- L74–78:4 `RegistrationTests.test_runtime_mismatch` (FunctionDef)
+- L80–96:4 `RegistrationTests.test_same_file_reused_and_no_registry_writes` (FunctionDef)
+- L84–86:8 `RegistrationTests.test_same_file_reused_and_no_registry_writes.enter` (FunctionDef)
+- L98–113:4 `RegistrationTests.test_policy_scope_stable_and_changes_with_exact_identity` (FunctionDef)
+- L99–100:8 `RegistrationTests.test_policy_scope_stable_and_changes_with_exact_identity.scope` (FunctionDef)
+- L115–121:4 `RegistrationTests.test_unknown_hardware_and_hdd_store` (FunctionDef)
+- L123–132:4 `RegistrationTests.test_source_change_after_hash_detected` (FunctionDef)
+- L124–127:8 `RegistrationTests.test_source_change_after_hash_detected.discover` (FunctionDef)
+- L134–141:4 `RegistrationTests.test_policy_volume_mismatch` (FunctionDef)
+- L137–138:8 `RegistrationTests.test_policy_volume_mismatch.discover` (FunctionDef)
+- L1 G01 `docs_ann_test_local_registration`
+- L1 G01 `docs_ann_test_local_registration_rationale_1`
+- L15 G01 `docs_ann_test_local_registration_registrationtests`
+- L34 G01 `docs_ann_test_local_registration_registrationtests_call`
+- L16 G01 `docs_ann_test_local_registration_registrationtests_setup`
+- L67 G01 `docs_ann_test_local_registration_registrationtests_test_expected_digest_mismatch_and_absent_file`
+- L39 G01 `docs_ann_test_local_registration_registrationtests_test_explicit_modes_no_fallback_no_admission`
+- L53 G01 `docs_ann_test_local_registration_registrationtests_test_invalid_requests`
+- L98 G01 `docs_ann_test_local_registration_registrationtests_test_policy_scope_stable_and_changes_with_exact_identity`
+- L99 G01 `docs_ann_test_local_registration_registrationtests_test_policy_scope_stable_and_changes_with_exact_identity_scope`
+- L134 G01 `docs_ann_test_local_registration_registrationtests_test_policy_volume_mismatch`
+- L137 G01 `docs_ann_test_local_registration_registrationtests_test_policy_volume_mismatch_discover`
+- L74 G01 `docs_ann_test_local_registration_registrationtests_test_runtime_mismatch`
+- L80 G01 `docs_ann_test_local_registration_registrationtests_test_same_file_reused_and_no_registry_writes`
+- L84 G01 `docs_ann_test_local_registration_registrationtests_test_same_file_reused_and_no_registry_writes_enter`
+- L123 G01 `docs_ann_test_local_registration_registrationtests_test_source_change_after_hash_detected`
+- L124 G01 `docs_ann_test_local_registration_registrationtests_test_source_change_after_hash_detected_discover`
+- L115 G01 `docs_ann_test_local_registration_registrationtests_test_unknown_hardware_and_hdd_store`
+- L60 G01 `docs_ann_test_local_registration_registrationtests_test_unknown_selected_architecture_does_not_fallback`
+
 ## docs/ann/test_policy_memory.py
 
 - L16–249:0 `PolicyTests` (ClassDef)
