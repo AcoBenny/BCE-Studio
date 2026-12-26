@@ -1037,7 +1037,7 @@
     {
       "id": "N-011",
       "type": "note",
-      "status": "active",
+      "status": "superseded",
       "summary": "UI audit: existing converter Web UI is separate; ANN has a command launcher and fixed-prompt CPU CLI only. Mission Control snapshot was stale, regenerated canonically: ANS-12 and ANS-13 WAITING, ANS-11 BLOCKED. Launcher selects first non-Store Python and lacks explicit >=3.12 gate; runtime archive requirement and real Windows compatibility remain unresolved. Prioritize user-local runtime proof then dedicated UI; no CI required for this audit.",
       "links": [
         "ANS-11",
@@ -1064,7 +1064,7 @@
     {
       "id": "N-012",
       "type": "note",
-      "status": "active",
+      "status": "superseded",
       "summary": "Root-cause product plan: Navigator synthetic-only, LocalBridge.generate permanent HOLD, pilot fixed Rapid CPU/prompt, rigid roster, narrow model map, optional read-only policy, no ANN UI/package. Reorder implementation before physical qualification; park ANS-01 and duplicate ANS-07, no false completions; read PRODUCT_DELIVERY_PLAN.md for precise steps/gates.",
       "links": [
         "ANS-11",
@@ -1129,6 +1129,113 @@
       "source": {
         "commit": "8ae36693e4dd53bd53fefe7d7b35a05b4cb09726",
         "path": ".github/workflows/bce-ann-alpha-build-once.yml"
+      }
+    },
+    {
+      "id": "A2-01",
+      "type": "task",
+      "status": "planned",
+      "summary": "Bounded local model/runtime discovery and OS hardware telemetry; explicit selection; no automatic execution.",
+      "links": [
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-02",
+      "type": "task",
+      "status": "planned",
+      "summary": "Persist private configuration and revalidate; provider identity and real CPU/GPU admission. GPU HOLD without actual engine budget.",
+      "links": [
+        "A2-01"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-03",
+      "type": "task",
+      "status": "planned",
+      "summary": "Contextual chat, bounded tokenization, provider streaming and owned residency lifecycle.",
+      "links": [
+        "A2-02"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-04",
+      "type": "task",
+      "status": "planned",
+      "summary": "Adaptive Navigator, Model Map and exact Carrier/SPARK scheduling where supported; no neural skipping.",
+      "links": [
+        "A2-03"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-05",
+      "type": "task",
+      "status": "planned",
+      "summary": "SSD policy measurements and equivalence-gated promotion; no synthetic speed claims.",
+      "links": [
+        "A2-04"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-06",
+      "type": "task",
+      "status": "planned",
+      "summary": "Complete Web-First views, telemetry, actionable diagnostics, expanded Hermes API.",
+      "links": [
+        "A2-03",
+        "A2-04",
+        "A2-05"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "A2-07",
+      "type": "task",
+      "status": "planned",
+      "summary": "Versioned portable Windows Alpha 2, validated build, smoke, durable custody.",
+      "links": [
+        "A2-06"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+      }
+    },
+    {
+      "id": "D-006",
+      "type": "decision",
+      "status": "approved",
+      "summary": "Owner approved Alpha 2 product recovery plan ALPHA2_PLAN.md. Alpha 1 historical evidence retained; new source/build/physical gates separate.",
+      "links": [
+        "A2-01",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
       }
     }
   ]

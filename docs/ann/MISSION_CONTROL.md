@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 20/23 done. Ready: 0. In progress: 0. Waiting: 0.
+Tasks: 20/30 done. Ready: 1. In progress: 0. Waiting: 6.
 
 ## In Progress
 
@@ -10,11 +10,20 @@ None.
 
 ## Ready
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| A2-01 | planned | Bounded local model/runtime discovery and OS hardware telemetry; explicit selection; no automatic execution. | ANS-13 |  | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 
 ## Waiting
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| A2-02 | planned | Persist private configuration and revalidate; provider identity and real CPU/GPU admission. GPU HOLD without actual engine budget. | A2-01 | A2-01 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-03 | planned | Contextual chat, bounded tokenization, provider streaming and owned residency lifecycle. | A2-02 | A2-02 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-04 | planned | Adaptive Navigator, Model Map and exact Carrier/SPARK scheduling where supported; no neural skipping. | A2-03 | A2-03 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-05 | planned | SSD policy measurements and equivalence-gated promotion; no synthetic speed claims. | A2-04 | A2-04 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-06 | planned | Complete Web-First views, telemetry, actionable diagnostics, expanded Hermes API. | A2-03, A2-04, A2-05 | A2-03, A2-04, A2-05 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
+| A2-07 | planned | Versioned portable Windows Alpha 2, validated build, smoke, durable custody. | A2-06 | A2-06 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 
 ## Blocked
 
@@ -74,8 +83,8 @@ None.
 | N-008 | active | ANS-08 structural HOLD\_LLAMA\_VARIANT closed for exact dense Llama optional vocab declaration; all other unknown architectural fields remain HOLD. Actual header projection only, no full new SHA/map identity, no execution lease. ANS-07c CPU load/resource/process exit prior PASS retained. Next use existing owner model files only, exact full-map identity and verified provider/hardware capabilities before admission; inference/GPU/physical owner qualification separate. | ANS-08, ANS-07 | [4859a1d2](https://github.com/AcoBenny/BCE-Studio/blob/4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848/docs/ann/MODEL_MAP_CONTRACT.md) |
 | N-009 | active | ANS-09 registration is ephemeral read-only, no duplicate registry. Single explicit runtime artifact, three owner role slots, full model hash each unique path, exact prospective PolicyMemory scope only when host and same SSD volume known; no route candidate =&gt; no policy lookup/admission. Prior ANS-07c CPU historical receipt does not authorize owner host. Real live observer/ABI/engine budgets/residency remain HOLD; no inference. | ANS-09, ANS-07, ANS-07c | [880ac809](https://github.com/AcoBenny/BCE-Studio/blob/880ac809f57d6b4182fa1deb8581d0eed845b8e1/docs/ann/LOCAL_REGISTRATION_CONTRACT.md) |
 | N-010 | active | ANS-10 preflight uses one-time explicit private config, portable CLI and Windows CMD launcher, no installs; unique local digest-protected evidence, no authority or uploaded private reports. Optional existing PID only, native image match not loaded dependency or ABI proof. Provider boundary uses existing route-strategy and &lt;=2s engine-fit/lifecycle validation, no live adapter, no admission. Need actual owner report to select concrete already installed provider; prior ANS-07c historical runner scope unchanged. | ANS-10, ANS-07, ANS-07c | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/LOCAL_PREFLIGHT_CONTRACT.md) |
-| N-011 | active | UI audit: existing converter Web UI is separate; ANN has a command launcher and fixed-prompt CPU CLI only. Mission Control snapshot was stale, regenerated canonically: ANS-12 and ANS-13 WAITING, ANS-11 BLOCKED. Launcher selects first non-Store Python and lacks explicit &gt;=3.12 gate; runtime archive requirement and real Windows compatibility remain unresolved. Prioritize user-local runtime proof then dedicated UI; no CI required for this audit. | ANS-11, ANS-13 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ANS-Alpha-Pilot.cmd) |
-| N-012 | active | Root-cause product plan: Navigator synthetic-only, LocalBridge.generate permanent HOLD, pilot fixed Rapid CPU/prompt, rigid roster, narrow model map, optional read-only policy, no ANN UI/package. Reorder implementation before physical qualification; park ANS-01 and duplicate ANS-07, no false completions; read PRODUCT\_DELIVERY\_PLAN.md for precise steps/gates. | ANS-11, ANS-12, ANS-13, ANS-13Q | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/CHECKPOINT.md) |
+| N-011 | superseded | UI audit: existing converter Web UI is separate; ANN has a command launcher and fixed-prompt CPU CLI only. Mission Control snapshot was stale, regenerated canonically: ANS-12 and ANS-13 WAITING, ANS-11 BLOCKED. Launcher selects first non-Store Python and lacks explicit &gt;=3.12 gate; runtime archive requirement and real Windows compatibility remain unresolved. Prioritize user-local runtime proof then dedicated UI; no CI required for this audit. | ANS-11, ANS-13 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ANS-Alpha-Pilot.cmd) |
+| N-012 | superseded | Root-cause product plan: Navigator synthetic-only, LocalBridge.generate permanent HOLD, pilot fixed Rapid CPU/prompt, rigid roster, narrow model map, optional read-only policy, no ANN UI/package. Reorder implementation before physical qualification; park ANS-01 and duplicate ANS-07, no false completions; read PRODUCT\_DELIVERY\_PLAN.md for precise steps/gates. | ANS-11, ANS-12, ANS-13, ANS-13Q | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/CHECKPOINT.md) |
 
 ## Decisions
 
@@ -86,6 +95,7 @@ None.
 | D-003 | approved | Reuse exact SEARCH, Carrier/Ripple propagation and SPARK cache contracts only for validated dependency scheduling; neuron skipping and other approximations PARK. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/carrier_spark.py) |
 | D-004 | approved | Reuse resource admission and bounded SSD-first derived memory; observations scoped to model/runtime/hardware/workload; unknown actual GPU budget HOLD; no duplicate project database. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-RACA/cog004_resources.py) |
 | D-005 | approved | Universal Hardware Adaptive: no laptop-specific CPU/RAM/VRAM ceilings or vendor restriction. Windows Native first physical pilot only. Portable host metadata separate from exact backend admission; shared/unknown GPU memory HOLD, SSD-first policy, hardware-change identity isolation, AUTO/MANUAL/HYBRID explicit. | ANS-06 | [625c4ced](https://github.com/AcoBenny/BCE-Studio/blob/625c4ced169f6b73d7131f7294107fadd769f10e/docs/ann/HARDWARE_GOVERNOR_CONTRACT.md) |
+| D-006 | approved | Owner approved Alpha 2 product recovery plan ALPHA2\_PLAN.md. Alpha 1 historical evidence retained; new source/build/physical gates separate. | A2-01, A2-07 | [d4364d7c](https://github.com/AcoBenny/BCE-Studio/blob/d4364d7cd78be3f5ccb5caf89d4b495f63005052/docs/ann/PRODUCT_DELIVERY_PLAN.md) |
 
 ## Evidence
 
