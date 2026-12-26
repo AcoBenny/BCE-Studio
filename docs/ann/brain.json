@@ -484,7 +484,7 @@
     {
       "id": "ANS-05",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Prepare real local backend admission bridge using existing verified runtime contracts, explicit provider capabilities and actual engine-budget evidence, source identity and safe single-model lifecycle; synthetic/metadata probes first, real inference HOLD without separate authorization.",
       "links": [
         "ANS-04"
@@ -492,6 +492,45 @@
       "source": {
         "commit": "908ac7ad154ffdafdd099048056b8e663bdb8ad1",
         "path": "docs/ann/NAVIGATOR_REFERENCE.md"
+      }
+    },
+    {
+      "id": "E-019",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-05 22/22 focused metadata/synthetic lifecycle and 53/53 impacted regression PASS; kept C13 source/runtime handles, exact session/engine budget recheck and unknown hold reconciliation, no real dispatch or telemetry.",
+      "links": [
+        "ANS-05"
+      ],
+      "source": {
+        "commit": "9493c03f7984b033cb0fd8770108b2bb55ac4797",
+        "path": "docs/ann/test_backend_bridge.py"
+      }
+    },
+    {
+      "id": "E-020",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-05 G01/G02 locally regenerated then published identical tree; 670 G01 admitted, 806 G02 files, 4 parsed/802 reused; exact LocalBridge.load micro retrieval 2024 serialized bytes.",
+      "links": [
+        "ANS-05"
+      ],
+      "source": {
+        "commit": "9493c03f7984b033cb0fd8770108b2bb55ac4797",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "ANS-06",
+      "type": "task",
+      "status": "planned",
+      "summary": "Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops.",
+      "links": [
+        "ANS-05"
+      ],
+      "source": {
+        "commit": "9493c03f7984b033cb0fd8770108b2bb55ac4797",
+        "path": "docs/ann/BACKEND_BRIDGE_CONTRACT.md"
       }
     }
   ]
