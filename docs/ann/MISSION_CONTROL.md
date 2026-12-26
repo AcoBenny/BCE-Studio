@@ -2,11 +2,13 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 12/14 done. Ready: 1. In progress: 0. Waiting: 0.
+Tasks: 12/14 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-07 | in\_progress | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
 
 ## Ready
 
@@ -20,9 +22,7 @@ None.
 
 ## Blocked
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-07 | blocked | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
+None.
 
 ## Parked
 

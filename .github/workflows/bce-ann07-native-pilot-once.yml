@@ -1,0 +1,70 @@
+# Owner authorized ANS-07 blocker remediation; one public-repo standard Windows CPU job.
+name: ANN-07 pinned native CPU ABI and allocator pilot (once)
+on:
+  push:
+    branches: [research/bce-adaptive-neural-navigator]
+    paths: ['.github/workflows/bce-ann07-native-pilot-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-ann07-native-pilot-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '771d0a3d01f6aa52c7ce179ea62d65136c96a826' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            docs/ann
+            research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+          sparse-checkout-cone-mode: false
+      - name: Windows native process and host metadata witness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne '771d0a3d01f6aa52c7ce179ea62d65136c96a826') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $env:PYTHONPATH = Join-Path $PWD 'docs/ann'
+          py -3.12 -B -m unittest test_pilot_qualification.PilotTests.test_real_native_artifact test_pilot_qualification.PilotTests.test_real_process_witness -v
+          if ($LASTEXITCODE -ne 0) { throw 'Actual Windows native witness failed' }
+          py -3.12 -B -c "import hardware_discovery as d; from pathlib import Path; import json; h=d.discover(Path.cwd()); print(json.dumps({'schema':'BCE-ANN-WINDOWS-HOST-SMOKE-1','os':h['os']['system'],'ram_known':h['ram']['total_bytes'] is not None,'storage_medium':h['storage']['medium'],'identity_status':h['identity_status'],'engine_budget':h['engine_budget'],'real_dispatches':0}))"
+          if ($LASTEXITCODE -ne 0) { throw 'Host probe failed' }
+      - name: Acquire pinned upstream CPU runtime only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          $archive = Join-Path $stage 'llama-b13667-bin-win-cpu-x64.zip'
+          curl.exe --fail --location --max-time 180 --max-filesize 134217728 --output $archive 'https://github.com/ggml-org/llama.cpp/releases/download/b13667/llama-b13667-bin-win-cpu-x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned release acquisition failed; no alternate downloads' }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant() -ne '1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91') { throw 'Pinned release checksum mismatch' }
+          Write-Host "Runtime archive verified bytes=$((Get-Item $archive).Length)"
+      - name: Actual native ABI and one bounded allocator operation (no model)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07-$env:GITHUB_RUN_ID"
+          $archive = Join-Path $stage 'llama-b13667-bin-win-cpu-x64.zip'
+          py -3.12 -B docs/ann/ggml_native_probe.py --archive $archive --work-dir $stage
+          if ($LASTEXITCODE -ne 0) { throw 'Actual native ABI or allocation probe HOLD' }
+      - name: Clean disposable runtime
+        if: always()
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "ann07-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
