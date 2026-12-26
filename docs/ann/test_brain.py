@@ -70,7 +70,7 @@ class BrainTests(unittest.TestCase):
             self.assertNotEqual(cmd("mission","--check").returncode,0)
             self.assertEqual(cmd("status","ANS-M02a","blocked").returncode,0)
             self.assertEqual(cmd("mission","--check").returncode,0)
-            self.assertIn("| ANS-M02a | task | blocked |",mission.read_text())
+            self.assertIn("| ANS-M02a | blocked |",mission.read_text())
             mission.write_text("stale")
             self.assertNotEqual(cmd("mission","--check").returncode,0)
             self.assertEqual(cmd("mission","--write").returncode,0)

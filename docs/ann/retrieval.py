@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -29,7 +30,8 @@ def safe_path(path):
 
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args],
-                                   stderr=subprocess.DEVNULL)
+                                   stderr=subprocess.DEVNULL,
+                                   env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"))
 
 
 def blob_id(repo, revision, path):

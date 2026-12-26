@@ -87,6 +87,13 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(result["graph_freshness"],"UNAVAILABLE_OR_STALE")
         self.assertEqual(result["items"],[])
 
+    def test_git_local_only_default(self):
+        with patch.object(r.subprocess, "check_output", return_value=b"ok") as run:
+            self.assertEqual(r.git(Path("."), "rev-parse", "HEAD"), b"ok")
+            env = run.call_args.kwargs["env"]
+            self.assertEqual(env["GIT_NO_LAZY_FETCH"], "1")
+            self.assertEqual(env["GIT_TERMINAL_PROMPT"], "0")
+
     def test_exact_micro_fixture(self):
         session = object.__new__(r.Session)
         session.head = "a"*40
