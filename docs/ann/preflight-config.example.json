@@ -1,0 +1,18 @@
+{
+  "schema": "BCE-ANN-LOCAL-PREFLIGHT-CONFIG-1",
+  "models": {
+    "Rapid": {"path": "REPLACE_WITH_ABSOLUTE_EXISTING_GGUF_PATH"},
+    "Mediu": {"path": "REPLACE_WITH_ABSOLUTE_EXISTING_GGUF_PATH"},
+    "Complex": {"path": "REPLACE_WITH_ABSOLUTE_EXISTING_GGUF_PATH"}
+  },
+  "runtime": {
+    "path": "REPLACE_WITH_ABSOLUTE_EXISTING_RUNTIME_PATH",
+    "sha256": "REPLACE_WITH_TRUSTED_RUNTIME_SHA256"
+  },
+  "workload": {
+    "id": "REPLACE_WITH_SHA256_PROFILE_ID",
+    "prompt_tokens": 512,
+    "output_tokens": 128
+  },
+  "selection": {"mode": "auto", "complexity": "medium"}
+}

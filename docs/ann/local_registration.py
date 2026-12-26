@@ -31,13 +31,14 @@ def _host(hosts, folder):
 
 
 def register(paths, runtime, runtime_sha256, workload, *, mode, role=None, route=None,
-             complexity=None, allowed_routes=None, expected_models=None, policy_dir=None):
+             complexity=None, allowed_routes=None, expected_models=None, policy_dir=None, pid=None):
     """One bounded in-memory roster; report is a snapshot, never a reusable permit."""
     selected = n.select_request(mode, role=role, route=route, complexity=complexity,
                                 allowed_routes=allowed_routes)
     h.require(set(paths) == set(h.ROLES) and isinstance(workload, h.Workload) and workload.valid(),
               "explicit three-role roster and workload required")
     h.require(h.digest(runtime_sha256), "explicit expected runtime SHA256 required")
+    h.require(pid is None or (type(pid) is int and 0 < pid <= 0xffffffff), "invalid existing PID")
     expected = {} if expected_models is None else dict(expected_models)
     h.require(set(expected) <= set(h.ROLES) and all(h.digest(v) for v in expected.values()),
               "invalid expected model digest")
@@ -71,6 +72,13 @@ def register(paths, runtime, runtime_sha256, workload, *, mode, role=None, route
                                os_ram=host.get("ram"), expected_digest_matched=r in expected)
             except ERRORS:
                 rows[r] = dict(status="HOLD_MODEL_IDENTITY")
+        # Optional owner-selected running process, never an attach/load/launch.
+        # Probe after registration hashing so the witness is as recent as possible.
+        if pid is not None and runtime_info["status"] == "NATIVE_HEADER_MATCH":
+            try:
+                runtime_info["process"] = pilot.process_witness(pid, runtime_file)
+            except (OSError, ValueError, TypeError, IndexError, AttributeError):
+                runtime_info["process"] = dict(status="HOLD_PROCESS_WITNESS", authority=False)
         # No authorization survives this invocation. Recheck all held sources after
         # hashing/discovery, including shared paths across different role slots.
         for r in tuple(models):
@@ -126,6 +134,11 @@ def register(paths, runtime, runtime_sha256, workload, *, mode, role=None, route
             status = "HOLD_REAL_PROVIDER_NOT_QUALIFIED"
         return dict(schema=SCHEMA, status=status, origin="LOCAL_METADATA_ONLY",
                     selected_role=selected, mode=mode.upper(), roles=rows, runtime=runtime_info,
+                    selection=dict(role=role, route=route, complexity=complexity,
+                                   allowed_routes=list(allowed_routes) if allowed_routes is not None else None),
+                    workload=dict(workload_id=workload.id, prompt_tokens=workload.prompt_tokens,
+                                  output_tokens=workload.output_tokens),
+                    selected_host=hosts.get(paths[selected].parent, {}) if selected in models else {},
                     governor=governor_status, provider_protocol="HOLD_NO_LIVE_OBSERVER",
                     engine_budget="HOLD_NO_AUTHENTICATED_ENGINE_BUDGET",
                     lifecycle="HOLD_NO_AUTHENTICATED_RESIDENCY_PROOF", reservation="NOT_CREATED",
@@ -141,6 +154,7 @@ def main(argv=None):
     p.add_argument("--runtime", required=True, type=Path)
     p.add_argument("--runtime-sha256", required=True)
     p.add_argument("--policy-dir", type=Path)
+    p.add_argument("--pid", type=int, help="optional PID of an already running selected runtime")
     p.add_argument("--workload-id", required=True, help="SHA256 profile identity, not a raw prompt")
     p.add_argument("--prompt-tokens", required=True, type=int)
     p.add_argument("--output-tokens", required=True, type=int)
@@ -154,7 +168,7 @@ def main(argv=None):
         report = register({r: getattr(args, r.lower()) for r in h.ROLES}, args.runtime,
                           args.runtime_sha256, h.Workload(args.workload_id, args.prompt_tokens, args.output_tokens),
                           mode=args.mode, role=args.role, route=args.route, complexity=args.complexity,
-                          allowed_routes=args.allow_route, policy_dir=args.policy_dir,
+                          allowed_routes=args.allow_route, policy_dir=args.policy_dir, pid=args.pid,
                           expected_models={r: getattr(args, r.lower()+"_sha256") for r in h.ROLES
                                            if getattr(args, r.lower()+"_sha256") is not None})
     except ERRORS:
