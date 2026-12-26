@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 5/7 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 6/8 done. Ready: 2. In progress: 0. Waiting: 0.
 
 ## In Progress
 
@@ -13,7 +13,7 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-03 | planned | Neural navigation research | ANS-M02a, ANS-M03 |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-03a | planned | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
 
 ## Waiting
 
@@ -36,6 +36,7 @@ None.
 | ANS-M02a | done | Minimal Git-native memory | ANS-M01 |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 | ANS-M02b | done | GMM and UPI retrieval and benchmark | ANS-M02a |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 | ANS-M03 | done | Mission Control view | ANS-M02a, ANS-M02b |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-03 | done | Neural navigation research | ANS-M02a, ANS-M03 |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 
 ## Ideas
 
@@ -56,6 +57,9 @@ None.
 | ID | Status | Summary | Links | Source |
 |---|---|---|---|---|
 | D-001 | approved | One canonical ledger; Mission Control derived; no new database | ANS-M02a | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| D-002 | approved | Read-only model map: one canonical tensor table, macro dependencies and lazy micro ranges; unknown topology HOLD; full model fingerprint required for trusted persistence. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/gguf_inspector.py) |
+| D-003 | approved | Reuse exact SEARCH, Carrier/Ripple propagation and SPARK cache contracts only for validated dependency scheduling; neuron skipping and other approximations PARK. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/carrier_spark.py) |
+| D-004 | approved | Reuse resource admission and bounded SSD-first derived memory; observations scoped to model/runtime/hardware/workload; unknown actual GPU budget HOLD; no duplicate project database. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-RACA/cog004_resources.py) |
 
 ## Evidence
 
@@ -68,3 +72,6 @@ None.
 | E-005 | active | M02b GMM local refresh FRESH; G02 parsed 4 / reused 791, both remote receipts verified | ANS-M02b | [7bdbd76d](https://github.com/AcoBenny/BCE-Studio/blob/7bdbd76de992357ae39bffa8e25a305992d6a730/docs/graphify/g02/receipt.json) |
 | E-006 | active | M03 focused suite 27/27 PASS; single-ledger operations and generated task lanes | ANS-M03 | [ede60fa2](https://github.com/AcoBenny/BCE-Studio/blob/ede60fa265d76cd8c460cb84fe93773bc0a23b8f/docs/ann/CHECKPOINT.md) |
 | E-007 | active | M03 GMM FRESH on remote graph commit; G02 parsed 5 / reused 791; micro queue source verified | ANS-M03 | [f38d8744](https://github.com/AcoBenny/BCE-Studio/blob/f38d8744b9c7886f7a0b63802e7261621155c6cc/docs/graphify/g02/receipt.json) |
+| E-008 | active | Historical synthetic C17 exact tiled execution: reported 1.49x tiny and 1.33x scale, 73.4% fewer logical reads at scale; not physical SSD or GPU proof. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/mb2-neural/c17/README.md) |
+| E-009 | active | Historical C19 exact-scope repeated result evidence; some workloads benefit, finite workload slower; no cross-model or general quality claim. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/mb2-neural/c19/README.md) |
+| E-010 | active | COG004 resource router metadata demonstration; GPU and real model path not qualified. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-RACA/COG004_RESULTS.md) |

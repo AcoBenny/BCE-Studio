@@ -79,7 +79,7 @@
     {
       "id": "ANS-03",
       "type": "task",
-      "status": "planned",
+      "status": "done",
       "summary": "Neural navigation research",
       "links": [
         "ANS-M02a",
@@ -245,6 +245,97 @@
       "source": {
         "commit": "ede60fa265d76cd8c460cb84fe93773bc0a23b8f",
         "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "D-002",
+      "type": "decision",
+      "status": "approved",
+      "summary": "Read-only model map: one canonical tensor table, macro dependencies and lazy micro ranges; unknown topology HOLD; full model fingerprint required for trusted persistence.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py"
+      }
+    },
+    {
+      "id": "D-003",
+      "type": "decision",
+      "status": "approved",
+      "summary": "Reuse exact SEARCH, Carrier/Ripple propagation and SPARK cache contracts only for validated dependency scheduling; neuron skipping and other approximations PARK.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/bce-executable-memory/BCE-FCR015/carrier_spark.py"
+      }
+    },
+    {
+      "id": "D-004",
+      "type": "decision",
+      "status": "approved",
+      "summary": "Reuse resource admission and bounded SSD-first derived memory; observations scoped to model/runtime/hardware/workload; unknown actual GPU budget HOLD; no duplicate project database.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/bce-executable-memory/BCE-RACA/cog004_resources.py"
+      }
+    },
+    {
+      "id": "E-008",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Historical synthetic C17 exact tiled execution: reported 1.49x tiny and 1.33x scale, 73.4% fewer logical reads at scale; not physical SSD or GPU proof.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/mb2-neural/c17/README.md"
+      }
+    },
+    {
+      "id": "E-009",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Historical C19 exact-scope repeated result evidence; some workloads benefit, finite workload slower; no cross-model or general quality claim.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/mb2-neural/c19/README.md"
+      }
+    },
+    {
+      "id": "E-010",
+      "type": "evidence",
+      "status": "active",
+      "summary": "COG004 resource router metadata demonstration; GPU and real model path not qualified.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/bce-executable-memory/BCE-RACA/COG004_RESULTS.md"
+      }
+    },
+    {
+      "id": "ANS-03a",
+      "type": "task",
+      "status": "planned",
+      "summary": "Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle.",
+      "links": [
+        "ANS-03"
+      ],
+      "source": {
+        "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
+        "path": "research/bce-executable-memory/BCE-FCR015/model_plan.py"
       }
     }
   ]
