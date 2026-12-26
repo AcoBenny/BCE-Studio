@@ -328,7 +328,7 @@
     {
       "id": "ANS-03a",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle.",
       "links": [
         "ANS-03"
@@ -336,6 +336,45 @@
       "source": {
         "commit": "39d95c1744146279def29c18a09f7ecc5147e0eb",
         "path": "research/bce-executable-memory/BCE-FCR015/model_plan.py"
+      }
+    },
+    {
+      "id": "E-011",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03a 16/16 synthetic tests PASS on Python 3.12.16; validated read-only GGUF map, lazy ranges, tamper detection and unsupported topology HOLD; no runtime qualification.",
+      "links": [
+        "ANS-03a"
+      ],
+      "source": {
+        "commit": "0df4e7f7b46e413048ea5251ba2b23fdba4f3244",
+        "path": "docs/ann/test_model_map.py"
+      }
+    },
+    {
+      "id": "E-012",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03a G01/G02 locally regenerated and published identical tree; G01 662 admitted, G02 798 files, 2 parsed/796 reused; verified micro retrieval build_map 2327 serialized bytes.",
+      "links": [
+        "ANS-03a"
+      ],
+      "source": {
+        "commit": "0df4e7f7b46e413048ea5251ba2b23fdba4f3244",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "ANS-03b",
+      "type": "task",
+      "status": "planned",
+      "summary": "Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage.",
+      "links": [
+        "ANS-03a"
+      ],
+      "source": {
+        "commit": "0df4e7f7b46e413048ea5251ba2b23fdba4f3244",
+        "path": "docs/ann/MODEL_MAP_CONTRACT.md"
       }
     }
   ]

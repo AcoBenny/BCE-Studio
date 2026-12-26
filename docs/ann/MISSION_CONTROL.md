@@ -2,19 +2,18 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 6/8 done. Ready: 1. In progress: 1. Waiting: 0.
+Tasks: 7/9 done. Ready: 2. In progress: 0. Waiting: 0.
 
 ## In Progress
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-03a | in\_progress | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
+None.
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-03b | planned | Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage. | ANS-03a |  | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/ann/MODEL_MAP_CONTRACT.md) |
 
 ## Waiting
 
@@ -38,6 +37,7 @@ None.
 | ANS-M02b | done | GMM and UPI retrieval and benchmark | ANS-M02a |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 | ANS-M03 | done | Mission Control view | ANS-M02a, ANS-M02b |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 | ANS-03 | done | Neural navigation research | ANS-M02a, ANS-M03 |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-03a | done | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
 
 ## Ideas
 
@@ -76,3 +76,5 @@ None.
 | E-008 | active | Historical synthetic C17 exact tiled execution: reported 1.49x tiny and 1.33x scale, 73.4% fewer logical reads at scale; not physical SSD or GPU proof. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/mb2-neural/c17/README.md) |
 | E-009 | active | Historical C19 exact-scope repeated result evidence; some workloads benefit, finite workload slower; no cross-model or general quality claim. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/mb2-neural/c19/README.md) |
 | E-010 | active | COG004 resource router metadata demonstration; GPU and real model path not qualified. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-RACA/COG004_RESULTS.md) |
+| E-011 | active | ANS-03a 16/16 synthetic tests PASS on Python 3.12.16; validated read-only GGUF map, lazy ranges, tamper detection and unsupported topology HOLD; no runtime qualification. | ANS-03a | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/ann/test_model_map.py) |
+| E-012 | active | ANS-03a G01/G02 locally regenerated and published identical tree; G01 662 admitted, G02 798 files, 2 parsed/796 reused; verified micro retrieval build\_map 2327 serialized bytes. | ANS-03a | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/graphify/g02/receipt.json) |
