@@ -222,29 +222,46 @@
 
 ## docs/ann/brain.py
 
-- L20–51:0 `validate` (FunctionDef)
-- L53–58:0 `search` (FunctionDef)
-- L60–74:0 `traverse` (FunctionDef)
-- L76–87:0 `set_status` (FunctionDef)
-- L89–95:0 `render` (FunctionDef)
-- L90–91:4 `render.esc` (FunctionDef)
-- L97–110:0 `locator` (FunctionDef)
-- L112–119:0 `atomic_write` (FunctionDef)
-- L121–127:0 `branch_guard` (FunctionDef)
-- L129–175:0 `main` (FunctionDef)
+- L24–64:0 `validate` (FunctionDef)
+- L66–71:0 `search` (FunctionDef)
+- L73–87:0 `traverse` (FunctionDef)
+- L89–99:0 `set_status` (FunctionDef)
+- L101–105:0 `find_record` (FunctionDef)
+- L107–110:0 `add_record` (FunctionDef)
+- L112–124:0 `change_link` (FunctionDef)
+- L126–143:0 `queue` (FunctionDef)
+- L145–180:0 `render` (FunctionDef)
+- L146–148:4 `render.esc` (FunctionDef)
+- L149–153:4 `render.source_link` (FunctionDef)
+- L154–166:4 `render.table` (FunctionDef)
+- L182–193:0 `verify_source` (FunctionDef)
+- L186–188:4 `verify_source.run` (FunctionDef)
+- L195–208:0 `locator` (FunctionDef)
+- L210–217:0 `atomic_write` (FunctionDef)
+- L219–224:0 `branch_guard` (FunctionDef)
+- L226–293:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_brain`
-- L112 G01 `docs_ann_brain_atomic_write`
-- L121 G01 `docs_ann_brain_branch_guard`
-- L97 G01 `docs_ann_brain_locator`
-- L129 G01 `docs_ann_brain_main`
+- L107 G01 `docs_ann_brain_add_record`
+- L210 G01 `docs_ann_brain_atomic_write`
+- L219 G01 `docs_ann_brain_branch_guard`
+- L112 G01 `docs_ann_brain_change_link`
+- L101 G01 `docs_ann_brain_find_record`
+- L195 G01 `docs_ann_brain_locator`
+- L226 G01 `docs_ann_brain_main`
+- L126 G01 `docs_ann_brain_queue`
 - L1 G01 `docs_ann_brain_rationale_1`
-- L98 G01 `docs_ann_brain_rationale_98`
-- L89 G01 `docs_ann_brain_render`
-- L90 G01 `docs_ann_brain_render_esc`
-- L53 G01 `docs_ann_brain_search`
-- L76 G01 `docs_ann_brain_set_status`
-- L60 G01 `docs_ann_brain_traverse`
-- L20 G01 `docs_ann_brain_validate`
+- L183 G01 `docs_ann_brain_rationale_183`
+- L196 G01 `docs_ann_brain_rationale_196`
+- L145 G01 `docs_ann_brain_render`
+- L146 G01 `docs_ann_brain_render_esc`
+- L149 G01 `docs_ann_brain_render_source_link`
+- L154 G01 `docs_ann_brain_render_table`
+- L66 G01 `docs_ann_brain_search`
+- L89 G01 `docs_ann_brain_set_status`
+- L73 G01 `docs_ann_brain_traverse`
+- L24 G01 `docs_ann_brain_validate`
+- L182 G01 `docs_ann_brain_verify_source`
+- L186 G01 `docs_ann_brain_verify_source_run`
 
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 

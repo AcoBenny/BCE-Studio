@@ -189,6 +189,31 @@
 - L282 G01 `app_start_center_session_stop`
 - L110 G01 `app_start_center_suggested_target`
 
+## docs/ann/test_mission.py
+
+- L14–103:0 `MissionTests` (ClassDef)
+- L15–19:4 `MissionTests.setUp` (FunctionDef)
+- L21–27:4 `MissionTests.test_queue_dependency_transition` (FunctionDef)
+- L29–40:4 `MissionTests.test_add_types_and_no_mutation` (FunctionDef)
+- L42–49:4 `MissionTests.test_link_unlink_and_association` (FunctionDef)
+- L51–57:4 `MissionTests.test_cycle_and_completed_guard` (FunctionDef)
+- L59–68:4 `MissionTests.test_render_sections_and_escaping` (FunctionDef)
+- L70–97:4 `MissionTests.test_cli_add_source_and_view_recovery` (FunctionDef)
+- L81–83:12 `MissionTests.test_cli_add_source_and_view_recovery.cmd` (FunctionDef)
+- L99–103:4 `MissionTests.test_invalid_source_syntax` (FunctionDef)
+- L1 G01 `docs_ann_test_mission`
+- L14 G01 `docs_ann_test_mission_missiontests`
+- L15 G01 `docs_ann_test_mission_missiontests_setup`
+- L29 G01 `docs_ann_test_mission_missiontests_test_add_types_and_no_mutation`
+- L70 G01 `docs_ann_test_mission_missiontests_test_cli_add_source_and_view_recovery`
+- L81 G01 `docs_ann_test_mission_missiontests_test_cli_add_source_and_view_recovery_cmd`
+- L51 G01 `docs_ann_test_mission_missiontests_test_cycle_and_completed_guard`
+- L99 G01 `docs_ann_test_mission_missiontests_test_invalid_source_syntax`
+- L42 G01 `docs_ann_test_mission_missiontests_test_link_unlink_and_association`
+- L21 G01 `docs_ann_test_mission_missiontests_test_queue_dependency_transition`
+- L59 G01 `docs_ann_test_mission_missiontests_test_render_sections_and_escaping`
+- L1 G01 `docs_ann_test_mission_rationale_1`
+
 ## research/bce-executable-memory/BCE-007/BCE-007_Cognitive_Navigation_Lab.html
 
 
