@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 10/12 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 10/12 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-05 | in\_progress | Prepare real local backend admission bridge using existing verified runtime contracts, explicit provider capabilities and actual engine-budget evidence, source identity and safe single-model lifecycle; synthetic/metadata probes first, real inference HOLD without separate authorization. | ANS-04 |  | [908ac7ad](https://github.com/AcoBenny/BCE-Studio/blob/908ac7ad154ffdafdd099048056b8e663bdb8ad1/docs/ann/NAVIGATOR_REFERENCE.md) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-05 | planned | Prepare real local backend admission bridge using existing verified runtime contracts, explicit provider capabilities and actual engine-budget evidence, source identity and safe single-model lifecycle; synthetic/metadata probes first, real inference HOLD without separate authorization. | ANS-04 |  | [908ac7ad](https://github.com/AcoBenny/BCE-Studio/blob/908ac7ad154ffdafdd099048056b8e663bdb8ad1/docs/ann/NAVIGATOR_REFERENCE.md) |
 
 ## Waiting
 

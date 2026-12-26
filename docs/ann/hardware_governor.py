@@ -287,8 +287,28 @@ class Governor:
                 return self._hold("HOLD_STRATEGY_CHANGED", role=role, route=r.name, rejected=rejected)
             lease = uuid.uuid4().hex
             result = dict(candidate, status="RESERVED_PLAN_ONLY", lease=lease)
-            self._active = (lease, role)
+            self._active = (lease, role, plan_contract_sha256(result))
             return result
+
+    def revalidate_active(self, plan, workload):
+        """Current exact logical lease and fresh same-route engine-budget fit; no dispatch."""
+        with self._lock:
+            if (self._active is None or plan.get("status") != "RESERVED_PLAN_ONLY"
+                    or plan.get("lease") != self._active[0]
+                    or plan_contract_sha256(plan) != self._active[2]):
+                return self._hold("HOLD_ACTIVE_BINDING")
+            route = next((r for r in self._routes if r.name == plan["route"]
+                          and r.role == plan["role"] and r.workload == workload), None)
+            if route is None:
+                return self._hold("HOLD_ACTIVE_BINDING")
+            ok, reason, sample = self._fit(route)
+            if not ok:
+                return self._hold("HOLD_ACTIVE_BUDGET", reason=reason)
+            candidate = self._plan(route, route.backend(lambda: {}).estimate(), sample,
+                                   [], {}, plan["mode"], None)
+            if plan_contract_sha256(candidate) != self._active[2]:
+                return self._hold("HOLD_ACTIVE_BINDING")
+            return dict(schema=PLAN_SCHEMA, status="ACTIVE_FIT_ONLY", dispatches=0)
 
     def release(self, lease, *, confirmed_unloaded):
         """Caller is trusted host; simulation acknowledgement only, not a physical probe."""

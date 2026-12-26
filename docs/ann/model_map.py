@@ -103,6 +103,12 @@ def build_map(path, *, full_hash=True):
     """Build from one stable file descriptor via C13; no tensor payload retained."""
     require(type(full_hash) is bool, "full_hash must be boolean")
     report = inspect_model(path, full_hash=full_hash)
+    return _from_inspection(report)
+
+
+def _from_inspection(report):
+    """Internal C13 inspection projection; caller must verify source identity."""
+    full_hash = report["hash_status"] == "FULL_SHA256"
     tensors = {}
     for entry in report["tensors"]:
         _, block, width = QUANT[entry["type_id"]]

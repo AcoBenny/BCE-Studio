@@ -66,3 +66,9 @@ manual route compares shared execution-relevant binding inside lock after fresh 
 lease allocation; mismatch HOLD_STRATEGY_CHANGED. Navigator outer auto mode delegates selected
 exact route to manual primitive, with explicit provenance and no fallback. No change to physical
 qualification boundary. See NAVIGATOR_REFERENCE.md.
+
+ANS-05 additive contract: revalidate_active(plan,workload) binds current logical lease to
+the saved execution-plan SHA, checks matching exact route/workload and fresh COG004 engine
+fit before simulated load. Returns ACTIVE_FIT_ONLY (no dispatch), not physical admission.
+Held source/runtime and unknown-effect lifecycle handled by backend_bridge.py; see
+BACKEND_BRIDGE_CONTRACT.md.
