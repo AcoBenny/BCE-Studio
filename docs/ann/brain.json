@@ -986,7 +986,7 @@
       "id": "ANS-11",
       "type": "task",
       "status": "blocked",
-      "summary": "Product First: existing concrete llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Owner test using existing exact b13667 archive and supported GGUF: one bounded completion and owned-process release. No repeat preflight. Actual inference and Graphify sync for pilot source pending; no download or fallback.",
+      "summary": "Product First: existing llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Python 3.12.16 suite 213/213 PASS (8 pilot tests; mocked orchestration); local G01/G02 FRESH. Actual owner-local completion/release still NOT_RUN; exact existing b13667 archive and supported GGUF required. No replay preflight, download or fallback.",
       "links": [
         "ANS-10"
       ],
@@ -1012,13 +1012,40 @@
       "id": "ANS-13",
       "type": "task",
       "status": "planned",
-      "summary": "Deliver owner-local usable alpha with one-click launch, real task routing, resource telemetry and persistent map/policy reuse; compare equivalent baseline and adaptive workloads, report quality and speed separately. No conversion or Stable promotion.",
+      "summary": "Deliver dedicated local Web-First Navigator UI (not the converter): three model selectors, manual/auto/hybrid control, chat, clear route and telemetry, one-click launch, error/HOLD and release, local persistent map/policy reuse. Compare equivalent baseline/adaptive workloads; report quality and speed separately. No conversion or Stable promotion.",
       "links": [
         "ANS-12"
       ],
       "source": {
         "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
         "path": "docs/ann/ALPHA_PILOT.md"
+      }
+    },
+    {
+      "id": "E-041",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANN source audit: local Python 3.12.16 unittest discovery 213/213 PASS including 8 ANS-11 pilot cases; actual Windows execution, model inference, GPU and engine telemetry NOT_RUN. Remote source comparison: only three documentation files changed since tested source. G01/G02 checks FRESH on actual local source inventory, 687/827 files respectively.",
+      "links": [
+        "ANS-11"
+      ],
+      "source": {
+        "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
+        "path": "docs/ann/test_alpha_pilot.py"
+      }
+    },
+    {
+      "id": "N-011",
+      "type": "note",
+      "status": "active",
+      "summary": "UI audit: existing converter Web UI is separate; ANN has a command launcher and fixed-prompt CPU CLI only. Mission Control snapshot was stale, regenerated canonically: ANS-12 and ANS-13 WAITING, ANS-11 BLOCKED. Launcher selects first non-Store Python and lacks explicit >=3.12 gate; runtime archive requirement and real Windows compatibility remain unresolved. Prioritize user-local runtime proof then dedicated UI; no CI required for this audit.",
+      "links": [
+        "ANS-11",
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
+        "path": "docs/ann/ANS-Alpha-Pilot.cmd"
       }
     }
   ]

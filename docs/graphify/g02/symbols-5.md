@@ -275,6 +275,56 @@
 - L58 G01 `app_win_supervision_parent_stop`
 - L1 G01 `app_win_supervision_rationale_1`
 
+## docs/ann/alpha_pilot.py
+
+- L38–45:0 `job_cap` (FunctionDef)
+- L48–56:0 `bounded_route` (FunctionDef)
+- L59–62:0 `select_plan` (FunctionDef)
+- L65–71:0 `assert_guard` (FunctionDef)
+- L74–119:0 `SuspendedProcess` (ClassDef)
+- L76–98:4 `SuspendedProcess.__init__` (FunctionDef)
+- L100–101:4 `SuspendedProcess.alive` (FunctionDef)
+- L103–105:4 `SuspendedProcess.resume` (FunctionDef)
+- L107–109:4 `SuspendedProcess.terminate` (FunctionDef)
+- L111–113:4 `SuspendedProcess.wait` (FunctionDef)
+- L115–119:4 `SuspendedProcess.close` (FunctionDef)
+- L122–143:0 `listener_is_owned` (FunctionDef)
+- L146–159:0 `local_post` (FunctionDef)
+- L162–170:0 `validate_completion` (FunctionDef)
+- L173–178:0 `sample_host` (FunctionDef)
+- L181–191:0 `remaining_fit` (FunctionDef)
+- L194–208:0 `lookup_policy` (FunctionDef)
+- L211–358:0 `run_pilot` (FunctionDef)
+- L361–394:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_alpha_pilot`
+- L65 G01 `docs_ann_alpha_pilot_assert_guard`
+- L48 G01 `docs_ann_alpha_pilot_bounded_route`
+- L38 G01 `docs_ann_alpha_pilot_job_cap`
+- L122 G01 `docs_ann_alpha_pilot_listener_is_owned`
+- L146 G01 `docs_ann_alpha_pilot_local_post`
+- L194 G01 `docs_ann_alpha_pilot_lookup_policy`
+- L361 G01 `docs_ann_alpha_pilot_main`
+- L1 G01 `docs_ann_alpha_pilot_rationale_1`
+- L123 G01 `docs_ann_alpha_pilot_rationale_123`
+- L147 G01 `docs_ann_alpha_pilot_rationale_147`
+- L195 G01 `docs_ann_alpha_pilot_rationale_195`
+- L212 G01 `docs_ann_alpha_pilot_rationale_212`
+- L39 G01 `docs_ann_alpha_pilot_rationale_39`
+- L49 G01 `docs_ann_alpha_pilot_rationale_49`
+- L75 G01 `docs_ann_alpha_pilot_rationale_75`
+- L181 G01 `docs_ann_alpha_pilot_remaining_fit`
+- L211 G01 `docs_ann_alpha_pilot_run_pilot`
+- L173 G01 `docs_ann_alpha_pilot_sample_host`
+- L59 G01 `docs_ann_alpha_pilot_select_plan`
+- L74 G01 `docs_ann_alpha_pilot_suspendedprocess`
+- L100 G01 `docs_ann_alpha_pilot_suspendedprocess_alive`
+- L115 G01 `docs_ann_alpha_pilot_suspendedprocess_close`
+- L76 G01 `docs_ann_alpha_pilot_suspendedprocess_init`
+- L103 G01 `docs_ann_alpha_pilot_suspendedprocess_resume`
+- L107 G01 `docs_ann_alpha_pilot_suspendedprocess_terminate`
+- L111 G01 `docs_ann_alpha_pilot_suspendedprocess_wait`
+- L162 G01 `docs_ann_alpha_pilot_validate_completion`
+
 ## docs/ann/test_navigator.py
 
 - L16–217:0 `NavigatorTests` (ClassDef)

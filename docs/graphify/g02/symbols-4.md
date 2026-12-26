@@ -169,6 +169,65 @@
 - L67 G01 `docs_ann_gguf_metadata_probe_rationale_67`
 - L66 G01 `docs_ann_gguf_metadata_probe_scan_header`
 
+## docs/ann/test_alpha_pilot.py
+
+- L17–153:0 `AlphaTests` (ClassDef)
+- L18–32:4 `AlphaTests.setUp` (FunctionDef)
+- L34–37:4 `AlphaTests.patch` (FunctionDef)
+- L39–85:4 `AlphaTests.setup_flow` (FunctionDef)
+- L50–65:8 `AlphaTests.setup_flow.Job` (ClassDef)
+- L51–52:12 `AlphaTests.setup_flow.Job.__init__` (FunctionDef)
+- L53–55:12 `AlphaTests.setup_flow.Job.limits` (FunctionDef)
+- L56–56:12 `AlphaTests.setup_flow.Job.active` (FunctionDef)
+- L57–60:12 `AlphaTests.setup_flow.Job.assign` (FunctionDef)
+- L61–63:12 `AlphaTests.setup_flow.Job.sample` (FunctionDef)
+- L64–64:12 `AlphaTests.setup_flow.Job.kill` (FunctionDef)
+- L65–65:12 `AlphaTests.setup_flow.Job.close` (FunctionDef)
+- L66–73:8 `AlphaTests.setup_flow.Proc` (ClassDef)
+- L67–68:12 `AlphaTests.setup_flow.Proc.__init__` (FunctionDef)
+- L69–69:12 `AlphaTests.setup_flow.Proc.resume` (FunctionDef)
+- L70–70:12 `AlphaTests.setup_flow.Proc.alive` (FunctionDef)
+- L71–71:12 `AlphaTests.setup_flow.Proc.terminate` (FunctionDef)
+- L72–72:12 `AlphaTests.setup_flow.Proc.wait` (FunctionDef)
+- L73–73:12 `AlphaTests.setup_flow.Proc.close` (FunctionDef)
+- L76–79:8 `AlphaTests.setup_flow.get` (FunctionDef)
+- L81–84:8 `AlphaTests.setup_flow.post` (FunctionDef)
+- L87–90:4 `AlphaTests.test_explicit_authorization_gate` (FunctionDef)
+- L92–98:4 `AlphaTests.test_dynamic_cap_from_actual_headroom` (FunctionDef)
+- L100–106:4 `AlphaTests.test_completion_shape_and_bound` (FunctionDef)
+- L108–115:4 `AlphaTests.test_loaded_headroom_rejects_pressure` (FunctionDef)
+- L117–129:4 `AlphaTests.test_order_and_single_completion_control_flow` (FunctionDef)
+- L131–137:4 `AlphaTests.test_assign_failure_never_resumes_or_dispatches` (FunctionDef)
+- L139–145:4 `AlphaTests.test_wrong_alias_never_dispatches_and_releases` (FunctionDef)
+- L147–153:4 `AlphaTests.test_invalid_completion_unknown_effect_no_replay` (FunctionDef)
+- L1 G01 `docs_ann_test_alpha_pilot`
+- L17 G01 `docs_ann_test_alpha_pilot_alphatests`
+- L34 G01 `docs_ann_test_alpha_pilot_alphatests_patch`
+- L18 G01 `docs_ann_test_alpha_pilot_alphatests_setup`
+- L39 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow`
+- L56 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_active`
+- L70 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_alive`
+- L57 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_assign`
+- L65 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_close`
+- L76 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_get`
+- L51 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_init`
+- L64 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_kill`
+- L53 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_limits`
+- L81 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_post`
+- L69 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_resume`
+- L61 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_sample`
+- L71 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_terminate`
+- L72 G01 `docs_ann_test_alpha_pilot_alphatests_setup_flow_wait`
+- L131 G01 `docs_ann_test_alpha_pilot_alphatests_test_assign_failure_never_resumes_or_dispatches`
+- L100 G01 `docs_ann_test_alpha_pilot_alphatests_test_completion_shape_and_bound`
+- L92 G01 `docs_ann_test_alpha_pilot_alphatests_test_dynamic_cap_from_actual_headroom`
+- L87 G01 `docs_ann_test_alpha_pilot_alphatests_test_explicit_authorization_gate`
+- L147 G01 `docs_ann_test_alpha_pilot_alphatests_test_invalid_completion_unknown_effect_no_replay`
+- L108 G01 `docs_ann_test_alpha_pilot_alphatests_test_loaded_headroom_rejects_pressure`
+- L117 G01 `docs_ann_test_alpha_pilot_alphatests_test_order_and_single_completion_control_flow`
+- L139 G01 `docs_ann_test_alpha_pilot_alphatests_test_wrong_alias_never_dispatches_and_releases`
+- L1 G01 `docs_ann_test_alpha_pilot_rationale_1`
+
 ## research/bce-executable-memory/BCE-008-B/reader.html
 
 

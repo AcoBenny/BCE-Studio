@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 634 |
+| docs | 689 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -151,6 +151,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_gguf_integration.py` — 14 / 48
 - `app/tests/test_start_center.py` — 12 / 31
 - `app/win_supervision.py` — 10 / 20
+- `docs/ann/alpha_pilot.py` — 28 / 118
 - `docs/ann/backend_bridge.py` — 39 / 119
 - `docs/ann/benchmark_retrieval.py` — 4 / 15
 - `docs/ann/brain.py` — 22 / 69
@@ -167,6 +168,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/provider_observer.py` — 6 / 15
 - `docs/ann/real_model_probe.py` — 32 / 133
 - `docs/ann/retrieval.py` — 17 / 59
+- `docs/ann/test_alpha_pilot.py` — 27 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
 - `docs/ann/test_brain.py` — 17 / 38
 - `docs/ann/test_ggml_native_probe.py` — 14 / 35
