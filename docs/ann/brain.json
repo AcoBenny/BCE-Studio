@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "namespace": "bce-ann",
+  "branch": "research/bce-adaptive-neural-navigator",
+  "records": [
+    {
+      "id": "ANS-01",
+      "type": "task",
+      "status": "partial",
+      "summary": "Recover original BCE engines",
+      "links": [],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-02",
+      "type": "task",
+      "status": "done",
+      "summary": "Initial neural mapping research",
+      "links": [],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-M01",
+      "type": "task",
+      "status": "done",
+      "summary": "Memory research and plan",
+      "links": [],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-M02a",
+      "type": "task",
+      "status": "in_progress",
+      "summary": "Minimal Git-native memory",
+      "links": [
+        "ANS-M01"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-M02b",
+      "type": "task",
+      "status": "planned",
+      "summary": "GMM and UPI retrieval and benchmark",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-M03",
+      "type": "task",
+      "status": "planned",
+      "summary": "Mission Control view",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "ANS-03",
+      "type": "task",
+      "status": "planned",
+      "summary": "Neural navigation research",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "D-001",
+      "type": "decision",
+      "status": "approved",
+      "summary": "One canonical ledger; Mission Control derived; no new database",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "I-001",
+      "type": "idea",
+      "status": "parked",
+      "summary": "Neural and Hermes adapters",
+      "links": [
+        "D-001"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "N-001",
+      "type": "note",
+      "status": "active",
+      "summary": "Stop expanding research; prioritize working GitHub memory",
+      "links": [
+        "ANS-M02a"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "E-001",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Prior research checkpoint",
+      "links": [
+        "ANS-M01"
+      ],
+      "source": {
+        "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
+        "path": "docs/ann/CHECKPOINT.md"
+      }
+    }
+  ]
+}
