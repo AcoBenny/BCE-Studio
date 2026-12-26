@@ -47,9 +47,12 @@ def catalog():
 
 class HeldFile:
     """Reuse C13 regular-file identity and streamed hashing, keep descriptor until release."""
-    def __init__(self, path, *, model=False):
+    def __init__(self, path, *, model=False, runtime_max_bytes=MAX_RUNTIME):
         self.path = Path(os.path.abspath(os.fspath(path)))
         self.model = model
+        h.require(h.integer(runtime_max_bytes) and 0 < runtime_max_bytes <= gg.MAX_FILE,
+                  "HOLD_RUNTIME_SIZE_ENVELOPE")
+        self.runtime_max_bytes = runtime_max_bytes
         self.stream = None
 
     def __enter__(self):
@@ -58,7 +61,7 @@ class HeldFile:
             self.stream = os.fdopen(gg._open_regular(self.path), "rb")
             h.require(gg._file_identity(self.stream) == self.initial, "HOLD_SOURCE_CHANGED")
             size = self.initial[2]
-            h.require(0 < size <= (gg.MAX_FILE if self.model else MAX_RUNTIME), "HOLD_FILE_SIZE")
+            h.require(0 < size <= (gg.MAX_FILE if self.model else self.runtime_max_bytes), "HOLD_FILE_SIZE")
             report = gg._parse(self.stream, size) if self.model else None
             self.sha256 = gg._hash_file(self.stream)
             self.check()

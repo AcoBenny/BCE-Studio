@@ -162,6 +162,31 @@ class Route:
                        self.compute_ms, self.verify_ms, self.moves, self.admitted, blocked, sample)
 
 
+def fit_route(route, hardware_sha256):
+    """One coherent sample, then COG004 reserve/freshness/engine-scope checks."""
+    if not route.admitted:
+        return False, "NOT_ADMITTED", None
+    try:
+        s = dict(route.sample())
+        if s.get("hardware_sha256") != hardware_sha256 or s.get("volume_sha256") != route.volume_sha256:
+            return False, "HOLD_HARDWARE_OR_VOLUME_SCOPE", None
+        if (not integer(s.get("ram_total")) or s["ram_total"] <= 0
+                or not integer(s.get("ram")) or s["ram"] > s["ram_total"]
+                or s.get("storage_medium") not in ("SSD", "HDD")):
+            return False, "HOLD_RAM_OR_STORAGE_UNKNOWN", None
+        if route.device != "CPU" and (not integer(s.get("vram_total"))
+                or s["vram_total"] <= 0 or not integer(s.get("vram"))
+                or s["vram"] > s["vram_total"]):
+            return False, "HOLD_VRAM_TOTAL_UNKNOWN", None
+        if route.device != "CPU" and s.get("vram_memory_kind") != "DEDICATED":
+            return False, "HOLD_SHARED_OR_UNKNOWN_GPU_MEMORY", None
+        b = route.backend(lambda: s)
+        fit, reason, _ = Router((b,)).fit(b)
+        return fit, reason, s
+    except Exception:  # trusted sample failure is a HOLD, never a fallback after selection
+        return False, "HOLD_INVALID_SAMPLE", None
+
+
 class Governor:
     """Trusted in-process routes only. Single-process logical reservation, not allocator."""
     def __init__(self, models, routes, hardware_sha256):
@@ -180,28 +205,7 @@ class Governor:
         self._active = None
 
     def _fit(self, route):
-        """One coherent sample, then COG004 reserve/freshness/engine-scope checks."""
-        if not route.admitted:
-            return False, "NOT_ADMITTED", None
-        try:
-            s = dict(route.sample())
-            if s.get("hardware_sha256") != self._hardware or s.get("volume_sha256") != route.volume_sha256:
-                return False, "HOLD_HARDWARE_OR_VOLUME_SCOPE", None
-            if (not integer(s.get("ram_total")) or s["ram_total"] <= 0
-                    or not integer(s.get("ram")) or s["ram"] > s["ram_total"]
-                    or s.get("storage_medium") not in ("SSD", "HDD")):
-                return False, "HOLD_RAM_OR_STORAGE_UNKNOWN", None
-            if route.device != "CPU" and (not integer(s.get("vram_total"))
-                    or s["vram_total"] <= 0 or not integer(s.get("vram"))
-                    or s["vram"] > s["vram_total"]):
-                return False, "HOLD_VRAM_TOTAL_UNKNOWN", None
-            if route.device != "CPU" and s.get("vram_memory_kind") != "DEDICATED":
-                return False, "HOLD_SHARED_OR_UNKNOWN_GPU_MEMORY", None
-            b = route.backend(lambda: s)
-            fit, reason, _ = Router((b,)).fit(b)
-            return fit, reason, s
-        except Exception:  # trusted sample failure is a HOLD, never a fallback after selection
-            return False, "HOLD_INVALID_SAMPLE", None
+        return fit_route(route, self._hardware)
 
     @staticmethod
     def _hold(status, **extra):

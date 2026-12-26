@@ -71,3 +71,10 @@ POSIX held descriptor not immutable against hostile in-place writes; rehash and 
 is not continuous immutable custody, no actual handle transfer in this batch. Windows handle
 behavior not newly qualified. No raw prompts, tensors or backend credentials persisted.
 Context7 PARK.
+
+ANS-07 adds pilot_qualification.py / PILOT_QUALIFICATION_CONTRACT.md for owner-selected
+native artifact identification and explicit existing process witness, optional full model
+identity and a contract-only live observer gate. Existing LocalBridge remains synthetic-only.
+Generic runtime probe retains 64 MiB limit; explicit pilot may stream to C13 inherited
+64 GiB envelope, no execution. Format match is not ABI proof; no authentic live observer
+or actual engine telemetry/residency admitted.
