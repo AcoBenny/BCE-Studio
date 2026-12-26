@@ -1,0 +1,428 @@
+{
+  "revision": "7bdbd76de992357ae39bffa8e25a305992d6a730",
+  "graph_load_ms": 659.952,
+  "context_budget_bytes": 4096,
+  "token_count": "NOT_RUN",
+  "model_answer_quality": "NOT_RUN",
+  "gmm_decision_baseline": "full checkpoint fallback (graph does not index ledger)",
+  "metric": "serialized UTF-8 payload bytes and literal expected-reference recall; not disk I/O or model accuracy",
+  "outcomes": [
+    {
+      "mode": "macro",
+      "query": "docs/ann/brain.py",
+      "symbol": null,
+      "expected_refs": [
+        "docs/ann/brain.py",
+        "docs/ann/test_brain.py"
+      ],
+      "raw": {
+        "bytes": 7792,
+        "refs_found": 1,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 12699,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 1241,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 3.647,
+      "query_ms": 74.196
+    },
+    {
+      "mode": "macro",
+      "query": "docs/ann/test_brain.py",
+      "symbol": null,
+      "expected_refs": [
+        "docs/ann/test_brain.py",
+        "docs/ann/brain.py"
+      ],
+      "raw": {
+        "bytes": 4547,
+        "refs_found": 1,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 10902,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 978,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 4.607,
+      "query_ms": 73.168
+    },
+    {
+      "mode": "macro",
+      "query": "app/alpha/diagnostic.py",
+      "symbol": null,
+      "expected_refs": [
+        "app/alpha/diagnostic.py",
+        "app/alpha/telemetry.py"
+      ],
+      "raw": {
+        "bytes": 19818,
+        "refs_found": 1,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 27042,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 2082,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 3.348,
+      "query_ms": 92.524
+    },
+    {
+      "mode": "macro",
+      "query": "app/alpha/telemetry.py",
+      "symbol": null,
+      "expected_refs": [
+        "app/alpha/telemetry.py",
+        "app/alpha/diagnostic.py"
+      ],
+      "raw": {
+        "bytes": 19412,
+        "refs_found": 1,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 29952,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 2244,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 4.516,
+      "query_ms": 78.837
+    },
+    {
+      "mode": "micro",
+      "query": "docs/ann/brain.py",
+      "symbol": "validate",
+      "expected_refs": [
+        "docs/ann/brain.py",
+        "validate"
+      ],
+      "raw": {
+        "bytes": 7792,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 12699,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 2181,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 4.773,
+      "query_ms": 87.734
+    },
+    {
+      "mode": "micro",
+      "query": "docs/ann/brain.py",
+      "symbol": "search",
+      "expected_refs": [
+        "docs/ann/brain.py",
+        "search"
+      ],
+      "raw": {
+        "bytes": 7792,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 12699,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 940,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 4.039,
+      "query_ms": 80.142
+    },
+    {
+      "mode": "micro",
+      "query": "docs/ann/brain.py",
+      "symbol": "traverse",
+      "expected_refs": [
+        "docs/ann/brain.py",
+        "traverse"
+      ],
+      "raw": {
+        "bytes": 7792,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 12699,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 1242,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 3.37,
+      "query_ms": 96.041
+    },
+    {
+      "mode": "micro",
+      "query": "docs/ann/retrieval.py",
+      "symbol": "Session.retrieve",
+      "expected_refs": [
+        "docs/ann/retrieval.py",
+        "Session.retrieve"
+      ],
+      "raw": {
+        "bytes": 10547,
+        "refs_found": 1,
+        "refs_total": 2
+      },
+      "gmm_only": {
+        "bytes": 15694,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "selective": {
+        "bytes": 1842,
+        "refs_found": 2,
+        "refs_total": 2
+      },
+      "omitted": 0,
+      "baseline_ms": 5.13,
+      "query_ms": 113.828
+    },
+    {
+      "mode": "decision",
+      "query": "D-001",
+      "symbol": null,
+      "expected_refs": [
+        "D-001"
+      ],
+      "raw": {
+        "bytes": 3250,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "gmm_only": {
+        "bytes": 14531,
+        "refs_found": 0,
+        "refs_total": 1
+      },
+      "selective": {
+        "bytes": 781,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "omitted": 0,
+      "baseline_ms": 0.004,
+      "query_ms": 33.714
+    },
+    {
+      "mode": "decision",
+      "query": "ANS-M02a",
+      "symbol": null,
+      "expected_refs": [
+        "ANS-M02a"
+      ],
+      "raw": {
+        "bytes": 3250,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "gmm_only": {
+        "bytes": 14531,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "selective": {
+        "bytes": 736,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "omitted": 0,
+      "baseline_ms": 0.001,
+      "query_ms": 25.623
+    },
+    {
+      "mode": "decision",
+      "query": "E-003",
+      "symbol": null,
+      "expected_refs": [
+        "E-003"
+      ],
+      "raw": {
+        "bytes": 3250,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "gmm_only": {
+        "bytes": 14531,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "selective": {
+        "bytes": 838,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "omitted": 0,
+      "baseline_ms": 0.0,
+      "query_ms": 29.431
+    },
+    {
+      "mode": "decision",
+      "query": "N-001",
+      "symbol": null,
+      "expected_refs": [
+        "N-001"
+      ],
+      "raw": {
+        "bytes": 3250,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "gmm_only": {
+        "bytes": 14531,
+        "refs_found": 0,
+        "refs_total": 1
+      },
+      "selective": {
+        "bytes": 770,
+        "refs_found": 1,
+        "refs_total": 1
+      },
+      "omitted": 0,
+      "baseline_ms": 0.001,
+      "query_ms": 27.506
+    }
+  ],
+  "summary": {
+    "macro": {
+      "raw": {
+        "median_bytes": 13602.0,
+        "total_bytes": 51569,
+        "refs_found": 4,
+        "refs_total": 8
+      },
+      "gmm_only": {
+        "median_bytes": 19870.5,
+        "total_bytes": 80595,
+        "refs_found": 8,
+        "refs_total": 8
+      },
+      "selective": {
+        "median_bytes": 1661.5,
+        "total_bytes": 6545,
+        "refs_found": 8,
+        "refs_total": 8
+      },
+      "median_case_reduction_vs_gmm_pct": 91.67
+    },
+    "micro": {
+      "raw": {
+        "median_bytes": 7792.0,
+        "total_bytes": 33923,
+        "refs_found": 7,
+        "refs_total": 8
+      },
+      "gmm_only": {
+        "median_bytes": 12699.0,
+        "total_bytes": 53791,
+        "refs_found": 8,
+        "refs_total": 8
+      },
+      "selective": {
+        "median_bytes": 1542.0,
+        "total_bytes": 6205,
+        "refs_found": 8,
+        "refs_total": 8
+      },
+      "median_case_reduction_vs_gmm_pct": 89.24
+    },
+    "decision": {
+      "raw": {
+        "median_bytes": 3250.0,
+        "total_bytes": 13000,
+        "refs_found": 4,
+        "refs_total": 4
+      },
+      "gmm_only": {
+        "median_bytes": 14531.0,
+        "total_bytes": 58124,
+        "refs_found": 2,
+        "refs_total": 4
+      },
+      "selective": {
+        "median_bytes": 775.5,
+        "total_bytes": 3125,
+        "refs_found": 4,
+        "refs_total": 4
+      },
+      "median_case_reduction_vs_gmm_pct": 94.66
+    },
+    "all": {
+      "raw": {
+        "median_bytes": 7792.0,
+        "total_bytes": 98492,
+        "refs_found": 15,
+        "refs_total": 20
+      },
+      "gmm_only": {
+        "median_bytes": 14531.0,
+        "total_bytes": 192510,
+        "refs_found": 18,
+        "refs_total": 20
+      },
+      "selective": {
+        "median_bytes": 1109.5,
+        "total_bytes": 15875,
+        "refs_found": 20,
+        "refs_total": 20
+      },
+      "median_case_reduction_vs_gmm_pct": 92.4
+    }
+  },
+  "execution_environment": {
+    "python": "3.12.16",
+    "git": "2.56.1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "checkout": "single-branch shallow partial clone"
+  },
+  "initial_run_observation": {
+    "decision_query_ms_max": 10669.541,
+    "cause": "missing historical objects triggered lazy-fetch attempts; local-only rerun disabled Git lazy fetch"
+  }
+}

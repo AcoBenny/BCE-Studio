@@ -52,7 +52,7 @@
     {
       "id": "ANS-M02b",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "GMM and UPI retrieval and benchmark",
       "links": [
         "ANS-M02a"
@@ -177,6 +177,32 @@
       ],
       "source": {
         "commit": "bcdb9f4b72d8dfbe2f65c52ce6a0dde117ac588f",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-004",
+      "type": "evidence",
+      "status": "active",
+      "summary": "M02b fixed 12-case retrieval pilot: 20/20 expected literal references, 15875 context bytes vs 192510 GMM/checkpoint baseline; no token claim",
+      "links": [
+        "ANS-M02b"
+      ],
+      "source": {
+        "commit": "7bdbd76de992357ae39bffa8e25a305992d6a730",
+        "path": "docs/ann/benchmark_retrieval.py"
+      }
+    },
+    {
+      "id": "E-005",
+      "type": "evidence",
+      "status": "active",
+      "summary": "M02b GMM local refresh FRESH; G02 parsed 4 / reused 791, both remote receipts verified",
+      "links": [
+        "ANS-M02b"
+      ],
+      "source": {
+        "commit": "7bdbd76de992357ae39bffa8e25a305992d6a730",
         "path": "docs/graphify/g02/receipt.json"
       }
     }
