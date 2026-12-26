@@ -384,6 +384,29 @@
 - L69 G01 `docs_ann_test_pilot_qualification_pilottests_test_wrong_process_image_rejected`
 - L1 G01 `docs_ann_test_pilot_qualification_rationale_1`
 
+## docs/ann/test_real_model_probe.py
+
+- L8–77:0 `RealModelGuardTests` (ClassDef)
+- L9–20:4 `RealModelGuardTests.test_exact_pins` (FunctionDef)
+- L22–33:4 `RealModelGuardTests.test_get_only_and_loopback` (FunctionDef)
+- L35–43:4 `RealModelGuardTests.test_reply_bound_and_http` (FunctionDef)
+- L45–49:4 `RealModelGuardTests.test_model_alias_exact` (FunctionDef)
+- L51–56:4 `RealModelGuardTests.test_token_counters` (FunctionDef)
+- L58–60:4 `RealModelGuardTests.test_environment_isolation` (FunctionDef)
+- L62–71:4 `RealModelGuardTests.test_option_check_names_and_parser_only` (FunctionDef)
+- L73–77:4 `RealModelGuardTests.test_non_windows_fails_before_download_or_load` (FunctionDef)
+- L1 G01 `docs_ann_test_real_model_probe`
+- L1 G01 `docs_ann_test_real_model_probe_rationale_1`
+- L8 G01 `docs_ann_test_real_model_probe_realmodelguardtests`
+- L58 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_environment_isolation`
+- L9 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_exact_pins`
+- L22 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_get_only_and_loopback`
+- L45 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_model_alias_exact`
+- L73 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_non_windows_fails_before_download_or_load`
+- L62 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_option_check_names_and_parser_only`
+- L35 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_reply_bound_and_http`
+- L51 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_token_counters`
+
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
 - L8–9:0 `timed` (FunctionDef)
