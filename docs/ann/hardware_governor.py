@@ -22,6 +22,16 @@ VRAM_TARGET = 8 * GIB
 MAX_CACHE = 16 * MIB
 MAX_PREFETCH = 8 * MIB
 PLAN_SCHEMA = "BCE-ANN-HARDWARE-1"
+SCOPE_FIELDS = ("model_sha256", "map_sha256", "runtime_sha256", "hardware_sha256",
+                "volume_sha256", "workload_id")
+ROUTE_FIELDS = ("route", "scope", "device", "schedule", "need_bytes", "resident_bytes",
+                "io_policy", "cache_bytes", "prefetch_bytes", "planned_moves")
+
+
+def plan_contract_sha256(plan):
+    """Same execution-relevant binding as persistent policy, excluding origin/lease."""
+    return identity({k: plan[k] for k in SCOPE_FIELDS + ROUTE_FIELDS +
+                     ("role", "prompt_tokens", "output_tokens")})
 
 
 def require(ok, message):
@@ -189,10 +199,66 @@ class Governor:
     def _hold(status, **extra):
         return dict(schema=PLAN_SCHEMA, status=status, dispatches=0, **extra)
 
-    def reserve(self, *, mode, workload, role=None, route_name=None, complexity=None):
+    def _candidates(self, role, workload, route_name=None):
+        rejected, fitted = {}, []
+        for r in self._routes:
+            if r.role != role or r.workload != workload or (route_name is not None and r.name != route_name):
+                continue
+            ok, reason, sample = self._fit(r)
+            if ok:
+                fitted.append((r, r.backend(lambda: {}).estimate(), sample))
+            else:
+                rejected[r.name] = reason
+        return fitted, rejected
+
+    @staticmethod
+    def _choice(fitted):
+        known = [x for x in fitted if x[1] is not None]
+        return min(known, key=lambda x: (x[1], x[0].name)) if known else (
+            fitted[0] if len(fitted) == 1 else None)
+
+    def _plan(self, r, score, sample, fitted, rejected, mode, lease):
+        workload = r.workload
+        b = r.backend(lambda: {})
+        return dict(schema=PLAN_SCHEMA, status="RESERVED_PLAN_ONLY" if lease else "CANDIDATE_PLAN_ONLY",
+                    dispatches=0, mode=mode, role=r.role, route=r.name, lease=lease, device=r.device,
+                    model_sha256=r.model.source_sha256, map_sha256=r.model.map_sha256,
+                    runtime_sha256=r.runtime_sha256, hardware_sha256=r.hardware_sha256,
+                    volume_sha256=r.volume_sha256, scope=r.scope, workload_id=workload.id,
+                    prompt_tokens=workload.prompt_tokens, output_tokens=workload.output_tokens,
+                    schedule=r.schedule, need_bytes=b.need_bytes, resident_bytes=b.resident_bytes,
+                    io_policy=r.io_policy, planned_moves=r.moves,
+                    cache_bytes=r.cache_bytes, prefetch_bytes=r.prefetch_bytes,
+                    estimate_ms=score, estimate_origin="DECLARED_NOT_MEASURED",
+                    candidate_estimates={x.name: v for x, v, _ in fitted},
+                    sample_at=sample["at"], margins=margins(sample, True)[0], rejected=rejected,
+                    runtime_status="NOT_DISPATCHED", physical_residency="NOT_VERIFIED")
+
+    def preview(self, *, complexity, workload):
+        """Read-only auto candidates; no logical reservation or lease is created."""
+        require(type(workload) is Workload and workload.valid() and complexity in COMPLEXITY,
+                "invalid preview request")
+        role = COMPLEXITY[complexity]
+        with self._lock:
+            if self._active is not None:
+                return self._hold("HOLD_RESIDENT_ACTIVE", active_role=self._active[1])
+            fitted, rejected = self._candidates(role, workload)
+            if not fitted:
+                return self._hold("HOLD_NO_ROUTE", role=role, rejected=rejected)
+            if len({r.runtime_sha256 for r, _, _ in fitted}) != 1:
+                return self._hold("HOLD_RUNTIME_AMBIGUOUS", role=role, rejected=rejected)
+            baseline = self._choice(fitted)
+            return dict(schema=PLAN_SCHEMA, status="CANDIDATES_ONLY", dispatches=0, role=role,
+                        baseline_route=baseline[0].name if baseline else None, rejected=rejected,
+                        candidates=[self._plan(r, score, sample, fitted, rejected, "auto", None)
+                                    for r, score, sample in fitted])
+
+    def reserve(self, *, mode, workload, role=None, route_name=None, complexity=None, expected_plan_sha256=None):
         """Select then recheck once; reservation blocks another model until trusted release."""
         require(type(workload) is Workload and workload.valid(), "invalid workload")
         require(mode in ("manual", "auto"), "invalid mode")
+        require(expected_plan_sha256 is None or (mode == "manual" and digest(expected_plan_sha256)),
+                "invalid expected plan binding")
         if mode == "manual":
             require(role in ROLES and type(route_name) is str and complexity is None,
                     "manual requires exact role and route")
@@ -203,46 +269,24 @@ class Governor:
         with self._lock:
             if self._active is not None:
                 return self._hold("HOLD_RESIDENT_ACTIVE", active_role=self._active[1])
-            candidates = [r for r in self._routes if r.role == role and r.workload == workload
-                          and (mode == "auto" or r.name == route_name)]
-            rejected, fitted = {}, []
-            for r in candidates:
-                ok, reason, _ = self._fit(r)
-                if ok:
-                    fitted.append((r, r.backend(lambda: {}).estimate()))
-                else:
-                    rejected[r.name] = reason
+            fitted, rejected = self._candidates(role, workload, route_name)
             if not fitted:
                 return self._hold("HOLD_NO_ROUTE", role=role, rejected=rejected)
-            # No cross-runtime ranking: same model, workload AND runtime only.
-            if len({r.runtime_sha256 for r, _ in fitted}) != 1:
+            if len({r.runtime_sha256 for r, _, _ in fitted}) != 1:
                 return self._hold("HOLD_RUNTIME_AMBIGUOUS", role=role, rejected=rejected)
-            known = [(r, score) for r, score in fitted if score is not None]
-            if known:
-                r, score = min(known, key=lambda x: (x[1], x[0].name))
-            elif len(fitted) == 1:
-                r, score = fitted[0]
-            else:
+            chosen = self._choice(fitted)
+            if chosen is None:
                 return self._hold("HOLD_NO_COMPARABLE_ROUTE", role=role, rejected=rejected)
+            r, score, _ = chosen
             ok, reason, sample = self._fit(r)
             if not ok:
                 return self._hold("HOLD_PRE_RESERVATION", role=role, route=r.name, reason=reason,
                                   rejected=rejected)
+            candidate = self._plan(r, score, sample, fitted, rejected, mode, None)
+            if expected_plan_sha256 is not None and plan_contract_sha256(candidate) != expected_plan_sha256:
+                return self._hold("HOLD_STRATEGY_CHANGED", role=role, route=r.name, rejected=rejected)
             lease = uuid.uuid4().hex
-            result = dict(schema=PLAN_SCHEMA, status="RESERVED_PLAN_ONLY", dispatches=0,
-                          mode=mode, role=role, route=r.name, lease=lease, device=r.device,
-                          model_sha256=r.model.source_sha256, map_sha256=r.model.map_sha256,
-                          runtime_sha256=r.runtime_sha256, hardware_sha256=r.hardware_sha256,
-                          volume_sha256=r.volume_sha256, scope=r.scope, workload_id=workload.id,
-                          prompt_tokens=workload.prompt_tokens, output_tokens=workload.output_tokens,
-                          schedule=r.schedule, need_bytes=r.backend(lambda: {}).need_bytes,
-                          resident_bytes=r.backend(lambda: {}).resident_bytes, io_policy=r.io_policy,
-                          planned_moves=r.moves,
-                          cache_bytes=r.cache_bytes, prefetch_bytes=r.prefetch_bytes,
-                          estimate_ms=score, estimate_origin="DECLARED_NOT_MEASURED",
-                          candidate_estimates={x.name: v for x, v in fitted},
-                          sample_at=sample["at"], margins=margins(sample, True)[0], rejected=rejected,
-                          runtime_status="NOT_DISPATCHED", physical_residency="NOT_VERIFIED")
+            result = dict(candidate, status="RESERVED_PLAN_ONLY", lease=lease)
             self._active = (lease, role)
             return result
 

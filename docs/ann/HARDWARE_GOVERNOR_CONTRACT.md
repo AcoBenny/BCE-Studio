@@ -58,3 +58,11 @@ python -B -m unittest discover -s docs/ann -p test_hardware_governor.py -v
 ```
 ANS-03c may persist measured policy receipts keyed to exact identities; do not persist a logical
 reservation as proof of physical residency. No new database or index. Context7 PARK.
+
+ANS-04 additive contract: preview(complexity, workload) returns CANDIDATES_ONLY with candidate
+plans (CANDIDATE_PLAN_ONLY, null lease, no residency reservation). Same candidate fit and
+declared estimate selection primitives. reserve(..., expected_plan_sha256=...) on exact
+manual route compares shared execution-relevant binding inside lock after fresh fit and before
+lease allocation; mismatch HOLD_STRATEGY_CHANGED. Navigator outer auto mode delegates selected
+exact route to manual primitive, with explicit provenance and no fallback. No change to physical
+qualification boundary. See NAVIGATOR_REFERENCE.md.

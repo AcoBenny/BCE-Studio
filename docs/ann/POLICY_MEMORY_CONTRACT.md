@@ -72,3 +72,10 @@ python -B -m unittest discover -s docs/ann -p test_hardware_governor.py -q
 ```
 No real models, inference, third-party packages, physical resource qualification or Rust compilation.
 Context7 PARK.
+
+ANS-04 additive contract: binding/lookup/recommend also accept trusted CANDIDATE_PLAN_ONLY
+preview with null lease; observe still strictly requires RESERVED_PLAN_ONLY plus matching
+completed equivalent trusted receipt. Shared SCOPE_FIELDS/ROUTE_FIELDS now defined once in
+Governor; stored key schema unchanged. Existing store entries remain comparable on identical
+bindings. Navigator rechecks exact plan SHA inside Governor before reservation; see
+NAVIGATOR_REFERENCE.md. Only synthetic advice is integrated, no real backend timing.

@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 9/11 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 9/11 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-04 | in\_progress | Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified. | ANS-03c |  | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/ann/POLICY_MEMORY_CONTRACT.md) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-04 | planned | Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified. | ANS-03c |  | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/ann/POLICY_MEMORY_CONTRACT.md) |
 
 ## Waiting
 

@@ -7,7 +7,8 @@ from pathlib import Path
 import stat
 import time
 
-from hardware_governor import PLAN_SCHEMA, ROLES, digest, identity, margins, integer, number
+from hardware_governor import (PLAN_SCHEMA, ROLES, SCOPE_FIELDS, ROUTE_FIELDS, digest, identity,
+                               margins, integer, number)
 from cog004_resources import MAX_RECORD
 from cognitive_frames import canonical
 
@@ -16,10 +17,7 @@ MAX_ENTRIES = 64
 MAX_SAMPLES = 8
 ORIGINS = ("SYNTHETIC", "MEASURED")
 METRICS = ("wall_us", "read_bytes", "peak_ram_bytes", "peak_vram_bytes")
-SCOPE_FIELDS = ("model_sha256", "map_sha256", "runtime_sha256", "hardware_sha256",
-                "volume_sha256", "workload_id")
-ROUTE_FIELDS = ("route", "scope", "device", "schedule", "need_bytes", "resident_bytes",
-                "io_policy", "cache_bytes", "prefetch_bytes", "planned_moves")
+
 
 
 def require(ok, message):
@@ -30,10 +28,12 @@ def require(ok, message):
 def binding(plan, origin):
     """Trusted Governor plan input only; no raw prompts, names, scopes or leases persisted."""
     require(origin in ORIGINS and plan.get("schema") == PLAN_SCHEMA
-            and plan.get("status") == "RESERVED_PLAN_ONLY" and plan.get("dispatches") == 0
+            and plan.get("status") in ("RESERVED_PLAN_ONLY", "CANDIDATE_PLAN_ONLY") and plan.get("dispatches") == 0
             and plan.get("role") in ROLES and all(digest(plan.get(k)) for k in SCOPE_FIELDS)
             and all(integer(plan.get(k)) and plan[k] > 0 for k in ("prompt_tokens", "output_tokens"))
-            and type(plan.get("lease")) is str and len(plan["lease"]) == 32
+            and ((plan["status"] == "RESERVED_PLAN_ONLY" and type(plan.get("lease")) is str
+                  and len(plan["lease"]) == 32) or (plan["status"] == "CANDIDATE_PLAN_ONLY"
+                  and plan.get("lease") is None))
             and all(k in plan for k in ROUTE_FIELDS), "invalid trusted plan binding")
     scope = {k: plan[k] for k in SCOPE_FIELDS}
     scope.update(role=plan["role"], prompt_tokens=plan["prompt_tokens"],
@@ -222,7 +222,8 @@ class PolicyMemory:
         require(type(receipt) is dict and set(receipt) == {"lease", "strategy_sha256", "origin",
                 "status", "exact_equivalent", "metrics"}, "invalid observation fields")
         scope, route_sha, key = binding(plan, receipt["origin"])
-        require(receipt["status"] == "COMPLETE" and receipt["exact_equivalent"] is True
+        require(plan["status"] == "RESERVED_PLAN_ONLY" and receipt["status"] == "COMPLETE"
+                and receipt["exact_equivalent"] is True
                 and receipt["lease"] == plan["lease"] and receipt["strategy_sha256"] == key
                 and _metrics(receipt["metrics"]), "HOLD_OBSERVATION")
         event = identity([plan["lease"], key])
