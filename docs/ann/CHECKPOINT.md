@@ -266,3 +266,48 @@ duplicate registry, no model downloads or inference without separate authorizati
 Actual prior real CPU model load/release qualified, no new load or rehash now.
 No CI runs for source commit (verified empty push runs), paid cost, Rust rebuild,
 merge, converter edits. Context7 PARK. Mission Control regenerated.
+
+## ANS-09 — universal local registration / guarded preflight — 2026-12-26
+Anchor 170b126c462d7c2797b94aeb22d325c96c3aa9c2. Source 880ac809f57d6b4182fa1deb8581d0eed845b8e1.
+Added local_registration.py and contract: explicit existing Rapid/Mediu/Complex
+GGUF paths, one explicit runtime artifact and expected SHA256, exact caller
+workload identity/token limits. Backend Bridge HeldFile and ANS-08 Model Map
+reuse full streamed source/map identities, held descriptors and structural
+operator/tensor coverage. Same exact path opened/hashed once per invocation;
+metadata rechecked before reporting; unknown architecture and changed source HOLD.
+Navigator and Backend Bridge reuse one selection contract, explicit complexity
+and hybrid route allowlist; no role/backend fallback. Hardware discovery binds
+actual visible host/model volume or HOLD, OS RAM not engine budget. Governor
+previews an empty authorized real route roster; no lease. PolicyMemory reuses
+exact scope_binding without schema or key drift; same verified SSD volume and
+coherent hardware required for prospective scope, cross-volume/unknown HOLD
+for memory only. No policy lookup/write, observation or recommendation without
+candidate strategy, no registry duplication. No private paths or raw prompts
+saved; CLI report stdout / exit 2 HOLD. One runtime per roster initially;
+additional runtime/volume adapters remain extension work.
+
+17/17 focused tests PASS on Python 3.12.16: 10 new registration cases, 7 targeted
+shared Navigator/Backend Bridge/PolicyMemory changes. Tiny GGUF fixtures, mocked
+hardware; actual Python executable header only, not an AI backend. No owner
+files accessible in this executor; real owner registration and provider ABI,
+engine budget, residency/dispatch NOT_RUN/HOLD. ANS-07c historical CPU load/release
+PASS and ANS-08 metadata-only structure PASS retained, neither grants admission.
+No inference, model downloads, CI dispatch, costs, Rust rebuild, merge or converter
+changes. Context7 PARK.
+
+### ANS-09 closure — metadata registration PASS / owner admission HOLD
+Graph-only 06c2e16c15cdf089cf4410022559bbafce687909; 14 changed graph blobs matched local Git object SHA,
+identical tree ed48daaf21f972df5055c8813404fabd8d9150e6. Remote fetch G01/G02 FRESH: G01 682 admitted/
+675 modeled, 9298 nodes, 27844 links, zero semantic tokens; inventory
+9af7e9baf03fa5c4974e604d351d3662979ff02d6c7fb947e22254a73a65ccbb,
+graph bf8c47063d570ba7a33f72e1a4578036bdc82a43adfa7b947b4f5f2a504d1137.
+G02 822 files, 5 parsed/817 reused, 6560 symbols/6455 matched, 554 cross links,
+1967 native dependencies; inventory
+cb47f7987af6d12f92d113047705b94bfd87ba1ab0d97008a3b8f2ecda5ad9e2.
+Exact selective register retrieval 7430 serialized context bytes, zero omissions
+(not a token-savings claim). GitHub push runs empty on source and graph commits,
+converter head e1ce2560950a6a346970044131f37798bcef229a unchanged.
+E-037/E-038/N-009 added; ANS-09 DONE in read-only implementation scope,
+ANS-07 physical owner admission remains blocked. Mission Control regenerated.
+ANS-10 next: owner-local one-command registration/preflight export and real
+provider observer boundary, reuse existing files, no inference or replay.

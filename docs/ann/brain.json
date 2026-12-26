@@ -877,14 +877,68 @@
     {
       "id": "ANS-09",
       "type": "task",
-      "status": "planned",
-      "summary": "Connect corrected structural mapping to existing local model registration/preflight and Navigator/Backend Bridge admission contracts; selected owner-local model only, full hash/map identity, live hardware/runtime source and resource guard, 3 role selection and persistent invalidation. Do not duplicate registry or claim actual inference/device budgets; unavailable evidence HOLD.",
+      "status": "done",
+      "summary": "Owner-local GGUF registration/preflight source and focused fixture tests PASS; read-only explicit Rapid/Mediu/Complex roster, exact full model/map/runtime file and visible hardware/workload identities, shared AUTO/MANUAL/HYBRID selection, prospective SSD policy scope and fail-closed admission. No real owner admission or inference.",
       "links": [
         "ANS-08"
       ],
       "source": {
-        "commit": "4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848",
-        "path": "docs/ann/MODEL_MAP_CONTRACT.md"
+        "commit": "880ac809f57d6b4182fa1deb8581d0eed845b8e1",
+        "path": "docs/ann/local_registration.py"
+      }
+    },
+    {
+      "id": "E-037",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-09 17/17 focused Python 3.12.16 tests PASS (10 new registration, 7 impacted shared selection/policy). Tiny GGUF fixtures and mocked host metadata; actual Python executable header only, not qualified AI runtime. Unknown architecture, digest/source mutation, missing hardware, volume mismatch HOLD. Zero dispatch, registry/policy reads/writes; no owner files accessed.",
+      "links": [
+        "ANS-09"
+      ],
+      "source": {
+        "commit": "880ac809f57d6b4182fa1deb8581d0eed845b8e1",
+        "path": "docs/ann/test_local_registration.py"
+      }
+    },
+    {
+      "id": "E-038",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-09 local G01/G02 FRESH, published graph tree verified: 682 admitted/675 modeled, 9298 nodes/27844 links; G02 822 files, 5 parsed/817 reused, 6560 symbols/6455 matched, 554 cross links. 14 graph blobs exact Git SHA. Selective register retrieval 7430 context bytes, zero omissions; no semantic tokens.",
+      "links": [
+        "ANS-09"
+      ],
+      "source": {
+        "commit": "06c2e16c15cdf089cf4410022559bbafce687909",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-009",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-09 registration is ephemeral read-only, no duplicate registry. Single explicit runtime artifact, three owner role slots, full model hash each unique path, exact prospective PolicyMemory scope only when host and same SSD volume known; no route candidate => no policy lookup/admission. Prior ANS-07c CPU historical receipt does not authorize owner host. Real live observer/ABI/engine budgets/residency remain HOLD; no inference.",
+      "links": [
+        "ANS-09",
+        "ANS-07",
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "880ac809f57d6b4182fa1deb8581d0eed845b8e1",
+        "path": "docs/ann/LOCAL_REGISTRATION_CONTRACT.md"
+      }
+    },
+    {
+      "id": "ANS-10",
+      "type": "task",
+      "status": "planned",
+      "summary": "Prepare owner-local one-command registration/preflight report and qualified live provider observer boundary using existing runtime/model files only. Capture actual runtime ABI/capability identity, authenticated budget/residency evidence where available, no fictitious availability, no automatic inference. Unknowns HOLD; do not replay synthetic demo or past model load.",
+      "links": [
+        "ANS-09"
+      ],
+      "source": {
+        "commit": "880ac809f57d6b4182fa1deb8581d0eed845b8e1",
+        "path": "docs/ann/LOCAL_REGISTRATION_CONTRACT.md"
       }
     }
   ]
