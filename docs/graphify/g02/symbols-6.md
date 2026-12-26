@@ -211,6 +211,32 @@
 - L83 G01 `app_tests_test_arena_integration_server_page`
 - L52 G01 `app_tests_test_arena_integration_server_stop`
 
+## docs/ann/ann_ui.js
+
+- L2–2:8 `$` (arrow_function)
+- L6–11:0 `api` (function_declaration)
+- L12–12:0 `notice` (function_declaration)
+- L13–18:0 `bubble` (function_declaration)
+- L19–22:0 `metric` (function_declaration)
+- L23–50:0 `display` (function_declaration)
+- L33–33:55 `display.<callback@33:55>` (arrow_function)
+- L51–51:0 `refresh` (function_declaration)
+- L52–56:38 `<callback@52:38>` (arrow_function)
+- L57–57:36 `<callback@57:36>` (arrow_function)
+- L58–65:39 `<callback@58:39>` (arrow_function)
+- L63–63:88 `<callback@58:39>.<callback@63:88>` (arrow_function)
+- L66–66:18 `<callback@66:18>` (arrow_function)
+- L67–67:19 `<callback@67:19>` (arrow_function)
+- L68–68:22 `<callback@68:22>` (arrow_function)
+- L1 G01 `docs_ann_ann_ui`
+- L6 G01 `docs_ann_ann_ui_api`
+- L13 G01 `docs_ann_ann_ui_bubble`
+- L23 G01 `docs_ann_ann_ui_display`
+- L19 G01 `docs_ann_ann_ui_metric`
+- L12 G01 `docs_ann_ann_ui_notice`
+- L51 G01 `docs_ann_ann_ui_refresh`
+- L3 G01 `docs_ann_ann_ui_token`
+
 ## docs/ann/benchmark_retrieval.py
 
 - L25–28:0 `measure` (FunctionDef)

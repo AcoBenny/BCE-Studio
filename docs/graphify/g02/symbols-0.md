@@ -403,6 +403,39 @@
 - L35 G01 `docs_ann_local_registration_rationale_35`
 - L33 G01 `docs_ann_local_registration_register`
 
+## docs/ann/product_controller.py
+
+- L20–21:0 `hold` (FunctionDef)
+- L24–32:0 `local_path` (FunctionDef)
+- L35–52:0 `choose` (FunctionDef)
+- L55–209:0 `Controller` (ClassDef)
+- L56–64:4 `Controller.__init__` (FunctionDef)
+- L66–67:4 `Controller.busy` (FunctionDef)
+- L69–79:4 `Controller.status` (FunctionDef)
+- L81–103:4 `Controller.configure` (FunctionDef)
+- L105–135:4 `Controller.generate` (FunctionDef)
+- L137–160:4 `Controller._execute` (FunctionDef)
+- L163–182:4 `Controller._observe` (FunctionDef)
+- L184–189:4 `Controller.stop` (FunctionDef)
+- L191–198:4 `Controller.close` (FunctionDef)
+- L200–209:4 `Controller.wait` (FunctionDef)
+- L1 G01 `docs_ann_product_controller`
+- L35 G01 `docs_ann_product_controller_choose`
+- L55 G01 `docs_ann_product_controller_controller`
+- L66 G01 `docs_ann_product_controller_controller_busy`
+- L191 G01 `docs_ann_product_controller_controller_close`
+- L81 G01 `docs_ann_product_controller_controller_configure`
+- L137 G01 `docs_ann_product_controller_controller_execute`
+- L105 G01 `docs_ann_product_controller_controller_generate`
+- L56 G01 `docs_ann_product_controller_controller_init`
+- L163 G01 `docs_ann_product_controller_controller_observe`
+- L69 G01 `docs_ann_product_controller_controller_status`
+- L184 G01 `docs_ann_product_controller_controller_stop`
+- L200 G01 `docs_ann_product_controller_controller_wait`
+- L20 G01 `docs_ann_product_controller_hold`
+- L24 G01 `docs_ann_product_controller_local_path`
+- L1 G01 `docs_ann_product_controller_rationale_1`
+
 ## docs/ann/test_local_registration.py
 
 - L15–141:0 `RegistrationTests` (ClassDef)
@@ -496,6 +529,37 @@
 - L240 G01 `docs_ann_test_policy_memory_policytests_test_symlink_stage_refused`
 - L65 G01 `docs_ann_test_policy_memory_policytests_test_zero_cache`
 - L1 G01 `docs_ann_test_policy_memory_rationale_1`
+
+## docs/ann/test_product.py
+
+- L18–125:0 `ProductTests` (ClassDef)
+- L19–27:4 `ProductTests.setUp` (FunctionDef)
+- L29–33:4 `ProductTests.test_request_bound` (FunctionDef)
+- L35–40:4 `ProductTests.test_missing_role_no_fallback` (FunctionDef)
+- L42–48:4 `ProductTests.test_selection` (FunctionDef)
+- L50–62:4 `ProductTests.test_actual_controller_one_worker_and_stop` (FunctionDef)
+- L53–55:8 `ProductTests.test_actual_controller_one_worker_and_stop.execute` (FunctionDef)
+- L64–70:4 `ProductTests.test_unknown_release_quarantine` (FunctionDef)
+- L72–83:4 `ProductTests.test_general_prompt_and_role_via_existing_pilot` (FunctionDef)
+- L85–90:4 `ProductTests.test_cancel_before_load` (FunctionDef)
+- L92–97:4 `ProductTests.test_partial_governor` (FunctionDef)
+- L99–125:4 `ProductTests.test_http_actual_loopback_auth_assets_and_shutdown` (FunctionDef)
+- L106–115:8 `ProductTests.test_http_actual_loopback_auth_assets_and_shutdown.request` (FunctionDef)
+- L1 G01 `docs_ann_test_product`
+- L18 G01 `docs_ann_test_product_producttests`
+- L19 G01 `docs_ann_test_product_producttests_setup`
+- L50 G01 `docs_ann_test_product_producttests_test_actual_controller_one_worker_and_stop`
+- L53 G01 `docs_ann_test_product_producttests_test_actual_controller_one_worker_and_stop_execute`
+- L85 G01 `docs_ann_test_product_producttests_test_cancel_before_load`
+- L72 G01 `docs_ann_test_product_producttests_test_general_prompt_and_role_via_existing_pilot`
+- L99 G01 `docs_ann_test_product_producttests_test_http_actual_loopback_auth_assets_and_shutdown`
+- L106 G01 `docs_ann_test_product_producttests_test_http_actual_loopback_auth_assets_and_shutdown_request`
+- L35 G01 `docs_ann_test_product_producttests_test_missing_role_no_fallback`
+- L92 G01 `docs_ann_test_product_producttests_test_partial_governor`
+- L29 G01 `docs_ann_test_product_producttests_test_request_bound`
+- L42 G01 `docs_ann_test_product_producttests_test_selection`
+- L64 G01 `docs_ann_test_product_producttests_test_unknown_release_quarantine`
+- L1 G01 `docs_ann_test_product_rationale_1`
 
 ## research/bce-executable-memory/BCE-008-C/test_reader_c.py
 

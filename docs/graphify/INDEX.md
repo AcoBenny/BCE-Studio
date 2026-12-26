@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 689 |
+| docs | 759 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -146,13 +146,15 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_ar06_transcript.js` — 7 / 11
 - `app/tests/test_ar08_resources.js` — 10 / 15
 - `app/tests/test_ar11_cli.py` — 22 / 79
-- `app/tests/test_arena_integration.py` — 21 / 52
+- `app/tests/test_arena_integration.py` — 21 / 51
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48
 - `app/tests/test_start_center.py` — 12 / 31
 - `app/win_supervision.py` — 10 / 20
-- `docs/ann/alpha_pilot.py` — 28 / 118
-- `docs/ann/backend_bridge.py` — 39 / 119
+- `docs/ann/alpha_pilot.py` — 34 / 134
+- `docs/ann/ann_ui.css` — 0 / 0
+- `docs/ann/ann_ui.js` — 8 / 18
+- `docs/ann/backend_bridge.py` — 42 / 122
 - `docs/ann/benchmark_retrieval.py` — 4 / 15
 - `docs/ann/brain.py` — 22 / 69
 - `docs/ann/ggml_native_probe.py` — 10 / 44
@@ -163,8 +165,11 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/local_registration.py` — 7 / 33
 - `docs/ann/model_map.py` — 18 / 50
 - `docs/ann/navigator.py` — 22 / 64
+- `docs/ann/package_alpha.py` — 10 / 50
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 28 / 91
+- `docs/ann/product_controller.py` — 16 / 47
+- `docs/ann/product_server.py` — 12 / 43
 - `docs/ann/provider_observer.py` — 6 / 15
 - `docs/ann/real_model_probe.py` — 32 / 133
 - `docs/ann/retrieval.py` — 17 / 59
@@ -182,6 +187,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_navigator.py` — 31 / 72
 - `docs/ann/test_pilot_qualification.py` — 23 / 82
 - `docs/ann/test_policy_memory.py` — 27 / 110
+- `docs/ann/test_product.py` — 15 / 44
 - `docs/ann/test_real_model_probe.py` — 13 / 26
 - `docs/ann/test_retrieval.py` — 12 / 32
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
@@ -791,6 +797,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 - `app/converter.css`
 - `app/fcr.css`
+- `docs/ann/ann_ui.css`
 - `research/bce-executable-memory/BCE-017/studio.css`
 - `research/bce-executable-memory/BCE-023/theme.css`
 - `research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css`

@@ -3,6 +3,9 @@
 ## .github/workflows/bce-023-windows-package.yml
 
 
+## .github/workflows/bce-ann-alpha-build-once.yml
+
+
 ## .github/workflows/bce-mb1-final-once.yml
 
 
@@ -142,42 +145,42 @@
 - L154–162:4 `Route.backend` (FunctionDef)
 - L156–157:8 `Route.backend.blocked` (FunctionDef)
 - L165–187:0 `fit_route` (FunctionDef)
-- L190–334:0 `Governor` (ClassDef)
-- L192–205:4 `Governor.__init__` (FunctionDef)
-- L207–208:4 `Governor._fit` (FunctionDef)
-- L211–212:4 `Governor._hold` (FunctionDef)
-- L214–226:4 `Governor._candidates` (FunctionDef)
-- L229–232:4 `Governor._choice` (FunctionDef)
-- L234–249:4 `Governor._plan` (FunctionDef)
-- L251–269:4 `Governor.preview` (FunctionDef)
-- L271–306:4 `Governor.reserve` (FunctionDef)
-- L308–326:4 `Governor.revalidate_active` (FunctionDef)
-- L328–334:4 `Governor.release` (FunctionDef)
+- L190–335:0 `Governor` (ClassDef)
+- L192–206:4 `Governor.__init__` (FunctionDef)
+- L208–209:4 `Governor._fit` (FunctionDef)
+- L212–213:4 `Governor._hold` (FunctionDef)
+- L215–227:4 `Governor._candidates` (FunctionDef)
+- L230–233:4 `Governor._choice` (FunctionDef)
+- L235–250:4 `Governor._plan` (FunctionDef)
+- L252–270:4 `Governor.preview` (FunctionDef)
+- L272–307:4 `Governor.reserve` (FunctionDef)
+- L309–327:4 `Governor.revalidate_active` (FunctionDef)
+- L329–335:4 `Governor.release` (FunctionDef)
 - L1 G01 `docs_ann_hardware_governor`
 - L47 G01 `docs_ann_hardware_governor_digest`
 - L165 G01 `docs_ann_hardware_governor_fit_route`
 - L190 G01 `docs_ann_hardware_governor_governor`
-- L214 G01 `docs_ann_hardware_governor_governor_candidates`
-- L229 G01 `docs_ann_hardware_governor_governor_choice`
-- L207 G01 `docs_ann_hardware_governor_governor_fit`
-- L211 G01 `docs_ann_hardware_governor_governor_hold`
+- L215 G01 `docs_ann_hardware_governor_governor_candidates`
+- L230 G01 `docs_ann_hardware_governor_governor_choice`
+- L208 G01 `docs_ann_hardware_governor_governor_fit`
+- L212 G01 `docs_ann_hardware_governor_governor_hold`
 - L192 G01 `docs_ann_hardware_governor_governor_init`
-- L234 G01 `docs_ann_hardware_governor_governor_plan`
-- L251 G01 `docs_ann_hardware_governor_governor_preview`
-- L328 G01 `docs_ann_hardware_governor_governor_release`
-- L271 G01 `docs_ann_hardware_governor_governor_reserve`
-- L308 G01 `docs_ann_hardware_governor_governor_revalidate_active`
+- L235 G01 `docs_ann_hardware_governor_governor_plan`
+- L252 G01 `docs_ann_hardware_governor_governor_preview`
+- L329 G01 `docs_ann_hardware_governor_governor_release`
+- L272 G01 `docs_ann_hardware_governor_governor_reserve`
+- L309 G01 `docs_ann_hardware_governor_governor_revalidate_active`
 - L52 G01 `docs_ann_hardware_governor_model`
 - L59 G01 `docs_ann_hardware_governor_model_from_map`
 - L29 G01 `docs_ann_hardware_governor_plan_contract_sha256`
 - L1 G01 `docs_ann_hardware_governor_rationale_1`
 - L166 G01 `docs_ann_hardware_governor_rationale_166`
 - L191 G01 `docs_ann_hardware_governor_rationale_191`
-- L252 G01 `docs_ann_hardware_governor_rationale_252`
-- L272 G01 `docs_ann_hardware_governor_rationale_272`
+- L253 G01 `docs_ann_hardware_governor_rationale_253`
+- L273 G01 `docs_ann_hardware_governor_rationale_273`
 - L30 G01 `docs_ann_hardware_governor_rationale_30`
-- L309 G01 `docs_ann_hardware_governor_rationale_309`
-- L329 G01 `docs_ann_hardware_governor_rationale_329`
+- L310 G01 `docs_ann_hardware_governor_rationale_310`
+- L330 G01 `docs_ann_hardware_governor_rationale_330`
 - L42 G01 `docs_ann_hardware_governor_require`
 - L94 G01 `docs_ann_hardware_governor_route`
 - L35 G01 `docs_ann_hardware_governor_route_allowlist`
