@@ -1524,6 +1524,26 @@
 - L40 G01 `research_bce_executable_memory_converter_evidence_verify_main`
 - L2 G01 `research_bce_executable_memory_converter_evidence_verify_rationale_2`
 
+## research/mb2-neural/ar09d3/gemma4_layout.py
+
+- L17–75:0 `ReferenceLayout` (ClassDef)
+- L31–43:4 `ReferenceLayout.__post_init__` (FunctionDef)
+- L46–52:4 `ReferenceLayout.layout_id` (FunctionDef)
+- L54–63:4 `ReferenceLayout.kv_owner` (FunctionDef)
+- L65–75:4 `ReferenceLayout.fp32_kv_payload_bytes` (FunctionDef)
+- L83–96:0 `final_logit_softcap_reference` (FunctionDef)
+- L1 G01 `research_mb2_neural_ar09d3_gemma4_layout`
+- L83 G01 `research_mb2_neural_ar09d3_gemma4_layout_final_logit_softcap_reference`
+- L1 G01 `research_mb2_neural_ar09d3_gemma4_layout_rationale_1`
+- L55 G01 `research_mb2_neural_ar09d3_gemma4_layout_rationale_55`
+- L66 G01 `research_mb2_neural_ar09d3_gemma4_layout_rationale_66`
+- L84 G01 `research_mb2_neural_ar09d3_gemma4_layout_rationale_84`
+- L17 G01 `research_mb2_neural_ar09d3_gemma4_layout_referencelayout`
+- L65 G01 `research_mb2_neural_ar09d3_gemma4_layout_referencelayout_fp32_kv_payload_bytes`
+- L54 G01 `research_mb2_neural_ar09d3_gemma4_layout_referencelayout_kv_owner`
+- L46 G01 `research_mb2_neural_ar09d3_gemma4_layout_referencelayout_layout_id`
+- L31 G01 `research_mb2_neural_ar09d3_gemma4_layout_referencelayout_post_init`
+
 ## research/mb2-neural/c15/test_decoder.py
 
 - L12–12:0 `f` (FunctionDef)

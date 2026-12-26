@@ -71,6 +71,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/bce-executable-memory/BCL-MB6 | 58 |
 | research/bce-executable-memory/converter-evidence | 7 |
 | research/bce-executable-memory/experiments | 34 |
+| research/mb2-neural/ar09d3 | 22 |
 | research/mb2-neural/c10 | 9 |
 | research/mb2-neural/c11 | 29 |
 | research/mb2-neural/c13 | 38 |
@@ -590,6 +591,8 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/converter-evidence/verify.py` — 7 / 25
 - `research/bce-executable-memory/experiments/bce5_experiment.py` — 23 / 53
 - `research/bce-executable-memory/experiments/rsm_pilot.py` — 11 / 20
+- `research/mb2-neural/ar09d3/gemma4_layout.py` — 11 / 15
+- `research/mb2-neural/ar09d3/test_gemma4_layout.py` — 11 / 18
 - `research/mb2-neural/c10/qualify.py` — 9 / 37
 - `research/mb2-neural/c11/build_windows.py` — 6 / 27
 - `research/mb2-neural/c11/c11b_custody.py` — 4 / 10

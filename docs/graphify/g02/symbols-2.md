@@ -1336,6 +1336,29 @@
 - L33 G01 `research_bce_executable_memory_experiments_rsm_pilot_spark_init`
 - L39 G01 `research_bce_executable_memory_experiments_rsm_pilot_spark_run`
 
+## research/mb2-neural/ar09d3/test_gemma4_layout.py
+
+- L9–56:0 `Gemma4LayoutTests` (ClassDef)
+- L10–14:4 `Gemma4LayoutTests.test_reference_identity_immutable` (FunctionDef)
+- L16–18:4 `Gemma4LayoutTests.test_own_kv_layers` (FunctionDef)
+- L20–23:4 `Gemma4LayoutTests.test_shared_tail_reads_by_attention_kind` (FunctionDef)
+- L25–29:4 `Gemma4LayoutTests.test_window_and_global_payload` (FunctionDef)
+- L31–36:4 `Gemma4LayoutTests.test_reject_other_geometry` (FunctionDef)
+- L38–44:4 `Gemma4LayoutTests.test_reject_invalid_layer_horizon` (FunctionDef)
+- L46–51:4 `Gemma4LayoutTests.test_confirmed_softcap` (FunctionDef)
+- L53–56:4 `Gemma4LayoutTests.test_softcap_reject_nonfinite_and_non_numeric` (FunctionDef)
+- L1 G01 `research_mb2_neural_ar09d3_test_gemma4_layout`
+- L9 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests`
+- L46 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_confirmed_softcap`
+- L16 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_own_kv_layers`
+- L10 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_reference_identity_immutable`
+- L38 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_reject_invalid_layer_horizon`
+- L31 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_reject_other_geometry`
+- L20 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_shared_tail_reads_by_attention_kind`
+- L53 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_softcap_reject_nonfinite_and_non_numeric`
+- L25 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_gemma4layouttests_test_window_and_global_payload`
+- L1 G01 `research_mb2_neural_ar09d3_test_gemma4_layout_rationale_1`
+
 ## research/mb2-neural/c10/qualify.py
 
 - L15–15:0 `save` (FunctionDef)
