@@ -406,7 +406,7 @@
     {
       "id": "ANS-03c",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Implement bounded SSD-first persistent policy observations, exact model/map/runtime/hardware/workload and route identities, atomic write and stale invalidation, no prompts or tensor payloads; synthetic cold/warm/restart tests.",
       "links": [
         "ANS-03b"
@@ -414,6 +414,45 @@
       "source": {
         "commit": "af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d",
         "path": "docs/ann/HARDWARE_GOVERNOR_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-015",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03c 19/19 synthetic persistent memory tests and 20/20 Governor regressions PASS; bounded SSD-first snapshot, exact scope invalidation, cold/warm/restart and interrupted write; no real backend timing.",
+      "links": [
+        "ANS-03c"
+      ],
+      "source": {
+        "commit": "1f0177fae2b6c0d20e70a669a5071c8de1c19412",
+        "path": "docs/ann/test_policy_memory.py"
+      }
+    },
+    {
+      "id": "E-016",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03c G01/G02 locally regenerated then published identical tree; 666 G01 admitted, 802 G02 files, 3 parsed/799 reused; exact PolicyMemory.recommend micro retrieval 2022 serialized bytes.",
+      "links": [
+        "ANS-03c"
+      ],
+      "source": {
+        "commit": "1f0177fae2b6c0d20e70a669a5071c8de1c19412",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "ANS-04",
+      "type": "task",
+      "status": "planned",
+      "summary": "Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified.",
+      "links": [
+        "ANS-03c"
+      ],
+      "source": {
+        "commit": "1f0177fae2b6c0d20e70a669a5071c8de1c19412",
+        "path": "docs/ann/POLICY_MEMORY_CONTRACT.md"
       }
     }
   ]
