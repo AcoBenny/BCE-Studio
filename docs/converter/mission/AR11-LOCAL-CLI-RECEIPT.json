@@ -1,0 +1,47 @@
+{
+  "schema": "BCE-AR11-CLI-RECEIPT-1",
+  "base": "11b332e437e0fed1be84468aa94b04e0270e74e2",
+  "source_commit": "776290b57c1210376cb4d48baee9383a72dd1ed9",
+  "status": "IMPLEMENTED_INTERNAL_FOCUSED_PASS_GRAPHIFY_FRESH",
+  "scope": "LINUX_PYTHON_3_12_16_REAL_HTTP_SYNTHETIC_PRODUCT_AND_MOCK_CHILD",
+  "historical_ar11_1_checks": 24,
+  "historical_ar11_1_replayed": false,
+  "new_unittest": {
+    "passed": 13,
+    "failed": 0,
+    "command": "python -B -m unittest discover -s app/tests -p test_ar11_cli.py -v"
+  },
+  "existing_local_matching_blobs": 72,
+  "source_blobs": {
+    "app/local_cli.py": "9a2712ed112763462d0018a43133b1aa2db77410",
+    "app/tests/test_ar11_cli.py": "46b43e4e7347acd9482dc4d41a42cd52d435e063"
+  },
+  "real_brain_cli": "NOT_RUN",
+  "actual_child_lifecycle": "NOT_RUN",
+  "windows": "NOT_RUN",
+  "hybrid": "NOT_ADMITTED",
+  "gemma4": "HOLD",
+  "ar09": "PARK",
+  "mcp": "NOT_IMPLEMENTED",
+  "hermes": "NOT_IMPLEMENTED",
+  "stable": false,
+  "graphify": {
+    "local": "UNAVAILABLE",
+    "request_commit": "db3831dbf945abab829f5baa5578e88a2428c27f",
+    "workflow_run": 51925987518,
+    "job": 160543965657,
+    "runner": "ubuntu-24.04",
+    "public_standard_free_eligible": true,
+    "billing_visibility": false,
+    "conclusion": "success",
+    "graph_commit": "05e6cf1cb2357877749e56526e0f6419647ab4fe",
+    "g01_files": 654,
+    "g02_files": 790,
+    "g01_inventory": "1ac50e218df463e54c423994a6db14a5c2609e6542a1e8fc7fbef5ba097e2f17",
+    "g02_inventory": "f0fffac29fbc0bddd2472fc04d4f90f64adf66b80e1d5d8fd001c676bdb6b4a8",
+    "graph_sha256": "7ad3f8da66b9ceac81cdb054d605e04051a47915eebf4a69536e0fe2c47f6291",
+    "independent_inventory_match": true,
+    "parsed": 2,
+    "reused": 788
+  }
+}
