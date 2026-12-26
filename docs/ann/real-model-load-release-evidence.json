@@ -1,0 +1,240 @@
+{
+  "schema": "BCE-ANN-07C-EVIDENCE-1",
+  "date": "2026-12-26",
+  "source": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
+  "run_id": 52004655717,
+  "job_id": 160792702757,
+  "conclusion": "success",
+  "runner": "windows-2022 standard public repository",
+  "prior": {
+    "abi_run": 52001515284,
+    "options_run": 52003731553,
+    "status": "PASS_REUSED"
+  },
+  "focused_tests": {
+    "local_new_pass": 2,
+    "windows_new_pass": 2,
+    "previous_eight": "PASS_REUSED"
+  },
+  "runtime_archive_bytes": 27763086,
+  "model": {
+    "repo": "lmstudio-community/SmolLM2-135M-Instruct-GGUF",
+    "revision": "91e94c6d3178482531fc34c5532744446f584317",
+    "filename": "SmolLM2-135M-Instruct-Q8_0.gguf",
+    "license": "Apache-2.0",
+    "file_bytes": 144811072,
+    "limit_bytes": 150000000,
+    "sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "acquisitions_this_batch": 1,
+    "sha256_verified": true,
+    "first_acquisition_after_preflight": true,
+    "retained": false
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "conclusion": "success"
+    },
+    {
+      "name": "Bind exact source and public standard runner",
+      "conclusion": "success"
+    },
+    {
+      "name": "Acquire verified pinned runtime",
+      "conclusion": "success"
+    },
+    {
+      "name": "Mandatory actual runtime and host guard preflight before model download",
+      "conclusion": "success"
+    },
+    {
+      "name": "Acquire one newly authorized exact GGUF after preflight",
+      "conclusion": "success"
+    },
+    {
+      "name": "Real model load, resource witness and owned process release",
+      "conclusion": "success"
+    },
+    {
+      "name": "Clean model, runtime and private scratch",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "preflight": {
+    "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "authority": false,
+    "host_guard": {
+      "active_processes_after": 0,
+      "host_before": {
+        "commit": 17889443840,
+        "ram": 14722326528,
+        "ram_total": 17174360064,
+        "system_commit_used": 2371923968
+      },
+      "job_limit_bytes": 2147483648,
+      "model_loads": 0,
+      "status": "HOST_JOB_GUARD_PASS"
+    },
+    "load_flags": [
+      "--no-warmup",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--fit",
+      "off",
+      "--no-ui",
+      "--offline",
+      "--ctx-size",
+      "256",
+      "--parallel",
+      "1",
+      "--n-gpu-layers",
+      "0",
+      "--threads",
+      "2",
+      "--metrics"
+    ],
+    "model_downloads": 0,
+    "model_loads": 0,
+    "options": [
+      "--model",
+      "--alias",
+      "--host",
+      "--port",
+      "--api-key",
+      "--version",
+      "--no-warmup",
+      "--load-mode",
+      "--lazy-mode",
+      "--fit",
+      "--no-ui",
+      "--offline",
+      "--ctx-size",
+      "--parallel",
+      "--n-gpu-layers",
+      "--threads",
+      "--metrics"
+    ],
+    "real_dispatches": 0,
+    "requests_inference": 0,
+    "runtime_release": "b13667",
+    "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+    "schema": "BCE-ANN-REAL-MODEL-RESOURCE-1",
+    "status": "PINNED_RUNTIME_OPTIONS_PASS",
+    "version_exit": true
+  },
+  "actual": {
+    "architecture": "llama",
+    "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "authority": false,
+    "context_tokens": 256,
+    "execution_budget": "HOLD_INFERENCE_WORKLOAD_NOT_TESTED",
+    "file_bytes": 144811072,
+    "fit": "off",
+    "gpu_layers": 0,
+    "gpu_qualification": "NOT_RUN",
+    "health": "LOADED_READY",
+    "host_after": {
+      "commit": 17882628096,
+      "ram": 14609555456,
+      "ram_total": 17174360064,
+      "system_commit_used": 2378739712
+    },
+    "host_before": {
+      "commit": 17884864512,
+      "ram": 14615814144,
+      "ram_total": 17174360064,
+      "system_commit_used": 2376503296
+    },
+    "host_loaded": {
+      "commit": 17649819648,
+      "ram": 14430040064,
+      "ram_total": 17174360064,
+      "system_commit_used": 2611548160
+    },
+    "lazy_mode": "off",
+    "load_mode": "none",
+    "load_ms": 547,
+    "loaded_process": {
+      "active_processes": 1,
+      "job_limit_bytes": 2147483648,
+      "peak_job_commit_bytes": 233762816,
+      "peak_process_commit_bytes": 233762816,
+      "peak_working_set_bytes": 189591552,
+      "private_bytes": 233754624,
+      "working_set_bytes": 189591552
+    },
+    "macro_nodes": 0,
+    "map_sha256": "2373d0e22e960549867727252c139fd9fc81a5d1b453a3b4ecaad8ff107dce8f",
+    "model_free_api": "NOT_OBSERVED",
+    "model_loads": 1,
+    "model_metadata": {
+      "n_ctx_train": 8192,
+      "n_embd": 576,
+      "n_params": 134515008,
+      "n_vocab": 49152,
+      "size": 143025408
+    },
+    "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "options": "PINNED_RUNTIME_OPTIONS_PASS",
+    "process_witness": "PROCESS_IMAGE_FILE_MATCH",
+    "provider": "LLAMA_CPP_CPU",
+    "real_dispatches": 0,
+    "release": {
+      "active_processes": 0,
+      "method": "CTRL_BREAK_EXIT",
+      "peak_job_commit_bytes": 233811968,
+      "process_exit_code": 0
+    },
+    "release_scope": "OWNED_PROCESS_JOB_EXIT",
+    "requests_inference": 0,
+    "runtime_release": "b13667",
+    "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+    "schema": "BCE-ANN-REAL-MODEL-RESOURCE-1",
+    "status": "MODEL_LOAD_RESOURCE_PROCESS_RELEASE_PASS",
+    "tensor_count": 272,
+    "token_counters": {
+      "counters": {
+        "prompt_tokens_total": 0,
+        "tokens_predicted_total": 0
+      },
+      "status": "OBSERVED_ZERO"
+    },
+    "topology_status": "HOLD_LLAMA_VARIANT",
+    "warmup": "DISABLED"
+  },
+  "cleanup": "PASS",
+  "scope": {
+    "actual_cpu_model_load": "PASS",
+    "process_resource_measurement": "PASS",
+    "owned_process_release": "PASS",
+    "zero_token_counters": "PASS",
+    "model_topology": "HOLD_LLAMA_VARIANT",
+    "macro_nodes": 0,
+    "model_free_api": "NOT_OBSERVED",
+    "workload_admission": "HOLD",
+    "owner_host": "HOLD",
+    "gpu": "NOT_RUN",
+    "execution_authority": false
+  },
+  "cost": {
+    "public_standard_runner": true,
+    "paid_fallback": false,
+    "account_billing_dashboard": "NOT_VERIFIED",
+    "expected_compute_usd": 0
+  },
+  "context7": "PARK"
+}

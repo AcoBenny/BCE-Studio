@@ -679,7 +679,7 @@
     {
       "id": "ANS-07b",
       "type": "task",
-      "status": "blocked",
+      "status": "done",
       "summary": "Qualify actual pinned tiny open-source GGUF CPU model load, resource witness and owned process exit, without warmup or inference. Separate from owner host and workload admission.",
       "links": [
         "ANS-06"
@@ -731,7 +731,7 @@
     {
       "id": "N-006",
       "type": "note",
-      "status": "active",
+      "status": "superseded",
       "summary": "ANS-07b blocked on actual load/resource/process release only: single model acquisition authorization consumed and disposable model deleted. Runtime options blocker rectified and actual binary PASS. Do not retry acquisition without new owner authorization; run corrected runtime-only preflight BEFORE download. No inference and no owner/GPU workload admission.",
       "links": [
         "ANS-07b"
@@ -744,7 +744,7 @@
     {
       "id": "ANS-07c",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "One newly authorized exact SmolLM2 Q8_0 acquisition after actual runtime and host Job Object preflight, real CPU model load/resource and owned process release only. Reuse ABI and options PASS; no inference.",
       "links": [
         "ANS-06"
@@ -752,6 +752,73 @@
       "source": {
         "commit": "0a7e3ca874b498aa5a679ce0bf274220712a8588",
         "path": "docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-031",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07c public Windows run 52004655717: pre-download pinned runtime and actual host reserve/one-process Job Object PASS, 2/2 new guards local and Windows PASS. Exactly one verified 144811072-byte GGUF after preflight.",
+      "links": [
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
+        "path": ".github/workflows/bce-ann07c-real-model-once.yml"
+      }
+    },
+    {
+      "id": "E-032",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07c real model load/resource/process exit PASS: 547ms readiness; private 233754624 B, working set 189591552 B, peak job commit 233811968 B; zero prompt/predicted tokens; CTRL_BREAK_EXIT code 0, active job processes 0, cleanup PASS. No model-free API, inference or GPU qualification.",
+      "links": [
+        "ANS-07b",
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
+        "path": "docs/ann/real_model_probe.py"
+      }
+    },
+    {
+      "id": "E-033",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-07c Graphify local FRESH and remote identical tree: G01 678 admitted/9229 nodes/27655 links; G02 818 files, 3 parsed/815 reused; 12 matched blobs; exact host_guard_preflight retrieval 2280 bytes, zero omissions.",
+      "links": [
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "87fb70d5e4a0f619f6258b3e75f48d32e58bdc16",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-007",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-07c actual pinned CPU load and release passed on public runner, no tokens generated. Model Map has exact fingerprint and 272 tensors but macro_nodes=0/HOLD_LLAMA_VARIANT. Actual variant metadata key causing HOLD not retained; do not broaden allowlist blindly. Owner GPU/workload/inference still HOLD; no admission.",
+      "links": [
+        "ANS-07c",
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
+        "path": "docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md"
+      }
+    },
+    {
+      "id": "ANS-08",
+      "type": "task",
+      "status": "planned",
+      "summary": "Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy.",
+      "links": [
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
+        "path": "docs/ann/model_map.py"
       }
     }
   ]

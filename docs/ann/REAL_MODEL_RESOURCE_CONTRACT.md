@@ -83,3 +83,34 @@ converter. No warmup, tokenization requests, inference, prompt/embedding/complet
 No claim of model-free API or host-wide exact memory restoration. Report real readiness,
 process private bytes/working set/peaks, host samples and owned process release
 if achieved; cleanup always; actual owner-host/workload/GPU remain HOLD. Context7 PARK.
+
+### ANS-07c actual Windows evidence — scoped load-only PASS
+Source 8ccd6dc4df36e5379a35ad957c1ddfc9271f6434, run 52004655717 / job 160792702757 SUCCESS.
+Pre-acquisition corrected b13667 runtime options PASS (exact same verified archive
+and server SHA); real Windows Job Object containment/host reserve PASS with owned
+inert child released, 2/2 new focused guards PASS local and Windows.
+Only then downloaded one exact GGUF 144811072 bytes, SHA verified. Real CPU server
+ready in 547 ms. Model metadata: llama architecture, 134515008 parameters, 576
+embedding width, 8192 training context, 49152 vocabulary, 272 tensors; full exact
+model/map identity verified, map SHA
+2373d0e22e960549867727252c139fd9fc81a5d1b453a3b4ecaad8ff107dce8f.
+Runtime process image match. Live private bytes 233754624; working set 189591552;
+peak process commit 233762816; peak job commit after release 233811968 (2 GiB
+limit); one active process while ready. Host physical available before/loaded/after:
+14615814144 / 14430040064 / 14609555456 bytes; system commit used
+2376503296 / 2611548160 / 2378739712 bytes. Host figures are shared snapshots,
+not exact attributable allocations. Zero prompt and predicted token counters,
+no inference requests/dispatches, warmup disabled, no GPU layers. CTRL_BREAK_EXIT,
+process exit code 0 and zero active owned Job processes; complete process-scoped
+release, no explicit llama_model_free witness. Disposable stage absent PASS,
+model/runtime removed. Evidence file real-model-load-release-evidence.json.
+
+Important separation: Model Map fingerprint/tensor inspection PASS, but macro_nodes=0,
+HOLD_LLAMA_VARIANT. Current _topology intentionally refuses unknown llama.* fields or
+non-llama/general/tokenizer metadata prefixes; exact offending field not retained in
+receipt. Do not waive this gate or claim neural macro map or workload admission.
+The actual model load pilot was isolated independent evidence, not Governor lease.
+ANS-07b/c load-only scope DONE; ANS-07 actual owner-host/engine workload/GPU still HOLD.
+Next ANS-08 targeted metadata/variant mapping with no replay, no new model download
+without authorization, no inference. Public standard runner cost expected USD 0;
+no paid fallback; actual billing dashboard not independently verified. Context7 PARK.

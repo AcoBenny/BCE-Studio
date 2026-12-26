@@ -187,3 +187,37 @@ and exact identities before launch, with no warmup or inference. Actual load/RAM
 residency/release pending. Brain task ANS-07c in_progress, prior ANS-07b blocked
 until real evidence. No paid fallback, no Rust build, merge or converter edits.
 Graphify local mandatory after source promotion. Context7 PARK.
+
+### ANS-07c closure — real CPU model load/resources/process release PASS; topology/workload HOLD
+Source 8ccd6dc4df36e5379a35ad957c1ddfc9271f6434; run 52004655717/job 160792702757 SUCCESS. Two new focused
+guards PASS local and Windows; earlier ABI/allocator and options evidence reused.
+Actual b13667 runtime options plus Windows host reserve/one-process Job Object
+preflight PASS before one authorized exact 144811072-byte SmolLM2 Q8_0 acquisition.
+All identities verified; readiness 547ms; llama, 134515008 parameters, 272 tensors,
+map SHA 2373d0e22e960549867727252c139fd9fc81a5d1b453a3b4ecaad8ff107dce8f;
+private 233754624 B, working set 189591552 B, peak process commit 233762816 B;
+peak job commit after exit 233811968 B within 2147483648 B cap. Host physical
+available before/loaded/after 14615814144/14430040064/14609555456 B (shared
+snapshots), system commit used 2376503296/2611548160/2378739712 B. Same runtime
+image match; one active owned process, CTRL_BREAK_EXIT code 0, zero active after.
+Real backend prompt_tokens_total=0 and tokens_predicted_total=0; zero inference
+requests/dispatches; no warmup, GPU layers 0. Cleanup PASS, no model/artifacts
+retained. Process-scoped release only; model-free API NOT_OBSERVED. No inference
+workload or actual owner GPU/physical machine admission. Real model map has exact
+fingerprint and 272 tensors, topology HOLD_LLAMA_VARIANT and 0 macro_nodes due to
+strict variant metadata guard; exact unknown key not retained. Keep admission HOLD.
+ANS-08 planned: bounded metadata-only variant resolution using exact source
+geometry, no blind widening, no repeat load or unauthorized new model bytes.
+Actual receipts real-model-load-release-evidence.json. One standard public Windows
+job (12 min bound), expected compute USD 0, actual billing dashboard not verified,
+no paid fallback or artifact/cache purchases. Context7 PARK.
+Graph-only 87fb70d5e4a0f619f6258b3e75f48d32e58bdc16, 12 blobs verified, tree identical b60915fa2e622d9202f9c8e1b731e51c07766ab5; both checks
+FRESH after remote fetch. G01 678 admitted/671 modeled, 9229 nodes, 27655 links,
+zero semantic tokens; inventory 438dc70a8bfa92af4c1f0fd292ddf516d924cf77ed10c3beacf588c48556a98c,
+graph 3cbc308041c37e152a12f43e4a7225c7db2624d9f7099139165dfa4415d1906a.
+G02 818 files, 3 parsed/815 reused, 6505 symbols/6401 matched, inventory
+987e5b0cf506518900111d8eeb11353bc6041912f2be6939485a327e86f02daa.
+Exact selective host_guard_preflight retrieval 2280 bytes, zero omissions.
+E-031/E-032/E-033/N-007 recorded, N-006 superseded; ANS-07b and ANS-07c DONE for
+load-only scope, ANS-07 still owner/workload blocked, ANS-08 planned. Mission
+Control regenerated. No Rust rebuild, merge or converter edits.
