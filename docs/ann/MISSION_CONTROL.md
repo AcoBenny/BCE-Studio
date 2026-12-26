@@ -2,11 +2,13 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 12/14 done. Ready: 1. In progress: 0. Waiting: 0.
+Tasks: 12/15 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-07b | in\_progress | Qualify actual pinned tiny open-source GGUF CPU model load, resource witness and owned process exit, without warmup or inference. Separate from owner host and workload admission. | ANS-06 |  | [2db56171](https://github.com/AcoBenny/BCE-Studio/blob/2db561710c991f22f7c3480b44c6da096927372e/docs/ann/NATIVE_CPU_PILOT_CONTRACT.md) |
 
 ## Ready
 
