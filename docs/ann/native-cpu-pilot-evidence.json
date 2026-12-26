@@ -1,0 +1,82 @@
+{
+  "schema": "BCE-ANN-CI-NATIVE-EVIDENCE-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "research/bce-adaptive-neural-navigator",
+  "runner": "windows-2022",
+  "repository_visibility": "public",
+  "billing_status": "STANDARD_PUBLIC_RUNNER_NO_COMPUTE_CHARGE_EXPECTED_DASHBOARD_NOT_VERIFIED",
+  "first": {
+    "source_commit": "4ec2c7e5fea7a22345671057aa96ab0ca5f1b606",
+    "run_id": 52001157906,
+    "job_id": 160781476763,
+    "job_conclusion": "failure",
+    "native_windows_identity_tests": {
+      "passed": 2,
+      "total": 2
+    },
+    "host": {
+      "schema": "BCE-ANN-WINDOWS-HOST-SMOKE-1",
+      "os": "Windows",
+      "ram_known": true,
+      "storage_medium": "UNKNOWN",
+      "identity_status": "VISIBLE_METADATA_BOUND",
+      "engine_budget": "UNKNOWN",
+      "real_dispatches": 0
+    },
+    "archive_bytes": 27763086,
+    "archive_sha_verified": true,
+    "native_probe": "HOLD_NATIVE_PROBE",
+    "error_type": "AttributeError",
+    "cleanup": "PASS"
+  },
+  "corrected": {
+    "source_commit": "3c6db4edcc6832e7e43c6f1a52962d49e422d6ae",
+    "run_id": 52001515284,
+    "job_id": 160782626068,
+    "job_conclusion": "success",
+    "archive_bytes": 27763086,
+    "archive_sha_verified": true,
+    "receipt": {
+      "allocated_bytes": 1048576,
+      "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "authority": false,
+      "backend_free": "RETURNED",
+      "buffer_clear": "RETURNED",
+      "buffer_free": "RETURNED",
+      "devices": [
+        {
+          "index": 0,
+          "kind": "CPU",
+          "memory": {
+            "free_bytes": 14572056576,
+            "scope": "GGML_DEVICE_REPORT_NOT_MODEL_BUDGET",
+            "status": "OBSERVED",
+            "total_bytes": 17174360064
+          }
+        }
+      ],
+      "dll_sha256": {
+        "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+        "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+        "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+      },
+      "engine_model_budget": "HOLD_MODEL_WORKLOAD_UNQUALIFIED",
+      "gpu_qualification": "NOT_RUN",
+      "llama_backend_free": "RETURNED",
+      "model_loads": 0,
+      "model_residency": "NOT_TESTED",
+      "qualification": "SCOPED_CPU_ABI_ONLY",
+      "real_dispatches": 0,
+      "release": "b13667",
+      "requested_bytes": 1048576,
+      "schema": "BCE-ANN-GGML-NATIVE-PROBE-1",
+      "status": "NATIVE_CPU_ABI_ALLOCATOR_PASS"
+    },
+    "cleanup": "PASS"
+  },
+  "model_loads": 0,
+  "real_dispatches": 0,
+  "physical_owner_host": "HOLD_OFFLINE",
+  "model_workload_qualification": "HOLD",
+  "gpu_qualification": "NOT_RUN"
+}

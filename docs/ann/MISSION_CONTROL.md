@@ -2,13 +2,11 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 12/14 done. Ready: 1. In progress: 1. Waiting: 0.
+Tasks: 12/14 done. Ready: 1. In progress: 0. Waiting: 0.
 
 ## In Progress
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-07 | in\_progress | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
+None.
 
 ## Ready
 
@@ -22,7 +20,9 @@ None.
 
 ## Blocked
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-07 | blocked | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
 
 ## Parked
 
@@ -58,7 +58,8 @@ None.
 | N-001 | active | Stop expanding research; prioritize working GitHub memory | ANS-M02a | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
 | N-002 | superseded | GMM sync HOLD: original policy excluded ANN; branch policy corrected, exact full checkout and pinned Graphify runtime still required | ANS-M02a | [38f7e607](https://github.com/AcoBenny/BCE-Studio/blob/38f7e607fb037ad0bb3d028ede2c251beaba7ef9/tools/graphify/policy.json) |
 | N-003 | active | ANS-03 next: recover only relevant original Rust Native / Python Reference / Hybrid navigator mechanisms; compare exact capabilities and hardware-aware model mapping; ANS-01 remains partial | ANS-03 | [ede60fa2](https://github.com/AcoBenny/BCE-Studio/blob/ede60fa265d76cd8c460cb84fe93773bc0a23b8f/docs/ann/CHECKPOINT.md) |
-| N-004 | active | Physical pilot HOLD: connected desktop client offline; current executor Linux, bounded PATH check no qualified neural backend and no owner GGUF/runtime paths. Resume only on available local computer or owner-provided redacted preflight/provider/version; qualify actual provider-specific read-only ABI/session, engine budget and residency. No synthetic replay or inference. | ANS-07 | [00347303](https://github.com/AcoBenny/BCE-Studio/blob/00347303d3489d7ace6f87c25192256e2d377874/docs/ann/PILOT_QUALIFICATION_CONTRACT.md) |
+| N-004 | superseded | Physical pilot HOLD: connected desktop client offline; current executor Linux, bounded PATH check no qualified neural backend and no owner GGUF/runtime paths. Resume only on available local computer or owner-provided redacted preflight/provider/version; qualify actual provider-specific read-only ABI/session, engine budget and residency. No synthetic replay or inference. | ANS-07 | [00347303](https://github.com/AcoBenny/BCE-Studio/blob/00347303d3489d7ace6f87c25192256e2d377874/docs/ann/PILOT_QUALIFICATION_CONTRACT.md) |
+| N-005 | active | ANS-07 Windows native CPU ABI and bounded allocator closure PASS on free public runner. Remaining blockers: owner desktop offline, explicit real model/workload and authenticated model-specific budget/residency; GPU/UMA qualification pending. Do not replay CPU ABI. Resume on actual owner report/desktop, require authorization for any model load/inference. | ANS-07 | [c0690484](https://github.com/AcoBenny/BCE-Studio/blob/c0690484d9d7ef8ef0647a4e4952a23e35991303/docs/ann/NATIVE_CPU_PILOT_CONTRACT.md) |
 
 ## Decisions
 
@@ -98,3 +99,6 @@ None.
 | E-022 | active | ANS-06 Graphify local FRESH: G01 672 admitted/665 modeled, 9116 nodes/27267 links, zero semantic tokens; G02 808 files, 8 parsed/800 reused. Fourteen graph blobs and full Git tree verified on remote; exact discover micro source retrieved. | ANS-06 | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/graphify/g02/receipt.json) |
 | E-023 | active | ANS-07 preparation: 28/28 focused PASS (17 new pilot, 5 Governor, 6 bridge); real Linux executor Python ELF file identity and running process witness verified, no neural engine. ABI, true engine budgets and residency remain HOLD; no real dispatch. | ANS-07 | [00347303](https://github.com/AcoBenny/BCE-Studio/blob/00347303d3489d7ace6f87c25192256e2d377874/docs/ann/test_pilot_qualification.py) |
 | E-024 | active | ANS-07 Graphify local FRESH and remote identical tree: G01 674 admitted/667 modeled, 9160 nodes/27417 links; G02 810 files, 4 parsed/806 reused. 14 graph blobs verified; exact assess\_engine\_observation micro retrieval 4698 bytes, zero omissions. | ANS-07 | [00347303](https://github.com/AcoBenny/BCE-Studio/blob/00347303d3489d7ace6f87c25192256e2d377874/docs/graphify/g02/receipt.json) |
+| E-025 | active | Windows standard CI run 52001157906: actual native executable/process witness 2/2 PASS; host RAM known, visible metadata bound, storage UNKNOWN. Runtime archive verified; first native ABI probe failed missing export, cleanup PASS. No model loads/dispatch. | ANS-07 | [c0690484](https://github.com/AcoBenny/BCE-Studio/blob/c0690484d9d7ef8ef0647a4e4952a23e35991303/docs/ann/NATIVE_CPU_PILOT_CONTRACT.md) |
+| E-026 | active | Corrected run 52001515284 SUCCESS: upstream llama.cpp b13667 pinned SHA, actual CPU device memory total/free 17174360064/14572056576 bytes, native 1048576-byte allocator probe clear/free/backend free returned. 7/7 local custody tests. CPU ABI scope only; model load and GPU not tested. No paid runner. | ANS-07 | [c0690484](https://github.com/AcoBenny/BCE-Studio/blob/c0690484d9d7ef8ef0647a4e4952a23e35991303/docs/ann/ggml_native_probe.py) |
+| E-027 | active | Corrected Graphify local FRESH and remote identical tree: G01 676 admitted/669 modeled, 9184 nodes/27496 links; G02 813 files, 3 parsed/810 reused. Eleven graph blobs verified; native\_probe micro source retrieved 4730 bytes, no omissions. | ANS-07 | [c0690484](https://github.com/AcoBenny/BCE-Studio/blob/c0690484d9d7ef8ef0647a4e4952a23e35991303/docs/graphify/g02/receipt.json) |

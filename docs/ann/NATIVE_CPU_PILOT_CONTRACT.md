@@ -43,3 +43,11 @@ library-specific bindings, pin/verify third DLL, missing export diagnostics. One
 changed retry on public runner, no prior Windows identity/host witness replay. Reacquire same
 pinned archive only because first disposable VM cleaned it; no model, paid runner, artifact
 or inference. Two total source-gated attempts maximum; no unchanged retry.
+
+Corrected job 52001515284 / 160782626068 SUCCESS: exact pinned archive SHA verified
+(27,763,086 bytes), Windows x64 actual llama/ggml/ggml-base DLL exports and CPU device
+registry; real device-report 17,174,360,064 total and 14,572,056,576 free bytes, 1,048,576
+bytes allocated/cleared/freed, backend_free and llama_backend_free returned, cleanup PASS.
+No model/tensor/inference, no GPU qualification. See native-cpu-pilot-evidence.json for
+redacted exact CI receipt. CPU ABI and bounded allocation blockers closed on this runner;
+model/workload/actual owner-host admission remains HOLD. No additional CI attempts.

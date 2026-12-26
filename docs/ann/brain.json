@@ -549,7 +549,7 @@
     {
       "id": "ANS-07",
       "type": "task",
-      "status": "in_progress",
+      "status": "blocked",
       "summary": "Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay.",
       "links": [
         "ANS-06"
@@ -614,7 +614,7 @@
     {
       "id": "N-004",
       "type": "note",
-      "status": "active",
+      "status": "superseded",
       "summary": "Physical pilot HOLD: connected desktop client offline; current executor Linux, bounded PATH check no qualified neural backend and no owner GGUF/runtime paths. Resume only on available local computer or owner-provided redacted preflight/provider/version; qualify actual provider-specific read-only ABI/session, engine budget and residency. No synthetic replay or inference.",
       "links": [
         "ANS-07"
@@ -622,6 +622,58 @@
       "source": {
         "commit": "00347303d3489d7ace6f87c25192256e2d377874",
         "path": "docs/ann/PILOT_QUALIFICATION_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-025",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Windows standard CI run 52001157906: actual native executable/process witness 2/2 PASS; host RAM known, visible metadata bound, storage UNKNOWN. Runtime archive verified; first native ABI probe failed missing export, cleanup PASS. No model loads/dispatch.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "c0690484d9d7ef8ef0647a4e4952a23e35991303",
+        "path": "docs/ann/NATIVE_CPU_PILOT_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-026",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Corrected run 52001515284 SUCCESS: upstream llama.cpp b13667 pinned SHA, actual CPU device memory total/free 17174360064/14572056576 bytes, native 1048576-byte allocator probe clear/free/backend free returned. 7/7 local custody tests. CPU ABI scope only; model load and GPU not tested. No paid runner.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "c0690484d9d7ef8ef0647a4e4952a23e35991303",
+        "path": "docs/ann/ggml_native_probe.py"
+      }
+    },
+    {
+      "id": "E-027",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Corrected Graphify local FRESH and remote identical tree: G01 676 admitted/669 modeled, 9184 nodes/27496 links; G02 813 files, 3 parsed/810 reused. Eleven graph blobs verified; native_probe micro source retrieved 4730 bytes, no omissions.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "c0690484d9d7ef8ef0647a4e4952a23e35991303",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-005",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-07 Windows native CPU ABI and bounded allocator closure PASS on free public runner. Remaining blockers: owner desktop offline, explicit real model/workload and authenticated model-specific budget/residency; GPU/UMA qualification pending. Do not replay CPU ABI. Resume on actual owner report/desktop, require authorization for any model load/inference.",
+      "links": [
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "c0690484d9d7ef8ef0647a4e4952a23e35991303",
+        "path": "docs/ann/NATIVE_CPU_PILOT_CONTRACT.md"
       }
     }
   ]
