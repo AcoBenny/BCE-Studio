@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 17/22 done. Ready: 1. In progress: 0. Waiting: 2.
+Tasks: 17/23 done. Ready: 1. In progress: 0. Waiting: 2.
 
 ## In Progress
 
@@ -12,25 +12,27 @@ None.
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-11 | partial | READY: product controller + concrete existing-runtime bounded arbitrary-prompt completion, explicit identity/resource/admission/release, single-model dedicated local Web UI and truthful telemetry. Preserve existing fixed pilot and 213/213 tests. Source integration can proceed without owner desktop; actual inference separately ANS-13Q. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Waiting
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| ANS-12 | planned | After ANS-11 real completion/release, integrate three actual role models with explicit AUTO/MANUAL/HYBRID selection, single residency and measured strategy reuse. Persist policy only after exact equivalence evidence; no invented speedup. | ANS-11 | ANS-11 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
-| ANS-13 | planned | Deliver dedicated local Web-First Navigator UI (not the converter): three model selectors, manual/auto/hybrid control, chat, clear route and telemetry, one-click launch, error/HOLD and release, local persistent map/policy reuse. Compare equivalent baseline/adaptive workloads; report quality and speed separately. No conversion or Stable promotion. | ANS-12 | ANS-12 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-12 | planned | After ANS-11 source integration: three independently configured roles, AUTO/MANUAL/HYBRID route selection, one owned resident model, bounded actual SSD observations, optional GPU route only with engine admission, opt-in localhost API/Hermes boundary. Missing routes visibly HOLD; no physical inference prerequisites for development. | ANS-11 | ANS-11 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-13 | planned | After ANS-12 source integration: ANN-only Windows x64 portable Alpha EXE/ZIP, transitive assets/deps, one-click launch, manifest and digests, clean-folder Windows smoke without model, durable verified artifact with direct link. Free First, cumulative USD 5 authorized, no model downloads/Rust build/converter/merge. Do not wait on owner desktop for package. | ANS-12 | ANS-12 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Blocked
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
-| ANS-07 | blocked | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
-| ANS-11 | blocked | Product First: existing llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Python 3.12.16 suite 213/213 PASS (8 pilot tests; mocked orchestration); local G01/G02 FRESH. Actual owner-local completion/release still NOT\_RUN; exact existing b13667 archive and supported GGUF required. No replay preflight, download or fallback. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-13Q | blocked | Owner physical acceptance only: once actual existing runtime/model available after ANS-13, bounded real completion + confirmed owned release, test real configured roles and optional GPU/Hermes if admitted, equivalent baseline/adaptive measurement before learning promotion. Owner desktop offline at prior audit; no replay preflight, no model downloads. Does not block source/build delivery. | ANS-13 | ANS-13 | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/ALPHA_PILOT.md) |
 
 ## Parked
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-01 | parked | Broad original engine recovery remains partial. PARK: existing exact reuse contracts recovered by ANS-03a–05; not required for experimental ANN Alpha. Resume only on demonstrated missing capability. |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-07 | parked | Physical owner provider qualification not done; duplicate gate consolidated into ANS-13Q. Existing CPU ABI/load/release evidence retained; no standalone repetitive preflight, no automatic qualification. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
 
 ## Done
 
@@ -75,6 +77,7 @@ None.
 | N-009 | active | ANS-09 registration is ephemeral read-only, no duplicate registry. Single explicit runtime artifact, three owner role slots, full model hash each unique path, exact prospective PolicyMemory scope only when host and same SSD volume known; no route candidate =&gt; no policy lookup/admission. Prior ANS-07c CPU historical receipt does not authorize owner host. Real live observer/ABI/engine budgets/residency remain HOLD; no inference. | ANS-09, ANS-07, ANS-07c | [880ac809](https://github.com/AcoBenny/BCE-Studio/blob/880ac809f57d6b4182fa1deb8581d0eed845b8e1/docs/ann/LOCAL_REGISTRATION_CONTRACT.md) |
 | N-010 | active | ANS-10 preflight uses one-time explicit private config, portable CLI and Windows CMD launcher, no installs; unique local digest-protected evidence, no authority or uploaded private reports. Optional existing PID only, native image match not loaded dependency or ABI proof. Provider boundary uses existing route-strategy and &lt;=2s engine-fit/lifecycle validation, no live adapter, no admission. Need actual owner report to select concrete already installed provider; prior ANS-07c historical runner scope unchanged. | ANS-10, ANS-07, ANS-07c | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/LOCAL_PREFLIGHT_CONTRACT.md) |
 | N-011 | active | UI audit: existing converter Web UI is separate; ANN has a command launcher and fixed-prompt CPU CLI only. Mission Control snapshot was stale, regenerated canonically: ANS-12 and ANS-13 WAITING, ANS-11 BLOCKED. Launcher selects first non-Store Python and lacks explicit &gt;=3.12 gate; runtime archive requirement and real Windows compatibility remain unresolved. Prioritize user-local runtime proof then dedicated UI; no CI required for this audit. | ANS-11, ANS-13 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ANS-Alpha-Pilot.cmd) |
+| N-012 | active | Root-cause product plan: Navigator synthetic-only, LocalBridge.generate permanent HOLD, pilot fixed Rapid CPU/prompt, rigid roster, narrow model map, optional read-only policy, no ANN UI/package. Reorder implementation before physical qualification; park ANS-01 and duplicate ANS-07, no false completions; read PRODUCT\_DELIVERY\_PLAN.md for precise steps/gates. | ANS-11, ANS-12, ANS-13, ANS-13Q | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/CHECKPOINT.md) |
 
 ## Decisions
 

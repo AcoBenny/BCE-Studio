@@ -6,8 +6,8 @@
     {
       "id": "ANS-01",
       "type": "task",
-      "status": "partial",
-      "summary": "Recover original BCE engines",
+      "status": "parked",
+      "summary": "Broad original engine recovery remains partial. PARK: existing exact reuse contracts recovered by ANS-03a–05; not required for experimental ANN Alpha. Resume only on demonstrated missing capability.",
       "links": [],
       "source": {
         "commit": "490133bdb298a4b42818f75d504f480cd97a3794",
@@ -549,8 +549,8 @@
     {
       "id": "ANS-07",
       "type": "task",
-      "status": "blocked",
-      "summary": "Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay.",
+      "status": "parked",
+      "summary": "Physical owner provider qualification not done; duplicate gate consolidated into ANS-13Q. Existing CPU ABI/load/release evidence retained; no standalone repetitive preflight, no automatic qualification.",
       "links": [
         "ANS-06"
       ],
@@ -985,8 +985,8 @@
     {
       "id": "ANS-11",
       "type": "task",
-      "status": "blocked",
-      "summary": "Product First: existing llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Python 3.12.16 suite 213/213 PASS (8 pilot tests; mocked orchestration); local G01/G02 FRESH. Actual owner-local completion/release still NOT_RUN; exact existing b13667 archive and supported GGUF required. No replay preflight, download or fallback.",
+      "status": "partial",
+      "summary": "READY: product controller + concrete existing-runtime bounded arbitrary-prompt completion, explicit identity/resource/admission/release, single-model dedicated local Web UI and truthful telemetry. Preserve existing fixed pilot and 213/213 tests. Source integration can proceed without owner desktop; actual inference separately ANS-13Q.",
       "links": [
         "ANS-10"
       ],
@@ -999,7 +999,7 @@
       "id": "ANS-12",
       "type": "task",
       "status": "planned",
-      "summary": "After ANS-11 real completion/release, integrate three actual role models with explicit AUTO/MANUAL/HYBRID selection, single residency and measured strategy reuse. Persist policy only after exact equivalence evidence; no invented speedup.",
+      "summary": "After ANS-11 source integration: three independently configured roles, AUTO/MANUAL/HYBRID route selection, one owned resident model, bounded actual SSD observations, optional GPU route only with engine admission, opt-in localhost API/Hermes boundary. Missing routes visibly HOLD; no physical inference prerequisites for development.",
       "links": [
         "ANS-11"
       ],
@@ -1012,7 +1012,7 @@
       "id": "ANS-13",
       "type": "task",
       "status": "planned",
-      "summary": "Deliver dedicated local Web-First Navigator UI (not the converter): three model selectors, manual/auto/hybrid control, chat, clear route and telemetry, one-click launch, error/HOLD and release, local persistent map/policy reuse. Compare equivalent baseline/adaptive workloads; report quality and speed separately. No conversion or Stable promotion.",
+      "summary": "After ANS-12 source integration: ANN-only Windows x64 portable Alpha EXE/ZIP, transitive assets/deps, one-click launch, manifest and digests, clean-folder Windows smoke without model, durable verified artifact with direct link. Free First, cumulative USD 5 authorized, no model downloads/Rust build/converter/merge. Do not wait on owner desktop for package.",
       "links": [
         "ANS-12"
       ],
@@ -1046,6 +1046,35 @@
       "source": {
         "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
         "path": "docs/ann/ANS-Alpha-Pilot.cmd"
+      }
+    },
+    {
+      "id": "ANS-13Q",
+      "type": "task",
+      "status": "blocked",
+      "summary": "Owner physical acceptance only: once actual existing runtime/model available after ANS-13, bounded real completion + confirmed owned release, test real configured roles and optional GPU/Hermes if admitted, equivalent baseline/adaptive measurement before learning promotion. Owner desktop offline at prior audit; no replay preflight, no model downloads. Does not block source/build delivery.",
+      "links": [
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687",
+        "path": "docs/ann/ALPHA_PILOT.md"
+      }
+    },
+    {
+      "id": "N-012",
+      "type": "note",
+      "status": "active",
+      "summary": "Root-cause product plan: Navigator synthetic-only, LocalBridge.generate permanent HOLD, pilot fixed Rapid CPU/prompt, rigid roster, narrow model map, optional read-only policy, no ANN UI/package. Reorder implementation before physical qualification; park ANS-01 and duplicate ANS-07, no false completions; read PRODUCT_DELIVERY_PLAN.md for precise steps/gates.",
+      "links": [
+        "ANS-11",
+        "ANS-12",
+        "ANS-13",
+        "ANS-13Q"
+      ],
+      "source": {
+        "commit": "3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687",
+        "path": "docs/ann/CHECKPOINT.md"
       }
     }
   ]
