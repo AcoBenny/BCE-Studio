@@ -206,9 +206,8 @@ class LocalBridge:
                 self._negotiate()
                 h.require(self._state_matches(self.adapter.state(), False), "HOLD_BACKEND_NOT_EMPTY")
                 expected_plan = None
+                n.select_request(mode, role=role, route=route, complexity=complexity, allowed_routes=allowed_routes)
                 if mode in ("auto", "hybrid"):
-                    h.require(role is None and route is None and complexity in h.COMPLEXITY, "invalid auto")
-                    h.require((mode == "hybrid") == (allowed_routes is not None), "hybrid requires explicit route allowlist")
                     advice = self.nav.advise(complexity) if allowed_routes is None else self.nav.advise(complexity, allowed_routes)
                     if advice["status"] != "ADVICE_ONLY":
                         return receipt(advice["status"], reason=advice)
@@ -216,8 +215,6 @@ class LocalBridge:
                     expected_plan = h.plan_contract_sha256(advice["candidate"])
                     selection = advice["selection_origin"]
                 else:
-                    h.require(mode == "manual" and role in h.ROLES and type(route) is str
-                              and complexity is None and allowed_routes is None, "invalid manual")
                     selection = "EXPLICIT_MANUAL"
                 runtime = stack.enter_context(HeldFile(self.runtime_file))
                 h.require(runtime.sha256 == self.expected_runtime, "HOLD_RUNTIME_IDENTITY")

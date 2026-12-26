@@ -22,6 +22,22 @@ def result(status, **extra):
                 neural_inference="NOT_RUN", physical_qualification="NOT_RUN", **extra)
 
 
+def select_request(mode, *, role=None, route=None, complexity=None, allowed_routes=None):
+    """Shared selection contract; choosing a role never admits a model or route."""
+    if mode in ("auto", "hybrid"):
+        h.require(role is None and route is None and complexity in h.COMPLEXITY,
+                  "invalid auto request")
+        h.require((mode == "hybrid") == (allowed_routes is not None),
+                  "hybrid requires explicit route allowlist")
+        if allowed_routes is not None:
+            h.route_allowlist(allowed_routes)
+        return h.COMPLEXITY[complexity]
+    h.require(mode == "manual" and role in h.ROLES and type(route) is str
+              and 0 < len(route) <= 128 and complexity is None and allowed_routes is None,
+              "invalid manual request")
+    return role
+
+
 def fixture_paths(folder):
     """Reuse the existing tiny GGUF test generator only in explicit synthetic CLI."""
     from test_model_map import fixture
@@ -120,9 +136,8 @@ class Navigator:
         expected = None
         expected_contract = None
         advice = None
+        select_request(mode, role=role, route=route, complexity=complexity, allowed_routes=allowed_routes)
         if mode in ("auto", "hybrid"):
-            h.require(role is None and route is None and complexity in h.COMPLEXITY, "invalid auto request")
-            h.require((mode == "hybrid") == (allowed_routes is not None), "hybrid requires explicit route allowlist")
             proposed = self.advise(complexity) if allowed_routes is None else self.advise(complexity, allowed_routes)
             if proposed["status"] != "ADVICE_ONLY":
                 return proposed
@@ -131,8 +146,6 @@ class Navigator:
             expected_contract = h.plan_contract_sha256(proposed["candidate"])
             selection, advice = proposed["selection_origin"], proposed["advice"]
         else:
-            h.require(mode == "manual" and role in h.ROLES and type(route) is str and complexity is None and allowed_routes is None,
-                      "invalid manual request")
             selection = "EXPLICIT_MANUAL"
         try:
             # Fresh source map identity before resource revalidation and reservation.

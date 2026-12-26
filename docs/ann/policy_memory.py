@@ -25,6 +25,18 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def scope_binding(fields, origin):
+    """Exact prospective scope, not an observation or admission authority."""
+    require(origin in ORIGINS and fields.get("role") in ROLES
+            and all(digest(fields.get(k)) for k in SCOPE_FIELDS)
+            and all(integer(fields.get(k)) and fields[k] > 0
+                    for k in ("prompt_tokens", "output_tokens")), "invalid policy scope")
+    scope = {k: fields[k] for k in SCOPE_FIELDS}
+    scope.update(role=fields["role"], prompt_tokens=fields["prompt_tokens"],
+                 output_tokens=fields["output_tokens"], origin=origin)
+    return scope
+
+
 def binding(plan, origin):
     """Trusted Governor plan input only; no raw prompts, names, scopes or leases persisted."""
     require(origin in ORIGINS and plan.get("schema") == PLAN_SCHEMA
@@ -35,9 +47,7 @@ def binding(plan, origin):
                   and len(plan["lease"]) == 32) or (plan["status"] == "CANDIDATE_PLAN_ONLY"
                   and plan.get("lease") is None))
             and all(k in plan for k in ROUTE_FIELDS), "invalid trusted plan binding")
-    scope = {k: plan[k] for k in SCOPE_FIELDS}
-    scope.update(role=plan["role"], prompt_tokens=plan["prompt_tokens"],
-                 output_tokens=plan["output_tokens"], origin=origin)
+    scope = scope_binding(plan, origin)
     route_sha = identity({k: plan[k] for k in ROUTE_FIELDS})
     key = identity([scope, route_sha])
     return scope, route_sha, key
