@@ -1011,8 +1011,8 @@
     {
       "id": "ANS-13",
       "type": "task",
-      "status": "in_progress",
-      "summary": "ANN portable packaging recipe and clean-extracted source smoke PASS (6 checks); Windows x64 executable job pending. Use model-free Windows standard runner only on explicit build marker; durable prerelease artifact after actual Windows smoke; no owner inference required.",
+      "status": "blocked",
+      "summary": "Verified durable source-only Alpha fallback ZIP; 6/6 real clean-extract UI/API smoke on Linux, Node JS syntax PASS. Windows x64 build request e3fef392422ccfd4db9c03619db5aa475a0b9a63 pushed once; no workflow run registered during bounded polling. BUILD_HOLD_NO_REGISTERED_RUN; no compiled EXE, Windows smoke or cost receipt. Do not retry unchanged; resume on actual registered job or owner Windows build.",
       "links": [
         "ANS-12"
       ],
@@ -1103,6 +1103,19 @@
       "source": {
         "commit": "12e36c11c4dca1d15fe69cdc348dee593d4177a1",
         "path": "docs/ann/package_alpha.py"
+      }
+    },
+    {
+      "id": "E-044",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Verified remote source fallback ZIP decoded and SHA256 matched e9fd8776c37797f09e85cf487e11c233ba45d168ac0fafbcc39f5bd50bd84e63; one standard public Windows build request pushed, no registered workflow run after bounded polling. Visual browser smoke NOT_RUN (Chromium binary missing); actual HTTP assets and JS syntax verified.",
+      "links": [
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "5502f56ee9751652a09ffd34d837a4405e93c403",
+        "path": "docs/ann/artifacts/build-evidence.json"
       }
     }
   ]
