@@ -1,9 +1,9 @@
 # AR09b owner-authorized single Windows job; technical/notice verified draft before lifecycle, prerelease only on final PASS.
-name: BCE AR09b lifecycle and durable experimental custody (once)
+name: BCE AR09d4 experimental Windows delivery (once)
 on:
   push:
     branches: [development/bce-llm-converter]
-    paths: ['.github/workflows/bce-ar09b-windows-once.yml']
+    paths: ['docs/converter/ar09d4-windows.request']
 permissions:
   contents: write
 concurrency:
@@ -11,10 +11,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '1374fff4f4250b66492a8e6f016cfb479db17dc0' && github.run_attempt == 1
+    if: >-
+      github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.head_commit.message == 'ci(ar09d4): authorized single free Windows qualification' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 30
     env:
+      BCE_QUALIFICATION_PARENT: ${{ github.event.before }}
       GIT_LFS_SKIP_SMUDGE: '1'
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -27,7 +29,7 @@ jobs:
         with:
           clean: false
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           lfs: false
       - name: Hash-pinned closure and experimental wrapper freeze
@@ -35,7 +37,12 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD^) -ne '1374fff4f4250b66492a8e6f016cfb479db17dc0') { throw 'Unexpected parent' }
+          $parent = (git rev-parse HEAD^).Trim()
+          if ((git rev-parse HEAD^^).Trim() -ne 'cb4ab123b6e9b8cb64b7bbeb8f2b1d079a972e9c') { throw 'Unexpected frozen base' }
+          if ($parent -ne $env:BCE_QUALIFICATION_PARENT) { throw 'Unexpected parent' }
+          if ((git diff --name-only 'cb4ab123b6e9b8cb64b7bbeb8f2b1d079a972e9c' HEAD^) -ne '.github/workflows/bce-ar09b-windows-once.yml') { throw 'Workflow-only preparation required' }
+          if ((git diff --name-only HEAD^ HEAD) -ne 'docs/converter/ar09d4-windows.request') { throw 'Request-only trigger required' }
+          if ((Get-Content -Raw 'docs/converter/ar09d4-windows.request').Trim() -ne 'source=cb4ab123b6e9b8cb64b7bbeb8f2b1d079a972e9c;version=1.0.0-ar09d4-experimental;free-only;one-attempt') { throw 'Unexpected request' }
           if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
           $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
           $evidence = Join-Path $stage evidence
@@ -72,9 +79,35 @@ jobs:
           $report.status='WRAPPER_READY_FOR_PACKAGE'
           Save-Report
           # Freeze receipt explicitly carried into package and evidence.
-          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') '1374fff4f4250b66492a8e6f016cfb479db17dc0' $stage prepare
+          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') $env:BCE_QUALIFICATION_PARENT $stage prepare
           if ($LASTEXITCODE -ne 0) { throw "Package qualification failed: $LASTEXITCODE" }
           exit 0
+      - name: Exact packaged Windows header preflight delta
+        id: header
+        if: success()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $runtime = Join-Path $stage 'package/payload/runtime/python.exe'
+          @'
+          import json,pathlib,runpy,sys,unittest
+          stage=pathlib.Path(sys.argv[1])
+          test=pathlib.Path(sys.argv[2])
+          app=stage/"package/payload/app"
+          sys.path[:0]=[str(app),str(app/"alpha")]
+          import start_center
+          assert pathlib.Path(start_center.__file__).resolve().parent==app.resolve()
+          scope=runpy.run_path(str(test))
+          cls=scope["ProductTests"]
+          methods=[name for name in unittest.defaultTestLoader.getTestCaseNames(cls) if name!="test_updated_manifest_matches_ux_payload"]
+          assert len(methods)==6
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(cls(name) for name in methods))
+          proof={"schema":"BCE-AR09D4-WINDOWS-HEADER-1","source_commit":__import__("os").environ["GITHUB_SHA"],"scope":"exact packaged runtime, synthetic fixtures only","checks":result.testsRun,"passed":result.testsRun-len(result.failures)-len(result.errors)-len(result.skipped),"status":"PASS" if result.wasSuccessful() and not result.skipped else "HOLD"}
+          (stage/"evidence/header-preflight.json").write_text(json.dumps(proof,indent=2),encoding="utf-8")
+          if proof["status"]!="PASS": raise SystemExit(1)
+          '@ | & $runtime -I -B - $stage (Join-Path $PWD 'app/alpha/tests/test_ar09d4_product.py')
+          if ($LASTEXITCODE -ne 0) { throw 'Packaged Windows header preflight failed' }
       - name: Actual notice and public experimental admission
         id: admission
         if: success()
@@ -142,17 +175,17 @@ jobs:
           $archive = Join-Path $stage BCE-Arena-Windows-x64-experimental.zip
           $report = Get-Content -Raw (Join-Path $evidence package-qualification.json) | ConvertFrom-Json
           $admission = Get-Content -Raw (Join-Path $evidence experimental-admission.json) | ConvertFrom-Json
-          if ($report.status -ne 'TECHNICAL_PASS_LIFECYCLE_PENDING' -or $report.installed_diagnostic.checks -ne 34 -or $admission.status -ne 'OWNER_EXPERIMENTAL_ELIGIBLE') { throw 'Qualification not eligible for public experimental custody' }
+          if ($report.status -ne 'TECHNICAL_PASS_LIFECYCLE_PENDING' -or $report.installed_diagnostic.checks -ne 34 -or $admission.status -ne 'OWNER_EXPERIMENTAL_ELIGIBLE' -or (Get-Content -Raw (Join-Path $evidence header-preflight.json) | ConvertFrom-Json).passed -ne 6) { throw 'Qualification not eligible for public experimental custody' }
           $hash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
           if ($hash -ne $report.archive.sha256) { throw 'Archive identity mismatch' }
-          $tag = "bce-ar09b-experimental-$env:GITHUB_RUN_ID"
+          $tag = "bce-ar09d4-experimental-$env:GITHUB_RUN_ID"
           $checksum = Join-Path $evidence SHA256SUMS.txt
           "$hash  BCE-Arena-Windows-x64-experimental.zip" | Set-Content -Encoding ascii $checksum
           $notes = "Owner-authorized DRAFT: technically qualified offline candidate, lifecycle checks pending. NOT FOR PUBLICATION until final qualification. NOT Stable; unsigned; independent and physical gates open."
           $technical = Join-Path $evidence technical-qualification.json
           Copy-Item (Join-Path $evidence package-qualification.json) $technical -ErrorAction Stop
-          $assets = @($archive,$checksum,$technical,(Join-Path $evidence package-manifest.json),(Join-Path $evidence source-manifest.json),(Join-Path $evidence installed-diagnostic.zip),(Join-Path $evidence notice-inventory.json),(Join-Path $evidence experimental-admission.json),(Join-Path $evidence qualification.json))
-          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --latest=false --title "BCE Arena AR09b Windows x64 experimental" --notes $notes
+          $assets = @($archive,$checksum,$technical,(Join-Path $evidence package-manifest.json),(Join-Path $evidence source-manifest.json),(Join-Path $evidence installed-diagnostic.zip),(Join-Path $evidence notice-inventory.json),(Join-Path $evidence experimental-admission.json),(Join-Path $evidence qualification.json),(Join-Path $evidence header-preflight.json))
+          & gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --prerelease --latest=false --title "BCE Studio AR09d4 Windows x64 experimental" --notes $notes
           if ($LASTEXITCODE -ne 0) { throw 'Draft release creation/upload failed' }
           $view = & gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName,isDraft,isPrerelease,url,assets
           if ($LASTEXITCODE -ne 0) { throw 'Draft release readback failed' }
@@ -176,7 +209,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
           $py = Join-Path $stage 'venv/Scripts/python.exe'
-          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') '1374fff4f4250b66492a8e6f016cfb479db17dc0' $stage lifecycle
+          & $py (Join-Path $PWD 'app/alpha/one_click_package.py') $env:BCE_QUALIFICATION_PARENT $stage lifecycle
           if ($LASTEXITCODE -ne 0) { throw 'Lifecycle qualification failed; verified draft remains in custody' }
       - name: Publish eligible prerelease and verify public readback
         id: custody
@@ -220,19 +253,18 @@ jobs:
           $proof = [ordered]@{ status='PUBLIC_EXPERIMENTAL_CUSTODY_VERIFIED'; tag=$tag; url=$info.url; direct_download_url=$publicURL; source_commit=$env:GITHUB_SHA; archive_sha256=$publicHash; bytes=(Get-Item $publicFile).Length; actual_download=$true; anonymous_download=$true; draft=$false; prerelease=$true; public=$true; assets=$info.assets }
           $proof | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 (Join-Path $evidence release-custody.json)
           Write-Host "Public experimental custody verified SHA256 $publicHash"
-      - name: Preserve build/qualification evidence
+      - name: Redacted final status (no Actions artifact storage)
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: bce-ar09b-evidence
-          path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/evidence/
-          retention-days: 7
-          if-no-files-found: warn
-      - name: Stage eligible archive only if durable prerelease custody failed
-        if: always() && steps.lifecycle.outcome == 'success' && steps.custody.outcome != 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: bce-ar09b-candidate-fallback
-          path: ${{ runner.temp }}/bce-package-${{ github.run_id }}/BCE-Arena-Windows-x64-experimental.zip
-          retention-days: 7
-          if-no-files-found: error
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "bce-package-$env:GITHUB_RUN_ID"
+          $e = Join-Path $stage evidence
+          foreach ($n in @('qualification.json','package-qualification.json','header-preflight.json','experimental-admission.json','release-custody.json')) {
+            $p = Join-Path $e $n
+            if (Test-Path $p) {
+              $v = Get-Content -Raw $p | ConvertFrom-Json
+              $out = [ordered]@{name=$n;status=$v.status;source_commit=$v.source_commit;checks=$v.checks;passed=$v.passed;archive=$v.archive;manifest_sha256=$v.manifest_sha256;source_manifest_sha256=$v.source_manifest_sha256;workspace_preserved=$v.workspace_preserved;archive_sha256=$v.archive_sha256;bytes=$v.bytes;tag=$v.tag}
+              if ($v.steps) { $out.steps=@($v.steps.PSObject.Properties | ForEach-Object { @{name=$_.Name;status=$_.Value.status} }) }
+              $out | ConvertTo-Json -Depth 6 -Compress | Write-Host
+            }
+          }
