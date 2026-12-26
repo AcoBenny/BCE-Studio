@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 6/8 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 6/8 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-03a | in\_progress | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-03a | planned | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
 
 ## Waiting
 
