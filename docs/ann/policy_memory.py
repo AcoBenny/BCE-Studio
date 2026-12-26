@@ -207,7 +207,13 @@ class PolicyMemory:
         # Read next time from the committed snapshot rather than treating in-memory write as a cold read.
         return len(raw)
 
+    def _current_scope(self, plan, snapshot):
+        require(plan["hardware_sha256"] == snapshot.get("hardware_sha256")
+                and plan["volume_sha256"] == snapshot.get("volume_sha256") == self.volume,
+                "HOLD_POLICY_HARDWARE_OR_VOLUME_CHANGED")
+
     def lookup(self, plan, origin, snapshot):
+        self._current_scope(plan, snapshot)
         _, _, key = binding(plan, origin)
         cap = self._budget(snapshot)
         with self._locked():
@@ -226,6 +232,7 @@ class PolicyMemory:
                 and receipt["exact_equivalent"] is True
                 and receipt["lease"] == plan["lease"] and receipt["strategy_sha256"] == key
                 and _metrics(receipt["metrics"]), "HOLD_OBSERVATION")
+        self._current_scope(plan, snapshot)
         event = identity([plan["lease"], key])
         cap = self._budget(snapshot, True)
         with self._locked():
@@ -267,6 +274,8 @@ class PolicyMemory:
         """Compare all candidate strategies only with >=2 equivalent observations each."""
         plans = tuple(plans)
         require(1 <= len(plans) <= 16, "candidate limit")
+        for plan in plans:
+            self._current_scope(plan, snapshot)
         bindings = [binding(p, origin) for p in plans]
         require(all(x[0] == bindings[0][0] for x in bindings) and len({x[2] for x in bindings}) == len(bindings),
                 "HOLD_INCOMPARABLE_SCOPE")

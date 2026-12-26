@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 11/13 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 11/13 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-06 | in\_progress | Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops. | ANS-05 |  | [9493c03f](https://github.com/AcoBenny/BCE-Studio/blob/9493c03f7984b033cb0fd8770108b2bb55ac4797/docs/ann/BACKEND_BRIDGE_CONTRACT.md) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-06 | planned | Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops. | ANS-05 |  | [9493c03f](https://github.com/AcoBenny/BCE-Studio/blob/9493c03f7984b033cb0fd8770108b2bb55ac4797/docs/ann/BACKEND_BRIDGE_CONTRACT.md) |
 
 ## Waiting
 
@@ -65,6 +66,7 @@ None.
 | D-002 | approved | Read-only model map: one canonical tensor table, macro dependencies and lazy micro ranges; unknown topology HOLD; full model fingerprint required for trusted persistence. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/gguf_inspector.py) |
 | D-003 | approved | Reuse exact SEARCH, Carrier/Ripple propagation and SPARK cache contracts only for validated dependency scheduling; neuron skipping and other approximations PARK. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/carrier_spark.py) |
 | D-004 | approved | Reuse resource admission and bounded SSD-first derived memory; observations scoped to model/runtime/hardware/workload; unknown actual GPU budget HOLD; no duplicate project database. | ANS-03 | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-RACA/cog004_resources.py) |
+| D-005 | approved | Universal Hardware Adaptive: no laptop-specific CPU/RAM/VRAM ceilings or vendor restriction. Windows Native first physical pilot only. Portable host metadata separate from exact backend admission; shared/unknown GPU memory HOLD, SSD-first policy, hardware-change identity isolation, AUTO/MANUAL/HYBRID explicit. | ANS-06 | [625c4ced](https://github.com/AcoBenny/BCE-Studio/blob/625c4ced169f6b73d7131f7294107fadd769f10e/docs/ann/HARDWARE_GOVERNOR_CONTRACT.md) |
 
 ## Evidence
 

@@ -10,16 +10,17 @@ No import of untrusted route/map JSON as authority. Trusted backend admission is
 the model map; a structural template is never a runtime admission. Synthetic fixture-admitted
 routes are not physical backend qualifications.
 
-## Target and admission
-Legion design target: 16 GiB RAM and 8 GiB VRAM maximum; actual visible totals/free budgets must
-be known and no higher than the target. Hardware, runtime, volume, exact request workload and
-model/map SHA identities supplied in-process by the trusted host; no hardware autodetection or
-attestation. Fresh sample <=2 seconds per COG004, exact engine/process/session scope, actual engine
-GPU budget for GPU/HYBRID (OS-only telemetry is insufficient). CPU can omit VRAM. SSD type and
-volume binding must be known, free storage and engine commit margin are required.
+## Universal Hardware Adaptive (ANS-06 supersedes ANS-03b target caps)
+No target-machine RAM/VRAM maxima or vendor restriction: actual visible positive totals, free
+bytes within those totals, and trusted exact hardware/runtime/volume/workload identities.
+Windows is the first physical pilot, not a product restriction. See UNIVERSAL_HARDWARE_CONTRACT.md
+for metadata discovery. Fresh engine sample <=2 seconds per COG004, exact engine/process/session
+scope, actual engine GPU budget plus explicit DEDICATED VRAM accounting for GPU/HYBRID.
+Shared/unknown GPU memory HOLD until a joint-memory allocator contract prevents double counting.
+CPU can omit VRAM. Known SSD or HDD and volume binding, free storage and engine commit margin
+are required for route planning. Persistent policy storage remains verified SSD-only.
 COG004 floors: RAM max(3 GiB, ceil(20% of visible total)), commit 2 GiB, VRAM 1 GiB for GPU,
-storage 256 MiB, even when incremental need is zero. At 16/8 GiB nominal these are approximately
-3.2 GiB and 1 GiB reserves, not guaranteed usable capacity. Incremental allocation is a trusted
+storage 256 MiB, even when incremental need is zero. Floors are safety policy, not hardware limits or guaranteed usable capacity. Incremental allocation is a trusted
 worst-case backend declaration: cold resident RAM/VRAM accounted, RAM covered by commit,
 existing source file size included in SSD resident accounting (not charged twice to free space),
 new storage separate. RESIDENT route conservatively covers source size in RAM+VRAM; DIRECT_SLICES
@@ -72,3 +73,9 @@ the saved execution-plan SHA, checks matching exact route/workload and fresh COG
 fit before simulated load. Returns ACTIVE_FIT_ONLY (no dispatch), not physical admission.
 Held source/runtime and unknown-effect lifecycle handled by backend_bridge.py; see
 BACKEND_BRIDGE_CONTRACT.md.
+
+ANS-06: preview(..., allowed_routes=[exact route names]) filters candidates before ranking;
+Navigator/LocalBridge hybrid mode requires this explicit nonempty constraint and exact caller
+complexity, never switches to a route outside the allowlist. CPU/GPU HYBRID placement is
+independent from selection mode. Governor still reserves exact manual route with expected
+plan binding; no alternate engine or real dispatch.

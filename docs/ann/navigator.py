@@ -10,7 +10,7 @@ import model_map as mm
 import policy_memory as pm
 
 SCHEMA = "BCE-ANN-NAVIGATOR-1"
-HW = h.identity(["LEGION", "RTX3070", "16GiB", "8GiB", "SYNTHETIC"])
+HW = h.identity(["ANN-HARDWARE-FIXTURE-V2", "SYNTHETIC"])
 VOL = h.identity(["SSD", "SYNTHETIC"])
 RT = h.identity(["ANN-SYNTHETIC-V1"])
 WORK = h.Workload(h.identity(["fixture-workload-v1"]), 32, 16)
@@ -47,7 +47,7 @@ class SyntheticAdapter:
     def sample(self):
         return dict(at=time.monotonic(), ram_total=16*h.GIB, ram=12*h.GIB, commit=12*h.GIB,
                     vram_total=8*h.GIB, vram=7*h.GIB, storage=50*h.GIB,
-                    scope="synthetic-engine-v1", origin=ORIGIN, gpu_scope="ACTUAL_ENGINE_BUDGET",
+                    scope="synthetic-engine-v1", origin=ORIGIN, gpu_scope="ACTUAL_ENGINE_BUDGET", vram_memory_kind="DEDICATED",
                     storage_medium="SSD", hardware_sha256=HW, volume_sha256=VOL)
 
     def routes(self, models, workload):
@@ -92,9 +92,9 @@ class Navigator:
         self.governor = h.Governor(self.models, self.adapter.routes(self.models, workload), HW)
         self.memory = pm.PolicyMemory(store_folder, VOL)
 
-    def advise(self, complexity):
+    def advise(self, complexity, allowed_routes=None):
         """Preview only, no lease or synthetic execution. Advice may not admit a route."""
-        preview = self.governor.preview(complexity=complexity, workload=self.workload)
+        preview = self.governor.preview(complexity=complexity, workload=self.workload, allowed_routes=allowed_routes)
         if preview["status"] != "CANDIDATES_ONLY":
             return result(preview["status"], reason=preview)
         candidates = preview["candidates"]
@@ -116,13 +116,14 @@ class Navigator:
                       selection_origin=source, advice=advice, candidate=chosen,
                       rejected=preview["rejected"])
 
-    def run(self, *, mode, role=None, route=None, complexity=None):
+    def run(self, *, mode, role=None, route=None, complexity=None, allowed_routes=None):
         expected = None
         expected_contract = None
         advice = None
-        if mode == "auto":
+        if mode in ("auto", "hybrid"):
             h.require(role is None and route is None and complexity in h.COMPLEXITY, "invalid auto request")
-            proposed = self.advise(complexity)
+            h.require((mode == "hybrid") == (allowed_routes is not None), "hybrid requires explicit route allowlist")
+            proposed = self.advise(complexity) if allowed_routes is None else self.advise(complexity, allowed_routes)
             if proposed["status"] != "ADVICE_ONLY":
                 return proposed
             role, route = proposed["role"], proposed["route"]
@@ -130,7 +131,7 @@ class Navigator:
             expected_contract = h.plan_contract_sha256(proposed["candidate"])
             selection, advice = proposed["selection_origin"], proposed["advice"]
         else:
-            h.require(mode == "manual" and role in h.ROLES and type(route) is str and complexity is None,
+            h.require(mode == "manual" and role in h.ROLES and type(route) is str and complexity is None and allowed_routes is None,
                       "invalid manual request")
             selection = "EXPLICIT_MANUAL"
         try:
@@ -215,21 +216,22 @@ def main(argv=None):
     parser.add_argument("--synthetic", action="store_true", required=True,
                         help="explicit synthetic-only adapter; real models unavailable")
     parser.add_argument("--store-dir", type=Path, required=True, help="existing private runtime SSD directory")
-    parser.add_argument("--mode", choices=("auto","manual"))
+    parser.add_argument("--mode", choices=("auto","manual","hybrid"))
     parser.add_argument("--complexity", choices=tuple(h.COMPLEXITY))
     parser.add_argument("--role", choices=h.ROLES)
     parser.add_argument("--route", choices=tuple(role+"-"+dev for role in h.ROLES for dev in ("CPU","GPU")))
+    parser.add_argument("--allow-route", action="append")
     a = parser.parse_args(argv)
     try:
         # CLI generates only small temporary synthetic GGUFs; no user model paths accepted.
         with tempfile.TemporaryDirectory(prefix="bce-ann-synthetic-") as temp:
             paths = fixture_paths(temp)
             if a.command == "demo":
-                h.require(not any((a.mode,a.complexity,a.role,a.route)), "demo has fixed fixture sequence")
+                h.require(not any((a.mode,a.complexity,a.role,a.route,a.allow_route)), "demo has fixed fixture sequence")
                 receipt = demo(paths, a.store_dir)
             else:
                 receipt = Navigator(paths, a.store_dir).run(mode=a.mode, role=a.role,
-                                                            route=a.route, complexity=a.complexity)
+                                                            route=a.route, complexity=a.complexity, allowed_routes=a.allow_route)
         print(json.dumps(receipt, sort_keys=True, ensure_ascii=True, allow_nan=False))
         return 0 if receipt["status"] in ("SYNTHETIC_COMPLETE","SYNTHETIC_DEMO_COMPLETE") else 2
     except (ValueError, OSError, TypeError, KeyError) as exc:

@@ -90,7 +90,11 @@ class PolicyTests(unittest.TestCase):
         for k in p.SCOPE_FIELDS:
             other = dict(plan, **{k:"e"*64})
             with self.subTest(field=k):
-                self.assertEqual(self.lookup(other)["status"], "MISS")
+                if k in ("hardware_sha256", "volume_sha256"):
+                    with self.assertRaisesRegex(ValueError, "HARDWARE_OR_VOLUME_CHANGED"):
+                        self.lookup(other)
+                else:
+                    self.assertEqual(self.lookup(other)["status"], "MISS")
         for kwargs in ({"prompt_tokens":33},{"output_tokens":17},{"role":"Mediu"},{"route":"other"},
                        {"scope":"new-engine"},{"planned_moves":(("RAM","VRAM",1,1,1),)},
                        {"cache_bytes":0},{"schedule":tuple(reversed(plan["schedule"]))}):

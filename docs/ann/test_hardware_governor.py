@@ -21,7 +21,7 @@ WORK = h.Workload("d" * 64, 32, 16)
 def snapshot(**kwargs):
     return dict(dict(at=time.monotonic(), ram_total=16*G, ram=12*G, commit=12*G,
                 vram_total=8*G, vram=7*G, storage=50*G, scope="fixture-engine",
-                origin="SYNTHETIC", gpu_scope="ACTUAL_ENGINE_BUDGET",
+                origin="SYNTHETIC", gpu_scope="ACTUAL_ENGINE_BUDGET", vram_memory_kind="DEDICATED",
                 storage_medium="SSD", hardware_sha256=HW, volume_sha256=VOL), **kwargs)
 
 
@@ -130,19 +130,31 @@ class HardwareTests(unittest.TestCase):
             (dict(gpu_scope="OS_ONLY"), "GPU_SCOPE_UNKNOWN"),
             (dict(vram=None), "HOLD_VRAM_TOTAL_UNKNOWN"),
             (dict(vram_total=None), "HOLD_VRAM_TOTAL_UNKNOWN"),
-            (dict(vram_total=9*G), "HOLD_VRAM_TOTAL_UNKNOWN"),
+            (dict(vram_total=6*G), "HOLD_VRAM_TOTAL_UNKNOWN"),
             (dict(vram=4*G), "CAPACITY_OR_RESERVE_VRAM"),
             (dict(ram=4*G), "CAPACITY_OR_RESERVE_RAM"),
             (dict(commit=None), "CAPACITY_OR_RESERVE_COMMIT"),
             (dict(storage=0), "CAPACITY_OR_RESERVE_STORAGE"),
-            (dict(storage_medium="unknown"), "HOLD_TARGET_OR_SSD_UNKNOWN"),
-            (dict(ram_total=32*G), "HOLD_TARGET_OR_SSD_UNKNOWN"),
+            (dict(storage_medium="unknown"), "HOLD_RAM_OR_STORAGE_UNKNOWN"),
+            (dict(ram_total=11*G), "HOLD_RAM_OR_STORAGE_UNKNOWN"),
             (dict(hardware_sha256="0"*64), "HOLD_HARDWARE_OR_VOLUME_SCOPE"),
             (dict(volume_sha256="0"*64), "HOLD_HARDWARE_OR_VOLUME_SCOPE")]:
             with self.subTest(overrides=overrides):
                 p = self.manual(self.governor(self.route(sample=lambda: snapshot(**overrides))))
                 self.assertEqual(p["status"], "HOLD_NO_ROUTE")
                 self.assertEqual(p["rejected"]["Rapid-GPU"], reason)
+
+    def test_universal_sizes_and_storage(self):
+        for ram, vram, medium in ((64,24,"SSD"),(12,6,"HDD"),(128,48,"SSD")):
+            with self.subTest(ram=ram,vram=vram,medium=medium):
+                r = self.route(sample=lambda: snapshot(ram_total=ram*G,ram=ram*G,
+                    vram_total=vram*G,vram=vram*G,storage_medium=medium))
+                self.assertEqual(self.manual(self.governor(r))["status"],"RESERVED_PLAN_ONLY")
+
+    def test_shared_gpu_never_double_counts_ram(self):
+        for kind in ("SHARED", "UNKNOWN", None):
+            p = self.manual(self.governor(self.route(sample=lambda: snapshot(vram_memory_kind=kind))))
+            self.assertEqual(p["rejected"]["Rapid-GPU"],"HOLD_SHARED_OR_UNKNOWN_GPU_MEMORY")
 
     def test_cpu_no_vram_required(self):
         p = self.manual(self.governor(self.route(device="CPU", sample=lambda: snapshot(vram=None,

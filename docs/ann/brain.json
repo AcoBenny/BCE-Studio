@@ -523,7 +523,7 @@
     {
       "id": "ANS-06",
       "type": "task",
-      "status": "planned",
+      "status": "in_progress",
       "summary": "Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops.",
       "links": [
         "ANS-05"
@@ -531,6 +531,19 @@
       "source": {
         "commit": "9493c03f7984b033cb0fd8770108b2bb55ac4797",
         "path": "docs/ann/BACKEND_BRIDGE_CONTRACT.md"
+      }
+    },
+    {
+      "id": "D-005",
+      "type": "decision",
+      "status": "approved",
+      "summary": "Universal Hardware Adaptive: no laptop-specific CPU/RAM/VRAM ceilings or vendor restriction. Windows Native first physical pilot only. Portable host metadata separate from exact backend admission; shared/unknown GPU memory HOLD, SSD-first policy, hardware-change identity isolation, AUTO/MANUAL/HYBRID explicit.",
+      "links": [
+        "ANS-06"
+      ],
+      "source": {
+        "commit": "625c4ced169f6b73d7131f7294107fadd769f10e",
+        "path": "docs/ann/HARDWARE_GOVERNOR_CONTRACT.md"
       }
     }
   ]

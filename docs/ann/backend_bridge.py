@@ -193,7 +193,7 @@ class LocalBridge:
                              state="LOADED_SIMULATED" if loaded else "EMPTY",
                              binding=self.binding if loaded else None)
 
-    def prepare(self, *, mode, role=None, route=None, complexity=None):
+    def prepare(self, *, mode, role=None, route=None, complexity=None, allowed_routes=None):
         with self.lock:
             if self.state != "IDLE":
                 return receipt("HOLD_BRIDGE_OCCUPIED", lifecycle=self.state)
@@ -203,9 +203,10 @@ class LocalBridge:
                 self._negotiate()
                 h.require(self._state_matches(self.adapter.state(), False), "HOLD_BACKEND_NOT_EMPTY")
                 expected_plan = None
-                if mode == "auto":
+                if mode in ("auto", "hybrid"):
                     h.require(role is None and route is None and complexity in h.COMPLEXITY, "invalid auto")
-                    advice = self.nav.advise(complexity)
+                    h.require((mode == "hybrid") == (allowed_routes is not None), "hybrid requires explicit route allowlist")
+                    advice = self.nav.advise(complexity) if allowed_routes is None else self.nav.advise(complexity, allowed_routes)
                     if advice["status"] != "ADVICE_ONLY":
                         return receipt(advice["status"], reason=advice)
                     role, route = advice["role"], advice["route"]
@@ -213,7 +214,7 @@ class LocalBridge:
                     selection = advice["selection_origin"]
                 else:
                     h.require(mode == "manual" and role in h.ROLES and type(route) is str
-                              and complexity is None, "invalid manual")
+                              and complexity is None and allowed_routes is None, "invalid manual")
                     selection = "EXPLICIT_MANUAL"
                 runtime = stack.enter_context(HeldFile(self.runtime_file))
                 h.require(runtime.sha256 == self.expected_runtime, "HOLD_RUNTIME_IDENTITY")

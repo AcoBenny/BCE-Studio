@@ -17,8 +17,6 @@ from model_map import SCHEMA
 
 ROLES = ("Rapid", "Mediu", "Complex")
 COMPLEXITY = {"simple": "Rapid", "medium": "Mediu", "complex": "Complex"}
-RAM_TARGET = 16 * GIB
-VRAM_TARGET = 8 * GIB
 MAX_CACHE = 16 * MIB
 MAX_PREFETCH = 8 * MIB
 PLAN_SCHEMA = "BCE-ANN-HARDWARE-1"
@@ -32,6 +30,13 @@ def plan_contract_sha256(plan):
     """Same execution-relevant binding as persistent policy, excluding origin/lease."""
     return identity({k: plan[k] for k in SCOPE_FIELDS + ROUTE_FIELDS +
                      ("role", "prompt_tokens", "output_tokens")})
+
+
+def route_allowlist(value):
+    require(type(value) in (tuple, list) and 1 <= len(value) <= 16
+            and all(type(x) is str and 0 < len(x) <= 128 for x in value)
+            and len(set(value)) == len(value), "invalid hybrid route allowlist")
+    return frozenset(value)
 
 
 def require(ok, message):
@@ -182,13 +187,16 @@ class Governor:
             s = dict(route.sample())
             if s.get("hardware_sha256") != self._hardware or s.get("volume_sha256") != route.volume_sha256:
                 return False, "HOLD_HARDWARE_OR_VOLUME_SCOPE", None
-            if (not integer(s.get("ram_total")) or not 0 < s["ram_total"] <= RAM_TARGET
-                    or s.get("storage_medium") != "SSD"):
-                return False, "HOLD_TARGET_OR_SSD_UNKNOWN", None
+            if (not integer(s.get("ram_total")) or s["ram_total"] <= 0
+                    or not integer(s.get("ram")) or s["ram"] > s["ram_total"]
+                    or s.get("storage_medium") not in ("SSD", "HDD")):
+                return False, "HOLD_RAM_OR_STORAGE_UNKNOWN", None
             if route.device != "CPU" and (not integer(s.get("vram_total"))
-                    or not 0 < s["vram_total"] <= VRAM_TARGET or not integer(s.get("vram"))
+                    or s["vram_total"] <= 0 or not integer(s.get("vram"))
                     or s["vram"] > s["vram_total"]):
                 return False, "HOLD_VRAM_TOTAL_UNKNOWN", None
+            if route.device != "CPU" and s.get("vram_memory_kind") != "DEDICATED":
+                return False, "HOLD_SHARED_OR_UNKNOWN_GPU_MEMORY", None
             b = route.backend(lambda: s)
             fit, reason, _ = Router((b,)).fit(b)
             return fit, reason, s
@@ -199,10 +207,12 @@ class Governor:
     def _hold(status, **extra):
         return dict(schema=PLAN_SCHEMA, status=status, dispatches=0, **extra)
 
-    def _candidates(self, role, workload, route_name=None):
+    def _candidates(self, role, workload, route_name=None, allowed=None):
         rejected, fitted = {}, []
         for r in self._routes:
             if r.role != role or r.workload != workload or (route_name is not None and r.name != route_name):
+                continue
+            if allowed is not None and r.name not in allowed:
                 continue
             ok, reason, sample = self._fit(r)
             if ok:
@@ -234,15 +244,16 @@ class Governor:
                     sample_at=sample["at"], margins=margins(sample, True)[0], rejected=rejected,
                     runtime_status="NOT_DISPATCHED", physical_residency="NOT_VERIFIED")
 
-    def preview(self, *, complexity, workload):
+    def preview(self, *, complexity, workload, allowed_routes=None):
         """Read-only auto candidates; no logical reservation or lease is created."""
         require(type(workload) is Workload and workload.valid() and complexity in COMPLEXITY,
                 "invalid preview request")
         role = COMPLEXITY[complexity]
+        allowed = None if allowed_routes is None else route_allowlist(allowed_routes)
         with self._lock:
             if self._active is not None:
                 return self._hold("HOLD_RESIDENT_ACTIVE", active_role=self._active[1])
-            fitted, rejected = self._candidates(role, workload)
+            fitted, rejected = self._candidates(role, workload, allowed=allowed)
             if not fitted:
                 return self._hold("HOLD_NO_ROUTE", role=role, rejected=rejected)
             if len({r.runtime_sha256 for r, _, _ in fitted}) != 1:
@@ -250,7 +261,7 @@ class Governor:
             baseline = self._choice(fitted)
             return dict(schema=PLAN_SCHEMA, status="CANDIDATES_ONLY", dispatches=0, role=role,
                         baseline_route=baseline[0].name if baseline else None, rejected=rejected,
-                        candidates=[self._plan(r, score, sample, fitted, rejected, "auto", None)
+                        candidates=[self._plan(r, score, sample, fitted, rejected, "hybrid" if allowed else "auto", None)
                                     for r, score, sample in fitted])
 
     def reserve(self, *, mode, workload, role=None, route_name=None, complexity=None, expected_plan_sha256=None):
