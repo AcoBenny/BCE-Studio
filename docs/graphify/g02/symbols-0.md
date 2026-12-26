@@ -393,11 +393,11 @@
 
 - L19–21:0 `_path` (FunctionDef)
 - L24–30:0 `_host` (FunctionDef)
-- L33–133:0 `register` (FunctionDef)
-- L136–163:0 `main` (FunctionDef)
+- L33–146:0 `register` (FunctionDef)
+- L149–177:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_local_registration`
 - L24 G01 `docs_ann_local_registration_host`
-- L136 G01 `docs_ann_local_registration_main`
+- L149 G01 `docs_ann_local_registration_main`
 - L19 G01 `docs_ann_local_registration_path`
 - L1 G01 `docs_ann_local_registration_rationale_1`
 - L35 G01 `docs_ann_local_registration_rationale_35`

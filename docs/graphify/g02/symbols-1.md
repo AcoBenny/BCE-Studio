@@ -356,6 +356,45 @@
 - L19 G01 `docs_ann_test_hardware_discovery_hostprobe_init`
 - L1 G01 `docs_ann_test_hardware_discovery_rationale_1`
 
+## docs/ann/test_local_preflight.py
+
+- L22–204:0 `PreflightTests` (ClassDef)
+- L23–43:4 `PreflightTests.setUp` (FunctionDef)
+- L45–47:4 `PreflightTests.report` (FunctionDef)
+- L49–68:4 `PreflightTests.test_export_and_no_overwrite_no_paths` (FunctionDef)
+- L70–76:4 `PreflightTests.test_manual_hybrid_mode_and_no_fallback` (FunctionDef)
+- L78–85:4 `PreflightTests.test_invalid_claims_and_paths_no_probe` (FunctionDef)
+- L87–93:4 `PreflightTests.test_duplicate_oversized_and_invalid_pid` (FunctionDef)
+- L95–99:4 `PreflightTests.test_invalid_report_digest` (FunctionDef)
+- L101–105:4 `PreflightTests.test_missing_model_stays_hold_and_exportable` (FunctionDef)
+- L108–116:4 `PreflightTests.test_live_existing_python_witness_not_backend` (FunctionDef)
+- L118–123:4 `PreflightTests.test_process_witness_failure_is_hold` (FunctionDef)
+- L125–159:4 `PreflightTests.observation` (FunctionDef)
+- L161–166:4 `PreflightTests.test_observer_contract_match_is_not_authority` (FunctionDef)
+- L168–178:4 `PreflightTests.test_mismatch_and_unselected_route_hold` (FunctionDef)
+- L180–185:4 `PreflightTests.test_incomplete_roster_is_not_candidate` (FunctionDef)
+- L187–199:4 `PreflightTests.test_unknown_abi_stale_and_resident_hold` (FunctionDef)
+- L201–204:4 `PreflightTests.test_cli_exports_hold_not_success` (FunctionDef)
+- L1 G01 `docs_ann_test_local_preflight`
+- L22 G01 `docs_ann_test_local_preflight_preflighttests`
+- L125 G01 `docs_ann_test_local_preflight_preflighttests_observation`
+- L45 G01 `docs_ann_test_local_preflight_preflighttests_report`
+- L23 G01 `docs_ann_test_local_preflight_preflighttests_setup`
+- L201 G01 `docs_ann_test_local_preflight_preflighttests_test_cli_exports_hold_not_success`
+- L87 G01 `docs_ann_test_local_preflight_preflighttests_test_duplicate_oversized_and_invalid_pid`
+- L49 G01 `docs_ann_test_local_preflight_preflighttests_test_export_and_no_overwrite_no_paths`
+- L180 G01 `docs_ann_test_local_preflight_preflighttests_test_incomplete_roster_is_not_candidate`
+- L78 G01 `docs_ann_test_local_preflight_preflighttests_test_invalid_claims_and_paths_no_probe`
+- L95 G01 `docs_ann_test_local_preflight_preflighttests_test_invalid_report_digest`
+- L108 G01 `docs_ann_test_local_preflight_preflighttests_test_live_existing_python_witness_not_backend`
+- L70 G01 `docs_ann_test_local_preflight_preflighttests_test_manual_hybrid_mode_and_no_fallback`
+- L168 G01 `docs_ann_test_local_preflight_preflighttests_test_mismatch_and_unselected_route_hold`
+- L101 G01 `docs_ann_test_local_preflight_preflighttests_test_missing_model_stays_hold_and_exportable`
+- L161 G01 `docs_ann_test_local_preflight_preflighttests_test_observer_contract_match_is_not_authority`
+- L118 G01 `docs_ann_test_local_preflight_preflighttests_test_process_witness_failure_is_hold`
+- L187 G01 `docs_ann_test_local_preflight_preflighttests_test_unknown_abi_stale_and_resident_hold`
+- L1 G01 `docs_ann_test_local_preflight_rationale_1`
+
 ## research/bce-executable-memory/BCE-008-B/core.py
 
 - L7–7:0 `var` (FunctionDef)

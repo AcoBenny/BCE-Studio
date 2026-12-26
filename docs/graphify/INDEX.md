@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 597 |
+| docs | 634 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -158,11 +158,13 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/gguf_metadata_probe.py` — 20 / 37
 - `docs/ann/hardware_discovery.py` — 26 / 80
 - `docs/ann/hardware_governor.py` — 33 / 76
-- `docs/ann/local_registration.py` — 7 / 32
+- `docs/ann/local_preflight.py` — 12 / 50
+- `docs/ann/local_registration.py` — 7 / 33
 - `docs/ann/model_map.py` — 18 / 50
 - `docs/ann/navigator.py` — 22 / 64
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 28 / 91
+- `docs/ann/provider_observer.py` — 6 / 15
 - `docs/ann/real_model_probe.py` — 32 / 133
 - `docs/ann/retrieval.py` — 17 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
@@ -171,6 +173,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_gguf_metadata_probe.py` — 12 / 38
 - `docs/ann/test_hardware_discovery.py` — 27 / 74
 - `docs/ann/test_hardware_governor.py` — 32 / 119
+- `docs/ann/test_local_preflight.py` — 19 / 66
 - `docs/ann/test_local_registration.py` — 19 / 49
 - `docs/ann/test_mission.py` — 12 / 32
 - `docs/ann/test_model_map.py` — 29 / 94

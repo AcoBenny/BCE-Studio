@@ -263,6 +263,29 @@
 - L182 G01 `docs_ann_brain_verify_source`
 - L186 G01 `docs_ann_brain_verify_source_run`
 
+## docs/ann/local_preflight.py
+
+- L23–28:0 `_pairs` (FunctionDef)
+- L31–33:0 `_fields` (FunctionDef)
+- L36–39:0 `_path` (FunctionDef)
+- L42–45:0 `_route` (FunctionDef)
+- L48–89:0 `load_config` (FunctionDef)
+- L92–104:0 `preflight` (FunctionDef)
+- L107–123:0 `export_report` (FunctionDef)
+- L126–140:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_local_preflight`
+- L107 G01 `docs_ann_local_preflight_export_report`
+- L31 G01 `docs_ann_local_preflight_fields`
+- L48 G01 `docs_ann_local_preflight_load_config`
+- L126 G01 `docs_ann_local_preflight_main`
+- L23 G01 `docs_ann_local_preflight_pairs`
+- L36 G01 `docs_ann_local_preflight_path`
+- L92 G01 `docs_ann_local_preflight_preflight`
+- L1 G01 `docs_ann_local_preflight_rationale_1`
+- L108 G01 `docs_ann_local_preflight_rationale_108`
+- L49 G01 `docs_ann_local_preflight_rationale_49`
+- L42 G01 `docs_ann_local_preflight_route`
+
 ## docs/ann/pilot_qualification.py
 
 - L30–77:0 `native_header` (FunctionDef)

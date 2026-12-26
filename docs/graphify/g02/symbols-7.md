@@ -231,6 +231,17 @@
 - L63 G01 `docs_ann_navigator_syntheticadapter_sample`
 - L52 G01 `docs_ann_navigator_trace_digest`
 
+## docs/ann/provider_observer.py
+
+- L10–28:0 `requirements` (FunctionDef)
+- L31–68:0 `assess_candidate` (FunctionDef)
+- L1 G01 `docs_ann_provider_observer`
+- L31 G01 `docs_ann_provider_observer_assess_candidate`
+- L1 G01 `docs_ann_provider_observer_rationale_1`
+- L11 G01 `docs_ann_provider_observer_rationale_11`
+- L32 G01 `docs_ann_provider_observer_rationale_32`
+- L10 G01 `docs_ann_provider_observer_requirements`
+
 ## docs/ann/real_model_probe.py
 
 - L47–51:0 `Perf` (ClassDef)
