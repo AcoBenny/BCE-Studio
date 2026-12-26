@@ -1,5 +1,5 @@
 # Owner authorized ANS-07 blocker remediation; one public-repo standard Windows CPU job.
-name: ANN-07 pinned native CPU ABI and allocator pilot (once)
+name: ANN-07 corrected native CPU ABI and allocator pilot (once)
 on:
   push:
     branches: [research/bce-adaptive-neural-navigator]
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '771d0a3d01f6aa52c7ce179ea62d65136c96a826' && github.run_attempt == 1
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '6f437f2260cf12f6f63fe47ae1b3511b34d878fa' && github.run_attempt == 1
     runs-on: windows-2022
     timeout-minutes: 12
     env:
@@ -32,17 +32,13 @@ jobs:
             research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
             research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
           sparse-checkout-cone-mode: false
-      - name: Windows native process and host metadata witness
+      - name: Bind exact corrected source
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD^) -ne '771d0a3d01f6aa52c7ce179ea62d65136c96a826') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD^) -ne '6f437f2260cf12f6f63fe47ae1b3511b34d878fa') { throw 'Unexpected parent' }
           if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
-          $env:PYTHONPATH = Join-Path $PWD 'docs/ann'
-          py -3.12 -B -m unittest test_pilot_qualification.PilotTests.test_real_native_artifact test_pilot_qualification.PilotTests.test_real_process_witness -v
-          if ($LASTEXITCODE -ne 0) { throw 'Actual Windows native witness failed' }
-          py -3.12 -B -c "import hardware_discovery as d; from pathlib import Path; import json; h=d.discover(Path.cwd()); print(json.dumps({'schema':'BCE-ANN-WINDOWS-HOST-SMOKE-1','os':h['os']['system'],'ram_known':h['ram']['total_bytes'] is not None,'storage_medium':h['storage']['medium'],'identity_status':h['identity_status'],'engine_budget':h['engine_budget'],'real_dispatches':0}))"
-          if ($LASTEXITCODE -ne 0) { throw 'Host probe failed' }
+          # Windows host/process witness already PASS in run 52001157906; no replay.
       - name: Acquire pinned upstream CPU runtime only
         shell: pwsh
         run: |

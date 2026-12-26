@@ -65,12 +65,15 @@ def extract_verified(archive, folder):
         f.seek(0)
         h.require(hashlib.file_digest(f,"sha256").hexdigest()==ARCHIVE_SHA,"HOLD_ARCHIVE_CHANGED")
     matches=list(Path(folder).rglob("ggml.dll"))
-    h.require(len(matches)==1 and (matches[0].parent/"llama.dll").is_file(),"HOLD_RELEASE_LAYOUT")
+    h.require(len(matches)==1 and all((matches[0].parent/name).is_file() for name in ("llama.dll","ggml-base.dll")),"HOLD_RELEASE_LAYOUT")
     return matches[0].parent
 
 
 def function(lib,name,args,result):
-    f=getattr(lib,name)
+    try:
+        f=getattr(lib,name)
+    except AttributeError as exc:
+        raise ValueError("HOLD_MISSING_EXPORT:"+name) from exc
     f.argtypes=args
     f.restype=result
     return f
@@ -90,7 +93,7 @@ def native_probe(folder):
     h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
               "HOLD_PINNED_BUILD_HOST")
     folder=Path(folder).resolve()
-    dlls={name:folder/name for name in ("ggml.dll","llama.dll")}
+    dlls={name:folder/name for name in ("ggml-base.dll","ggml.dll","llama.dll")}
     fingerprints={}
     for name,path in dlls.items():
         with path.open("rb") as f:
@@ -100,6 +103,7 @@ def native_probe(folder):
         fingerprints[name]=file_sha(path)
     # Official pinned bundle, absolute DLL paths, process-local DLL search scope.
     with os.add_dll_directory(str(folder)):
+        core=C.CDLL(str(dlls["ggml-base.dll"]))
         gg=C.CDLL(str(dlls["ggml.dll"]))
         llama=C.CDLL(str(dlls["llama.dll"]))
         ptr=C.c_void_p
@@ -109,14 +113,14 @@ def native_probe(folder):
         load=function(gg,"ggml_backend_load_all_from_path",[C.c_char_p],None)
         count=function(gg,"ggml_backend_dev_count",[],size)
         get=function(gg,"ggml_backend_dev_get",[size],ptr)
-        kind=function(gg,"ggml_backend_dev_type",[ptr],C.c_int)
-        mem=function(gg,"ggml_backend_dev_memory",[ptr,C.POINTER(size),C.POINTER(size)],None)
-        init=function(gg,"ggml_backend_dev_init",[ptr,C.c_char_p],ptr)
-        free=function(gg,"ggml_backend_free",[ptr],None)
-        allocate=function(gg,"ggml_backend_alloc_buffer",[ptr,size],ptr)
-        buffer_size=function(gg,"ggml_backend_buffer_get_size",[ptr],size)
-        clear=function(gg,"ggml_backend_buffer_clear",[ptr,C.c_uint8],None)
-        buffer_free=function(gg,"ggml_backend_buffer_free",[ptr],None)
+        kind=function(core,"ggml_backend_dev_type",[ptr],C.c_int)
+        mem=function(core,"ggml_backend_dev_memory",[ptr,C.POINTER(size),C.POINTER(size)],None)
+        init=function(core,"ggml_backend_dev_init",[ptr,C.c_char_p],ptr)
+        free=function(core,"ggml_backend_free",[ptr],None)
+        allocate=function(core,"ggml_backend_alloc_buffer",[ptr,size],ptr)
+        buffer_size=function(core,"ggml_backend_buffer_get_size",[ptr],size)
+        clear=function(core,"ggml_backend_buffer_clear",[ptr,C.c_uint8],None)
+        buffer_free=function(core,"ggml_backend_buffer_free",[ptr],None)
         # Registry load & init do not open a model, allocate weights, start a server or infer.
         load(str(folder).encode("utf-8"))
         init_llama()

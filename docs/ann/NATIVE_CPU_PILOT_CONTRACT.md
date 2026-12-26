@@ -32,3 +32,14 @@ private work directory; caller/runner cleans extracted files after process exit.
 before native loading; no arbitrary DLL path import. No real provider model loading until
 separate authorization. Six new local fixture-only custody/shape tests; actual CI evidence
 to be recorded independently. Context7 PARK.
+
+First job 52001157906 (job 160781476763) Windows two native identity tests PASS, host RAM
+known/identity visible metadata bound, storage UNKNOWN; runtime archive verified 27,763,086
+bytes, native probe HOLD AttributeError (missing export not named in initial receipt),
+cleanup PASS. Root cause hypothesis supported by upstream ggml CMake build:
+https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/CMakeLists.txt — registry
+functions are in ggml.dll, device/allocator functions in ggml-base.dll. Corrected explicit
+library-specific bindings, pin/verify third DLL, missing export diagnostics. One materially
+changed retry on public runner, no prior Windows identity/host witness replay. Reacquire same
+pinned archive only because first disposable VM cleaned it; no model, paid runner, artifact
+or inference. Two total source-gated attempts maximum; no unchanged retry.

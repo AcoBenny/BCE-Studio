@@ -32,9 +32,13 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(list(self.out.iterdir()),[])
 
     def test_verified_layout_fixture_only(self):
-        digest=self.archive_with([("bin/ggml.dll",b"fixture"),("bin/llama.dll",b"fixture")])
+        digest=self.archive_with([("bin/ggml.dll",b"fixture"),("bin/llama.dll",b"fixture"),("bin/ggml-base.dll",b"fixture")])
         with patch.object(p,"ARCHIVE_SHA",digest):
             self.assertEqual(p.extract_verified(self.archive,self.out),self.out/"bin")
+
+    def test_missing_export_named(self):
+        with self.assertRaisesRegex(ValueError,"HOLD_MISSING_EXPORT:ggml_backend_dev_memory"):
+            p.function(object(),"ggml_backend_dev_memory",[],None)
 
     def test_escape_refused(self):
         digest=self.archive_with([("../escape.dll",b"fixture")])
