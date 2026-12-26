@@ -211,6 +211,32 @@
 - L83 G01 `app_tests_test_arena_integration_server_page`
 - L52 G01 `app_tests_test_arena_integration_server_stop`
 
+## docs/ann/brain.py
+
+- L20–51:0 `validate` (FunctionDef)
+- L53–58:0 `search` (FunctionDef)
+- L60–74:0 `traverse` (FunctionDef)
+- L76–87:0 `set_status` (FunctionDef)
+- L89–95:0 `render` (FunctionDef)
+- L90–91:4 `render.esc` (FunctionDef)
+- L97–110:0 `locator` (FunctionDef)
+- L112–119:0 `atomic_write` (FunctionDef)
+- L121–127:0 `branch_guard` (FunctionDef)
+- L129–175:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_brain`
+- L112 G01 `docs_ann_brain_atomic_write`
+- L121 G01 `docs_ann_brain_branch_guard`
+- L97 G01 `docs_ann_brain_locator`
+- L129 G01 `docs_ann_brain_main`
+- L1 G01 `docs_ann_brain_rationale_1`
+- L98 G01 `docs_ann_brain_rationale_98`
+- L89 G01 `docs_ann_brain_render`
+- L90 G01 `docs_ann_brain_render_esc`
+- L53 G01 `docs_ann_brain_search`
+- L76 G01 `docs_ann_brain_set_status`
+- L60 G01 `docs_ann_brain_traverse`
+- L20 G01 `docs_ann_brain_validate`
+
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 
 - L9–16:0 `fixture` (FunctionDef)

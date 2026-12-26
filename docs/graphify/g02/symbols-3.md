@@ -208,6 +208,40 @@
 - L129 G01 `app_tests_test_start_center_startcenter_test_real_c17_start_no_generation_and_graceful_stop`
 - L97 G01 `app_tests_test_start_center_startcenter_test_real_symbolic_start_and_graceful_stop`
 
+## docs/ann/test_brain.py
+
+- L10–70:0 `BrainTests` (ClassDef)
+- L11–12:4 `BrainTests.setUp` (FunctionDef)
+- L13–14:4 `BrainTests.test_valid` (FunctionDef)
+- L15–17:4 `BrainTests.test_duplicate` (FunctionDef)
+- L18–20:4 `BrainTests.test_branch` (FunctionDef)
+- L21–23:4 `BrainTests.test_dangling` (FunctionDef)
+- L24–25:4 `BrainTests.test_search` (FunctionDef)
+- L26–29:4 `BrainTests.test_traverse` (FunctionDef)
+- L30–33:4 `BrainTests.test_status` (FunctionDef)
+- L34–35:4 `BrainTests.test_dependency` (FunctionDef)
+- L36–38:4 `BrainTests.test_render` (FunctionDef)
+- L40–43:4 `BrainTests.test_reopen_dependency` (FunctionDef)
+- L44–48:4 `BrainTests.test_locator` (FunctionDef)
+- L49–70:4 `BrainTests.test_cli_mission_sync_and_branch` (FunctionDef)
+- L56–58:12 `BrainTests.test_cli_mission_sync_and_branch.cmd` (FunctionDef)
+- L1 G01 `docs_ann_test_brain`
+- L10 G01 `docs_ann_test_brain_braintests`
+- L11 G01 `docs_ann_test_brain_braintests_setup`
+- L18 G01 `docs_ann_test_brain_braintests_test_branch`
+- L49 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch`
+- L56 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch_cmd`
+- L21 G01 `docs_ann_test_brain_braintests_test_dangling`
+- L34 G01 `docs_ann_test_brain_braintests_test_dependency`
+- L15 G01 `docs_ann_test_brain_braintests_test_duplicate`
+- L44 G01 `docs_ann_test_brain_braintests_test_locator`
+- L36 G01 `docs_ann_test_brain_braintests_test_render`
+- L40 G01 `docs_ann_test_brain_braintests_test_reopen_dependency`
+- L24 G01 `docs_ann_test_brain_braintests_test_search`
+- L30 G01 `docs_ann_test_brain_braintests_test_status`
+- L26 G01 `docs_ann_test_brain_braintests_test_traverse`
+- L13 G01 `docs_ann_test_brain_braintests_test_valid`
+
 ## research/bce-executable-memory/BCE-008-B/serve.py
 
 - L8–40:0 `serve` (FunctionDef)
