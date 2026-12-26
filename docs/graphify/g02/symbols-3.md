@@ -63,6 +63,35 @@
 - L6 G01 `app_alpha_installed_probe_main`
 - L1 G01 `app_alpha_installed_probe_rationale_1`
 
+## app/alpha/tests/test_ar09d1_adapter_contract.py
+
+- L23–116:0 `AdapterContract` (ClassDef)
+- L24–27:4 `AdapterContract.setUp` (FunctionDef)
+- L28–31:4 `AdapterContract.profile` (FunctionDef)
+- L32–35:4 `AdapterContract.fixture` (FunctionDef)
+- L36–45:4 `AdapterContract.test_exact_immutable_registry` (FunctionDef)
+- L46–51:4 `AdapterContract.test_descriptor_matches_legacy_decoder` (FunctionDef)
+- L52–66:4 `AdapterContract.test_legacy_plan_and_header_identity` (FunctionDef)
+- L67–73:4 `AdapterContract.test_binding_changes_with_runtime_and_profile` (FunctionDef)
+- L74–86:4 `AdapterContract.test_reserved_and_unknown_fail_closed` (FunctionDef)
+- L87–91:4 `AdapterContract.test_tokenizer_gate` (FunctionDef)
+- L92–113:4 `AdapterContract.test_source_free_c17_hybrid_legacy_identity` (FunctionDef)
+- L114–116:4 `AdapterContract.test_receipt_digest_allowlist` (FunctionDef)
+- L1 G01 `app_alpha_tests_test_ar09d1_adapter_contract`
+- L23 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract`
+- L32 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_fixture`
+- L28 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_profile`
+- L24 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_setup`
+- L67 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_binding_changes_with_runtime_and_profile`
+- L46 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_descriptor_matches_legacy_decoder`
+- L36 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_exact_immutable_registry`
+- L52 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_legacy_plan_and_header_identity`
+- L114 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_receipt_digest_allowlist`
+- L74 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_reserved_and_unknown_fail_closed`
+- L92 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_source_free_c17_hybrid_legacy_identity`
+- L87 G01 `app_alpha_tests_test_ar09d1_adapter_contract_adaptercontract_test_tokenizer_gate`
+- L1 G01 `app_alpha_tests_test_ar09d1_adapter_contract_rationale_1`
+
 ## app/ar02d_build.py
 
 - L26–28:0 `run` (FunctionDef)

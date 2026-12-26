@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 592 |
+| app | 606 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -47,7 +47,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | research/bce-executable-memory/BCE-FCR012 | 55 |
 | research/bce-executable-memory/BCE-FCR013 | 49 |
 | research/bce-executable-memory/BCE-FCR014 | 62 |
-| research/bce-executable-memory/BCE-FCR015 | 804 |
+| research/bce-executable-memory/BCE-FCR015 | 811 |
 | research/bce-executable-memory/BCE-RACA | 1280 |
 | research/bce-executable-memory/BCE-SDM-001 | 52 |
 | research/bce-executable-memory/BCE-SDM-002 | 85 |
@@ -111,6 +111,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/alpha/tests/test_ar09c1_commands.py` — 6 / 12
 - `app/alpha/tests/test_ar09c2_ux.py` — 13 / 30
 - `app/alpha/tests/test_ar09c3_diagnostics.py` — 24 / 55
+- `app/alpha/tests/test_ar09d1_adapter_contract.py` — 14 / 37
 - `app/alpha/tests/test_automation.py` — 12 / 33
 - `app/alpha/windows_qualification.py` — 11 / 31
 - `app/ar02d_build.py` — 18 / 75
@@ -389,7 +390,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/BCE-FCR015/adaptive_contextual.py` — 22 / 59
 - `research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py` — 21 / 45
 - `research/bce-executable-memory/BCE-FCR015/adaptive_memory.py` — 33 / 94
-- `research/bce-executable-memory/BCE-FCR015/brain_container.py` — 77 / 247
+- `research/bce-executable-memory/BCE-FCR015/brain_container.py` — 77 / 250
 - `research/bce-executable-memory/BCE-FCR015/brain_session.py` — 29 / 61
 - `research/bce-executable-memory/BCE-FCR015/c25_scope.py` — 6 / 7
 - `research/bce-executable-memory/BCE-FCR015/carrier_spark.py` — 17 / 53
@@ -400,14 +401,14 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/BCE-FCR015/contextual_operator.py` — 21 / 58
 - `research/bce-executable-memory/BCE-FCR015/contextual_product.py` — 15 / 58
 - `research/bce-executable-memory/BCE-FCR015/contrast_compiler.py` — 10 / 40
-- `research/bce-executable-memory/BCE-FCR015/conversion_contracts.py` — 26 / 56
-- `research/bce-executable-memory/BCE-FCR015/gguf_inspector.py` — 30 / 99
+- `research/bce-executable-memory/BCE-FCR015/conversion_contracts.py` — 33 / 72
+- `research/bce-executable-memory/BCE-FCR015/gguf_inspector.py` — 30 / 102
 - `research/bce-executable-memory/BCE-FCR015/hybrid_cost.py` — 15 / 26
 - `research/bce-executable-memory/BCE-FCR015/hybrid_engine.py` — 30 / 149
 - `research/bce-executable-memory/BCE-FCR015/legion.py` — 14 / 51
-- `research/bce-executable-memory/BCE-FCR015/llama_decoder.py` — 36 / 99
+- `research/bce-executable-memory/BCE-FCR015/llama_decoder.py` — 36 / 102
 - `research/bce-executable-memory/BCE-FCR015/model_inventory.py` — 8 / 41
-- `research/bce-executable-memory/BCE-FCR015/model_plan.py` — 3 / 17
+- `research/bce-executable-memory/BCE-FCR015/model_plan.py` — 3 / 19
 - `research/bce-executable-memory/BCE-FCR015/neural_generation.py` — 5 / 21
 - `research/bce-executable-memory/BCE-FCR015/nli_operator.py` — 11 / 33
 - `research/bce-executable-memory/BCE-FCR015/open_review_operator.py` — 9 / 33
@@ -420,7 +421,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/BCE-FCR015/semantic_bridge.py` — 10 / 30
 - `research/bce-executable-memory/BCE-FCR015/studio.py` — 71 / 212
 - `research/bce-executable-memory/BCE-FCR015/studio_help.py` — 22 / 40
-- `research/bce-executable-memory/BCE-FCR015/studio_product.py` — 58 / 363
+- `research/bce-executable-memory/BCE-FCR015/studio_product.py` — 58 / 375
 - `research/bce-executable-memory/BCE-FCR015/studio_rights.py` — 17 / 92
 - `research/bce-executable-memory/BCE-FCR015/studio_view_state.py` — 20 / 42
 - `research/bce-executable-memory/BCE-FCR015/studio_workflow.py` — 37 / 109
