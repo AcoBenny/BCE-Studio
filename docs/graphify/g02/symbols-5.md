@@ -1,5 +1,8 @@
 # Micro symbols (source line ranges; G01 IDs where available)
 
+## .github/workflows/bce-ann07c-real-model-once.yml
+
+
 ## .github/workflows/bce-ar09b-windows-once.yml
 
 
@@ -386,7 +389,7 @@
 
 ## docs/ann/test_real_model_probe.py
 
-- L8–77:0 `RealModelGuardTests` (ClassDef)
+- L8–99:0 `RealModelGuardTests` (ClassDef)
 - L9–20:4 `RealModelGuardTests.test_exact_pins` (FunctionDef)
 - L22–33:4 `RealModelGuardTests.test_get_only_and_loopback` (FunctionDef)
 - L35–43:4 `RealModelGuardTests.test_reply_bound_and_http` (FunctionDef)
@@ -394,7 +397,9 @@
 - L51–56:4 `RealModelGuardTests.test_token_counters` (FunctionDef)
 - L58–60:4 `RealModelGuardTests.test_environment_isolation` (FunctionDef)
 - L62–71:4 `RealModelGuardTests.test_option_check_names_and_parser_only` (FunctionDef)
-- L73–77:4 `RealModelGuardTests.test_non_windows_fails_before_download_or_load` (FunctionDef)
+- L73–76:4 `RealModelGuardTests.test_pre_acquisition_host_reserve_rejects_insufficient` (FunctionDef)
+- L78–93:4 `RealModelGuardTests.test_pre_acquisition_job_guard_releases_owned_child` (FunctionDef)
+- L95–99:4 `RealModelGuardTests.test_non_windows_fails_before_download_or_load` (FunctionDef)
 - L1 G01 `docs_ann_test_real_model_probe`
 - L1 G01 `docs_ann_test_real_model_probe_rationale_1`
 - L8 G01 `docs_ann_test_real_model_probe_realmodelguardtests`
@@ -402,8 +407,10 @@
 - L9 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_exact_pins`
 - L22 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_get_only_and_loopback`
 - L45 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_model_alias_exact`
-- L73 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_non_windows_fails_before_download_or_load`
+- L95 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_non_windows_fails_before_download_or_load`
 - L62 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_option_check_names_and_parser_only`
+- L73 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_pre_acquisition_host_reserve_rejects_insufficient`
+- L78 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_pre_acquisition_job_guard_releases_owned_child`
 - L35 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_reply_bound_and_http`
 - L51 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_token_counters`
 

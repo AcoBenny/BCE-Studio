@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 523 |
+| docs | 528 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -161,7 +161,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/navigator.py` — 20 / 60
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 26 / 86
-- `docs/ann/real_model_probe.py` — 29 / 115
+- `docs/ann/real_model_probe.py` — 32 / 133
 - `docs/ann/retrieval.py` — 17 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
 - `docs/ann/test_brain.py` — 17 / 38
@@ -173,7 +173,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_navigator.py` — 31 / 72
 - `docs/ann/test_pilot_qualification.py` — 23 / 82
 - `docs/ann/test_policy_memory.py` — 27 / 110
-- `docs/ann/test_real_model_probe.py` — 11 / 22
+- `docs/ann/test_real_model_probe.py` — 13 / 26
 - `docs/ann/test_retrieval.py` — 12 / 32
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
