@@ -16,6 +16,8 @@ import struct
 import subprocess
 import tempfile
 import time
+import threading
+from dataclasses import dataclass
 
 import backend_bridge as bridge
 import ggml_native_probe as native
@@ -45,21 +47,22 @@ def job_cap(model, host, cap_mib=None):
     return desired
 
 
-def bounded_route(model, hardware, volume, cap, sample):
+def bounded_route(model, hardware, volume, cap, sample, *, role="Rapid", work=WORK):
     """Exact single CPU route for this *explicitly authorized, enforced* pilot."""
     h.require(h.digest(hardware) and h.digest(volume), "HOLD_HOST_IDENTITY")
-    return h.Route(name=ROUTE, role="Rapid", model=model, runtime_sha256=real.SERVER_SHA,
+    return h.Route(name=role+"-CPU", role=role, model=model, runtime_sha256=real.SERVER_SHA,
                    hardware_sha256=hardware, volume_sha256=volume, scope=SCOPE,
-                   workload=WORK, device="CPU", schedule=tuple((node,"CPU") for node in model.operators),
+                   workload=work, device="CPU", schedule=tuple((node,"CPU") for node in model.operators),
                    need=(cap,cap,0,0), resident=(model.file_bytes,0,model.file_bytes),
                    io_policy="RESIDENT", cache_bytes=0, prefetch_bytes=0,
                    compute_ms=None, verify_ms=None, moves=(), admitted=True, sample=sample)
 
 
-def select_plan(governor):
+def select_plan(governor, role="Rapid", work=WORK):
     # Same Navigator selection contract; there is one real path and no fallback.
-    role=n.select_request("manual",role="Rapid",route=ROUTE)
-    return governor.reserve(mode="manual",workload=WORK,role=role,route_name=ROUTE)
+    route=role+"-CPU"
+    role=n.select_request("manual",role=role,route=route)
+    return governor.reserve(mode="manual",workload=work,role=role,route_name=route)
 
 
 def assert_guard(job, cap):
@@ -159,13 +162,13 @@ def local_post(port,key,path,body):
         conn.close()
 
 
-def validate_completion(reply):
+def validate_completion(reply, work=WORK):
     text=reply.get("content")
     generated=reply.get("tokens_predicted")
     evaluated=reply.get("tokens_evaluated")
     h.require(type(text) is str and 0<len(text)<=4096 and text.strip()
-              and h.integer(generated) and 0<generated<=WORK.output_tokens
-              and h.integer(evaluated) and 0<evaluated<=WORK.prompt_tokens
+              and h.integer(generated) and 0<generated<=work.output_tokens
+              and h.integer(evaluated) and 0<evaluated<=work.prompt_tokens
               and reply.get("stop") is True,"HOLD_COMPLETION_CONTRACT")
     return dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated)
 
@@ -194,12 +197,13 @@ def remaining_fit(sample, observed, cap):
 def lookup_policy(plan, store, hardware, volume, sample):
     """Use existing measured strategy key; no synthetic/equivalence claim or promotion."""
     key=pm.binding(plan,"MEASURED")[2]
-    result=dict(strategy_sha256=key,status="HOLD_NO_PRIVATE_SSD_SCOPE",writes=0,authority=False)
+    result=dict(strategy_sha256=key,status="HOLD_NO_PRIVATE_SSD_SCOPE",writes=0,authority=False,storage_verified=False)
     if store is not None:
         try:
             host=hd.discover(store)
             if (host["hardware_sha256"]==hardware and host["volume_sha256"]==volume
                     and host["storage"]["medium"]=="SSD"):
+                result["storage_verified"]=True
                 memory=pm.PolicyMemory(store,volume)
                 entry=memory.lookup(plan,"MEASURED",sample())
                 result["status"]=entry["status"]
@@ -208,7 +212,54 @@ def lookup_policy(plan, store, hardware, volume, sample):
     return result
 
 
-def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, policy_dir=None):
+@dataclass(frozen=True)
+class CompletionRequest:
+    prompt: str
+    role: str = "Rapid"
+    output_tokens: int = 64
+
+    def workload(self):
+        h.require(type(self.prompt) is str and bool(self.prompt.strip())
+                  and len(self.prompt.encode("utf-8")) <= 12000
+                  and self.role in h.ROLES and type(self.output_tokens) is int
+                  and 1 <= self.output_tokens <= 128, "HOLD_REQUEST_BOUND")
+        # Leave explicit context headroom for special/control tokens.
+        bound = real.CONTEXT - self.output_tokens - 16
+        h.require(bound > 0, "HOLD_CONTEXT_BOUND")
+        return h.Workload(h.identity(["alpha-completion-v1", self.prompt, self.output_tokens]),
+                          bound, self.output_tokens)
+
+
+def check_cancel(cancel):
+    h.require(cancel is None or not cancel.is_set(), "HOLD_CANCELLED")
+
+
+def cancellable_post(port, key, path, body, cancel, job):
+    """Stop only the already-assigned owned Job, not an external server.
+    Join the monitor before closing handles; HTTP still has its bounded timeout.
+    """
+    check_cancel(cancel)
+    if cancel is None:
+        return local_post(port,key,path,body)
+    done=threading.Event()
+    def monitor():
+        while not done.wait(.1):
+            if cancel.is_set():
+                job.kill(job.handle,1)
+                return
+    watcher=threading.Thread(target=monitor)
+    watcher.start()
+    try:
+        result=local_post(port,key,path,body)
+        check_cancel(cancel)
+        return result
+    finally:
+        done.set()
+        watcher.join()
+
+
+def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
+              policy_dir=None, request=None, cancel=None):
     """No new provider or model acquisition. One cold load + one small completion."""
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
                  role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
@@ -219,6 +270,13 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
     released=False
     try:
         h.require(authorize is True,"HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
+        h.require(request is None or type(request) is CompletionRequest, "HOLD_REQUEST_TYPE")
+        work=WORK if request is None else request.workload()
+        prompt=PROMPT if request is None else request.prompt
+        role="Rapid" if request is None else request.role
+        if request is not None:
+            receipt.update(role=role,roster="ONE_SELECTED_ROLE",origin="LOCAL_OWNER_PRODUCT")
+        check_cancel(cancel)
         h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
                   "HOLD_PINNED_WINDOWS_CPU_ADAPTER")
         h.require(cap_mib is None or (type(cap_mib) is int and 0<cap_mib<=2**40),"HOLD_CAP")
@@ -245,15 +303,14 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
                           "HOLD_HOST_OR_VOLUME_IDENTITY")
                 sample=lambda:sample_host(source.path.parent,hardware,volume,medium)
                 cap=job_cap(model,sample(),cap_mib)
+                check_cancel(cancel)
                 job=real.WinJob(cap)
                 try:
                     assert_guard(job,cap)
                     h.require(job.active()==0,"HOLD_JOB_NOT_EMPTY")
-                    route=bounded_route(model,hardware,volume,cap,sample)
-                    # Explicit one-model pilot: same exact source in three logical slots,
-                    # only Rapid has a route. No actual Mediu/Complex availability claim.
-                    governor=h.Governor({role:model for role in h.ROLES},(route,),hardware)
-                    plan=select_plan(governor)
+                    route=bounded_route(model,hardware,volume,cap,sample,role=role,work=work)
+                    governor=h.Governor({role:model},(route,),hardware,partial=True)
+                    plan=select_plan(governor,role,work)
                     h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
                     receipt.update(model_sha256=model.source_sha256,map_sha256=model.map_sha256,
                                    runtime_sha256=runtime.sha256,hardware_sha256=hardware,
@@ -261,7 +318,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
                                    resource_scope="ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR",
                                    strategy_sha256=pm.binding(plan,"MEASURED")[2])
                     source.check();runtime.check()
-                    h.require(governor.revalidate_active(plan,WORK)["status"]=="ACTIVE_FIT_ONLY",
+                    h.require(governor.revalidate_active(plan,work)["status"]=="ACTIVE_FIT_ONLY",
                               "HOLD_GOVERNOR_REVALIDATION")
                     with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
                         sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
@@ -276,11 +333,13 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
                     h.require(job.active()==1,"HOLD_JOB_ASSIGNMENT")
                     # Held files and fresh cold fit before resuming the process.
                     source.check();runtime.check()
-                    h.require(governor.revalidate_active(plan,WORK)["status"]=="ACTIVE_FIT_ONLY",
+                    h.require(governor.revalidate_active(plan,work)["status"]=="ACTIVE_FIT_ONLY",
                               "HOLD_GOVERNOR_REVALIDATION")
+                    check_cancel(cancel)
                     start=time.monotonic();proc.resume()
                     deadline=start+90
                     while True:
+                        check_cancel(cancel)
                         h.require(proc.alive() and time.monotonic()<deadline,"HOLD_MODEL_READY")
                         if not listener_is_owned(port,proc.pid):
                             time.sleep(.2);continue
@@ -301,20 +360,21 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
                     h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
                     real.counters(*real.get(port,key,"/metrics"))
                     h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    tokens=local_post(port,key,"/tokenize",{"content":PROMPT,"add_special":True}).get("tokens")
-                    h.require(type(tokens) is list and 0<len(tokens)<=WORK.prompt_tokens
+                    tokens=cancellable_post(port,key,"/tokenize",{"content":prompt,"add_special":True},cancel,job).get("tokens")
+                    h.require(type(tokens) is list and 0<len(tokens)<=work.prompt_tokens
                               and all(h.integer(t) for t in tokens),"HOLD_PROMPT_TOKEN_BOUND")
                     assert_guard(job,cap)
                     remaining_fit(sample(),job.sample(),cap)
                     h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
                     source.check();runtime.check()
+                    check_cancel(cancel)
                     receipt["requests_inference"]=1
                     receipt["real_dispatches"]=None  # unknown until a valid completion is observed
                     receipt["neural_inference"]="ATTEMPTED"
                     t=time.perf_counter()
-                    reply=local_post(port,key,"/completion",{"prompt":PROMPT,"n_predict":WORK.output_tokens,
-                                     "temperature":0,"seed":1,"stream":False,"cache_prompt":False})
-                    completion=validate_completion(reply)
+                    reply=cancellable_post(port,key,"/completion",{"prompt":prompt,"n_predict":work.output_tokens,
+                                     "temperature":0,"seed":1,"stream":False,"cache_prompt":False},cancel,job)
+                    completion=validate_completion(reply,work)
                     elapsed=round((time.perf_counter()-t)*1_000_000)
                     receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
                                    completion=completion,wall_us=max(1,elapsed),
@@ -333,8 +393,8 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, p
                             end=time.monotonic()+3
                             while assigned and job.active() and time.monotonic()<end:
                                 time.sleep(.05)
-                            released=assigned and job.active()==0
-                            receipt.update(release="OWNED_JOB_EXIT" if released else "HOLD_RELEASE_UNCONFIRMED",
+                            released=job.active()==0
+                            receipt.update(release=("OWNED_JOB_EXIT" if assigned else "OWNED_PROCESS_EXIT_UNASSIGNED") if released else "HOLD_RELEASE_UNCONFIRMED",
                                            exit_code=exit_code)
                         else:
                             released=job.active()==0

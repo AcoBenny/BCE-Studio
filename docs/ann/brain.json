@@ -985,8 +985,8 @@
     {
       "id": "ANS-11",
       "type": "task",
-      "status": "partial",
-      "summary": "READY: product controller + concrete existing-runtime bounded arbitrary-prompt completion, explicit identity/resource/admission/release, single-model dedicated local Web UI and truthful telemetry. Preserve existing fixed pilot and 213/213 tests. Source integration can proceed without owner desktop; actual inference separately ANS-13Q.",
+      "status": "done",
+      "summary": "Source implementation: dedicated Web UI and real owned CPU completion controller, configurable prompt, identity/lease/resource/cancel/release, no synthetic production route. Actual owner inference NOT_RUN; exact b13667 archive and compatible model required.",
       "links": [
         "ANS-10"
       ],
@@ -998,8 +998,8 @@
     {
       "id": "ANS-12",
       "type": "task",
-      "status": "planned",
-      "summary": "After ANS-11 source integration: three independently configured roles, AUTO/MANUAL/HYBRID route selection, one owned resident model, bounded actual SSD observations, optional GPU route only with engine admission, opt-in localhost API/Hermes boundary. Missing routes visibly HOLD; no physical inference prerequisites for development.",
+      "status": "done",
+      "summary": "Source implementation: partial three-role configuration, deterministic AUTO/MANUAL/HYBRID selection, one owned request/residency per controller, opt-in SSD lookup and measured observation, local Hermes API subset, no policy promotion. GPU HOLD, owner inference and actual Hermes NOT_RUN.",
       "links": [
         "ANS-11"
       ],
@@ -1011,8 +1011,8 @@
     {
       "id": "ANS-13",
       "type": "task",
-      "status": "planned",
-      "summary": "After ANS-12 source integration: ANN-only Windows x64 portable Alpha EXE/ZIP, transitive assets/deps, one-click launch, manifest and digests, clean-folder Windows smoke without model, durable verified artifact with direct link. Free First, cumulative USD 5 authorized, no model downloads/Rust build/converter/merge. Do not wait on owner desktop for package.",
+      "status": "in_progress",
+      "summary": "ANN portable packaging recipe and clean-extracted source smoke PASS (6 checks); Windows x64 executable job pending. Use model-free Windows standard runner only on explicit build marker; durable prerelease artifact after actual Windows smoke; no owner inference required.",
       "links": [
         "ANS-12"
       ],
@@ -1075,6 +1075,21 @@
       "source": {
         "commit": "3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687",
         "path": "docs/ann/CHECKPOINT.md"
+      }
+    },
+    {
+      "id": "E-042",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Focused Linux source checks: 9/9 new product tests, 22/22 impacted Governor, 8/8 impacted pilot, plus actual clean-extracted Python fallback 6/6 API/UI no-model smoke. Real Windows/GPU/inference NOT_RUN. Prior 213/213 inherited; tests mocked for inference but not HTTP smoke.",
+      "links": [
+        "ANS-11",
+        "ANS-12",
+        "ANS-13"
+      ],
+      "source": {
+        "commit": "c313b9730315603acedb532ffd73669dd5cba850",
+        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
       }
     }
   ]

@@ -2,24 +2,21 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 17/23 done. Ready: 1. In progress: 0. Waiting: 2.
+Tasks: 19/23 done. Ready: 0. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-13 | in\_progress | ANN portable packaging recipe and clean-extracted source smoke PASS (6 checks); Windows x64 executable job pending. Use model-free Windows standard runner only on explicit build marker; durable prerelease artifact after actual Windows smoke; no owner inference required. | ANS-12 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Ready
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-11 | partial | READY: product controller + concrete existing-runtime bounded arbitrary-prompt completion, explicit identity/resource/admission/release, single-model dedicated local Web UI and truthful telemetry. Preserve existing fixed pilot and 213/213 tests. Source integration can proceed without owner desktop; actual inference separately ANS-13Q. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+None.
 
 ## Waiting
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-12 | planned | After ANS-11 source integration: three independently configured roles, AUTO/MANUAL/HYBRID route selection, one owned resident model, bounded actual SSD observations, optional GPU route only with engine admission, opt-in localhost API/Hermes boundary. Missing routes visibly HOLD; no physical inference prerequisites for development. | ANS-11 | ANS-11 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
-| ANS-13 | planned | After ANS-12 source integration: ANN-only Windows x64 portable Alpha EXE/ZIP, transitive assets/deps, one-click launch, manifest and digests, clean-folder Windows smoke without model, durable verified artifact with direct link. Free First, cumulative USD 5 authorized, no model downloads/Rust build/converter/merge. Do not wait on owner desktop for package. | ANS-12 | ANS-12 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+None.
 
 ## Blocked
 
@@ -55,6 +52,8 @@ None.
 | ANS-08 | done | Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy. | ANS-07c |  | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/model_map.py) |
 | ANS-09 | done | Owner-local GGUF registration/preflight source and focused fixture tests PASS; read-only explicit Rapid/Mediu/Complex roster, exact full model/map/runtime file and visible hardware/workload identities, shared AUTO/MANUAL/HYBRID selection, prospective SSD policy scope and fail-closed admission. No real owner admission or inference. | ANS-08 |  | [880ac809](https://github.com/AcoBenny/BCE-Studio/blob/880ac809f57d6b4182fa1deb8581d0eed845b8e1/docs/ann/local_registration.py) |
 | ANS-10 | done | One-command owner-local preflight and Windows One-Click launcher after explicit private config; create-only digest-protected JSON report, existing process image witness, selected host metadata, strict in-process candidate observation binding to ANS-07 ABI/budget/lifecycle validator. Implementation PASS; real provider and owner host HOLD, no inference. | ANS-09 |  | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/local_preflight.py) |
+| ANS-11 | done | Source implementation: dedicated Web UI and real owned CPU completion controller, configurable prompt, identity/lease/resource/cancel/release, no synthetic production route. Actual owner inference NOT\_RUN; exact b13667 archive and compatible model required. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-12 | done | Source implementation: partial three-role configuration, deterministic AUTO/MANUAL/HYBRID selection, one owned request/residency per controller, opt-in SSD lookup and measured observation, local Hermes API subset, no policy promotion. GPU HOLD, owner inference and actual Hermes NOT\_RUN. | ANS-11 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Ideas
 
@@ -134,3 +133,4 @@ None.
 | E-039 | active | ANS-10 13/13 new focused Python 3.12.16 tests PASS, ANS-09 17/17 inherited without replay. Fixtures/mocked host and contract-only values, real existing Python image witness not AI backend. Actual Linux executor metadata/export smoke: host partial identity HOLD, process image match only, engine budget HOLD, complete report digest verified, zero dispatch. Windows launcher actual NOT\_RUN. | ANS-10 | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/test_local_preflight.py) |
 | E-040 | active | ANS-10 Graphify local FRESH and remote identical tree: G01 685 admitted/678 modeled, 9337 nodes/27976 links, zero semantic tokens; G02 825 files, 4 parsed/821 reused, 6587 symbols/6482 matched, 554 cross links. 14 graph blobs exact Git SHA. Selective assess\_candidate retrieval 3447 context bytes, zero omissions. | ANS-10 | [fd68d676](https://github.com/AcoBenny/BCE-Studio/blob/fd68d6762798b540de61ae5e91337da0cd26ca53/docs/graphify/g02/receipt.json) |
 | E-041 | active | ANN source audit: local Python 3.12.16 unittest discovery 213/213 PASS including 8 ANS-11 pilot cases; actual Windows execution, model inference, GPU and engine telemetry NOT\_RUN. Remote source comparison: only three documentation files changed since tested source. G01/G02 checks FRESH on actual local source inventory, 687/827 files respectively. | ANS-11 | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/test_alpha_pilot.py) |
+| E-042 | active | Focused Linux source checks: 9/9 new product tests, 22/22 impacted Governor, 8/8 impacted pilot, plus actual clean-extracted Python fallback 6/6 API/UI no-model smoke. Real Windows/GPU/inference NOT\_RUN. Prior 213/213 inherited; tests mocked for inference but not HTTP smoke. | ANS-11, ANS-12, ANS-13 | [c313b973](https://github.com/AcoBenny/BCE-Studio/blob/c313b9730315603acedb532ffd73669dd5cba850/docs/ann/PRODUCT_DELIVERY_PLAN.md) |

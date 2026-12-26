@@ -1,0 +1,209 @@
+"""One real owned cold completion at a time; no synthetic provider or fallback."""
+from pathlib import Path
+import threading
+import time
+import uuid
+import re
+import itertools
+
+import alpha_pilot as pilot
+import backend_bridge as bridge
+import hardware_governor as h
+import navigator as nav
+import local_preflight as export
+import hardware_discovery as hd
+
+ROLES=h.ROLES
+LIMIT=64
+
+
+def hold(reason):
+    return {"status":reason,"real_dispatches":0,"authority":False}
+
+
+def local_path(value, directory=False):
+    if type(value) is not str or len(value)>4096 or not value:
+        raise ValueError("HOLD_PATH")
+    p=Path(value)
+    if not p.is_absolute() or p.is_symlink() or getattr(p,"is_junction",lambda:False)():
+        raise ValueError("HOLD_PATH")
+    if not (p.is_dir() if directory else p.is_file()):
+        raise ValueError("HOLD_PATH_MISSING")
+    return p
+
+
+def choose(prompt, mode, role=None, allowed=None):
+    if mode=="manual":
+        if allowed is not None:
+            raise ValueError("HOLD_SELECTION")
+        selected=nav.select_request(mode,role=role,route=str(role)+"-CPU")
+        return selected,"EXPLICIT_MANUAL"
+    # Local bounded heuristic, *not* semantic classification or accuracy evidence.
+    size=len(prompt.encode("utf-8"))
+    category="simple" if size<=256 else "medium" if size<=1024 else "complex"
+    routes=[r+"-CPU" for r in allowed] if type(allowed) is list else None
+    if mode=="hybrid" and (not allowed or any(r not in ROLES for r in allowed)):
+        raise ValueError("HOLD_HYBRID_ALLOWLIST")
+    if mode not in ("auto","hybrid") or role is not None or (mode=="auto" and allowed is not None):
+        raise ValueError("HOLD_SELECTION")
+    selected=nav.select_request(mode,complexity=category,allowed_routes=routes)
+    if mode=="hybrid" and selected not in allowed:
+        raise ValueError("HOLD_ROUTE_NOT_ALLOWED")
+    return selected,"UTF8_LENGTH_HEURISTIC_"+category.upper()
+
+
+class Controller:
+    def __init__(self):
+        self.lock=threading.RLock()
+        self.bridge=bridge.OwnedLocalBridge()
+        self.config=None
+        self.task=None
+        self.cancel=None
+        self.thread=None
+        self.closing=False
+        self.quarantined=False
+
+    def busy(self):
+        return self.thread is not None and self.thread.is_alive()
+
+    def status(self):
+        with self.lock:
+            models=self.config["models"] if self.config else {}
+            return {"status":"HOLD_RELEASE_UNCONFIRMED" if self.quarantined else
+                    "BUSY" if self.busy() else "CONFIGURED_NOT_ADMITTED" if self.config else "NOT_CONFIGURED",
+                    "roles":{r:{"status":"CONFIGURED_NOT_ADMITTED" if r in models else "UNAVAILABLE",
+                                "name":models[r].name if r in models else None,
+                    "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
+                    "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
+                    "task":dict(self.task) if self.task else None,"active":self.busy(),
+                    "memory_policy":"ADVISORY_ONLY"}
+
+    def configure(self, body):
+        with self.lock:
+            if self.busy() or self.closing or self.quarantined:
+                return hold("HOLD_CONTROLLER_OCCUPIED")
+            try:
+                if type(body) is not dict or set(body)-{"archive","work_dir","models","policy_dir"}:
+                    raise ValueError("HOLD_CONFIG")
+                archive=local_path(body["archive"])
+                if archive.suffix.lower()!=".zip":
+                    raise ValueError("HOLD_EXACT_RUNTIME_ARCHIVE_REQUIRED")
+                work=local_path(body["work_dir"],True)
+                if type(body["models"]) is not dict or not body["models"] or set(body["models"])-set(ROLES):
+                    raise ValueError("HOLD_ROSTER")
+                models={r:local_path(v) for r,v in body["models"].items()}
+                if any(p.suffix.lower()!=".gguf" for p in models.values()):
+                    raise ValueError("HOLD_GGUF_REQUIRED")
+                policy=local_path(body["policy_dir"],True) if body.get("policy_dir") else None
+            except (ValueError,TypeError,KeyError,OSError) as exc:
+                reason=str(exc)
+                return hold(reason if re.fullmatch("HOLD_[A-Z0-9_]+",reason) else "HOLD_CONFIG")
+            self.config=dict(archive=archive,work=work,models=models,policy=policy)
+            self.task=None
+            return self.status()
+
+    def generate(self, body):
+        with self.lock:
+            if self.busy() or self.closing or self.quarantined:
+                return hold("HOLD_CONTROLLER_OCCUPIED")
+            if self.config is None:
+                return hold("HOLD_NOT_CONFIGURED")
+            try:
+                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize"}:
+                    raise ValueError("HOLD_REQUEST")
+                if body.get("authorize") is not True:
+                    raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
+                if body.get("device","CPU")!="CPU":
+                    raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
+                prompt=body["prompt"]
+                if type(prompt) is not str or not prompt.strip() or len(prompt.encode("utf-8"))>12000:
+                    raise ValueError("HOLD_REQUEST_BOUND")
+                role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"))
+                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64))
+                request.workload()
+                if role not in self.config["models"]:
+                    raise ValueError("HOLD_SELECTED_ROLE_UNAVAILABLE")
+            except (ValueError,TypeError,KeyError,UnicodeError) as exc:
+                why=str(exc)
+                return hold(why if re.fullmatch("HOLD_[A-Z0-9_]+",why) else "HOLD_REQUEST")
+            taskid=uuid.uuid4().hex
+            self.cancel=threading.Event()
+            self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
+                           real_dispatches=None,authority=False)
+            self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
+            self.thread.start()
+            return dict(self.task)
+
+    def _execute(self, taskid, config, request, cancel):
+        try:
+            r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
+                                   request=request,cancel=cancel,policy_dir=config["policy"])
+            # Retain only necessary UI fields; never export prompts, responses or private paths.
+            view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms",
+                    "wall_us","memory","policy","policy_observation","model_sha256","map_sha256","runtime_sha256",
+                    "resource_scope") if k in r}
+            if r.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and r.get("release")=="OWNED_JOB_EXIT":
+                view["completion"]=r["completion"]
+                elapsed=r.get("wall_us")
+                view["tokens_per_second"]=round(r["completion"]["tokens_predicted"]*1e6/elapsed,2) if elapsed else None
+                view["observation_export"]=self._observe(config,r)
+            elif r.get("release") not in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED"):
+                with self.lock:
+                    self.quarantined=True
+        except Exception:
+            # Unknown adapter failure is never retried. Reopening does not assert release.
+            with self.lock:
+                self.quarantined=True
+            view={"status":"HOLD_CONTROLLER_UNKNOWN","release":"HOLD_RELEASE_UNCONFIRMED","real_dispatches":None}
+        with self.lock:
+            if self.task and self.task["id"]==taskid:
+                self.task.update(view)
+
+    @staticmethod
+    def _observe(config,r):
+        folder=config["policy"]
+        if folder is None or not r.get("policy",{}).get("storage_verified"):
+            return "HOLD_NO_VERIFIED_SSD"
+        try:
+            host=hd.discover(folder)
+            if host.get("hardware_sha256")!=r.get("hardware_sha256") or host.get("volume_sha256")!=r.get("volume_sha256") or host.get("storage",{}).get("medium")!="SSD":
+                return "HOLD_OBSERVATION_SCOPE_CHANGED"
+            if len(list(itertools.islice(folder.glob("bce-ann-preflight-*.json"),LIMIT)))>=LIMIT:
+                return "HOLD_OBSERVATION_LIMIT"
+            record={k:r[k] for k in ("model_sha256","map_sha256","runtime_sha256","strategy_sha256",
+                                     "hardware_sha256","volume_sha256","role","load_ms","wall_us","memory",
+                                     "resource_scope","release") if k in r}
+            record.update(schema="BCE-ANN-MEASURED-OBSERVATION-1",origin="MEASURED_NOT_EQUIVALENCE",
+                          authority=False,policy_promotion=False)
+            record["tokens"]={k:r["completion"][k] for k in ("tokens_predicted","tokens_evaluated")}
+            export.export_report(dict(report=record,sha256=h.identity(record)),folder)
+            return "OBSERVATION_SAVED_NOT_PROMOTED"
+        except (OSError,ValueError,TypeError,KeyError):
+            return "HOLD_OBSERVATION_EXPORT"
+
+    def stop(self):
+        with self.lock:
+            if self.busy():
+                self.cancel.set()
+                return {"status":"STOP_REQUESTED","release":"PENDING"}
+            return {"status":"IDLE","release":self.task.get("release") if self.task else "NOT_STARTED"}
+
+    def close(self):
+        with self.lock:
+            self.closing=True
+            self.stop()
+            thread=self.thread
+        if thread:
+            thread.join()  # worker owns handles; never abandon it on shutdown
+        return self.status()
+
+    def wait(self, taskid, seconds=1000):
+        end=time.monotonic()+seconds
+        while time.monotonic()<end:
+            with self.lock:
+                if self.task is None or self.task["id"]!=taskid:
+                    return hold("HOLD_TASK_CHANGED")
+                if not self.busy():
+                    return dict(self.task)
+            time.sleep(.1)
+        return hold("HOLD_WAIT_TIMEOUT")

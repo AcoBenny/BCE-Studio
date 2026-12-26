@@ -320,6 +320,18 @@ class LocalBridge:
         return receipt("HOLD_REAL_EXECUTION",lifecycle=self.state)
 
 
+class OwnedLocalBridge:
+    """Production boundary for the one qualified-scope CPU provider.
+    The legacy LocalBridge remains simulation-only and is never selected here.
+    """
+    def generate(self, archive, model, work_dir, *, request, cancel, policy_dir=None):
+        # Lazy import avoids the existing pilot -> HeldFile dependency cycle.
+        import alpha_pilot
+        return alpha_pilot.run_pilot(archive,model,work_dir,authorize=True,
+                     request=request,cancel=cancel,policy_dir=policy_dir)
+
+
+
 def metadata_probe(path, full_hash=False):
     m = mm.build_map(path,full_hash=full_hash)
     return receipt("METADATA_ONLY",fingerprint_status=m["fingerprint_status"],source_sha256=m["source_sha256"],

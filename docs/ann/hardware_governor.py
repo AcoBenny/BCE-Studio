@@ -189,8 +189,9 @@ def fit_route(route, hardware_sha256):
 
 class Governor:
     """Trusted in-process routes only. Single-process logical reservation, not allocator."""
-    def __init__(self, models, routes, hardware_sha256):
-        require(digest(hardware_sha256) and set(models) == set(ROLES)
+    def __init__(self, models, routes, hardware_sha256, *, partial=False):
+        require(type(partial) is bool and digest(hardware_sha256)
+                and (bool(models) and set(models) <= set(ROLES) if partial else set(models) == set(ROLES))
                 and all(type(m) is Model for m in models.values()), "invalid role configuration")
         self._models = dict(models)
         self._hardware = hardware_sha256
@@ -199,7 +200,7 @@ class Governor:
                 and len({r.name for r in self._routes}) == len(self._routes), "invalid route roster")
         for r in self._routes:
             r.validate()
-            require(r.model == self._models[r.role] and r.hardware_sha256 == self._hardware,
+            require(r.role in self._models and r.model == self._models[r.role] and r.hardware_sha256 == self._hardware,
                     "HOLD_ROUTE_BINDING")
         self._lock = threading.Lock()
         self._active = None
