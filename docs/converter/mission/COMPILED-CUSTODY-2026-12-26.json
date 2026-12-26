@@ -1,0 +1,712 @@
+{
+  "schema": "BCE-COMPILED-CUSTODY-INVENTORY-1",
+  "date": "2026-12-26",
+  "audited_head": "b7fd2aeb62aad3b5a66839e5cfecbfc8712bdf1e",
+  "branch": "development/bce-llm-converter",
+  "scope": "repository Git tree + visible GitHub release assets + all 9 available Actions artifact archives",
+  "graphify": {
+    "status": "FRESH_DOCS_ONLY",
+    "g01_files": 654,
+    "g02_files": 790,
+    "g01_inventory": "1ac50e218df463e54c423994a6db14a5c2609e6542a1e8fc7fbef5ba097e2f17",
+    "g02_inventory": "f0fffac29fbc0bddd2472fc04d4f90f64adf66b80e1d5d8fd001c676bdb6b4a8",
+    "source_inventory_rechecked": true
+  },
+  "tracked_archives": [
+    {
+      "path": "app/native/engine.exe",
+      "bytes": 2872832,
+      "git_blob": "ac2037b223ee6c35f4eba689ef4b380cf0c9b445"
+    },
+    {
+      "path": "distributions/MB1-Final/BCE-MB1-Final-Windows-x64.zip",
+      "bytes": 14470999,
+      "git_blob": "657b36d7e7f05845145623ac630161c3494721ce"
+    },
+    {
+      "path": "distributions/MB2-Bounded/BCE-MB2-Bounded-Windows-x64.zip",
+      "bytes": 14477446,
+      "git_blob": "b698ffb5808a623f2b0833c28d04916668d869fc"
+    },
+    {
+      "path": "distributions/MB2-C11B/BCE-MB2-C11-Windows-x64.zip",
+      "bytes": 85764451,
+      "git_blob": "743666c2cae5067e5d4fc941e04e8fda444417f8"
+    },
+    {
+      "path": "docs/graphify/g02/facts.json.gz",
+      "bytes": 990679,
+      "git_blob": "3f379d2224d65d5ffb1e33073b94df17641ae654"
+    },
+    {
+      "path": "docs/graphify/graph.json.gz",
+      "bytes": 598545,
+      "git_blob": "f5630f79d805a89403ca0ab928ffafd699ae9834"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-CER-MBA/source-evidence.zip",
+      "bytes": 12557,
+      "git_blob": "eeed0b9ed189e56dfa4187a7aee0b959b6b255e3"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-CER-MBB/source-evidence.zip",
+      "bytes": 12725,
+      "git_blob": "e2064102ebd4f8a52bc8ab04b1d1e582efeb7db2"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-CER-MBC/real-review-evidence.zip",
+      "bytes": 3730,
+      "git_blob": "fe9fd95d67b1d187d4cbc4d5284931d02dd33e7b"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-CER-MBC/source-evidence.zip",
+      "bytes": 11738,
+      "git_blob": "2ef88fbbceb2563d55934f16d20b6913782011f6"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-003/evidence.zip",
+      "bytes": 8850,
+      "git_blob": "32175efd802d2c1eebf489b8bb299b13b6f4fbc8"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-004/evidence.zip",
+      "bytes": 11113,
+      "git_blob": "ab5587d92b67bdf6d23dafc384cc80e963470580"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-005/source-evidence.zip",
+      "bytes": 13520,
+      "git_blob": "d9bea9cdef7d53cfd12f56497279466fb233ebd2"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-006/evidence.zip",
+      "bytes": 8029,
+      "git_blob": "eeb68c2cf011935b18df802a995f0ea95a772d7f"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-008/qualification-source.zip",
+      "bytes": 4445,
+      "git_blob": "dd519a055b7f6bb97cbef1bf40f90471443d6e82"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-008/source-evidence.zip",
+      "bytes": 12341,
+      "git_blob": "29afcf931d617a19f5c36ae3ac8d3ffe731872eb"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-UCA-MCC-009/source-evidence.zip",
+      "bytes": 12535,
+      "git_blob": "747f24ea8631c248bdebc802eda4f541670fd524"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-CER-MBA-evidence.zip",
+      "bytes": 14583,
+      "git_blob": "022cd3e10aabbfaa7e814472f9b8542d47ebb157"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-CER-MBB-evidence.zip",
+      "bytes": 33719,
+      "git_blob": "efed0244d812b4b9f03576348492f0e5edb28bac"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-CER-MBC-evidence.zip",
+      "bytes": 28677,
+      "git_blob": "2ee64ececaed434e2b40fd603e7cb9215dd4009c"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-CER-MBC-raw-observations.zip",
+      "bytes": 10256,
+      "git_blob": "9531dd06e5d20c0a6707ee78cda9c382651db3ac"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-CER-MBC-real-conversion-evidence.zip",
+      "bytes": 13107,
+      "git_blob": "434cc11f548cee9967e71b38044498e10ea4dce7"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-002A-minimal-converter.zip",
+      "bytes": 27848,
+      "git_blob": "699f6fde2ab0e9a4285cd8d05ca91143aa8a53b2"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-002C-evidence.zip",
+      "bytes": 17968,
+      "git_blob": "988b432032949806227a0c50ab4ef1406124e71a"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-002D-evidence.zip",
+      "bytes": 50599,
+      "git_blob": "50f9009a04107d00780ca79e7ecdb141c0a630c4"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-002E-evidence.zip",
+      "bytes": 42861,
+      "git_blob": "a8e4fdc54bda611a41991a22b4542932ed2ae884"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-002F-evidence.zip",
+      "bytes": 100290,
+      "git_blob": "67139df4c450e47aa959885bfce8b9c54ff326d4"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-003A-R1-evidence.zip",
+      "bytes": 174505,
+      "git_blob": "0bb85bd3b0c2a33305653c8dccf02babd32b602a"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-AHCL-001-evidence.zip",
+      "bytes": 9313,
+      "git_blob": "03004e9fd62998c1a70eb024c7996b726265741c"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-001-evidence.zip",
+      "bytes": 8666,
+      "git_blob": "12a446c757228958f6185beef762fc1cdc105877"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-002-evidence.zip",
+      "bytes": 7820,
+      "git_blob": "908862f89bb2ba6ec8b00c648f80fd45b609e651"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-005-evidence.zip",
+      "bytes": 19366,
+      "git_blob": "0e33f8f4532ccae74bc873354f7fb4abf4b4356c"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-005-real-evidence.zip",
+      "bytes": 20560,
+      "git_blob": "b07b3eb43b3895efef0e25ccb0a3d55b21367bfa"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-007-evidence.zip",
+      "bytes": 9773,
+      "git_blob": "cdcbee5b5487c39113edf47e84ee236aaaf8c6cc"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-008-evidence.zip",
+      "bytes": 20414,
+      "git_blob": "557ea35b8f5afa5d8816b7663d904ca7e72283b1"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-008-recovered-comparison.zip",
+      "bytes": 5485,
+      "git_blob": "cd28fbaf66663d1a8230f62bfe1e662e3d182352"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-UCA-MCC-009-evidence.zip",
+      "bytes": 19856,
+      "git_blob": "36f9ceaeed71ee4d1be3e2e6e3528f184dbd13a7"
+    },
+    {
+      "path": "research/bce-executable-memory/converter-evidence/archives/BCE-converter-actions-decoded-logs.zip",
+      "bytes": 167535,
+      "git_blob": "1e6ae7f9dc66cb106961312e701a48ca689f7bfe"
+    },
+    {
+      "path": "research/bce-executable-memory/historical/BCE-006_Research_Packet.zip",
+      "bytes": 19743,
+      "git_blob": "6cfba5934a8c5f18dd63d514060039efee082c66"
+    },
+    {
+      "path": "research/bce-executable-memory/historical/BCE-007_Research_Packet.zip",
+      "bytes": 23763,
+      "git_blob": "e448ef2b706c81dd81c519c311980b4608c8b961"
+    },
+    {
+      "path": "research/mb2-neural/c21/evidence-o2-native-pair/o2-native-candidates.zip",
+      "bytes": 5664666,
+      "git_blob": "a1c6790cf6a030685d8ca7de686e4e11e43c2842"
+    },
+    {
+      "path": "research/mb2-neural/c21/evidence-o2-windows-corrected/windows-candidates.zip",
+      "bytes": 1917230,
+      "git_blob": "261c0a577b920a4609d15af3009b856a2f6591a1"
+    },
+    {
+      "path": "research/mb2-neural/c21/evidence-reference-capture-ci/capture-v2-candidate.zip",
+      "bytes": 2855701,
+      "git_blob": "659ecf4cfcc36ae9de6ee018dfb2427d5d855a3b"
+    },
+    {
+      "path": "research/mb2-neural/c21/internal-f32/build-evidence/bce-internal-kq.gz",
+      "bytes": 2806180,
+      "git_blob": "98d34fbf1456f29f0e1dbf3f87aa434d1937f994"
+    },
+    {
+      "path": "research/mb2-neural/c21/internal-f32/root-cause/build-evidence/bce-internal-kq.gz",
+      "bytes": 2813630,
+      "git_blob": "b2365c51c1afc92a084200ff6efe472517fcfd43"
+    },
+    {
+      "path": "research/mb2-neural/c9/BCE-C9-contextual-int8.zip",
+      "bytes": 60186815,
+      "git_blob": "0d951c3a4d65e2d21fa7c65ea5052c12554ae81c"
+    }
+  ],
+  "native": {
+    "path": "app/native/engine.exe",
+    "bytes": 2872832,
+    "git_blob": "ac2037b223ee6c35f4eba689ef4b380cf0c9b445",
+    "sha256_prior_qualified": "af0bb3dceecf854b8abff99b116b60426599608e66f52e4cddb3b8db0bc7cca4",
+    "qualification": "existing record; no new native run"
+  },
+  "release_assets": [
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "BCE-Arena-Windows-x64-experimental.zip",
+      "bytes": 50975911,
+      "digest": "sha256:8768ab9e17d759b847e341c09d23e9430ecc75c75db6133a512a4a7b83618b14",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/BCE-Arena-Windows-x64-experimental.zip"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "experimental-admission.json",
+      "bytes": 2116,
+      "digest": "sha256:c19a694fed1b61ac354ecec9a0b448148c98b3812aaeefaa0b730cef856dfed9",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/experimental-admission.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "installed-diagnostic.zip",
+      "bytes": 11850,
+      "digest": "sha256:c511941d0287e48d7edaf6f2a89725ba0bffddba64a0785a4cf573ba24a97f79",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/installed-diagnostic.zip"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "notice-inventory.json",
+      "bytes": 26837,
+      "digest": "sha256:9c76788537641499def22662810e7c87bba32438ebe4c684022dec36ecab700c",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/notice-inventory.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "package-manifest.json",
+      "bytes": 742964,
+      "digest": "sha256:e38f854277a563b6fa87f359b05418d9a8bf8e401869f5038b59bd13ffa587ad",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/package-manifest.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "package-qualification.json",
+      "bytes": 5329,
+      "digest": "sha256:a44fa1e15f807ae737a958d37f7ab3d2ad4cf2531e3bc8680b1bc506b3fcbfab",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/package-qualification.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "qualification.json",
+      "bytes": 2213,
+      "digest": "sha256:f74dfb991373ce56e1885f1b5f96bb81c4afe988b5e1fdb3656bb170f83143d3",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/qualification.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "SHA256SUMS.txt",
+      "bytes": 106,
+      "digest": "sha256:54fbbe24e177728899da942af1a4cc132f662a00c5cfd7dc4a71273e567abaed",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/SHA256SUMS.txt"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "source-manifest.json",
+      "bytes": 11864,
+      "digest": "sha256:55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/source-manifest.json"
+    },
+    {
+      "tag": "bce-ar09b-experimental-51380607894",
+      "name": "technical-qualification.json",
+      "bytes": 4869,
+      "digest": "sha256:c0422d4ff6ab5c46e3c23c7826f071f1872cc75fd51d9d1535a8c735f9fc381f",
+      "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/bce-ar09b-experimental-51380607894/technical-qualification.json"
+    }
+  ],
+  "recovered_actions": [
+    {
+      "filename": "BCE-custody-17326270609-BCEStudio-1.0.0-Setup.zip",
+      "bytes": 14395923,
+      "sha256": "c4072fb8264dd106d3134f1e493bca616445021e1c5b21b70dc0e6d7c4a882ff",
+      "members": [
+        {
+          "name": "BCEStudio-1.0.0-Setup.exe",
+          "bytes": 28108063
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 93
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 408
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 1116
+        },
+        {
+          "name": "reference-suites.json",
+          "bytes": 269
+        }
+      ],
+      "exe_sha256": "5d50266e48805ec527ed5c3685a1b7d8cf21ba8a708c1cca1fb4e24842997399",
+      "exe_bytes": 28108063,
+      "artifact_id": 17326270609,
+      "original_expiry": "2026-12-26T19:17:15Z"
+    },
+    {
+      "filename": "BCE-custody-17326312202-BCEStudio-1.0.0-Setup.zip",
+      "bytes": 14395977,
+      "sha256": "c616f84c60e96d123d439f5f0bf52f9ca7edf90f3a9108cce6b7432cdef1715f",
+      "members": [
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 93
+        },
+        {
+          "name": "BCEStudio-1.0.0-Setup.exe",
+          "bytes": 28108063
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 408
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 1270
+        },
+        {
+          "name": "reference-suites.json",
+          "bytes": 269
+        }
+      ],
+      "exe_sha256": "5bd8da5da82e29d905f669ecd0161e052b2b1f406401ad96d265c3d2beee2645",
+      "exe_bytes": 28108063,
+      "artifact_id": 17326312202,
+      "original_expiry": "2026-12-26T19:27:59Z"
+    },
+    {
+      "filename": "BCE-custody-17326737343-BCEStudio-1.0.0-Setup.zip",
+      "bytes": 14396190,
+      "sha256": "0b80b8e3e700e576144254e486a4182237d27c644a89f3af158bcd7625500857",
+      "members": [
+        {
+          "name": "receipt.json",
+          "bytes": 408
+        },
+        {
+          "name": "BCEStudio-1.0.0-Setup.exe",
+          "bytes": 28108063
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 93
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 1270
+        },
+        {
+          "name": "reference-suites.json",
+          "bytes": 269
+        }
+      ],
+      "exe_sha256": "1cb9a2cfab233d4fd1a0522c3c83c7ff7eed54c9ca94542c1042b5e7dbf7276e",
+      "exe_bytes": 28108063,
+      "artifact_id": 17326737343,
+      "original_expiry": "2026-12-26T19:38:49Z"
+    },
+    {
+      "filename": "BCE-custody-17661098903-bce-ar09b-evidence.zip",
+      "bytes": 459411,
+      "sha256": "5f85f59aa18e980aab9fb140afe3f2f48ba6667d858457e736ad8d4467fbb489",
+      "members": [
+        {
+          "name": "build-packages.json",
+          "bytes": 367
+        },
+        {
+          "name": "installed-diagnostic.zip",
+          "bytes": 5849
+        },
+        {
+          "name": "notice-inventory.json",
+          "bytes": 26837
+        },
+        {
+          "name": "package-manifest.json",
+          "bytes": 742964
+        },
+        {
+          "name": "package-qualification.json",
+          "bytes": 3835
+        },
+        {
+          "name": "package-receipt.json",
+          "bytes": 688254
+        },
+        {
+          "name": "python-version.txt",
+          "bytes": 91
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 2212
+        },
+        {
+          "name": "runtime-paths.json",
+          "bytes": 40
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 11864
+        }
+      ],
+      "artifact_id": 17661098903,
+      "original_expiry": "2026-12-30T12:18:58Z"
+    },
+    {
+      "filename": "BCE-custody-17667539823-bce-ar09b-evidence.zip",
+      "bytes": 465620,
+      "sha256": "78bbe0e87c1b9eb252c6a4d3fe22dc74eb53cc4f70fe8ace72320f6a1aec82ef",
+      "members": [
+        {
+          "name": "installed-diagnostic.zip",
+          "bytes": 11774
+        },
+        {
+          "name": "notice-inventory.json",
+          "bytes": 26837
+        },
+        {
+          "name": "build-packages.json",
+          "bytes": 367
+        },
+        {
+          "name": "package-manifest.json",
+          "bytes": 742964
+        },
+        {
+          "name": "package-qualification.json",
+          "bytes": 4471
+        },
+        {
+          "name": "package-receipt.json",
+          "bytes": 688254
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 2213
+        },
+        {
+          "name": "python-version.txt",
+          "bytes": 91
+        },
+        {
+          "name": "runtime-paths.json",
+          "bytes": 40
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 11864
+        }
+      ],
+      "artifact_id": 17667539823,
+      "original_expiry": "2026-12-30T13:55:05Z"
+    },
+    {
+      "filename": "BCE-custody-17681439515-bce-ar09b-evidence.zip",
+      "bytes": 470612,
+      "sha256": "6cf62ca3f465671abbf1dcc56a5db983a336716a3717e3e235a5c10ba135d235",
+      "members": [
+        {
+          "name": "installed-diagnostic.zip",
+          "bytes": 11850
+        },
+        {
+          "name": "experimental-admission.json",
+          "bytes": 2116
+        },
+        {
+          "name": "build-packages.json",
+          "bytes": 367
+        },
+        {
+          "name": "notice-inventory.json",
+          "bytes": 26837
+        },
+        {
+          "name": "package-manifest.json",
+          "bytes": 742964
+        },
+        {
+          "name": "package-qualification.json",
+          "bytes": 5329
+        },
+        {
+          "name": "python-version.txt",
+          "bytes": 91
+        },
+        {
+          "name": "package-receipt.json",
+          "bytes": 688254
+        },
+        {
+          "name": "qualification.json",
+          "bytes": 2213
+        },
+        {
+          "name": "release-custody.json",
+          "bytes": 7090
+        },
+        {
+          "name": "runtime-paths.json",
+          "bytes": 40
+        },
+        {
+          "name": "source-manifest.json",
+          "bytes": 11864
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 106
+        },
+        {
+          "name": "technical-qualification.json",
+          "bytes": 4869
+        }
+      ],
+      "artifact_id": 17681439515,
+      "original_expiry": "2026-12-30T16:26:42Z"
+    },
+    {
+      "filename": "BCE-custody-17011343784-BCE-MB1-Final-qualified.zip",
+      "bytes": 14472214,
+      "sha256": "666f70f0bbc88ef6ced486d61a4468aa8fc9b16e273bb0c21d252a45d39a9d14",
+      "members": [
+        {
+          "name": "freeze-imports.txt",
+          "bytes": 317,
+          "sha256": "1c2bad8d31e59863cdf1116d6e87333868f78e9b4452e9ad0d75d6ddde2af656"
+        },
+        {
+          "name": "BCE-MB1-Final-Windows-x64.zip",
+          "bytes": 14470999,
+          "sha256": "5d54dda3d911fb88a2a6d856a524dc8e5a43206871c29b237106ae1ad4b4e8ad"
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 273,
+          "sha256": "dc132e2bf34e95aae6549f66512ced1705fb2167d3e349281a5720ccd36c30ce"
+        },
+        {
+          "name": "SHA256.txt",
+          "bytes": 97,
+          "sha256": "3e92dccf8ca71fbc95a3728f88336d4b193ee62f2ec02686554a25d7fce4cf70"
+        }
+      ],
+      "artifact_id": 17011343784,
+      "original_expiry": "2027-03-16T14:48:42Z"
+    },
+    {
+      "filename": "BCE-custody-17013165700-BCE-MB1C-qualified.zip",
+      "bytes": 14469744,
+      "sha256": "1e6ff8e2a222bd941746d3959fc673b26c0e87cc169da2ac31cfcad0cc000173",
+      "members": [
+        {
+          "name": "BCE-MB1C-Windows-x64.zip",
+          "bytes": 14468544,
+          "sha256": "cfa2d2ce0baf954def940a99d249e615d0d1303267120d390db6c14c28998b3b"
+        },
+        {
+          "name": "freeze-imports.txt",
+          "bytes": 317,
+          "sha256": "1c2bad8d31e59863cdf1116d6e87333868f78e9b4452e9ad0d75d6ddde2af656"
+        },
+        {
+          "name": "SHA256.txt",
+          "bytes": 92,
+          "sha256": "b44d197fbf258924d37d8a2744b24e29cdd1f9f46c5c7e477b26ff4538b8f361"
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 273,
+          "sha256": "d0621c54e90d8310d451a60b81c0d54df01dc2a4e9f1a3ff749f9169d0568d3b"
+        }
+      ],
+      "artifact_id": 17013165700,
+      "original_expiry": "2027-03-16T14:44:07Z"
+    },
+    {
+      "filename": "BCE-custody-17016784638-BCE-MB2-Bounded-qualified.zip",
+      "bytes": 14478747,
+      "sha256": "e1f21567ade4b892d549924b0bdc74d953bb4f809be11113df9ea1a3fdbb8ade",
+      "members": [
+        {
+          "name": "freeze-imports.txt",
+          "bytes": 317,
+          "sha256": "1c2bad8d31e59863cdf1116d6e87333868f78e9b4452e9ad0d75d6ddde2af656"
+        },
+        {
+          "name": "BCE-MB2-Bounded-Windows-x64.zip",
+          "bytes": 14477446,
+          "sha256": "0e66179fa7b8a6010849e1e37529cf409c3724b8a6ac29f36bbbf0498bb796be"
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 353,
+          "sha256": "41bd10c824514f92a666f4cd95abf362bee6e27bc38dc52e348f838e48916c29"
+        },
+        {
+          "name": "SHA256.txt",
+          "bytes": 99,
+          "sha256": "6d4b0c7612134db38211528c7ebf70431b584ea264cccc4e78a6e052547704c7"
+        }
+      ],
+      "artifact_id": 17016784638,
+      "original_expiry": "2027-03-16T15:47:25Z"
+    }
+  ],
+  "private_backup_archives": [
+    {
+      "name": "BCE-Compiled-Recovery-2026-12-26.zip",
+      "bytes": 44590327,
+      "sha256": "34b39419aba736df2f834cf973280e86b9813f61c9e69b795e5ef0073cc20c4d",
+      "artifact_ids": [
+        17326270609,
+        17326312202,
+        17326737343,
+        17661098903,
+        17667539823,
+        17681439515
+      ],
+      "storage": "owner private saved files; recover by exact filename and SHA-256",
+      "verified_readback": "BYTE_FOR_BYTE_MATCH",
+      "zip_integrity": "PASS"
+    },
+    {
+      "name": "BCE-MB1-MB2-Qualified-Recovery-2026-12-26.zip",
+      "bytes": 43423940,
+      "sha256": "fe29b226500a99e064fdba2275e3858e02bf8214d0475f34203b30ab0e09fbe3",
+      "artifact_ids": [
+        17011343784,
+        17013165700,
+        17016784638
+      ],
+      "storage": "owner private saved files; recover by exact filename and SHA-256",
+      "verified_readback": "BYTE_FOR_BYTE_MATCH",
+      "zip_integrity": "PASS"
+    }
+  ],
+  "verified_embedded_sha256": "three installer EXEs, three qualified inner MB1/MB1C/MB2 ZIPs match packaged SHA256SUMS/SHA256.txt; MB1-Final and MB2-Bounded inner Git blob hashes match tracked copies",
+  "limitations": [
+    "No redistribution of old build artifacts as new releases; private backup only.",
+    "AR09d4 51000876 bytes SHA256 6881d338289b5654d60b19a6ed8747559fd9b9a7cbbc377d37bd7fc3c0eb8584: receipt only; no durable archive; HTTP 403, zero uploaded artifacts; PARK.",
+    "Stories260K Brain/model availability not proven; not archived or downloaded. Gemma4 HOLD.",
+    "Repo binaries identified by Git metadata and existing qualifications; only recovered Actions bytes re-read and verified. No executable run or new validation."
+  ],
+  "roadmap_unchanged": true,
+  "ci_started": 0,
+  "costs_authorized": 0
+}
