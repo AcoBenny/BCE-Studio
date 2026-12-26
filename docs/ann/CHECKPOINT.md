@@ -247,3 +247,22 @@ lease, inference workload, physical owner/GPU qualification. Evidence:
 real-gguf-metadata-evidence.json, MODEL_MAP_CONTRACT.md. ANS-08 in_progress until
 mandatory Graphify sync/readback. No CI, paid costs, full model download, Rust
 rebuild, merge or converter changes. Context7 PARK.
+
+### ANS-08 closure — exact structural mapping PASS / runtime admission HOLD
+Source 4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848 verified; graph-only bdf2384c2c4db37af6302e4ba0d7c7210d522d03, 13 graph blobs matched,
+identical tree 8538233d1e41a8e5749c1636990cab03260951fe, remote fetch both G01/G02 FRESH. G01 680 admitted/
+673 modeled, 9268 nodes, 27753 links, zero semantic tokens; inventory
+bdcd084bee342e98095d2ccd528a8c99af6dceaf12005428224314de8b07cf35, graph
+1ac11a8d5d8203471985e1798db4986113ef9bfd2db959b182cadffb3eade283. G02 820 files,
+5 parsed/815 reused, 6537 symbols/6432 matched, inventory
+8d1e74049d3fd75e07be70272f5d6b62950da080aba63141b52320f05e479643.
+Exact selective _parse_ann_header retrieval 2099 bytes, zero omissions.
+E-034/E-035/E-036/N-008 recorded, N-007 superseded; ANS-08 DONE for verified
+metadata-only structural template of exact dense Llama optional vocabulary field;
+ANS-07 owner/workload/GPU HOLD unchanged. ANS-09 planned: use existing owner-local
+models and exact full-map identity to connect corrected Model Map to existing
+Navigator/Backend Bridge/hardware discovery resource and admission contracts; no
+duplicate registry, no model downloads or inference without separate authorization.
+Actual prior real CPU model load/release qualified, no new load or rehash now.
+No CI runs for source commit (verified empty push runs), paid cost, Rust rebuild,
+merge, converter edits. Context7 PARK. Mission Control regenerated.

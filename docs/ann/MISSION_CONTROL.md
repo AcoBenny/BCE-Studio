@@ -2,19 +2,18 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 14/17 done. Ready: 1. In progress: 1. Waiting: 0.
+Tasks: 15/18 done. Ready: 2. In progress: 0. Waiting: 0.
 
 ## In Progress
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-08 | in\_progress | Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy. | ANS-07c |  | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/model_map.py) |
+None.
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-09 | planned | Connect corrected structural mapping to existing local model registration/preflight and Navigator/Backend Bridge admission contracts; selected owner-local model only, full hash/map identity, live hardware/runtime source and resource guard, 3 role selection and persistent invalidation. Do not duplicate registry or claim actual inference/device budgets; unavailable evidence HOLD. | ANS-08 |  | [4859a1d2](https://github.com/AcoBenny/BCE-Studio/blob/4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848/docs/ann/MODEL_MAP_CONTRACT.md) |
 
 ## Waiting
 
@@ -48,6 +47,7 @@ None.
 | ANS-06 | done | Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops. | ANS-05 |  | [9493c03f](https://github.com/AcoBenny/BCE-Studio/blob/9493c03f7984b033cb0fd8770108b2bb55ac4797/docs/ann/BACKEND_BRIDGE_CONTRACT.md) |
 | ANS-07b | done | Qualify actual pinned tiny open-source GGUF CPU model load, resource witness and owned process exit, without warmup or inference. Separate from owner host and workload admission. | ANS-06 |  | [2db56171](https://github.com/AcoBenny/BCE-Studio/blob/2db561710c991f22f7c3480b44c6da096927372e/docs/ann/NATIVE_CPU_PILOT_CONTRACT.md) |
 | ANS-07c | done | One newly authorized exact SmolLM2 Q8\_0 acquisition after actual runtime and host Job Object preflight, real CPU model load/resource and owned process release only. Reuse ABI and options PASS; no inference. | ANS-06 |  | [0a7e3ca8](https://github.com/AcoBenny/BCE-Studio/blob/0a7e3ca874b498aa5a679ce0bf274220712a8588/docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md) |
+| ANS-08 | done | Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy. | ANS-07c |  | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/model_map.py) |
 
 ## Ideas
 
@@ -65,7 +65,8 @@ None.
 | N-004 | superseded | Physical pilot HOLD: connected desktop client offline; current executor Linux, bounded PATH check no qualified neural backend and no owner GGUF/runtime paths. Resume only on available local computer or owner-provided redacted preflight/provider/version; qualify actual provider-specific read-only ABI/session, engine budget and residency. No synthetic replay or inference. | ANS-07 | [00347303](https://github.com/AcoBenny/BCE-Studio/blob/00347303d3489d7ace6f87c25192256e2d377874/docs/ann/PILOT_QUALIFICATION_CONTRACT.md) |
 | N-005 | active | ANS-07 Windows native CPU ABI and bounded allocator closure PASS on free public runner. Remaining blockers: owner desktop offline, explicit real model/workload and authenticated model-specific budget/residency; GPU/UMA qualification pending. Do not replay CPU ABI. Resume on actual owner report/desktop, require authorization for any model load/inference. | ANS-07 | [c0690484](https://github.com/AcoBenny/BCE-Studio/blob/c0690484d9d7ef8ef0647a4e4952a23e35991303/docs/ann/NATIVE_CPU_PILOT_CONTRACT.md) |
 | N-006 | superseded | ANS-07b blocked on actual load/resource/process release only: single model acquisition authorization consumed and disposable model deleted. Runtime options blocker rectified and actual binary PASS. Do not retry acquisition without new owner authorization; run corrected runtime-only preflight BEFORE download. No inference and no owner/GPU workload admission. | ANS-07b | [d761d26f](https://github.com/AcoBenny/BCE-Studio/blob/d761d26f126ae8703f8b9dce49634e0c46b16d9a/docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md) |
-| N-007 | active | ANS-07c actual pinned CPU load and release passed on public runner, no tokens generated. Model Map has exact fingerprint and 272 tensors but macro\_nodes=0/HOLD\_LLAMA\_VARIANT. Actual variant metadata key causing HOLD not retained; do not broaden allowlist blindly. Owner GPU/workload/inference still HOLD; no admission. | ANS-07c, ANS-07 | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md) |
+| N-007 | superseded | ANS-07c actual pinned CPU load and release passed on public runner, no tokens generated. Model Map has exact fingerprint and 272 tensors but macro\_nodes=0/HOLD\_LLAMA\_VARIANT. Actual variant metadata key causing HOLD not retained; do not broaden allowlist blindly. Owner GPU/workload/inference still HOLD; no admission. | ANS-07c, ANS-07 | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md) |
+| N-008 | active | ANS-08 structural HOLD\_LLAMA\_VARIANT closed for exact dense Llama optional vocab declaration; all other unknown architectural fields remain HOLD. Actual header projection only, no full new SHA/map identity, no execution lease. ANS-07c CPU load/resource/process exit prior PASS retained. Next use existing owner model files only, exact full-map identity and verified provider/hardware capabilities before admission; inference/GPU/physical owner qualification separate. | ANS-08, ANS-07 | [4859a1d2](https://github.com/AcoBenny/BCE-Studio/blob/4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848/docs/ann/MODEL_MAP_CONTRACT.md) |
 
 ## Decisions
 
@@ -114,3 +115,6 @@ None.
 | E-031 | active | ANS-07c public Windows run 52004655717: pre-download pinned runtime and actual host reserve/one-process Job Object PASS, 2/2 new guards local and Windows PASS. Exactly one verified 144811072-byte GGUF after preflight. | ANS-07c | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/.github/workflows/bce-ann07c-real-model-once.yml) |
 | E-032 | active | ANS-07c real model load/resource/process exit PASS: 547ms readiness; private 233754624 B, working set 189591552 B, peak job commit 233811968 B; zero prompt/predicted tokens; CTRL\_BREAK\_EXIT code 0, active job processes 0, cleanup PASS. No model-free API, inference or GPU qualification. | ANS-07b, ANS-07c | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/real_model_probe.py) |
 | E-033 | active | ANS-07c Graphify local FRESH and remote identical tree: G01 678 admitted/9229 nodes/27655 links; G02 818 files, 3 parsed/815 reused; 12 matched blobs; exact host\_guard\_preflight retrieval 2280 bytes, zero omissions. | ANS-07c | [87fb70d5](https://github.com/AcoBenny/BCE-Studio/blob/87fb70d5e4a0f619f6258b3e75f48d32e58bdc16/docs/graphify/g02/receipt.json) |
+| E-034 | active | ANS-08 exact pinned HF metadata-only: linked revision/size/SHA match prior ANS-07c, 1785664 unique header bytes in 24 contiguous verified ranges plus first 24-byte probe, zero tensor payload. Historical full-hash map body comparison digest MATCH; no new model hash. Root discriminator llama.vocab\_size UINT32 49152. | ANS-08 | [4859a1d2](https://github.com/AcoBenny/BCE-Studio/blob/4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848/docs/ann/real-gguf-metadata-evidence.json) |
+| E-035 | active | ANS-08 exact actual header projection STRUCTURAL\_TEMPLATE: 30 layers, 63 macro nodes, 62 ordered dependencies, 272/272 tensors, 1088 checked first/last block/row boundaries. 18 focused new/impacted tests PASS; optional vocab declaration type/value strict, same held source; header-only map SHA null, NOT\_ADMITTED. | ANS-08 | [4859a1d2](https://github.com/AcoBenny/BCE-Studio/blob/4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848/docs/ann/test_gguf_metadata_probe.py) |
+| E-036 | active | ANS-08 Graphify G01/G02 locally FRESH and remote identical tree: G01 680 admitted/9268 nodes/27753 links; G02 820 files, 5 parsed/815 reused; 13 blobs matched; exact \_parse\_ann\_header retrieval 2099 bytes, zero omissions. | ANS-08 | [bdf2384c](https://github.com/AcoBenny/BCE-Studio/blob/bdf2384c2c4db37af6302e4ba0d7c7210d522d03/docs/graphify/g02/receipt.json) |

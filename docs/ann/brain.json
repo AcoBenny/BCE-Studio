@@ -797,7 +797,7 @@
     {
       "id": "N-007",
       "type": "note",
-      "status": "active",
+      "status": "superseded",
       "summary": "ANS-07c actual pinned CPU load and release passed on public runner, no tokens generated. Model Map has exact fingerprint and 272 tensors but macro_nodes=0/HOLD_LLAMA_VARIANT. Actual variant metadata key causing HOLD not retained; do not broaden allowlist blindly. Owner GPU/workload/inference still HOLD; no admission.",
       "links": [
         "ANS-07c",
@@ -811,7 +811,7 @@
     {
       "id": "ANS-08",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy.",
       "links": [
         "ANS-07c"
@@ -819,6 +819,72 @@
       "source": {
         "commit": "8ccd6dc4df36e5379a35ad957c1ddfc9271f6434",
         "path": "docs/ann/model_map.py"
+      }
+    },
+    {
+      "id": "E-034",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-08 exact pinned HF metadata-only: linked revision/size/SHA match prior ANS-07c, 1785664 unique header bytes in 24 contiguous verified ranges plus first 24-byte probe, zero tensor payload. Historical full-hash map body comparison digest MATCH; no new model hash. Root discriminator llama.vocab_size UINT32 49152.",
+      "links": [
+        "ANS-08"
+      ],
+      "source": {
+        "commit": "4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848",
+        "path": "docs/ann/real-gguf-metadata-evidence.json"
+      }
+    },
+    {
+      "id": "E-035",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-08 exact actual header projection STRUCTURAL_TEMPLATE: 30 layers, 63 macro nodes, 62 ordered dependencies, 272/272 tensors, 1088 checked first/last block/row boundaries. 18 focused new/impacted tests PASS; optional vocab declaration type/value strict, same held source; header-only map SHA null, NOT_ADMITTED.",
+      "links": [
+        "ANS-08"
+      ],
+      "source": {
+        "commit": "4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848",
+        "path": "docs/ann/test_gguf_metadata_probe.py"
+      }
+    },
+    {
+      "id": "E-036",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-08 Graphify G01/G02 locally FRESH and remote identical tree: G01 680 admitted/9268 nodes/27753 links; G02 820 files, 5 parsed/815 reused; 13 blobs matched; exact _parse_ann_header retrieval 2099 bytes, zero omissions.",
+      "links": [
+        "ANS-08"
+      ],
+      "source": {
+        "commit": "bdf2384c2c4db37af6302e4ba0d7c7210d522d03",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-008",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-08 structural HOLD_LLAMA_VARIANT closed for exact dense Llama optional vocab declaration; all other unknown architectural fields remain HOLD. Actual header projection only, no full new SHA/map identity, no execution lease. ANS-07c CPU load/resource/process exit prior PASS retained. Next use existing owner model files only, exact full-map identity and verified provider/hardware capabilities before admission; inference/GPU/physical owner qualification separate.",
+      "links": [
+        "ANS-08",
+        "ANS-07"
+      ],
+      "source": {
+        "commit": "4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848",
+        "path": "docs/ann/MODEL_MAP_CONTRACT.md"
+      }
+    },
+    {
+      "id": "ANS-09",
+      "type": "task",
+      "status": "planned",
+      "summary": "Connect corrected structural mapping to existing local model registration/preflight and Navigator/Backend Bridge admission contracts; selected owner-local model only, full hash/map identity, live hardware/runtime source and resource guard, 3 role selection and persistent invalidation. Do not duplicate registry or claim actual inference/device budgets; unavailable evidence HOLD.",
+      "links": [
+        "ANS-08"
+      ],
+      "source": {
+        "commit": "4859a1d2bd63be5fb8e0fc85ec87d7d4a4eb1848",
+        "path": "docs/ann/MODEL_MAP_CONTRACT.md"
       }
     }
   ]
