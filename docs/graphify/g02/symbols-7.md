@@ -189,6 +189,30 @@
 - L59 G01 `app_tests_test_ar11_cli_serve`
 - L24 G01 `app_tests_test_ar11_cli_state`
 
+## docs/ann/test_retrieval.py
+
+- L14–102:0 `RetrievalTests` (ClassDef)
+- L15–18:4 `RetrievalTests.setUp` (FunctionDef)
+- L20–23:4 `RetrievalTests.test_exact_and_related` (FunctionDef)
+- L25–32:4 `RetrievalTests.test_inactive_and_conflicting` (FunctionDef)
+- L34–38:4 `RetrievalTests.test_budget_utf8_and_partial` (FunctionDef)
+- L40–43:4 `RetrievalTests.test_safe_paths` (FunctionDef)
+- L45–78:4 `RetrievalTests.test_history_dirty_rename_and_branch` (FunctionDef)
+- L55–59:12 `RetrievalTests.test_history_dirty_rename_and_branch.commit` (FunctionDef)
+- L80–88:4 `RetrievalTests.test_no_graph_fallback` (FunctionDef)
+- L90–102:4 `RetrievalTests.test_exact_micro_fixture` (FunctionDef)
+- L1 G01 `docs_ann_test_retrieval`
+- L14 G01 `docs_ann_test_retrieval_retrievaltests`
+- L15 G01 `docs_ann_test_retrieval_retrievaltests_setup`
+- L34 G01 `docs_ann_test_retrieval_retrievaltests_test_budget_utf8_and_partial`
+- L20 G01 `docs_ann_test_retrieval_retrievaltests_test_exact_and_related`
+- L90 G01 `docs_ann_test_retrieval_retrievaltests_test_exact_micro_fixture`
+- L45 G01 `docs_ann_test_retrieval_retrievaltests_test_history_dirty_rename_and_branch`
+- L55 G01 `docs_ann_test_retrieval_retrievaltests_test_history_dirty_rename_and_branch_commit`
+- L25 G01 `docs_ann_test_retrieval_retrievaltests_test_inactive_and_conflicting`
+- L80 G01 `docs_ann_test_retrieval_retrievaltests_test_no_graph_fallback`
+- L40 G01 `docs_ann_test_retrieval_retrievaltests_test_safe_paths`
+
 ## research/bce-executable-memory/BCE-008-C/adaptive.py
 
 - L14–15:0 `hv` (FunctionDef)

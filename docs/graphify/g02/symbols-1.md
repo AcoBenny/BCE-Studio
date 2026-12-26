@@ -108,6 +108,41 @@
 - L51 G01 `app_test_ar09_package_ar09_test_wrapper_native_and_diagnostic_dispatch`
 - L1 G01 `app_test_ar09_package_rationale_1`
 
+## docs/ann/retrieval.py
+
+- L17–19:0 `encode` (FunctionDef)
+- L22–27:0 `safe_path` (FunctionDef)
+- L30–32:0 `git` (FunctionDef)
+- L35–36:0 `blob_id` (FunctionDef)
+- L39–46:0 `source_bytes` (FunctionDef)
+- L49–70:0 `decision_items` (FunctionDef)
+- L73–88:0 `pack` (FunctionDef)
+- L91–200:0 `Session` (ClassDef)
+- L92–102:4 `Session.__init__` (FunctionDef)
+- L104–110:4 `Session.ensure_head` (FunctionDef)
+- L112–122:4 `Session.historical_state` (FunctionDef)
+- L124–141:4 `Session.load_graph` (FunctionDef)
+- L143–176:4 `Session.graph_items` (FunctionDef)
+- L178–200:4 `Session.retrieve` (FunctionDef)
+- L203–220:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_retrieval`
+- L35 G01 `docs_ann_retrieval_blob_id`
+- L49 G01 `docs_ann_retrieval_decision_items`
+- L17 G01 `docs_ann_retrieval_encode`
+- L30 G01 `docs_ann_retrieval_git`
+- L203 G01 `docs_ann_retrieval_main`
+- L73 G01 `docs_ann_retrieval_pack`
+- L1 G01 `docs_ann_retrieval_rationale_1`
+- L22 G01 `docs_ann_retrieval_safe_path`
+- L91 G01 `docs_ann_retrieval_session`
+- L104 G01 `docs_ann_retrieval_session_ensure_head`
+- L143 G01 `docs_ann_retrieval_session_graph_items`
+- L112 G01 `docs_ann_retrieval_session_historical_state`
+- L92 G01 `docs_ann_retrieval_session_init`
+- L124 G01 `docs_ann_retrieval_session_load_graph`
+- L178 G01 `docs_ann_retrieval_session_retrieve`
+- L39 G01 `docs_ann_retrieval_source_bytes`
+
 ## research/bce-executable-memory/BCE-008-B/core.py
 
 - L7–7:0 `var` (FunctionDef)

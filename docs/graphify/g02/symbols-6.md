@@ -211,6 +211,15 @@
 - L83 G01 `app_tests_test_arena_integration_server_page`
 - L52 G01 `app_tests_test_arena_integration_server_stop`
 
+## docs/ann/benchmark_retrieval.py
+
+- L25–28:0 `measure` (FunctionDef)
+- L31–81:0 `run` (FunctionDef)
+- L1 G01 `docs_ann_benchmark_retrieval`
+- L25 G01 `docs_ann_benchmark_retrieval_measure`
+- L1 G01 `docs_ann_benchmark_retrieval_rationale_1`
+- L31 G01 `docs_ann_benchmark_retrieval_run`
+
 ## docs/ann/brain.py
 
 - L20–51:0 `validate` (FunctionDef)

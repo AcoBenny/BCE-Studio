@@ -210,37 +210,39 @@
 
 ## docs/ann/test_brain.py
 
-- L10–70:0 `BrainTests` (ClassDef)
-- L11–12:4 `BrainTests.setUp` (FunctionDef)
-- L13–14:4 `BrainTests.test_valid` (FunctionDef)
-- L15–17:4 `BrainTests.test_duplicate` (FunctionDef)
-- L18–20:4 `BrainTests.test_branch` (FunctionDef)
-- L21–23:4 `BrainTests.test_dangling` (FunctionDef)
-- L24–25:4 `BrainTests.test_search` (FunctionDef)
-- L26–29:4 `BrainTests.test_traverse` (FunctionDef)
-- L30–33:4 `BrainTests.test_status` (FunctionDef)
-- L34–35:4 `BrainTests.test_dependency` (FunctionDef)
-- L36–38:4 `BrainTests.test_render` (FunctionDef)
-- L40–43:4 `BrainTests.test_reopen_dependency` (FunctionDef)
-- L44–48:4 `BrainTests.test_locator` (FunctionDef)
-- L49–70:4 `BrainTests.test_cli_mission_sync_and_branch` (FunctionDef)
-- L56–58:12 `BrainTests.test_cli_mission_sync_and_branch.cmd` (FunctionDef)
+- L10–81:0 `BrainTests` (ClassDef)
+- L11–23:4 `BrainTests.setUp` (FunctionDef)
+- L14–16:8 `BrainTests.setUp.record` (FunctionDef)
+- L24–25:4 `BrainTests.test_valid` (FunctionDef)
+- L26–28:4 `BrainTests.test_duplicate` (FunctionDef)
+- L29–31:4 `BrainTests.test_branch` (FunctionDef)
+- L32–34:4 `BrainTests.test_dangling` (FunctionDef)
+- L35–36:4 `BrainTests.test_search` (FunctionDef)
+- L37–40:4 `BrainTests.test_traverse` (FunctionDef)
+- L41–44:4 `BrainTests.test_status` (FunctionDef)
+- L45–46:4 `BrainTests.test_dependency` (FunctionDef)
+- L47–49:4 `BrainTests.test_render` (FunctionDef)
+- L51–54:4 `BrainTests.test_reopen_dependency` (FunctionDef)
+- L55–59:4 `BrainTests.test_locator` (FunctionDef)
+- L60–81:4 `BrainTests.test_cli_mission_sync_and_branch` (FunctionDef)
+- L67–69:12 `BrainTests.test_cli_mission_sync_and_branch.cmd` (FunctionDef)
 - L1 G01 `docs_ann_test_brain`
 - L10 G01 `docs_ann_test_brain_braintests`
 - L11 G01 `docs_ann_test_brain_braintests_setup`
-- L18 G01 `docs_ann_test_brain_braintests_test_branch`
-- L49 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch`
-- L56 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch_cmd`
-- L21 G01 `docs_ann_test_brain_braintests_test_dangling`
-- L34 G01 `docs_ann_test_brain_braintests_test_dependency`
-- L15 G01 `docs_ann_test_brain_braintests_test_duplicate`
-- L44 G01 `docs_ann_test_brain_braintests_test_locator`
-- L36 G01 `docs_ann_test_brain_braintests_test_render`
-- L40 G01 `docs_ann_test_brain_braintests_test_reopen_dependency`
-- L24 G01 `docs_ann_test_brain_braintests_test_search`
-- L30 G01 `docs_ann_test_brain_braintests_test_status`
-- L26 G01 `docs_ann_test_brain_braintests_test_traverse`
-- L13 G01 `docs_ann_test_brain_braintests_test_valid`
+- L14 G01 `docs_ann_test_brain_braintests_setup_record`
+- L29 G01 `docs_ann_test_brain_braintests_test_branch`
+- L60 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch`
+- L67 G01 `docs_ann_test_brain_braintests_test_cli_mission_sync_and_branch_cmd`
+- L32 G01 `docs_ann_test_brain_braintests_test_dangling`
+- L45 G01 `docs_ann_test_brain_braintests_test_dependency`
+- L26 G01 `docs_ann_test_brain_braintests_test_duplicate`
+- L55 G01 `docs_ann_test_brain_braintests_test_locator`
+- L47 G01 `docs_ann_test_brain_braintests_test_render`
+- L51 G01 `docs_ann_test_brain_braintests_test_reopen_dependency`
+- L35 G01 `docs_ann_test_brain_braintests_test_search`
+- L41 G01 `docs_ann_test_brain_braintests_test_status`
+- L37 G01 `docs_ann_test_brain_braintests_test_traverse`
+- L24 G01 `docs_ann_test_brain_braintests_test_valid`
 
 ## research/bce-executable-memory/BCE-008-B/serve.py
 
