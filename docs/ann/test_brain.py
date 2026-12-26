@@ -9,7 +9,18 @@ import brain
 
 class BrainTests(unittest.TestCase):
     def setUp(self):
-        self.d = json.loads(Path(brain.__file__).with_name("brain.json").read_text(encoding="utf-8"))
+        # Fixed test state, deliberately independent of the live project ledger.
+        source = {"commit": "a" * 40, "path": "docs/ann/CHECKPOINT.md"}
+        def record(ident, kind, status, summary, links=()):
+            return dict(id=ident, type=kind, status=status, summary=summary,
+                        links=list(links), source=dict(source))
+        self.d = {"version": 1, "namespace": "bce-ann", "branch": brain.BRANCH,
+                  "records": [
+                      record("ANS-M01", "task", "done", "Memory research"),
+                      record("ANS-M02a", "task", "in_progress", "Minimal memory", ["ANS-M01"]),
+                      record("ANS-M02b", "task", "planned", "Retrieval", ["ANS-M02a"]),
+                      record("D-001", "decision", "approved", "Canonical ledger", ["ANS-M02a"]),
+                  ]}
     def test_valid(self):
         self.assertIs(brain.validate(self.d),self.d)
     def test_duplicate(self):

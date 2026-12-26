@@ -7,8 +7,8 @@ Generated from brain.json; do not edit manually.
 | ANS-01 | task | partial | Recover original BCE engines |  |
 | ANS-02 | task | done | Initial neural mapping research |  |
 | ANS-M01 | task | done | Memory research and plan |  |
-| ANS-M02a | task | in_progress | Minimal Git-native memory | ANS-M01 |
-| ANS-M02b | task | planned | GMM and UPI retrieval and benchmark | ANS-M02a |
+| ANS-M02a | task | done | Minimal Git-native memory | ANS-M01 |
+| ANS-M02b | task | in_progress | GMM and UPI retrieval and benchmark | ANS-M02a |
 | ANS-M03 | task | planned | Mission Control view | ANS-M02a |
 | ANS-03 | task | planned | Neural navigation research | ANS-M02a |
 | D-001 | decision | approved | One canonical ledger; Mission Control derived; no new database | ANS-M02a |
