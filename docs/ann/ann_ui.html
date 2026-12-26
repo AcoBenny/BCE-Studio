@@ -4,6 +4,15 @@
 <body><header><div><h1>BCE Navigator</h1><p>AI local · Windows Alpha</p></div><div class="status" id="status" role="status">Conectare…</div></header>
 <main><aside>
 <h2>Modele și runtime</h2>
+<form id="discovery">
+<label>Dosar cu modelele sau runtime-ul<input id="scan-root" required placeholder="D:\AI"></label>
+<button type="submit">Detectează fișierele existente</button>
+<label>Fișier găsit<select id="candidate"><option value="">Nicio scanare</option></select></label>
+<label>Utilizează pentru<select id="assign"><option>Rapid</option><option>Mediu</option><option>Complex</option><option value="archive">Runtime CPU</option></select></label>
+<button id="pick" type="button" class="secondary" disabled>Alege fișierul</button>
+<button id="host" type="button" class="secondary">Verifică resursele hardware</button>
+<div id="host-info" role="status" class="hint"></div>
+</form>
 <form id="config">
 <label>Arhivă llama.cpp CPU b13667 (.zip)<input id="archive" required placeholder="D:\AI\llama-b13667-bin-win-cpu-x64.zip"></label>
 <label>Dosar privat de lucru<input id="work" required placeholder="D:\AI\BCE-Data"></label>

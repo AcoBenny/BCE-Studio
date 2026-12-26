@@ -12,6 +12,7 @@ import time
 from urllib.parse import urlsplit
 
 from product_controller import Controller, hold
+import product_discovery as discovery
 
 ASSETS={"/":("ann_ui.html","text/html; charset=utf-8"),
         "/ann_ui.css":("ann_ui.css","text/css; charset=utf-8"),
@@ -103,7 +104,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         path=urlsplit(self.path).path
         c=self.server.controller
-        if path=="/api/config":
+        if path in ("/api/discover","/api/hardware"):
+            if set(data)!={"root"}:
+                result=hold("HOLD_DISCOVERY_REQUEST")
+            else:
+                try:
+                    result=(discovery.discover if path=="/api/discover" else discovery.hardware)(data["root"])
+                except (ValueError,OSError):
+                    result=hold("HOLD_DISCOVERY_ROOT_OR_ACCESS")
+        elif path=="/api/config":
             result=c.configure(data)
         elif path=="/api/generate":
             result=c.generate(data)

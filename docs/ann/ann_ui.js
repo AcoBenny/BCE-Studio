@@ -68,3 +68,37 @@ $("clear").onclick=()=>$("transcript").replaceChildren();
 $("shutdown").onclick=async()=>{try{await api("/api/shutdown",{});closed=true;$("status").textContent="Închidere solicitată · eliberarea este verificată de proces";$("send").disabled=true;$("stop").disabled=true;}catch(e){notice("Închidere neconfirmată");}};
 $("send").disabled=true;
 if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizată.");}else{refresh();setInterval(refresh,1000);}
+
+let candidates=[];
+$("discovery").addEventListener("submit",async e=>{
+  e.preventDefault();const root=$("scan-root").value.trim();const select=$("candidate");
+  $("pick").disabled=true;candidates=[];select.replaceChildren();
+  try{
+    const r=await api("/api/discover",{root});
+    if(!r.candidates){notice(r.status);return;}
+    candidates=r.candidates;
+    for(const [i,c] of candidates.entries()){
+      const option=document.createElement("option");option.value=String(i);
+      option.textContent=c.name+" · "+Math.round(c.bytes/1048576)+" MiB · "+c.kind;
+      select.append(option);
+    }
+    $("pick").disabled=!candidates.length;
+    if(!$("work").value)$("work").value=root;
+    notice(r.status+" · "+candidates.length+" fișiere; compatibilitatea nu este verificată.");
+  }catch(e){notice("Scanarea locală nu a reușit");}
+});
+$("pick").onclick=()=>{
+  const c=candidates[Number($("candidate").value)],target=$("assign").value;
+  if(!c||((target==="archive")?c.kind!=="PINNED_ARCHIVE_CANDIDATE":c.kind!=="GGUF")){
+    notice("Alege un fișier compatibil cu tipul câmpului; runtime alternativ HOLD.");return;
+  }
+  $(target).value=c.path;notice("Fișier selectat, nevalidat.");
+};
+$("host").onclick=async()=>{
+  try{
+    const r=await api("/api/hardware",{root:$("scan-root").value.trim()});
+    const mib=v=>Number.isFinite(v)?Math.round(v/1048576)+" MiB":"necunoscut";
+    $("host-info").textContent=r.ram?("RAM disponibil: "+mib(r.ram.available_bytes)+" / "+mib(r.ram.total_bytes)+
+     " · SSD/HDD: "+r.storage.medium+" · "+(r.gpu.map(g=>String(g.name||"GPU")+": "+mib(g.vram_free)+" liber").join("; ")||"GPU: necunoscut")+" · Admitere GPU HOLD"):r.status;
+  }catch(e){notice("Detectarea hardware nu a reușit");}
+};
