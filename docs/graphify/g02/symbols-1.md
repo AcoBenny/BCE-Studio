@@ -108,6 +108,47 @@
 - L51 G01 `app_test_ar09_package_ar09_test_wrapper_native_and_diagnostic_dispatch`
 - L1 G01 `app_test_ar09_package_rationale_1`
 
+## docs/ann/hardware_governor.py
+
+- L27–29:0 `require` (FunctionDef)
+- L32–33:0 `digest` (FunctionDef)
+- L37–63:0 `Model` (ClassDef)
+- L44–63:4 `Model.from_map` (FunctionDef)
+- L67–75:0 `Workload` (ClassDef)
+- L73–75:4 `Workload.valid` (FunctionDef)
+- L79–147:0 `Route` (ClassDef)
+- L104–137:4 `Route.validate` (FunctionDef)
+- L139–147:4 `Route.backend` (FunctionDef)
+- L141–142:8 `Route.backend.blocked` (FunctionDef)
+- L150–254:0 `Governor` (ClassDef)
+- L152–165:4 `Governor.__init__` (FunctionDef)
+- L167–186:4 `Governor._fit` (FunctionDef)
+- L189–190:4 `Governor._hold` (FunctionDef)
+- L192–246:4 `Governor.reserve` (FunctionDef)
+- L248–254:4 `Governor.release` (FunctionDef)
+- L1 G01 `docs_ann_hardware_governor`
+- L32 G01 `docs_ann_hardware_governor_digest`
+- L150 G01 `docs_ann_hardware_governor_governor`
+- L167 G01 `docs_ann_hardware_governor_governor_fit`
+- L189 G01 `docs_ann_hardware_governor_governor_hold`
+- L152 G01 `docs_ann_hardware_governor_governor_init`
+- L248 G01 `docs_ann_hardware_governor_governor_release`
+- L192 G01 `docs_ann_hardware_governor_governor_reserve`
+- L37 G01 `docs_ann_hardware_governor_model`
+- L44 G01 `docs_ann_hardware_governor_model_from_map`
+- L1 G01 `docs_ann_hardware_governor_rationale_1`
+- L151 G01 `docs_ann_hardware_governor_rationale_151`
+- L168 G01 `docs_ann_hardware_governor_rationale_168`
+- L193 G01 `docs_ann_hardware_governor_rationale_193`
+- L249 G01 `docs_ann_hardware_governor_rationale_249`
+- L27 G01 `docs_ann_hardware_governor_require`
+- L79 G01 `docs_ann_hardware_governor_route`
+- L139 G01 `docs_ann_hardware_governor_route_backend`
+- L141 G01 `docs_ann_hardware_governor_route_backend_blocked`
+- L104 G01 `docs_ann_hardware_governor_route_validate`
+- L67 G01 `docs_ann_hardware_governor_workload`
+- L73 G01 `docs_ann_hardware_governor_workload_valid`
+
 ## docs/ann/retrieval.py
 
 - L18–20:0 `encode` (FunctionDef)

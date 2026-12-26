@@ -189,6 +189,67 @@
 - L59 G01 `app_tests_test_ar11_cli_serve`
 - L24 G01 `app_tests_test_ar11_cli_state`
 
+## docs/ann/test_hardware_governor.py
+
+- L21–25:0 `snapshot` (FunctionDef)
+- L28–205:0 `HardwareTests` (ClassDef)
+- L29–39:4 `HardwareTests.setUp` (FunctionDef)
+- L41–51:4 `HardwareTests.route` (FunctionDef)
+- L53–54:4 `HardwareTests.governor` (FunctionDef)
+- L56–57:4 `HardwareTests.manual` (FunctionDef)
+- L59–60:4 `HardwareTests.auto` (FunctionDef)
+- L62–71:4 `HardwareTests.test_map_binding` (FunctionDef)
+- L73–82:4 `HardwareTests.test_manual_exact` (FunctionDef)
+- L84–90:4 `HardwareTests.test_auto_roles` (FunctionDef)
+- L92–94:4 `HardwareTests.test_manual_no_fallback` (FunctionDef)
+- L96–98:4 `HardwareTests.test_auto_no_other_role` (FunctionDef)
+- L100–104:4 `HardwareTests.test_auto_cost_same_runtime` (FunctionDef)
+- L106–109:4 `HardwareTests.test_auto_hybrid_transfer_cost` (FunctionDef)
+- L111–115:4 `HardwareTests.test_unknown_estimates` (FunctionDef)
+- L117–119:4 `HardwareTests.test_runtime_ambiguity` (FunctionDef)
+- L121–123:4 `HardwareTests.test_workload_exact` (FunctionDef)
+- L125–145:4 `HardwareTests.test_unknown_budget_scope_and_capacity` (FunctionDef)
+- L147–150:4 `HardwareTests.test_cpu_no_vram_required` (FunctionDef)
+- L152–155:4 `HardwareTests.test_zero_storage_still_preserves_floor` (FunctionDef)
+- L157–159:4 `HardwareTests.test_not_admitted` (FunctionDef)
+- L161–165:4 `HardwareTests.test_sample_exception` (FunctionDef)
+- L162–163:8 `HardwareTests.test_sample_exception.bad` (FunctionDef)
+- L167–173:4 `HardwareTests.test_recheck_no_retry` (FunctionDef)
+- L175–182:4 `HardwareTests.test_single_residency_release` (FunctionDef)
+- L184–188:4 `HardwareTests.test_concurrent_reservations` (FunctionDef)
+- L190–198:4 `HardwareTests.test_invalid_descriptors` (FunctionDef)
+- L200–205:4 `HardwareTests.test_explicit_controls` (FunctionDef)
+- L1 G01 `docs_ann_test_hardware_governor`
+- L28 G01 `docs_ann_test_hardware_governor_hardwaretests`
+- L59 G01 `docs_ann_test_hardware_governor_hardwaretests_auto`
+- L53 G01 `docs_ann_test_hardware_governor_hardwaretests_governor`
+- L56 G01 `docs_ann_test_hardware_governor_hardwaretests_manual`
+- L41 G01 `docs_ann_test_hardware_governor_hardwaretests_route`
+- L29 G01 `docs_ann_test_hardware_governor_hardwaretests_setup`
+- L100 G01 `docs_ann_test_hardware_governor_hardwaretests_test_auto_cost_same_runtime`
+- L106 G01 `docs_ann_test_hardware_governor_hardwaretests_test_auto_hybrid_transfer_cost`
+- L96 G01 `docs_ann_test_hardware_governor_hardwaretests_test_auto_no_other_role`
+- L84 G01 `docs_ann_test_hardware_governor_hardwaretests_test_auto_roles`
+- L184 G01 `docs_ann_test_hardware_governor_hardwaretests_test_concurrent_reservations`
+- L147 G01 `docs_ann_test_hardware_governor_hardwaretests_test_cpu_no_vram_required`
+- L200 G01 `docs_ann_test_hardware_governor_hardwaretests_test_explicit_controls`
+- L190 G01 `docs_ann_test_hardware_governor_hardwaretests_test_invalid_descriptors`
+- L73 G01 `docs_ann_test_hardware_governor_hardwaretests_test_manual_exact`
+- L92 G01 `docs_ann_test_hardware_governor_hardwaretests_test_manual_no_fallback`
+- L62 G01 `docs_ann_test_hardware_governor_hardwaretests_test_map_binding`
+- L157 G01 `docs_ann_test_hardware_governor_hardwaretests_test_not_admitted`
+- L167 G01 `docs_ann_test_hardware_governor_hardwaretests_test_recheck_no_retry`
+- L117 G01 `docs_ann_test_hardware_governor_hardwaretests_test_runtime_ambiguity`
+- L161 G01 `docs_ann_test_hardware_governor_hardwaretests_test_sample_exception`
+- L162 G01 `docs_ann_test_hardware_governor_hardwaretests_test_sample_exception_bad`
+- L175 G01 `docs_ann_test_hardware_governor_hardwaretests_test_single_residency_release`
+- L125 G01 `docs_ann_test_hardware_governor_hardwaretests_test_unknown_budget_scope_and_capacity`
+- L111 G01 `docs_ann_test_hardware_governor_hardwaretests_test_unknown_estimates`
+- L121 G01 `docs_ann_test_hardware_governor_hardwaretests_test_workload_exact`
+- L152 G01 `docs_ann_test_hardware_governor_hardwaretests_test_zero_storage_still_preserves_floor`
+- L1 G01 `docs_ann_test_hardware_governor_rationale_1`
+- L21 G01 `docs_ann_test_hardware_governor_snapshot`
+
 ## docs/ann/test_retrieval.py
 
 - L14–109:0 `RetrievalTests` (ClassDef)
