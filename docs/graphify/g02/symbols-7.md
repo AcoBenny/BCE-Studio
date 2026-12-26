@@ -189,6 +189,42 @@
 - L59 G01 `app_tests_test_ar11_cli_serve`
 - L24 G01 `app_tests_test_ar11_cli_state`
 
+## docs/ann/navigator.py
+
+- L20–22:0 `result` (FunctionDef)
+- L25–33:0 `fixture_paths` (FunctionDef)
+- L36–42:0 `trace_digest` (FunctionDef)
+- L45–79:0 `SyntheticAdapter` (ClassDef)
+- L47–51:4 `SyntheticAdapter.sample` (FunctionDef)
+- L53–67:4 `SyntheticAdapter.routes` (FunctionDef)
+- L69–79:4 `SyntheticAdapter.execute` (FunctionDef)
+- L82–179:0 `Navigator` (ClassDef)
+- L84–93:4 `Navigator.__init__` (FunctionDef)
+- L95–117:4 `Navigator.advise` (FunctionDef)
+- L119–179:4 `Navigator.run` (FunctionDef)
+- L182–209:0 `demo` (FunctionDef)
+- L212–237:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_navigator`
+- L182 G01 `docs_ann_navigator_demo`
+- L25 G01 `docs_ann_navigator_fixture_paths`
+- L212 G01 `docs_ann_navigator_main`
+- L82 G01 `docs_ann_navigator_navigator`
+- L95 G01 `docs_ann_navigator_navigator_advise`
+- L84 G01 `docs_ann_navigator_navigator_init`
+- L119 G01 `docs_ann_navigator_navigator_run`
+- L1 G01 `docs_ann_navigator_rationale_1`
+- L183 G01 `docs_ann_navigator_rationale_183`
+- L26 G01 `docs_ann_navigator_rationale_26`
+- L46 G01 `docs_ann_navigator_rationale_46`
+- L83 G01 `docs_ann_navigator_rationale_83`
+- L96 G01 `docs_ann_navigator_rationale_96`
+- L20 G01 `docs_ann_navigator_result`
+- L45 G01 `docs_ann_navigator_syntheticadapter`
+- L69 G01 `docs_ann_navigator_syntheticadapter_execute`
+- L53 G01 `docs_ann_navigator_syntheticadapter_routes`
+- L47 G01 `docs_ann_navigator_syntheticadapter_sample`
+- L36 G01 `docs_ann_navigator_trace_digest`
+
 ## docs/ann/test_hardware_governor.py
 
 - L21–25:0 `snapshot` (FunctionDef)
