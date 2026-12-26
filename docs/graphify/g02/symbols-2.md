@@ -65,6 +65,42 @@
 ## app/fcr.html
 
 
+## app/local_cli.py
+
+- L19–20:0 `Hold` (ClassDef)
+- L23–25:0 `need` (FunctionDef)
+- L28–39:0 `strict` (FunctionDef)
+- L29–34:4 `strict.pairs` (FunctionDef)
+- L36–37:4 `strict.constant` (FunctionDef)
+- L42–51:0 `generation_body` (FunctionDef)
+- L54–91:0 `identity` (FunctionDef)
+- L94–97:0 `alive` (FunctionDef)
+- L100–129:0 `exchange` (FunctionDef)
+- L132–165:0 `result_projection` (FunctionDef)
+- L168–196:0 `operate` (FunctionDef)
+- L199–224:0 `execute` (FunctionDef)
+- L227–229:0 `Parser` (ClassDef)
+- L228–229:4 `Parser.error` (FunctionDef)
+- L232–251:0 `main` (FunctionDef)
+- L1 G01 `app_local_cli`
+- L94 G01 `app_local_cli_alive`
+- L100 G01 `app_local_cli_exchange`
+- L199 G01 `app_local_cli_execute`
+- L42 G01 `app_local_cli_generation_body`
+- L19 G01 `app_local_cli_hold`
+- L54 G01 `app_local_cli_identity`
+- L232 G01 `app_local_cli_main`
+- L23 G01 `app_local_cli_need`
+- L168 G01 `app_local_cli_operate`
+- L227 G01 `app_local_cli_parser`
+- L228 G01 `app_local_cli_parser_error`
+- L1 G01 `app_local_cli_rationale_1`
+- L20 G01 `app_local_cli_rationale_20`
+- L132 G01 `app_local_cli_result_projection`
+- L28 G01 `app_local_cli_strict`
+- L36 G01 `app_local_cli_strict_constant`
+- L29 G01 `app_local_cli_strict_pairs`
+
 ## app/native-c25-manifest.json
 
 

@@ -144,6 +144,51 @@
 - L10 G01 `app_tests_test_ar08_resources_reply`
 - L3 G01 `app_tests_test_ar08_resources_vm`
 
+## app/tests/test_ar11_cli.py
+
+- L24–34:0 `state` (FunctionDef)
+- L37–40:0 `result` (FunctionDef)
+- L43–55:0 `Adapter` (ClassDef)
+- L44–55:4 `Adapter.__init__` (FunctionDef)
+- L59–74:0 `serve` (FunctionDef)
+- L77–193:0 `BridgeTests` (ClassDef)
+- L78–88:4 `BridgeTests.test_strict_input` (FunctionDef)
+- L90–96:4 `BridgeTests.test_binding_changes` (FunctionDef)
+- L98–106:4 `BridgeTests.test_receipt_changes` (FunctionDef)
+- L108–114:4 `BridgeTests.test_capabilities_no_generation` (FunctionDef)
+- L116–126:4 `BridgeTests.test_generation_exact_and_redacted` (FunctionDef)
+- L128–134:4 `BridgeTests.test_wrong_state_no_post` (FunctionDef)
+- L136–141:4 `BridgeTests.test_http_refusal_no_replay` (FunctionDef)
+- L143–148:4 `BridgeTests.test_unknown_not_success` (FunctionDef)
+- L150–155:4 `BridgeTests.test_wrong_result_no_replay` (FunctionDef)
+- L157–167:4 `BridgeTests.test_timeout_no_replay` (FunctionDef)
+- L160–163:12 `BridgeTests.test_timeout_no_replay.fail` (FunctionDef)
+- L169–174:4 `BridgeTests.test_child_exit_before_connect` (FunctionDef)
+- L176–188:4 `BridgeTests.test_owner_policy_and_cleanup` (FunctionDef)
+- L190–193:4 `BridgeTests.test_result_rejects_nonnull_truth_and_persist` (FunctionDef)
+- L1 G01 `app_tests_test_ar11_cli`
+- L43 G01 `app_tests_test_ar11_cli_adapter`
+- L44 G01 `app_tests_test_ar11_cli_adapter_init`
+- L77 G01 `app_tests_test_ar11_cli_bridgetests`
+- L90 G01 `app_tests_test_ar11_cli_bridgetests_test_binding_changes`
+- L108 G01 `app_tests_test_ar11_cli_bridgetests_test_capabilities_no_generation`
+- L169 G01 `app_tests_test_ar11_cli_bridgetests_test_child_exit_before_connect`
+- L116 G01 `app_tests_test_ar11_cli_bridgetests_test_generation_exact_and_redacted`
+- L136 G01 `app_tests_test_ar11_cli_bridgetests_test_http_refusal_no_replay`
+- L176 G01 `app_tests_test_ar11_cli_bridgetests_test_owner_policy_and_cleanup`
+- L98 G01 `app_tests_test_ar11_cli_bridgetests_test_receipt_changes`
+- L190 G01 `app_tests_test_ar11_cli_bridgetests_test_result_rejects_nonnull_truth_and_persist`
+- L78 G01 `app_tests_test_ar11_cli_bridgetests_test_strict_input`
+- L157 G01 `app_tests_test_ar11_cli_bridgetests_test_timeout_no_replay`
+- L160 G01 `app_tests_test_ar11_cli_bridgetests_test_timeout_no_replay_fail`
+- L143 G01 `app_tests_test_ar11_cli_bridgetests_test_unknown_not_success`
+- L150 G01 `app_tests_test_ar11_cli_bridgetests_test_wrong_result_no_replay`
+- L128 G01 `app_tests_test_ar11_cli_bridgetests_test_wrong_state_no_post`
+- L1 G01 `app_tests_test_ar11_cli_rationale_1`
+- L37 G01 `app_tests_test_ar11_cli_result`
+- L59 G01 `app_tests_test_ar11_cli_serve`
+- L24 G01 `app_tests_test_ar11_cli_state`
+
 ## research/bce-executable-memory/BCE-008-C/adaptive.py
 
 - L14–15:0 `hv` (FunctionDef)

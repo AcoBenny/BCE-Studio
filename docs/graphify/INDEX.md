@@ -7,7 +7,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 
 | Group | Nodes |
 |---|---:|
-| app | 624 |
+| app | 664 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -127,6 +127,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/fcr.css` — 0 / 0
 - `app/fcr.js` — 5 / 10
 - `app/launch.py` — 15 / 69
+- `app/local_cli.py` — 18 / 51
 - `app/native_qualification.py` — 14 / 52
 - `app/native_runtime.py` — 5 / 15
 - `app/native_stage.py` — 5 / 21
@@ -143,6 +144,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/test_native_stage.py` — 8 / 28
 - `app/tests/test_ar06_transcript.js` — 7 / 11
 - `app/tests/test_ar08_resources.js` — 10 / 15
+- `app/tests/test_ar11_cli.py` — 22 / 81
 - `app/tests/test_arena_integration.py` — 21 / 52
 - `app/tests/test_converter_integration.py` — 13 / 36
 - `app/tests/test_gguf_integration.py` — 14 / 48
