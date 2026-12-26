@@ -2,18 +2,19 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 14/17 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 14/17 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-08 | in\_progress | Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy. | ANS-07c |  | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/model_map.py) |
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-08 | planned | Resolve exact GGUF variant macro topology discriminator without weakening unknown-architecture guards; use bounded metadata-only evidence and existing tensor geometry, no repeat model load or inference. Preserve distinct runtime/admission qualification and universal hardware policy. | ANS-07c |  | [8ccd6dc4](https://github.com/AcoBenny/BCE-Studio/blob/8ccd6dc4df36e5379a35ad957c1ddfc9271f6434/docs/ann/model_map.py) |
 
 ## Waiting
 

@@ -111,6 +111,47 @@ class TestMap(unittest.TestCase):
         fixture(self.path, fields={"llama.expert_count": (4, 4)})
         self.assertEqual(mm.build_map(self.path)["topology_status"], "HOLD_LLAMA_VARIANT")
 
+    def test_optional_vocab_declaration_exact(self):
+        fixture(self.path, fields={"llama.vocab_size": (4, 8)})
+        m=mm.build_map(self.path)
+        self.assertEqual(m["topology_status"],"STRUCTURAL_TEMPLATE")
+        self.assertEqual(len(m["macro"]),7)
+        self.assertEqual(m["macro"][-1]["tensors"],["token_embd.weight"])
+        self.assertEqual(m["runtime_status"],"NOT_ADMITTED")
+        self.assertIsNotNone(m["map_sha256"])
+        with patch.object(gg,"_hash_file",side_effect=AssertionError("payload read")):
+            provisional=mm.build_map(self.path,full_hash=False)
+            self.assertEqual(provisional["topology_status"],"STRUCTURAL_TEMPLATE")
+            self.assertIsNone(provisional["map_sha256"])
+
+    def test_optional_vocab_disagreement_and_type_rejected(self):
+        for t,v in ((4,9),(4,0),(6,8.0),(8,"8")):
+            with self.subTest(t=t,v=v):
+                fixture(self.path,fields={"llama.vocab_size":(t,v)})
+                m=mm.build_map(self.path,full_hash=False)
+                self.assertEqual(m["topology_status"],"HOLD_VOCAB_DECLARATION")
+                self.assertEqual(m["macro"],[])
+
+    def test_optional_vocab_does_not_whitelist_unknown_variant(self):
+        fixture(self.path, fields={"llama.vocab_size":(4,8),"llama.expert_count":(4,4)})
+        m=mm.build_map(self.path)
+        self.assertEqual(m["topology_status"],"HOLD_LLAMA_VARIANT")
+        self.assertEqual(m["macro"],[])
+
+    def test_vocab_value_not_inferred_from_legacy_projection(self):
+        fixture(self.path,fields={"llama.vocab_size":(4,8)})
+        report=gg.inspect_model(self.path,full_hash=False)
+        self.assertNotIn("llama.vocab_size",report["architecture_metadata"])
+        self.assertEqual(mm._from_inspection(report)["topology_status"],"HOLD_VOCAB_DECLARATION")
+
+    def test_held_file_reads_same_optional_declaration(self):
+        import backend_bridge
+        fixture(self.path,fields={"llama.vocab_size":(4,8)})
+        direct=mm.build_map(self.path)
+        with backend_bridge.HeldFile(self.path,model=True) as owned:
+            self.assertEqual(owned.model_map,direct)
+            self.assertEqual(owned.model_map["topology_status"],"STRUCTURAL_TEMPLATE")
+
     def test_shard_hold(self):
         fixture(self.path, fields={"split.count": (4, 2)})
         self.assertEqual(mm.build_map(self.path)["topology_status"], "HOLD_SHARDED")

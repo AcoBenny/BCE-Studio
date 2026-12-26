@@ -54,3 +54,47 @@ hand admitted dependencies to existing backend. No new deserializer/executable/b
 Future differential fixtures must compare canonical digest, status, tensor coverage, offsets, row/block
 boundaries and failure cases before any Rust implementation is selected. Full fingerprint and runtime
 admission must precede persistent policy reuse (ANS-03b/c). Exact scheduling only; approximations PARK.
+
+## ANS-08 — exact optional vocabulary declaration and metadata-only mapping
+Anchor d7b3d2e4cc11e31d158dd0524c69008083ce46ae. Reuse actual isolated ANS-07c
+CPU load/release PASS, no new model load, inference or converter edit. Pinned HF
+SmolLM2-135M-Instruct-Q8_0.gguf revision 91e94c6d3178482531fc34c5532744446f584317;
+resolver HEAD linked digest 40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357
+and exact size 144811072 match previous actual verified full SHA. The upstream
+linked identity is not a new local full-file hash. Header-only acquisition used
+verified 206 ranges with exact Content-Range, Content-Length and identity encoding:
+24 contiguous requests, 1785664 unique header bytes (plus one initial 24-byte
+range probe; total model-file response bytes 1785688), zero tensor payload bytes.
+Acquisition independently stopped exactly at C13 data_offset, 4 MiB/64-request cap.
+No raw header, tokenizer payload or model retained. No full response fallback.
+Metadata-only resolver summary and file page were inspected first, not model bytes.
+One canonical typed evidence inventory real-gguf-metadata-evidence.json contains
+field types, architecture values and tensor descriptors, not raw tensors.
+
+Exact discriminator: llama.vocab_size UINT32 49152, matches tokenizer vocabulary count.
+All other architecture fields in existing allowlist. Add only this optional field;
+retain its raw value on same stable held descriptor via C13 Reader and ANN-local
+header projection, no changes to shared converter/C13. If present, type UINT32,
+actual integer value, equality with tokenizer vocabulary and subsequent tensor
+shape/role checks mandatory. Wrong/missing retained value => HOLD_VOCAB_DECLARATION;
+unknown additional fields still HOLD_LLAMA_VARIANT, unknown arch/shards/tensor
+roles/layout still rejected. No blanket prefix or architecture widening. Existing
+digest/body for earlier admitted templates kept; changed actual macro map produces
+new full map digest when owner file is verified, invalidating prior policy identities.
+Both ANN direct build and backend HeldFile use same projection; same C13 stable-file
+and full-hash checks preserved. Metadata-only scan reuses C13 validation and strict
+range lower bounds based on validated GGUF record minima/counts and byte sizes,
+cap, no inference. Malformed sources fail closed; no claimed header boundary for
+invalid documents.
+
+Actual prior header map body reconstructed for comparison using prior full-hash
+receipt only: digest 2373d0e22e960549867727252c139fd9fc81a5d1b453a3b4ecaad8ff107dce8f
+MATCH (not a new full model SHA). Actual scanned optional scalar projected into
+retained inspection; 30 layers, 63 macro nodes, 62 ordered dependencies, 272/272
+tensors covered; 1088 first/last block/row boundary checks PASS, tied output embedding.
+Actual real header-only structural template PASS, source_sha256/map_sha256 null,
+runtime_status NOT_ADMITTED; no full file rehash or runtime/workload admission
+from metadata evidence. Exact variant optional-field guard and header-only
+source/range/custody regressions 18/18 focused PASS (11 new incl. actual stored
+metadata projection, seven impacted existing). No CI, costs, model download,
+tensor payload, Rust rebuild, merge or converter modification. Context7 PARK.

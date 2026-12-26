@@ -62,7 +62,7 @@ class HeldFile:
             h.require(gg._file_identity(self.stream) == self.initial, "HOLD_SOURCE_CHANGED")
             size = self.initial[2]
             h.require(0 < size <= (gg.MAX_FILE if self.model else self.runtime_max_bytes), "HOLD_FILE_SIZE")
-            report = gg._parse(self.stream, size) if self.model else None
+            report = mm._parse_ann_header(self.stream, size) if self.model else None
             self.sha256 = gg._hash_file(self.stream)
             self.check()
             if report is not None:

@@ -221,3 +221,29 @@ Exact selective host_guard_preflight retrieval 2280 bytes, zero omissions.
 E-031/E-032/E-033/N-007 recorded, N-006 superseded; ANS-07b and ANS-07c DONE for
 load-only scope, ANS-07 still owner/workload blocked, ANS-08 planned. Mission
 Control regenerated. No Rust rebuild, merge or converter edits.
+
+## ANS-08 — universal GGUF variant mapping and actual metadata-only proof
+Anchor d7b3d2e4cc11e31d158dd0524c69008083ce46ae. Prior actual ANS-07c isolated
+CPU load/release PASS reused, no replay. Exact pinned HF resolver HEAD linked
+commit/size/SHA match prior full-hash receipt. Verified 206 header-only ranges:
+1785664 distinct bytes, 24 contiguous requests plus initial 24-byte probe;
+1785688 model-file response bytes total, zero tensor payload, byte 1785664 is C13
+data_offset (file_bytes 144811072); header SHA
+daf4237dab0c694065d73e1462f3c41209b2a079b9a1d05987be9649906fe3f0.
+Cap 4 MiB, 64 requests, reject full-body/mismatched identity before body read.
+Exact prior map body comparison digest
+2373d0e22e960549867727252c139fd9fc81a5d1b453a3b4ecaad8ff107dce8f MATCH, prior
+source fingerprint used ONLY for comparison; new header result remains HEADER_ONLY,
+no source/map SHA. Unknown discriminator llama.vocab_size UINT32 49152 found;
+equals vocabulary count. Optional exact declaration validated using ANN-local
+same-held-header C13 projection, no converter edit. Mismatch/wrong type/unretained
+value HOLD_VOCAB_DECLARATION; unknown variant/arch/shape guards retained.
+Actual scanned header report with exact declaration yields STRUCTURAL_TEMPLATE:
+30 layers, 63 nodes, 62 dependencies, 272/272 tensors covered, 1088 checked micro
+boundaries, tied embeddings; no model/tensor payload or raw token data retained.
+18/18 focused new/impacted tests PASS, including actual retained metadata fixture
+and same-held-file projection. Provisional map runtime NOT_ADMITTED; no governor
+lease, inference workload, physical owner/GPU qualification. Evidence:
+real-gguf-metadata-evidence.json, MODEL_MAP_CONTRACT.md. ANS-08 in_progress until
+mandatory Graphify sync/readback. No CI, paid costs, full model download, Rust
+rebuild, merge or converter changes. Context7 PARK.

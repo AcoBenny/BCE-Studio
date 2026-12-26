@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -11,7 +12,8 @@ import sys
 _READER = Path(__file__).resolve().parents[2] / "research/bce-executable-memory/BCE-FCR015"
 sys.path.insert(0, str(_READER))
 try:
-    from gguf_inspector import inspect_model, InspectionError, QUANT
+    import gguf_inspector as gg
+    from gguf_inspector import InspectionError, QUANT
 finally:
     sys.path.pop(0)
 
@@ -25,6 +27,9 @@ LLAMA_FIELDS = {
     "rope.freq_base", "attention.layer_norm_rms_epsilon",
 }
 GEOMETRY = LLAMA_FIELDS - {"rope.freq_base", "attention.layer_norm_rms_epsilon"}
+# Optional, exact redundant declaration observed in the pinned SmolLM2 GGUF.
+# Never admit another field just because its prefix matches llama.
+LLAMA_OPTIONAL_FIELDS = {"vocab_size"}
 SUPPORTED_TYPES = {0, 1, 2, 8}
 
 
@@ -44,7 +49,7 @@ def _topology(report, tensors):
     if report["shard_count"] != 1 or any(k.startswith("split.") for k in report["metadata_fields"]):
         return "HOLD_SHARDED", []
     fields = report["metadata_fields"]
-    if any(k.startswith("llama.") and k[6:] not in LLAMA_FIELDS for k in fields):
+    if any(k.startswith("llama.") and k[6:] not in LLAMA_FIELDS | LLAMA_OPTIONAL_FIELDS for k in fields):
         return "HOLD_LLAMA_VARIANT", []
     if any(k.split(".")[0] not in {"llama", "general", "tokenizer"} for k in fields):
         return "HOLD_LLAMA_VARIANT", []
@@ -58,6 +63,11 @@ def _topology(report, tensors):
         "embedding_length", "block_count", "feed_forward_length",
         "attention.head_count", "attention.head_count_kv", "rope.dimension_count"))
     v = report["tokenizer"]["vocabulary_count"]
+    if "llama.vocab_size" in fields and (
+            fields["llama.vocab_size"].get("type") != "UINT32"
+            or not _integer(meta.get("llama.vocab_size"))
+            or meta["llama.vocab_size"] != v):
+        return "HOLD_VOCAB_DECLARATION", []
     if not (_integer(v) and v > 0 and layers <= MAX_LAYERS and d % h == 0
             and h % kv == 0 and rope == d // h and rope % 2 == 0):
         return "HOLD_GEOMETRY", []
@@ -99,10 +109,57 @@ def _topology(report, tensors):
     return "STRUCTURAL_TEMPLATE", nodes
 
 
+def _parse_ann_header(stream, size):
+    """Reuse C13 on one held descriptor; retain only the optional vocab declaration.
+
+    C13 deliberately omits llama.vocab_size from its selected scalar projection.
+    ANN retrieves that single redundant value from the same header, never from
+    an unrelated path or user-provided JSON and never touching tensor bytes.
+    """
+    stream.seek(0)
+    report = gg._parse(stream, size)
+    key = "llama.vocab_size"
+    if (report["architecture"] != "llama"
+            or report["metadata_fields"].get(key, {}).get("type") != "UINT32"):
+        return report
+    stream.seek(0)
+    reader = gg.Reader(stream, size)
+    gg.require(reader.read(4) == b"GGUF" and reader.unpack("I") == 3,
+               "ANN header changed")
+    nt,nm = reader.unpack("Q"),reader.unpack("Q")
+    gg.require(nt == report["tensor_count"] and nm == report["metadata_count"],
+               "ANN header changed")
+    for _ in range(nm):
+        name=reader.name()
+        t=reader.unpack("I")
+        gg.require(name in report["metadata_fields"]
+                   and gg.TYPES.get(t) == report["metadata_fields"][name]["type"],
+                   "ANN header changed")
+        value=reader.value(t,name==key)
+        if name==key:
+            report["architecture_metadata"][key]=value
+            return report
+    raise InspectionError("ANN vocabulary declaration unavailable")
+
+
 def build_map(path, *, full_hash=True):
     """Build from one stable file descriptor via C13; no tensor payload retained."""
     require(type(full_hash) is bool, "full_hash must be boolean")
-    report = inspect_model(path, full_hash=full_hash)
+    p=Path(path)
+    try:
+        initial=gg._path_identity(p)
+        with os.fdopen(gg._open_regular(p),"rb") as stream:
+            before=gg._file_identity(stream)
+            gg.require(initial==before,"source changed at open")
+            gg.require(24<=before[2]<=gg.MAX_FILE,"file size outside inspection envelope")
+            report=_parse_ann_header(stream,before[2])
+            gg.require(before==gg._file_identity(stream),"source changed during header inspection")
+            report["sha256"]=gg._hash_file(stream) if full_hash else None
+            report["hash_status"]="FULL_SHA256" if full_hash else "HEADER_ONLY"
+            gg.require(before==gg._file_identity(stream)==gg._path_identity(p),
+                       "source changed during inspection")
+    except OSError as exc:
+        raise InspectionError("cannot read stable regular file") from exc
     return _from_inspection(report)
 
 
