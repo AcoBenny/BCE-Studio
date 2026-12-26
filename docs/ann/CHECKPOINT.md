@@ -363,3 +363,6 @@ physical owner admission remains blocked, Mission Control regenerated.
 ANS-11 next: actual owner-local receipt/available environment and one existing
 provider to qualify concrete observer; do not loop through new synthetic
 preflights or replay prior model load. No real admission/inference authorization.
+
+## ANS-11–13 — Product First roadmap correction
+Recovered existing pilot source 818b9f913b1cd93c26ae14c563fd5a93269ed8f0. ANS-11 owner-local single bounded CPU completion and release per ALPHA_PILOT.md; no repeat preflight. ANS-12 three-role routing and measured policy reuse; ANS-13 usable local alpha and equivalent baseline comparison. Owner runtime/model access unavailable in this session; inference NOT_RUN. Graphify receipts predate pilot source; mandatory local sync pending, no CI fallback authorized. Context7 PARK. No converter changes.

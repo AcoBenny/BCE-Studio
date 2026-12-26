@@ -985,14 +985,40 @@
     {
       "id": "ANS-11",
       "type": "task",
-      "status": "planned",
-      "summary": "Owner-local preflight receipt and concrete existing-provider observer qualification. Use ANS-10 report or explicitly available owner local environment, choose one actual provider and prove runtime/ABI/dependency/session identity and real allocator/residency evidence where supported. No fabricated capacity, no replay of prior load, no inference/download/CI without separate authorization; unavailable owner evidence HOLD.",
+      "status": "blocked",
+      "summary": "Product First: existing concrete llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Owner test using existing exact b13667 archive and supported GGUF: one bounded completion and owned-process release. No repeat preflight. Actual inference and Graphify sync for pilot source pending; no download or fallback.",
       "links": [
         "ANS-10"
       ],
       "source": {
-        "commit": "55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3",
-        "path": "docs/ann/LOCAL_PREFLIGHT_CONTRACT.md"
+        "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
+        "path": "docs/ann/ALPHA_PILOT.md"
+      }
+    },
+    {
+      "id": "ANS-12",
+      "type": "task",
+      "status": "planned",
+      "summary": "After ANS-11 real completion/release, integrate three actual role models with explicit AUTO/MANUAL/HYBRID selection, single residency and measured strategy reuse. Persist policy only after exact equivalence evidence; no invented speedup.",
+      "links": [
+        "ANS-11"
+      ],
+      "source": {
+        "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
+        "path": "docs/ann/ALPHA_PILOT.md"
+      }
+    },
+    {
+      "id": "ANS-13",
+      "type": "task",
+      "status": "planned",
+      "summary": "Deliver owner-local usable alpha with one-click launch, real task routing, resource telemetry and persistent map/policy reuse; compare equivalent baseline and adaptive workloads, report quality and speed separately. No conversion or Stable promotion.",
+      "links": [
+        "ANS-12"
+      ],
+      "source": {
+        "commit": "818b9f913b1cd93c26ae14c563fd5a93269ed8f0",
+        "path": "docs/ann/ALPHA_PILOT.md"
       }
     }
   ]

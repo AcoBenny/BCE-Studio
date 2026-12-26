@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 17/20 done. Ready: 2. In progress: 0. Waiting: 0.
+Tasks: 17/22 done. Ready: 3. In progress: 0. Waiting: 0.
 
 ## In Progress
 
@@ -13,7 +13,8 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
-| ANS-11 | planned | Owner-local preflight receipt and concrete existing-provider observer qualification. Use ANS-10 report or explicitly available owner local environment, choose one actual provider and prove runtime/ABI/dependency/session identity and real allocator/residency evidence where supported. No fabricated capacity, no replay of prior load, no inference/download/CI without separate authorization; unavailable owner evidence HOLD. | ANS-10 |  | [55d30efc](https://github.com/AcoBenny/BCE-Studio/blob/55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3/docs/ann/LOCAL_PREFLIGHT_CONTRACT.md) |
+| ANS-12 | planned | After ANS-11 real completion/release, integrate three actual role models with explicit AUTO/MANUAL/HYBRID selection, single residency and measured strategy reuse. Persist policy only after exact equivalence evidence; no invented speedup. | ANS-11 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
+| ANS-13 | planned | Deliver owner-local usable alpha with one-click launch, real task routing, resource telemetry and persistent map/policy reuse; compare equivalent baseline and adaptive workloads, report quality and speed separately. No conversion or Stable promotion. | ANS-12 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Waiting
 
@@ -24,6 +25,7 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-07 | blocked | Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay. | ANS-06 |  | [71c6bf1a](https://github.com/AcoBenny/BCE-Studio/blob/71c6bf1afc54368ec7794e8036a6a06565607a2e/docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md) |
+| ANS-11 | blocked | Product First: existing concrete llama.cpp CPU pilot source connects Navigator selection, Governor and optional PolicyMemory lookup. Owner test using existing exact b13667 archive and supported GGUF: one bounded completion and owned-process release. No repeat preflight. Actual inference and Graphify sync for pilot source pending; no download or fallback. | ANS-10 |  | [818b9f91](https://github.com/AcoBenny/BCE-Studio/blob/818b9f913b1cd93c26ae14c563fd5a93269ed8f0/docs/ann/ALPHA_PILOT.md) |
 
 ## Parked
 
