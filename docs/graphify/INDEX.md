@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 416 |
+| docs | 459 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -151,13 +151,14 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_gguf_integration.py` — 14 / 48
 - `app/tests/test_start_center.py` — 12 / 31
 - `app/win_supervision.py` — 10 / 20
-- `docs/ann/backend_bridge.py` — 39 / 116
+- `docs/ann/backend_bridge.py` — 39 / 117
 - `docs/ann/benchmark_retrieval.py` — 4 / 15
 - `docs/ann/brain.py` — 22 / 69
 - `docs/ann/hardware_discovery.py` — 26 / 80
-- `docs/ann/hardware_governor.py` — 32 / 75
+- `docs/ann/hardware_governor.py` — 33 / 76
 - `docs/ann/model_map.py` — 16 / 43
 - `docs/ann/navigator.py` — 20 / 60
+- `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 26 / 86
 - `docs/ann/retrieval.py` — 17 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
@@ -167,6 +168,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_mission.py` — 12 / 32
 - `docs/ann/test_model_map.py` — 24 / 79
 - `docs/ann/test_navigator.py` — 31 / 72
+- `docs/ann/test_pilot_qualification.py` — 23 / 82
 - `docs/ann/test_policy_memory.py` — 27 / 110
 - `docs/ann/test_retrieval.py` — 12 / 32
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24

@@ -337,6 +337,53 @@
 - L28 G01 `docs_ann_test_navigator_navigatortests_train`
 - L1 G01 `docs_ann_test_navigator_rationale_1`
 
+## docs/ann/test_pilot_qualification.py
+
+- L23–36:0 `native_fixture` (FunctionDef)
+- L39–215:0 `PilotTests` (ClassDef)
+- L40–49:4 `PilotTests.setUp` (FunctionDef)
+- L51–58:4 `PilotTests.test_real_native_artifact` (FunctionDef)
+- L61–66:4 `PilotTests.test_real_process_witness` (FunctionDef)
+- L69–74:4 `PilotTests.test_wrong_process_image_rejected` (FunctionDef)
+- L76–80:4 `PilotTests.test_pid_reuse_guard` (FunctionDef)
+- L82–89:4 `PilotTests.test_windows_pe_arm_and_x64_headers` (FunctionDef)
+- L91–95:4 `PilotTests.test_mac_thin_header_only` (FunctionDef)
+- L97–103:4 `PilotTests.test_malformed_headers_hold` (FunctionDef)
+- L105–108:4 `PilotTests.test_runtime_digest_required` (FunctionDef)
+- L110–118:4 `PilotTests.test_large_runtime_envelope_explicit` (FunctionDef)
+- L120–129:4 `PilotTests.test_model_full_identity_and_export_hold` (FunctionDef)
+- L131–136:4 `PilotTests.test_no_model_or_provider_no_authority` (FunctionDef)
+- L138–147:4 `PilotTests.test_create_only_report` (FunctionDef)
+- L149–177:4 `PilotTests.observation` (FunctionDef)
+- L179–184:4 `PilotTests.test_matching_observation_never_grants_admission` (FunctionDef)
+- L186–199:4 `PilotTests.test_observation_identity_and_abi_rejects_mismatch` (FunctionDef)
+- L201–204:4 `PilotTests.test_route_strategy_changes_hold` (FunctionDef)
+- L206–210:4 `PilotTests.test_engine_fit_actual_budget_required` (FunctionDef)
+- L212–215:4 `PilotTests.test_stale_observation_rejects` (FunctionDef)
+- L1 G01 `docs_ann_test_pilot_qualification`
+- L23 G01 `docs_ann_test_pilot_qualification_native_fixture`
+- L39 G01 `docs_ann_test_pilot_qualification_pilottests`
+- L149 G01 `docs_ann_test_pilot_qualification_pilottests_observation`
+- L40 G01 `docs_ann_test_pilot_qualification_pilottests_setup`
+- L138 G01 `docs_ann_test_pilot_qualification_pilottests_test_create_only_report`
+- L206 G01 `docs_ann_test_pilot_qualification_pilottests_test_engine_fit_actual_budget_required`
+- L110 G01 `docs_ann_test_pilot_qualification_pilottests_test_large_runtime_envelope_explicit`
+- L91 G01 `docs_ann_test_pilot_qualification_pilottests_test_mac_thin_header_only`
+- L97 G01 `docs_ann_test_pilot_qualification_pilottests_test_malformed_headers_hold`
+- L179 G01 `docs_ann_test_pilot_qualification_pilottests_test_matching_observation_never_grants_admission`
+- L120 G01 `docs_ann_test_pilot_qualification_pilottests_test_model_full_identity_and_export_hold`
+- L131 G01 `docs_ann_test_pilot_qualification_pilottests_test_no_model_or_provider_no_authority`
+- L186 G01 `docs_ann_test_pilot_qualification_pilottests_test_observation_identity_and_abi_rejects_mismatch`
+- L76 G01 `docs_ann_test_pilot_qualification_pilottests_test_pid_reuse_guard`
+- L51 G01 `docs_ann_test_pilot_qualification_pilottests_test_real_native_artifact`
+- L61 G01 `docs_ann_test_pilot_qualification_pilottests_test_real_process_witness`
+- L201 G01 `docs_ann_test_pilot_qualification_pilottests_test_route_strategy_changes_hold`
+- L105 G01 `docs_ann_test_pilot_qualification_pilottests_test_runtime_digest_required`
+- L212 G01 `docs_ann_test_pilot_qualification_pilottests_test_stale_observation_rejects`
+- L82 G01 `docs_ann_test_pilot_qualification_pilottests_test_windows_pe_arm_and_x64_headers`
+- L69 G01 `docs_ann_test_pilot_qualification_pilottests_test_wrong_process_image_rejected`
+- L1 G01 `docs_ann_test_pilot_qualification_rationale_1`
+
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
 - L8–9:0 `timed` (FunctionDef)

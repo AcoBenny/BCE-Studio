@@ -263,6 +263,39 @@
 - L182 G01 `docs_ann_brain_verify_source`
 - L186 G01 `docs_ann_brain_verify_source_run`
 
+## docs/ann/pilot_qualification.py
+
+- L30–77:0 `native_header` (FunctionDef)
+- L32–37:4 `native_header.take` (FunctionDef)
+- L80–82:0 `native_match` (FunctionDef)
+- L85–94:0 `linux_birth` (FunctionDef)
+- L97–119:0 `windows_birth` (FunctionDef)
+- L122–133:0 `process_witness` (FunctionDef)
+- L136–151:0 `artifact_probe` (FunctionDef)
+- L154–163:0 `route_strategy_sha256` (FunctionDef)
+- L166–218:0 `assess_engine_observation` (FunctionDef)
+- L221–257:0 `qualify` (FunctionDef)
+- L260–282:0 `main` (FunctionDef)
+- L1 G01 `docs_ann_pilot_qualification`
+- L136 G01 `docs_ann_pilot_qualification_artifact_probe`
+- L166 G01 `docs_ann_pilot_qualification_assess_engine_observation`
+- L85 G01 `docs_ann_pilot_qualification_linux_birth`
+- L260 G01 `docs_ann_pilot_qualification_main`
+- L30 G01 `docs_ann_pilot_qualification_native_header`
+- L32 G01 `docs_ann_pilot_qualification_native_header_take`
+- L80 G01 `docs_ann_pilot_qualification_native_match`
+- L122 G01 `docs_ann_pilot_qualification_process_witness`
+- L221 G01 `docs_ann_pilot_qualification_qualify`
+- L1 G01 `docs_ann_pilot_qualification_rationale_1`
+- L123 G01 `docs_ann_pilot_qualification_rationale_123`
+- L155 G01 `docs_ann_pilot_qualification_rationale_155`
+- L167 G01 `docs_ann_pilot_qualification_rationale_167`
+- L31 G01 `docs_ann_pilot_qualification_rationale_31`
+- L86 G01 `docs_ann_pilot_qualification_rationale_86`
+- L98 G01 `docs_ann_pilot_qualification_rationale_98`
+- L154 G01 `docs_ann_pilot_qualification_route_strategy_sha256`
+- L97 G01 `docs_ann_pilot_qualification_windows_birth`
+
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 
 - L9–16:0 `fixture` (FunctionDef)
