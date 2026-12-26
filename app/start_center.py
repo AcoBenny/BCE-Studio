@@ -1,6 +1,7 @@
 """One local Arena entry point; explicit experimental installed scope, no fallback."""
 import http.client
 import hashlib
+import json
 import stat
 import os
 from pathlib import Path
@@ -59,6 +60,51 @@ def local_identity(path, expected="", progress=lambda done,total: None):
     digest = h.hexdigest()
     core.require(not expected or digest == expected, "External SHA-256 mismatch")
     return digest
+
+
+def read_header_preview(path):
+    """Bounded C13 read in a disposable process; no profile or admission."""
+    path = absolute(str(path), "input")
+    env = {k:v for k,v in os.environ.items() if not k.upper().startswith("PYTHON")}
+    env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    try:
+        proc = subprocess.run([sys.executable, "-I", "-B", str(APP/"start_center.py"),
+                               "--preview-header", str(path)], cwd=APP.parent, env=env,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              timeout=120, shell=False)
+        core.require(proc.returncode == 0 and len(proc.stdout) <= 1024,
+                     "GGUF header preflight refused; no hash or conversion attempted")
+        report = json.loads(proc.stdout)
+        core.require(type(report) is dict and set(report) == {
+            "hash_status", "decoder_status", "architecture", "tensor_count",
+            "file_bytes", "compatibility", "adapter_availability"}
+            and report["hash_status"] == "HEADER_ONLY"
+            and report["decoder_status"] == "NOT_VALIDATED"
+            and report["architecture"] in ("llama", "gemma4", "unknown")
+            and type(report["tensor_count"]) is int and report["tensor_count"] > 0
+            and type(report["file_bytes"]) is int and report["file_bytes"] > 0
+            and report["compatibility"] in ("UNSUPPORTED_ARCHITECTURE",
+                "UNSUPPORTED_SHARDED", "INSPECTED_CANDIDATE_NOT_CONVERTIBLE")
+            and report["adapter_availability"] in ("UNIMPLEMENTED",
+                "UNKNOWN_ARCHITECTURE", "EXPERIMENTAL_SCHEMA_ONLY"),
+            "Invalid header-only response")
+        return report
+    except (OSError, subprocess.TimeoutExpired, ValueError, UnicodeError) as exc:
+        raise ValueError("GGUF header preflight refused; no hash or conversion attempted") from exc
+
+
+def preflight_identity(path, expected="", progress=lambda done,total: None,
+                       on_preview=lambda preview: None):
+    preview = read_header_preview(path)
+    on_preview(preview)
+    # This is an early refusal only. C20 still rehashes, validates schema,
+    # resource limits, exact rights and destination before any conversion.
+    core.require(preview["compatibility"] == "INSPECTED_CANDIDATE_NOT_CONVERTIBLE"
+                 and preview["architecture"] == "llama"
+                 and preview["adapter_availability"] == "EXPERIMENTAL_SCHEMA_ONLY",
+                 "Header-only HOLD: " + preview["architecture"] + " · " +
+                 preview["compatibility"] + "; no full hash or conversion")
+    return local_identity(path, expected, progress)
 
 
 def suggested_target(source, workspace):
@@ -417,7 +463,7 @@ def run(workspace=None, *, probe=False, auto_start=False):
         # The local digest is an identity only. C20 rehashes and its exact
         # catalog, plan and explicit rights attestation remain authoritative.
         hashing = True
-        status.set("Calculating local file identity (not a rights approval)…")
+        status.set("Checking bounded GGUF header (not decoder admission or rights)…")
         progress["value"] = 0
         progress.grid()
         controls()
@@ -429,7 +475,8 @@ def run(workspace=None, *, probe=False, auto_start=False):
                     if pct != getattr(report,"last",-1):
                         report.last = pct
                         hash_events.put(("progress",pct))
-                config["digest"] = local_identity(config["input"], config["digest"].strip(), report)
+                config["digest"] = preflight_identity(config["input"], config["digest"].strip(), report,
+                                                     lambda p: hash_events.put(("preview",p)))
                 hash_events.put(("finished",config))
             except (OSError,ValueError,RuntimeError) as exc:
                 hash_events.put(("error",str(exc)))
@@ -466,7 +513,9 @@ def run(workspace=None, *, probe=False, auto_start=False):
                 kind, value = hash_events.get_nowait()
             except queue.Empty:
                 break
-            if kind == "progress":
+            if kind == "preview":
+                status.set(f"Header only · {value['architecture']} · {value['tensor_count']} tensors · decoder not validated")
+            elif kind == "progress":
                 progress["value"] = value
                 status.set(f"Hashing GGUF · {value}% · identity only")
             else:
@@ -549,7 +598,7 @@ def run(workspace=None, *, probe=False, auto_start=False):
     def close():
         nonlocal close_after
         if hashing:
-            status.set("Hash in progress; wait for its safe completion.")
+            status.set("Header check or hash in progress; wait for safe completion.")
         elif active is None:
             win.destroy()
         elif messagebox.askyesno("Stop Arena","Stop Arena and wait for its current operation?",parent=win):
@@ -602,5 +651,14 @@ if __name__ == "__main__":
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--probe", action="store_true")
     parser.add_argument("--auto-start", action="store_true")
+    parser.add_argument("--preview-header", type=Path)
     args = parser.parse_args()
-    run(args.workspace, probe=args.probe, auto_start=args.auto_start)
+    if args.preview_header is not None:
+        if args.workspace is not None or args.probe or args.auto_start:
+            parser.error("header preview is an isolated read-only request")
+        try:
+            print(json.dumps(arena_converter.header_preview(args.preview_header), separators=(",",":")))
+        except (OSError, ValueError, RuntimeError):
+            sys.exit(2)
+    else:
+        run(args.workspace, probe=args.probe, auto_start=args.auto_start)

@@ -80,7 +80,7 @@ def scope_label():
             else "SOURCE_ONLY_HOLD_REFERENCE")
 
 
-def source_product():
+def verified_converter_root():
     if (APP.parent / "installer" / "install_core.py").is_file():
         installed_scope()
         root = core.safe_dir(APP / "BCE-FCR015")
@@ -96,6 +96,34 @@ def source_product():
         core.require(metadata == {"size": size, "sha256": digest}, "converter source pin mismatch")
     # Refuse preloaded, shadowed modules rather than silently mixing implementations.
     core.require(not MODULES.intersection(sys.modules), "converter modules already loaded")
+    return root
+
+
+def header_preview(path):
+    """Read-only C13 structural preview; invoke in a fresh process only."""
+    root = verified_converter_root()
+    path = Path(path)
+    core.require(path.is_absolute() and ".." not in path.parts and path.suffix.lower() == ".gguf",
+                 "Explicit absolute GGUF required")
+    core.safe_dir(path.parent)
+    core.no_link(path)
+    sys.path.insert(0, str(root))
+    import gguf_inspector as inspector
+    import conversion_contracts as contracts
+    core.require(all(Path(m.__file__).parent == root for m in (inspector, contracts)),
+                 "converter import origin")
+    report = inspector.inspect_model(path, full_hash=False)
+    core.require(report["hash_status"] == "HEADER_ONLY" and report["sha256"] is None,
+                 "header-only inspection required")
+    adapter = contracts.capability(report["architecture"])
+    return dict(hash_status="HEADER_ONLY", decoder_status="NOT_VALIDATED",
+                architecture=report["architecture"] if adapter["adapter_id"] else "unknown",
+                tensor_count=report["tensor_count"], file_bytes=report["file_bytes"],
+                compatibility=report["compatibility"], adapter_availability=adapter["availability"])
+
+
+def source_product():
+    root = verified_converter_root()
     sys.path.insert(0, str(root))
     import studio_product as product
     import adaptive_decoder  # NumPy is required, never installed automatically.

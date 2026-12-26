@@ -16,7 +16,7 @@ import install_core as core
 import installer_cli as cli
 import arena_installer_entry as wrapper
 
-VERSION="1.0.0-ar09-experimental"
+VERSION="1.0.0-ar09d4-experimental"
 
 class AR09(unittest.TestCase):
     def setUp(self):

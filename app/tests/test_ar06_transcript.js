@@ -13,6 +13,7 @@ async function scenario(mode) {
     return elements.get(id);
   };
   element("limit").value = "3";
+  element("hybrid-help").hidden = true;
   const document = {getElementById:element,querySelector:()=>({content:"local-session"}),
     querySelectorAll:()=>[]};
   const fetch = async (url,options) => {
@@ -20,13 +21,19 @@ async function scenario(mode) {
     if (url === "/converter-state") return {ok:true,json:async()=>({
       mode, engine:mode, scope:"INSTALLED_EXPERIMENTAL_HOLD_REFERENCE",
       brain_sha256:"a".repeat(64),profile:"alpha",budget_mib:1})};
+    if (url === "/converter/activate") {
+      assert.deepEqual(JSON.parse(options.body),{confirm:true});
+      return {ok:true,json:async()=>({status:"ACTIVATED_EXPERIMENTAL"})};
+    }
     assert.equal(url,"/converter/run");
     sent.push(JSON.parse(options.body));
-    return {ok:true,json:async()=>({result:{text:"<experimental output>"},truth:null})};
+    return {ok:true,json:async()=>({status:"EXPERIMENTAL",route:mode==="hybrid"?"NEURAL_C17":"C17",observation_state:"UNKNOWN",result:{text:"<experimental output>",stop_reason:"TOKEN_LIMIT"},truth:null})};
   };
-  vm.runInNewContext(code,{document,fetch});
+  vm.runInNewContext(code,{document,fetch,confirm:()=>true});
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(element("mode").textContent,/INSTALLED_EXPERIMENTAL_HOLD_REFERENCE/);
+  assert.equal(element("hybrid-help").hidden,mode!=="hybrid");
+  if (mode==="hybrid") { element("activate").onclick(); await new Promise(resolve=>setImmediate(resolve)); assert.match(element("status").textContent,/ACTIVATED_EXPERIMENTAL/); }
   for (let i=0;i<13;i++) {
     element("prompt").value = "turn"+i+":";
     await element("run").onclick();
@@ -36,6 +43,7 @@ async function scenario(mode) {
   assert.ok(!element("result").textContent.includes("turn0:"));
   assert.ok(element("result").textContent.includes("turn1:"));
   assert.ok(element("result").textContent.includes("<experimental output>"));
+  assert.match(element("result").textContent,/EXPERIMENTAL · (NEURAL_C17|C17) · UNKNOWN · TOKEN_LIMIT/);
   element("persist").checked = true;
   await element("run").onclick();
   assert.equal(sent[13].persist,mode==="hybrid");

@@ -18,7 +18,7 @@ from installed_qualification import ROOT, C25, attach_runtime, core, assembly, g
 from windows_installer import known_folder
 import windows_shell
 
-VERSION = "1.0.0-ar09-experimental"
+VERSION = "1.0.0-ar09d4-experimental"
 
 
 def package_command(action, expected):
@@ -175,7 +175,11 @@ Verify.cmd checks installed integrity. Close BCE before Uninstall.cmd.
 Keep this extracted package for maintenance; uninstall preserves workspace.
 No model weights, cloud inference, global Python install or automatic download.
 Rust Native R2.1 primary; Python Reference explicitly selectable.
-Real model/physical GPU/independent review not qualified.
+Stories260K C17/Hybrid was demonstrated internally on Linux, source-free after
+conversion. No trained model is included; other models are not thereby qualified.
+Gemma4 remains on HOLD. Physical Windows/GPU and independent review remain open.
+This candidate has a separate version identity; do not overwrite an existing
+package or shortcut. Use the existing verified maintenance path for any transition.
 Owner-authorized public experimental storage; no new redistribution license or signing approval.
 The actual runtime is python-build-standalone + NumPy, with original notice files retained.
 The frozen installer incorporates a separate build-host CPython and PyInstaller

@@ -34,8 +34,8 @@ const reasonMessages = {
   DECODER_CONSTRAINT:"Model geometry or decoder contract was refused."
 };
 const transcript = [];
-function appendTurn(prompt, output) {
-  transcript.push("You: " + prompt + "\nAI (experimental): " + output);
+function appendTurn(prompt, output, outcome = "") {
+  transcript.push("You: " + prompt + "\nAI (experimental): " + output + (outcome ? "\n" + outcome : ""));
   if (transcript.length > 12) transcript.shift();
   $("result").textContent = transcript.join("\n\n");
 }
@@ -141,12 +141,14 @@ async function call(op, payload, registry = false) {
       data.provisional ? "Provisional — not confirmed" : null].filter(Boolean).join(" · ") || "Done";
     if (registry) $("registry-result").textContent = JSON.stringify(data, null, 2);
     if (op === "run") appendTurn(payload.prompt,
-      data.result?.text || ("No generated text · " + (data.status || data.route || "No output")));
+      data.result?.text || ("No generated text · " + (data.status || data.route || "No output")),
+      [data.status, data.route, data.observation_state, data.result?.stop_reason,
+        data.provisional ? "Provisional — not confirmed" : null].filter(Boolean).join(" · "));
     if (mode === "gguf") {
       if (data.inspection) showInspection(data);
       if (data.brain_sha256) {
         $("brain-output").textContent = "Verified Brain SHA-256: " + data.brain_sha256 +
-          " — in Start Center choose Use Brain · C17 or Use Brain · Hybrid, then select the profile and Start Arena. For CLI-only use, restart explicitly with this digest.";
+          " — in Start Center choose Use Brain · C17 or Use Brain · Hybrid, then confirm the separate Chat profile to open it. No original GGUF required. For CLI-only use, restart explicitly with this digest.";
         inspection = null; $("rights-controls").hidden = true; $("target-state").textContent = data.target_state;
       }
     }
@@ -209,7 +211,7 @@ for (const op of ["convert", "resume", "recover"]) {
   try {
     const data = await request("/converter-state"); mode = data.mode;
     $("mode").textContent = data.engine + " · " + data.scope;
-    $("dashboard-summary").textContent = mode === "gguf" ? "Selected GGUF · Inspect → review local rights → convert. Chat requires a separately verified Brain." : "Verified Brain session · Chat is available; no original GGUF required.";
+    $("dashboard-summary").textContent = mode === "gguf" ? "Selected GGUF · Inspect → review local rights → convert. Chat requires a separately verified Brain." : (mode === "hybrid" ? "Verified Brain session · Hybrid requires explicit activation; no original GGUF required." : "Verified Brain session · C17 Chat; no original GGUF required.");
     $("primary-task").textContent = mode === "gguf" ? "Inspect & Convert" : "Open Chat";
     $("brain").textContent = "SHA-256: " + (data.brain_sha256 || data.source_sha256);
     if (mode === "gguf") {
@@ -218,7 +220,7 @@ for (const op of ["convert", "resume", "recover"]) {
       $("gguf-panel").hidden = false;
     }
     $("profile").textContent = data.profile + " · " + data.budget_mib + " MiB array budget";
-    if (mode === "hybrid") for (const id of ["activate", "persist-label", "registry-panel"]) $(id).hidden = false;
+    if (mode === "hybrid") for (const id of ["hybrid-help", "persist-label", "registry-panel"]) $(id).hidden = false;
     selectView("dashboard");
     buttons(false);
   } catch (e) { $("status").textContent = e.message; }

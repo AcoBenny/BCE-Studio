@@ -6,8 +6,8 @@
 <nav aria-label="Studio"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="models">Models</button><button data-view="convert">Convert</button><button data-view="chat">Chat</button><button data-view="diagnostics">Diagnostics</button><button data-view="advanced">Advanced</button></nav>
 <section data-panel="dashboard"><h2>Local workspace</h2><p id="dashboard-summary">Checking session…</p><p>Choose models and change runtime using the local Dashboard (Start Center). Only this verified session can perform operations.</p><button id="primary-task">Open current task</button></section>
 <section data-panel="models" hidden><h2 id="selected-heading">Selected Brain</h2><p id="brain"></p><p id="profile"></p>
-<button id="validate">Verify Brain</button><button id="activate" hidden>Activate selected Brain</button></section>
-<section data-panel="chat" id="generate-panel" hidden><h2>Local AI interaction</h2><p>Each prompt is independent. This session transcript stays in this page; previous turns are not sent to the model.</p><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
+<button id="validate">Verify Brain</button></section>
+<section data-panel="chat" id="generate-panel" hidden><h2>Local AI interaction</h2><p>Each prompt is independent. This session transcript stays in this page; previous turns are not sent to the model.</p><div id="hybrid-help" hidden><p>Hybrid requires explicit activation in this profile before use. Exact observations and reuse are not proof of truth.</p><button id="activate">Activate selected Brain</button></div><label for="prompt">Prompt</label><textarea id="prompt" maxlength="4096" rows="5"></textarea>
 <label for="limit">Output token limit</label><input id="limit" type="number" min="1" max="512" value="32">
 <label id="persist-label" hidden><input type="checkbox" id="persist"> Allow local exact observations / reuse (opt in)</label>
 <button id="run">Send prompt</button><button id="clear">Clear transcript</button><pre id="result" aria-live="polite"></pre></section>
