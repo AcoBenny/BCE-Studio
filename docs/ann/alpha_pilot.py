@@ -1,0 +1,398 @@
+"""ANS-11: one real, bounded owner-local llama.cpp CPU pilot; no acquisition or retry."""
+import argparse
+import ctypes as C
+from ctypes import wintypes as W
+from datetime import datetime, timezone
+import http.client
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import secrets
+import shutil
+import socket
+import struct
+import subprocess
+import tempfile
+import time
+
+import backend_bridge as bridge
+import ggml_native_probe as native
+import hardware_discovery as hd
+import hardware_governor as h
+import local_preflight as export
+import navigator as n
+import pilot_qualification as pilot
+import policy_memory as pm
+import real_model_probe as real
+
+SCHEMA = "BCE-ANN-ALPHA-PILOT-1"
+ROUTE = "Rapid-CPU"
+SCOPE = "llama.cpp-b13667-Windows-CPU-job-bounded-pilot-v1"
+PROMPT = "2 + 2 ="
+WORK = h.Workload(h.identity(["alpha-pilot-v1", PROMPT]), 32, 4)
+ERR = (ValueError, OSError, TypeError, KeyError, RuntimeError, http.client.HTTPException)
+
+
+def job_cap(model, host, cap_mib=None):
+    """Cold process cap, not an estimate of actual engine allocation."""
+    margin, _ = h.margins(host, True)
+    desired = ((2 * model.file_bytes + 512 * h.MIB + h.MIB - 1) // h.MIB) * h.MIB if cap_mib is None else cap_mib * h.MIB
+    h.require(h.integer(desired) and desired >= model.file_bytes + 64*h.MIB
+              and all(h.integer(margin[k]) and margin[k] >= desired for k in ("ram","commit")),
+              "HOLD_COLD_JOB_HEADROOM")
+    return desired
+
+
+def bounded_route(model, hardware, volume, cap, sample):
+    """Exact single CPU route for this *explicitly authorized, enforced* pilot."""
+    h.require(h.digest(hardware) and h.digest(volume), "HOLD_HOST_IDENTITY")
+    return h.Route(name=ROUTE, role="Rapid", model=model, runtime_sha256=real.SERVER_SHA,
+                   hardware_sha256=hardware, volume_sha256=volume, scope=SCOPE,
+                   workload=WORK, device="CPU", schedule=tuple((node,"CPU") for node in model.operators),
+                   need=(cap,cap,0,0), resident=(model.file_bytes,0,model.file_bytes),
+                   io_policy="RESIDENT", cache_bytes=0, prefetch_bytes=0,
+                   compute_ms=None, verify_ms=None, moves=(), admitted=True, sample=sample)
+
+
+def select_plan(governor):
+    # Same Navigator selection contract; there is one real path and no fallback.
+    role=n.select_request("manual",role="Rapid",route=ROUTE)
+    return governor.reserve(mode="manual",workload=WORK,role=role,route_name=ROUTE)
+
+
+def assert_guard(job, cap):
+    lim=job.limits()
+    flags=lim.BasicLimitInformation.LimitFlags
+    h.require(lim.JobMemoryLimit==cap and lim.ProcessMemoryLimit==cap
+              and lim.BasicLimitInformation.ActiveProcessLimit==1
+              and flags & (0x2000|0x100|0x200|0x8) == (0x2000|0x100|0x200|0x8),
+              "HOLD_JOB_GUARD")
+
+
+class SuspendedProcess:
+    """Windows-only owned process: assignment occurs before first primary-thread instruction."""
+    def __init__(self, cmd, folder, env):
+        import _winapi
+        import msvcrt
+        self.api=_winapi
+        self.process=self.thread=None
+        self.pid=None
+        with open(os.devnull,"rb") as fin, open(os.devnull,"wb") as fout:
+            ih,oh=msvcrt.get_osfhandle(fin.fileno()),msvcrt.get_osfhandle(fout.fileno())
+            startup=subprocess.STARTUPINFO()
+            startup.dwFlags |= subprocess.STARTF_USESTDHANDLES
+            startup.hStdInput, startup.hStdOutput, startup.hStdError=ih,oh,oh
+            startup.lpAttributeList={"handle_list":[ih,oh]}
+            os.set_handle_inheritable(ih,True)
+            try:
+                os.set_handle_inheritable(oh,True)
+                try:
+                    self.process,self.thread,self.pid,_=_winapi.CreateProcess(
+                        str(cmd[0]),subprocess.list2cmdline(cmd),None,None,True,
+                        0x4|0x08000000|0x00000400,env,str(folder),startup)
+                finally:
+                    os.set_handle_inheritable(oh,False)
+            finally:
+                os.set_handle_inheritable(ih,False)
+
+    def alive(self):
+        return self.api.WaitForSingleObject(self.process,0)==258
+
+    def resume(self):
+        function=real.win_api(C.WinDLL("kernel32",use_last_error=True),"ResumeThread",[W.HANDLE],W.DWORD)
+        h.require(function(self.thread)==1,"HOLD_RESUME_THREAD")
+
+    def terminate(self):
+        if self.alive():
+            self.api.TerminateProcess(self.process,1)
+
+    def wait(self):
+        h.require(self.api.WaitForSingleObject(self.process,10000)==0,"HOLD_OWNED_PROCESS_EXIT")
+        return self.api.GetExitCodeProcess(self.process)
+
+    def close(self):
+        for handle in (self.thread,self.process):
+            if handle is not None:
+                self.api.CloseHandle(handle)
+        self.thread=self.process=None
+
+
+def listener_is_owned(port,pid):
+    """Read-only Windows IPv4 TCP owner table. No unrelated process control."""
+    query=real.win_api(C.WinDLL("iphlpapi",use_last_error=True),"GetExtendedTcpTable",
+        [C.c_void_p,C.POINTER(W.DWORD),W.BOOL,W.ULONG,W.ULONG,W.ULONG],W.DWORD)
+    length=W.DWORD(0)
+    if query(None,C.byref(length),False,2,3,0)!=122 or not 4<=length.value<=2*h.MIB:
+        return False
+    buffer=C.create_string_buffer(length.value)
+    if query(buffer,C.byref(length),False,2,3,0)!=0:
+        return False
+    raw=buffer.raw[:length.value]
+    if len(raw)<4:
+        return False
+    count=struct.unpack_from("<I",raw)[0]
+    if 4+24*count>len(raw):
+        return False
+    rows=[]
+    for offset in range(4,4+24*count,24):
+        state,address,local_port,_,_,owner=struct.unpack_from("<6I",raw,offset)
+        if state==2 and socket.ntohs(local_port&0xffff)==port:
+            rows.append((address,owner))
+    return rows==[(int.from_bytes(socket.inet_aton("127.0.0.1"),"little"),pid)]
+
+
+def local_post(port,key,path,body):
+    """One bounded localhost POST, no redirects, retries, or external network."""
+    h.require(path in ("/tokenize","/completion") and type(port) is int and 0<port<=65535,
+              "HOLD_POST_SCOPE")
+    conn=http.client.HTTPConnection("127.0.0.1",port,timeout=60)
+    try:
+        conn.request("POST",path,body=json.dumps(body).encode(),
+                     headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+        response=conn.getresponse()
+        data=response.read(real.MAX_REPLY+1)
+        h.require(len(data)<=real.MAX_REPLY,"HOLD_RESPONSE_SIZE")
+        return real.json_reply(response.status,data)
+    finally:
+        conn.close()
+
+
+def validate_completion(reply):
+    text=reply.get("content")
+    generated=reply.get("tokens_predicted")
+    evaluated=reply.get("tokens_evaluated")
+    h.require(type(text) is str and 0<len(text)<=4096 and text.strip()
+              and h.integer(generated) and 0<generated<=WORK.output_tokens
+              and h.integer(evaluated) and 0<evaluated<=WORK.prompt_tokens
+              and reply.get("stop") is True,"HOLD_COMPLETION_CONTRACT")
+    return dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated)
+
+
+def sample_host(folder, hardware, volume, medium):
+    sample=real.host_memory()
+    sample.update(at=time.monotonic(),storage=shutil.disk_usage(folder).free,
+                  scope=SCOPE,hardware_sha256=hardware,volume_sha256=volume,
+                  storage_medium=medium,origin="OS_JOB_PILOT_NOT_ENGINE_ALLOCATOR")
+    return sample
+
+
+def remaining_fit(sample, observed, cap):
+    margin,floors=h.margins(sample,True)
+    h.require(observed["active_processes"]==1 and observed["job_limit_bytes"]==cap
+              and 0<observed["private_bytes"]<=cap
+              and 0<observed["peak_job_commit_bytes"]<=cap,
+              "HOLD_LIVE_JOB_ACCOUNTING")
+    # Remaining upper-bound private commit, not a forecast of allocator requirements.
+    left=cap-observed["private_bytes"]
+    h.require(all(h.integer(margin[k]) and h.integer(sample.get(k))
+                  and sample[k]>=floors[k] and margin[k]>=left for k in ("ram","commit")),
+              "HOLD_LIVE_JOB_HEADROOM")
+
+
+def lookup_policy(plan, store, hardware, volume, sample):
+    """Use existing measured strategy key; no synthetic/equivalence claim or promotion."""
+    key=pm.binding(plan,"MEASURED")[2]
+    result=dict(strategy_sha256=key,status="HOLD_NO_PRIVATE_SSD_SCOPE",writes=0,authority=False)
+    if store is not None:
+        try:
+            host=hd.discover(store)
+            if (host["hardware_sha256"]==hardware and host["volume_sha256"]==volume
+                    and host["storage"]["medium"]=="SSD"):
+                memory=pm.PolicyMemory(store,volume)
+                entry=memory.lookup(plan,"MEASURED",sample())
+                result["status"]=entry["status"]
+        except ERR:
+            result["status"]="HOLD_POLICY_LOOKUP"
+    return result
+
+
+def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None, policy_dir=None):
+    """No new provider or model acquisition. One cold load + one small completion."""
+    receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
+                 role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
+                 real_dispatches=0,neural_inference="NOT_RUN",authority=False,release="NOT_STARTED",
+                 policy_writes=0,model_downloads=0)
+    job=proc=governor=plan=None
+    assigned=False
+    released=False
+    try:
+        h.require(authorize is True,"HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
+        h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
+                  "HOLD_PINNED_WINDOWS_CPU_ADAPTER")
+        h.require(cap_mib is None or (type(cap_mib) is int and 0<cap_mib<=2**40),"HOLD_CAP")
+        work_dir=Path(work_dir)
+        h.require(work_dir.is_dir() and not work_dir.is_symlink()
+                  and not getattr(work_dir,"is_junction",lambda:False)(),"HOLD_WORK_DIRECTORY")
+        h.require(shutil.disk_usage(work_dir).free >= native.MAX_EXPANDED+256*h.MIB,"HOLD_WORK_STORAGE")
+        # No new archive acquisition, no model copy. Temporary extracted verified runtime only.
+        with tempfile.TemporaryDirectory(prefix="bce-ann-alpha-",dir=work_dir) as scratch:
+            folder=native.extract_verified(archive,Path(scratch)/"runtime")
+            cache=Path(scratch)/"cache";cache.mkdir()
+            server=folder/"llama-server.exe"
+            with bridge.HeldFile(model_path,model=True) as source, bridge.HeldFile(
+                    server,runtime_max_bytes=bridge.gg.MAX_FILE) as runtime:
+                h.require(runtime.sha256==real.SERVER_SHA,"HOLD_PINNED_RUNTIME_DIGEST")
+                header=pilot.native_header(runtime.stream,runtime.initial[2])
+                h.require(pilot.native_match(header,"Windows",platform.machine())
+                          and header["kind"]=="EXECUTABLE","HOLD_RUNTIME_HEADER")
+                model=h.Model.from_map(source.model_map)
+                host=hd.discover(source.path.parent)
+                hardware,volume=host["hardware_sha256"],host["volume_sha256"]
+                medium=host["storage"]["medium"]
+                h.require(h.digest(hardware) and h.digest(volume) and medium in ("SSD","HDD"),
+                          "HOLD_HOST_OR_VOLUME_IDENTITY")
+                sample=lambda:sample_host(source.path.parent,hardware,volume,medium)
+                cap=job_cap(model,sample(),cap_mib)
+                job=real.WinJob(cap)
+                try:
+                    assert_guard(job,cap)
+                    h.require(job.active()==0,"HOLD_JOB_NOT_EMPTY")
+                    route=bounded_route(model,hardware,volume,cap,sample)
+                    # Explicit one-model pilot: same exact source in three logical slots,
+                    # only Rapid has a route. No actual Mediu/Complex availability claim.
+                    governor=h.Governor({role:model for role in h.ROLES},(route,),hardware)
+                    plan=select_plan(governor)
+                    h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
+                    receipt.update(model_sha256=model.source_sha256,map_sha256=model.map_sha256,
+                                   runtime_sha256=runtime.sha256,hardware_sha256=hardware,
+                                   volume_sha256=volume,cap_bytes=cap,policy=lookup_policy(plan,policy_dir,hardware,volume,sample),
+                                   resource_scope="ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR",
+                                   strategy_sha256=pm.binding(plan,"MEASURED")[2])
+                    source.check();runtime.check()
+                    h.require(governor.revalidate_active(plan,WORK)["status"]=="ACTIVE_FIT_ONLY",
+                              "HOLD_GOVERNOR_REVALIDATION")
+                    with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
+                        sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
+                    key=secrets.token_urlsafe(32)
+                    alias="bce-alpha-"+secrets.token_hex(12)
+                    cmd=[str(server),"--model",str(source.path),"--alias",alias,"--host","127.0.0.1",
+                         "--port",str(port),"--api-key",key,*real.LOAD_FLAGS]
+                    proc=SuspendedProcess(cmd,folder,real.environment(cache))
+                    receipt["release"]="HOLD_RELEASE_UNCONFIRMED"
+                    job.assign(proc.pid);assigned=True
+                    assert_guard(job,cap)
+                    h.require(job.active()==1,"HOLD_JOB_ASSIGNMENT")
+                    # Held files and fresh cold fit before resuming the process.
+                    source.check();runtime.check()
+                    h.require(governor.revalidate_active(plan,WORK)["status"]=="ACTIVE_FIT_ONLY",
+                              "HOLD_GOVERNOR_REVALIDATION")
+                    start=time.monotonic();proc.resume()
+                    deadline=start+90
+                    while True:
+                        h.require(proc.alive() and time.monotonic()<deadline,"HOLD_MODEL_READY")
+                        if not listener_is_owned(port,proc.pid):
+                            time.sleep(.2);continue
+                        try:
+                            code,data=real.get(port,key,"/health")
+                        except (OSError,http.client.HTTPException):
+                            time.sleep(.2);continue
+                        if code==503:
+                            time.sleep(.2);continue
+                        h.require(real.json_reply(code,data).get("status")=="ok","HOLD_MODEL_HEALTH")
+                        break
+                    receipt["load_ms"]=round((time.monotonic()-start)*1000)
+                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                    real.loaded_model(real.json_reply(*real.get(port,key,"/v1/models")),alias)
+                    witness=pilot.process_witness(proc.pid,runtime)
+                    h.require(witness["status"]=="PROCESS_IMAGE_FILE_MATCH","HOLD_PROCESS_WITNESS")
+                    source.check(full=True)
+                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                    real.counters(*real.get(port,key,"/metrics"))
+                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                    tokens=local_post(port,key,"/tokenize",{"content":PROMPT,"add_special":True}).get("tokens")
+                    h.require(type(tokens) is list and 0<len(tokens)<=WORK.prompt_tokens
+                              and all(h.integer(t) for t in tokens),"HOLD_PROMPT_TOKEN_BOUND")
+                    assert_guard(job,cap)
+                    remaining_fit(sample(),job.sample(),cap)
+                    h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                    source.check();runtime.check()
+                    receipt["requests_inference"]=1
+                    receipt["real_dispatches"]=None  # unknown until a valid completion is observed
+                    receipt["neural_inference"]="ATTEMPTED"
+                    t=time.perf_counter()
+                    reply=local_post(port,key,"/completion",{"prompt":PROMPT,"n_predict":WORK.output_tokens,
+                                     "temperature":0,"seed":1,"stream":False,"cache_prompt":False})
+                    completion=validate_completion(reply)
+                    elapsed=round((time.perf_counter()-t)*1_000_000)
+                    receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
+                                   completion=completion,wall_us=max(1,elapsed),
+                                   memory=job.sample(),process_witness=witness["status"],
+                                   policy_observation="HOLD_NO_INDEPENDENT_EXACT_EQUIVALENCE")
+                    source.check(full=True);runtime.check(full=True)
+                    receipt["status"]="PILOT_COMPLETION_PENDING_RELEASE"
+                finally:
+                    try:
+                        if proc is not None:
+                            if assigned and proc.alive():
+                                h.require(bool(job.kill(job.handle,1)),"HOLD_JOB_TERMINATION")
+                            elif not assigned:
+                                proc.terminate()
+                            exit_code=proc.wait()
+                            end=time.monotonic()+3
+                            while assigned and job.active() and time.monotonic()<end:
+                                time.sleep(.05)
+                            released=assigned and job.active()==0
+                            receipt.update(release="OWNED_JOB_EXIT" if released else "HOLD_RELEASE_UNCONFIRMED",
+                                           exit_code=exit_code)
+                        else:
+                            released=job.active()==0
+                        if governor is not None and plan and plan.get("lease") and released:
+                            governor.release(plan["lease"],confirmed_unloaded=True)
+                    finally:
+                        job.close()
+                        if proc is not None:
+                            proc.close()
+        if receipt["status"]=="PILOT_COMPLETION_PENDING_RELEASE" and released:
+            receipt["status"]="PILOT_COMPLETION_RELEASE_PASS"
+        else:
+            receipt["status"]="HOLD_RELEASE_OR_COMPLETION"
+    except ERR as exc:
+        # Never retry (including after a POST with unknown outcome) or leak private paths.
+        receipt["status"]="HOLD_PILOT"
+        reason=str(exc)
+        receipt["reason"]=reason if re.fullmatch(r"HOLD_[A-Z0-9_]+",reason) else type(exc).__name__
+        if receipt["requests_inference"] and receipt["neural_inference"]!="COMPLETION_OBSERVED":
+            receipt["neural_inference"]="HOLD_UNKNOWN_EFFECT"
+    return receipt
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--runtime-archive",type=Path)
+    p.add_argument("--model",type=Path)
+    p.add_argument("--work-dir",type=Path)
+    p.add_argument("--interactive",action="store_true",help="choose existing files and authorize one pilot")
+    p.add_argument("--policy-dir",type=Path)
+    p.add_argument("--max-ram-mib",type=int)
+    p.add_argument("--authorize-inference",action="store_true")
+    a=p.parse_args(argv)
+    if a.interactive:
+        if any((a.runtime_archive,a.model,a.work_dir,a.authorize_inference)):
+            p.error("interactive mode uses its own explicit path selection")
+        try:
+            a.runtime_archive=Path(input("Existing verified llama-b13667-bin-win-cpu-x64.zip path: ").strip().strip('"'))
+            a.model=Path(input("Existing Rapid GGUF file path: ").strip().strip('"'))
+            a.work_dir=Path(input("Existing private report/work folder: ").strip().strip('"'))
+            a.authorize_inference=input("Authorize a single CPU completion of at most 4 tokens? Type YES: ").strip()=="YES"
+        except (EOFError,KeyboardInterrupt):
+            print("HOLD_CANCELLED")
+            return 2
+    elif not all((a.runtime_archive,a.model,a.work_dir)):
+        p.error("existing archive, model, and work directory required")
+    receipt=run_pilot(a.runtime_archive,a.model,a.work_dir,authorize=a.authorize_inference,
+                      cap_mib=a.max_ram_mib,policy_dir=a.policy_dir)
+    receipt["created_utc"]=datetime.now(timezone.utc).isoformat()
+    try:
+        report=export.export_report(dict(report=receipt,sha256=h.identity(receipt)),a.work_dir)
+        print(json.dumps(dict(status=receipt["status"],report=str(report),completion=receipt.get("completion"),
+                              reason=receipt.get("reason")),ensure_ascii=True))
+    except ERR:
+        print(json.dumps(dict(status="HOLD_REPORT_EXPORT",pilot_status=receipt["status"])))
+        return 2
+    return 0 if receipt["status"]=="PILOT_COMPLETION_RELEASE_PASS" else 2
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

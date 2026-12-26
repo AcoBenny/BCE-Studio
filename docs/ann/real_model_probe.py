@@ -99,7 +99,8 @@ def host_memory():
 
 class WinJob:
     """One owned process; explicit memory limit and kill-on-close. No global process scan."""
-    def __init__(self):
+    def __init__(self, limit=JOB_LIMIT):
+        h.require(h.integer(limit) and limit>=h.MIB,"HOLD_JOB_LIMIT")
         k=C.WinDLL("kernel32",use_last_error=True)
         self.close_handle=win_api(k,"CloseHandle",[W.HANDLE],W.BOOL)
         create=win_api(k,"CreateJobObjectW",[C.c_void_p,W.LPCWSTR],W.HANDLE)
@@ -115,7 +116,7 @@ class WinJob:
         lim=ExtendedLimit()
         lim.BasicLimitInformation.LimitFlags=0x2000|0x100|0x200|0x8
         lim.BasicLimitInformation.ActiveProcessLimit=1
-        lim.ProcessMemoryLimit=JOB_LIMIT;lim.JobMemoryLimit=JOB_LIMIT
+        lim.ProcessMemoryLimit=limit;lim.JobMemoryLimit=limit
         if not self.set(self.handle,9,C.byref(lim),C.sizeof(lim)):
             self.close()
             raise ValueError("HOLD_JOB_LIMIT")
@@ -171,10 +172,10 @@ def json_reply(status,data):
     return value
 
 
-def loaded_model(value):
+def loaded_model(value, alias=ALIAS):
     rows=value.get("data")
     h.require(type(rows) is list and len(rows)==1 and type(rows[0]) is dict
-              and rows[0].get("id")==ALIAS,"HOLD_MODEL_ALIAS")
+              and rows[0].get("id")==alias,"HOLD_MODEL_ALIAS")
     meta=rows[0].get("meta") or {}
     h.require(type(meta) is dict,"HOLD_MODEL_META")
     return {k:meta[k] for k in ("n_vocab","n_ctx_train","n_embd","n_params","size")
