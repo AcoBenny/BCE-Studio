@@ -931,14 +931,68 @@
     {
       "id": "ANS-10",
       "type": "task",
-      "status": "planned",
-      "summary": "Prepare owner-local one-command registration/preflight report and qualified live provider observer boundary using existing runtime/model files only. Capture actual runtime ABI/capability identity, authenticated budget/residency evidence where available, no fictitious availability, no automatic inference. Unknowns HOLD; do not replay synthetic demo or past model load.",
+      "status": "done",
+      "summary": "One-command owner-local preflight and Windows One-Click launcher after explicit private config; create-only digest-protected JSON report, existing process image witness, selected host metadata, strict in-process candidate observation binding to ANS-07 ABI/budget/lifecycle validator. Implementation PASS; real provider and owner host HOLD, no inference.",
       "links": [
         "ANS-09"
       ],
       "source": {
-        "commit": "880ac809f57d6b4182fa1deb8581d0eed845b8e1",
-        "path": "docs/ann/LOCAL_REGISTRATION_CONTRACT.md"
+        "commit": "55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3",
+        "path": "docs/ann/local_preflight.py"
+      }
+    },
+    {
+      "id": "E-039",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-10 13/13 new focused Python 3.12.16 tests PASS, ANS-09 17/17 inherited without replay. Fixtures/mocked host and contract-only values, real existing Python image witness not AI backend. Actual Linux executor metadata/export smoke: host partial identity HOLD, process image match only, engine budget HOLD, complete report digest verified, zero dispatch. Windows launcher actual NOT_RUN.",
+      "links": [
+        "ANS-10"
+      ],
+      "source": {
+        "commit": "55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3",
+        "path": "docs/ann/test_local_preflight.py"
+      }
+    },
+    {
+      "id": "E-040",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-10 Graphify local FRESH and remote identical tree: G01 685 admitted/678 modeled, 9337 nodes/27976 links, zero semantic tokens; G02 825 files, 4 parsed/821 reused, 6587 symbols/6482 matched, 554 cross links. 14 graph blobs exact Git SHA. Selective assess_candidate retrieval 3447 context bytes, zero omissions.",
+      "links": [
+        "ANS-10"
+      ],
+      "source": {
+        "commit": "fd68d6762798b540de61ae5e91337da0cd26ca53",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "N-010",
+      "type": "note",
+      "status": "active",
+      "summary": "ANS-10 preflight uses one-time explicit private config, portable CLI and Windows CMD launcher, no installs; unique local digest-protected evidence, no authority or uploaded private reports. Optional existing PID only, native image match not loaded dependency or ABI proof. Provider boundary uses existing route-strategy and <=2s engine-fit/lifecycle validation, no live adapter, no admission. Need actual owner report to select concrete already installed provider; prior ANS-07c historical runner scope unchanged.",
+      "links": [
+        "ANS-10",
+        "ANS-07",
+        "ANS-07c"
+      ],
+      "source": {
+        "commit": "55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3",
+        "path": "docs/ann/LOCAL_PREFLIGHT_CONTRACT.md"
+      }
+    },
+    {
+      "id": "ANS-11",
+      "type": "task",
+      "status": "planned",
+      "summary": "Owner-local preflight receipt and concrete existing-provider observer qualification. Use ANS-10 report or explicitly available owner local environment, choose one actual provider and prove runtime/ABI/dependency/session identity and real allocator/residency evidence where supported. No fabricated capacity, no replay of prior load, no inference/download/CI without separate authorization; unavailable owner evidence HOLD.",
+      "links": [
+        "ANS-10"
+      ],
+      "source": {
+        "commit": "55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3",
+        "path": "docs/ann/LOCAL_PREFLIGHT_CONTRACT.md"
       }
     }
   ]

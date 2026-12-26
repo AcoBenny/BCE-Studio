@@ -311,3 +311,55 @@ E-037/E-038/N-009 added; ANS-09 DONE in read-only implementation scope,
 ANS-07 physical owner admission remains blocked. Mission Control regenerated.
 ANS-10 next: owner-local one-command registration/preflight export and real
 provider observer boundary, reuse existing files, no inference or replay.
+
+## ANS-10 — universal local provider preflight — 2026-12-27
+Anchor 7317e7835a264d93bfe7b15f5020b64c71ba0720. Source 55d30efc4ac3aeea962a72ba4c2e01e11e53c7f3.
+Added local_preflight.py, provider_observer.py, Windows ANS-Preflight.cmd,
+private config example and LOCAL_PREFLIGHT_CONTRACT.md. One-time owner explicit
+existing GGUF/runtime/digests/workload/role config, then One-Click on Windows
+(existing Python 3.12+ on PATH; no install, skip Windows Store alias), portable
+same CLI on Linux/macOS. Bounded strict JSON intent, duplicate/unknown fields
+rejected; no imported engine budget, commands, observations or authority.
+Registration shares held sources and actual host metadata; selected host
+CPU/GPU/RAM/storage metadata distinctly OS-only. Optional existing PID witness
+read-only after model hashing, no launch/load, image file match only. Unique
+create-only report, bounded SHA256 envelope, no overwrite/automatic upload,
+no raw model/runtime paths/PID/prompts, hardware pseudonyms are private, not
+anonymized. Exit 2 HOLD; report digest does not authenticate origin.
+
+Observer requirements explicit ABI/dependencies/session/actual allocator budget/
+lifecycle HOLD. assess_candidate binds nonadmitted route to complete registered
+roster, selected role, exact MANUAL route/HYBRID allowlist, model/map/runtime/
+hardware/volume/workload/process/architecture, then delegates to ANS-07 strategy,
+ABI, exact session, <=2s live engine budget and EMPTY lifecycle / Governor fit
+contract. Caller shape match remains NOT_ADMITTED, no JSON-to-admission API,
+no trusted provider-specific transport/adapter or allocator claim. No new
+registry, no policy reads/writes, no dispatch. Prior ANS-07c remains historical.
+
+13/13 focused new tests PASS Python 3.12.16; retain ANS-09 17/17 without replay.
+Tiny GGUF fixtures, mocked host / contract-only budgets; actual existing Python
+image witness, not AI backend. Additional new end-to-end Linux executor preflight
+export smoke: actual HOST_METADATA_ONLY, HOLD_PARTIAL_IDENTITY,
+HOLD_HARDWARE_IDENTITY, IMAGE_FILE_MATCH_ONLY, engine budget HOLD, report digest
+verified, zero dispatch. No private machine report committed. Windows CMD
+actual execution/macOS/owner hardware/runtime/model qualification NOT_RUN.
+Code and docs confined to docs/ann; no inference, model downloads, CI dispatch,
+costs, Rust rebuild, merge or converter changes. Context7 PARK.
+
+### ANS-10 closure — One-Click preflight implementation PASS / owner admission HOLD
+Graph-only fd68d6762798b540de61ae5e91337da0cd26ca53; 14 changed graph blobs matched local Git object SHA,
+identical tree af97de922f0e3bb6693e6b1b7b6f2dfafc3b5c85. Remote fetch G01/G02 FRESH: G01 685 admitted/
+678 modeled, 9337 nodes, 27976 links, zero semantic tokens; inventory
+c942ebe38db8fae67168f27c57795fee4d8f2f6bfd0d195b3669edec6f55f4b8,
+graph 6d1a15d7de8deefee983964646591f08764b25befc7d8f06852c960d5a41b8ca.
+G02 825 files, 4 parsed/821 reused, 6587 symbols/6482 matched, 554 cross links,
+1994 native dependencies; inventory
+d3ecca5debdda48dff006e2e6b695ff8e57e1b7cece05e701e4db0b953b21a42.
+Exact selective assess_candidate retrieval 3447 serialized context bytes, zero
+omissions; no token savings claim. Source/graph push workflow runs empty;
+converter head e1ce2560950a6a346970044131f37798bcef229a unchanged.
+E-039/E-040/N-010 recorded, ANS-10 DONE within implementation scope; ANS-07
+physical owner admission remains blocked, Mission Control regenerated.
+ANS-11 next: actual owner-local receipt/available environment and one existing
+provider to qualify concrete observer; do not loop through new synthetic
+preflights or replay prior model load. No real admission/inference authorization.
