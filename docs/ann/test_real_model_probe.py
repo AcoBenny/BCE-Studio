@@ -70,6 +70,28 @@ class RealModelGuardTests(unittest.TestCase):
                 r.check_options("server","folder",{})
             run.assert_called_once()
 
+    def test_pre_acquisition_host_reserve_rejects_insufficient(self):
+        with patch.object(r,"host_memory",return_value={"ram_total":16*r.h.GIB,"ram":r.h.GIB,"commit":8*r.h.GIB}):
+            with self.assertRaisesRegex(ValueError,"HOLD_HOST_RESERVE"):
+                r.require_host_reserve()
+
+    def test_pre_acquisition_job_guard_releases_owned_child(self):
+        with patch.object(r,"require_host_reserve",return_value={"ram":8*r.h.GIB}), \
+                patch.object(r,"WinJob") as job_type, patch.object(r.subprocess,"Popen") as start:
+            job=job_type.return_value
+            job.sample.return_value={"active_processes":1,"job_limit_bytes":r.JOB_LIMIT,"peak_job_commit_bytes":1}
+            job.limits.return_value.BasicLimitInformation.ActiveProcessLimit=1
+            job.kill.return_value=True;job.active.return_value=0
+            proc=start.return_value;proc.poll.return_value=0
+            result=r.host_guard_preflight()
+            self.assertEqual(result["status"],"HOST_JOB_GUARD_PASS")
+            self.assertEqual(result["active_processes_after"],0)
+            job.assign.assert_called_once_with(proc.pid)
+            job.kill.assert_called_once_with(job.handle,0)
+            job.close.assert_called_once_with()
+            self.assertEqual(start.call_args.args[0][-1],"import time; time.sleep(20)")
+            self.assertEqual(result["model_loads"],0)
+
     def test_non_windows_fails_before_download_or_load(self):
         with patch.object(r.platform,"system",return_value="Linux"), patch.object(r.native,"file_sha") as digest:
             with self.assertRaisesRegex(ValueError,"HOLD_PINNED_BUILD_HOST"):

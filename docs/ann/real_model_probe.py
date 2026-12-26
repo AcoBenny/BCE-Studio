@@ -12,6 +12,7 @@ import secrets
 import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -26,6 +27,8 @@ MODEL_REV="91e94c6d3178482531fc34c5532744446f584317"
 MODEL_NAME="SmolLM2-135M-Instruct-Q8_0.gguf"
 MODEL_SHA="40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357"
 MODEL_LIMIT=150_000_000  # decimal bytes, user's strict maximum
+MODEL_BYTES=144_811_072  # observed exact pinned GGUF in ANS-07b
+SERVER_SHA="9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81"
 MODEL_URL="https://huggingface.co/"+MODEL_REPO+"/resolve/"+MODEL_REV+"/"+MODEL_NAME
 CONTEXT=256
 JOB_LIMIT=2*h.GIB  # explicit pilot guard, not a supported hardware ceiling
@@ -215,6 +218,47 @@ def check_options(server, runtime_folder, env):
                 load_flags=list(LOAD_FLAGS),version_exit=True)
 
 
+def require_host_reserve():
+    before=host_memory()
+    reserve,_=h.margins(before,True)
+    h.require(reserve["ram"] is not None and reserve["ram"]>=JOB_LIMIT and
+              reserve["commit"] is not None and reserve["commit"]>=JOB_LIMIT,"HOLD_HOST_RESERVE")
+    return before
+
+
+def host_guard_preflight():
+    """Exercise the actual runner's one-process resource guard before model acquisition."""
+    before=require_host_reserve()
+    job=WinJob();proc=None;assigned=False
+    try:
+        # A disposable inert child, not a model or backend. Verifies job assignment in this host.
+        proc=subprocess.Popen([sys.executable,"-I","-B","-c","import time; time.sleep(20)"],
+                              stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        job.assign(proc.pid);assigned=True
+        observed=job.sample()
+        h.require(observed["active_processes"]==1 and observed["job_limit_bytes"]==JOB_LIMIT
+                  and job.limits().BasicLimitInformation.ActiveProcessLimit==1
+                  and 0<observed["peak_job_commit_bytes"]<=JOB_LIMIT,"HOLD_PREFLIGHT_JOB_GUARD")
+        h.require(bool(job.kill(job.handle,0)),"HOLD_PREFLIGHT_JOB_TERMINATE")
+        proc.wait(timeout=10)
+        end=time.monotonic()+3
+        while job.active() and time.monotonic()<end:
+            time.sleep(.05)
+        h.require(job.active()==0,"HOLD_PREFLIGHT_JOB_RELEASE")
+        return dict(status="HOST_JOB_GUARD_PASS",host_before=before,active_processes_after=0,
+                    job_limit_bytes=JOB_LIMIT,model_loads=0)
+    finally:
+        try:
+            if proc is not None and proc.poll() is None:
+                if assigned:
+                    job.kill(job.handle,1)
+                else:
+                    proc.terminate()
+                proc.wait(timeout=10)
+        finally:
+            job.close()
+
+
 def runtime_preflight(archive, work_dir):
     h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
               "HOLD_PINNED_BUILD_HOST")
@@ -226,9 +270,11 @@ def runtime_preflight(archive, work_dir):
         header=pilot.native_header(runtime.stream,runtime.initial[2])
         h.require(pilot.native_match(header,"Windows",platform.machine()) and header["kind"]=="EXECUTABLE",
                   "HOLD_RUNTIME_HEADER")
+        h.require(runtime.sha256==SERVER_SHA,"HOLD_PINNED_SERVER_DIGEST")
         options=check_options(runtime.path,folder,environment(cache))
         runtime.check(full=True)
-        return dict(options,schema=SCHEMA,runtime_release=native.TAG,
+        guard=host_guard_preflight()
+        return dict(options,schema=SCHEMA,host_guard=guard,runtime_release=native.TAG,
                     runtime_sha256=runtime.sha256,archive_sha256=native.ARCHIVE_SHA,
                     model_downloads=0,model_loads=0,requests_inference=0,real_dispatches=0,authority=False)
 
@@ -237,7 +283,7 @@ def run_pilot(archive,model_path,work_dir):
     h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
               "HOLD_PINNED_BUILD_HOST")
     h.require(Path(work_dir).is_dir(),"HOLD_WORK_DIRECTORY")
-    h.require(0<Path(model_path).stat().st_size<=MODEL_LIMIT,"HOLD_MODEL_SIZE")
+    h.require(Path(model_path).stat().st_size==MODEL_BYTES<=MODEL_LIMIT,"HOLD_MODEL_SIZE")
     # Refuse wrong bytes before parser or runtime. C13 held handle rechecks exact identity.
     h.require(native.file_sha(model_path)==MODEL_SHA,"HOLD_MODEL_DIGEST")
     scratch=Path(tempfile.mkdtemp(prefix="ann-model-",dir=work_dir))
@@ -246,7 +292,8 @@ def run_pilot(archive,model_path,work_dir):
     cache=scratch/"empty-cache";cache.mkdir()
     with bridge.HeldFile(model_path,model=True) as model, bridge.HeldFile(
             server,runtime_max_bytes=bridge.gg.MAX_FILE) as runtime:
-        h.require(model.sha256==MODEL_SHA and 0<model.initial[2]<=MODEL_LIMIT,"HOLD_MODEL_DIGEST")
+        h.require(model.sha256==MODEL_SHA and model.initial[2]==MODEL_BYTES<=MODEL_LIMIT,"HOLD_MODEL_DIGEST")
+        h.require(runtime.sha256==SERVER_SHA,"HOLD_PINNED_SERVER_DIGEST")
         mapped=model.model_map
         header=pilot.native_header(runtime.stream,runtime.initial[2])
         h.require(pilot.native_match(header,"Windows",platform.machine()) and header["kind"]=="EXECUTABLE",
@@ -254,10 +301,7 @@ def run_pilot(archive,model_path,work_dir):
         # No model argument for help; exact pinned executable must support every guard flag.
         env=environment(cache)
         option_receipt=check_options(server,runtime_folder,env)
-        before=host_memory()
-        reserve,_=h.margins(before,True)
-        h.require(reserve["ram"] is not None and reserve["ram"]>=JOB_LIMIT and
-                  reserve["commit"] is not None and reserve["commit"]>=JOB_LIMIT,"HOLD_HOST_RESERVE")
+        before=require_host_reserve()
         # Reserve a random loopback port briefly; process witness and unique alias confirm response.
         with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
             sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
@@ -278,7 +322,7 @@ def run_pilot(archive,model_path,work_dir):
                           "HOLD_JOB_GUARD")
                 deadline=started+90
                 while True:
-                    h.require(proc.poll() is None,"HOLD_SERVER_EXIT_BEFORE_READY")
+                    h.require(proc.poll() is None,"HOLD_SERVER_EXIT_BEFORE_READY:"+str(proc.returncode))
                     h.require(time.monotonic()<deadline,"HOLD_MODEL_LOAD_TIMEOUT")
                     try:
                         status,data=get(port,key,"/health")

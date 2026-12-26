@@ -65,3 +65,21 @@ Verified root blocker closed; real model load/resource and process release remai
 NOT_RUN, requiring new authorization after first authorized acquisition was deleted.
 Actual evidence: real-model-resource-evidence.json. Standard public runner compute
 expected free; account billing ledger not verified, no paid fallback or artifact purchases.
+
+## ANS-07c — owner-authorized actual load/release continuation
+Anchor 0a7e3ca874b498aa5a679ce0bf274220712a8588. Exactly one new download of unchanged
+SmolLM2 Q8_0 (144811072 bytes, same revision and SHA) authorized only after actual
+preflight PASS. One source+parent-gated standard public Windows-2022 job, 12-minute
+limit, no rerun, no paid fallback/model artifact/cache. Reuse earlier ABI, allocator,
+option evidence; no replay. Strengthened actual pre-download guard: pin previously
+observed server SHA, require COG004 engine RAM/commit reserve, use existing WinJob to
+assign one inert Python child and verify 2 GiB limit and active process count 1 then 0
+after owned termination. This checks runner Job Object support, not model residency
+or inference. Two newly focused local guard checks PASS. Exact runtime options parser
+and host guard must both PASS on actual runner before the single pinned GGUF download.
+Existing load probe revalidates runtime/model identity and live host reserve before
+actual launch. No change to model architecture, Governor admission, CPU/GPU policy or
+converter. No warmup, tokenization requests, inference, prompt/embedding/completion.
+No claim of model-free API or host-wide exact memory restoration. Report real readiness,
+process private bytes/working set/peaks, host samples and owned process release
+if achieved; cleanup always; actual owner-host/workload/GPU remain HOLD. Context7 PARK.

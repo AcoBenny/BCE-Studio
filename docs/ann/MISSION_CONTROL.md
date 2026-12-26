@@ -2,11 +2,13 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 12/15 done. Ready: 1. In progress: 0. Waiting: 0.
+Tasks: 12/16 done. Ready: 1. In progress: 1. Waiting: 0.
 
 ## In Progress
 
-None.
+| ID | Status | Summary | Links | Waiting for | Source |
+|---|---|---|---|---|---|
+| ANS-07c | in\_progress | One newly authorized exact SmolLM2 Q8\_0 acquisition after actual runtime and host Job Object preflight, real CPU model load/resource and owned process release only. Reuse ABI and options PASS; no inference. | ANS-06 |  | [0a7e3ca8](https://github.com/AcoBenny/BCE-Studio/blob/0a7e3ca874b498aa5a679ce0bf274220712a8588/docs/ann/REAL_MODEL_RESOURCE_CONTRACT.md) |
 
 ## Ready
 

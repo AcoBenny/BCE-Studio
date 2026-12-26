@@ -1,0 +1,103 @@
+# ANS-07c: one newly authorized exact model, only after real preflight passes.
+name: ANN-07c real GGUF load and release (once)
+on:
+  push:
+    branches: [research/bce-adaptive-neural-navigator]
+    paths: ['.github/workflows/bce-ann07c-real-model-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: bce-ann07c-real-model-once
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '0a7e3ca874b498aa5a679ce0bf274220712a8588' && github.run_attempt == 1
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            docs/ann
+            research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+          sparse-checkout-cone-mode: false
+      - name: Bind exact source and public standard runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD^) -ne '0a7e3ca874b498aa5a679ce0bf274220712a8588') { throw 'Unexpected parent' }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          $env:PYTHONPATH = (Resolve-Path docs/ann).Path
+          py -3.12 -B -m unittest test_real_model_probe.RealModelGuardTests.test_pre_acquisition_host_reserve_rejects_insufficient test_real_model_probe.RealModelGuardTests.test_pre_acquisition_job_guard_releases_owned_child
+          if ($LASTEXITCODE -ne 0) { throw 'Guard tests failed; no acquisition' }
+      - name: Acquire verified pinned runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07c-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          $archive = Join-Path $stage 'llama-b13667-bin-win-cpu-x64.zip'
+          curl.exe --fail --location --max-time 180 --max-filesize 134217728 --output $archive 'https://github.com/ggml-org/llama.cpp/releases/download/b13667/llama-b13667-bin-win-cpu-x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned release acquisition failed; no retry' }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant() -ne '1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91') { throw 'Pinned release checksum mismatch' }
+          Write-Host "Runtime archive verified bytes=$((Get-Item $archive).Length)"
+      - name: Mandatory actual runtime and host guard preflight before model download
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07c-$env:GITHUB_RUN_ID"
+          $archive = Join-Path $stage 'llama-b13667-bin-win-cpu-x64.zip'
+          $receipt = py -3.12 -B docs/ann/real_model_probe.py --archive $archive --work-dir $stage --runtime-preflight
+          $exitCode = $LASTEXITCODE
+          $receipt | Write-Host
+          if ($exitCode -ne 0) { throw 'Preflight HOLD; no model download' }
+          $r = $receipt | ConvertFrom-Json
+          if ($r.status -ne 'PINNED_RUNTIME_OPTIONS_PASS' -or
+              $r.runtime_sha256 -ne '9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81' -or
+              $r.host_guard.status -ne 'HOST_JOB_GUARD_PASS' -or
+              $r.host_guard.active_processes_after -ne 0 -or
+              $r.model_downloads -ne 0 -or $r.model_loads -ne 0 -or $r.requests_inference -ne 0) {
+            throw 'Preflight receipt invalid; no model download'
+          }
+          Write-Host 'Pre-acquisition runtime and host guard PASS'
+      - name: Acquire one newly authorized exact GGUF after preflight
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07c-$env:GITHUB_RUN_ID"
+          $model = Join-Path $stage 'SmolLM2-135M-Instruct-Q8_0.gguf'
+          curl.exe --fail --location --max-time 240 --max-filesize 150000000 --output $model 'https://huggingface.co/lmstudio-community/SmolLM2-135M-Instruct-GGUF/resolve/91e94c6d3178482531fc34c5532744446f584317/SmolLM2-135M-Instruct-Q8_0.gguf'
+          if ($LASTEXITCODE -ne 0) { throw 'Single pinned model acquisition failed; no retry' }
+          $size = (Get-Item $model).Length
+          if ($size -ne 144811072 -or $size -gt 150000000) { throw 'Pinned model size mismatch' }
+          if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357') { throw 'Pinned model checksum mismatch' }
+          Write-Host "Single GGUF verified bytes=$size"
+      - name: Real model load, resource witness and owned process release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07c-$env:GITHUB_RUN_ID"
+          $archive = Join-Path $stage 'llama-b13667-bin-win-cpu-x64.zip'
+          $model = Join-Path $stage 'SmolLM2-135M-Instruct-Q8_0.gguf'
+          py -3.12 -B docs/ann/real_model_probe.py --archive $archive --model $model --work-dir $stage
+          if ($LASTEXITCODE -ne 0) { throw 'Real model load-only qualification HOLD' }
+      - name: Clean model, runtime and private scratch
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "ann07c-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+          if (Test-Path -LiteralPath $stage) { throw 'Cleanup HOLD' }
+          Write-Host 'Disposable stage absent: PASS'

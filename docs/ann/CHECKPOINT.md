@@ -173,3 +173,17 @@ graph 27033e140cf4c9de2de88e1417177cfe49739ee14aa4e92a497616bd7e1627b7. G02 817 
 check_options retrieval 1577 bytes, zero omissions. E-028/E-029/E-030/N-006 recorded;
 ANS-07b blocked and Mission Control regenerated. Evidence saved in
 real-model-resource-evidence.json. Context7 PARK; no Rust build, merge or converter edits.
+
+## ANS-07c — real model load and release continuation
+Anchor 0a7e3ca874b498aa5a679ce0bf274220712a8588; user newly authorizes exactly one
+same model acquisition after preflight. Existing ABI/allocator and b13667 options PASS
+reused; no replay. One standard public Windows-2022 source+parent-bound job 12min,
+no rerun. Pin observed server SHA and model exact 144811072 bytes; before the model
+download actual runtime options and COG004 live reserve / Windows one-process Job
+Object guard on inert child must PASS (assignment, bounded commit, owned termination,
+active count zero). This is a new actual host containment check, not model qualification.
+Two new focused guards PASS locally. Existing load-only probe rechecks live reserve
+and exact identities before launch, with no warmup or inference. Actual load/RAM/
+residency/release pending. Brain task ANS-07c in_progress, prior ANS-07b blocked
+until real evidence. No paid fallback, no Rust build, merge or converter edits.
+Graphify local mandatory after source promotion. Context7 PARK.
