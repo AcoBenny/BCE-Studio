@@ -523,7 +523,7 @@
     {
       "id": "ANS-06",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Prepare Windows-native local pilot preflight and export for owner-provided existing GGUF/runtime paths, actual OS resources distinct from engine budget, capability and identity evidence; no launch/download/inference, HOLD if no qualified provider. Move toward physical pilot rather than more synthetic loops.",
       "links": [
         "ANS-05"
@@ -544,6 +544,45 @@
       "source": {
         "commit": "625c4ced169f6b73d7131f7294107fadd769f10e",
         "path": "docs/ann/HARDWARE_GOVERNOR_CONTRACT.md"
+      }
+    },
+    {
+      "id": "ANS-07",
+      "type": "task",
+      "status": "planned",
+      "summary": "Owner-provided local backend pilot qualification: run preflight on first actual Windows Native host (not hardware-restricted); verify existing provider runtime/model identity, adapter ABI, real engine budgets and residency contract. Keep inference HOLD until explicit authorization; use actual pilot evidence, no synthetic replay.",
+      "links": [
+        "ANS-06"
+      ],
+      "source": {
+        "commit": "71c6bf1afc54368ec7794e8036a6a06565607a2e",
+        "path": "docs/ann/UNIVERSAL_HARDWARE_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-021",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-06 94/94 focused tests PASS: 14 discovery/integration, 22 Governor, 19 PolicyMemory, 17 Navigator, 22 bridge. Linux executor metadata report generated with RAM known, storage UNKNOWN, identity partial and zero dispatches; Windows/macOS physical NOT_RUN. Universal hardware applies without fixed laptop caps.",
+      "links": [
+        "ANS-06"
+      ],
+      "source": {
+        "commit": "71c6bf1afc54368ec7794e8036a6a06565607a2e",
+        "path": "docs/ann/test_hardware_discovery.py"
+      }
+    },
+    {
+      "id": "E-022",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-06 Graphify local FRESH: G01 672 admitted/665 modeled, 9116 nodes/27267 links, zero semantic tokens; G02 808 files, 8 parsed/800 reused. Fourteen graph blobs and full Git tree verified on remote; exact discover micro source retrieved.",
+      "links": [
+        "ANS-06"
+      ],
+      "source": {
+        "commit": "71c6bf1afc54368ec7794e8036a6a06565607a2e",
+        "path": "docs/graphify/g02/receipt.json"
       }
     }
   ]
