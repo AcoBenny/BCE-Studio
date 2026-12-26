@@ -1,0 +1,194 @@
+{
+  "schema": "BCE-AR11-LOCAL-BRIDGE-CONTRACT-1",
+  "version": 1,
+  "status": "DRAFT_CONTRACT_EXISTING_BOUNDARY_PROBE_PASS_NOT_IMPLEMENTED",
+  "source_commit": "640d0cfa0d87765cb9d8e875148c74a99f93da86",
+  "scope": "same trusted local host, owner-selected existing experimental Arena route only",
+  "source_bindings": {
+    "app/arena_service.py": "1c3ef34dc2a583f81e84efd6afcb494438e9af41",
+    "app/arena_converter.py": "d947263c65249fca7377470da45508e8c998d6ed",
+    "app/launch.py": "0ee65ec0b6d79dfe86598e3920d8deb5f9cd195d",
+    "app/start_center.py": "05e7b8e3c3beab0c36c78f53ebdf545ce7f49db2",
+    "app/native_runtime.py": "c4a8f89d8a42dad4737c454028084a67b32af8ce",
+    "app/pins.json": "5e554003bb188a28da877380dbf6dd757b41aaf1",
+    "app/alpha/telemetry.py": "bed985965e69a54099ac8431bd7951172c23229e",
+    "research/bce-executable-memory/BCE-017/studio.py": "9fc64f6b743d350c4d5f185b5c525e7673bdc02a",
+    "research/bce-executable-memory/BCE-018/evolution.py": "814758e4e92d2d4592f9b3f1c617f8c7c9e9cf14",
+    "research/bce-executable-memory/BCE-022-R2/plasticity_r2.py": "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7",
+    "research/bce-executable-memory/BCE-022-R2/imagination_r2.py": "0e4f97ec14591b122e328dba820c480bdb230b58",
+    "research/bce-executable-memory/BCE-022-R2/cognition_r2.py": "77d05200386cd51b166bf4c6bea1e81a295568de"
+  },
+  "transport": {
+    "protocol": "HTTP on IPv4 127.0.0.1 only",
+    "port": "owner-supervised dynamic port; no discovery scans or arbitrary URLs",
+    "ready": "BCE READY plus authenticated exact state; process creation alone not readiness",
+    "host": "127.0.0.1:<port>",
+    "origin": "http://127.0.0.1:<port> required exactly once for POST",
+    "session": "X-BCE-Session exactly once; in-memory only, from this owner's verified local child shell; never forward to agents",
+    "body": {
+      "content_type": "application/json",
+      "max_bytes": 16384,
+      "duplicate_keys": false,
+      "transfer_encoding": false
+    },
+    "concurrency": "serial requests; bounded timeout; no replay after unknown outcome",
+    "security_boundary": "existing local shell may yield token to another local process; token/origin not OS isolation; no LAN/public/tunnel/proxy/remote MCP"
+  },
+  "routes": {
+    "c17": {
+      "backend": "C17 CPU",
+      "existing_state": "GET /converter-state",
+      "required_state": "LOADED_EXPERIMENTAL",
+      "digest_key": "brain_sha256",
+      "existing_operations": [
+        "run",
+        "validate"
+      ],
+      "proposed_bridge_operations": [
+        "capabilities",
+        "generate"
+      ],
+      "persist": false,
+      "model_service": "EXPERIMENTAL_EXACT_BOUND_BRAIN_ONLY"
+    },
+    "hybrid": {
+      "backend": "C19 / H1–H4",
+      "existing_state": "GET /converter-state",
+      "required_state": "LOADED_EXPERIMENTAL",
+      "digest_key": "brain_sha256",
+      "existing_operations": [
+        "activate",
+        "invalidate",
+        "registry",
+        "rollback",
+        "run",
+        "validate"
+      ],
+      "proposed_bridge_operations": [
+        "capabilities",
+        "generate"
+      ],
+      "owner_activation_required": true,
+      "persist": false,
+      "model_service": "EXPERIMENTAL_EXACT_BOUND_BRAIN_ONLY; exact reuse is not truth"
+    },
+    "gguf": {
+      "backend": "GGUF → Brain",
+      "existing_state": "GET /converter-state",
+      "required_state": "INSPECTION_REQUIRED",
+      "existing_operations": [
+        "confirm-rights",
+        "convert",
+        "inspect",
+        "recover",
+        "resume",
+        "revoke-rights"
+      ],
+      "proposed_bridge_operations": [],
+      "reason": "owner preparation only; C13 header-only not admission; exact C20 rights and selected destination required; never automatic GGUF conversion"
+    },
+    "symbolic_native": {
+      "backend": "Rust native",
+      "existing_state": "GET /arena-info",
+      "admission": "exact native manifest and custody required",
+      "model_service": false,
+      "proposed_bridge_operations": []
+    },
+    "symbolic_reference": {
+      "backend": "Python reference",
+      "existing_state": "GET /arena-info",
+      "model_service": false,
+      "proposed_bridge_operations": []
+    },
+    "fcr015": {
+      "backend": "FCR015 structured (source)",
+      "existing_state": "GET /fcr-state",
+      "required_state": "STRUCTURED_EXPERIMENTAL",
+      "existing_operations": [
+        "goal",
+        "import",
+        "query"
+      ],
+      "proposed_bridge_operations": [],
+      "reason": "source-only structured route; not installed neural chat"
+    },
+    "gemma4": {
+      "status": "HOLD_UNIMPLEMENTED",
+      "proposed_bridge_operations": []
+    }
+  },
+  "handshake": {
+    "inputs": "owner-controlled exact brain digest, mode, backend, profile, budget, expected load receipt plan/source/profile and source/installed scope, supervised child identity",
+    "receipt_status": "LAST_AUTHENTICATED_LOAD_NOT_LIVE_LEASE",
+    "require": [
+      "no mismatched digest/route/backend/scope/profile/budget",
+      "truth is null",
+      "operation run present",
+      "validate or fresh exact load via existing authority when state changes",
+      "Hybrid owner activation, selected registry status checked in original C19 authority; UNKNOWN is not activation success"
+    ],
+    "no_auto_fallback": true,
+    "no_auto_activation": true,
+    "no_auto_rights": true
+  },
+  "proposed_tools": {
+    "capabilities": {
+      "mutates": false,
+      "returns": "selected route, readiness, exact bound experimental model identity, evidence class and HOLD reasons; no secrets/paths"
+    },
+    "generate": {
+      "mutates": "no automatic observation persistence; product may still report actual route status; owner controls prior activation",
+      "input": {
+        "prompt": {
+          "type": "string",
+          "min_chars": 1,
+          "max_chars": 4096
+        },
+        "limit": {
+          "type": "integer",
+          "min": 1,
+          "max": 512
+        }
+      },
+      "wire": {
+        "method": "POST",
+        "path": "/converter/run",
+        "fixed_persist": false
+      },
+      "deny_extra_keys": true,
+      "output": "actual status/route/observation_state/provisional/result text/stop_reason/selected_ids/generated_ids and redacted receipt; truth=null; no invented metrics or claims"
+    }
+  },
+  "failure_contract": {
+    "HTTP_403": "refused session/host/origin; stop",
+    "HTTP_404": "unavailable operation; stop",
+    "HTTP_400": "refusal; preserve bounded cause; stop",
+    "unknown_outcome": "stop and reconcile owner session; no replay",
+    "HTTP_200": "inspect returned status; UNKNOWN or REFUSED is not success"
+  },
+  "interfaces": {
+    "cli": "future local client; no arbitrary command/path routing",
+    "mcp": "future same-host owner-authorized stdio adapter; no new network listener or public service",
+    "hermes": "future explicit tools through the same bounded adapter; NOT installed",
+    "openai_compatible": "NOT_IMPLEMENTED; no /v1/models, chat/completions, streaming, tools schema, embeddings, automatic fallback"
+  },
+  "historical_evidence": {
+    "stories260k_receipt": "AR09D2-STORIES260K-RECEIPT.json",
+    "stories260k_brain_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+    "stories_scope": "exact internal Linux source-free C17/Hybrid only; no current Brain availability or redistribution; not general semantics",
+    "windows_attempt": "AR09D4-WINDOWS-DELIVERY-RECEIPT.json",
+    "windows_status": "TECHNICAL_PASS_CUSTODY_HOLD_LIFECYCLE_NOT_RUN"
+  },
+  "qualification": {
+    "local_probe_checks": 24,
+    "local_probe_status": "PASS",
+    "local_probe_scope": "original HTTP server and Adapter.call on Linux Python 3.12.16; synthetic product and state, no model/profile/native/Windows execution",
+    "client_code": "NOT_IMPLEMENTED",
+    "mcp_integration": "NOT_RUN",
+    "hermes_integration": "NOT_RUN",
+    "physical_legion": "NOT_RUN",
+    "independent_O2_O3": "HOLD_REFERENCE",
+    "stable": false,
+    "graphify": "FRESH_DOCS_ONLY"
+  }
+}
