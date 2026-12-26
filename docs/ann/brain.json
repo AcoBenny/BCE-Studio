@@ -445,7 +445,7 @@
     {
       "id": "ANS-04",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified.",
       "links": [
         "ANS-03c"
@@ -453,6 +453,45 @@
       "source": {
         "commit": "1f0177fae2b6c0d20e70a669a5071c8de1c19412",
         "path": "docs/ann/POLICY_MEMORY_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-017",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-04 17/17 integration, 20/20 Governor and 19/19 PolicyMemory regression PASS; two distinct CLI processes recovered synthetic advice from Rapid-GPU to Rapid-CPU, cold 2327/warm 0/reopen 2327 logical bytes; no real inference.",
+      "links": [
+        "ANS-04"
+      ],
+      "source": {
+        "commit": "908ac7ad154ffdafdd099048056b8e663bdb8ad1",
+        "path": "docs/ann/NAVIGATOR_REFERENCE.md"
+      }
+    },
+    {
+      "id": "E-018",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-04 G01/G02 locally regenerated then published identical tree; 668 G01 admitted, 804 G02 files, 4 parsed/800 reused; exact Navigator.advise micro retrieval 2123 serialized bytes.",
+      "links": [
+        "ANS-04"
+      ],
+      "source": {
+        "commit": "908ac7ad154ffdafdd099048056b8e663bdb8ad1",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "ANS-05",
+      "type": "task",
+      "status": "planned",
+      "summary": "Prepare real local backend admission bridge using existing verified runtime contracts, explicit provider capabilities and actual engine-budget evidence, source identity and safe single-model lifecycle; synthetic/metadata probes first, real inference HOLD without separate authorization.",
+      "links": [
+        "ANS-04"
+      ],
+      "source": {
+        "commit": "908ac7ad154ffdafdd099048056b8e663bdb8ad1",
+        "path": "docs/ann/NAVIGATOR_REFERENCE.md"
       }
     }
   ]

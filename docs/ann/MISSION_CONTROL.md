@@ -2,19 +2,18 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 9/11 done. Ready: 1. In progress: 1. Waiting: 0.
+Tasks: 10/12 done. Ready: 2. In progress: 0. Waiting: 0.
 
 ## In Progress
 
-| ID | Status | Summary | Links | Waiting for | Source |
-|---|---|---|---|---|---|
-| ANS-04 | in\_progress | Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified. | ANS-03c |  | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/ann/POLICY_MEMORY_CONTRACT.md) |
+None.
 
 ## Ready
 
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-01 | partial | Recover original BCE engines |  |  | [490133bd](https://github.com/AcoBenny/BCE-Studio/blob/490133bdb298a4b42818f75d504f480cd97a3794/docs/ann/CHECKPOINT.md) |
+| ANS-05 | planned | Prepare real local backend admission bridge using existing verified runtime contracts, explicit provider capabilities and actual engine-budget evidence, source identity and safe single-model lifecycle; synthetic/metadata probes first, real inference HOLD without separate authorization. | ANS-04 |  | [908ac7ad](https://github.com/AcoBenny/BCE-Studio/blob/908ac7ad154ffdafdd099048056b8e663bdb8ad1/docs/ann/NAVIGATOR_REFERENCE.md) |
 
 ## Waiting
 
@@ -41,6 +40,7 @@ None.
 | ANS-03a | done | Implement minimal read-only macro/micro model map using synthetic fixtures, exact metadata validation, unknown topology HOLD and bounded lazy ranges; standalone Rust coordinator contract with reference oracle. | ANS-03 |  | [39d95c17](https://github.com/AcoBenny/BCE-Studio/blob/39d95c1744146279def29c18a09f7ecc5147e0eb/research/bce-executable-memory/BCE-FCR015/model_plan.py) |
 | ANS-03b | done | Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage. | ANS-03a |  | [0df4e7f7](https://github.com/AcoBenny/BCE-Studio/blob/0df4e7f7b46e413048ea5251ba2b23fdba4f3244/docs/ann/MODEL_MAP_CONTRACT.md) |
 | ANS-03c | done | Implement bounded SSD-first persistent policy observations, exact model/map/runtime/hardware/workload and route identities, atomic write and stale invalidation, no prompts or tensor payloads; synthetic cold/warm/restart tests. | ANS-03b |  | [af8e5f30](https://github.com/AcoBenny/BCE-Studio/blob/af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d/docs/ann/HARDWARE_GOVERNOR_CONTRACT.md) |
+| ANS-04 | done | Integrate Model Map, Governor and persistent policy advice into one minimal navigator reference workflow/CLI with synthetic admitted adapter, explicit manual/auto routes and revalidation; real backend dispatch remains HOLD until qualified. | ANS-03c |  | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/ann/POLICY_MEMORY_CONTRACT.md) |
 
 ## Ideas
 
@@ -85,3 +85,5 @@ None.
 | E-014 | active | ANS-03b G01/G02 locally regenerated then published identical tree; 664 G01 admitted, 800 G02 files, 2 parsed/798 reused; exact Governor.\_fit micro retrieval 1881 bytes. | ANS-03b | [af8e5f30](https://github.com/AcoBenny/BCE-Studio/blob/af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d/docs/graphify/g02/receipt.json) |
 | E-015 | active | ANS-03c 19/19 synthetic persistent memory tests and 20/20 Governor regressions PASS; bounded SSD-first snapshot, exact scope invalidation, cold/warm/restart and interrupted write; no real backend timing. | ANS-03c | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/ann/test_policy_memory.py) |
 | E-016 | active | ANS-03c G01/G02 locally regenerated then published identical tree; 666 G01 admitted, 802 G02 files, 3 parsed/799 reused; exact PolicyMemory.recommend micro retrieval 2022 serialized bytes. | ANS-03c | [1f0177fa](https://github.com/AcoBenny/BCE-Studio/blob/1f0177fae2b6c0d20e70a669a5071c8de1c19412/docs/graphify/g02/receipt.json) |
+| E-017 | active | ANS-04 17/17 integration, 20/20 Governor and 19/19 PolicyMemory regression PASS; two distinct CLI processes recovered synthetic advice from Rapid-GPU to Rapid-CPU, cold 2327/warm 0/reopen 2327 logical bytes; no real inference. | ANS-04 | [908ac7ad](https://github.com/AcoBenny/BCE-Studio/blob/908ac7ad154ffdafdd099048056b8e663bdb8ad1/docs/ann/NAVIGATOR_REFERENCE.md) |
+| E-018 | active | ANS-04 G01/G02 locally regenerated then published identical tree; 668 G01 admitted, 804 G02 files, 4 parsed/800 reused; exact Navigator.advise micro retrieval 2123 serialized bytes. | ANS-04 | [908ac7ad](https://github.com/AcoBenny/BCE-Studio/blob/908ac7ad154ffdafdd099048056b8e663bdb8ad1/docs/graphify/g02/receipt.json) |
