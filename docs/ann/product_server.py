@@ -122,7 +122,10 @@ class Handler(BaseHTTPRequestHandler):
             with c.lock:
                 c.closing=True
                 result=c.stop()
+            self.send(200,result)
+            self.wfile.flush()
             threading.Thread(target=self.server.shutdown,daemon=True).start()
+            return
         elif path=="/v1/chat/completions" and self.server.hermes:
             # Deliberately minimal native chat subset, not a tool/streaming API.
             messages=data.get("messages")
