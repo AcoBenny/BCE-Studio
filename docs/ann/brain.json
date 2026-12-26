@@ -367,7 +367,7 @@
     {
       "id": "ANS-03b",
       "type": "task",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Implement exact hardware resource planner with mock fresh engine budgets, one resident model, explicit manual/auto routes, no silent fallback; preserve admitted macro dependency coverage.",
       "links": [
         "ANS-03a"
@@ -375,6 +375,45 @@
       "source": {
         "commit": "0df4e7f7b46e413048ea5251ba2b23fdba4f3244",
         "path": "docs/ann/MODEL_MAP_CONTRACT.md"
+      }
+    },
+    {
+      "id": "E-013",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03b 20/20 synthetic tests PASS; exact model/route/workload identity, CPU/GPU/SSD budget scope, recheck, one logical reservation and explicit release; no physical allocation.",
+      "links": [
+        "ANS-03b"
+      ],
+      "source": {
+        "commit": "af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d",
+        "path": "docs/ann/test_hardware_governor.py"
+      }
+    },
+    {
+      "id": "E-014",
+      "type": "evidence",
+      "status": "active",
+      "summary": "ANS-03b G01/G02 locally regenerated then published identical tree; 664 G01 admitted, 800 G02 files, 2 parsed/798 reused; exact Governor._fit micro retrieval 1881 bytes.",
+      "links": [
+        "ANS-03b"
+      ],
+      "source": {
+        "commit": "af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "ANS-03c",
+      "type": "task",
+      "status": "planned",
+      "summary": "Implement bounded SSD-first persistent policy observations, exact model/map/runtime/hardware/workload and route identities, atomic write and stale invalidation, no prompts or tensor payloads; synthetic cold/warm/restart tests.",
+      "links": [
+        "ANS-03b"
+      ],
+      "source": {
+        "commit": "af8e5f30198a1ee6b1884c1bfe96d0a6dd2af66d",
+        "path": "docs/ann/HARDWARE_GOVERNOR_CONTRACT.md"
       }
     }
   ]
