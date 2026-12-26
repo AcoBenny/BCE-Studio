@@ -270,6 +270,31 @@
 - L180 G01 `docs_ann_retrieval_session_retrieve`
 - L41 G01 `docs_ann_retrieval_source_bytes`
 
+## docs/ann/test_gguf_metadata_probe.py
+
+- L16–126:0 `TestMetadataOnly` (ClassDef)
+- L17–23:4 `TestMetadataOnly.get_bytes` (FunctionDef)
+- L25–43:4 `TestMetadataOnly.test_exact_header_only_and_reused_inspector` (FunctionDef)
+- L28–31:8 `TestMetadataOnly.test_exact_header_only_and_reused_inspector.fetch` (FunctionDef)
+- L45–77:4 `TestMetadataOnly.test_actual_retained_metadata_macro_micro` (FunctionDef)
+- L79–87:4 `TestMetadataOnly.test_header_cap_prevents_fallback` (FunctionDef)
+- L82–84:8 `TestMetadataOnly.test_header_cap_prevents_fallback.fetch` (FunctionDef)
+- L89–97:4 `TestMetadataOnly.test_partial_response_rejects_full_before_body` (FunctionDef)
+- L99–110:4 `TestMetadataOnly.test_range_mismatch_and_unverified_identity` (FunctionDef)
+- L112–126:4 `TestMetadataOnly.test_exact_range_and_etag_change` (FunctionDef)
+- L1 G01 `docs_ann_test_gguf_metadata_probe`
+- L1 G01 `docs_ann_test_gguf_metadata_probe_rationale_1`
+- L16 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly`
+- L17 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_get_bytes`
+- L45 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_actual_retained_metadata_macro_micro`
+- L25 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_exact_header_only_and_reused_inspector`
+- L28 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_exact_header_only_and_reused_inspector_fetch`
+- L112 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_exact_range_and_etag_change`
+- L79 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_header_cap_prevents_fallback`
+- L82 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_header_cap_prevents_fallback_fetch`
+- L89 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_partial_response_rejects_full_before_body`
+- L99 G01 `docs_ann_test_gguf_metadata_probe_testmetadataonly_test_range_mismatch_and_unverified_identity`
+
 ## docs/ann/test_hardware_discovery.py
 
 - L18–27:0 `HostProbe` (ClassDef)

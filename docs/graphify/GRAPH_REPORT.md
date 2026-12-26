@@ -4,8 +4,8 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 9229 nodes · 26629 edges · 385 communities (297 shown, 88 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1297 edges (avg confidence: 0.86)
+- 9268 nodes · 26724 edges · 384 communities (293 shown, 91 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1302 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -317,8 +317,8 @@
 - Community 305
 - Community 306
 - Community 307
-- Community 308
 - Community 309
+- Community 310
 - Community 311
 - Community 312
 - Community 313
@@ -345,9 +345,9 @@
 - Community 334
 - Community 335
 - Community 336
-- Community 337
 - Community 338
 - Community 339
+- Community 340
 - Community 341
 - Community 342
 - Community 343
@@ -378,6 +378,7 @@
 - Community 368
 - Community 369
 - Community 370
+- Community 371
 - Community 372
 - Community 373
 - Community 374
@@ -387,8 +388,7 @@
 - Community 378
 - Community 379
 - Community 380
-- Community 381
-- Community 384
+- Community 383
 
 ## God Nodes (most connected - your core abstractions)
 1. `require()` - 84 edges
@@ -417,255 +417,259 @@
 ## Import Cycles
 - None detected.
 
-## Communities (385 total, 88 thin omitted)
+## Communities (384 total, 91 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.02
-Nodes (19): _wait_parent_pipe(), bounded_read(), identity(), registry_view(), snapshot(), main(), compile_archive(), encode() (+11 more)
+Nodes (9): snapshot(), main(), run(), run(), main(), f(), Interrupted, readiness() (+1 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.02
-Nodes (98): main(), main(), main(), apply(), bounded_query(), launch(), main(), signature() (+90 more)
+Nodes (63): gpu(), hardware(), linux_process(), memory(), process_sample(), system_cpu(), windows_process(), api() (+55 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.03
-Nodes (55): digest(), main(), regression(), run(), tkinter_probe(), main(), parts(), plain() (+47 more)
+Cohesion: 0.02
+Nodes (74): main(), run(), main(), get(), hashfile(), get(), hashfile(), get() (+66 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.02
-Nodes (48): get(), hashfile(), get(), hashfile(), get(), hashfile(), emit(), main() (+40 more)
-
-### Community 4 - "Community 4"
-Cohesion: 0.03
-Nodes (94): _from_inspection(), build(), run(), check(), demo(), emit(), gitsha(), sha() (+86 more)
-
-### Community 5 - "Community 5"
 Cohesion: 0.05
 Nodes (43): aj(), Atom, atom(), base(), bind(), Demand, Engine, Entry (+35 more)
 
-### Community 6 - "Community 6"
+### Community 4 - "Community 4"
 Cohesion: 0.03
-Nodes (44): attach_runtime(), context(), git(), main(), save(), step(), digest(), git() (+36 more)
+Nodes (57): main(), request(), load(), request(), load(), request(), request(), request() (+49 more)
+
+### Community 5 - "Community 5"
+Cohesion: 0.03
+Nodes (81): convert(), replay(), build(), run(), check(), demo(), emit(), gitsha() (+73 more)
+
+### Community 6 - "Community 6"
+Cohesion: 0.08
+Nodes (60): fixture(), write_fixture(), frozen_values(), main(), require_committed_freeze(), validate_candidate(), validate_freeze(), parse_standalone() (+52 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.05
-Nodes (22): block_range(), build_map(), _integer(), main(), require(), row_ranges(), _topology(), binding() (+14 more)
+Cohesion: 0.03
+Nodes (37): attach_runtime(), context(), git(), main(), save(), step(), digest(), git() (+29 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.03
-Nodes (28): request(), load(), request(), load(), request(), child(), main(), request() (+20 more)
-
-### Community 9 - "Community 9"
-Cohesion: 0.08
-Nodes (61): fixture(), write_fixture(), frozen_values(), main(), require_committed_freeze(), validate_candidate(), validate_freeze(), parse_standalone() (+53 more)
-
-### Community 10 - "Community 10"
 Cohesion: 0.06
 Nodes (47): ascii(), drain(), duplicate(), lock_root(), locked(), output(), Pipe, read (+39 more)
 
-### Community 11 - "Community 11"
-Cohesion: 0.04
-Nodes (47): command(), save(), timed_proc(), destination_reason(), demo(), execute(), local_folder(), main() (+39 more)
-
-### Community 12 - "Community 12"
+### Community 9 - "Community 9"
 Cohesion: 0.05
 Nodes (56): bce_crc32(), bce_dir_size(), bce_file_count(), bce_join(), bce_manifest_read_version(), bce_manifest_verify(), bce_mkdirs(), bce_owned_subset_verify() (+48 more)
 
-### Community 13 - "Community 13"
+### Community 10 - "Community 10"
+Cohesion: 0.03
+Nodes (27): fixture(), main(), fixture(), main(), run(), main(), normalized(), usage() (+19 more)
+
+### Community 11 - "Community 11"
 Cohesion: 0.11
 Nodes (32): aj(), Atom, atom(), base(), bind(), Demand, Engine, Entry (+24 more)
 
-### Community 14 - "Community 14"
+### Community 12 - "Community 12"
 Cohesion: 0.05
-Nodes (31): measure(), run(), add_record(), atomic_write(), branch_guard(), change_link(), find_record(), locator() (+23 more)
+Nodes (32): measure(), run(), add_record(), atomic_write(), branch_guard(), change_link(), find_record(), locator() (+24 more)
+
+### Community 13 - "Community 13"
+Cohesion: 0.06
+Nodes (58): classify(), concrete(), dimensions(), extract(), visit(), learn(), match(), motif() (+50 more)
+
+### Community 14 - "Community 14"
+Cohesion: 0.06
+Nodes (29): existing(), fact_fields(), spec(), Spec, classify(), Coordinator, engine_sha(), envelope() (+21 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.06
-Nodes (28): existing(), spec(), Spec, classify(), Coordinator, engine_sha(), envelope(), initialize() (+20 more)
+Cohesion: 0.05
+Nodes (17): HeaderStream, HTTPSOnly, PinnedHFRange, scan_header(), block_range(), build_map(), _from_inspection(), _integer() (+9 more)
 
 ### Community 16 - "Community 16"
-Cohesion: 0.08
-Nodes (41): BrainError, build(), checkpoint(), dirs(), event(), canonical(), decode(), digest_range() (+33 more)
+Cohesion: 0.04
+Nodes (24): bounded_read(), identity(), registry_view(), child(), main(), child(), main(), check_snapshot() (+16 more)
 
 ### Community 17 - "Community 17"
 Cohesion: 0.06
-Nodes (22): Store, NativeRuntime, macro_check(), manifest_capacity(), server(), do_GET(), do_POST(), send() (+14 more)
+Nodes (34): delta(), metric(), number(), OperationHistory, OperationMonitor, DiagnosticsTests, converter_server(), do_GET() (+26 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.06
-Nodes (34): verify_spec(), compare(), depth(), levels(), describe(), fixture(), observe_query(), working_set() (+26 more)
+Nodes (22): Store, NativeRuntime, macro_check(), manifest_capacity(), server(), do_GET(), do_POST(), send() (+14 more)
 
 ### Community 19 - "Community 19"
-Cohesion: 0.06
-Nodes (25): available_memory(), canonical(), case_payload(), check_result(), digest(), execute(), dependencies(), resolved_dependencies() (+17 more)
+Cohesion: 0.08
+Nodes (42): compare(), group(), lifecycle(), main(), ms(), query(), session(), structural() (+34 more)
 
 ### Community 20 - "Community 20"
 Cohesion: 0.08
-Nodes (27): adapter_binding(), adapter_for(), BuildTicket, canonical(), check(), Decision, Inventory, key() (+19 more)
+Nodes (37): BrainError, build(), checkpoint(), dirs(), event(), canonical(), decode(), digest_range() (+29 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.13
-Nodes (47): capability(), Request, check_profile(), tracked(), update(), activate(), admit(), archive() (+39 more)
+Cohesion: 0.07
+Nodes (26): generate(), Governor, Decoder, number(), norm_trace(), record(), DecoderError, dequant() (+18 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.06
-Nodes (47): main(), brain_choose(), brain_verify_choose(), c3_choose(), choose(), compile_choose(), compose_choose(), context_adaptive() (+39 more)
+Nodes (25): available_memory(), canonical(), case_payload(), check_result(), digest(), execute(), dependencies(), resolved_dependencies() (+17 more)
 
 ### Community 23 - "Community 23"
-Cohesion: 0.05
-Nodes (28): fixture(), main(), fixture(), main(), fixture(), main(), run(), ck() (+20 more)
+Cohesion: 0.13
+Nodes (31): arr(), canon(), Cell, DDL, deps(), exact_id_encoding(), head(), hex_id() (+23 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.09
-Nodes (38): compare(), group(), lifecycle(), main(), ms(), query(), session(), structural() (+30 more)
+Cohesion: 0.13
+Nodes (47): capability(), Request, check_profile(), tracked(), update(), activate(), admit(), archive() (+39 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.08
-Nodes (32): learn(), load(), main(), pred(), compile_fixture(), oracle_eval(), prepare_blind_template(), symmetry() (+24 more)
+Cohesion: 0.06
+Nodes (47): main(), brain_choose(), brain_verify_choose(), c3_choose(), choose(), compile_choose(), compose_choose(), context_adaptive() (+39 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.07
-Nodes (9): Action, catalog_ok(), consent_key(), decide(), d(), Decision, Observation, Package (+1 more)
+Cohesion: 0.06
+Nodes (36): digest(), main(), regression(), run(), tkinter_probe(), git(), pack(), blob() (+28 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.08
-Nodes (21): calc(), canonical(), evaluate(), fixtures(), local_teacher(), observe(), parse(), passes() (+13 more)
+Nodes (26): adapter_binding(), adapter_for(), BuildTicket, canonical(), check(), Decision, Inventory, key() (+18 more)
 
 ### Community 28 - "Community 28"
 Cohesion: 0.07
-Nodes (24): faults(), allframes(), decode_snapshot(), Dict, encode_snapshot(), frame(), JournalStore, keyhex() (+16 more)
+Nodes (33): run(), Backend, DerivedMemory, direct_adapter(), invoke(), execute_approved(), integer(), learned_adapter() (+25 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.08
-Nodes (24): blob(), checked(), main(), need(), ordinary(), prepare(), Source, source_choice() (+16 more)
+Cohesion: 0.09
+Nodes (26): check(), commitment(), continuity(), digest(), expand(), fixtures(), inspect_freeze(), reference() (+18 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.09
-Nodes (30): branch(), build(), digest(), git(), notices(), preflight(), probe(), publish() (+22 more)
+Cohesion: 0.07
+Nodes (34): main(), peak(), retrieve(), words(), parse(), pilot(), write(), demo() (+26 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.09
-Nodes (4): sha(), Ticket, ViewState, BeginnerStudio
+Cohesion: 0.08
+Nodes (30): compare(), depth(), levels(), describe(), fixture(), observe_query(), train(), working_set() (+22 more)
 
 ### Community 32 - "Community 32"
-Cohesion: 0.08
-Nodes (14): HeldFile, artifact_probe(), assess_engine_observation(), linux_birth(), main(), native_header(), take(), native_match() (+6 more)
+Cohesion: 0.11
+Nodes (18): canonical(), digest(), main(), nodeid(), Prototype, rev(), token(), valid() (+10 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.10
-Nodes (37): address(), all_addresses(), atom(), bundle(), calculate(), canonical(), digits(), dim() (+29 more)
+Cohesion: 0.07
+Nodes (9): Action, catalog_ok(), consent_key(), decide(), d(), Decision, Observation, Package (+1 more)
 
 ### Community 34 - "Community 34"
 Cohesion: 0.08
-Nodes (16): discover(), hashed(), linux_devices(), linux_storage(), LinuxProbe, MacProbe, main(), nvidia_metadata() (+8 more)
+Nodes (21): calc(), canonical(), evaluate(), fixtures(), local_teacher(), observe(), parse(), passes() (+13 more)
 
 ### Community 35 - "Community 35"
+Cohesion: 0.09
+Nodes (29): compare(), compare_logits(), exact(), f32(), Hold, logs(), main(), need() (+21 more)
+
+### Community 36 - "Community 36"
+Cohesion: 0.09
+Nodes (5): destination_reason(), sha(), Ticket, ViewState, BeginnerStudio
+
+### Community 37 - "Community 37"
+Cohesion: 0.07
+Nodes (24): faults(), allframes(), decode_snapshot(), Dict, encode_snapshot(), frame(), JournalStore, keyhex() (+16 more)
+
+### Community 38 - "Community 38"
+Cohesion: 0.08
+Nodes (24): blob(), checked(), main(), need(), ordinary(), prepare(), Source, source_choice() (+16 more)
+
+### Community 39 - "Community 39"
+Cohesion: 0.08
+Nodes (17): discover(), hashed(), linux_devices(), linux_storage(), LinuxProbe, MacProbe, main(), nvidia_metadata() (+9 more)
+
+### Community 40 - "Community 40"
 Cohesion: 0.07
 Nodes (5): BulkPaged, Cache, Hybrid, HybridBulk, Paged
 
-### Community 36 - "Community 36"
+### Community 41 - "Community 41"
+Cohesion: 0.10
+Nodes (29): branch(), build(), digest(), git(), notices(), preflight(), probe(), publish() (+21 more)
+
+### Community 42 - "Community 42"
 Cohesion: 0.15
 Nodes (34): admitted_context(), append_slot(), Attention, logical_kq, logical_softmax, group(), logical_range(), strict_match() (+26 more)
 
-### Community 37 - "Community 37"
+### Community 43 - "Community 43"
 Cohesion: 0.06
 Nodes (23): Capture, error, failed, pos, seen, slots, writes, main() (+15 more)
 
-### Community 38 - "Community 38"
+### Community 44 - "Community 44"
 Cohesion: 0.11
 Nodes (42): exec(), exec(), llama_backend_free(), llama_backend_init(), llama_model, llama_model_default_params(), llama_model_free(), llama_model_get_vocab() (+34 more)
 
-### Community 39 - "Community 39"
-Cohesion: 0.15
-Nodes (36): bound(), canonical(), cli(), common(), freeze(), Hold, load_args(), native_source_digest() (+28 more)
-
-### Community 40 - "Community 40"
-Cohesion: 0.11
-Nodes (14): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, choose() (+6 more)
-
-### Community 41 - "Community 41"
-Cohesion: 0.11
-Nodes (14): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, choose() (+6 more)
-
-### Community 42 - "Community 42"
-Cohesion: 0.07
-Nodes (24): OperationHistory, capabilities(), converter_server(), do_GET(), do_POST(), send(), unique(), fcr_available() (+16 more)
-
-### Community 43 - "Community 43"
-Cohesion: 0.10
-Nodes (21): Accounting, BasicLimit, check_options(), counters(), environment(), ExtendedLimit, get(), host_guard_preflight() (+13 more)
-
-### Community 44 - "Community 44"
-Cohesion: 0.11
-Nodes (26): check(), cmake_path_arg(), imports(), inject_probe(), main(), pe_x64(), portable_capture(), run() (+18 more)
-
 ### Community 45 - "Community 45"
-Cohesion: 0.11
-Nodes (14): canonical(), digest(), make_manifest(), parse_manifest(), verify_payload(), canonical_record(), check_manifest(), check_pe() (+6 more)
+Cohesion: 0.10
+Nodes (24): git(), read_review(), reviewed_assemble(), reviewed_recipe(), verify_evidence(), verify_plan(), approvals(), dispatch() (+16 more)
 
 ### Community 46 - "Community 46"
-Cohesion: 0.07
-Nodes (15): Adapter, measured_resources(), profile_name(), scope_label(), session(), check_entries(), exact(), session() (+7 more)
+Cohesion: 0.11
+Nodes (22): require(), Accounting, BasicLimit, check_options(), counters(), environment(), ExtendedLimit, get() (+14 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.06
-Nodes (27): assert, code, fs, path, vm, assert, document, elements (+19 more)
+Cohesion: 0.11
+Nodes (13): command(), environment(), fingerprint(), gguf(), local(), ManagedBrain, choose(), need() (+5 more)
 
 ### Community 48 - "Community 48"
 Cohesion: 0.10
-Nodes (15): check_frame(), run(), Cache, check(), consolidate(), macro_decode(), macro_encode(), oracle() (+7 more)
+Nodes (26): learn(), load(), main(), pred(), causal(), affine(), check(), data() (+18 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.08
-Nodes (5): cls(), Governor, Reclaim, ReservedGovernor, Store
+Nodes (13): HeldFile, artifact_probe(), assess_engine_observation(), linux_birth(), native_header(), take(), native_match(), process_witness() (+5 more)
 
 ### Community 50 - "Community 50"
 Cohesion: 0.10
-Nodes (16): App, go(), go(), Brain, handler(), do_POST(), LabJob, listener_inventory() (+8 more)
+Nodes (20): address(), Core, bind(), emit(), join(), put(), result(), tick() (+12 more)
 
 ### Community 51 - "Community 51"
-Cohesion: 0.10
-Nodes (17): git(), read_review(), reviewed_assemble(), reviewed_recipe(), verify_evidence(), verify_plan(), approvals(), dispatch() (+9 more)
+Cohesion: 0.06
+Nodes (27): assert, code, fs, path, vm, assert, document, elements (+19 more)
 
 ### Community 52 - "Community 52"
-Cohesion: 0.13
-Nodes (13): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, choose() (+5 more)
+Cohesion: 0.10
+Nodes (13): extract(), factor(), compile_fixture(), make_public(), oracle_eval(), prepare_blind_template(), symmetry(), words() (+5 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.12
-Nodes (13): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, need() (+5 more)
+Cohesion: 0.08
+Nodes (5): cls(), Governor, Reclaim, ReservedGovernor, Store
 
 ### Community 54 - "Community 54"
-Cohesion: 0.16
-Nodes (31): main(), dispatch(), staged_root(), checked_root(), no_link(), require(), safe_dir(), verify_installed() (+23 more)
+Cohesion: 0.08
+Nodes (20): demo(), need(), recall(), route(), sha(), source_expression(), walk(), valid_goal() (+12 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.11
-Nodes (18): address(), Core, bind(), emit(), join(), put(), result(), tick() (+10 more)
+Cohesion: 0.12
+Nodes (29): address(), all_addresses(), atom(), calculate(), canonical(), digits(), dim(), emit() (+21 more)
 
 ### Community 56 - "Community 56"
 Cohesion: 0.11
 Nodes (18): address(), Core, bind(), emit(), join(), put(), result(), tick() (+10 more)
 
 ### Community 57 - "Community 57"
-Cohesion: 0.13
-Nodes (19): alive(), exchange(), execute(), generation_body(), Hold, identity(), main(), need() (+11 more)
+Cohesion: 0.11
+Nodes (18): address(), Core, bind(), emit(), join(), put(), result(), tick() (+10 more)
 
 ### Community 58 - "Community 58"
-Cohesion: 0.18
-Nodes (20): arr(), canon(), DDL, deps(), exact_id_encoding(), hex_id(), id(), is_var() (+12 more)
+Cohesion: 0.12
+Nodes (26): Build, make_bundle(), onehot_index(), source_shape(), matrix(), vector(), main(), canonical() (+18 more)
 
 ### Community 59 - "Community 59"
-Cohesion: 0.09
-Nodes (16): run(), Backend, DerivedMemory, direct_adapter(), invoke(), execute_approved(), integer(), learned_adapter() (+8 more)
+Cohesion: 0.10
+Nodes (15): check_frame(), run(), Cache, check(), consolidate(), macro_decode(), macro_encode(), oracle() (+7 more)
+
+### Community 60 - "Community 60"
+Cohesion: 0.17
+Nodes (26): bound(), canonical(), cli(), common(), freeze(), load_args(), native_source_digest(), packet() (+18 more)
 
 ### Community 61 - "Community 61"
-Cohesion: 0.11
-Nodes (11): activate(), deactivate(), init(), partial_payload(), raise_walk_error(), remove_payload(), stage(), uninstall_inactive() (+3 more)
+Cohesion: 0.13
+Nodes (24): regular(), stable(), compatibility_policy(), _file_identity(), _file_links(), _fingerprint(), _hash_file(), inspect_model() (+16 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.12
-Nodes (18): address(), Core, bind(), emit(), join(), put(), result(), tick() (+10 more)
+Cohesion: 0.14
+Nodes (13): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, choose() (+5 more)
 
 ### Community 63 - "Community 63"
 Cohesion: 0.12
@@ -685,555 +689,543 @@ Nodes (25): activation(), classic(), encode(), fixed(), from_labels(), main(), m
 
 ### Community 67 - "Community 67"
 Cohesion: 0.11
-Nodes (10): Build, extract(), factor(), make_bundle(), onehot_index(), make_public(), main(), VerticalSlice (+2 more)
+Nodes (12): packed(), observe(), context(), event(), fixture(), log(), native_act(), pair() (+4 more)
 
 ### Community 68 - "Community 68"
-Cohesion: 0.10
-Nodes (12): Governor, Decoder, number(), norm_trace(), record(), DecoderError, metadata(), probe() (+4 more)
-
-### Community 69 - "Community 69"
-Cohesion: 0.11
-Nodes (5): Lifecycle, NativeCase, Routing, capture(), request()
-
-### Community 70 - "Community 70"
 Cohesion: 0.16
 Nodes (23): fixtures(), access_mutations(), benchmark(), phase(), both_add(), both_revoke(), Child, ck() (+15 more)
 
-### Community 71 - "Community 71"
-Cohesion: 0.11
-Nodes (21): Adapter, available(), goal_available(), goal_pins(), goal_request(), ident(), inventory(), name() (+13 more)
+### Community 69 - "Community 69"
+Cohesion: 0.08
+Nodes (16): Adapter, application_tree(), profile_name(), scope_label(), selected_target(), session(), check_entries(), exact() (+8 more)
 
-### Community 72 - "Community 72"
+### Community 71 - "Community 71"
 Cohesion: 0.11
 Nodes (10): macro_check(), manifest_capacity(), server(), do_GET(), do_POST(), send(), Store, validate_snapshot() (+2 more)
 
+### Community 72 - "Community 72"
+Cohesion: 0.12
+Nodes (7): command(), environment(), http_json(), ManagedBrain, choose(), need(), Owned
+
 ### Community 73 - "Community 73"
+Cohesion: 0.13
+Nodes (11): command(), environment(), fingerprint(), gguf(), http_json(), local(), ManagedBrain, need() (+3 more)
+
+### Community 74 - "Community 74"
+Cohesion: 0.11
+Nodes (13): App, go(), go(), Brain, handler(), do_POST(), LabJob, local_json() (+5 more)
+
+### Community 75 - "Community 75"
+Cohesion: 0.11
+Nodes (5): Lifecycle, NativeCase, Routing, capture(), request()
+
+### Community 76 - "Community 76"
 Cohesion: 0.10
 Nodes (14): apply(), canon(), CompiledPlan, visit(), consolidate(), curriculum(), Hold, missing_sets() (+6 more)
 
-### Community 74 - "Community 74"
-Cohesion: 0.16
-Nodes (27): canonical(), digest(), execute(), parse(), read(), require(), run(), signature() (+19 more)
+### Community 77 - "Community 77"
+Cohesion: 0.17
+Nodes (17): count(), phase(), wrapper(), decode(), direct_text(), instance(), observation(), outcome() (+9 more)
 
-### Community 75 - "Community 75"
+### Community 78 - "Community 78"
 Cohesion: 0.10
 Nodes (7): Controls, fail(), Profile, Reader, run(), Scripted, Synthetic
 
-### Community 76 - "Community 76"
-Cohesion: 0.21
-Nodes (9): canonical(), digest(), main(), nodeid(), Prototype, rev(), token(), valid() (+1 more)
+### Community 79 - "Community 79"
+Cohesion: 0.14
+Nodes (27): main(), dispatch(), no_link(), safe_dir(), _diagnose(), run(), change_controls(), close() (+19 more)
 
-### Community 77 - "Community 77"
+### Community 80 - "Community 80"
+Cohesion: 0.11
+Nodes (18): check(), main(), capabilities(), fcr_available(), require_route(), selectable_modes(), converter_ready(), main() (+10 more)
+
+### Community 81 - "Community 81"
 Cohesion: 0.10
 Nodes (21): op(), Snapshot, snapshot(), nb, ne, values, Trace, active (+13 more)
 
-### Community 78 - "Community 78"
+### Community 82 - "Community 82"
 Cohesion: 0.17
 Nodes (30): api(), button(), el(), guard(), note(), offsets, page(), path (+22 more)
 
-### Community 79 - "Community 79"
-Cohesion: 0.14
-Nodes (24): read(), fact(), main(), packet(), source_id(), call(), check(), db_digest() (+16 more)
+### Community 83 - "Community 83"
+Cohesion: 0.11
+Nodes (12): DiskBank, forward(), Governor, run(), Archive, execute(), forward(), gelu() (+4 more)
 
-### Community 80 - "Community 80"
+### Community 84 - "Community 84"
+Cohesion: 0.12
+Nodes (19): Adapter, available(), goal_available(), goal_pins(), goal_request(), ident(), inventory(), name() (+11 more)
+
+### Community 85 - "Community 85"
 Cohesion: 0.09
 Nodes (19): ascii_prompt(), ByteState, bytes, emitted, fragment, needed, pending, reason (+11 more)
 
-### Community 81 - "Community 81"
-Cohesion: 0.11
-Nodes (11): DiskBank, forward(), Governor, run(), Archive, execute(), forward(), npy() (+3 more)
+### Community 86 - "Community 86"
+Cohesion: 0.15
+Nodes (22): answer_text(), bridge(), canon(), file_state(), goalcheck(), intent(), Llama, main() (+14 more)
 
-### Community 82 - "Community 82"
-Cohesion: 0.14
-Nodes (20): regular(), compatibility_policy(), _file_links(), _fingerprint(), _hash_file(), inspect_model(), InspectionError, main() (+12 more)
+### Community 87 - "Community 87"
+Cohesion: 0.17
+Nodes (25): digest(), execute(), parse(), read(), require(), run(), signature(), validate() (+17 more)
 
-### Community 83 - "Community 83"
+### Community 88 - "Community 88"
 Cohesion: 0.14
 Nodes (28): Budget, digest(), evaluate(), instantiate(), walk(), key(), leaf_nodes(), learn() (+20 more)
 
-### Community 84 - "Community 84"
+### Community 89 - "Community 89"
 Cohesion: 0.13
 Nodes (5): FixedRuntime, initialize_lab(), require_new_cell(), Store, NativeTests
 
-### Community 85 - "Community 85"
-Cohesion: 0.12
-Nodes (10): publish(), decode(), encode(), rank(), require(), unrank(), contract(), extract() (+2 more)
-
-### Community 86 - "Community 86"
-Cohesion: 0.15
-Nodes (15): module_rows(), need(), positive_evidence(), private_acl(), QualificationLedger, qualify(), bad_acl(), bad_pin() (+7 more)
-
-### Community 87 - "Community 87"
-Cohesion: 0.16
-Nodes (11): run(), fixture(), i(), InspectorTests, meta(), s(), tensor(), u() (+3 more)
-
-### Community 88 - "Community 88"
-Cohesion: 0.11
-Nodes (13): fact_fields(), BenchLab, graph(), NativeCase, outcome(), rule_id(), shadow_state(), specialized() (+5 more)
-
-### Community 89 - "Community 89"
-Cohesion: 0.09
-Nodes (17): lease(), locked(), relpath(), _center(), center_scope(), _diagnose(), entrypoints(), main() (+9 more)
-
 ### Community 90 - "Community 90"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (12): Red, decode(), execute(), expand_call(), factor(), visit(), load_library(), norm() (+4 more)
 
 ### Community 91 - "Community 91"
+Cohesion: 0.16
+Nodes (11): run(), fixture(), i(), InspectorTests, meta(), s(), tensor(), u() (+3 more)
+
+### Community 92 - "Community 92"
+Cohesion: 0.15
+Nodes (15): allowed_file(), assemble(), attach_arena_application(), check_native_payload(), check_scope(), read_limited(), recipe(), scope_module() (+7 more)
+
+### Community 93 - "Community 93"
+Cohesion: 0.09
+Nodes (7): Diagnostic, call(), request(), handoff_checks(), operation_evidence(), Sampler, Automation
+
+### Community 94 - "Community 94"
+Cohesion: 0.17
+Nodes (12): digest(), Model, Workload, binding(), _decode(), _empty(), _encode(), _metrics() (+4 more)
+
+### Community 95 - "Community 95"
 Cohesion: 0.08
 Nodes (12): incremental(), compile(), fit(), insert(), raw(), require(), route(), trainCost() (+4 more)
 
-### Community 92 - "Community 92"
-Cohesion: 0.16
-Nodes (23): source_shape(), matrix(), vector(), main(), canonical(), check_bundle(), _check_bundle(), eqargs() (+15 more)
-
-### Community 93 - "Community 93"
-Cohesion: 0.19
-Nodes (15): count(), phase(), wrapper(), decode(), instance(), outcome(), raw(), Registry (+7 more)
-
-### Community 94 - "Community 94"
-Cohesion: 0.15
-Nodes (21): capture_summary(), log_info(), redirected(), backend(), combined(), commit_free(), direct_fixture(), direct_lab() (+13 more)
-
-### Community 95 - "Community 95"
-Cohesion: 0.15
-Nodes (13): catalog(), demo(), LocalBridge, main(), metadata_probe(), receipt(), runtime_probe(), preflight() (+5 more)
-
-### Community 97 - "Community 97"
-Cohesion: 0.09
-Nodes (7): Diagnostic, call(), request(), handoff_checks(), operation_evidence(), Sampler, Automation
+### Community 96 - "Community 96"
+Cohesion: 0.10
+Nodes (11): lease(), locked(), _center(), entrypoints(), main(), remove_shell(), shell_paths(), shortcut() (+3 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.12
 Nodes (4): NavigatorTests, routes(), cpu_sample(), sample()
 
-### Community 100 - "Community 100"
-Cohesion: 0.15
-Nodes (13): allowed_file(), assemble(), attach_arena_application(), check_native_payload(), check_scope(), read_limited(), recipe(), scope_module() (+5 more)
+### Community 99 - "Community 99"
+Cohesion: 0.16
+Nodes (15): module_rows(), need(), positive_evidence(), private_acl(), QualificationLedger, qualify(), bad_acl(), bad_pin() (+7 more)
 
 ### Community 101 - "Community 101"
-Cohesion: 0.12
-Nodes (5): application_tree(), selected_target(), command_for(), GGUFIntegration, StartCenter
+Cohesion: 0.11
+Nodes (5): command_for(), handoff_values(), Session, AR06, StartCenter
 
 ### Community 102 - "Community 102"
+Cohesion: 0.12
+Nodes (8): Route, demo(), fixture_paths(), main(), Navigator, result(), SyntheticAdapter, trace_digest()
+
+### Community 103 - "Community 103"
 Cohesion: 0.15
 Nodes (7): DiskPending, DiskStore, take(), wr(), rd(), take(), faults()
 
-### Community 103 - "Community 103"
-Cohesion: 0.22
-Nodes (25): cleanup(), clone(), explain(), path(), export_snapshot(), fsync(), identity(), ingest() (+17 more)
-
 ### Community 104 - "Community 104"
-Cohesion: 0.21
-Nodes (16): check(), commitment(), continuity(), digest(), expand(), fixtures(), inspect_freeze(), reference() (+8 more)
+Cohesion: 0.18
+Nodes (23): read(), fact(), main(), packet(), source_id(), call(), check(), db_digest() (+15 more)
 
 ### Community 105 - "Community 105"
-Cohesion: 0.15
-Nodes (17): authority(), focused_controls(), learn_library(), need(), adapted(), controls(), load_state(), native_id() (+9 more)
+Cohesion: 0.17
+Nodes (8): activate(), active(), deactivate(), uninstall_inactive(), verify_installed(), version(), Lifecycle, uninstall()
 
-### Community 106 - "Community 106"
+### Community 107 - "Community 107"
+Cohesion: 0.15
+Nodes (19): artifact(), atomic_json(), compare(), engine_version(), execute(), fixture(), hashfile(), process_metrics() (+11 more)
+
+### Community 108 - "Community 108"
+Cohesion: 0.23
+Nodes (24): cleanup(), clone(), explain(), path(), export_snapshot(), fsync(), identity(), ingest() (+16 more)
+
+### Community 109 - "Community 109"
 Cohesion: 0.09
 Nodes (4): FakeP, FakeR, UX, wait()
 
-### Community 107 - "Community 107"
+### Community 110 - "Community 110"
 Cohesion: 0.13
 Nodes (5): AdaptiveCore, atom_features(), bundle(), features(), hv()
 
-### Community 108 - "Community 108"
+### Community 111 - "Community 111"
 Cohesion: 0.20
 Nodes (11): f(), fixture(), fixture_model(), i(), meta(), s(), tensor(), u() (+3 more)
 
-### Community 109 - "Community 109"
+### Community 112 - "Community 112"
+Cohesion: 0.14
+Nodes (10): AR01, NativeCompletion, walk(), construct(), drive(), pause(), recover(), reopen() (+2 more)
+
+### Community 113 - "Community 113"
 Cohesion: 0.17
 Nodes (10): macro_check(), manifest_capacity(), Store, validate_snapshot(), call(), need(), obj(), running() (+2 more)
 
-### Community 110 - "Community 110"
-Cohesion: 0.18
-Nodes (20): digest(), eligible(), freeze(), inventory(), logit(), main(), mapping_digest(), packed() (+12 more)
+### Community 114 - "Community 114"
+Cohesion: 0.16
+Nodes (18): main(), source_hashes(), build(), main(), write_json(), build(), clean_env(), file_blob() (+10 more)
 
-### Community 111 - "Community 111"
-Cohesion: 0.17
-Nodes (10): context(), event(), fixture(), log(), native_act(), pair(), Synthetic, Tests (+2 more)
+### Community 115 - "Community 115"
+Cohesion: 0.16
+Nodes (13): check(), cmake_path_arg(), imports(), inject_probe(), main(), pe_x64(), portable_capture(), run() (+5 more)
 
-### Community 112 - "Community 112"
+### Community 117 - "Community 117"
 Cohesion: 0.20
 Nodes (11): clean_fact(), digest(), encode(), need(), server(), allowed(), do_GET(), do_POST() (+3 more)
 
-### Community 113 - "Community 113"
+### Community 118 - "Community 118"
+Cohesion: 0.11
+Nodes (5): BrainReader, read_tensor(), ReadLedger, BrainSession, fixture_source()
+
+### Community 119 - "Community 119"
 Cohesion: 0.16
 Nodes (16): Budget, Index, learn(), add_terms(), box(), charge(), consistent(), finish() (+8 more)
 
-### Community 114 - "Community 114"
-Cohesion: 0.22
-Nodes (23): add_prior(), inc(), walk(), calc(), controls(), discover(), empty(), expr() (+15 more)
+### Community 120 - "Community 120"
+Cohesion: 0.15
+Nodes (17): Hold, need(), bad(), private_root(), check_deps(), git_read(), git_read(), run() (+9 more)
 
-### Community 116 - "Community 116"
+### Community 122 - "Community 122"
+Cohesion: 0.13
+Nodes (7): main(), apply(), bounded_query(), launch(), main(), signature(), main()
+
+### Community 123 - "Community 123"
 Cohesion: 0.14
 Nodes (5): AdaptiveCore, atom_features(), bundle(), features(), hv()
 
-### Community 117 - "Community 117"
+### Community 124 - "Community 124"
+Cohesion: 0.11
+Nodes (6): learn(), refine(), decode(), node(), replay(), Controls
+
+### Community 125 - "Community 125"
 Cohesion: 0.18
 Nodes (11): canonical(), digest(), Engine, derive(), tick(), Hold, selftest(), Tree (+3 more)
 
-### Community 118 - "Community 118"
+### Community 126 - "Community 126"
 Cohesion: 0.18
 Nodes (11): canonical(), digest(), Engine, derive(), tick(), Hold, selftest(), Tree (+3 more)
 
-### Community 119 - "Community 119"
+### Community 127 - "Community 127"
 Cohesion: 0.18
 Nodes (11): canonical(), digest(), Engine, derive(), tick(), Hold, selftest(), Tree (+3 more)
 
-### Community 120 - "Community 120"
+### Community 128 - "Community 128"
 Cohesion: 0.18
 Nodes (11): canonical(), digest(), Engine, derive(), tick(), Hold, selftest(), Tree (+3 more)
 
-### Community 121 - "Community 121"
-Cohesion: 0.13
-Nodes (9): check_snapshot(), main(), trial(), accounting_ok(), accounting_valid(), decode(), pack(), run_session() (+1 more)
-
-### Community 122 - "Community 122"
+### Community 129 - "Community 129"
 Cohesion: 0.22
 Nodes (10): engine_version(), merge(), pack(), raw(), require(), sha(), Store, visit() (+2 more)
 
-### Community 123 - "Community 123"
-Cohesion: 0.18
-Nodes (4): initialize_lab(), require_new_cell(), Store, RegistryTests
-
-### Community 124 - "Community 124"
-Cohesion: 0.13
-Nodes (3): active(), Integration, VisualLifecycle
-
-### Community 125 - "Community 125"
-Cohesion: 0.15
-Nodes (7): handle(), main(), s(), handle(), main(), run(), s()
-
-### Community 126 - "Community 126"
-Cohesion: 0.22
-Nodes (11): Cell, head(), Id, path_to_key(), Posting, prefix_address_unique(), prefix_keys(), Slot (+3 more)
-
-### Community 127 - "Community 127"
-Cohesion: 0.14
-Nodes (8): server(), authorized(), do_GET(), do_POST(), send(), Store, Test, main()
-
-### Community 128 - "Community 128"
-Cohesion: 0.13
-Nodes (4): RustNotices, wrong(), wrong(), wrong()
-
-### Community 129 - "Community 129"
-Cohesion: 0.12
-Nodes (4): BrainReader, read_tensor(), ReadLedger, BrainSession
-
 ### Community 130 - "Community 130"
-Cohesion: 0.15
-Nodes (6): Adaptive, kv(), margins(), meta(), sample(), st()
+Cohesion: 0.18
+Nodes (16): canonical(), activations(), check_fields(), compile(), compile_file(), execute(), forward(), in_scope() (+8 more)
 
 ### Community 131 - "Community 131"
 Cohesion: 0.18
-Nodes (14): build_catalog(), intern(), canonical(), identity(), instantiate(), learn(), need(), observations() (+6 more)
+Nodes (4): initialize_lab(), require_new_cell(), Store, RegistryTests
 
 ### Community 132 - "Community 132"
-Cohesion: 0.16
-Nodes (11): Address, bundle(), circuit(), Gate, hdc_trial(), induce(), main(), rank() (+3 more)
+Cohesion: 0.18
+Nodes (18): digest(), eligible(), freeze(), inventory(), logit(), main(), mapping_digest(), profile() (+10 more)
 
 ### Community 133 - "Community 133"
-Cohesion: 0.11
-Nodes (3): Compatibility, Fake, metadata()
-
-### Community 134 - "Community 134"
-Cohesion: 0.16
-Nodes (10): seed(), bounded(), Child, ck(), digest(), limits(), main(), protocol() (+2 more)
-
-### Community 135 - "Community 135"
-Cohesion: 0.15
-Nodes (13): account(), mixed_pack(), unpack(), crossover(), curve(), original(), read(), verify() (+5 more)
-
-### Community 136 - "Community 136"
 Cohesion: 0.19
 Nodes (12): emit(), evidence(), main(), summary(), emit(), evidence(), main(), summary() (+4 more)
 
+### Community 134 - "Community 134"
+Cohesion: 0.14
+Nodes (8): server(), authorized(), do_GET(), do_POST(), send(), Store, Test, main()
+
+### Community 135 - "Community 135"
+Cohesion: 0.13
+Nodes (4): RustNotices, wrong(), wrong(), wrong()
+
+### Community 136 - "Community 136"
+Cohesion: 0.15
+Nodes (6): Adaptive, kv(), margins(), meta(), sample(), st()
+
 ### Community 137 - "Community 137"
 Cohesion: 0.16
-Nodes (7): extract_verified(), file_sha(), function(), main(), memory(), native_probe(), ProbeTests
+Nodes (11): Address, bundle(), circuit(), Gate, hdc_trial(), induce(), main(), rank() (+3 more)
 
 ### Community 138 - "Community 138"
-Cohesion: 0.20
-Nodes (17): bound(), case(), child_main(), controls(), execute(), fixture(), need(), run() (+9 more)
+Cohesion: 0.12
+Nodes (7): main(), Deadline, loader(), run(), generate(), replace(), Operational
+
+### Community 139 - "Community 139"
+Cohesion: 0.16
+Nodes (10): seed(), bounded(), Child, ck(), digest(), limits(), main(), protocol() (+2 more)
 
 ### Community 140 - "Community 140"
-Cohesion: 0.19
-Nodes (14): activations(), check_fields(), compile(), execute(), forward(), in_scope(), integer(), load() (+6 more)
+Cohesion: 0.15
+Nodes (13): account(), mixed_pack(), unpack(), crossover(), curve(), original(), read(), verify() (+5 more)
 
 ### Community 141 - "Community 141"
+Cohesion: 0.16
+Nodes (5): _lease_binding(), fit_route(), Governor, plan_contract_sha256(), route_allowlist()
+
+### Community 143 - "Community 143"
 Cohesion: 0.20
 Nodes (11): answer(), binding(), compose(), induce(), Limit, load_symbol(), main(), need() (+3 more)
 
-### Community 142 - "Community 142"
+### Community 144 - "Community 144"
 Cohesion: 0.11
 Nodes (3): final_logit_softcap_reference(), ReferenceLayout, Gemma4LayoutTests
 
-### Community 143 - "Community 143"
+### Community 145 - "Community 145"
+Cohesion: 0.10
+Nodes (4): main(), ref_logits(), GenerationTests, ref_generate()
+
+### Community 146 - "Community 146"
 Cohesion: 0.19
 Nodes (10): architecture(), bindings(), Hold, main(), need(), read(), sha(), verify() (+2 more)
 
-### Community 144 - "Community 144"
+### Community 147 - "Community 147"
+Cohesion: 0.18
+Nodes (11): make_manifest(), parse_manifest(), partial_payload(), raise_walk_error(), relpath(), remove_payload(), stage(), verify_payload() (+3 more)
+
+### Community 148 - "Community 148"
+Cohesion: 0.16
+Nodes (7): canonical_record(), check_manifest(), check_pe(), check_qualification(), read(), reviewed_entries(), Admission
+
+### Community 149 - "Community 149"
 Cohesion: 0.12
 Nodes (8): generate(), cycle(), perm(), read(), verify(), evaluate(), refine(), events()
 
-### Community 145 - "Community 145"
-Cohesion: 0.13
-Nodes (6): learn(), refine(), decode(), node(), replay(), Controls
-
-### Community 146 - "Community 146"
+### Community 150 - "Community 150"
 Cohesion: 0.16
 Nodes (18): header_preview(), installed_scope(), source_product(), verified_converter_root(), run(), browse(), change_mode(), close() (+10 more)
 
-### Community 147 - "Community 147"
-Cohesion: 0.17
-Nodes (7): OwnedArena, Owner, imp(), query(), center(), api(), req()
-
-### Community 148 - "Community 148"
-Cohesion: 0.17
-Nodes (5): _lease_binding(), fit_route(), Governor, plan_contract_sha256(), route_allowlist()
-
-### Community 149 - "Community 149"
-Cohesion: 0.16
-Nodes (7): demo(), fixture_paths(), main(), Navigator, result(), SyntheticAdapter, trace_digest()
-
-### Community 150 - "Community 150"
-Cohesion: 0.18
-Nodes (11): sha(), compile_proposal(), direct_first(), exact_rows(), exercise(), fact(), OwnerSession, quarantine() (+3 more)
-
 ### Community 151 - "Community 151"
-Cohesion: 0.10
-Nodes (3): digest(), Tests, conflict()
-
-### Community 152 - "Community 152"
-Cohesion: 0.22
-Nodes (12): archive_controls(), change_archive(), fail(), allowed(), archive_members(), bounded_read(), check_index(), exports() (+4 more)
-
-### Community 153 - "Community 153"
-Cohesion: 0.13
-Nodes (6): UXTests, exact(), absolute(), local_identity(), profile_suggestion(), suggested_target()
-
-### Community 155 - "Community 155"
-Cohesion: 0.18
-Nodes (14): answer_text(), bridge(), goalcheck(), intent(), Llama, main(), Native, norm() (+6 more)
-
-### Community 156 - "Community 156"
-Cohesion: 0.25
-Nodes (12): run(), hashfile(), call(), fact(), faults(), fixture(), main(), ok() (+4 more)
-
-### Community 157 - "Community 157"
-Cohesion: 0.15
-Nodes (9): faults(), fixture(), io(), ok(), Oracle, qualify(), run(), fixture() (+1 more)
-
-### Community 158 - "Community 158"
 Cohesion: 0.24
 Nodes (15): load_archive(), member(), metrics(), npy(), require(), train(), tune(), canonical() (+7 more)
 
-### Community 160 - "Community 160"
+### Community 152 - "Community 152"
+Cohesion: 0.18
+Nodes (11): sha(), compile_proposal(), direct_first(), exact_rows(), exercise(), fact(), OwnerSession, quarantine() (+3 more)
+
+### Community 153 - "Community 153"
+Cohesion: 0.18
+Nodes (13): build(), gitsha(), read(), sub(), build(), read(), build(), gitsha() (+5 more)
+
+### Community 154 - "Community 154"
+Cohesion: 0.14
+Nodes (8): bank(), expected(), dot(), norm(), project(), GroupContract, MemoryReader, metadata()
+
+### Community 155 - "Community 155"
+Cohesion: 0.10
+Nodes (3): digest(), Tests, conflict()
+
+### Community 156 - "Community 156"
+Cohesion: 0.19
+Nodes (10): Child, ck(), compare(), crash(), fact(), oracle_fixture(), oracle_only(), rule() (+2 more)
+
+### Community 157 - "Community 157"
+Cohesion: 0.22
+Nodes (12): archive_controls(), change_archive(), fail(), allowed(), archive_members(), bounded_read(), check_index(), exports() (+4 more)
+
+### Community 158 - "Community 158"
+Cohesion: 0.13
+Nodes (6): UXTests, exact(), absolute(), local_identity(), profile_suggestion(), suggested_target()
+
+### Community 159 - "Community 159"
+Cohesion: 0.14
+Nodes (4): ConversionAdapter, inspection_diagnostics(), measured_resources(), AR08
+
+### Community 161 - "Community 161"
+Cohesion: 0.25
+Nodes (13): run(), hashfile(), lock(), call(), fact(), faults(), fixture(), main() (+5 more)
+
+### Community 163 - "Community 163"
 Cohesion: 0.23
 Nodes (17): domain(), enumerate_candidates(), expr(), key(), learn(), inputs(), predict(), legal() (+9 more)
 
-### Community 161 - "Community 161"
+### Community 164 - "Community 164"
 Cohesion: 0.16
 Nodes (7): digest(), main(), report(), Candidate, canon(), keys(), Query
 
-### Community 162 - "Community 162"
-Cohesion: 0.17
-Nodes (11): Fix, api(), f(), BasicJob, ExtendedJob, Private, require_watchdog(), SA (+3 more)
-
-### Community 163 - "Community 163"
+### Community 165 - "Community 165"
 Cohesion: 0.12
 Nodes (3): Runtime, emit(), put()
 
-### Community 164 - "Community 164"
+### Community 166 - "Community 166"
 Cohesion: 0.22
 Nodes (9): server(), do_GET(), do_POST(), send(), send_shell(), atom(), branch(), change() (+1 more)
 
-### Community 165 - "Community 165"
+### Community 167 - "Community 167"
 Cohesion: 0.20
 Nodes (16): gguf_context, gguf_find_key(), gguf_free(), gguf_get_kv_type(), gguf_get_n_tensors(), gguf_get_val_str(), gguf_get_val_u32(), gguf_get_version() (+8 more)
 
-### Community 166 - "Community 166"
+### Community 168 - "Community 168"
+Cohesion: 0.23
+Nodes (7): catalog(), demo(), LocalBridge, main(), metadata_probe(), receipt(), runtime_probe()
+
+### Community 169 - "Community 169"
+Cohesion: 0.16
+Nodes (6): extract_verified(), file_sha(), function(), memory(), native_probe(), ProbeTests
+
+### Community 170 - "Community 170"
 Cohesion: 0.16
 Nodes (7): server(), do_GET(), do_POST(), send(), Store, Test, main()
 
-### Community 167 - "Community 167"
-Cohesion: 0.25
-Nodes (14): error(), generic(), load_trace(), main(), patch_runtime(), replace_exact(), req(), sha() (+6 more)
+### Community 171 - "Community 171"
+Cohesion: 0.16
+Nodes (9): atomic_mutation(), cte_explain(), io_metrics(), main(), memory_metrics(), open_existing(), OuterTransaction, recover_identity() (+1 more)
 
-### Community 168 - "Community 168"
-Cohesion: 0.20
-Nodes (9): NativeCompletion, walk(), construct(), drive(), pause(), recover(), reopen(), scenario() (+1 more)
+### Community 172 - "Community 172"
+Cohesion: 0.13
+Nodes (7): need(), reload(), remember(), select(), snapshot(), update_history(), refine()
 
-### Community 169 - "Community 169"
+### Community 173 - "Community 173"
+Cohesion: 0.17
+Nodes (5): attach_arena_installer(), command_for(), change(), identity(), ProductFlowTest
+
+### Community 174 - "Community 174"
 Cohesion: 0.15
 Nodes (9): check_operation(), load(), c3_store(), compile_fixture(), execute_goal(), worker(), neural_smoke(), operate() (+1 more)
 
-### Community 170 - "Community 170"
+### Community 175 - "Community 175"
 Cohesion: 0.35
 Nodes (15): active(), authorize(), binding(), confirm(), directory(), locked(), projection(), read() (+7 more)
 
-### Community 171 - "Community 171"
+### Community 176 - "Community 176"
 Cohesion: 0.29
 Nodes (14): collect(), crate(), extract(), gitsha(), need(), policy(), parse(), term() (+6 more)
 
-### Community 172 - "Community 172"
+### Community 177 - "Community 177"
 Cohesion: 0.21
 Nodes (11): Conflict, memory_requests(), read_packet(), require(), solve(), solve_memory(), offer(), schedule() (+3 more)
 
-### Community 173 - "Community 173"
-Cohesion: 0.22
-Nodes (13): classify(), concrete(), dimensions(), extract(), visit(), learn(), match(), motif() (+5 more)
+### Community 178 - "Community 178"
+Cohesion: 0.20
+Nodes (12): action(), folder(), need(), ordinary(), previous_folder(), reports_root(), wrap(), do_GET() (+4 more)
 
-### Community 174 - "Community 174"
+### Community 179 - "Community 179"
 Cohesion: 0.24
 Nodes (13): defender_shape(), _discover(), error(), mark(), _programdata(), _registered(), registration_path(), _safe_file() (+5 more)
 
-### Community 175 - "Community 175"
-Cohesion: 0.16
-Nodes (4): main(), DecoderTests, ref_logits(), ref_generate()
+### Community 180 - "Community 180"
+Cohesion: 0.15
+Nodes (3): Compatibility, Fake, metadata()
 
-### Community 176 - "Community 176"
-Cohesion: 0.31
-Nodes (15): compare(), compare_logits(), exact(), f32(), Hold, logs(), main(), need() (+7 more)
-
-### Community 177 - "Community 177"
-Cohesion: 0.22
-Nodes (10): digest(), fd_digest(), Hold, main(), open_verified(), read_json(), request(), require() (+2 more)
-
-### Community 178 - "Community 178"
-Cohesion: 0.14
-Nodes (7): expected(), dot(), norm(), project(), GroupContract, MemoryReader, metadata()
-
-### Community 179 - "Community 179"
+### Community 181 - "Community 181"
 Cohesion: 0.20
 Nodes (10): batch(), canonical(), compact(), identity(), interpret(), model_request(), request(), require() (+2 more)
 
-### Community 180 - "Community 180"
+### Community 182 - "Community 182"
 Cohesion: 0.30
 Nodes (12): check_snapshot(), main(), trial(), checks(), reject(), stage(), facts(), main() (+4 more)
 
-### Community 181 - "Community 181"
+### Community 183 - "Community 183"
 Cohesion: 0.30
 Nodes (15): api(), data(), dependencies(), inspect(), need(), pe(), at(), directory() (+7 more)
 
-### Community 182 - "Community 182"
+### Community 184 - "Community 184"
 Cohesion: 0.26
 Nodes (14): budget(), candidates(), guard(), metadata(), num(), read(), skip(), string() (+6 more)
 
-### Community 183 - "Community 183"
+### Community 185 - "Community 185"
+Cohesion: 0.18
+Nodes (8): approve(), bounded_json(), pairs(), LocalModel, need(), prepare(), render(), http_json()
+
+### Community 186 - "Community 186"
 Cohesion: 0.25
 Nodes (13): Budget, learn(), add_terms(), charge(), consistent(), finish(), grow(), macro_lane() (+5 more)
 
-### Community 184 - "Community 184"
+### Community 187 - "Community 187"
 Cohesion: 0.36
 Nodes (15): bound(), choice(), controls(), execute(), fit(), fixture(), inspect(), need() (+7 more)
 
-### Community 187 - "Community 187"
+### Community 190 - "Community 190"
+Cohesion: 0.23
+Nodes (10): aggregate(), compare(), require(), rows(), tier_comparisons(), main(), proc_io(), proc_memory() (+2 more)
+
+### Community 191 - "Community 191"
 Cohesion: 0.29
 Nodes (13): compare(), compare_campaign(), compare_logs(), events(), keys(), main(), native_node(), schema() (+5 more)
 
-### Community 188 - "Community 188"
-Cohesion: 0.17
-Nodes (3): Deadline, run(), Operational
-
-### Community 189 - "Community 189"
-Cohesion: 0.22
-Nodes (9): check_contexts(), check_trace(), act(), need(), records_by_key(), validate(), Contract, act() (+1 more)
-
-### Community 191 - "Community 191"
-Cohesion: 0.19
-Nodes (8): main(), normalized(), usage(), ck(), FakeModel, reject(), run(), seed()
-
 ### Community 192 - "Community 192"
+Cohesion: 0.19
+Nodes (5): canonical(), manifest(), add(), sha(), Packet
+
+### Community 193 - "Community 193"
+Cohesion: 0.13
+Nodes (3): Fix, Adapter, canonical_modules()
+
+### Community 195 - "Community 195"
+Cohesion: 0.20
+Nodes (3): canonical(), prepare(), Integration
+
+### Community 197 - "Community 197"
 Cohesion: 0.23
 Nodes (10): archived(), cases(), choose(), label_groups(), learn(), mcc(), solve(), synthetic() (+2 more)
 
-### Community 193 - "Community 193"
+### Community 198 - "Community 198"
 Cohesion: 0.38
 Nodes (12): budget(), fields(), flag(), handle(), main(), MAX_BATCH, MAX_FRAME, MAX_WORK (+4 more)
 
-### Community 195 - "Community 195"
-Cohesion: 0.19
-Nodes (7): approve(), bounded_json(), pairs(), LocalModel, need(), prepare(), render()
-
-### Community 196 - "Community 196"
+### Community 199 - "Community 199"
 Cohesion: 0.14
 Nodes (6): campaign(), compile(), demand(), fit(), fold(), mark()
 
-### Community 197 - "Community 197"
+### Community 200 - "Community 200"
 Cohesion: 0.24
 Nodes (10): adapted(), fit_tracks(), load_state(), native_id(), need(), read(), run(), independent_eval() (+2 more)
 
-### Community 199 - "Community 199"
-Cohesion: 0.28
-Nodes (5): Controls, end(), floats(), head(), log()
-
-### Community 202 - "Community 202"
-Cohesion: 0.20
-Nodes (4): attach_arena_installer(), write_new(), command_for(), ProductFlowTest
-
-### Community 203 - "Community 203"
+### Community 204 - "Community 204"
 Cohesion: 0.28
 Nodes (12): competence(), controls(), infer(), infer_raw(), learn(), main(), metrics(), open_source() (+4 more)
 
-### Community 204 - "Community 204"
-Cohesion: 0.17
-Nodes (3): Adapter, HTTPTests, upstream()
-
 ### Community 205 - "Community 205"
-Cohesion: 0.20
-Nodes (3): handoff_values(), Session, AR06
+Cohesion: 0.21
+Nodes (8): main(), parts(), plain(), unpack(), candidates(), collect(), get_module(), write()
 
 ### Community 206 - "Community 206"
-Cohesion: 0.18
-Nodes (7): canon(), ck(), OracleNative, python_seed(), run(), Stub, do_POST()
-
-### Community 207 - "Community 207"
-Cohesion: 0.26
-Nodes (9): build(), gitsha(), read(), sub(), build(), read(), build(), read() (+1 more)
+Cohesion: 0.17
+Nodes (3): Adapter, HTTPTests, upstream()
 
 ### Community 208 - "Community 208"
 Cohesion: 0.46
 Nodes (12): digest(), exclusive(), install(), installed(), inventory(), launch(), main(), manifest() (+4 more)
 
 ### Community 210 - "Community 210"
-Cohesion: 0.32
-Nodes (12): artifact(), atomic_json(), compare(), engine_version(), execute(), fixture(), hashfile(), process_metrics() (+4 more)
-
-### Community 211 - "Community 211"
 Cohesion: 0.16
 Nodes (3): legacy_help_key(), Clock, Help
 
-### Community 213 - "Community 213"
+### Community 212 - "Community 212"
 Cohesion: 0.19
 Nodes (12): anti(), walk(), expand(), walk(), fit(), holes(), literal(), walk() (+4 more)
 
-### Community 215 - "Community 215"
+### Community 214 - "Community 214"
 Cohesion: 0.37
 Nodes (13): additions(), address(), build(), canon(), ck(), decode(), digest(), lower() (+5 more)
 
-### Community 217 - "Community 217"
+### Community 215 - "Community 215"
+Cohesion: 0.35
+Nodes (11): error(), generic(), load_trace(), main(), patch_runtime(), replace_exact(), req(), sha() (+3 more)
+
+### Community 216 - "Community 216"
 Cohesion: 0.30
 Nodes (9): acl_check(), check_file(), ck(), H, h, launch(), sid(), valid() (+1 more)
 
-### Community 218 - "Community 218"
-Cohesion: 0.22
-Nodes (8): NativeShellTest, checked_link(), install(), locations(), native_change(), native_identity(), read_record(), remove()
+### Community 217 - "Community 217"
+Cohesion: 0.23
+Nodes (10): main(), observe(), record(), digest(), main(), observe(), oracle(), capture() (+2 more)
 
-### Community 219 - "Community 219"
+### Community 218 - "Community 218"
 Cohesion: 0.19
 Nodes (5): cases(), exercise(), NoModel, run(), Session
 
-### Community 220 - "Community 220"
+### Community 219 - "Community 219"
 Cohesion: 0.23
 Nodes (11): build(), exact(), inputs(), lower(), constant(), rec(), main(), oracle() (+3 more)
 
+### Community 220 - "Community 220"
+Cohesion: 0.20
+Nodes (3): handle(), main(), s()
+
 ### Community 221 - "Community 221"
-Cohesion: 0.26
-Nodes (5): delta(), metric(), number(), OperationMonitor, DiagnosticsTests
+Cohesion: 0.15
+Nodes (6): ck(), OracleNative, python_seed(), run(), Stub, do_POST()
 
 ### Community 222 - "Community 222"
 Cohesion: 0.35
@@ -1243,261 +1235,253 @@ Nodes (13): api(), button(), clear(), clues, el(), guard(), history(), inspect()
 Cohesion: 0.29
 Nodes (4): NativeRuntime, revoked(), pack(), Adapter
 
-### Community 224 - "Community 224"
-Cohesion: 0.26
-Nodes (10): build(), metrics(), require(), run(), inspect(), phase(), restore(), sha() (+2 more)
-
 ### Community 225 - "Community 225"
+Cohesion: 0.33
+Nodes (12): bound(), case(), child_main(), controls(), execute(), fixture(), need(), run() (+4 more)
+
+### Community 226 - "Community 226"
 Cohesion: 0.25
 Nodes (8): diagnostics(), fixture_directory(), check(), fixture_file(), fixture_need(), native(), negative(), observed_receipts()
 
-### Community 226 - "Community 226"
+### Community 227 - "Community 227"
 Cohesion: 0.31
 Nodes (5): change(), identity(), ShellTest, collision(), remove_then_interrupt()
 
-### Community 227 - "Community 227"
+### Community 228 - "Community 228"
 Cohesion: 0.18
 Nodes (6): Ledger, operation(), decorate(), wrapper(), timed(), decorate()
 
-### Community 228 - "Community 228"
-Cohesion: 0.28
-Nodes (8): file_state(), need(), read_cells(), verify(), bind(), walk(), guards(), search()
-
 ### Community 229 - "Community 229"
-Cohesion: 0.26
-Nodes (10): compare(), contract(), main(), read_result(), server(), do_GET(), do_POST(), send() (+2 more)
-
-### Community 230 - "Community 230"
 Cohesion: 0.17
 Nodes (6): accounting_ok(), accounting_valid(), decode(), NativeReject, run_session(), settle()
 
 ### Community 231 - "Community 231"
-Cohesion: 0.27
-Nodes (4): AdaptiveDecoder, generate(), factory(), direct_text()
+Cohesion: 0.31
+Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
 
 ### Community 232 - "Community 232"
 Cohesion: 0.31
 Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
 
 ### Community 233 - "Community 233"
-Cohesion: 0.31
-Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
-
-### Community 234 - "Community 234"
 Cohesion: 0.40
 Nodes (11): bound(), case(), deny(), equal(), fixture(), fold_preview(), group(), need() (+3 more)
+
+### Community 234 - "Community 234"
+Cohesion: 0.31
+Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
 
 ### Community 235 - "Community 235"
 Cohesion: 0.31
 Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
 
 ### Community 236 - "Community 236"
-Cohesion: 0.31
-Nodes (12): act(), buttons(), call(), elem(), gib(), headers, metric(), poll() (+4 more)
-
-### Community 237 - "Community 237"
 Cohesion: 0.24
 Nodes (5): Completion, drain(), progress(), waiting_convert(), tick()
 
-### Community 239 - "Community 239"
+### Community 238 - "Community 238"
 Cohesion: 0.18
 Nodes (4): core(), median(), peak(), timed()
 
-### Community 240 - "Community 240"
-Cohesion: 0.30
-Nodes (8): check(), fragment(), packet(), refused(), run(), solve_goal(), seed(), semantic()
-
-### Community 241 - "Community 241"
+### Community 239 - "Community 239"
 Cohesion: 0.21
 Nodes (5): exclusive(), opened(), operation(), SafeRuntime, verified_file()
 
-### Community 242 - "Community 242"
+### Community 241 - "Community 241"
 Cohesion: 0.23
 Nodes (5): align_limit(), assign(), fields(), JobReadbackError, verify()
 
-### Community 243 - "Community 243"
+### Community 242 - "Community 242"
 Cohesion: 0.17
 Nodes (8): assert, ctx, doc, events, fs, header, src, vm
 
-### Community 244 - "Community 244"
+### Community 243 - "Community 243"
 Cohesion: 0.42
 Nodes (10): api(), cell(), clearPending(), create(), guard(), load(), pretty(), renderGalaxy() (+2 more)
+
+### Community 244 - "Community 244"
+Cohesion: 0.26
+Nodes (6): compare(), contract(), main(), read_result(), Store, main()
 
 ### Community 246 - "Community 246"
 Cohesion: 0.27
 Nodes (10): run(), blocks(), has(), ids(), ok(), pack(), query(), walk() (+2 more)
 
-### Community 248 - "Community 248"
-Cohesion: 0.24
-Nodes (6): need(), reload(), remember(), select(), snapshot(), update_history()
-
-### Community 252 - "Community 252"
-Cohesion: 0.17
-Nodes (3): generate(), replace(), Adapter
-
-### Community 254 - "Community 254"
+### Community 251 - "Community 251"
 Cohesion: 0.35
 Nodes (9): acquire(), check_source(), compile_table(), corpus(), main(), metrics(), oracle(), source_gate() (+1 more)
 
-### Community 255 - "Community 255"
+### Community 252 - "Community 252"
 Cohesion: 0.27
 Nodes (8): controls(), main(), assess(), metric(), pred(), protocol(), save(), validgate()
 
-### Community 256 - "Community 256"
+### Community 253 - "Community 253"
 Cohesion: 0.26
 Nodes (3): main(), Delivery, Hold
 
-### Community 257 - "Community 257"
+### Community 254 - "Community 254"
 Cohesion: 0.29
 Nodes (6): oracle(), archived_gate(), git_blob(), main(), truth_extra(), timed()
 
-### Community 259 - "Community 259"
+### Community 256 - "Community 256"
 Cohesion: 0.29
 Nodes (9): appendTurn(), buttons(), call(), navAvailability(), reasonMessages, renderResources(), request(), showInspection() (+1 more)
 
-### Community 260 - "Community 260"
+### Community 257 - "Community 257"
 Cohesion: 0.35
 Nodes (3): Integration, call(), request()
 
-### Community 261 - "Community 261"
+### Community 258 - "Community 258"
 Cohesion: 0.38
 Nodes (6): audit(), loopback(), modules(), need(), origin(), run()
 
-### Community 262 - "Community 262"
+### Community 259 - "Community 259"
 Cohesion: 0.45
 Nodes (8): fit(), make(), observe(), redteam(), run(), solve(), token(), winner()
 
-### Community 263 - "Community 263"
+### Community 260 - "Community 260"
 Cohesion: 0.38
 Nodes (9): main(), need(), recover_copy(), backup_progress(), configure(), integrity(), progress(), regular() (+1 more)
 
-### Community 264 - "Community 264"
+### Community 261 - "Community 261"
 Cohesion: 0.42
 Nodes (9): action(), folder(), need(), ordinary(), previous_folder(), reports_root(), wrap(), do_GET() (+1 more)
 
-### Community 265 - "Community 265"
-Cohesion: 0.38
-Nodes (8): compare(), deny(), fixture(), need(), observed_mask(), previews(), read_rows(), run()
-
-### Community 266 - "Community 266"
-Cohesion: 0.42
-Nodes (9): action(), folder(), need(), ordinary(), previous_folder(), reports_root(), wrap(), do_GET() (+1 more)
-
-### Community 267 - "Community 267"
+### Community 262 - "Community 262"
 Cohesion: 0.24
 Nodes (4): Address, main(), scan(), Spark
 
-### Community 269 - "Community 269"
+### Community 265 - "Community 265"
 Cohesion: 0.35
 Nodes (8): eligible(), main(), assess(), metric(), pred(), protocol(), render(), save()
 
-### Community 270 - "Community 270"
+### Community 266 - "Community 266"
 Cohesion: 0.22
 Nodes (3): main(), ck(), compare()
+
+### Community 267 - "Community 267"
+Cohesion: 0.22
+Nodes (3): main(), ck(), compare()
+
+### Community 269 - "Community 269"
+Cohesion: 0.29
+Nodes (5): ck(), FakeModel, reject(), run(), seed()
+
+### Community 270 - "Community 270"
+Cohesion: 0.29
+Nodes (7): imp(), query(), center(), api(), req(), AR05, program()
 
 ### Community 271 - "Community 271"
-Cohesion: 0.22
-Nodes (3): main(), ck(), compare()
-
-### Community 273 - "Community 273"
 Cohesion: 0.49
 Nodes (5): handle(), main(), run(), s(), ts()
 
-### Community 275 - "Community 275"
-Cohesion: 0.38
-Nodes (7): observation(), encoded(), is_sha(), observation(), payload(), require(), validate()
-
-### Community 276 - "Community 276"
-Cohesion: 0.29
-Nodes (8): demo(), need(), recall(), route(), sha(), source_expression(), walk(), valid_goal()
-
-### Community 277 - "Community 277"
+### Community 273 - "Community 273"
 Cohesion: 0.56
 Nodes (8): CheckPayload(), HashFile(), LocalPath(), Need(), RecoverPayload(), RunProbe(), SafePath(), SafeRelative()
 
-### Community 280 - "Community 280"
+### Community 275 - "Community 275"
 Cohesion: 0.38
 Nodes (3): g(), Gate, run()
 
-### Community 281 - "Community 281"
+### Community 276 - "Community 276"
 Cohesion: 0.31
 Nodes (6): duplicate(), nan(), remove(), rows(), shape(), swap()
 
-### Community 282 - "Community 282"
+### Community 277 - "Community 277"
 Cohesion: 0.36
 Nodes (6): run_guided(), cancel_request(), controls(), journal(), poll(), start()
 
-### Community 283 - "Community 283"
+### Community 278 - "Community 278"
+Cohesion: 0.28
+Nodes (4): exclusive(), opened(), operation(), verified_file()
+
+### Community 279 - "Community 279"
 Cohesion: 0.53
 Nodes (8): Assert-Plain(), Check-Runtime(), Download-Verified(), Hash(), Inventory(), Invoke-Checked(), Probe(), Publish-ExactRuntime()
 
-### Community 284 - "Community 284"
+### Community 280 - "Community 280"
+Cohesion: 0.47
+Nodes (4): handle(), main(), run(), s()
+
+### Community 281 - "Community 281"
 Cohesion: 0.28
 Nodes (6): main(), bfs(), bfs_run(), memo_query(), memo_run(), timed()
 
-### Community 285 - "Community 285"
+### Community 282 - "Community 282"
+Cohesion: 0.28
+Nodes (6): Accounting, assign(), accounting(), Basic, Extended, IO
+
+### Community 283 - "Community 283"
+Cohesion: 0.28
+Nodes (6): Accounting, assign(), accounting(), Basic, Extended, IO
+
+### Community 284 - "Community 284"
 Cohesion: 0.28
 Nodes (6): Accounting, assign(), accounting(), Basic, Extended, IO
 
 ### Community 286 - "Community 286"
-Cohesion: 0.28
-Nodes (6): Accounting, assign(), accounting(), Basic, Extended, IO
-
-### Community 287 - "Community 287"
-Cohesion: 0.28
-Nodes (6): Accounting, assign(), accounting(), Basic, Extended, IO
-
-### Community 288 - "Community 288"
-Cohesion: 0.22
-Nodes (6): install(), assign(), wrapped_account(), selftest(), trial(), settle()
-
-### Community 290 - "Community 290"
 Cohesion: 0.47
 Nodes (7): derive_builder(), derive_qualifier(), gitsha(), main(), need(), read(), replace()
 
-### Community 291 - "Community 291"
+### Community 287 - "Community 287"
 Cohesion: 0.42
 Nodes (7): blocks(), choose(), plan(), read(), run(), split(), write()
 
-### Community 293 - "Community 293"
+### Community 289 - "Community 289"
 Cohesion: 0.44
 Nodes (7): canonical(), compile_operator(), digest(), evaluate(), learn(), permutation(), smoke()
 
-### Community 295 - "Community 295"
+### Community 290 - "Community 290"
+Cohesion: 0.44
+Nodes (6): encoded(), is_sha(), observation(), payload(), require(), validate()
+
+### Community 292 - "Community 292"
+Cohesion: 0.47
+Nodes (7): collect(), load(), main(), need(), nums(), ordinary(), sha()
+
+### Community 293 - "Community 293"
 Cohesion: 0.47
 Nodes (7): attach(), derive(), derive_probe(), derive_qualifier(), finish(), main(), pinned()
 
-### Community 297 - "Community 297"
+### Community 295 - "Community 295"
 Cohesion: 0.36
 Nodes (5): decode(), digest(), main(), maxerr(), require()
 
-### Community 299 - "Community 299"
+### Community 297 - "Community 297"
 Cohesion: 0.46
 Nodes (5): build(), input_cells(), lower(), main(), query()
 
-### Community 300 - "Community 300"
+### Community 298 - "Community 298"
 Cohesion: 0.46
 Nodes (7): serve(), allowed(), do_GET(), do_POST(), packet(), send(), setup()
+
+### Community 299 - "Community 299"
+Cohesion: 0.46
+Nodes (7): serve(), allowed(), do_GET(), do_POST(), packet(), send(), setup()
+
+### Community 300 - "Community 300"
+Cohesion: 0.36
+Nodes (8): bundle(), distance(), exact_hdc(), Hdc, hex(), hv(), parse_vector(), vector_hex()
 
 ### Community 301 - "Community 301"
-Cohesion: 0.46
-Nodes (7): serve(), allowed(), do_GET(), do_POST(), packet(), send(), setup()
-
-### Community 302 - "Community 302"
 Cohesion: 0.54
 Nodes (7): api(), clear(), guard(), note(), pretty(), refresh(), run()
 
-### Community 307 - "Community 307"
+### Community 305 - "Community 305"
 Cohesion: 0.50
 Nodes (6): finish(), fuse(), run(), signature(), state(), step()
 
-### Community 309 - "Community 309"
+### Community 307 - "Community 307"
 Cohesion: 0.43
 Nodes (5): add(), equivalent(), form(), mul(), strictly_positive()
 
-### Community 311 - "Community 311"
+### Community 309 - "Community 309"
 Cohesion: 0.39
 Nodes (4): main(), oracle(), proof(), read()
+
+### Community 311 - "Community 311"
+Cohesion: 0.36
+Nodes (4): digest(), main(), event(), require()
 
 ### Community 314 - "Community 314"
 Cohesion: 0.57
@@ -1511,73 +1495,77 @@ Nodes (6): serve(), allowed(), do_GET(), do_POST(), packet(), send()
 Cohesion: 0.57
 Nodes (6): serve(), allowed(), do_GET(), do_POST(), packet(), send()
 
-### Community 318 - "Community 318"
+### Community 317 - "Community 317"
 Cohesion: 0.48
 Nodes (6): serve(), allowed(), do_GET(), do_POST(), send(), setup()
 
-### Community 323 - "Community 323"
-Cohesion: 0.43
-Nodes (7): main(), observe(), record(), digest(), main(), observe(), require()
+### Community 319 - "Community 319"
+Cohesion: 0.29
+Nodes (5): assign(), wrapped_account(), selftest(), trial(), settle()
 
-### Community 325 - "Community 325"
-Cohesion: 0.53
-Nodes (4): git(), pack(), blob(), sha()
+### Community 320 - "Community 320"
+Cohesion: 0.57
+Nodes (5): need(), prepare(), read(), replace(), run()
 
-### Community 326 - "Community 326"
+### Community 324 - "Community 324"
 Cohesion: 0.40
 Nodes (3): main(), run(), save()
 
-### Community 330 - "Community 330"
-Cohesion: 0.60
-Nodes (4): build(), gitsha(), read(), sub()
-
-### Community 331 - "Community 331"
+### Community 328 - "Community 328"
 Cohesion: 0.47
 Nodes (3): bfs(), carrier(), run()
 
-### Community 332 - "Community 332"
+### Community 329 - "Community 329"
 Cohesion: 0.47
 Nodes (3): fixture(), run(), search()
 
-### Community 333 - "Community 333"
+### Community 330 - "Community 330"
 Cohesion: 0.33
 Nodes (3): run(), traverse(), walk()
 
-### Community 336 - "Community 336"
+### Community 333 - "Community 333"
 Cohesion: 0.47
 Nodes (3): copyReportText(), downloadDiagnostic(), reportAction()
 
-### Community 337 - "Community 337"
+### Community 334 - "Community 334"
 Cohesion: 0.40
 Nodes (4): corpus(), add(), contract(), schema
 
-### Community 341 - "Community 341"
+### Community 338 - "Community 338"
 Cohesion: 0.80
 Nodes (4): action(), call(), controls(), refresh()
 
-### Community 344 - "Community 344"
+### Community 341 - "Community 341"
 Cohesion: 0.60
 Nodes (4): visit(), bind(), guards(), search()
 
-### Community 345 - "Community 345"
+### Community 342 - "Community 342"
 Cohesion: 0.60
 Nodes (4): main(), get(), post(), req()
 
-### Community 346 - "Community 346"
+### Community 343 - "Community 343"
 Cohesion: 0.70
 Nodes (5): server(), do_GET(), do_POST(), send(), send_shell()
 
-### Community 349 - "Community 349"
+### Community 344 - "Community 344"
+Cohesion: 0.70
+Nodes (5): server(), do_GET(), do_POST(), send(), send_shell()
+
+### Community 347 - "Community 347"
 Cohesion: 0.60
 Nodes (3): decode(), encode(), run()
 
-### Community 353 - "Community 353"
+### Community 352 - "Community 352"
 Cohesion: 0.60
 Nodes (3): digest(), neural(), verify()
 
-### Community 354 - "Community 354"
+### Community 353 - "Community 353"
 Cohesion: 0.60
 Nodes (3): panda_evidence_matches(), _panda_registration(), verify_pinned_panda()
+
+### Community 356 - "Community 356"
+Cohesion: 0.83
+Nodes (4): server(), do_GET(), do_POST(), send()
 
 ### Community 357 - "Community 357"
 Cohesion: 0.83
@@ -1587,15 +1575,15 @@ Nodes (4): server(), do_GET(), do_POST(), send()
 Cohesion: 0.83
 Nodes (4): server(), do_GET(), do_POST(), send()
 
-### Community 359 - "Community 359"
-Cohesion: 0.83
-Nodes (4): server(), do_GET(), do_POST(), send()
-
-### Community 368 - "Community 368"
+### Community 367 - "Community 367"
 Cohesion: 0.50
 Nodes (4): one_job(), __init__(), start(), state()
 
-### Community 377 - "Community 377"
+### Community 376 - "Community 376"
+Cohesion: 0.67
+Nodes (3): handler(), do_GET(), do_POST()
+
+### Community 378 - "Community 378"
 Cohesion: 0.67
 Nodes (3): handler(), do_GET(), do_POST()
 
@@ -1603,29 +1591,25 @@ Nodes (3): handler(), do_GET(), do_POST()
 Cohesion: 0.67
 Nodes (3): handler(), do_GET(), do_POST()
 
-### Community 380 - "Community 380"
-Cohesion: 0.67
-Nodes (3): handler(), do_GET(), do_POST()
-
 ## Knowledge Gaps
 - **69 isolated node(s):** `Int`, `Int`, `Engine`, `pos`, `writes` (+64 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 2254 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **88 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 2267 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **91 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `main()` connect `Community 22` to `Community 21`, `Community 31`, `Community 169`, `Community 211`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `main()` connect `Community 25` to `Community 24`, `Community 36`, `Community 174`, `Community 210`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **What connects `Int`, `Int`, `Engine` to the rest of the system?**
   _69 weakly-connected nodes found - possible missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.022900763358778626 - nodes in this community are weakly interconnected._
-- **Why does `DiskPending` connect `Community 102` to `Community 6`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _Cohesion score 0.023529411764705882 - nodes in this community are weakly interconnected._
+- **Why does `Store` connect `Community 129` to `Community 288`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.019039339274070855 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.022046867527498803 - nodes in this community are weakly interconnected._
+- **Why does `Custody` connect `Community 100` to `Community 0`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.027752584799564665 - nodes in this community are weakly interconnected._
-- **Should `Community 3` be split into smaller, more focused modules?**
-  _Cohesion score 0.02221516978736909 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.02249229094866679 - nodes in this community are weakly interconnected._

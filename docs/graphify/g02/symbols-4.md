@@ -130,6 +130,45 @@
 - L134 G01 `app_tests_test_converter_integration_integration_test_unowned_workspace_and_wrong_sha_fail_closed`
 - L1 G01 `app_tests_test_converter_integration_rationale_1`
 
+## docs/ann/gguf_metadata_probe.py
+
+- L19–63:0 `HeaderStream` (ClassDef)
+- L21–28:4 `HeaderStream.__init__` (FunctionDef)
+- L30–34:4 `HeaderStream.promise` (FunctionDef)
+- L36–37:4 `HeaderStream.tell` (FunctionDef)
+- L39–43:4 `HeaderStream.seek` (FunctionDef)
+- L45–55:4 `HeaderStream.ensure` (FunctionDef)
+- L57–63:4 `HeaderStream.read` (FunctionDef)
+- L66–138:0 `scan_header` (FunctionDef)
+- L141–150:0 `HTTPSOnly` (ClassDef)
+- L142–150:4 `HTTPSOnly.redirect_request` (FunctionDef)
+- L153–209:0 `PinnedHFRange` (ClassDef)
+- L159–169:4 `PinnedHFRange.__init__` (FunctionDef)
+- L171–188:4 `PinnedHFRange.verify_link` (FunctionDef)
+- L172–174:8 `PinnedHFRange.verify_link.NoRedirect` (ClassDef)
+- L173–174:12 `PinnedHFRange.verify_link.NoRedirect.redirect_request` (FunctionDef)
+- L190–209:4 `PinnedHFRange.__call__` (FunctionDef)
+- L1 G01 `docs_ann_gguf_metadata_probe`
+- L19 G01 `docs_ann_gguf_metadata_probe_headerstream`
+- L45 G01 `docs_ann_gguf_metadata_probe_headerstream_ensure`
+- L21 G01 `docs_ann_gguf_metadata_probe_headerstream_init`
+- L30 G01 `docs_ann_gguf_metadata_probe_headerstream_promise`
+- L57 G01 `docs_ann_gguf_metadata_probe_headerstream_read`
+- L39 G01 `docs_ann_gguf_metadata_probe_headerstream_seek`
+- L36 G01 `docs_ann_gguf_metadata_probe_headerstream_tell`
+- L141 G01 `docs_ann_gguf_metadata_probe_httpsonly`
+- L142 G01 `docs_ann_gguf_metadata_probe_httpsonly_redirect_request`
+- L153 G01 `docs_ann_gguf_metadata_probe_pinnedhfrange`
+- L190 G01 `docs_ann_gguf_metadata_probe_pinnedhfrange_call`
+- L159 G01 `docs_ann_gguf_metadata_probe_pinnedhfrange_init`
+- L171 G01 `docs_ann_gguf_metadata_probe_pinnedhfrange_verify_link`
+- L173 G01 `docs_ann_gguf_metadata_probe_pinnedhfrange_verify_link_redirect_request`
+- L1 G01 `docs_ann_gguf_metadata_probe_rationale_1`
+- L154 G01 `docs_ann_gguf_metadata_probe_rationale_154`
+- L20 G01 `docs_ann_gguf_metadata_probe_rationale_20`
+- L67 G01 `docs_ann_gguf_metadata_probe_rationale_67`
+- L66 G01 `docs_ann_gguf_metadata_probe_scan_header`
+
 ## research/bce-executable-memory/BCE-008-B/reader.html
 
 
