@@ -57,6 +57,10 @@ function showInspection(data) {
   $("inspection-summary").textContent = [data.architecture, data.decoder_status, data.rights_status,
     data.source_bytes ? data.source_bytes + " bytes" : null].filter(Boolean).join(" · ");
   const messages = (data.reason_codes || []).map(code => reasonMessages[code] || "Decoder refused this model.");
+  const adapter = data.adapter_contract;
+  if (adapter) messages.unshift("Adapter: " + (adapter.adapter_id || "none") + " · " + adapter.availability +
+    " · structural container: " + (adapter.structural_container ? "candidate" : "unavailable") +
+    " · executable schema: " + (adapter.executable_schema ? "candidate only" : "unavailable"));
   if (data.rights_status === "RIGHTS_UNAVAILABLE") messages.push("No verified local rights evidence for this exact file. Conversion is blocked.");
   if (data.ram_estimate?.eligible === false) messages.push("Existing resource estimator refused the model. Review diagnostics.");
   $("compatibility").textContent = messages.join(" ") || "Check decoder admission and explicit rights before converting.";

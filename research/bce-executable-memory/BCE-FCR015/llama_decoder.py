@@ -3,6 +3,7 @@ import math, time, re
 import numpy as np
 import brain_container as bc
 import gguf_inspector as gg
+from conversion_contracts import legacy_llama
 
 class DecoderError(ValueError): pass
 class SchemaError(DecoderError):
@@ -159,7 +160,7 @@ class Decoder:
         try:return self.reader.__exit__(*args)
         finally:self._release_state()
     def compile(self):
-        ir=self.reader.manifest['ir'];require(ir['format']=='GGUF' and ir['architecture']=='llama','GGUF dense Llama only')
+        ir=self.reader.manifest['ir'];require(ir['format']=='GGUF' and legacy_llama(ir['architecture']),'GGUF dense Llama only')
         self.configure_schema(metadata(self.reader),self.reader.index)
         self.allocate_kv()
     def configure_schema(self,m,index):

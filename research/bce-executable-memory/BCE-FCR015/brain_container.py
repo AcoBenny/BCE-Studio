@@ -2,6 +2,7 @@
 import argparse, contextlib, hashlib, json, math, os, shutil, stat, struct, sys, tempfile, threading
 from pathlib import Path
 import gguf_inspector as gg
+from conversion_contracts import legacy_llama
 
 MAGIC=b'BCEBRN14'
 END=b'BCEEND14'
@@ -99,7 +100,7 @@ def ir_for(f,start,n,sha):
     if prefix==b'GGUF':
         try:r=gg._parse(view,n)
         except gg.InspectionError as e:raise BrainError(str(e)) from e
-        require(r['architecture']=='llama' and r['shard_count']==1,'C14 single-shard llama only')
+        require(legacy_llama(r['architecture']) and r['shard_count']==1,'C14 single-shard llama only')
         return dict(format='GGUF',architecture=r['architecture'],architecture_metadata=r['architecture_metadata'],
             tokenizer=r['tokenizer'],license_declared=r['license_declared'],source_scope='STRUCTURAL_PASS_THROUGH',
             dimension_order='GGUF fastest dimension first',tensors=[{k:t[k] for k in ('name','dimensions','type','type_id','elements','bytes','file_offset')} for t in r['tensors']])

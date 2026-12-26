@@ -348,6 +348,11 @@ class ConversionAdapter:
                   "bytes", "reused_bytes", "manifest_sha256")
         result = {k: out[k] for k in fields if k in out}
         result.update(inspection_diagnostics(out))
+        # This descriptor comes from the pinned product, not GGUF metadata.
+        if type(out.get("adapter_contract")) is dict:
+            result["adapter_contract"] = out["adapter_contract"]
+        if core.sha(out.get("adapter_binding")):
+            result["adapter_binding"] = out["adapter_binding"]
         result["truth"] = None
         if "receipt" in out:
             result["receipt"] = self.redact(out["receipt"])

@@ -8,7 +8,7 @@ import operation_report as receipt
 import hybrid_cost as hc
 import studio_rights as rights
 from dataclasses import asdict
-from conversion_contracts import BuildTicket,Request,key
+from conversion_contracts import BuildTicket,Request,key,capability,legacy_llama,adapter_binding
 
 MIB=1024**2
 INTEGRITY_ALLOWANCE=4*gg.MAX_HEADER+4*bc.MAX_MANIFEST+8*MIB+bc.AUTH_MAX_BYTES
@@ -175,7 +175,13 @@ def _inspection(p,source,expected=None):
     c=receipt.check_profile(p.config());head=admit(c,256*MIB)
     r,i,d,plan,probe=mi.external(source,expected=expected,header_guard=lambda n:admit(c,max(128*MIB,4*n)+4*MIB))
     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
-    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=i.architecture=='llama' and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM+c['reserve_disk_mib']*MIB)
+    result=dict(status='INSPECTED',sha256=i.source.sha256,source_bytes=i.source.length,architecture=i.architecture,tensor_count=len(i.tensors),quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],license_verified=False,hash_status='FULL_SHA256',quantization_version=i.quant_version,structural_candidate=legacy_llama(i.architecture) and i.shard_count==1,decoder_status='SCHEMA_PASS' if d.eligible else 'UNSUPPORTED_FEATURE',source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,reasons=list(d.reasons),resource_preflight=head,estimated_max_new_disk_bytes=i.source.length+bc.MAX_MANIFEST+bc.FOOTER.size+8+8193+bc.VOLUME_PROBE_ROOM+c['reserve_disk_mib']*MIB)
+    result['adapter_contract']=capability(i.architecture)
+    if d.eligible:
+        runtime=receipt.runtime_digest()
+        if runtime is not None:
+            result['adapter_binding']=adapter_binding(i,plan,runtime,key(c))
+            receipt.update(adapter_digest=result['adapter_contract']['adapter_digest'],adapter_binding=result['adapter_binding'])
     if 'compatibility_policy' in r:
         result['compatibility_policy']=r['compatibility_policy']
         receipt.update(compatibility_digest=key(r['compatibility_policy']))
@@ -193,6 +199,7 @@ def inspect(p,source,fast=False):
         admit(receipt.check_profile(p.config()),256*MIB)
         r=mi.header_only(source)
         result=dict(status='INSPECTED',sha256=None,source_bytes=r['file_bytes'],architecture=r['architecture'],tensor_count=r['tensor_count'],quantization=r['quantization'],tokenizer=r['tokenizer'],license_declared=r['license_declared'],structural_candidate=False,decoder_status='NOT_VALIDATED',hash_status='HEADER_ONLY')
+        result['adapter_contract']=capability(r['architecture'])
         if 'compatibility_policy' in r:result['compatibility_policy']=r['compatibility_policy']
         return result
     require(type(fast) is bool,'INVALID_REQUEST')
@@ -305,6 +312,8 @@ def _validate_reader(r,expected):
         return dict(status='STRUCTURAL_ONLY',sha256=expected,source_sha256=m['source_sha256'],reason=str(e),truth=None,neural='NOT_QUALIFIED')
     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
     result=dict(status='DECODER_SCHEMA_PASS',sha256=expected,source_sha256=m['source_sha256'],source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id,architecture=i.architecture,context=probe.context,vocabulary=probe.tokenizer.size,truth=None,neural='EXPERIMENTAL_ONLY',semantic='HOLD')
+    result['adapter_contract']=capability(i.architecture)
+    receipt.update(adapter_digest=result['adapter_contract']['adapter_digest'])
     if 'compatibility_policy' in report:
         result['compatibility_policy']=report['compatibility_policy']
         receipt.update(compatibility_digest=key(report['compatibility_policy']))
@@ -434,8 +443,13 @@ def run(p,path,expected,prompt,limit,route='C17',cancel=None,on_token=None,expec
         try:
             with hc.phase('brain_preflight'):
                 with session.lease(path,expected,session.scope) as r:
-                    _,i,d,_,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
+                    _,i,d,model_plan,probe=mi.from_brain(r);require(d.eligible,'UNSUPPORTED_FEATURE: '+'; '.join(d.reasons))
                     receipt.update(source_sha256=i.source.sha256,source_id=i.source.id,inventory_id=i.id,plan_id=d.plan_id)
+                    descriptor=capability(i.architecture)
+                    require(legacy_llama(i.architecture) and route in descriptor['routes'],'UNSUPPORTED_FEATURE: adapter route')
+                    runtime=receipt.runtime_digest()
+                    if runtime is not None:
+                        receipt.update(adapter_digest=descriptor['adapter_digest'],adapter_binding=adapter_binding(i,model_plan,runtime,key(c)))
                     count=len(probe.tokenizer.encode(prompt));plan=plan_for(probe,count,i.header_bytes)
             if cancel is not None and cancel():
                 receipt.update(selected_count=0,emitted_count=0,special_stop_count=0)

@@ -41,7 +41,8 @@ QUANT = {
 SCALAR = {0:'B',1:'b',2:'H',3:'h',4:'I',5:'i',6:'f',7:'B',10:'Q',11:'q',12:'d'}
 TYPES = {0:'UINT8',1:'INT8',2:'UINT16',3:'INT16',4:'UINT32',5:'INT32',
          6:'FLOAT32',7:'BOOL',8:'STRING',9:'ARRAY',10:'UINT64',11:'INT64',12:'FLOAT64'}
-CANDIDATE_ARCH = {'llama'}
+from conversion_contracts import legacy_llama
+CANDIDATE_ARCH = frozenset({'llama'})  # legacy public constant; actual gate below
 META_VALUE_KEYS = {'general.architecture','general.name','general.license','general.type',
                    'general.file_type','general.quantization_version','general.alignment',
                    'split.count','split.no','split.tensors.count','tokenizer.ggml.model','tokenizer.ggml.pre'}
@@ -329,7 +330,7 @@ def _parse(f, size):
     if 'split.no' in selected:
         require(shard>=1 and selected['split.no']<shard,'invalid shard index')
     require(shard>=1,'invalid shard count')
-    compatibility=('UNSUPPORTED_ARCHITECTURE' if arch not in CANDIDATE_ARCH else
+    compatibility=('UNSUPPORTED_ARCHITECTURE' if not legacy_llama(arch) else
                    'UNSUPPORTED_SHARDED' if shard!=1 else
                    'INSPECTED_CANDIDATE_NOT_CONVERTIBLE')
     report=dict(status='INSPECTED',schema=SCHEMA,format='GGUF',version=3,byte_order='little',file_bytes=size,
