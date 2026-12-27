@@ -1343,6 +1343,61 @@
         "commit": "2ee2517aa7a2fb7a832cf70c91c93c0aa6246d26",
         "path": ".github/workflows/bce-ann-alpha2-build-once.yml"
       }
+    },
+    {
+      "id": "A21-01",
+      "type": "task",
+      "status": "planned",
+      "summary": "Trusted pinned CPU runtime custody, automatic package-relative discovery; preserve digest/ABI checks; no manual ZIP for normal launch. Engine-only acquisition requires separate authorization if existing custody unavailable.",
+      "links": [
+        "A2-07"
+      ],
+      "source": {
+        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "path": "docs/ann/package_alpha.py"
+      }
+    },
+    {
+      "id": "A21-02",
+      "type": "task",
+      "status": "planned",
+      "summary": "Correct private workspace separation, model role onboarding and persisted settings; explicit found/compatible/admitted states, actual storage volume and nonblocking UNKNOWN, real visual UI checks.",
+      "links": [
+        "A2-07"
+      ],
+      "source": {
+        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "path": "docs/ann/ann_ui.js"
+      }
+    },
+    {
+      "id": "A21-03",
+      "type": "task",
+      "status": "planned",
+      "summary": "Real CPU/GPU provider admission and explicit AUTO/CPU/GPU selection; bounded real contextual chat, native streaming, stop/release; unavailable GPU remains independent HOLD, owner physical gate separate.",
+      "links": [
+        "A21-01",
+        "A21-02"
+      ],
+      "source": {
+        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "path": "docs/ann/product_controller.py"
+      }
+    },
+    {
+      "id": "A21-04",
+      "type": "task",
+      "status": "planned",
+      "summary": "Versioned Windows x64 self-contained CPU runtime Alpha 2.1, clean no-manual-ZIP UI smoke, checksum/license/diagnostic and permanent release; no Windows job without specific authorization. Physical acceptance reported separately.",
+      "links": [
+        "A21-01",
+        "A21-02",
+        "A21-03"
+      ],
+      "source": {
+        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "path": "docs/ann/package_alpha.py"
+      }
     }
   ]
 }

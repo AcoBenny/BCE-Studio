@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 22/30 done. Ready: 1. In progress: 0. Waiting: 4.
+Tasks: 22/34 done. Ready: 3. In progress: 0. Waiting: 6.
 
 ## In Progress
 
@@ -13,6 +13,8 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | A2-02 | partial | Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference. | A2-01 |  | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/alpha_pilot.py) |
+| A21-01 | planned | Trusted pinned CPU runtime custody, automatic package-relative discovery; preserve digest/ABI checks; no manual ZIP for normal launch. Engine-only acquisition requires separate authorization if existing custody unavailable. | A2-07 |  | [45263cc6](https://github.com/AcoBenny/BCE-Studio/blob/45263cc6bf3851f0ce334c917cd6d67335f09d8d/docs/ann/package_alpha.py) |
+| A21-02 | planned | Correct private workspace separation, model role onboarding and persisted settings; explicit found/compatible/admitted states, actual storage volume and nonblocking UNKNOWN, real visual UI checks. | A2-07 |  | [45263cc6](https://github.com/AcoBenny/BCE-Studio/blob/45263cc6bf3851f0ce334c917cd6d67335f09d8d/docs/ann/ann_ui.js) |
 
 ## Waiting
 
@@ -22,6 +24,8 @@ None.
 | A2-04 | partial | Header-only model map diagnostics plus held full fingerprint at execution; structural or separately scoped opaque native CPU route; Navigator/Governor selection preserved. Carrier/SPARK actual operator control and measured adaptive route optimization HOLD. | A2-03 | A2-03 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_controller.py) |
 | A2-05 | partial | Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows focused observation test PASS (run 52077456130). | A2-04 | A2-04 | [80917f3e](https://github.com/AcoBenny/BCE-Studio/blob/80917f3edb084f015b5987aeb38ed79bbd2df1ea/docs/ann/product_observations.py) |
 | A2-06 | partial | Five functional UI views, contextual tab memory, actual stream delta display and opt-in bounded Hermes multi-message/SSE localhost. HTTP fixture and asset checks PASS; visual browser interaction and actual Hermes/runtime NOT\_RUN. | A2-03, A2-04, A2-05 | A2-03, A2-04, A2-05 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_server.py) |
+| A21-03 | planned | Real CPU/GPU provider admission and explicit AUTO/CPU/GPU selection; bounded real contextual chat, native streaming, stop/release; unavailable GPU remains independent HOLD, owner physical gate separate. | A21-01, A21-02 | A21-01, A21-02 | [45263cc6](https://github.com/AcoBenny/BCE-Studio/blob/45263cc6bf3851f0ce334c917cd6d67335f09d8d/docs/ann/product_controller.py) |
+| A21-04 | planned | Versioned Windows x64 self-contained CPU runtime Alpha 2.1, clean no-manual-ZIP UI smoke, checksum/license/diagnostic and permanent release; no Windows job without specific authorization. Physical acceptance reported separately. | A21-01, A21-02, A21-03 | A21-01, A21-02, A21-03 | [45263cc6](https://github.com/AcoBenny/BCE-Studio/blob/45263cc6bf3851f0ce334c917cd6d67335f09d8d/docs/ann/package_alpha.py) |
 
 ## Blocked
 
