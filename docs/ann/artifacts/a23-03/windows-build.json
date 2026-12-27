@@ -1,0 +1,116 @@
+{
+  "schema": "BCE-ANN-A23-03-WINDOWS-BUILD-RECEIPT-1",
+  "authorized_parent": "71e2495cfb7178aa82de697ed89649d45a4f3808",
+  "source": "f9c910c69fa87541708a124cfa39a4c5cfcc8723",
+  "workflow_run": 52139688171,
+  "job_id": 161225484042,
+  "runner": "windows-2022",
+  "job_max_minutes": 30,
+  "job_count": 1,
+  "observed_log_duration_seconds": 35,
+  "conclusion": "success",
+  "focused_windows": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "real_native_cpu_ram_model_free": "PASS"
+  },
+  "build": {
+    "source": "f9c910c69fa87541708a124cfa39a4c5cfcc8723",
+    "artifact": "BCE-ANN-Alpha23-Windows-x64.zip",
+    "sha256": "8e916e61c29a3748d0ab9b4a2d0f5321d965eeff339bc97c80003f42ccd3694e",
+    "bytes": 69545030,
+    "checks": {
+      "ui": true,
+      "auth": true,
+      "no_model": true,
+      "no_dispatch": true,
+      "hermes_empty": true,
+      "provider_identity": true,
+      "map_hold": true,
+      "hermes_stream_no_model": true,
+      "auto_runtime": true,
+      "private_defaults": true,
+      "single_role_no_zip": true,
+      "gpu_explicit_hold": true,
+      "context_profiles": true,
+      "context_bound": true,
+      "live_activity_ui": true,
+      "live_activity_contract": true,
+      "shutdown": true
+    },
+    "windows_native": true,
+    "actual_inference": "NOT_RUN",
+    "gpu": "HOLD"
+  },
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/953307640",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-27T16:45:02Z",
+        "digest": "sha256:8e916e61c29a3748d0ab9b4a2d0f5321d965eeff339bc97c80003f42ccd3694e",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm8440lH4",
+        "label": "",
+        "name": "BCE-ANN-Alpha23-Windows-x64.zip",
+        "size": 69545030,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T16:45:06Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha23-f9c910c69fa8/BCE-ANN-Alpha23-Windows-x64.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/953307633",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-27T16:45:02Z",
+        "digest": "sha256:e3c0130908c456003ffcf3926d0b72a8711004ce4949b60c84404604d239b63e",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm8440lHx",
+        "label": "",
+        "name": "BCE-ANN-Alpha23-Windows-x64.zip.sha256",
+        "size": 99,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T16:45:03Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha23-f9c910c69fa8/BCE-ANN-Alpha23-Windows-x64.zip.sha256"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/953307641",
+        "contentType": "application/json",
+        "createdAt": "2026-12-27T16:45:02Z",
+        "digest": "sha256:daab0191bc827686dcaa63f796f1d437440aa36948d6d5919b71325da57396c8",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm8440lH5",
+        "label": "",
+        "name": "build-evidence.json",
+        "size": 791,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T16:45:03Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha23-f9c910c69fa8/build-evidence.json"
+      }
+    ],
+    "isPrerelease": true,
+    "url": "https://github.com/AcoBenny/BCE-Studio/releases/tag/ann-alpha23-f9c910c69fa8",
+    "independent_rest_readback": "MATCH_PRERELEASE_NOT_DRAFT_TARGET_SIZE_DIGEST_UPLOADED"
+  },
+  "graphify": {
+    "g01": "FRESH",
+    "g02": "FRESH",
+    "source_inventory_unchanged": true
+  },
+  "billing": {
+    "public_standard_runner": true,
+    "expected_incremental_compute_usd": 0,
+    "actual_account_invoice": "NOT_ACCESSIBLE",
+    "paid_fallback": false
+  },
+  "warning": "Checkout pinned action Node.js 20 deprecated, runner forced Node.js 24; successful, non-blocking.",
+  "scope": {
+    "exe_in_zip": "PACKAGED_PE_X64_MANIFEST_AND_RUNNER_SMOKE_PASS",
+    "model_inference": "NOT_RUN",
+    "GPU": "HOLD",
+    "Carrier_SPARK": "HOLD",
+    "Hermes_physical": "NOT_RUN",
+    "visual_browser_interaction": "NOT_RUN",
+    "models_downloaded": 0
+  }
+}

@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 30/43 done. Ready: 4. In progress: 0. Waiting: 5.
+Tasks: 31/43 done. Ready: 4. In progress: 0. Waiting: 4.
 
 ## In Progress
 
@@ -15,7 +15,7 @@ None.
 | A2-02 | partial | Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference. | A2-01 |  | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/alpha_pilot.py) |
 | A21-03 | partial | Explicit AUTO/CPU/GPU device contract, AUTO CPU candidate only, explicit GPU HOLD, single configured role AUTO, guarded existing CPU chat/stream/stop/release retained. No GPU runtime authorized or verified, no physical CPU/GPU inference or Hermes run. Physical acceptance separate. | A21-01, A21-02 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_controller.py) |
 | A22-03 | planned | Independent concrete GPU provider and Gemma 4 adaptive topology; maintain actual device/allocator/VRAM admission and operator-control gates, no fake speed or fallback; separately authorized acquisition if needed. | A21-04 |  | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/model_map.py) |
-| A23-03 | planned | READY dedicated Windows Alpha23 one-job workflow with pinned existing motor, x64 launcher, clean smoke, ZIP and SHA. Explicit authorization and budget verification required; no marker updated/CI run yet. | A23-01, A23-02 |  | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/.github/workflows/bce-ann-alpha23-build-once.yml) |
+| A23-01Q | planned | READY owner local: extract verified Alpha23 ZIP, launch EXE; configure existing Gemma4 E2B Q4\_0 Rapid CPU AUTO context 64 max. One short prompt, observe phases/hash/CPU/RAM, record first actual response or exact HOLD stage/reason and sample; verify stop and release. No model download/retry, real GPU/adaptive qualification independent. | A23-03 |  | [f9c910c6](https://github.com/AcoBenny/BCE-Studio/blob/f9c910c69fa87541708a124cfa39a4c5cfcc8723/docs/ann/ALPHA_PRODUCT.md) |
 
 ## Waiting
 
@@ -25,7 +25,6 @@ None.
 | A2-04 | partial | Header-only model map diagnostics plus held full fingerprint at execution; structural or separately scoped opaque native CPU route; Navigator/Governor selection preserved. Carrier/SPARK actual operator control and measured adaptive route optimization HOLD. | A2-03 | A2-03 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_controller.py) |
 | A2-05 | partial | Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows focused observation test PASS (run 52077456130). | A2-04 | A2-04 | [80917f3e](https://github.com/AcoBenny/BCE-Studio/blob/80917f3edb084f015b5987aeb38ed79bbd2df1ea/docs/ann/product_observations.py) |
 | A2-06 | partial | Five functional UI views, contextual tab memory, actual stream delta display and opt-in bounded Hermes multi-message/SSE localhost. HTTP fixture and asset checks PASS; visual browser interaction and actual Hermes/runtime NOT\_RUN. | A2-03, A2-04, A2-05 | A2-03, A2-04, A2-05 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_server.py) |
-| A23-01Q | planned | Owner existing Gemma4 E2B Q4\_0 Rapid CPU AUTO context 64 max, one short prompt; record first actual response or exact HOLD phase and diagnostics, stop/release. No model download, no automatic retry; real GPU/adaptive qualification independent. | A23-03 | A23-03 | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/docs/ann/ALPHA_PRODUCT.md) |
 
 ## Blocked
 
@@ -75,6 +74,7 @@ None.
 | A22-04 | done | Windows Alpha 2.2 native build SUCCESS: one public standard Windows-2022 run 52100087091, 13/13 focused Windows including native volume identity, 15/15 clean extracted model-free smoke; pinned CPU + CPython bundled; release ann-alpha22-fa2d737573ee ZIP and SHA verified by independent release API. Physical response/GPU/Carrier/SPARK/Hermes NOT\_RUN/HOLD independent. | A22-01, A22-02 |  | [fa2d7375](https://github.com/AcoBenny/BCE-Studio/blob/fa2d737573ee38a28c110d628a15bef83f8cd8be/.github/workflows/bce-ann-alpha22-build-once.yml) |
 | A23-01 | done | Source fix: 256 MiB startup cushion above unchanged RAM/commit floors; both live admission gates retained; exact failing predicate/stage and sample. Small fluctuation and larger HOLD/release fixtures PASS. Physical cause not proven; A23-01Q separate. | A22-04 |  | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/docs/ann/alpha_pilot.py) |
 | A23-02 | done | Source: activity animation, real hash progress, timer, CPU/RAM/process measurements, admission VRAM snapshot, actual stream chunks, native summary only if available, precise HOLD and idle terminal. 7 focused PASS, 1 Windows-only SKIP, 17/17 clean source smoke; Chromium interaction unavailable (binary absent). | A23-01 |  | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/docs/ann/product_controller.py) |
+| A23-03 | done | Native Windows Alpha23 build SUCCESS: one standard public Windows-2022 run 52139688171, 8/8 focused (native CPU/RAM) and 17/17 clean extracted model-free smoke PASS. Pinned CPU engine and CPython bundled; release ann-alpha23-f9c910c69fa8 ZIP and SHA verified by independent GitHub REST API. Actual inference, GPU and adaptive/Hermes qualification independent. | A23-01, A23-02 |  | [f9c910c6](https://github.com/AcoBenny/BCE-Studio/blob/f9c910c69fa87541708a124cfa39a4c5cfcc8723/.github/workflows/bce-ann-alpha23-build-once.yml) |
 
 ## Ideas
 

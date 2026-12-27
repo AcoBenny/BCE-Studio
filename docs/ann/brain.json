@@ -1493,14 +1493,14 @@
     {
       "id": "A23-03",
       "type": "task",
-      "status": "planned",
-      "summary": "READY dedicated Windows Alpha23 one-job workflow with pinned existing motor, x64 launcher, clean smoke, ZIP and SHA. Explicit authorization and budget verification required; no marker updated/CI run yet.",
+      "status": "done",
+      "summary": "Native Windows Alpha23 build SUCCESS: one standard public Windows-2022 run 52139688171, 8/8 focused (native CPU/RAM) and 17/17 clean extracted model-free smoke PASS. Pinned CPU engine and CPython bundled; release ann-alpha23-f9c910c69fa8 ZIP and SHA verified by independent GitHub REST API. Actual inference, GPU and adaptive/Hermes qualification independent.",
       "links": [
         "A23-01",
         "A23-02"
       ],
       "source": {
-        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+        "commit": "f9c910c69fa87541708a124cfa39a4c5cfcc8723",
         "path": ".github/workflows/bce-ann-alpha23-build-once.yml"
       }
     },
@@ -1508,12 +1508,12 @@
       "id": "A23-01Q",
       "type": "task",
       "status": "planned",
-      "summary": "Owner existing Gemma4 E2B Q4_0 Rapid CPU AUTO context 64 max, one short prompt; record first actual response or exact HOLD phase and diagnostics, stop/release. No model download, no automatic retry; real GPU/adaptive qualification independent.",
+      "summary": "READY owner local: extract verified Alpha23 ZIP, launch EXE; configure existing Gemma4 E2B Q4_0 Rapid CPU AUTO context 64 max. One short prompt, observe phases/hash/CPU/RAM, record first actual response or exact HOLD stage/reason and sample; verify stop and release. No model download/retry, real GPU/adaptive qualification independent.",
       "links": [
         "A23-03"
       ],
       "source": {
-        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+        "commit": "f9c910c69fa87541708a124cfa39a4c5cfcc8723",
         "path": "docs/ann/ALPHA_PRODUCT.md"
       }
     }
