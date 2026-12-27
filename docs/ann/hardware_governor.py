@@ -172,7 +172,11 @@ def fit_route(route, hardware_sha256):
             return False, "HOLD_HARDWARE_OR_VOLUME_SCOPE", None
         if (not integer(s.get("ram_total")) or s["ram_total"] <= 0
                 or not integer(s.get("ram")) or s["ram"] > s["ram_total"]
-                or s.get("storage_medium") not in ("SSD", "HDD")):
+                or (s.get("storage_medium") not in ("SSD", "HDD")
+                    and not (s.get("storage_medium")=="UNKNOWN" and route.device=="CPU"
+                             and re.fullmatch(r"llama\.cpp-b13667-Windows-CPU-job-product-v3/(256|512|1024|2048|4096)/[1-8]/[a-f0-9]{64}",route.scope)
+                             and route.io_policy=="RESIDENT" and route.need[3]==0
+                             and route.cache_bytes==route.prefetch_bytes==0))):
             return False, "HOLD_RAM_OR_STORAGE_UNKNOWN", None
         if route.device != "CPU" and (not integer(s.get("vram_total"))
                 or s["vram_total"] <= 0 or not integer(s.get("vram"))

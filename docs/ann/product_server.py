@@ -141,14 +141,14 @@ class Handler(BaseHTTPRequestHandler):
             return
         elif path=="/v1/chat/completions" and self.server.hermes:
             try:
-                if set(data)-{"model","messages","max_tokens","stream"} or type(data.get("stream",False)) is not bool:
+                if set(data)-{"model","messages","max_tokens","stream","context_tokens","threads"} or type(data.get("stream",False)) is not bool:
                     raise ValueError("HOLD_CHAT_SUBSET")
                 messages=chat.messages(data.get("messages"))
             except (ValueError,TypeError):
                 self.send(400,{"error":{"message":"Bounded text chat only; tools not supported","code":"HOLD_CHAT_SUBSET"}})
                 return
             result=c.generate({"messages":messages,"role":data.get("model"),"mode":"manual",
-                            "max_tokens":data.get("max_tokens",64),"authorize":True,"stream":data.get("stream",False)})
+                            "max_tokens":data.get("max_tokens",64),"context_tokens":data.get("context_tokens",256),"threads":data.get("threads",2),"authorize":True,"stream":data.get("stream",False)})
             if "id" in result and data.get("stream",False):
                 self.hermes_stream(c,result)
                 return

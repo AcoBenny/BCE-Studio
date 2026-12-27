@@ -54,7 +54,7 @@ def pe_x64(path):
         if f.read(6)!=b"PE\0\0\x64\x86":raise RuntimeError("HOLD_PE_X64")
 
 
-def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,engine_license=None):
+def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,engine_license=None,alpha22=False):
     folder.mkdir()
     dest=folder/"docs/ann";dest.mkdir(parents=True)
     for name in [m+".py" for m in MODULES]+list(EXTRA):
@@ -64,10 +64,10 @@ def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,e
         shutil.copy2(ROOT/path,target)
     shutil.copy2(ANN/"ALPHA_PRODUCT.md",folder/"README.md")
     launcher_cmd=(ANN/"Start_BCE_ANN.cmd").read_text().replace("\r\n","\n")
-    if alpha21:
+    if alpha21 or alpha22:
         if engine_archive is None or engine_license is None:raise RuntimeError("HOLD_CPU_ENGINE_CUSTODY")
         engine.stage_engine(engine_archive,engine_license,folder/"engine")
-        launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha21.exe")
+        launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe")
     elif alpha2:launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha2.exe")
     (folder/"Start_BCE_ANN.cmd").write_bytes(launcher_cmd.replace("\n","\r\n").encode())
     if windows:
@@ -85,21 +85,21 @@ def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,e
             raise RuntimeError("HOLD_PYTHON_BUNDLE_OR_LICENSE")
         csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
         if not csc.is_file():raise RuntimeError("HOLD_CSC_MISSING")
-        launcher=folder/("BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe")
+        launcher=folder/("BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe")
         subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64",
                         "/reference:System.Windows.Forms.dll","/out:"+str(launcher),str(ANN/"alpha_launcher.cs")],check=True)
         pe_x64(launcher)
     m=manifest(folder,source,"WINDOWS_X64" if windows else "SOURCE_REQUIRES_PYTHON")
-    if alpha21:m.update(product="BCE_ANN_ALPHA21",engine_archive_sha256=engine.native.ARCHIVE_SHA)
+    if alpha21 or alpha22:m.update(product="BCE_ANN_ALPHA22" if alpha22 else "BCE_ANN_ALPHA21",engine_archive_sha256=engine.native.ARCHIVE_SHA)
     elif alpha2:m["product"]="BCE_ANN_ALPHA2"
     (folder/"manifest.json").write_text(json.dumps(m,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     verify(folder)
 
 
-def smoke(folder,windows,alpha2=False,alpha21=False):
+def smoke(folder,windows,alpha2=False,alpha21=False,alpha22=False):
     with tempfile.TemporaryDirectory(prefix="ann smoke ") as tmp:
         temp=Path(tmp);tokenfile=temp/"private-session.json"
-        exe=[str(folder/("BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe"))] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
+        exe=[str(folder/("BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe"))] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
         proc=subprocess.Popen(exe+["--session-only","--no-browser","--api-token-file",str(tokenfile)],cwd=temp,
                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
@@ -126,11 +126,11 @@ def smoke(folder,windows,alpha2=False,alpha21=False):
             checks["no_model"]=json.loads(request("GET","/api/status")[1])["status"]=="NOT_CONFIGURED"
             checks["no_dispatch"]=json.loads(request("POST","/api/generate",{})[1])["status"]=="HOLD_NOT_CONFIGURED"
             checks["hermes_empty"]=json.loads(request("GET","/v1/models")[1])["data"]==[]
-            if alpha2 or alpha21:
-                checks["provider_identity"]=json.loads(request("GET","/api/provider")[1])["status"]==("CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED" if alpha21 else "HOLD_NOT_CONFIGURED")
+            if alpha2 or alpha21 or alpha22:
+                checks["provider_identity"]=json.loads(request("GET","/api/provider")[1])["status"]==("CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED" if alpha21 or alpha22 else "HOLD_NOT_CONFIGURED")
                 checks["map_hold"]=json.loads(request("POST","/api/map",{"role":"Rapid"})[1])["status"]=="HOLD_SELECTED_ROLE_UNAVAILABLE"
                 checks["hermes_stream_no_model"]=request("POST","/v1/chat/completions",{"model":"Rapid","messages":[{"role":"user","content":"test"}],"stream":True})[0]==409
-            if alpha21:
+            if alpha21 or alpha22:
                 cfg=json.loads(request("GET","/api/config")[1])
                 checks["auto_runtime"]=cfg["runtime_status"]=="CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED"
                 checks["private_defaults"]=bool(cfg["defaults"]["work_dir"]) and cfg["defaults"]["archive"]==""
@@ -139,6 +139,11 @@ def smoke(folder,windows,alpha2=False,alpha21=False):
                 status,response=request("POST","/api/config",{"models":{"Rapid":str(model)}})
                 checks["single_role_no_zip"]=status==200 and json.loads(response)["status"]=="CONFIGURED_NOT_ADMITTED"
                 checks["gpu_explicit_hold"]=json.loads(request("POST","/api/generate",{"device":"GPU","authorize":True})[1])["status"]=="HOLD_NO_ENGINE_GPU_ADMISSION"
+            if alpha22:
+                status,body=request("GET","/api/status")
+                checks["context_profiles"]=status==200 and json.loads(body)["capabilities"]["context_profiles"]==[256,512,1024,2048,4096]
+                status,body=request("POST","/api/generate",{"authorize":True,"prompt":"test","role":"Rapid","context_tokens":1024,"max_tokens":513})
+                checks["context_bound"]=status==409 and json.loads(body)["status"]=="HOLD_REQUEST_BOUND"
             checks["shutdown"]=request("POST","/api/shutdown",{})[0]==200 and proc.wait(timeout=15)==0
             if not all(checks.values()):raise RuntimeError("HOLD_SMOKE "+str(checks))
             return checks
@@ -153,33 +158,35 @@ def main():
     p.add_argument("--source",required=True);p.add_argument("--windows",action="store_true")
     p.add_argument("--alpha2",action="store_true",help="Versioned Alpha 2 package")
     p.add_argument("--alpha21",action="store_true")
+    p.add_argument("--alpha22",action="store_true")
     p.add_argument("--engine-archive",type=Path)
     p.add_argument("--engine-license",type=Path)
     a=p.parse_args()
-    if a.alpha21 and a.alpha2:p.error("choose one version")
+    if sum((a.alpha21,a.alpha2,a.alpha22))>1:p.error("choose one version")
     if bool(a.engine_archive)!=bool(a.engine_license):p.error("engine archive and license must be specified together")
     if len(a.source)!=40 or any(c not in "0123456789abcdef" for c in a.source):raise ValueError("source SHA")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     name="BCE-ANN-Alpha-Windows-x64.zip" if a.windows else "BCE-ANN-Alpha-Source-Portable.zip"
-    if a.alpha21:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha21-")
+    if a.alpha22:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha22-")
+    elif a.alpha21:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha21-")
     elif a.alpha2:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha2-")
     target=out/name
     if target.exists():raise FileExistsError(target)
     with tempfile.TemporaryDirectory(prefix="ann package ") as tmp:
         archive=a.engine_archive.resolve() if a.engine_archive else None
         license_path=a.engine_license.resolve() if a.engine_license else None
-        if a.alpha21 and archive is None:
+        if (a.alpha21 or a.alpha22) and archive is None:
             custody=ANN/"runtime-assets"
             archive=engine.assemble_custody(custody,Path(tmp)/engine.native.ASSET)
             license_path=custody/"LICENSE-llama.cpp.txt"
-        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows,a.alpha2,a.alpha21,archive,license_path)
+        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows,a.alpha2,a.alpha21,archive,license_path,alpha22=a.alpha22)
         with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             for file in sorted(folder.rglob("*")):
                 if file.is_file():z.write(file,file.relative_to(folder).as_posix())
         clean=Path(tmp)/"clean extracted";clean.mkdir()
         with zipfile.ZipFile(target) as z:z.extractall(clean)
         verify(clean)
-        checks=smoke(clean,a.windows,a.alpha2,a.alpha21)
+        checks=smoke(clean,a.windows,a.alpha2,a.alpha21,a.alpha22)
         verify(clean)
     result=dict(source=a.source,artifact=name,sha256=digest(target),bytes=target.stat().st_size,
                 checks=checks,windows_native=a.windows,actual_inference="NOT_RUN",gpu="HOLD")

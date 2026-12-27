@@ -26,7 +26,7 @@ class AlphaTests(unittest.TestCase):
         self.runtime.write_bytes(native_fixture("PE"))
         self.digest=hashlib.sha256(self.runtime.read_bytes()).hexdigest()
         self.memory=dict(ram_total=32*h.GIB,ram=24*h.GIB,commit=24*h.GIB)
-        self.host=dict(hardware_sha256="b"*64,volume_sha256="c"*64,storage={"medium":"SSD"})
+        self.host=dict(hardware_sha256="b"*64,cpu_hardware_sha256="d"*64,volume_sha256="c"*64,storage={"medium":"SSD"},cpu={"logical_cpus":8})
         self.events=[]
         self.active=0
         self.alias=None

@@ -95,7 +95,7 @@ class Controller:
                     "task":dict(self.task) if self.task else None,"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
                     "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
-                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY"}}
+                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048}}
 
     def configuration(self):
         with self.lock:
@@ -202,7 +202,7 @@ class Controller:
             if self.config is None:
                 return hold("HOLD_NOT_CONFIGURED")
             try:
-                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream"}:
+                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream","context_tokens","threads"}:
                     raise ValueError("HOLD_REQUEST")
                 if body.get("authorize") is not True:
                     raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
@@ -218,7 +218,7 @@ class Controller:
                 role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"))
                 if body.get("mode")=="auto" and len(self.config["models"])==1:
                     role=next(iter(self.config["models"]));reason="AUTO_ONLY_CONFIGURED_ROLE"
-                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False))
+                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False),body.get("context_tokens",256),body.get("threads",2))
                 request.workload()
                 if role not in self.config["models"]:
                     raise ValueError("HOLD_SELECTED_ROLE_UNAVAILABLE")
@@ -229,7 +229,8 @@ class Controller:
             self.cancel=threading.Event()
             self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
                            device="CPU",device_selection="AUTO_ONLY_CPU_CANDIDATE_GPU_HOLD" if device=="AUTO" else "EXPLICIT_CPU",
-                           real_dispatches=None,authority=False,stream_text="",streaming=request.stream)
+                           real_dispatches=None,authority=False,stream_text="",streaming=request.stream,
+                           phase="VERIFYING",context_tokens=request.context_tokens,max_tokens=request.output_tokens)
             self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
             self.thread.start()
             return dict(self.task)
@@ -240,12 +241,15 @@ class Controller:
                 with self.lock:
                     if self.task and self.task["id"]==taskid:
                         self.task["stream_text"]+=piece
+            def phase(value):
+                with self.lock:
+                    if self.task and self.task["id"]==taskid:self.task["phase"]=value
             r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
-                                   request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None)
+                                   request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None,phase=phase)
             # Retain only necessary UI fields; never export prompts, responses or private paths.
             view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms",
                     "wall_us","memory","policy","policy_observation","model_sha256","map_sha256","runtime_sha256",
-                    "resource_scope","chat_template","model_map") if k in r}
+                    "resource_scope","chat_template","model_map","diagnostics","context_tokens","max_tokens","phase") if k in r}
             if r.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and r.get("release")=="OWNED_JOB_EXIT":
                 view["completion"]=r["completion"]
                 elapsed=r.get("wall_us")
@@ -272,7 +276,7 @@ class Controller:
             return "HOLD_NO_VERIFIED_SSD"
         try:
             host=hd.discover(folder)
-            if host.get("hardware_sha256")!=r.get("hardware_sha256") or host.get("volume_sha256")!=r.get("volume_sha256") or host.get("storage",{}).get("medium")!="SSD":
+            if host.get("cpu_hardware_sha256")!=r.get("hardware_sha256") or host.get("volume_sha256")!=r.get("volume_sha256") or host.get("storage",{}).get("medium")!="SSD":
                 return "HOLD_OBSERVATION_SCOPE_CHANGED"
             if len(list(itertools.islice(folder.glob("bce-ann-preflight-*.json"),LIMIT)))>=LIMIT:
                 return "HOLD_OBSERVATION_LIMIT"

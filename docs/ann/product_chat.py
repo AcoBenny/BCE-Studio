@@ -29,7 +29,7 @@ def messages(value):
     return result
 
 
-def stream_completion(response, emit, cancelled, deadline):
+def stream_completion(response, emit, cancelled, deadline, *, max_chars=4096):
     """Read the actual llama.cpp native SSE response; never invent deltas.
     Missing terminal receipt, excess bytes/time, or invalid event is a HOLD.
     """
@@ -56,7 +56,7 @@ def stream_completion(response, emit, cancelled, deadline):
         piece=event.get("content","")
         if type(piece) is not str:raise ValueError("HOLD_NATIVE_STREAM_CONTRACT")
         chars+=len(piece)
-        if chars>4096:raise ValueError("HOLD_STREAM_BOUND")
+        if chars>max_chars:raise ValueError("HOLD_STREAM_BOUND")
         if piece:
             parts.append(piece)
             emit(piece)

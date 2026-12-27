@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BCE Adaptive Neural Navigator — Alpha</title><link rel="stylesheet" href="/ann_ui.css"><script defer src="/ann_ui.js"></script></head>
-<body><header><div><h1>BCE Navigator</h1><p>AI local · Windows Alpha 2.1 · candidat sursă</p></div><div class="status" id="status" role="status">Conectare…</div></header>
+<body><header><div><h1>BCE Navigator</h1><p>AI local · Windows Alpha 2.2 · candidat sursă</p></div><div class="status" id="status" role="status">Conectare…</div></header>
 <nav class="tabs" aria-label="Secțiuni"><button type="button" data-view="chat" aria-pressed="true">Chat</button><button type="button" data-view="models" aria-pressed="false">Modele</button><button type="button" data-view="navigator" aria-pressed="false">Navigator</button><button type="button" data-view="performance" aria-pressed="false">Performanță</button><button type="button" data-view="settings" aria-pressed="false">Setări</button></nav><main><section id="view-models" class="view" hidden>
 <h2>Modele și runtime</h2>
 <form id="discovery">
@@ -28,14 +28,16 @@
 </section><section id="view-performance" class="view" hidden><h2>Resurse și măsurători</h2><dl id="resources"><dt>GPU</dt><dd>HOLD · buget engine nevalidat</dd><dt>RAM proces</dt><dd>—</dd><dt>Tokeni/s</dt><dd>—</dd><dt>Policy Memory</dt><dd>—</dd></dl>
 </section><section id="view-navigator" class="view" hidden><h2>Model Map și Navigator</h2><label>Rol<select id="map-role"><option>Rapid</option><option>Mediu</option><option>Complex</option></select></label><button id="inspect-map" type="button">Inspectează harta structurală</button><pre id="map-info">Niciun model inspectat.</pre><p class="hint">Carrier / SPARK: HOLD fără controlul operatorilor din backend. Model Map nu este o hartă de activări.</p><pre id="route-info"></pre></section><section id="view-settings" class="view" hidden><h2>Setări și capabilități</h2><button id="verify-provider" type="button">Verifică identitatea runtime-ului configurat</button><pre id="provider-info">Motor CPU: verificare identitate. GPU: HOLD fără provider admis.</pre><p class="hint">Hermes: API loopback autentificat, activat explicit prin --api-token-file. Fără tools sau expunere publică.</p><button id="shutdown" class="secondary">Închide aplicația</button></section><section id="view-chat" class="chat view">
 <div class="chat-head"><h2>Conversație</h2><span id="route">Nicio rută activă</span></div>
-<div id="roles" class="roles"></div><div id="transcript" class="transcript" role="log" aria-live="polite"><p class="hint">Configurează un model în secțiunea Modele pentru a începe.</p></div>
+<div id="roles" class="roles"></div><div id="transcript" class="transcript" role="log" aria-live="polite"><p id="chat-hint" class="hint">Configurează un model în secțiunea Modele pentru a începe.</p></div>
 <form id="message"><div class="controls">
 <label>Rutare<select id="mode"><option value="manual">Manual</option><option value="auto">Automat</option><option value="hybrid">Hibrid</option></select></label>
 <label>Model<select id="role"><option>Rapid</option><option>Mediu</option><option>Complex</option></select></label>
 <label>Dispozitiv<select id="device"><option value="AUTO">AUTO (CPU disponibil)</option><option value="CPU">CPU</option><option value="GPU" disabled>GPU · HOLD</option></select></label>
-<label>Tokeni max.<input id="max" type="number" min="1" max="128" value="64" required></label>
+<label>Context solicitat<select id="context-size"><option value="0" selected>AUTO (admitere reală)</option><option>256</option><option>512</option><option>1024</option><option>2048</option><option>4096</option></select></label>
+<label>Tokeni max. generați<input id="max" type="number" min="1" max="2048" value="128" required></label>
+<label>Fire CPU<select id="threads"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
 </div><fieldset id="allow" hidden><legend>Rute permise</legend><label><input type="checkbox" value="Rapid" checked> Rapid</label><label><input type="checkbox" value="Mediu"> Mediu</label><label><input type="checkbox" value="Complex"> Complex</label></fieldset>
 <label>Context<select id="chat-mode"><option value="context">Conversație (template nativ)</option><option value="raw">Completare brută (fără istoric)</option></select></label><label class="inline"><input id="stream" type="checkbox" checked> Streaming nativ</label><textarea id="prompt" rows="4" required placeholder="Scrie un mesaj…"></textarea>
-<div class="actions"><button id="send" type="submit">Trimite local</button><button type="button" class="secondary" id="stop" disabled>Oprește</button><button type="button" class="secondary" id="clear">Șterge conversația</button></div>
-</form><p class="hint">Istoricul conversației este în memoria filei, nu pe disc. Context 256 tokeni; cererile prea lungi primesc HOLD. Încărcare CPU la cerere și eliberare după răspuns. GPU indisponibil până la admiterea reală; AUTO utilizează singurul provider candidat.</p></section></main><div id="notice" role="alert"></div>
+<div id="chat-progress" role="status" class="hint"></div><div class="actions"><button id="send" type="submit">Trimite local</button><button type="button" class="secondary" id="stop" disabled>Oprește</button><button type="button" class="secondary" id="clear">Șterge conversația</button></div>
+</form><p class="hint">Istoricul conversației este în memoria filei, nu pe disc. Context și tokeni solicitați sunt verificați la fiecare încărcare; profilurile mai mari necesită metadate model și resurse suficiente. Cererile prea lungi primesc HOLD. Încărcare CPU la cerere și eliberare după răspuns. GPU indisponibil până la admiterea reală; AUTO utilizează singurul provider candidat.</p></section></main><div id="notice" role="alert"></div>
 </body></html>

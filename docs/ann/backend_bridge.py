@@ -66,6 +66,7 @@ class HeldFile:
             self.sha256 = gg._hash_file(self.stream)
             self.check()
             if report is not None:
+                self.context_train=report["architecture_metadata"].get(report["architecture"]+".context_length")
                 self.has_chat_template="tokenizer.chat_template" in report["metadata_fields"]
                 self.has_split_metadata=any(k.startswith("split.") for k in report["metadata_fields"])
                 report.update(sha256=self.sha256, hash_status="FULL_SHA256")
@@ -326,11 +327,11 @@ class OwnedLocalBridge:
     """Production boundary for the one qualified-scope CPU provider.
     The legacy LocalBridge remains simulation-only and is never selected here.
     """
-    def generate(self, archive, model, work_dir, *, request, cancel, policy_dir=None, emit=None):
+    def generate(self, archive, model, work_dir, *, request, cancel, policy_dir=None, emit=None, phase=None):
         # Lazy import avoids the existing pilot -> HeldFile dependency cycle.
         import alpha_pilot
         return alpha_pilot.run_pilot(archive,model,work_dir,authorize=True,
-                     request=request,cancel=cancel,policy_dir=policy_dir,emit=emit)
+                     request=request,cancel=cancel,policy_dir=policy_dir,emit=emit,phase=phase)
 
 
 

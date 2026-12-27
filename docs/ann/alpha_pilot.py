@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 import time
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import backend_bridge as bridge
 import ggml_native_probe as native
@@ -48,6 +48,64 @@ def job_cap(model, host, cap_mib=None):
               and all(h.integer(margin[k]) and margin[k] >= desired for k in ("ram","commit")),
               "HOLD_COLD_JOB_HEADROOM")
     return desired
+
+
+PRODUCT_SCOPE="llama.cpp-b13667-Windows-CPU-job-product-v3/"
+CONTEXT_PROFILES=(256,512,1024,2048,4096)
+
+
+def product_budget(model, host, context, cap_mib=None):
+    """Bounded trial envelope, NOT a measured allocator estimate.
+    Prefer the conservative cold cap; permit a smaller enforced cap only
+    above the model + fixed runtime allowance and context reserve.
+    No OS reserve reduction or unbounded allocation/retry.
+    """
+    margin,floors=h.margins(host,True)
+    allowance=512*h.MIB+(context-real.CONTEXT)*h.MIB
+    minimum=((model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
+    desired=((2*model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
+    available=min((margin[k] if h.integer(margin[k]) else 0) for k in ("ram","commit"))
+    cap=(min(desired,available)//h.MIB)*h.MIB if cap_mib is None else cap_mib*h.MIB
+    return dict(cap_bytes=cap,minimum_bytes=minimum,preferred_bytes=desired,
+                ram_available_bytes=host.get("ram"),commit_available_bytes=host.get("commit"),
+                ram_floor_bytes=floors["ram"],commit_floor_bytes=floors["commit"],
+                fit=minimum<=cap<=available,allocator_estimate="NOT_MEASURED")
+
+
+def resolve_profile(request, model, train, host, cap_mib=None):
+    """Choose one context before launch; bytes are a conservative input hint,
+    not a tokenizer. The runtime still tokenizes and enforces the exact bound.
+    No truncation, hidden re-load or retry after admission.
+    """
+    if request.context_tokens:
+        return request
+    declared=train if h.integer(train) and train>0 else real.CONTEXT
+    content=request.messages or [{"content":request.prompt}]
+    hint=sum(len(m["content"].encode("utf-8"))+32 for m in content)+16
+    candidates=[c for c in CONTEXT_PROFILES if c<=declared and
+                request.output_tokens<=min(2048,c//2) and c>=hint+request.output_tokens]
+    h.require(bool(candidates),"HOLD_CONTEXT_AUTO_BOUND")
+    for context in candidates:
+        if product_budget(model,host,context,cap_mib)["fit"]:
+            return replace(request,context_tokens=context)
+    raise ValueError("HOLD_COLD_JOB_HEADROOM")
+
+
+def cpu_identity(host, work_host):
+    """Opaque CPU execution is scoped to real host & actual resolved volumes."""
+    hardware=host.get("cpu_hardware_sha256")
+    h.require(h.digest(hardware) and hardware==work_host.get("cpu_hardware_sha256"),"HOLD_CPU_HOST_IDENTITY")
+    volume=host.get("volume_sha256")
+    h.require(h.digest(volume),"HOLD_MODEL_VOLUME_IDENTITY")
+    h.require(h.digest(work_host.get("volume_sha256")),"HOLD_WORK_VOLUME_IDENTITY")
+    return hardware,volume
+
+
+def product_flags(context, threads):
+    flags=list(real.LOAD_FLAGS)
+    flags[flags.index("--ctx-size")+1]=str(context)
+    flags[flags.index("--threads")+1]=str(threads)
+    return flags
 
 
 def bounded_route(model, hardware, volume, cap, sample, *, role="Rapid", work=WORK, scope=SCOPE):
@@ -186,7 +244,7 @@ def validate_completion(reply, work=WORK):
     text=reply.get("content")
     generated=reply.get("tokens_predicted")
     evaluated=reply.get("tokens_evaluated")
-    h.require(type(text) is str and 0<len(text)<=4096 and text.strip()
+    h.require(type(text) is str and 0<len(text)<=max(4096,work.output_tokens*32) and text.strip()
               and h.integer(generated) and 0<generated<=work.output_tokens
               and h.integer(evaluated) and 0<evaluated<=work.prompt_tokens
               and reply.get("stop") is True,"HOLD_COMPLETION_CONTRACT")
@@ -215,14 +273,16 @@ def remaining_fit(sample, observed, cap):
               "HOLD_LIVE_JOB_HEADROOM")
 
 
-def lookup_policy(plan, store, hardware, volume, sample):
+def lookup_policy(plan, store, hardware, volume, sample, *, cpu_only=False):
     """Use existing measured strategy key; no synthetic/equivalence claim or promotion."""
     key=pm.binding(plan,"MEASURED")[2]
     result=dict(strategy_sha256=key,status="HOLD_NO_PRIVATE_SSD_SCOPE",writes=0,authority=False,storage_verified=False)
     if store is not None:
         try:
             host=hd.discover(store)
-            if (host["hardware_sha256"]==hardware and host["volume_sha256"]==volume
+            result["medium"]=host["storage"]["medium"]
+            result["identity_present"]=h.digest(host.get("volume_sha256"))
+            if (host.get("cpu_hardware_sha256" if cpu_only else "hardware_sha256")==hardware and host["volume_sha256"]==volume
                     and host["storage"]["medium"]=="SSD"):
                 result["storage_verified"]=True
                 memory=pm.PolicyMemory(store,volume)
@@ -241,20 +301,24 @@ class CompletionRequest:
     output_tokens: int = 64
     messages: list | None = None
     stream: bool = False
+    context_tokens: int = 256
+    threads: int = 2
 
     def workload(self):
+        h.require(type(self.context_tokens) is int and self.context_tokens in (0,*CONTEXT_PROFILES)
+                  and type(self.threads) is int and 1<=self.threads<=8,"HOLD_CONTEXT_PROFILE")
         h.require(type(self.prompt) is str and bool(self.prompt.strip())
                   and len(self.prompt.encode("utf-8")) <= 12000
                   and self.role in h.ROLES and type(self.output_tokens) is int
-                  and 1 <= self.output_tokens <= 128, "HOLD_REQUEST_BOUND")
+                  and 1 <= self.output_tokens <= min(2048,(self.context_tokens or 4096)//2), "HOLD_REQUEST_BOUND")
         h.require(type(self.stream) is bool,"HOLD_STREAM_REQUEST")
         if self.messages is not None:
             validated=chat.messages(self.messages)
             h.require(validated[-1]["content"]==self.prompt,"HOLD_CHAT_BINDING")
         # Leave explicit context headroom for special/control tokens.
-        bound = real.CONTEXT - self.output_tokens - 16
+        bound = (self.context_tokens or 4096) - self.output_tokens - 16
         h.require(bound > 0, "HOLD_CONTEXT_BOUND")
-        return h.Workload(h.identity(["alpha-completion-v1", self.prompt, self.output_tokens] if self.messages is None else ["alpha-chat-v2",self.messages,self.output_tokens]),
+        return h.Workload(h.identity(["alpha-product-v3",self.prompt if self.messages is None else self.messages,self.output_tokens,self.context_tokens,self.threads]),
                           bound, self.output_tokens)
 
 
@@ -273,7 +337,7 @@ def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
         conn=http.client.HTTPConnection("127.0.0.1",port,timeout=60)
         try:
             conn.request("POST",path,body=json.dumps(body).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-            return chat.stream_completion(conn.getresponse(),emit,lambda:cancel is not None and cancel.is_set(),time.monotonic()+120)
+            return chat.stream_completion(conn.getresponse(),emit,lambda:cancel is not None and cancel.is_set(),time.monotonic()+120,max_chars=max(4096,body.get("n_predict",0)*32))
         finally:conn.close()
     if cancel is None:
         return call()
@@ -295,7 +359,7 @@ def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
 
 
 def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
-              policy_dir=None, request=None, cancel=None, emit=None):
+              policy_dir=None, request=None, cancel=None, emit=None, phase=None):
     """No new provider or model acquisition. One cold load + one small completion."""
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
                  role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
@@ -304,6 +368,9 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
     job=proc=governor=plan=None
     assigned=False
     released=False
+    def progress(value):
+        receipt["phase"]=value
+        if phase is not None:phase(value)
     try:
         h.require(authorize is True,"HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
         h.require(request is None or type(request) is CompletionRequest, "HOLD_REQUEST_TYPE")
@@ -312,6 +379,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
         role="Rapid" if request is None else request.role
         if request is not None:
             receipt.update(role=role,roster="ONE_SELECTED_ROLE",origin="LOCAL_OWNER_PRODUCT")
+        progress("VERIFYING")
         check_cancel(cancel)
         h.require(platform.system()=="Windows" and pilot.ARCH.get(platform.machine().lower())=="x86_64",
                   "HOLD_PINNED_WINDOWS_CPU_ADAPTER")
@@ -338,12 +406,46 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                 if request is not None and request.messages is not None:
                     h.require(source.has_chat_template,"HOLD_MODEL_CHAT_TEMPLATE_MISSING")
                 host=hd.discover(source.path.parent)
-                hardware,volume=host["hardware_sha256"],host["volume_sha256"]
                 medium=host["storage"]["medium"]
-                h.require(h.digest(hardware) and h.digest(volume) and medium in ("SSD","HDD"),
-                          "HOLD_HOST_OR_VOLUME_IDENTITY")
-                sample=lambda:sample_host(source.path.parent,hardware,volume,medium,scope)
-                cap=job_cap(model,sample(),cap_mib)
+                progress("ADMISSION")
+                if request is None:
+                    hardware,volume=host["hardware_sha256"],host["volume_sha256"]
+                    h.require(h.digest(hardware) and h.digest(volume) and medium in ("SSD","HDD"),
+                              "HOLD_HOST_OR_VOLUME_IDENTITY")
+                    sample=lambda:sample_host(source.path.parent,hardware,volume,medium,scope)
+                    cap=job_cap(model,sample(),cap_mib)
+                else:
+                    work_host=hd.discover(work_dir)
+                    receipt["diagnostics"]={"model_identity":host.get("identity_presence",{}),
+                                            "work_identity":work_host.get("identity_presence",{}),
+                                            "model_medium":medium,"work_medium":work_host["storage"]["medium"]}
+                    hardware,volume=cpu_identity(host,work_host)
+                    # Unknown declared context cannot enlarge the legacy envelope.
+                    train=source.context_train
+                    if not request.context_tokens:
+                        host_memory=real.host_memory()
+                        # Diagnostic of the smallest profile before selection.
+                        receipt["diagnostics"]["budget"]=product_budget(model,host_memory,real.CONTEXT,cap_mib)
+                        request=resolve_profile(request,model,train,host_memory,cap_mib)
+                        work=request.workload()
+                    h.require(request.context_tokens<=real.CONTEXT or
+                              (h.integer(train) and request.context_tokens<=train),
+                              "HOLD_MODEL_CONTEXT_UNVERIFIED")
+                    h.require(request.threads<= (host["cpu"].get("logical_cpus") or 0),"HOLD_CPU_THREADS")
+                    scope=PRODUCT_SCOPE+str(request.context_tokens)+"/"+str(request.threads)+"/"+work_host["volume_sha256"]
+                    def sample():
+                        # Recheck native identities across actual paths and working disk reserve.
+                        for path,metadata in ((source.path.parent,host),(work_dir,work_host)):
+                            if metadata["storage"].get("identity_source")=="WINDOWS_NATIVE_GUID_SERIAL":
+                                h.require(hd.windows_volume(path)==metadata["volume_sha256"],"HOLD_VOLUME_CHANGED")
+                        h.require(shutil.disk_usage(work_dir).free>=256*h.MIB,"HOLD_WORK_STORAGE")
+                        return sample_host(source.path.parent,hardware,volume,medium,scope)
+                    budget=product_budget(model,sample(),request.context_tokens,cap_mib)
+                    receipt["diagnostics"]["budget"]=budget
+                    receipt["context_tokens"]=request.context_tokens
+                    receipt["max_tokens"]=request.output_tokens
+                    h.require(budget["fit"],"HOLD_COLD_JOB_HEADROOM")
+                    cap=budget["cap_bytes"]
                 check_cancel(cancel)
                 job=real.WinJob(cap)
                 try:
@@ -355,7 +457,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
                     receipt.update(model_sha256=model.source_sha256,map_sha256=model.map_sha256,
                                    runtime_sha256=runtime.sha256,hardware_sha256=hardware,
-                                   volume_sha256=volume,cap_bytes=cap,policy=lookup_policy(plan,policy_dir,hardware,volume,sample),
+                                   volume_sha256=volume,cap_bytes=cap,policy=lookup_policy(plan,policy_dir,hardware,volume,sample,cpu_only=request is not None),
                                    resource_scope="ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR",
                                    strategy_sha256=pm.binding(plan,"MEASURED")[2])
                     source.check();runtime.check()
@@ -366,7 +468,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     key=secrets.token_urlsafe(32)
                     alias="bce-alpha-"+secrets.token_hex(12)
                     cmd=[str(server),"--model",str(source.path),"--alias",alias,"--host","127.0.0.1",
-                         "--port",str(port),"--api-key",key,*real.LOAD_FLAGS]
+                         "--port",str(port),"--api-key",key,*(real.LOAD_FLAGS if request is None else product_flags(request.context_tokens,request.threads))]
                     proc=SuspendedProcess(cmd,folder,real.environment(cache))
                     receipt["release"]="HOLD_RELEASE_UNCONFIRMED"
                     job.assign(proc.pid);assigned=True
@@ -377,11 +479,13 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     h.require(governor.revalidate_active(plan,work)["status"]=="ACTIVE_FIT_ONLY",
                               "HOLD_GOVERNOR_REVALIDATION")
                     check_cancel(cancel)
+                    progress("LOADING")
                     start=time.monotonic();proc.resume()
                     deadline=start+90
                     while True:
                         check_cancel(cancel)
-                        h.require(proc.alive() and time.monotonic()<deadline,"HOLD_MODEL_READY")
+                        h.require(proc.alive(),"HOLD_MODEL_PROCESS_EXIT")
+                        h.require(time.monotonic()<deadline,"HOLD_MODEL_READY_TIMEOUT")
                         if not listener_is_owned(port,proc.pid):
                             time.sleep(.2);continue
                         try:
@@ -394,7 +498,10 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                         break
                     receipt["load_ms"]=round((time.monotonic()-start)*1000)
                     h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    real.loaded_model(real.json_reply(*real.get(port,key,"/v1/models")),alias)
+                    loaded=real.loaded_model(real.json_reply(*real.get(port,key,"/v1/models")),alias)
+                    if request is not None and request.context_tokens>real.CONTEXT:
+                        h.require(h.integer(loaded.get("n_ctx_train")) and loaded["n_ctx_train"]>=request.context_tokens,"HOLD_RUNTIME_CONTEXT_UNVERIFIED")
+                    progress("TOKENIZING")
                     witness=pilot.process_witness(proc.pid,runtime)
                     h.require(witness["status"]=="PROCESS_IMAGE_FILE_MATCH","HOLD_PROCESS_WITNESS")
                     source.check(full=True)
@@ -420,6 +527,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     check_cancel(cancel)
                     streaming=request is not None and request.stream
                     h.require(not streaming or callable(emit),"HOLD_STREAM_SINK")
+                    progress("GENERATING")
                     receipt["requests_inference"]=1
                     receipt["real_dispatches"]=None  # unknown until a valid completion is observed
                     receipt["neural_inference"]="ATTEMPTED"
@@ -438,6 +546,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     source.check(full=True);runtime.check(full=True)
                     receipt["status"]="PILOT_COMPLETION_PENDING_RELEASE"
                 finally:
+                    progress("RELEASING")
                     try:
                         if proc is not None:
                             if assigned and proc.alive():
@@ -470,6 +579,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
         receipt["reason"]=reason if re.fullmatch(r"HOLD_[A-Z0-9_]+",reason) else type(exc).__name__
         if receipt["requests_inference"] and receipt["neural_inference"]!="COMPLETION_OBSERVED":
             receipt["neural_inference"]="HOLD_UNKNOWN_EFFECT"
+    progress("FINISHED" if receipt["status"]=="PILOT_COMPLETION_RELEASE_PASS" else "HOLD")
     return receipt
 
 

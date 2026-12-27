@@ -17,6 +17,7 @@ async function api(path,body){
 }
 function notice(text){$("notice").textContent=text||"";}
 function bubble(author,text,kind){
+  $("chat-hint")?.remove();
   const node=document.createElement("div");node.className="bubble "+kind;
   const label=document.createElement("strong");label.textContent=author;
   node.append(label,document.createTextNode(text));$("transcript").append(node);
@@ -31,10 +32,12 @@ function display(s){
   if(!s.roles){notice(s.status);return;}
   configured=s.status==="CONFIGURED_NOT_ADMITTED"||s.status==="BUSY";
   active=s.active;
+  const hint=$("chat-hint");if(hint)hint.textContent=configured?"Model configurat. Scrie un mesaj; admiterea se verifică înainte de inferență.":"Configurează un model în secțiunea Modele.";
+
   $("status").textContent=s.status;
   $("roles").replaceChildren();
   for(const [role,info] of Object.entries(s.roles)){
-    const el=document.createElement("span");el.textContent=role+" · "+(info.name||"indisponibil")+(info.name?" (neadmis)":"")+(info.duplicate_path?" · cale duplicată":"");$("roles").append(el);
+    const el=document.createElement("span");el.textContent=role+" · "+(info.name||"indisponibil")+(info.name?" (admitere la cerere)":"")+(info.duplicate_path?" · cale duplicată":"");$("roles").append(el);
   }
   const available=Object.keys(s.roles).filter(r=>s.roles[r].name);
   const sig=available.join(",");
@@ -51,7 +54,14 @@ function display(s){
   $("config").querySelectorAll("input,button").forEach(el=>el.disabled=active||s.status==="HOLD_RELEASE_UNCONFIRMED");
   const t=s.task||{};
   $("route").textContent=t.role?t.role+" · "+(t.device||"CPU")+" · "+(t.selection||""): "Nicio rută activă";
+  const phases={VERIFYING:"Verificare fișier și motor",ADMISSION:"Identitate și buget RAM/commit",LOADING:"Încărcare model",TOKENIZING:"Pregătire și tokenizare",GENERATING:"Generare",RELEASING:"Eliberare resurse",FINISHED:"Finalizat",HOLD:"Oprit înainte de confirmare"};
+  $("chat-progress").textContent=t.phase?(phases[t.phase]||t.phase)+" · context "+(t.context_tokens||"AUTO")+" · max "+(t.max_tokens||"—")+" tokeni":"";
   $("resources").replaceChildren();
+  const budget=t.diagnostics?.budget;
+  const mib=v=>Number.isFinite(v)?Math.round(v/1048576)+" MiB":"—";
+  if(t.diagnostics){metric("Identitate CPU",t.diagnostics.model_identity?.cpu?"verificată":"neconfirmată");metric("Volum model",t.diagnostics.model_identity?.volume?"verificat":"neconfirmat");metric("Volum lucru",t.diagnostics.work_identity?.volume?"verificat":"neconfirmat");metric("Tip mediu model",t.diagnostics.model_medium||"—");}
+  if(budget){metric("RAM disponibil",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit disponibil",mib(budget.commit_available_bytes));}
+
   metric("GPU",s.gpu||"—");
   metric("Configurare",s.settings||"—");
   metric("RAM proces",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
@@ -76,7 +86,11 @@ function display(s){
       if(pendingTurn?.id===t.id&&pendingTurn.context){
         historyMessages.push({role:"user",content:pendingTurn.prompt},{role:"assistant",content:t.completion.response});
       }
-    }else notice(t.reason||t.status);
+    }else {
+      const reasons={HOLD_CPU_HOST_IDENTITY:"Identitatea CPU/host nu a putut fi confirmată.",HOLD_MODEL_VOLUME_IDENTITY:"Identitatea volumului modelului lipsește.",HOLD_WORK_VOLUME_IDENTITY:"Identitatea volumului de lucru lipsește.",HOLD_COLD_JOB_HEADROOM:"RAM sau commit insuficient după rezerva sistemului. Închide aplicații sau selectează un model/context mai mic.",HOLD_CONTEXT_AUTO_BOUND:"Niciun profil disponibil nu poate cuprinde cererea și ieșirea solicitată. Redu istoricul sau tokenii generați.",HOLD_MODEL_CONTEXT_UNVERIFIED:"Contextul solicitat depășește metadatele verificate. Alege un profil mai mic.",HOLD_PROMPT_TOKEN_BOUND:"Mesajul și istoricul depășesc bugetul de context. Redu istoricul sau mărește profilul dacă resursele permit.",HOLD_RUNTIME_CONTEXT_UNVERIFIED:"Motorul nu a confirmat contextul modelului.",HOLD_MODEL_PROCESS_EXIT:"Motorul s-a închis în timpul încărcării. Compatibilitatea modelului sau capul de memorie pot fi cauza.",HOLD_MODEL_READY_TIMEOUT:"Motorul nu a devenit disponibil în timpul permis."};
+      const why=t.reason||t.status;
+      bubble("BCE · HOLD",(reasons[why]||why)+" ("+why+")","error");notice(why);
+    }
     pendingTurn=null;
   }
 }
@@ -86,16 +100,17 @@ $("config").addEventListener("submit",async e=>{
   const models={};for(const r of ["Rapid","Mediu","Complex"]){if($(r).value.trim())models[r]=$(r).value.trim();}
   try{const r=await api("/api/config",{archive:$("archive").value.trim(),work_dir:$("work").value.trim(),models,policy_dir:$("policy").value.trim()});if(r.roles){display(r);notice("Modele salvate. Admiterea are loc înainte de inferență.");openView("chat");loadConfig();}else notice(r.status);}catch(e){notice("Configurare nereușită");}
 });
+$("context-size").addEventListener("change",()=>{const max=Math.min(2048,(Number($("context-size").value)||4096)/2);$("max").max=String(max);if(Number($("max").value)>max)$("max").value=String(max);});
 $("mode").addEventListener("change",()=>{$("role").disabled=$("mode").value!=="manual";$("allow").hidden=$("mode").value!=="hybrid";});
 $("message").addEventListener("submit",async e=>{
   e.preventDefault();if(active||sending)return;notice("");$("send").disabled=true;sending=true;epoch++;
   const prompt=$("prompt").value;const mode=$("mode").value;
   const context=$("chat-mode").value==="context";
-  const body={mode,max_tokens:Number($("max").value),device:$("device").value,authorize:true,stream:$("stream").checked};
+  const body={mode,context_tokens:Number($("context-size").value),threads:Number($("threads").value),max_tokens:Number($("max").value),device:$("device").value,authorize:true,stream:$("stream").checked};
   if(context)body.messages=[...historyMessages,{role:"user",content:prompt}];else body.prompt=prompt;
   if(mode==="manual")body.role=$("role").value;
   if(mode==="hybrid")body.allowed=[...$("allow").querySelectorAll("input:checked")].map(x=>x.value);
-  try{const t=await api("/api/generate",body);if(t.id){pendingTurn={id:t.id,prompt,context};bubble("Tu",prompt,"user");$("prompt").value="";}else notice(t.status);}catch(e){notice("Cerere nereușită; fără retry");}finally{sending=false;}await refresh();
+  try{const t=await api("/api/generate",body);if(t.id){pendingTurn={id:t.id,prompt,context};bubble("Tu",prompt,"user");$("prompt").value="";}else {bubble("BCE · HOLD",t.status,"error");notice(t.status);}}catch(e){notice("Cerere nereușită; fără retry");}finally{sending=false;}await refresh();
 });
 $("stop").onclick=async()=>{try{const r=await api("/api/stop",{});notice(r.status);}catch(e){notice("Oprire neconfirmată");}};
 $("clear").onclick=()=>{if(active||sending)return;historyMessages=[];pendingTurn=null;$("transcript").replaceChildren();notice("Conversație nouă; contextul anterior nu va fi transmis.");};

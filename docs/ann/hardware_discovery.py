@@ -2,6 +2,8 @@
 import argparse
 import base64
 import csv
+import ctypes as C
+from ctypes import wintypes as W
 import json
 import os
 from pathlib import Path
@@ -143,6 +145,51 @@ class LinuxProbe:
                     inventory_scope="PCI_DISPLAY_ACCELERATOR_ONLY")
 
 
+def windows_volume(folder):
+    """Native resolved local volume GUID + serial; no drive-letter identity."""
+    if platform.system()!="Windows":
+        return None
+    try:
+        kernel=C.WinDLL("kernel32",use_last_error=True)
+        root=C.create_unicode_buffer(32768)
+        guid=C.create_unicode_buffer(1024)
+        serial=W.DWORD()
+        path=kernel.GetVolumePathNameW
+        path.argtypes=[W.LPCWSTR,W.LPWSTR,W.DWORD];path.restype=W.BOOL
+        volume=kernel.GetVolumeNameForVolumeMountPointW
+        volume.argtypes=[W.LPCWSTR,W.LPWSTR,W.DWORD];volume.restype=W.BOOL
+        info=kernel.GetVolumeInformationW
+        info.argtypes=[W.LPCWSTR,W.LPWSTR,W.DWORD,C.POINTER(W.DWORD),
+                       C.POINTER(W.DWORD),C.POINTER(W.DWORD),W.LPWSTR,W.DWORD]
+        info.restype=W.BOOL
+        if not path(str(folder),root,len(root)) or not volume(root.value,guid,len(guid)):
+            return None
+        if not guid.value.lower().startswith("\\\\?\\volume{") or not info(root.value,None,0,C.byref(serial),None,None,None,0):
+            return None
+        return h.identity(["windows-volume-guid-serial-v1",guid.value.casefold(),serial.value])
+    except (OSError,ValueError,AttributeError):
+        return None
+
+
+def windows_cpu_fallback():
+    """Read immutable local registry identifiers if CIM is unavailable."""
+    if platform.system()!="Windows":
+        return None,None
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"SOFTWARE\Microsoft\Cryptography",0,
+                            winreg.KEY_READ|winreg.KEY_WOW64_64KEY) as key:
+            machine=winreg.QueryValueEx(key,"MachineGuid")[0]
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+            cpu=winreg.QueryValueEx(key,"ProcessorNameString")[0]
+            ident=winreg.QueryValueEx(key,"Identifier")[0]
+        if all(type(v) is str and v.strip() for v in (machine,cpu,ident)):
+            return hashed(machine),[cpu.strip()]
+    except (OSError,ValueError,ImportError):
+        pass
+    return None,None
+
+
 class WindowsProbe:
     def collect(self, folder, run):
         # No caller-supplied script. Drive letter validated; UNC/mount points stay unknown.
@@ -151,7 +198,7 @@ class WindowsProbe:
                                                     "-Command",script]))
         info = ps("$ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8;"
                   "$p=@(Get-CimInstance Win32_Processor | Select-Object Name,ProcessorId);"
-                  "$g=@(Get-CimInstance Win32_VideoController | Select-Object Name,PNPDeviceID,DriverVersion);"
+                  "$g=$null;try{$g=@(Get-CimInstance Win32_VideoController | Select-Object Name,PNPDeviceID,DriverVersion)}catch{};"
                   "$m=(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Cryptography').MachineGuid;"
                   "@{cpu=$p;gpu=$g;machine=$m}|ConvertTo-Json -Depth 4 -Compress")
         info = info if isinstance(info,dict) else {}
@@ -178,8 +225,17 @@ class WindowsProbe:
                 storage = dict(medium=data.get("media") if data.get("media") in ("SSD","HDD") else "UNKNOWN",
                                volume_sha256=hashed(data.get("volume")),transport=data.get("bus") or "UNKNOWN",
                                source="Windows Storage volume/disk association")
-        return dict(cpu_model=[x.get("Name") for x in cpus] if cpus and all(x.get("Name") for x in cpus) else None,
-                    host_sha256=hashed(info.get("machine")),devices=devices,storage=storage,
+        native_volume=windows_volume(folder)
+        if native_volume:
+            storage.update(volume_sha256=native_volume,identity_source="WINDOWS_NATIVE_GUID_SERIAL")
+        cpu_model=[x.get("Name") for x in cpus] if cpus and all(x.get("Name") for x in cpus) else None
+        host_sha=hashed(info.get("machine"))
+        if not host_sha or not cpu_model:
+            fallback_host,fallback_cpu=windows_cpu_fallback()
+            host_sha=host_sha or fallback_host
+            cpu_model=cpu_model or fallback_cpu
+        return dict(cpu_model=cpu_model,
+                    host_sha256=host_sha,devices=devices,storage=storage,
                     inventory_scope="WINDOWS_VIDEO_CONTROLLERS")
 
 
@@ -252,9 +308,10 @@ def discover(folder, *, probe=None, run=command, resources=os_resources, system=
     # Missing NVIDIA telemetry on a detected NVIDIA device cannot be treated as absence.
     nvidia_detected = any("nvidia" in str(x.get("name","")).lower() or
                           str(x.get("name","")).startswith("0x10de:") for x in devices or [])
-    complete = bool(cpu["architecture"] and cpu["model"] and cpu["logical_cpus"] and total
-                    and h.digest(raw.get("host_sha256")) and devices is not None
-                    and (not nvidia_detected or nvidia))
+    cpu_complete = bool(cpu["architecture"] and cpu["model"] and cpu["logical_cpus"] and total
+                        and h.digest(raw.get("host_sha256")))
+    complete = cpu_complete and devices is not None and (not nvidia_detected or bool(nvidia))
+    cpu_identity=h.identity({k:stable[k] for k in ("os","cpu","host_sha256","ram_total")}) if cpu_complete else None
     volume = storage.get("volume_sha256")
     return dict(schema=SCHEMA, origin="HOST_METADATA_ONLY",os=os_info,cpu=cpu,
                 ram=dict(total_bytes=total,available_bytes=free,origin=budget.get("origin","UNKNOWN")),
@@ -262,6 +319,10 @@ def discover(folder, *, probe=None, run=command, resources=os_resources, system=
                     inventory_scope=raw.get("inventory_scope","UNKNOWN"),
                     api_capabilities={name:"NOT_QUALIFIED" for name in API_NAMES}),
                 hardware_sha256=h.identity(stable) if complete else None,
+                cpu_hardware_sha256=cpu_identity,
+                identity_presence=dict(cpu=bool(cpu_identity),host=h.digest(raw.get("host_sha256")),
+                                       volume=h.digest(volume),gpu_inventory=devices is not None,
+                                       gpu_telemetry=bool(nvidia)),
                 identity_status="VISIBLE_METADATA_BOUND" if complete else "HOLD_PARTIAL_IDENTITY",
                 volume_sha256=volume if h.digest(volume) else None,
                 engine_budget="UNKNOWN",admission="HOLD",real_dispatches=0,

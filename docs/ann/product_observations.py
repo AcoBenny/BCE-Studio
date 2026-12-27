@@ -41,7 +41,7 @@ def baseline(folder, identity):
                     or r.get("authority") is not False or r.get("policy_promotion") is not False
                     or r.get("release")!="OWNED_JOB_EXIT" or any(r.get(k)!=identity[k] for k in SCOPE)):continue
                 elapsed=r["wall_us"];tokens=r["tokens"]["tokens_predicted"]
-                if not h.integer(elapsed) or elapsed<=0 or type(tokens) is not int or not 1<=tokens<=128:continue
+                if not h.integer(elapsed) or elapsed<=0 or type(tokens) is not int or not 1<=tokens<=2048:continue
                 values.append((elapsed,tokens));seen.add(digest)
             except (OSError,ValueError,TypeError,KeyError,AttributeError):continue
     return dict(status="ADVISORY_MEASURED_HISTORY" if values else "NO_MEASURED_HISTORY",
