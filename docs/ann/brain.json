@@ -1440,14 +1440,14 @@
     {
       "id": "A22-04",
       "type": "task",
-      "status": "planned",
-      "summary": "READY FOR AUTHORIZATION: dedicated Windows Alpha22 marker-only workflow, versioned EXE/ZIP, bundled pinned CPU custody, 15 smoke gates plus native volume API regression. One public standard Windows-2022 job max 30 min only after explicit authorization and remaining cumulative USD 5 budget check. No marker changed/CI started.",
+      "status": "done",
+      "summary": "Windows Alpha 2.2 native build SUCCESS: one public standard Windows-2022 run 52100087091, 13/13 focused Windows including native volume identity, 15/15 clean extracted model-free smoke; pinned CPU + CPython bundled; release ann-alpha22-fa2d737573ee ZIP and SHA verified by independent release API. Physical response/GPU/Carrier/SPARK/Hermes NOT_RUN/HOLD independent.",
       "links": [
         "A22-01",
         "A22-02"
       ],
       "source": {
-        "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
+        "commit": "fa2d737573ee38a28c110d628a15bef83f8cd8be",
         "path": ".github/workflows/bce-ann-alpha22-build-once.yml"
       }
     },
@@ -1455,7 +1455,7 @@
       "id": "A22-01Q",
       "type": "task",
       "status": "planned",
-      "summary": "Owner physical qualification after Alpha22 package. Use only an existing configured GGUF, one short prompt with AUTO context and measured admit/release; record exact HOLD or genuine response and telemetry. Linux source sandbox cannot run pinned Windows engine. No automatic retry or performance claim.",
+      "summary": "READY OWNER LOCAL: extract verified Alpha22 ZIP, start EXE, configure existing single GGUF Rapid, AUTO context, 64–128 max output and one short prompt; record exact HOLD or real response, phases and Performance diagnostics, stop/close release. No model download, no automatic retry, no GPU performance claim.",
       "links": [
         "A22-04"
       ],

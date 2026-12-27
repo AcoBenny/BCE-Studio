@@ -1,0 +1,112 @@
+{
+  "schema": "BCE-ANN-A22-04-WINDOWS-BUILD-RECEIPT-1",
+  "authorized_parent": "a3e8c027b2c94a5badf56d365d9fea561164cd1a",
+  "source": "fa2d737573ee38a28c110d628a15bef83f8cd8be",
+  "workflow_run": 52100087091,
+  "job_id": 161098740418,
+  "runner": "windows-2022",
+  "job_max_minutes": 30,
+  "job_count": 1,
+  "conclusion": "success",
+  "focused_windows": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "real_native_volume_model_free": "PASS"
+  },
+  "build": {
+    "source": "fa2d737573ee38a28c110d628a15bef83f8cd8be",
+    "artifact": "BCE-ANN-Alpha22-Windows-x64.zip",
+    "sha256": "5f4cdbad693093e8a618493db7c234cda2a670752cf28b7d33d059cffd81aeca",
+    "bytes": 69540471,
+    "checks": {
+      "ui": true,
+      "auth": true,
+      "no_model": true,
+      "no_dispatch": true,
+      "hermes_empty": true,
+      "provider_identity": true,
+      "map_hold": true,
+      "hermes_stream_no_model": true,
+      "auto_runtime": true,
+      "private_defaults": true,
+      "single_role_no_zip": true,
+      "gpu_explicit_hold": true,
+      "context_profiles": true,
+      "context_bound": true,
+      "shutdown": true
+    },
+    "windows_native": true,
+    "actual_inference": "NOT_RUN",
+    "gpu": "HOLD"
+  },
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951831136",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-27T11:14:54Z",
+        "digest": "sha256:5f4cdbad693093e8a618493db7c234cda2a670752cf28b7d33d059cffd81aeca",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844u8pg",
+        "label": "",
+        "name": "BCE-ANN-Alpha22-Windows-x64.zip",
+        "size": 69540471,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T11:15:10Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha22-fa2d737573ee/BCE-ANN-Alpha22-Windows-x64.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951831133",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-27T11:14:54Z",
+        "digest": "sha256:8105f658439c928685b5bfafe83eaf58fd327d138f90721bb1e3a2d1a77e0a67",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844u8pd",
+        "label": "",
+        "name": "BCE-ANN-Alpha22-Windows-x64.zip.sha256",
+        "size": 99,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T11:14:54Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha22-fa2d737573ee/BCE-ANN-Alpha22-Windows-x64.zip.sha256"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951831135",
+        "contentType": "application/json",
+        "createdAt": "2026-12-27T11:14:54Z",
+        "digest": "sha256:3e0beba7e516d8987d9847b886d5da1d145a631f055f5491eb35c2f219263c8f",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844u8pf",
+        "label": "",
+        "name": "build-evidence.json",
+        "size": 723,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T11:14:54Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha22-fa2d737573ee/build-evidence.json"
+      }
+    ],
+    "isPrerelease": true,
+    "url": "https://github.com/AcoBenny/BCE-Studio/releases/tag/ann-alpha22-fa2d737573ee",
+    "independent_rest_readback": "MATCH_PRERELEASE_NOT_DRAFT_SIZE_DIGEST_UPLOADED"
+  },
+  "graphify": {
+    "g01": "FRESH",
+    "g02": "FRESH",
+    "source_inventory_unchanged": true
+  },
+  "billing": {
+    "public_standard_runner": true,
+    "expected_incremental_compute_usd": 0,
+    "actual_account_invoice": "NOT_ACCESSIBLE",
+    "paid_fallback": false
+  },
+  "warning": "Checkout pinned action Node.js 20 deprecated, runner forced Node.js 24; successful, non-blocking.",
+  "scope": {
+    "exe_in_zip": "PACKAGED_PE_X64_MANIFEST_AND_RUNNER_SMOKE_PASS",
+    "model_inference": "NOT_RUN",
+    "GPU": "HOLD",
+    "Carrier_SPARK": "HOLD",
+    "Hermes_physical": "NOT_RUN",
+    "models_downloaded": 0
+  }
+}
