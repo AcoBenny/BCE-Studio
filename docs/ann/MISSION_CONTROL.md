@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 25/34 done. Ready: 2. In progress: 0. Waiting: 4.
+Tasks: 25/38 done. Ready: 4. In progress: 0. Waiting: 6.
 
 ## In Progress
 
@@ -14,6 +14,8 @@ None.
 |---|---|---|---|---|---|
 | A2-02 | partial | Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference. | A2-01 |  | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/alpha_pilot.py) |
 | A21-03 | partial | Explicit AUTO/CPU/GPU device contract, AUTO CPU candidate only, explicit GPU HOLD, single configured role AUTO, guarded existing CPU chat/stream/stop/release retained. No GPU runtime authorized or verified, no physical CPU/GPU inference or Hermes run. Physical acceptance separate. | A21-01, A21-02 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_controller.py) |
+| A22-01 | planned | P0 physical feedback: split host/volume/medium HOLD, CPU-scoped real identity and resource admission independent of GPU/SSD policy, precise diagnostics; preserve held files, Job cap and release. First bounded real owner CPU reply if admitted. | A21-04 |  | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/alpha_pilot.py) |
+| A22-03 | planned | Independent concrete GPU provider and Gemma 4 adaptive topology; maintain actual device/allocator/VRAM admission and operator-control gates, no fake speed or fallback; separately authorized acquisition if needed. | A21-04 |  | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/model_map.py) |
 
 ## Waiting
 
@@ -23,6 +25,8 @@ None.
 | A2-04 | partial | Header-only model map diagnostics plus held full fingerprint at execution; structural or separately scoped opaque native CPU route; Navigator/Governor selection preserved. Carrier/SPARK actual operator control and measured adaptive route optimization HOLD. | A2-03 | A2-03 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_controller.py) |
 | A2-05 | partial | Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows focused observation test PASS (run 52077456130). | A2-04 | A2-04 | [80917f3e](https://github.com/AcoBenny/BCE-Studio/blob/80917f3edb084f015b5987aeb38ed79bbd2df1ea/docs/ann/product_observations.py) |
 | A2-06 | partial | Five functional UI views, contextual tab memory, actual stream delta display and opt-in bounded Hermes multi-message/SSE localhost. HTTP fixture and asset checks PASS; visual browser interaction and actual Hermes/runtime NOT\_RUN. | A2-03, A2-04, A2-05 | A2-03, A2-04, A2-05 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_server.py) |
+| A22-02 | planned | Product-configurable admitted context/output/thread profiles, consistent request/template/stream bounds and actionable phase UI. Remove stale hint and clipped device selector. | A22-01 | A22-01 | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/product_controller.py) |
+| A22-04 | planned | Versioned portable Windows CPU recovery from A22-01/02, no manual ZIP, clean smoke and permanent release; explicit one job authorization required. GPU/physical acceptance separate. | A22-01, A22-02 | A22-01, A22-02 | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/package_alpha.py) |
 
 ## Blocked
 

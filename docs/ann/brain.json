@@ -1397,6 +1397,59 @@
         "commit": "1d477e00ba34b211cd3ef8693e2402d18e017db6",
         "path": ".github/workflows/bce-ann-alpha21-build-once.yml"
       }
+    },
+    {
+      "id": "A22-01",
+      "type": "task",
+      "status": "planned",
+      "summary": "P0 physical feedback: split host/volume/medium HOLD, CPU-scoped real identity and resource admission independent of GPU/SSD policy, precise diagnostics; preserve held files, Job cap and release. First bounded real owner CPU reply if admitted.",
+      "links": [
+        "A21-04"
+      ],
+      "source": {
+        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "path": "docs/ann/alpha_pilot.py"
+      }
+    },
+    {
+      "id": "A22-02",
+      "type": "task",
+      "status": "planned",
+      "summary": "Product-configurable admitted context/output/thread profiles, consistent request/template/stream bounds and actionable phase UI. Remove stale hint and clipped device selector.",
+      "links": [
+        "A22-01"
+      ],
+      "source": {
+        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "path": "docs/ann/product_controller.py"
+      }
+    },
+    {
+      "id": "A22-03",
+      "type": "task",
+      "status": "planned",
+      "summary": "Independent concrete GPU provider and Gemma 4 adaptive topology; maintain actual device/allocator/VRAM admission and operator-control gates, no fake speed or fallback; separately authorized acquisition if needed.",
+      "links": [
+        "A21-04"
+      ],
+      "source": {
+        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "path": "docs/ann/model_map.py"
+      }
+    },
+    {
+      "id": "A22-04",
+      "type": "task",
+      "status": "planned",
+      "summary": "Versioned portable Windows CPU recovery from A22-01/02, no manual ZIP, clean smoke and permanent release; explicit one job authorization required. GPU/physical acceptance separate.",
+      "links": [
+        "A22-01",
+        "A22-02"
+      ],
+      "source": {
+        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "path": "docs/ann/package_alpha.py"
+      }
     }
   ]
 }
