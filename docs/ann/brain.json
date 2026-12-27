@@ -1147,14 +1147,14 @@
     {
       "id": "A2-02",
       "type": "task",
-      "status": "planned",
-      "summary": "Persist private configuration and revalidate; provider identity and real CPU/GPU admission. GPU HOLD without actual engine budget.",
+      "status": "partial",
+      "summary": "Private atomic Windows configuration persistence, validated restoration, authenticated UI config/session refresh source PASS; alternative provider and actual GPU admission remain HOLD; owner desktop offline.",
       "links": [
         "A2-01"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "85af7195f87493f51803c282bed316b1d803cc29",
+        "path": "docs/ann/product_settings.py"
       }
     },
     {
@@ -1248,6 +1248,19 @@
       ],
       "source": {
         "commit": "d68b7ba87534acac0b8fb74ea7e5cb883168960d",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-047",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Four new persistence cases and impacted HTTP test PASS; JS syntax PASS; clean source package 6/6 smoke PASS. Graphify 697/838 FRESH locally and all 14 remote blobs verified; physical GPU/inference NOT_RUN, owner desktop offline.",
+      "links": [
+        "A2-02"
+      ],
+      "source": {
+        "commit": "c169e820a31c865e664f8fc2a218678b67b0984e",
         "path": "docs/graphify/g02/receipt.json"
       }
     }
