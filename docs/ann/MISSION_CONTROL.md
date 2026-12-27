@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 24/34 done. Ready: 3. In progress: 0. Waiting: 4.
+Tasks: 24/34 done. Ready: 2. In progress: 0. Waiting: 4.
 
 ## In Progress
 
@@ -14,7 +14,6 @@ None.
 |---|---|---|---|---|---|
 | A2-02 | partial | Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference. | A2-01 |  | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/alpha_pilot.py) |
 | A21-03 | partial | Explicit AUTO/CPU/GPU device contract, AUTO CPU candidate only, explicit GPU HOLD, single configured role AUTO, guarded existing CPU chat/stream/stop/release retained. No GPU runtime authorized or verified, no physical CPU/GPU inference or Hermes run. Physical acceptance separate. | A21-01, A21-02 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_controller.py) |
-| A21-04 | planned | Windows Alpha 2.1 build workflow prepared, no marker/CI. CPU engine Git custody, source model-free package 13/13 smoke. Ready for separately authorized one standard Windows job; GPU/physical acceptance not a gate. | A21-01, A21-02 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/.github/workflows/bce-ann-alpha21-build-once.yml) |
 
 ## Waiting
 
@@ -30,6 +29,7 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-13Q | blocked | Windows Alpha delivered; await owner local compatible GGUF and exact existing b13667 llama.cpp CPU archive on Windows. One bounded real completion and owned-process release, then additional actually configured role/GPU/Hermes paths only if admitted. Physical inference, performance, learning and GPU NOT\_RUN; no replay/research needed. | ANS-13 |  | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/ALPHA_PILOT.md) |
+| A21-04 | blocked | Authorized Windows run 52088523724: 5/5 focused PASS, packing BLOCKED at HOLD\_RUNTIME\_LICENSE before native launcher; release skipped. Reproduced Git CRLF conversion of pinned license locally, fixed exact byte custody via -text attributes, checkout + engine staging PASS. Actual Windows retry NOT\_RUN and requires explicit single-job authorization. Previous source smoke 13/13 retained. | A21-01, A21-02 |  | [779f8672](https://github.com/AcoBenny/BCE-Studio/blob/779f86722876ff67355281d489f6acf26a8f772c/.github/workflows/bce-ann-alpha21-build-once.yml) |
 
 ## Parked
 

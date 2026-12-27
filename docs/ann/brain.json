@@ -1387,14 +1387,14 @@
     {
       "id": "A21-04",
       "type": "task",
-      "status": "planned",
-      "summary": "Windows Alpha 2.1 build workflow prepared, no marker/CI. CPU engine Git custody, source model-free package 13/13 smoke. Ready for separately authorized one standard Windows job; GPU/physical acceptance not a gate.",
+      "status": "blocked",
+      "summary": "Authorized Windows run 52088523724: 5/5 focused PASS, packing BLOCKED at HOLD_RUNTIME_LICENSE before native launcher; release skipped. Reproduced Git CRLF conversion of pinned license locally, fixed exact byte custody via -text attributes, checkout + engine staging PASS. Actual Windows retry NOT_RUN and requires explicit single-job authorization. Previous source smoke 13/13 retained.",
       "links": [
         "A21-01",
         "A21-02"
       ],
       "source": {
-        "commit": "bd998a9e1d938decd6dcf206c3b9608583931e3d",
+        "commit": "779f86722876ff67355281d489f6acf26a8f772c",
         "path": ".github/workflows/bce-ann-alpha21-build-once.yml"
       }
     }
