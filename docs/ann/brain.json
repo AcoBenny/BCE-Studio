@@ -1347,40 +1347,40 @@
     {
       "id": "A21-01",
       "type": "task",
-      "status": "planned",
-      "summary": "Trusted pinned CPU runtime custody, automatic package-relative discovery; preserve digest/ABI checks; no manual ZIP for normal launch. Engine-only acquisition requires separate authorization if existing custody unavailable.",
+      "status": "done",
+      "summary": "Pinned CPU b13667 acquired once; exact archive/server hashes and MIT/LLVM notices verified; 46 bounded custody chunks uploaded with exact Git object SHA; clean source package auto detects CPU runtime, configures one GGUF without manual ZIP. Real inference not run.",
       "links": [
         "A2-07"
       ],
       "source": {
-        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
-        "path": "docs/ann/package_alpha.py"
+        "commit": "bd998a9e1d938decd6dcf206c3b9608583931e3d",
+        "path": "docs/ann/product_runtime.py"
       }
     },
     {
       "id": "A21-02",
       "type": "task",
-      "status": "planned",
-      "summary": "Correct private workspace separation, model role onboarding and persisted settings; explicit found/compatible/admitted states, actual storage volume and nonblocking UNKNOWN, real visual UI checks.",
+      "status": "done",
+      "summary": "Source onboarding: automatic private app work/policy dirs, legacy model path not reused, single model optional roles, separate runtime candidate status, persistent restore, hardware against actual work/policy volume; source/model-free HTTP and fixtures pass. Actual Windows visual and SSD classification remain NOT_RUN/UNKNOWN on owner.",
       "links": [
         "A2-07"
       ],
       "source": {
-        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "commit": "bd998a9e1d938decd6dcf206c3b9608583931e3d",
         "path": "docs/ann/ann_ui.js"
       }
     },
     {
       "id": "A21-03",
       "type": "task",
-      "status": "planned",
-      "summary": "Real CPU/GPU provider admission and explicit AUTO/CPU/GPU selection; bounded real contextual chat, native streaming, stop/release; unavailable GPU remains independent HOLD, owner physical gate separate.",
+      "status": "partial",
+      "summary": "Explicit AUTO/CPU/GPU device contract, AUTO CPU candidate only, explicit GPU HOLD, single configured role AUTO, guarded existing CPU chat/stream/stop/release retained. No GPU runtime authorized or verified, no physical CPU/GPU inference or Hermes run. Physical acceptance separate.",
       "links": [
         "A21-01",
         "A21-02"
       ],
       "source": {
-        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
+        "commit": "bd998a9e1d938decd6dcf206c3b9608583931e3d",
         "path": "docs/ann/product_controller.py"
       }
     },
@@ -1388,15 +1388,14 @@
       "id": "A21-04",
       "type": "task",
       "status": "planned",
-      "summary": "Versioned Windows x64 self-contained CPU runtime Alpha 2.1, clean no-manual-ZIP UI smoke, checksum/license/diagnostic and permanent release; no Windows job without specific authorization. Physical acceptance reported separately.",
+      "summary": "Windows Alpha 2.1 build workflow prepared, no marker/CI. CPU engine Git custody, source model-free package 13/13 smoke. Ready for separately authorized one standard Windows job; GPU/physical acceptance not a gate.",
       "links": [
         "A21-01",
-        "A21-02",
-        "A21-03"
+        "A21-02"
       ],
       "source": {
-        "commit": "45263cc6bf3851f0ce334c917cd6d67335f09d8d",
-        "path": "docs/ann/package_alpha.py"
+        "commit": "bd998a9e1d938decd6dcf206c3b9608583931e3d",
+        "path": ".github/workflows/bce-ann-alpha21-build-once.yml"
       }
     }
   ]

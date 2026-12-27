@@ -289,35 +289,56 @@
 
 ## docs/ann/product_server.py
 
-- L25–35:0 `Server` (ClassDef)
-- L29–35:4 `Server.__init__` (FunctionDef)
-- L38–209:0 `Handler` (ClassDef)
-- L39–40:4 `Handler.log_message` (FunctionDef)
-- L42–55:4 `Handler.send` (FunctionDef)
-- L57–66:4 `Handler.permitted` (FunctionDef)
-- L68–90:4 `Handler.do_GET` (FunctionDef)
-- L92–102:4 `Handler.body` (FunctionDef)
-- L104–168:4 `Handler.do_POST` (FunctionDef)
-- L171–209:4 `Handler.hermes_stream` (FunctionDef)
-- L175–178:8 `Handler.hermes_stream.send_event` (FunctionDef)
-- L179–181:8 `Handler.hermes_stream.chunk` (FunctionDef)
-- L212–248:0 `main` (FunctionDef)
+- L26–36:0 `Server` (ClassDef)
+- L30–36:4 `Server.__init__` (FunctionDef)
+- L39–213:0 `Handler` (ClassDef)
+- L40–41:4 `Handler.log_message` (FunctionDef)
+- L43–56:4 `Handler.send` (FunctionDef)
+- L58–67:4 `Handler.permitted` (FunctionDef)
+- L69–91:4 `Handler.do_GET` (FunctionDef)
+- L93–103:4 `Handler.body` (FunctionDef)
+- L105–172:4 `Handler.do_POST` (FunctionDef)
+- L175–213:4 `Handler.hermes_stream` (FunctionDef)
+- L179–182:8 `Handler.hermes_stream.send_event` (FunctionDef)
+- L183–185:8 `Handler.hermes_stream.chunk` (FunctionDef)
+- L216–257:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_product_server`
-- L38 G01 `docs_ann_product_server_handler`
-- L92 G01 `docs_ann_product_server_handler_body`
-- L68 G01 `docs_ann_product_server_handler_do_get`
-- L104 G01 `docs_ann_product_server_handler_do_post`
-- L171 G01 `docs_ann_product_server_handler_hermes_stream`
-- L179 G01 `docs_ann_product_server_handler_hermes_stream_chunk`
-- L175 G01 `docs_ann_product_server_handler_hermes_stream_send_event`
-- L39 G01 `docs_ann_product_server_handler_log_message`
-- L57 G01 `docs_ann_product_server_handler_permitted`
-- L42 G01 `docs_ann_product_server_handler_send`
-- L212 G01 `docs_ann_product_server_main`
+- L39 G01 `docs_ann_product_server_handler`
+- L93 G01 `docs_ann_product_server_handler_body`
+- L69 G01 `docs_ann_product_server_handler_do_get`
+- L105 G01 `docs_ann_product_server_handler_do_post`
+- L175 G01 `docs_ann_product_server_handler_hermes_stream`
+- L183 G01 `docs_ann_product_server_handler_hermes_stream_chunk`
+- L179 G01 `docs_ann_product_server_handler_hermes_stream_send_event`
+- L40 G01 `docs_ann_product_server_handler_log_message`
+- L58 G01 `docs_ann_product_server_handler_permitted`
+- L43 G01 `docs_ann_product_server_handler_send`
+- L216 G01 `docs_ann_product_server_main`
 - L1 G01 `docs_ann_product_server_rationale_1`
-- L172 G01 `docs_ann_product_server_rationale_172`
-- L25 G01 `docs_ann_product_server_server`
-- L29 G01 `docs_ann_product_server_server_init`
+- L176 G01 `docs_ann_product_server_rationale_176`
+- L26 G01 `docs_ann_product_server_server`
+- L30 G01 `docs_ann_product_server_server_init`
+
+## docs/ann/test_alpha21.py
+
+- L10–72:0 `Alpha21Tests` (ClassDef)
+- L11–20:4 `Alpha21Tests.setUp` (FunctionDef)
+- L22–25:4 `Alpha21Tests.controller` (FunctionDef)
+- L27–32:4 `Alpha21Tests.test_missing_and_tampered_runtime` (FunctionDef)
+- L34–46:4 `Alpha21Tests.test_single_model_default_workspace_and_restore` (FunctionDef)
+- L48–54:4 `Alpha21Tests.test_legacy_work_not_reused` (FunctionDef)
+- L56–66:4 `Alpha21Tests.test_gpu_hold_and_auto_cpu_candidate` (FunctionDef)
+- L68–72:4 `Alpha21Tests.test_custody_parts_fail_closed` (FunctionDef)
+- L1 G01 `docs_ann_test_alpha21`
+- L10 G01 `docs_ann_test_alpha21_alpha21tests`
+- L22 G01 `docs_ann_test_alpha21_alpha21tests_controller`
+- L11 G01 `docs_ann_test_alpha21_alpha21tests_setup`
+- L68 G01 `docs_ann_test_alpha21_alpha21tests_test_custody_parts_fail_closed`
+- L56 G01 `docs_ann_test_alpha21_alpha21tests_test_gpu_hold_and_auto_cpu_candidate`
+- L48 G01 `docs_ann_test_alpha21_alpha21tests_test_legacy_work_not_reused`
+- L27 G01 `docs_ann_test_alpha21_alpha21tests_test_missing_and_tampered_runtime`
+- L34 G01 `docs_ann_test_alpha21_alpha21tests_test_single_model_default_workspace_and_restore`
+- L1 G01 `docs_ann_test_alpha21_rationale_1`
 
 ## docs/ann/test_brain.py
 

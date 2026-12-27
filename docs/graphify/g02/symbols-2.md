@@ -3,6 +3,9 @@
 ## .github/workflows/bce-ann-alpha2-build-once.yml
 
 
+## .github/workflows/bce-ann-alpha21-build-once.yml
+
+
 ## .github/workflows/bce-ann07b-real-model-once.yml
 
 
@@ -228,24 +231,24 @@
 
 ## docs/ann/package_alpha.py
 
-- L29–30:0 `digest` (FunctionDef)
-- L33–36:0 `manifest` (FunctionDef)
-- L39–45:0 `verify` (FunctionDef)
-- L48–53:0 `pe_x64` (FunctionDef)
-- L56–90:0 `stage` (FunctionDef)
-- L93–133:0 `smoke` (FunctionDef)
-- L110–116:12 `smoke.request` (FunctionDef)
-- L136–162:0 `main` (FunctionDef)
+- L30–31:0 `digest` (FunctionDef)
+- L34–37:0 `manifest` (FunctionDef)
+- L40–46:0 `verify` (FunctionDef)
+- L49–54:0 `pe_x64` (FunctionDef)
+- L57–96:0 `stage` (FunctionDef)
+- L99–148:0 `smoke` (FunctionDef)
+- L116–122:12 `smoke.request` (FunctionDef)
+- L151–189:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_package_alpha`
-- L29 G01 `docs_ann_package_alpha_digest`
-- L136 G01 `docs_ann_package_alpha_main`
-- L33 G01 `docs_ann_package_alpha_manifest`
-- L48 G01 `docs_ann_package_alpha_pe_x64`
+- L30 G01 `docs_ann_package_alpha_digest`
+- L151 G01 `docs_ann_package_alpha_main`
+- L34 G01 `docs_ann_package_alpha_manifest`
+- L49 G01 `docs_ann_package_alpha_pe_x64`
 - L1 G01 `docs_ann_package_alpha_rationale_1`
-- L93 G01 `docs_ann_package_alpha_smoke`
-- L110 G01 `docs_ann_package_alpha_smoke_request`
-- L56 G01 `docs_ann_package_alpha_stage`
-- L39 G01 `docs_ann_package_alpha_verify`
+- L99 G01 `docs_ann_package_alpha_smoke`
+- L116 G01 `docs_ann_package_alpha_smoke_request`
+- L57 G01 `docs_ann_package_alpha_stage`
+- L40 G01 `docs_ann_package_alpha_verify`
 
 ## docs/ann/product_discovery.py
 
