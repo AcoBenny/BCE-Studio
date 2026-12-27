@@ -1,0 +1,57 @@
+{
+  "source_commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+  "source_tree": "bc133c575e0bbe6b29cf16d2cad70b6ac04c1fe5",
+  "source_mirror_commit": "7bbefaf36f511315334902ed9a89bfc3202fdf77",
+  "graph_commit": "614236ebca69839e35ec5ec7d1676d98b8fff6cd",
+  "graph_tree": "d2eee08966b60b6c16692b03c78539b5bfccd00b",
+  "graphify": {
+    "g01": "FRESH",
+    "g02": "FRESH",
+    "g02_files": 850,
+    "parsed": 11,
+    "reused": 839,
+    "verified_remote_blobs": 17
+  },
+  "tests": {
+    "focused_pass": 7,
+    "windows_native_skip": 1,
+    "js_syntax": "PASS",
+    "chromium_fixture": "NOT_RUN: /usr/lib/chromium/chromium absent",
+    "prior_affected_tests_pass": 4
+  },
+  "clean_source_smoke": {
+    "source": "7bbefaf36f511315334902ed9a89bfc3202fdf77",
+    "artifact": "BCE-ANN-Alpha23-Source-Portable.zip",
+    "sha256": "5125cf52ed8f2f1fbd419cd857a4916fb85448cda83310e01b3dd6046afe876d",
+    "bytes": 27804382,
+    "checks": {
+      "ui": true,
+      "auth": true,
+      "no_model": true,
+      "no_dispatch": true,
+      "hermes_empty": true,
+      "provider_identity": true,
+      "map_hold": true,
+      "hermes_stream_no_model": true,
+      "auto_runtime": true,
+      "private_defaults": true,
+      "single_role_no_zip": true,
+      "gpu_explicit_hold": true,
+      "context_profiles": true,
+      "context_bound": true,
+      "live_activity_ui": true,
+      "live_activity_contract": true,
+      "shutdown": true
+    },
+    "windows_native": false,
+    "actual_inference": "NOT_RUN",
+    "gpu": "HOLD"
+  },
+  "physical_inference": "NOT_RUN",
+  "owner_observed": "HOLD_GOVERNOR_REVALIDATION",
+  "physical_failed_predicate": "UNKNOWN",
+  "windows_ci": "NOT_RUN; dedicated workflow prepared, no marker",
+  "gpu": "HOLD",
+  "carrier_spark": "HOLD",
+  "costs_incurred_for_ci_usd": 0
+}

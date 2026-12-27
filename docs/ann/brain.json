@@ -1454,13 +1454,66 @@
     {
       "id": "A22-01Q",
       "type": "task",
-      "status": "planned",
-      "summary": "READY OWNER LOCAL: extract verified Alpha22 ZIP, start EXE, configure existing single GGUF Rapid, AUTO context, 64–128 max output and one short prompt; record exact HOLD or real response, phases and Performance diagnostics, stop/close release. No model download, no automatic retry, no GPU performance claim.",
+      "status": "parked",
+      "summary": "Owner reproduced HOLD_GOVERNOR_REVALIDATION before confirmed first response on Alpha22, exact failed predicate not exposed. Superseded by A23-01/A23-01Q; retain historical Windows bundle smoke PASS, no physical inference claim.",
       "links": [
         "A22-04"
       ],
       "source": {
         "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
+        "path": "docs/ann/ALPHA_PRODUCT.md"
+      }
+    },
+    {
+      "id": "A23-01",
+      "type": "task",
+      "status": "done",
+      "summary": "Source fix: 256 MiB startup cushion above unchanged RAM/commit floors; both live admission gates retained; exact failing predicate/stage and sample. Small fluctuation and larger HOLD/release fixtures PASS. Physical cause not proven; A23-01Q separate.",
+      "links": [
+        "A22-04"
+      ],
+      "source": {
+        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+        "path": "docs/ann/alpha_pilot.py"
+      }
+    },
+    {
+      "id": "A23-02",
+      "type": "task",
+      "status": "done",
+      "summary": "Source: activity animation, real hash progress, timer, CPU/RAM/process measurements, admission VRAM snapshot, actual stream chunks, native summary only if available, precise HOLD and idle terminal. 7 focused PASS, 1 Windows-only SKIP, 17/17 clean source smoke; Chromium interaction unavailable (binary absent).",
+      "links": [
+        "A23-01"
+      ],
+      "source": {
+        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+        "path": "docs/ann/product_controller.py"
+      }
+    },
+    {
+      "id": "A23-03",
+      "type": "task",
+      "status": "planned",
+      "summary": "READY dedicated Windows Alpha23 one-job workflow with pinned existing motor, x64 launcher, clean smoke, ZIP and SHA. Explicit authorization and budget verification required; no marker updated/CI run yet.",
+      "links": [
+        "A23-01",
+        "A23-02"
+      ],
+      "source": {
+        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
+        "path": ".github/workflows/bce-ann-alpha23-build-once.yml"
+      }
+    },
+    {
+      "id": "A23-01Q",
+      "type": "task",
+      "status": "planned",
+      "summary": "Owner existing Gemma4 E2B Q4_0 Rapid CPU AUTO context 64 max, one short prompt; record first actual response or exact HOLD phase and diagnostics, stop/release. No model download, no automatic retry; real GPU/adaptive qualification independent.",
+      "links": [
+        "A23-03"
+      ],
+      "source": {
+        "commit": "611e05b1ab3b09543a0ae496dd7f314b149bd87f",
         "path": "docs/ann/ALPHA_PRODUCT.md"
       }
     }
