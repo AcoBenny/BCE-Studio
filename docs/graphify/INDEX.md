@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 854 |
+| docs | 888 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -151,7 +151,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_gguf_integration.py` — 14 / 48
 - `app/tests/test_start_center.py` — 12 / 31
 - `app/win_supervision.py` — 10 / 20
-- `docs/ann/alpha_pilot.py` — 37 / 148
+- `docs/ann/alpha_pilot.py` — 46 / 172
 - `docs/ann/ann_ui.css` — 0 / 0
 - `docs/ann/ann_ui.js` — 12 / 27
 - `docs/ann/backend_bridge.py` — 42 / 122
@@ -159,8 +159,8 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/brain.py` — 22 / 69
 - `docs/ann/ggml_native_probe.py` — 10 / 44
 - `docs/ann/gguf_metadata_probe.py` — 20 / 37
-- `docs/ann/hardware_discovery.py` — 26 / 80
-- `docs/ann/hardware_governor.py` — 33 / 76
+- `docs/ann/hardware_discovery.py` — 30 / 92
+- `docs/ann/hardware_governor.py` — 33 / 77
 - `docs/ann/local_preflight.py` — 12 / 50
 - `docs/ann/local_registration.py` — 7 / 33
 - `docs/ann/model_map.py` — 18 / 50
@@ -169,7 +169,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 28 / 91
 - `docs/ann/product_chat.py` — 6 / 9
-- `docs/ann/product_controller.py` — 23 / 76
+- `docs/ann/product_controller.py` — 24 / 78
 - `docs/ann/product_discovery.py` — 5 / 16
 - `docs/ann/product_observations.py` — 3 / 12
 - `docs/ann/product_runtime.py` — 9 / 26
@@ -179,6 +179,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/real_model_probe.py` — 32 / 133
 - `docs/ann/retrieval.py` — 17 / 59
 - `docs/ann/test_alpha21.py` — 10 / 26
+- `docs/ann/test_alpha22.py` — 20 / 87
 - `docs/ann/test_alpha_pilot.py` — 27 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
 - `docs/ann/test_brain.py` — 17 / 38

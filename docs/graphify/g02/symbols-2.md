@@ -236,12 +236,12 @@
 - L40–46:0 `verify` (FunctionDef)
 - L49–54:0 `pe_x64` (FunctionDef)
 - L57–96:0 `stage` (FunctionDef)
-- L99–148:0 `smoke` (FunctionDef)
+- L99–153:0 `smoke` (FunctionDef)
 - L116–122:12 `smoke.request` (FunctionDef)
-- L151–189:0 `main` (FunctionDef)
+- L156–196:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_package_alpha`
 - L30 G01 `docs_ann_package_alpha_digest`
-- L151 G01 `docs_ann_package_alpha_main`
+- L156 G01 `docs_ann_package_alpha_main`
 - L34 G01 `docs_ann_package_alpha_manifest`
 - L49 G01 `docs_ann_package_alpha_pe_x64`
 - L1 G01 `docs_ann_package_alpha_rationale_1`
@@ -260,6 +260,49 @@
 - L62 G01 `docs_ann_product_discovery_hardware`
 - L14 G01 `docs_ann_product_discovery_plain_path`
 - L1 G01 `docs_ann_product_discovery_rationale_1`
+
+## docs/ann/test_alpha22.py
+
+- L23–142:0 `Recovery` (ClassDef)
+- L24–28:4 `Recovery.flow` (FunctionDef)
+- L30–39:4 `Recovery.test_cpu_identity_missing_gpu` (FunctionDef)
+- L31–33:8 `Recovery.test_cpu_identity_missing_gpu.Partial` (ClassDef)
+- L32–33:12 `Recovery.test_cpu_identity_missing_gpu.Partial.collect` (FunctionDef)
+- L41–49:4 `Recovery.test_native_volume_fallback_not_medium_guess` (FunctionDef)
+- L42–44:8 `Recovery.test_native_volume_fallback_not_medium_guess.Folder` (ClassDef)
+- L44–44:12 `Recovery.test_native_volume_fallback_not_medium_guess.Folder.__str__` (FunctionDef)
+- L51–58:4 `Recovery.test_unknown_medium_cpu_owned_job_and_gpu_separate` (FunctionDef)
+- L60–64:4 `Recovery.test_missing_model_volume_no_job` (FunctionDef)
+- L66–71:4 `Recovery.test_missing_work_volume_no_job` (FunctionDef)
+- L73–80:4 `Recovery.test_scope_and_ram_floors` (FunctionDef)
+- L82–91:4 `Recovery.test_context_profiles_bound_and_exact_flags` (FunctionDef)
+- L93–102:4 `Recovery.test_context_runtime_attestation_and_opaque_model` (FunctionDef)
+- L95–98:8 `Recovery.test_context_runtime_attestation_and_opaque_model.get` (FunctionDef)
+- L104–109:4 `Recovery.test_context_excess_no_dispatch` (FunctionDef)
+- L111–118:4 `Recovery.test_expanded_sse_still_bounded` (FunctionDef)
+- L120–129:4 `Recovery.test_auto_profile_and_no_fit` (FunctionDef)
+- L131–137:4 `Recovery.test_generic_cpu_scope_stays_hold_for_unknown_medium` (FunctionDef)
+- L140–142:4 `Recovery.test_real_native_volume_identity_model_free` (FunctionDef)
+- L1 G01 `docs_ann_test_alpha22`
+- L1 G01 `docs_ann_test_alpha22_rationale_1`
+- L23 G01 `docs_ann_test_alpha22_recovery`
+- L24 G01 `docs_ann_test_alpha22_recovery_flow`
+- L120 G01 `docs_ann_test_alpha22_recovery_test_auto_profile_and_no_fit`
+- L104 G01 `docs_ann_test_alpha22_recovery_test_context_excess_no_dispatch`
+- L82 G01 `docs_ann_test_alpha22_recovery_test_context_profiles_bound_and_exact_flags`
+- L93 G01 `docs_ann_test_alpha22_recovery_test_context_runtime_attestation_and_opaque_model`
+- L95 G01 `docs_ann_test_alpha22_recovery_test_context_runtime_attestation_and_opaque_model_get`
+- L30 G01 `docs_ann_test_alpha22_recovery_test_cpu_identity_missing_gpu`
+- L32 G01 `docs_ann_test_alpha22_recovery_test_cpu_identity_missing_gpu_collect`
+- L111 G01 `docs_ann_test_alpha22_recovery_test_expanded_sse_still_bounded`
+- L131 G01 `docs_ann_test_alpha22_recovery_test_generic_cpu_scope_stays_hold_for_unknown_medium`
+- L60 G01 `docs_ann_test_alpha22_recovery_test_missing_model_volume_no_job`
+- L66 G01 `docs_ann_test_alpha22_recovery_test_missing_work_volume_no_job`
+- L41 G01 `docs_ann_test_alpha22_recovery_test_native_volume_fallback_not_medium_guess`
+- L44 G01 `docs_ann_test_alpha22_recovery_test_native_volume_fallback_not_medium_guess_str`
+- L140 G01 `docs_ann_test_alpha22_recovery_test_real_native_volume_identity_model_free`
+- L73 G01 `docs_ann_test_alpha22_recovery_test_scope_and_ram_floors`
+- L51 G01 `docs_ann_test_alpha22_recovery_test_unknown_medium_cpu_owned_job_and_gpu_separate`
 
 ## docs/ann/test_backend_bridge.py
 
