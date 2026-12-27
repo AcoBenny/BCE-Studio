@@ -450,7 +450,7 @@
 
 ## docs/ann/product_observations.py
 
-- L16–48:0 `baseline` (FunctionDef)
+- L16–50:0 `baseline` (FunctionDef)
 - L1 G01 `docs_ann_product_observations`
 - L16 G01 `docs_ann_product_observations_baseline`
 - L1 G01 `docs_ann_product_observations_rationale_1`
