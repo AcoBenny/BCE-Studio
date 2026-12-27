@@ -1,0 +1,54 @@
+{
+  "schema": "BCE-ANN-A22-01-02-SOURCE-RECEIPT-1",
+  "source_commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
+  "source_tree": "c4586d73c504030d49901a80b8cc04d30974eabb",
+  "local_source_commit": "18cd85a24070eb58996b77175826bba96aa2ed6b",
+  "graph_commit": "c7815abaa05d90886fecc25ec81f86867f8dd35f",
+  "graph_tree": "4a8ed314f87ba52a49f79e7ddfb2b6000c7e306a",
+  "graph_inventory_sha256": "c22f101de1e2c235ca2ec1df5d91e4b36a9dd7b6264d96fe2502c0b50bdbf63e",
+  "graphify": {
+    "g01": "FRESH",
+    "g02": "FRESH",
+    "files": 847,
+    "parsed": 14,
+    "reused": 833
+  },
+  "focused": {
+    "passed": 14,
+    "skipped_windows_native_volume": 1,
+    "failed": 0,
+    "fixture_scope": "CONTROL_FLOW_NOT_PHYSICAL_INFERENCE"
+  },
+  "source_smoke": {
+    "source": "18cd85a24070eb58996b77175826bba96aa2ed6b",
+    "artifact": "BCE-ANN-Alpha22-Source-Portable.zip",
+    "sha256": "3c508ff6b649c8faf78f9589cd5dc7cbcd13a4fc31a43f96f817a5013458e675",
+    "bytes": 27799821,
+    "checks": {
+      "ui": true,
+      "auth": true,
+      "no_model": true,
+      "no_dispatch": true,
+      "hermes_empty": true,
+      "provider_identity": true,
+      "map_hold": true,
+      "hermes_stream_no_model": true,
+      "auto_runtime": true,
+      "private_defaults": true,
+      "single_role_no_zip": true,
+      "gpu_explicit_hold": true,
+      "context_profiles": true,
+      "context_bound": true,
+      "shutdown": true
+    },
+    "windows_native": false,
+    "actual_inference": "NOT_RUN",
+    "gpu": "HOLD"
+  },
+  "physical_inference": "NOT_RUN_LINUX_NO_WINDOWS_PROVIDER",
+  "gpu": "HOLD_NO_ENGINE_GPU_ADMISSION",
+  "ci_jobs_started": 0,
+  "additional_ci_cost_usd": 0,
+  "model_downloads": 0,
+  "windows_build": "READY_AWAIT_AUTHORIZATION"
+}

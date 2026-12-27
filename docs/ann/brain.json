@@ -1401,26 +1401,26 @@
     {
       "id": "A22-01",
       "type": "task",
-      "status": "planned",
-      "summary": "P0 physical feedback: split host/volume/medium HOLD, CPU-scoped real identity and resource admission independent of GPU/SSD policy, precise diagnostics; preserve held files, Job cap and release. First bounded real owner CPU reply if admitted.",
+      "status": "done",
+      "summary": "SOURCE recovery: separate CPU host identity, native volume GUID/serial, independent model/work volumes, scoped UNKNOWN medium route preserving RAM/commit floors and owned Job cap; specific diagnostics and bounded adaptive cap. Fixture evidence only; real first response is A22-01Q, NOT_RUN.",
       "links": [
         "A21-04"
       ],
       "source": {
-        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
         "path": "docs/ann/alpha_pilot.py"
       }
     },
     {
       "id": "A22-02",
       "type": "task",
-      "status": "planned",
-      "summary": "Product-configurable admitted context/output/thread profiles, consistent request/template/stream bounds and actionable phase UI. Remove stale hint and clipped device selector.",
+      "status": "done",
+      "summary": "SOURCE recovery: AUTO/explicit 256–4096 context, output <=2048 and <=half effective context, checked header/runtime tokenization, exact workload/flags, bounded SSE, phase and actionable chat/diagnostic UI. 14 focused PASS + 1 Windows-only SKIP and 15/15 clean source HTTP smoke; physical chat NOT_RUN.",
       "links": [
         "A22-01"
       ],
       "source": {
-        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
+        "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
         "path": "docs/ann/product_controller.py"
       }
     },
@@ -1441,14 +1441,27 @@
       "id": "A22-04",
       "type": "task",
       "status": "planned",
-      "summary": "Versioned portable Windows CPU recovery from A22-01/02, no manual ZIP, clean smoke and permanent release; explicit one job authorization required. GPU/physical acceptance separate.",
+      "summary": "READY FOR AUTHORIZATION: dedicated Windows Alpha22 marker-only workflow, versioned EXE/ZIP, bundled pinned CPU custody, 15 smoke gates plus native volume API regression. One public standard Windows-2022 job max 30 min only after explicit authorization and remaining cumulative USD 5 budget check. No marker changed/CI started.",
       "links": [
         "A22-01",
         "A22-02"
       ],
       "source": {
-        "commit": "8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6",
-        "path": "docs/ann/package_alpha.py"
+        "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
+        "path": ".github/workflows/bce-ann-alpha22-build-once.yml"
+      }
+    },
+    {
+      "id": "A22-01Q",
+      "type": "task",
+      "status": "planned",
+      "summary": "Owner physical qualification after Alpha22 package. Use only an existing configured GGUF, one short prompt with AUTO context and measured admit/release; record exact HOLD or genuine response and telemetry. Linux source sandbox cannot run pinned Windows engine. No automatic retry or performance claim.",
+      "links": [
+        "A22-04"
+      ],
+      "source": {
+        "commit": "e26686c6eb13a7718f49450494f6cdbd8824e532",
+        "path": "docs/ann/ALPHA_PRODUCT.md"
       }
     }
   ]

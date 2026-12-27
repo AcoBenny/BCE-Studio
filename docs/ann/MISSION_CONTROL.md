@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 25/38 done. Ready: 4. In progress: 0. Waiting: 6.
+Tasks: 27/39 done. Ready: 4. In progress: 0. Waiting: 5.
 
 ## In Progress
 
@@ -14,8 +14,8 @@ None.
 |---|---|---|---|---|---|
 | A2-02 | partial | Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference. | A2-01 |  | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/alpha_pilot.py) |
 | A21-03 | partial | Explicit AUTO/CPU/GPU device contract, AUTO CPU candidate only, explicit GPU HOLD, single configured role AUTO, guarded existing CPU chat/stream/stop/release retained. No GPU runtime authorized or verified, no physical CPU/GPU inference or Hermes run. Physical acceptance separate. | A21-01, A21-02 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_controller.py) |
-| A22-01 | planned | P0 physical feedback: split host/volume/medium HOLD, CPU-scoped real identity and resource admission independent of GPU/SSD policy, precise diagnostics; preserve held files, Job cap and release. First bounded real owner CPU reply if admitted. | A21-04 |  | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/alpha_pilot.py) |
 | A22-03 | planned | Independent concrete GPU provider and Gemma 4 adaptive topology; maintain actual device/allocator/VRAM admission and operator-control gates, no fake speed or fallback; separately authorized acquisition if needed. | A21-04 |  | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/model_map.py) |
+| A22-04 | planned | READY FOR AUTHORIZATION: dedicated Windows Alpha22 marker-only workflow, versioned EXE/ZIP, bundled pinned CPU custody, 15 smoke gates plus native volume API regression. One public standard Windows-2022 job max 30 min only after explicit authorization and remaining cumulative USD 5 budget check. No marker changed/CI started. | A22-01, A22-02 |  | [e26686c6](https://github.com/AcoBenny/BCE-Studio/blob/e26686c6eb13a7718f49450494f6cdbd8824e532/.github/workflows/bce-ann-alpha22-build-once.yml) |
 
 ## Waiting
 
@@ -25,8 +25,7 @@ None.
 | A2-04 | partial | Header-only model map diagnostics plus held full fingerprint at execution; structural or separately scoped opaque native CPU route; Navigator/Governor selection preserved. Carrier/SPARK actual operator control and measured adaptive route optimization HOLD. | A2-03 | A2-03 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_controller.py) |
 | A2-05 | partial | Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows focused observation test PASS (run 52077456130). | A2-04 | A2-04 | [80917f3e](https://github.com/AcoBenny/BCE-Studio/blob/80917f3edb084f015b5987aeb38ed79bbd2df1ea/docs/ann/product_observations.py) |
 | A2-06 | partial | Five functional UI views, contextual tab memory, actual stream delta display and opt-in bounded Hermes multi-message/SSE localhost. HTTP fixture and asset checks PASS; visual browser interaction and actual Hermes/runtime NOT\_RUN. | A2-03, A2-04, A2-05 | A2-03, A2-04, A2-05 | [a9078239](https://github.com/AcoBenny/BCE-Studio/blob/a9078239a0c8e978366a65c21e2880d8090125c3/docs/ann/product_server.py) |
-| A22-02 | planned | Product-configurable admitted context/output/thread profiles, consistent request/template/stream bounds and actionable phase UI. Remove stale hint and clipped device selector. | A22-01 | A22-01 | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/product_controller.py) |
-| A22-04 | planned | Versioned portable Windows CPU recovery from A22-01/02, no manual ZIP, clean smoke and permanent release; explicit one job authorization required. GPU/physical acceptance separate. | A22-01, A22-02 | A22-01, A22-02 | [8561c44f](https://github.com/AcoBenny/BCE-Studio/blob/8561c44f7c9a3bebf735e94b49c7c84c96e4c0b6/docs/ann/package_alpha.py) |
+| A22-01Q | planned | Owner physical qualification after Alpha22 package. Use only an existing configured GGUF, one short prompt with AUTO context and measured admit/release; record exact HOLD or genuine response and telemetry. Linux source sandbox cannot run pinned Windows engine. No automatic retry or performance claim. | A22-04 | A22-04 | [e26686c6](https://github.com/AcoBenny/BCE-Studio/blob/e26686c6eb13a7718f49450494f6cdbd8824e532/docs/ann/ALPHA_PRODUCT.md) |
 
 ## Blocked
 
@@ -70,6 +69,8 @@ None.
 | A21-01 | done | Pinned CPU b13667 acquired once; exact archive/server hashes and MIT/LLVM notices verified; 46 bounded custody chunks uploaded with exact Git object SHA; clean source package auto detects CPU runtime, configures one GGUF without manual ZIP. Real inference not run. | A2-07 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_runtime.py) |
 | A21-02 | done | Source onboarding: automatic private app work/policy dirs, legacy model path not reused, single model optional roles, separate runtime candidate status, persistent restore, hardware against actual work/policy volume; source/model-free HTTP and fixtures pass. Actual Windows visual and SSD classification remain NOT\_RUN/UNKNOWN on owner. | A2-07 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/ann_ui.js) |
 | A21-04 | done | Windows Alpha 2.1 recovery run 52090831074 SUCCESS: 5/5 focused Windows, 13/13 clean extracted native smoke, bundled pinned CPU engine and Python, no manual ZIP config, x64 launcher and ZIP SHA verified. Durable public prerelease ann-alpha21-1d477e00ba34, uploaded asset digest matches runner. Physical inference/GPU/Hermes/Carrier/SPARK remain separate HOLD/NOT\_RUN. | A21-01, A21-02 |  | [1d477e00](https://github.com/AcoBenny/BCE-Studio/blob/1d477e00ba34b211cd3ef8693e2402d18e017db6/.github/workflows/bce-ann-alpha21-build-once.yml) |
+| A22-01 | done | SOURCE recovery: separate CPU host identity, native volume GUID/serial, independent model/work volumes, scoped UNKNOWN medium route preserving RAM/commit floors and owned Job cap; specific diagnostics and bounded adaptive cap. Fixture evidence only; real first response is A22-01Q, NOT\_RUN. | A21-04 |  | [e26686c6](https://github.com/AcoBenny/BCE-Studio/blob/e26686c6eb13a7718f49450494f6cdbd8824e532/docs/ann/alpha_pilot.py) |
+| A22-02 | done | SOURCE recovery: AUTO/explicit 256–4096 context, output &lt;=2048 and &lt;=half effective context, checked header/runtime tokenization, exact workload/flags, bounded SSE, phase and actionable chat/diagnostic UI. 14 focused PASS + 1 Windows-only SKIP and 15/15 clean source HTTP smoke; physical chat NOT\_RUN. | A22-01 |  | [e26686c6](https://github.com/AcoBenny/BCE-Studio/blob/e26686c6eb13a7718f49450494f6cdbd8824e532/docs/ann/product_controller.py) |
 
 ## Ideas
 
