@@ -1187,7 +1187,7 @@
       "id": "A2-05",
       "type": "task",
       "status": "partial",
-      "summary": "Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows NOT_RUN.",
+      "summary": "Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows focused observation test PASS (run 52077456130).",
       "links": [
         "A2-04"
       ],
@@ -1214,14 +1214,15 @@
     {
       "id": "A2-07",
       "type": "task",
-      "status": "blocked",
-      "summary": "One authorized public standard Windows-2022 job 52076937874 failed pre-build (8/9 focused tests PASS, observation identity count 0 != 1). EXE, ZIP, clean Windows smoke and release NOT_RUN. Source correction 80917f3e passed targeted local regression; post-fix Windows verification pending new authorization, no automatic retry.",
+      "status": "done",
+      "summary": "Experimental Windows x64 build and packaging scope DONE: authorized recovery run 52077456130 (9/9 Windows tests, 9/9 actual clean extraction smoke, native x64 PE launcher, bundled CPython, manifest, ZIP SHA256 matched release API and verified permanent prerelease). Actual owner inference, GPU/residency/Carrier/SPARK and Hermes physical acceptance remain separate HOLD/NOT_RUN; A2-06 physical qualification does not gate this experimental package per owner.",
       "links": [
-        "A2-06"
+        "A2-01",
+        "E-052"
       ],
       "source": {
-        "commit": "a7cf66bb08791337f95a3aac7747c287eba6726b",
-        "path": "docs/ann/windows-alpha2-build.request"
+        "commit": "2ee2517aa7a2fb7a832cf70c91c93c0aa6246d26",
+        "path": ".github/workflows/bce-ann-alpha2-build-once.yml"
       }
     },
     {
@@ -1326,6 +1327,21 @@
       "source": {
         "commit": "8c3deeb01dc7b527eebe1ba359648e8b73201778",
         "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-052",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Public standard Windows recovery run 52077456130 job 161026034752 SUCCESS, 9/9 focused Windows tests, 9/9 native clean-extract model-free HTTP smoke, launcher PE x64 plus bundled Python, ZIP 41851007 bytes SHA256 c3dee83b82d2fede370f4aae4221ebec6ecf33c9ddfc6dee53970e480e45b5d1 matches release API asset digest. Permanent prerelease ann-alpha2-2ee2517aa7a2, all three uploaded assets confirmed by gh release view. EXE inside ZIP, individual manifest hash not extracted, independent client download NOT_RUN. One additional job, no paid job requested or second attempt, billing receipt unavailable. Physical acceptance separate.",
+      "links": [
+        "A2-05",
+        "A2-06",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "2ee2517aa7a2fb7a832cf70c91c93c0aa6246d26",
+        "path": ".github/workflows/bce-ann-alpha2-build-once.yml"
       }
     }
   ]

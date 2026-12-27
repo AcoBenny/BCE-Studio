@@ -1,0 +1,99 @@
+{
+  "schema": "BCE-ANN-ALPHA2-WINDOWS-BUILD-RECEIPT-1",
+  "request_parent": "67edc636295116d993329c6ac6514f962faaa49f",
+  "run_id": 52077456130,
+  "job_id": 161026034752,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52077456130",
+  "runner": "windows-2022",
+  "repository_visibility": "public",
+  "jobs_executed": 1,
+  "job_limit_minutes": 30,
+  "conclusion": "success",
+  "focused_windows_tests": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9
+  },
+  "build_evidence": {
+    "source": "2ee2517aa7a2fb7a832cf70c91c93c0aa6246d26",
+    "artifact": "BCE-ANN-Alpha2-Windows-x64.zip",
+    "sha256": "c3dee83b82d2fede370f4aae4221ebec6ecf33c9ddfc6dee53970e480e45b5d1",
+    "bytes": 41851007,
+    "checks": {
+      "ui": true,
+      "auth": true,
+      "no_model": true,
+      "no_dispatch": true,
+      "hermes_empty": true,
+      "provider_hold": true,
+      "map_hold": true,
+      "hermes_stream_no_model": true,
+      "shutdown": true
+    },
+    "windows_native": true,
+    "actual_inference": "NOT_RUN",
+    "gpu": "HOLD"
+  },
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951017632",
+        "contentType": "application/zip",
+        "createdAt": "2026-12-27T07:51:15Z",
+        "digest": "sha256:c3dee83b82d2fede370f4aae4221ebec6ecf33c9ddfc6dee53970e480e45b5d1",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844r2Cg",
+        "label": "",
+        "name": "BCE-ANN-Alpha2-Windows-x64.zip",
+        "size": 41851007,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T07:51:17Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha2-2ee2517aa7a2/BCE-ANN-Alpha2-Windows-x64.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951017635",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-27T07:51:15Z",
+        "digest": "sha256:dab7c6230be5eb87621a55319ffef5ba13476fb9ea8b73607ae2383bffc8ec95",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844r2Cj",
+        "label": "",
+        "name": "BCE-ANN-Alpha2-Windows-x64.zip.sha256",
+        "size": 98,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T07:51:15Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha2-2ee2517aa7a2/BCE-ANN-Alpha2-Windows-x64.zip.sha256"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/AcoBenny/BCE-Studio/releases/assets/951017634",
+        "contentType": "application/json",
+        "createdAt": "2026-12-27T07:51:15Z",
+        "digest": "sha256:47d2c3910a8339fa6caee288b9fe6a11ea38be9f597143a52794eeb020b39f23",
+        "downloadCount": 0,
+        "id": "RA_kwDOWPfKm844r2Ci",
+        "label": "",
+        "name": "build-evidence.json",
+        "size": 536,
+        "state": "uploaded",
+        "updatedAt": "2026-12-27T07:51:15Z",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/ann-alpha2-2ee2517aa7a2/build-evidence.json"
+      }
+    ],
+    "isPrerelease": true,
+    "url": "https://github.com/AcoBenny/BCE-Studio/releases/tag/ann-alpha2-2ee2517aa7a2"
+  },
+  "launcher": "BCE-ANN-Alpha2.exe",
+  "launcher_pe_x64": "PASS_BY_PACKAGER",
+  "launcher_sha256": "IN_PACKAGE_MANIFEST_NOT_SEPARATELY_EXTRACTED",
+  "release_zip_digest_match": true,
+  "independent_client_download": "NOT_RUN",
+  "actual_inference": "NOT_RUN",
+  "gpu": "HOLD",
+  "residency": "HOLD",
+  "carrier_spark": "HOLD",
+  "owner_hermes": "NOT_RUN",
+  "visual_browser": "NOT_RUN",
+  "paid_job_requested": false,
+  "billing_receipt": "UNAVAILABLE",
+  "cost_policy": "FREE_FIRST_PUBLIC_STANDARD"
+}
