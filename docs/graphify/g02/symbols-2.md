@@ -236,12 +236,12 @@
 - L40–46:0 `verify` (FunctionDef)
 - L49–54:0 `pe_x64` (FunctionDef)
 - L57–96:0 `stage` (FunctionDef)
-- L99–153:0 `smoke` (FunctionDef)
+- L99–158:0 `smoke` (FunctionDef)
 - L116–122:12 `smoke.request` (FunctionDef)
-- L156–196:0 `main` (FunctionDef)
+- L161–203:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_package_alpha`
 - L30 G01 `docs_ann_package_alpha_digest`
-- L156 G01 `docs_ann_package_alpha_main`
+- L161 G01 `docs_ann_package_alpha_main`
 - L34 G01 `docs_ann_package_alpha_manifest`
 - L49 G01 `docs_ann_package_alpha_pe_x64`
 - L1 G01 `docs_ann_package_alpha_rationale_1`
@@ -303,6 +303,41 @@
 - L140 G01 `docs_ann_test_alpha22_recovery_test_real_native_volume_identity_model_free`
 - L73 G01 `docs_ann_test_alpha22_recovery_test_scope_and_ram_floors`
 - L51 G01 `docs_ann_test_alpha22_recovery_test_unknown_medium_cpu_owned_job_and_gpu_separate`
+
+## docs/ann/test_alpha23.py
+
+- L19–128:0 `Recovery` (ClassDef)
+- L20–29:4 `Recovery.flow` (FunctionDef)
+- L25–27:8 `Recovery.flow.model` (FunctionDef)
+- L31–43:4 `Recovery.test_startup_cushion_handles_small_realistic_drop` (FunctionDef)
+- L33–34:8 `Recovery.test_startup_cushion_handles_small_realistic_drop.memory` (FunctionDef)
+- L45–56:4 `Recovery.test_larger_drop_precise_hold_no_resume` (FunctionDef)
+- L47–48:8 `Recovery.test_larger_drop_precise_hold_no_resume.memory` (FunctionDef)
+- L58–65:4 `Recovery.test_minimum_and_reserves_not_reduced` (FunctionDef)
+- L67–82:4 `Recovery.test_hash_progress_matches_exact_digest_and_cancel` (FunctionDef)
+- L78–80:12 `Recovery.test_hash_progress_matches_exact_digest_and_cancel.progress` (FunctionDef)
+- L84–93:4 `Recovery.test_activity_hash_and_no_fake_reasoning` (FunctionDef)
+- L95–98:4 `Recovery.test_cpu_telemetry_counter_math` (FunctionDef)
+- L101–105:4 `Recovery.test_windows_host_cpu_ram_model_free` (FunctionDef)
+- L107–128:4 `Recovery.test_controller_activity_and_terminal_idle` (FunctionDef)
+- L113–118:12 `Recovery.test_controller_activity_and_terminal_idle.fake` (FunctionDef)
+- L1 G01 `docs_ann_test_alpha23`
+- L1 G01 `docs_ann_test_alpha23_rationale_1`
+- L19 G01 `docs_ann_test_alpha23_recovery`
+- L20 G01 `docs_ann_test_alpha23_recovery_flow`
+- L25 G01 `docs_ann_test_alpha23_recovery_flow_model`
+- L84 G01 `docs_ann_test_alpha23_recovery_test_activity_hash_and_no_fake_reasoning`
+- L107 G01 `docs_ann_test_alpha23_recovery_test_controller_activity_and_terminal_idle`
+- L113 G01 `docs_ann_test_alpha23_recovery_test_controller_activity_and_terminal_idle_fake`
+- L95 G01 `docs_ann_test_alpha23_recovery_test_cpu_telemetry_counter_math`
+- L67 G01 `docs_ann_test_alpha23_recovery_test_hash_progress_matches_exact_digest_and_cancel`
+- L78 G01 `docs_ann_test_alpha23_recovery_test_hash_progress_matches_exact_digest_and_cancel_progress`
+- L45 G01 `docs_ann_test_alpha23_recovery_test_larger_drop_precise_hold_no_resume`
+- L47 G01 `docs_ann_test_alpha23_recovery_test_larger_drop_precise_hold_no_resume_memory`
+- L58 G01 `docs_ann_test_alpha23_recovery_test_minimum_and_reserves_not_reduced`
+- L31 G01 `docs_ann_test_alpha23_recovery_test_startup_cushion_handles_small_realistic_drop`
+- L33 G01 `docs_ann_test_alpha23_recovery_test_startup_cushion_handles_small_realistic_drop_memory`
+- L101 G01 `docs_ann_test_alpha23_recovery_test_windows_host_cpu_ram_model_free`
 
 ## docs/ann/test_backend_bridge.py
 

@@ -6,6 +6,9 @@
 ## .github/workflows/bce-ann-alpha22-build-once.yml
 
 
+## .github/workflows/bce-ann-alpha23-build-once.yml
+
+
 ## .github/workflows/bce-ann07b-options-once.yml
 
 
@@ -414,51 +417,57 @@
 
 ## docs/ann/product_controller.py
 
-- L24–25:0 `hold` (FunctionDef)
-- L28–37:0 `local_path` (FunctionDef)
-- L40–57:0 `choose` (FunctionDef)
-- L60–329:0 `Controller` (ClassDef)
-- L61–81:4 `Controller.__init__` (FunctionDef)
-- L83–84:4 `Controller.busy` (FunctionDef)
-- L86–98:4 `Controller.status` (FunctionDef)
-- L100–110:4 `Controller.configuration` (FunctionDef)
-- L112–157:4 `Controller.configure` (FunctionDef)
-- L159–168:4 `Controller.hardware` (FunctionDef)
-- L170–184:4 `Controller.inspect_model` (FunctionDef)
-- L186–196:4 `Controller.provider` (FunctionDef)
-- L198–236:4 `Controller.generate` (FunctionDef)
-- L238–270:4 `Controller._execute` (FunctionDef)
-- L240–243:12 `Controller._execute.emit` (FunctionDef)
-- L244–246:12 `Controller._execute.phase` (FunctionDef)
-- L273–292:4 `Controller._observe` (FunctionDef)
-- L294–297:4 `Controller.snapshot` (FunctionDef)
-- L299–302:4 `Controller.stop_task` (FunctionDef)
-- L304–309:4 `Controller.stop` (FunctionDef)
-- L311–318:4 `Controller.close` (FunctionDef)
-- L320–329:4 `Controller.wait` (FunctionDef)
+- L25–26:0 `hold` (FunctionDef)
+- L29–38:0 `local_path` (FunctionDef)
+- L41–58:0 `choose` (FunctionDef)
+- L61–382:0 `Controller` (ClassDef)
+- L62–82:4 `Controller.__init__` (FunctionDef)
+- L84–85:4 `Controller.busy` (FunctionDef)
+- L87–95:4 `Controller._task_view` (FunctionDef)
+- L97–109:4 `Controller.status` (FunctionDef)
+- L111–121:4 `Controller.configuration` (FunctionDef)
+- L123–168:4 `Controller.configure` (FunctionDef)
+- L170–179:4 `Controller.hardware` (FunctionDef)
+- L181–195:4 `Controller.inspect_model` (FunctionDef)
+- L197–207:4 `Controller.provider` (FunctionDef)
+- L209–249:4 `Controller.generate` (FunctionDef)
+- L251–323:4 `Controller._execute` (FunctionDef)
+- L253–271:8 `Controller._execute.monitor` (FunctionDef)
+- L275–280:12 `Controller._execute.emit` (FunctionDef)
+- L281–286:12 `Controller._execute.phase` (FunctionDef)
+- L287–294:12 `Controller._execute.activity` (FunctionDef)
+- L326–345:4 `Controller._observe` (FunctionDef)
+- L347–350:4 `Controller.snapshot` (FunctionDef)
+- L352–355:4 `Controller.stop_task` (FunctionDef)
+- L357–362:4 `Controller.stop` (FunctionDef)
+- L364–371:4 `Controller.close` (FunctionDef)
+- L373–382:4 `Controller.wait` (FunctionDef)
 - L1 G01 `docs_ann_product_controller`
-- L40 G01 `docs_ann_product_controller_choose`
-- L60 G01 `docs_ann_product_controller_controller`
-- L83 G01 `docs_ann_product_controller_controller_busy`
-- L311 G01 `docs_ann_product_controller_controller_close`
-- L100 G01 `docs_ann_product_controller_controller_configuration`
-- L112 G01 `docs_ann_product_controller_controller_configure`
-- L238 G01 `docs_ann_product_controller_controller_execute`
-- L240 G01 `docs_ann_product_controller_controller_execute_emit`
-- L244 G01 `docs_ann_product_controller_controller_execute_phase`
-- L198 G01 `docs_ann_product_controller_controller_generate`
-- L159 G01 `docs_ann_product_controller_controller_hardware`
-- L61 G01 `docs_ann_product_controller_controller_init`
-- L170 G01 `docs_ann_product_controller_controller_inspect_model`
-- L273 G01 `docs_ann_product_controller_controller_observe`
-- L186 G01 `docs_ann_product_controller_controller_provider`
-- L294 G01 `docs_ann_product_controller_controller_snapshot`
-- L86 G01 `docs_ann_product_controller_controller_status`
-- L304 G01 `docs_ann_product_controller_controller_stop`
-- L299 G01 `docs_ann_product_controller_controller_stop_task`
-- L320 G01 `docs_ann_product_controller_controller_wait`
-- L24 G01 `docs_ann_product_controller_hold`
-- L28 G01 `docs_ann_product_controller_local_path`
+- L41 G01 `docs_ann_product_controller_choose`
+- L61 G01 `docs_ann_product_controller_controller`
+- L84 G01 `docs_ann_product_controller_controller_busy`
+- L364 G01 `docs_ann_product_controller_controller_close`
+- L111 G01 `docs_ann_product_controller_controller_configuration`
+- L123 G01 `docs_ann_product_controller_controller_configure`
+- L251 G01 `docs_ann_product_controller_controller_execute`
+- L287 G01 `docs_ann_product_controller_controller_execute_activity`
+- L275 G01 `docs_ann_product_controller_controller_execute_emit`
+- L253 G01 `docs_ann_product_controller_controller_execute_monitor`
+- L281 G01 `docs_ann_product_controller_controller_execute_phase`
+- L209 G01 `docs_ann_product_controller_controller_generate`
+- L170 G01 `docs_ann_product_controller_controller_hardware`
+- L62 G01 `docs_ann_product_controller_controller_init`
+- L181 G01 `docs_ann_product_controller_controller_inspect_model`
+- L326 G01 `docs_ann_product_controller_controller_observe`
+- L197 G01 `docs_ann_product_controller_controller_provider`
+- L347 G01 `docs_ann_product_controller_controller_snapshot`
+- L97 G01 `docs_ann_product_controller_controller_status`
+- L357 G01 `docs_ann_product_controller_controller_stop`
+- L352 G01 `docs_ann_product_controller_controller_stop_task`
+- L87 G01 `docs_ann_product_controller_controller_task_view`
+- L373 G01 `docs_ann_product_controller_controller_wait`
+- L25 G01 `docs_ann_product_controller_hold`
+- L29 G01 `docs_ann_product_controller_local_path`
 - L1 G01 `docs_ann_product_controller_rationale_1`
 
 ## docs/ann/product_observations.py
