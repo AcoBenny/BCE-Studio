@@ -228,6 +228,49 @@
 - L139 G01 `docs_ann_test_alpha_pilot_alphatests_test_wrong_alias_never_dispatches_and_releases`
 - L1 G01 `docs_ann_test_alpha_pilot_rationale_1`
 
+## docs/ann/test_product_chat.py
+
+- L22–24:0 `Response` (ClassDef)
+- L24–24:4 `Response.getheader` (FunctionDef)
+- L26–27:0 `events` (FunctionDef)
+- L29–139:0 `ChatTests` (ClassDef)
+- L30–34:4 `ChatTests.test_message_order_and_total_bounds` (FunctionDef)
+- L36–42:4 `ChatTests.test_native_stream_preserves_deltas_and_terminal_metrics` (FunctionDef)
+- L44–51:4 `ChatTests.test_native_stream_disconnect_cancel_malformed_no_success` (FunctionDef)
+- L53–57:4 `ChatTests.flow` (FunctionDef)
+- L59–75:4 `ChatTests.test_pilot_templates_and_dispatches_exact_token_ids` (FunctionDef)
+- L61–69:8 `ChatTests.test_pilot_templates_and_dispatches_exact_token_ids.posts` (FunctionDef)
+- L77–90:4 `ChatTests.test_template_absent_and_overflow_never_dispatch` (FunctionDef)
+- L83–86:8 `ChatTests.test_template_absent_and_overflow_never_dispatch.posts` (FunctionDef)
+- L92–101:4 `ChatTests.test_unknown_topology_is_opaque_not_structural_or_sharded` (FunctionDef)
+- L103–109:4 `ChatTests.test_opaque_route_same_guard_and_release` (FunctionDef)
+- L111–139:4 `ChatTests.test_actual_loopback_hermes_sse_and_provider_map` (FunctionDef)
+- L118–123:12 `ChatTests.test_actual_loopback_hermes_sse_and_provider_map.call` (FunctionDef)
+- L129–132:16 `ChatTests.test_actual_loopback_hermes_sse_and_provider_map.execute` (FunctionDef)
+- L142–159:0 `ObservationTests` (ClassDef)
+- L143–159:4 `ObservationTests.test_exact_scope_digest_release_and_advisory_only` (FunctionDef)
+- L1 G01 `docs_ann_test_product_chat`
+- L29 G01 `docs_ann_test_product_chat_chattests`
+- L53 G01 `docs_ann_test_product_chat_chattests_flow`
+- L111 G01 `docs_ann_test_product_chat_chattests_test_actual_loopback_hermes_sse_and_provider_map`
+- L118 G01 `docs_ann_test_product_chat_chattests_test_actual_loopback_hermes_sse_and_provider_map_call`
+- L129 G01 `docs_ann_test_product_chat_chattests_test_actual_loopback_hermes_sse_and_provider_map_execute`
+- L30 G01 `docs_ann_test_product_chat_chattests_test_message_order_and_total_bounds`
+- L44 G01 `docs_ann_test_product_chat_chattests_test_native_stream_disconnect_cancel_malformed_no_success`
+- L36 G01 `docs_ann_test_product_chat_chattests_test_native_stream_preserves_deltas_and_terminal_metrics`
+- L103 G01 `docs_ann_test_product_chat_chattests_test_opaque_route_same_guard_and_release`
+- L59 G01 `docs_ann_test_product_chat_chattests_test_pilot_templates_and_dispatches_exact_token_ids`
+- L61 G01 `docs_ann_test_product_chat_chattests_test_pilot_templates_and_dispatches_exact_token_ids_posts`
+- L77 G01 `docs_ann_test_product_chat_chattests_test_template_absent_and_overflow_never_dispatch`
+- L83 G01 `docs_ann_test_product_chat_chattests_test_template_absent_and_overflow_never_dispatch_posts`
+- L92 G01 `docs_ann_test_product_chat_chattests_test_unknown_topology_is_opaque_not_structural_or_sharded`
+- L26 G01 `docs_ann_test_product_chat_events`
+- L142 G01 `docs_ann_test_product_chat_observationtests`
+- L143 G01 `docs_ann_test_product_chat_observationtests_test_exact_scope_digest_release_and_advisory_only`
+- L1 G01 `docs_ann_test_product_chat_rationale_1`
+- L22 G01 `docs_ann_test_product_chat_response`
+- L24 G01 `docs_ann_test_product_chat_response_getheader`
+
 ## research/bce-executable-memory/BCE-008-B/reader.html
 
 

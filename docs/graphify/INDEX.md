@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 789 |
+| docs | 832 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -151,9 +151,9 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `app/tests/test_gguf_integration.py` — 14 / 48
 - `app/tests/test_start_center.py` — 12 / 31
 - `app/win_supervision.py` — 10 / 20
-- `docs/ann/alpha_pilot.py` — 34 / 134
+- `docs/ann/alpha_pilot.py` — 37 / 148
 - `docs/ann/ann_ui.css` — 0 / 0
-- `docs/ann/ann_ui.js` — 9 / 19
+- `docs/ann/ann_ui.js` — 10 / 20
 - `docs/ann/backend_bridge.py` — 42 / 122
 - `docs/ann/benchmark_retrieval.py` — 4 / 15
 - `docs/ann/brain.py` — 22 / 69
@@ -168,9 +168,11 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/package_alpha.py` — 10 / 50
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 28 / 91
-- `docs/ann/product_controller.py` — 17 / 49
+- `docs/ann/product_chat.py` — 6 / 9
+- `docs/ann/product_controller.py` — 22 / 69
 - `docs/ann/product_discovery.py` — 5 / 16
-- `docs/ann/product_server.py` — 12 / 52
+- `docs/ann/product_observations.py` — 3 / 12
+- `docs/ann/product_server.py` — 16 / 61
 - `docs/ann/product_settings.py` — 8 / 16
 - `docs/ann/provider_observer.py` — 6 / 15
 - `docs/ann/real_model_probe.py` — 32 / 133
@@ -190,6 +192,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_pilot_qualification.py` — 23 / 82
 - `docs/ann/test_policy_memory.py` — 27 / 110
 - `docs/ann/test_product.py` — 15 / 44
+- `docs/ann/test_product_chat.py` — 21 / 73
 - `docs/ann/test_product_discovery.py` — 8 / 18
 - `docs/ann/test_product_settings.py` — 7 / 32
 - `docs/ann/test_real_model_probe.py` — 13 / 26

@@ -1,5 +1,8 @@
 # Micro symbols (source line ranges; G01 IDs where available)
 
+## .github/workflows/bce-ann-alpha2-build-once.yml
+
+
 ## .github/workflows/bce-ann07b-real-model-once.yml
 
 
@@ -229,18 +232,18 @@
 - L33–36:0 `manifest` (FunctionDef)
 - L39–45:0 `verify` (FunctionDef)
 - L48–53:0 `pe_x64` (FunctionDef)
-- L56–87:0 `stage` (FunctionDef)
-- L90–126:0 `smoke` (FunctionDef)
-- L107–113:12 `smoke.request` (FunctionDef)
-- L129–153:0 `main` (FunctionDef)
+- L56–90:0 `stage` (FunctionDef)
+- L93–133:0 `smoke` (FunctionDef)
+- L110–116:12 `smoke.request` (FunctionDef)
+- L136–162:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_package_alpha`
 - L29 G01 `docs_ann_package_alpha_digest`
-- L129 G01 `docs_ann_package_alpha_main`
+- L136 G01 `docs_ann_package_alpha_main`
 - L33 G01 `docs_ann_package_alpha_manifest`
 - L48 G01 `docs_ann_package_alpha_pe_x64`
 - L1 G01 `docs_ann_package_alpha_rationale_1`
-- L90 G01 `docs_ann_package_alpha_smoke`
-- L107 G01 `docs_ann_package_alpha_smoke_request`
+- L93 G01 `docs_ann_package_alpha_smoke`
+- L110 G01 `docs_ann_package_alpha_smoke_request`
 - L56 G01 `docs_ann_package_alpha_stage`
 - L39 G01 `docs_ann_package_alpha_verify`
 

@@ -241,6 +241,17 @@
 - L28 G01 `docs_ann_policy_memory_scope_binding`
 - L65 G01 `docs_ann_policy_memory_signature`
 
+## docs/ann/product_chat.py
+
+- L11–29:0 `messages` (FunctionDef)
+- L32–65:0 `stream_completion` (FunctionDef)
+- L1 G01 `docs_ann_product_chat`
+- L11 G01 `docs_ann_product_chat_messages`
+- L1 G01 `docs_ann_product_chat_rationale_1`
+- L12 G01 `docs_ann_product_chat_rationale_12`
+- L33 G01 `docs_ann_product_chat_rationale_33`
+- L32 G01 `docs_ann_product_chat_stream_completion`
+
 ## docs/ann/product_settings.py
 
 - L10–17:0 `safe_chain` (FunctionDef)
