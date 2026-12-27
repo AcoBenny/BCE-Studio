@@ -1187,12 +1187,12 @@
       "id": "A2-05",
       "type": "task",
       "status": "partial",
-      "summary": "Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD.",
+      "summary": "Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD. Windows observation file identity correction uses nonfollowing path stat and held descriptor fstat; targeted local fixture PASS, post-fix Windows NOT_RUN.",
       "links": [
         "A2-04"
       ],
       "source": {
-        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "commit": "80917f3edb084f015b5987aeb38ed79bbd2df1ea",
         "path": "docs/ann/product_observations.py"
       }
     },
@@ -1214,14 +1214,14 @@
     {
       "id": "A2-07",
       "type": "task",
-      "status": "partial",
-      "summary": "Versioned Alpha2 EXE/ZIP recipe and separate guarded Windows-2022 workflow prepared; clean source portable 9/9 PASS. Marker not issued; no Windows build requested in preparation turn. Free First, max 30 min, no model/Rust downloads.",
+      "status": "blocked",
+      "summary": "One authorized public standard Windows-2022 job 52076937874 failed pre-build (8/9 focused tests PASS, observation identity count 0 != 1). EXE, ZIP, clean Windows smoke and release NOT_RUN. Source correction 80917f3e passed targeted local regression; post-fix Windows verification pending new authorization, no automatic retry.",
       "links": [
         "A2-06"
       ],
       "source": {
-        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
-        "path": ".github/workflows/bce-ann-alpha2-build-once.yml"
+        "commit": "a7cf66bb08791337f95a3aac7747c287eba6726b",
+        "path": "docs/ann/windows-alpha2-build.request"
       }
     },
     {
@@ -1297,6 +1297,34 @@
       ],
       "source": {
         "commit": "63d7065136a65ea14828c7f3b2b7714587a5c696",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-050",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Windows Alpha2 authorized run 52076937874 job 161024398051, marker a7cf66bb; public standard, max 30 min, one job, 8/9 focused tests PASS. ObservationTests count 0 != 1; build/smoke/release skipped. No paid job requested, billing receipt unavailable. Probable Windows DirEntry zero device/inode fixed and targeted local regression PASS; actual Windows correction NOT_RUN. No replay or second job.",
+      "links": [
+        "A2-05",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "80917f3edb084f015b5987aeb38ed79bbd2df1ea",
+        "path": "docs/ann/test_product_chat.py"
+      }
+    },
+    {
+      "id": "E-051",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Graphify local FRESH G01 700 G02 842, 2 parsed/840 reused; 7 changed graph blobs remotely verified, exact source and graph tree matched. No code change following Graphify.",
+      "links": [
+        "A2-05",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "8c3deeb01dc7b527eebe1ba359648e8b73201778",
         "path": "docs/graphify/g02/receipt.json"
       }
     }
