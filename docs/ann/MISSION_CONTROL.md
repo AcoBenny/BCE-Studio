@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 24/34 done. Ready: 2. In progress: 0. Waiting: 4.
+Tasks: 25/34 done. Ready: 2. In progress: 0. Waiting: 4.
 
 ## In Progress
 
@@ -29,7 +29,6 @@ None.
 | ID | Status | Summary | Links | Waiting for | Source |
 |---|---|---|---|---|---|
 | ANS-13Q | blocked | Windows Alpha delivered; await owner local compatible GGUF and exact existing b13667 llama.cpp CPU archive on Windows. One bounded real completion and owned-process release, then additional actually configured role/GPU/Hermes paths only if admitted. Physical inference, performance, learning and GPU NOT\_RUN; no replay/research needed. | ANS-13 |  | [3e7ca1bb](https://github.com/AcoBenny/BCE-Studio/blob/3e7ca1bbae63a43194ca0b953a5d6c2e3a22e687/docs/ann/ALPHA_PILOT.md) |
-| A21-04 | blocked | Authorized Windows run 52088523724: 5/5 focused PASS, packing BLOCKED at HOLD\_RUNTIME\_LICENSE before native launcher; release skipped. Reproduced Git CRLF conversion of pinned license locally, fixed exact byte custody via -text attributes, checkout + engine staging PASS. Actual Windows retry NOT\_RUN and requires explicit single-job authorization. Previous source smoke 13/13 retained. | A21-01, A21-02 |  | [779f8672](https://github.com/AcoBenny/BCE-Studio/blob/779f86722876ff67355281d489f6acf26a8f772c/.github/workflows/bce-ann-alpha21-build-once.yml) |
 
 ## Parked
 
@@ -66,6 +65,7 @@ None.
 | A2-07 | done | Experimental Windows x64 build and packaging scope DONE: authorized recovery run 52077456130 (9/9 Windows tests, 9/9 actual clean extraction smoke, native x64 PE launcher, bundled CPython, manifest, ZIP SHA256 matched release API and verified permanent prerelease). Actual owner inference, GPU/residency/Carrier/SPARK and Hermes physical acceptance remain separate HOLD/NOT\_RUN; A2-06 physical qualification does not gate this experimental package per owner. | A2-01, E-052 |  | [2ee2517a](https://github.com/AcoBenny/BCE-Studio/blob/2ee2517aa7a2fb7a832cf70c91c93c0aa6246d26/.github/workflows/bce-ann-alpha2-build-once.yml) |
 | A21-01 | done | Pinned CPU b13667 acquired once; exact archive/server hashes and MIT/LLVM notices verified; 46 bounded custody chunks uploaded with exact Git object SHA; clean source package auto detects CPU runtime, configures one GGUF without manual ZIP. Real inference not run. | A2-07 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/product_runtime.py) |
 | A21-02 | done | Source onboarding: automatic private app work/policy dirs, legacy model path not reused, single model optional roles, separate runtime candidate status, persistent restore, hardware against actual work/policy volume; source/model-free HTTP and fixtures pass. Actual Windows visual and SSD classification remain NOT\_RUN/UNKNOWN on owner. | A2-07 |  | [bd998a9e](https://github.com/AcoBenny/BCE-Studio/blob/bd998a9e1d938decd6dcf206c3b9608583931e3d/docs/ann/ann_ui.js) |
+| A21-04 | done | Windows Alpha 2.1 recovery run 52090831074 SUCCESS: 5/5 focused Windows, 13/13 clean extracted native smoke, bundled pinned CPU engine and Python, no manual ZIP config, x64 launcher and ZIP SHA verified. Durable public prerelease ann-alpha21-1d477e00ba34, uploaded asset digest matches runner. Physical inference/GPU/Hermes/Carrier/SPARK remain separate HOLD/NOT\_RUN. | A21-01, A21-02 |  | [1d477e00](https://github.com/AcoBenny/BCE-Studio/blob/1d477e00ba34b211cd3ef8693e2402d18e017db6/.github/workflows/bce-ann-alpha21-build-once.yml) |
 
 ## Ideas
 

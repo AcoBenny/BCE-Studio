@@ -1387,14 +1387,14 @@
     {
       "id": "A21-04",
       "type": "task",
-      "status": "blocked",
-      "summary": "Authorized Windows run 52088523724: 5/5 focused PASS, packing BLOCKED at HOLD_RUNTIME_LICENSE before native launcher; release skipped. Reproduced Git CRLF conversion of pinned license locally, fixed exact byte custody via -text attributes, checkout + engine staging PASS. Actual Windows retry NOT_RUN and requires explicit single-job authorization. Previous source smoke 13/13 retained.",
+      "status": "done",
+      "summary": "Windows Alpha 2.1 recovery run 52090831074 SUCCESS: 5/5 focused Windows, 13/13 clean extracted native smoke, bundled pinned CPU engine and Python, no manual ZIP config, x64 launcher and ZIP SHA verified. Durable public prerelease ann-alpha21-1d477e00ba34, uploaded asset digest matches runner. Physical inference/GPU/Hermes/Carrier/SPARK remain separate HOLD/NOT_RUN.",
       "links": [
         "A21-01",
         "A21-02"
       ],
       "source": {
-        "commit": "779f86722876ff67355281d489f6acf26a8f772c",
+        "commit": "1d477e00ba34b211cd3ef8693e2402d18e017db6",
         "path": ".github/workflows/bce-ann-alpha21-build-once.yml"
       }
     }
