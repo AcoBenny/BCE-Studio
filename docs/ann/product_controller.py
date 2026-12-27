@@ -14,6 +14,7 @@ import local_preflight as export
 import hardware_discovery as hd
 import product_chat as chat
 import model_map as mm
+import product_runtime as runtime
 from product_settings import safe_chain
 
 ROLES=h.ROLES
@@ -57,8 +58,10 @@ def choose(prompt, mode, role=None, allowed=None):
 
 
 class Controller:
-    def __init__(self, settings=None):
+    def __init__(self, settings=None, *, workspace=None, runtime_root=None):
         self.settings=settings
+        self.workspace=Path(workspace) if workspace is not None else None
+        self.bundled=runtime.bundled_archive(runtime_root) if runtime_root is not None else runtime.bundled_archive()
         self.settings_status="SESSION_ONLY" if settings is None else "NOT_SAVED"
         self.lock=threading.RLock()
         self.bridge=bridge.OwnedLocalBridge()
@@ -92,15 +95,19 @@ class Controller:
                     "task":dict(self.task) if self.task else None,"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
                     "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
-                        "chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY"}}
+                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY"}}
 
     def configuration(self):
         with self.lock:
-            if self.config is None:return {"status":self.settings_status,"config":None}
+            defaults=dict(archive="",work_dir=str(self.workspace / "work") if self.workspace else "",
+                          policy_dir=str(self.workspace / "policy") if self.workspace else "")
+            if self.config is None:return {"status":self.settings_status,"config":None,"defaults":defaults,
+                                            "runtime_status":runtime.runtime_status(self.bundled)}
             return {"status":self.settings_status,"config":dict(
-                archive=str(self.config["archive"]),work_dir=str(self.config["work"]),
+                archive="" if self.config["archive"]==self.bundled else str(self.config["archive"]),work_dir=str(self.config["work"]),
                 models={k:str(v) for k,v in self.config["models"].items()},
-                policy_dir=str(self.config["policy"]) if self.config["policy"] else "")}
+                policy_dir=str(self.config["policy"]) if self.config["policy"] else ""),
+                    "defaults":defaults,"runtime_status":runtime.runtime_status(self.config["archive"])}
 
     def configure(self, body, *, persist=True):
         with self.lock:
@@ -109,21 +116,36 @@ class Controller:
             try:
                 if type(body) is not dict or set(body)-{"archive","work_dir","models","policy_dir"}:
                     raise ValueError("HOLD_CONFIG")
-                archive=local_path(body["archive"])
+                archive=local_path(body["archive"]) if body.get("archive") else runtime.verify_archive(self.bundled)
+                if self.workspace is not None and body.get("archive"):
+                    runtime.verify_archive(archive)
                 if archive.suffix.lower()!=".zip":
                     raise ValueError("HOLD_EXACT_RUNTIME_ARCHIVE_REQUIRED")
-                work=local_path(body["work_dir"],True)
                 if type(body["models"]) is not dict or not body["models"] or set(body["models"])-set(ROLES):
                     raise ValueError("HOLD_ROSTER")
                 models={r:local_path(v) for r,v in body["models"].items()}
                 if any(p.suffix.lower()!=".gguf" for p in models.values()):
                     raise ValueError("HOLD_GGUF_REQUIRED")
-                policy=local_path(body["policy_dir"],True) if body.get("policy_dir") else None
+                if self.workspace is not None:
+                    # Production-owned workspace only; legacy paths are not migrated silently.
+                    work=self.workspace / "work"
+                    policy=self.workspace / "policy"
+                    for folder in (work,policy):
+                        safe_chain(folder)
+                        if any(model.is_relative_to(folder) or folder==model.parent for model in models.values()):
+                            raise ValueError("HOLD_WORK_MODEL_OVERLAP")
+                        folder.mkdir(parents=True,exist_ok=True)
+                        safe_chain(folder)
+                    # Explicitly selected legacy custom locations remain on disk untouched.
+                    # No inference until the model is separately admitted.
+                else:
+                    work=local_path(body["work_dir"],True)
+                    policy=local_path(body["policy_dir"],True) if body.get("policy_dir") else None
             except (ValueError,TypeError,KeyError,OSError) as exc:
                 reason=str(exc)
                 return hold(reason if re.fullmatch("HOLD_[A-Z0-9_]+",reason) else "HOLD_CONFIG")
             if persist and self.settings is not None:
-                saved=dict(archive=str(archive),work_dir=str(work),models={k:str(v) for k,v in models.items()},
+                saved=dict(archive="" if archive==self.bundled else str(archive),work_dir=str(work),models={k:str(v) for k,v in models.items()},
                            policy_dir=str(policy) if policy else "")
                 try:
                     self.settings.save(saved)
@@ -133,6 +155,17 @@ class Controller:
             self.config=dict(archive=archive,work=work,models=models,policy=policy)
             self.task=None
             return self.status()
+
+    def hardware(self):
+        with self.lock:
+            if self.config is None:return hold("HOLD_CONFIGURE_MODELS_FIRST")
+            import product_discovery
+            work=self.config["work"]
+            result=product_discovery.hardware(str(work))
+            policy=self.config["policy"]
+            if policy is not None:
+                result["policy_storage"]=product_discovery.hardware(str(policy))["storage"]
+            return result
 
     def inspect_model(self, role):
         with self.lock:
@@ -153,9 +186,9 @@ class Controller:
     def provider(self):
         with self.lock:
             if self.busy() or self.closing or self.quarantined:return hold("HOLD_CONTROLLER_OCCUPIED")
-            if self.config is None:return hold("HOLD_NOT_CONFIGURED")
+            if self.config is None and not self.bundled.is_file():return hold("HOLD_NOT_CONFIGURED")
             try:
-                with bridge.HeldFile(self.config["archive"],runtime_max_bytes=pilot.native.MAX_ARCHIVE) as artifact:
+                with bridge.HeldFile(self.config["archive"] if self.config else self.bundled,runtime_max_bytes=pilot.native.MAX_ARCHIVE) as artifact:
                     if artifact.sha256!=pilot.native.ARCHIVE_SHA:return hold("HOLD_ARCHIVE_DIGEST")
                 return dict(status="CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED",
                             archive_sha256=pilot.native.ARCHIVE_SHA,server_sha256=pilot.real.SERVER_SHA,
@@ -173,8 +206,9 @@ class Controller:
                     raise ValueError("HOLD_REQUEST")
                 if body.get("authorize") is not True:
                     raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
-                if body.get("device","CPU")!="CPU":
-                    raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
+                device=body.get("device","CPU")
+                if device=="GPU":raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
+                if device not in ("CPU","AUTO"):raise ValueError("HOLD_DEVICE_SELECTION")
                 history=chat.messages(body["messages"]) if "messages" in body else None
                 prompt=history[-1]["content"] if history is not None else body["prompt"]
                 if history is not None and "prompt" in body and body["prompt"]!=prompt:
@@ -182,6 +216,8 @@ class Controller:
                 if type(prompt) is not str or not prompt.strip() or len(prompt.encode("utf-8"))>12000:
                     raise ValueError("HOLD_REQUEST_BOUND")
                 role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"))
+                if body.get("mode")=="auto" and len(self.config["models"])==1:
+                    role=next(iter(self.config["models"]));reason="AUTO_ONLY_CONFIGURED_ROLE"
                 request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False))
                 request.workload()
                 if role not in self.config["models"]:
@@ -192,6 +228,7 @@ class Controller:
             taskid=uuid.uuid4().hex
             self.cancel=threading.Event()
             self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
+                           device="CPU",device_selection="AUTO_ONLY_CPU_CANDIDATE_GPU_HOLD" if device=="AUTO" else "EXPLICIT_CPU",
                            real_dispatches=None,authority=False,stream_text="",streaming=request.stream)
             self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
             self.thread.start()

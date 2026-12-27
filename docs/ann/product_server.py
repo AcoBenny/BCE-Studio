@@ -1,5 +1,6 @@
 """BCE ANN experimental loopback-only Web/API product; no model on startup."""
 import argparse
+import tempfile
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -112,7 +113,10 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         c=self.server.controller
         if path in ("/api/discover","/api/hardware"):
-            if set(data)!={"root"}:
+            if path=="/api/hardware" and not data:
+                try:result=c.hardware()
+                except (ValueError,OSError):result=hold("HOLD_STORAGE_METADATA")
+            elif set(data)!={"root"}:
                 result=hold("HOLD_DISCOVERY_REQUEST")
             else:
                 try:
@@ -224,7 +228,11 @@ def main(argv=None):
         if path is not None:settings=Settings(path)
     except (ValueError,OSError):
         pass
-    controller=Controller(settings)
+    session_workspace=None
+    if settings is None:
+        session_workspace=tempfile.TemporaryDirectory(prefix="bce-ann-session-")
+    workspace=settings.path.parent if settings else Path(session_workspace.name)
+    controller=Controller(settings,workspace=workspace)
     if path is not None and settings is None:controller.settings_status="HOLD_SETTINGS_PATH"
     server=Server(controller,port=a.port,hermes=a.api_token_file is not None)
     if a.api_token_file is not None:
@@ -245,6 +253,7 @@ def main(argv=None):
     finally:
         server.controller.close()
         server.server_close()
+        if session_workspace is not None:session_workspace.cleanup()
     return 0
 
 
