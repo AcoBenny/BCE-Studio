@@ -26,11 +26,13 @@ def baseline(folder, identity):
             examined+=1
             try:
                 # Reject links and use the same held descriptor for the whole bounded read.
-                st=entry.stat(follow_symlinks=False)
+                # Windows DirEntry.stat reports zero device/inode; use path stat for identity.
+                st=os.stat(entry.path,follow_symlinks=False)
                 if not stat.S_ISREG(st.st_mode) or getattr(st,"st_file_attributes",0)&1024 or st.st_size>export.MAX_REPORT:continue
                 with open(entry.path,"rb") as f:
                     actual=os.fstat(f.fileno())
-                    if (actual.st_dev,actual.st_ino,actual.st_size)!=(st.st_dev,st.st_ino,st.st_size):continue
+                    if not stat.S_ISREG(actual.st_mode) or getattr(actual,"st_file_attributes",0)&1024:continue
+                    if not st.st_ino or (actual.st_dev,actual.st_ino,actual.st_size)!=(st.st_dev,st.st_ino,st.st_size):continue
                     raw=f.read(export.MAX_REPORT+1)
                 if len(raw)>export.MAX_REPORT:continue
                 envelope=json.loads(raw);r=envelope["report"];digest=envelope["sha256"]

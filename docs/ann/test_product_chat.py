@@ -152,7 +152,17 @@ class ObservationTests(unittest.TestCase):
             for record in (row,row,dict(row,model_sha256="b"*64),dict(row,release="NOT_STARTED")):
                 export.export_report(dict(report=record,sha256=h.identity(record)),td)
             Path(td,"bce-ann-preflight-corrupt.json").write_text("{}")
-            result=po.baseline(td,identity)
+            # Simulate Windows DirEntry.stat lacking file identity: path stat must
+            # supply the actual device/inode, while fstat checks the held descriptor.
+            from contextlib import nullcontext
+            from types import SimpleNamespace
+            with po.os.scandir(td) as entries:
+                candidates=[SimpleNamespace(name=e.name,path=e.path,
+                    stat=lambda size=e.stat(follow_symlinks=False).st_size, **kw:
+                        SimpleNamespace(st_mode=0o100600,st_dev=0,st_ino=0,st_size=size))
+                    for e in entries]
+            with patch.object(po.os,"scandir",return_value=nullcontext(iter(candidates))):
+                result=po.baseline(td,identity)
             self.assertEqual(result["count"],1)
             self.assertEqual(result["median_tokens_per_second"],10)
             self.assertFalse(result["authority"])
