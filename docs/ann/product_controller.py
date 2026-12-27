@@ -12,6 +12,9 @@ import hardware_governor as h
 import navigator as nav
 import local_preflight as export
 import hardware_discovery as hd
+import product_chat as chat
+import model_map as mm
+from product_settings import safe_chain
 
 ROLES=h.ROLES
 LIMIT=64
@@ -27,6 +30,7 @@ def local_path(value, directory=False):
     p=Path(value)
     if not p.is_absolute() or p.is_symlink() or getattr(p,"is_junction",lambda:False)():
         raise ValueError("HOLD_PATH")
+    safe_chain(p)
     if not (p.is_dir() if directory else p.is_file()):
         raise ValueError("HOLD_PATH_MISSING")
     return p
@@ -86,7 +90,9 @@ class Controller:
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
                     "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
                     "task":dict(self.task) if self.task else None,"active":self.busy(),
-                    "memory_policy":"ADVISORY_ONLY","settings":self.settings_status}
+                    "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
+                    "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
+                        "chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY"}}
 
     def configuration(self):
         with self.lock:
@@ -128,6 +134,34 @@ class Controller:
             self.task=None
             return self.status()
 
+    def inspect_model(self, role):
+        with self.lock:
+            if self.busy() or self.closing or self.quarantined:
+                return hold("HOLD_CONTROLLER_OCCUPIED")
+            if self.config is None or type(role) is not str or role not in self.config["models"]:
+                return hold("HOLD_SELECTED_ROLE_UNAVAILABLE")
+            try:
+                mapped=mm.build_map(self.config["models"][role],full_hash=False)
+                return dict(status="MODEL_MAP_HEADER_ONLY",role=role,
+                    architecture=mapped["architecture"],topology_status=mapped["topology_status"],
+                    file_bytes=mapped["file_bytes"],tensor_count=len(mapped["tensors"]),
+                    macro_nodes=len(mapped["macro"]),map_sha256=None,authority=False,
+                    carrier="HOLD_NO_OPERATOR_CONTROL",spark="HOLD_NO_OPERATOR_CONTROL",real_dispatches=0)
+            except (ValueError,OSError,TypeError,RuntimeError):
+                return hold("HOLD_MODEL_MAP_INSPECTION")
+
+    def provider(self):
+        with self.lock:
+            if self.busy() or self.closing or self.quarantined:return hold("HOLD_CONTROLLER_OCCUPIED")
+            if self.config is None:return hold("HOLD_NOT_CONFIGURED")
+            try:
+                with bridge.HeldFile(self.config["archive"],runtime_max_bytes=pilot.native.MAX_ARCHIVE) as artifact:
+                    if artifact.sha256!=pilot.native.ARCHIVE_SHA:return hold("HOLD_ARCHIVE_DIGEST")
+                return dict(status="CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED",
+                            archive_sha256=pilot.native.ARCHIVE_SHA,server_sha256=pilot.real.SERVER_SHA,
+                            gpu="HOLD_NO_ENGINE_GPU_ADMISSION",real_dispatches=0,authority=False)
+            except (ValueError,OSError,TypeError,RuntimeError):return hold("HOLD_RUNTIME_IDENTITY")
+
     def generate(self, body):
         with self.lock:
             if self.busy() or self.closing or self.quarantined:
@@ -135,17 +169,20 @@ class Controller:
             if self.config is None:
                 return hold("HOLD_NOT_CONFIGURED")
             try:
-                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize"}:
+                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream"}:
                     raise ValueError("HOLD_REQUEST")
                 if body.get("authorize") is not True:
                     raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
                 if body.get("device","CPU")!="CPU":
                     raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
-                prompt=body["prompt"]
+                history=chat.messages(body["messages"]) if "messages" in body else None
+                prompt=history[-1]["content"] if history is not None else body["prompt"]
+                if history is not None and "prompt" in body and body["prompt"]!=prompt:
+                    raise ValueError("HOLD_CHAT_BINDING")
                 if type(prompt) is not str or not prompt.strip() or len(prompt.encode("utf-8"))>12000:
                     raise ValueError("HOLD_REQUEST_BOUND")
                 role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"))
-                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64))
+                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False))
                 request.workload()
                 if role not in self.config["models"]:
                     raise ValueError("HOLD_SELECTED_ROLE_UNAVAILABLE")
@@ -155,19 +192,23 @@ class Controller:
             taskid=uuid.uuid4().hex
             self.cancel=threading.Event()
             self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
-                           real_dispatches=None,authority=False)
+                           real_dispatches=None,authority=False,stream_text="",streaming=request.stream)
             self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
             self.thread.start()
             return dict(self.task)
 
     def _execute(self, taskid, config, request, cancel):
         try:
+            def emit(piece):
+                with self.lock:
+                    if self.task and self.task["id"]==taskid:
+                        self.task["stream_text"]+=piece
             r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
-                                   request=request,cancel=cancel,policy_dir=config["policy"])
+                                   request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None)
             # Retain only necessary UI fields; never export prompts, responses or private paths.
             view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms",
                     "wall_us","memory","policy","policy_observation","model_sha256","map_sha256","runtime_sha256",
-                    "resource_scope") if k in r}
+                    "resource_scope","chat_template","model_map") if k in r}
             if r.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and r.get("release")=="OWNED_JOB_EXIT":
                 view["completion"]=r["completion"]
                 elapsed=r.get("wall_us")
@@ -184,6 +225,8 @@ class Controller:
         with self.lock:
             if self.task and self.task["id"]==taskid:
                 self.task.update(view)
+                if view["status"]!="PILOT_COMPLETION_RELEASE_PASS":
+                    self.task["stream_text"]=""
 
     @staticmethod
     def _observe(config,r):
@@ -206,6 +249,16 @@ class Controller:
             return "OBSERVATION_SAVED_NOT_PROMOTED"
         except (OSError,ValueError,TypeError,KeyError):
             return "HOLD_OBSERVATION_EXPORT"
+
+    def snapshot(self, taskid):
+        with self.lock:
+            if self.task is None or self.task["id"]!=taskid:return hold("HOLD_TASK_CHANGED")
+            return dict(self.task)
+
+    def stop_task(self, taskid):
+        with self.lock:
+            if self.task is not None and self.task["id"]==taskid:return self.stop()
+            return hold("HOLD_TASK_CHANGED")
 
     def stop(self):
         with self.lock:

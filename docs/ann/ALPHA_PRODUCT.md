@@ -2,13 +2,43 @@
 
 Start BCE-ANN-Alpha.exe (or Start_BCE_ANN.cmd) from the extracted portable folder. The source-only fallback requires existing Python 3.12; Windows package includes a private Python runtime. The app opens a private localhost browser session; use its Close button for controlled shutdown.
 
-1. Configure an existing exact llama-b13667-bin-win-cpu-x64.zip (SHA256 1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91), an existing private work folder, and one or more local GGUF paths. No models or inference runtime are included or downloaded. Exact supported dense llama structural template/quantization only; incompatibilities remain HOLD.
-2. Select manual Rapid/Mediu/Complex, automatic bounded UTF-8 length heuristic, or hybrid with allowed roles. No silent fallback. Submit local prompt (max 12000 UTF-8 bytes, actual token limit checked against 256 context, max completion 128). One selected model per cold execution; no conversation context reuse. Each completion or failure is followed by controlled release; Stop requests termination of only the owned job. During hashing/load, stop may wait for a bounded phase or file verification. If release is uncertain, controller refuses more requests.
+1. Configure an existing exact llama-b13667-bin-win-cpu-x64.zip (SHA256 1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91), an existing private work folder, and one or more local GGUF paths. No models or inference runtime are included or downloaded. The Alpha 2 source-candidate behavior is described below; incompatible archives/models remain HOLD.
+2. Select manual Rapid/Mediu/Complex, automatic bounded UTF-8 length heuristic, or hybrid with allowed roles. No silent fallback. Submit local prompt (max 12000 UTF-8 bytes, actual token limit checked against 256 context, max completion 128). One selected model per cold execution; contextual chat is described below. Each completion or failure is followed by controlled release; Stop requests termination of only the owned job. During hashing/load, stop may wait for a bounded phase or file verification. If release is uncertain, controller refuses more requests.
 3. Actual CPU inference on Windows, GPU and performance are not certified by source/mock tests or a no-model Windows smoke. GPU remains explicitly HOLD until actual engine-level admission. The OS Job cap is not an engine allocator budget. Optional same-scope SSD Policy Memory lookup and bounded measured observations, no policy promotion without independent equivalent evidence. No raw prompt/response, paths or model payload exported by observation.
-4. Opt-in Hermes-compatible subset: run the launcher with --api-token-file ABSOLUTE_NEW_PRIVATE_FILE (and optionally --port PORT --no-browser). The file contains localhost base_url and bearer token; keep private. GET /v1/models lists configured roles, not admitted models. POST /v1/chat/completions supports one user message, model role, max_tokens, stream=false only. No tools, streaming or multi-message API. Actual Hermes integration on owner remains untested. Native service APIs: GET /api/status, POST /api/config, /api/generate, /api/stop, /api/shutdown. All mutation/API routes require same-loopback Host and session bearer; no public binding.
+4. Opt-in Hermes-compatible subset: run the launcher with --api-token-file ABSOLUTE_NEW_PRIVATE_FILE (and optionally --port PORT --no-browser). The file contains localhost base_url and bearer token; keep private. GET /v1/models lists configured roles, not admitted models. POST /v1/chat/completions supports the bounded text subset described below. No tools. Actual Hermes integration on owner remains untested. Native service APIs: GET /api/status, POST /api/config, /api/generate, /api/stop, /api/shutdown. All mutation/API routes require same-loopback Host and session bearer; no public binding.
 5. On missing/unsupported runtime, model, resources, or identity, the app returns HOLD, not a fabricated answer. App can open without model. UI diagnostics distinguish configuration from physical admission. No model conversion or modification.
 
 Source/build package provenance in manifest. Runtime bundle is owner-provided; no runtime archive redistribution. Python's included license applies to bundled CPython; original repository source remains under its existing terms. Experimental personal test, no Stable promotion.
 
 ## Alpha 2 development: configuration and discovery
-Use the explicit local folder scan to select GGUF/runtime candidates; unsupported runtime stays HOLD. OS hardware metadata is separate from engine admission. On Windows configuration is saved in the current user's LOCALAPPDATA/BCE-ANN/settings.json, outside the package. Existing paths are revalidated on startup; no auto load or inference. Use --session-only to disable persistence. Browser reload retains the current tab session token only; new server launch uses a new token. GPU admission and expanded runtime support are not yet implemented.
+Use the explicit local folder scan to select GGUF/runtime candidates; unsupported runtime stays HOLD. OS hardware metadata is separate from engine admission. On Windows configuration is saved in the current user's LOCALAPPDATA/BCE-ANN/settings.json, outside the package. Existing paths are revalidated on startup; no auto load or inference. Use --session-only to disable persistence. Browser reload retains the current tab session token only; new server launch uses a new token. GPU admission and alternative runtime binaries are not yet implemented.
+
+## Alpha 2 source candidate: chat, provider and map
+The five views are Chat, Models, Navigator, Performance and Settings. Settings can
+check exact CPU archive identity without loading it. This is not admission; every
+execution independently verifies runtime/model, reserves resources and confirms owned Job exit.
+A single-file parsed GGUF with unknown structural topology can use a distinct opaque
+full-model CPU route: the pinned backend owns all computation, no tensor pruning or
+adaptive operator claim. Sharded/invalid GGUF remains HOLD. Runtime compatibility is
+determined at actual load, not inferred from architecture.
+
+Chat accepts up to 17 alternating text messages (optional initial system, last user),
+12000 aggregate UTF-8 bytes. The browser keeps successful turns in tab memory only.
+Clear conversation to reset; no hidden truncation. Native /apply-template requires a
+model-declared chat template; its result is tokenized with special-token handling and
+the exact tokens are submitted, subject to the 256-token context/128 output limit.
+Raw completion remains explicit and independent. Native SSE is opt-in; incomplete or
+invalid streams fail closed, partial text is not retained as a completed turn.
+Only a validated completion plus confirmed release is final. No resident model yet.
+The UI polls actual accumulated native deltas; no synthetic token splitting.
+
+Hermes opt-in POST /v1/chat/completions now supports the same bounded multi-message
+text contract, stream true/false, and sends actual observed deltas as SSE.
+No tools, system prompt persistence, external endpoint, or undocumented compatibility
+claim. On streaming disconnect only the matching owned task is stopped.
+GET /api/provider and POST /api/map (configured role only) return identity/header
+diagnostics, not admission. Carrier/SPARK remain HOLD without real backend operator
+control; measured SSD observations remain advisory, separate from policy promotion.
+The native chat/stream paths require owner physical qualification of the pinned runtime.
+
+SSD observations now feed bounded read-only historical statistics for the exact measured strategy/model/map/runtime/host/volume/role. No equivalence, promotion, adaptive speed or routing authority is inferred from historical medians.

@@ -6,7 +6,8 @@ try{
   else token=sessionStorage.getItem("bce-ann-session")||"";
 }catch(e){}
 if(location.hash)history.replaceState(null,"",location.pathname);
-let seen=null,active=false,configured=false,closed=false;
+let seen=null,active=false,configured=false,closed=false,sending=false,polling=false,epoch=0;
+let historyMessages=[],pendingTurn=null,partialBubble=null;
 async function api(path,body){
   const opts={headers:{Authorization:"Bearer "+token}};
   if(body!==undefined){opts.method="POST";opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(body);}
@@ -19,6 +20,7 @@ function bubble(author,text,kind){
   const label=document.createElement("strong");label.textContent=author;
   node.append(label,document.createTextNode(text));$("transcript").append(node);
   $("transcript").scrollTop=$("transcript").scrollHeight;
+  return node;
 }
 function metric(label,value){
   const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;
@@ -33,12 +35,12 @@ function display(s){
   for(const [role,info] of Object.entries(s.roles)){
     const el=document.createElement("span");el.textContent=role+" · "+(info.name||"indisponibil")+(info.name?" (neadmis)":"")+(info.duplicate_path?" · cale duplicată":"");$("roles").append(el);
   }
-  $("send").disabled=active||!configured;$("stop").disabled=!active;
+  $("send").disabled=active||!configured||sending;$("clear").disabled=active||sending;$("stop").disabled=!active;
   $("config").querySelectorAll("input,button").forEach(el=>el.disabled=active||s.status==="HOLD_RELEASE_UNCONFIRMED");
   const t=s.task||{};
   $("route").textContent=t.role?t.role+" · "+(t.selection||""): "Nicio rută activă";
   $("resources").replaceChildren();
-  metric("GPU","HOLD · engine nevalidat");
+  metric("GPU",s.gpu||"—");
   metric("Configurare",s.settings||"—");
   metric("RAM proces",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
   metric("VRAM","—");
@@ -46,14 +48,27 @@ function display(s){
   metric("Tokeni/s",t.tokens_per_second??"—");
   metric("Policy Memory",t.policy?.status||"—");
   metric("Observații",t.observation_export||"—");
+  metric("Istoric același scope",t.policy?.history?.count??"—");
+  metric("Mediană istorică tokeni/s",t.policy?.history?.median_tokens_per_second??"—");
   metric("Eliberare",t.release||"—");
+  $("route-info").textContent=JSON.stringify({role:t.role||null,selection:t.selection||null,map:t.model_map||null,policy:t.policy||null,resource_scope:t.resource_scope||null},null,2);
+  if(t.id&&t.status==="EXECUTION_PENDING"&&t.stream_text){
+    if(!partialBubble)partialBubble=bubble("BCE · text parțial",t.stream_text,"assistant partial");
+    else partialBubble.lastChild.textContent=t.stream_text;
+  }
   if(t.id&&t.status!=="EXECUTION_PENDING"&&seen!==t.id){
     seen=t.id;
-    if(t.completion&&t.status==="PILOT_COMPLETION_RELEASE_PASS")bubble("BCE · "+t.role,t.completion.response,"assistant");
-    else notice(t.reason||t.status);
+    if(partialBubble){partialBubble.remove();partialBubble=null;}
+    if(t.completion&&t.status==="PILOT_COMPLETION_RELEASE_PASS"){
+      bubble("BCE · "+t.role,t.completion.response,"assistant");
+      if(pendingTurn?.id===t.id&&pendingTurn.context){
+        historyMessages.push({role:"user",content:pendingTurn.prompt},{role:"assistant",content:t.completion.response});
+      }
+    }else notice(t.reason||t.status);
+    pendingTurn=null;
   }
 }
-async function refresh(){if(closed)return;try{display(await api("/api/status"));}catch(e){notice("Server local indisponibil");}}
+async function refresh(){if(closed||sending||polling)return;polling=true;const version=epoch;try{const s=await api("/api/status");if(!sending&&version===epoch)display(s);}catch(e){notice("Server local indisponibil");}finally{polling=false;}}
 $("config").addEventListener("submit",async e=>{
   e.preventDefault();notice("");
   const models={};for(const r of ["Rapid","Mediu","Complex"]){if($(r).value.trim())models[r]=$(r).value.trim();}
@@ -61,15 +76,17 @@ $("config").addEventListener("submit",async e=>{
 });
 $("mode").addEventListener("change",()=>{$("role").disabled=$("mode").value!=="manual";$("allow").hidden=$("mode").value!=="hybrid";});
 $("message").addEventListener("submit",async e=>{
-  e.preventDefault();if(active)return;notice("");$("send").disabled=true;
+  e.preventDefault();if(active||sending)return;notice("");$("send").disabled=true;sending=true;epoch++;
   const prompt=$("prompt").value;const mode=$("mode").value;
-  const body={prompt,mode,max_tokens:Number($("max").value),device:"CPU",authorize:true};
+  const context=$("chat-mode").value==="context";
+  const body={mode,max_tokens:Number($("max").value),device:"CPU",authorize:true,stream:$("stream").checked};
+  if(context)body.messages=[...historyMessages,{role:"user",content:prompt}];else body.prompt=prompt;
   if(mode==="manual")body.role=$("role").value;
   if(mode==="hybrid")body.allowed=[...$("allow").querySelectorAll("input:checked")].map(x=>x.value);
-  try{const t=await api("/api/generate",body);if(t.id){bubble("Tu",prompt,"user");$("prompt").value="";}else notice(t.status);}catch(e){notice("Cerere nereușită; fără retry");}await refresh();
+  try{const t=await api("/api/generate",body);if(t.id){pendingTurn={id:t.id,prompt,context};bubble("Tu",prompt,"user");$("prompt").value="";}else notice(t.status);}catch(e){notice("Cerere nereușită; fără retry");}finally{sending=false;}await refresh();
 });
 $("stop").onclick=async()=>{try{const r=await api("/api/stop",{});notice(r.status);}catch(e){notice("Oprire neconfirmată");}};
-$("clear").onclick=()=>$("transcript").replaceChildren();
+$("clear").onclick=()=>{if(active||sending)return;historyMessages=[];pendingTurn=null;$("transcript").replaceChildren();notice("Conversație nouă; contextul anterior nu va fi transmis.");};
 $("shutdown").onclick=async()=>{try{await api("/api/shutdown",{});closed=true;try{sessionStorage.removeItem("bce-ann-session");}catch(e){}$("status").textContent="Închidere solicitată · eliberarea este verificată de proces";$("send").disabled=true;$("stop").disabled=true;}catch(e){notice("Închidere neconfirmată");}};
 $("send").disabled=true;
 if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizată.");}else{
@@ -81,7 +98,7 @@ if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizat�
     }
     if(r.status&&r.status.startsWith("HOLD"))notice(r.status+" · configurează din nou fișierele.");
   }).catch(()=>notice("Restaurarea configurației nu a reușit"));
-  refresh();setInterval(refresh,1000);
+  refresh();setInterval(refresh,250);
 }
 
 let candidates=[];
@@ -116,4 +133,19 @@ $("host").onclick=async()=>{
     $("host-info").textContent=r.ram?("RAM disponibil: "+mib(r.ram.available_bytes)+" / "+mib(r.ram.total_bytes)+
      " · SSD/HDD: "+r.storage.medium+" · "+(r.gpu.map(g=>String(g.name||"GPU")+": "+mib(g.vram_free)+" liber").join("; ")||"GPU: necunoscut")+" · Admitere GPU HOLD"):r.status;
   }catch(e){notice("Detectarea hardware nu a reușit");}
+};
+
+for(const button of document.querySelectorAll("[data-view]"))button.onclick=()=>{
+  for(const item of document.querySelectorAll("[data-view]"))item.setAttribute("aria-pressed",String(item===button));
+  for(const view of document.querySelectorAll(".view"))view.hidden=view.id!=="view-"+button.dataset.view;
+};
+$("inspect-map").onclick=async()=>{
+  $("inspect-map").disabled=true;
+  try{const r=await api("/api/map",{role:$("map-role").value});$("map-info").textContent=JSON.stringify(r,null,2);}
+  catch(e){notice("Harta indisponibilă");}finally{$("inspect-map").disabled=false;}
+};
+$("verify-provider").onclick=async()=>{
+  $("verify-provider").disabled=true;
+  try{const r=await api("/api/provider");$("provider-info").textContent=JSON.stringify(r,null,2);}
+  catch(e){notice("Verificarea runtime-ului nu a reușit");}finally{$("verify-provider").disabled=false;}
 };

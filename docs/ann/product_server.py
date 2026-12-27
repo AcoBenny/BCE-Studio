@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from product_controller import Controller, hold
 import product_discovery as discovery
+import product_chat as chat
 from product_settings import Settings, default_settings
 
 ASSETS={"/":("ann_ui.html","text/html; charset=utf-8"),
@@ -78,6 +79,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200,self.server.controller.status())
         elif path=="/api/config":
             self.send(200,self.server.controller.configuration())
+        elif path=="/api/provider":
+            result=self.server.controller.provider()
+            self.send(409 if result["status"].startswith("HOLD") else 200,result)
         elif path=="/v1/models" and self.server.hermes:
             roles=self.server.controller.status()["roles"]
             self.send(200,{"object":"list","data":[{"id":r,"object":"model","owned_by":"local",
@@ -117,6 +121,8 @@ class Handler(BaseHTTPRequestHandler):
                     result=hold("HOLD_DISCOVERY_ROOT_OR_ACCESS")
         elif path=="/api/config":
             result=c.configure(data)
+        elif path=="/api/map":
+            result=c.inspect_model(data.get("role")) if set(data)=={"role"} else hold("HOLD_MAP_REQUEST")
         elif path=="/api/generate":
             result=c.generate(data)
         elif path=="/api/stop":
@@ -130,22 +136,28 @@ class Handler(BaseHTTPRequestHandler):
             threading.Thread(target=self.server.shutdown,daemon=True).start()
             return
         elif path=="/v1/chat/completions" and self.server.hermes:
-            # Deliberately minimal native chat subset, not a tool/streaming API.
-            messages=data.get("messages")
-            if (set(data)-{"model","messages","max_tokens","stream"} or data.get("stream",False) is not False
-                or type(messages) is not list or len(messages)!=1 or type(messages[0]) is not dict
-                or set(messages[0])!={"role","content"} or messages[0]["role"]!="user"):
-                self.send(400,{"error":{"message":"Single user message; no tools or streaming","code":"HOLD_CHAT_SUBSET"}})
+            try:
+                if set(data)-{"model","messages","max_tokens","stream"} or type(data.get("stream",False)) is not bool:
+                    raise ValueError("HOLD_CHAT_SUBSET")
+                messages=chat.messages(data.get("messages"))
+            except (ValueError,TypeError):
+                self.send(400,{"error":{"message":"Bounded text chat only; tools not supported","code":"HOLD_CHAT_SUBSET"}})
                 return
-            result=c.generate({"prompt":messages[0]["content"],"role":data.get("model"),"mode":"manual",
-                            "max_tokens":data.get("max_tokens",64),"authorize":True})
+            result=c.generate({"messages":messages,"role":data.get("model"),"mode":"manual",
+                            "max_tokens":data.get("max_tokens",64),"authorize":True,"stream":data.get("stream",False)})
+            if "id" in result and data.get("stream",False):
+                self.hermes_stream(c,result)
+                return
             if "id" in result:
-                result=c.wait(result["id"])
+                taskid=result["id"]
+                result=c.wait(taskid)
+                if result.get("status")=="HOLD_WAIT_TIMEOUT":c.stop_task(taskid)
             if result.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and "completion" in result:
                 out=result["completion"]
                 self.send(200,{"id":result["id"],"object":"chat.completion","created":int(time.time()),
                     "model":result["role"],"choices":[{"index":0,"message":{"role":"assistant","content":out["response"]},
-                    "finish_reason":"stop"}],"usage":{"prompt_tokens":out["tokens_evaluated"],"completion_tokens":out["tokens_predicted"],
+                    "finish_reason":out.get("finish_reason")}],"usage":{"prompt_tokens":out["tokens_evaluated"],
+                    "completion_tokens":out["tokens_predicted"],
                     "total_tokens":out["tokens_evaluated"]+out["tokens_predicted"]}})
             else:
                 self.send(409,{"error":{"message":result.get("reason",result["status"]),"code":result["status"]}})
@@ -154,6 +166,47 @@ class Handler(BaseHTTPRequestHandler):
             self.send(404,hold("HOLD_ROUTE"))
             return
         self.send(409 if result["status"].startswith("HOLD") else 200,result)
+
+
+    def hermes_stream(self,c,started):
+        """Forward observed native chunks only; completion after confirmed release."""
+        taskid=started["id"];role=started["role"];offset=0
+        created=int(time.time())
+        def send_event(value):
+            if isinstance(value,dict):value=json.dumps(value,ensure_ascii=True,allow_nan=False)
+            self.wfile.write(("data: "+value+"\n\n").encode())
+            self.wfile.flush()
+        def chunk(delta,finish=None):
+            return dict(id=taskid,object="chat.completion.chunk",created=created,model=role,
+                        choices=[dict(index=0,delta=delta,finish_reason=finish)])
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type","text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control","no-store")
+            self.send_header("X-Content-Type-Options","nosniff")
+            self.send_header("Connection","close")
+            self.end_headers();self.close_connection=True
+            send_event(chunk({"role":"assistant"}))
+            deadline=time.monotonic()+1000
+            while time.monotonic()<deadline:
+                t=c.snapshot(taskid)
+                status=t["status"]
+                if status in ("EXECUTION_PENDING","PILOT_COMPLETION_RELEASE_PASS"):
+                    observed=t.get("stream_text","")
+                    if len(observed)>offset:
+                        send_event(chunk({"content":observed[offset:]}));offset=len(observed)
+                if status!="EXECUTION_PENDING":
+                    if status=="PILOT_COMPLETION_RELEASE_PASS" and t.get("completion",{}).get("response")==t.get("stream_text"):
+                        send_event(chunk({},t["completion"].get("finish_reason")))
+                        send_event("[DONE]")
+                    else:send_event({"error":{"code":status,"message":t.get("reason",status)}})
+                    return
+                self.wfile.write(b": waiting\n\n");self.wfile.flush()
+                time.sleep(.25)
+            c.stop_task(taskid)
+            send_event({"error":{"code":"HOLD_WAIT_TIMEOUT","message":"Deadline exceeded; stop requested"}})
+        except (OSError,ConnectionError):
+            c.stop_task(taskid)
 
 
 def main(argv=None):

@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[2]
 ANN=ROOT/"docs/ann"
 MODULES=("alpha_pilot","backend_bridge","hardware_governor","hardware_discovery","ggml_native_probe",
          "pilot_qualification","local_preflight","local_registration","provider_observer","model_map",
-         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings")
+         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings","product_chat","product_observations")
 EXTRA=("ann_ui.html","ann_ui.css","ann_ui.js","ALPHA_PRODUCT.md")
 DEPS=("research/bce-executable-memory/BCE-RACA/cognitive_frames.py",
       "research/bce-executable-memory/BCE-RACA/cog004_resources.py",
@@ -53,7 +53,7 @@ def pe_x64(path):
         if f.read(6)!=b"PE\0\0\x64\x86":raise RuntimeError("HOLD_PE_X64")
 
 
-def stage(folder,source,windows):
+def stage(folder,source,windows,alpha2=False):
     folder.mkdir()
     dest=folder/"docs/ann";dest.mkdir(parents=True)
     for name in [m+".py" for m in MODULES]+list(EXTRA):
@@ -62,7 +62,9 @@ def stage(folder,source,windows):
         target=folder/path;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(ROOT/path,target)
     shutil.copy2(ANN/"ALPHA_PRODUCT.md",folder/"README.md")
-    (folder/"Start_BCE_ANN.cmd").write_bytes((ANN/"Start_BCE_ANN.cmd").read_text().replace("\r\n","\n").replace("\n","\r\n").encode())
+    launcher_cmd=(ANN/"Start_BCE_ANN.cmd").read_text().replace("\r\n","\n")
+    if alpha2:launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha2.exe")
+    (folder/"Start_BCE_ANN.cmd").write_bytes(launcher_cmd.replace("\n","\r\n").encode())
     if windows:
         if platform.system()!="Windows" or struct.calcsize("P")!=8 or sys.version_info[:2]!=(3,12):
             raise RuntimeError("HOLD_WINDOWS_PYTHON_312_X64")
@@ -78,19 +80,20 @@ def stage(folder,source,windows):
             raise RuntimeError("HOLD_PYTHON_BUNDLE_OR_LICENSE")
         csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
         if not csc.is_file():raise RuntimeError("HOLD_CSC_MISSING")
-        launcher=folder/"BCE-ANN-Alpha.exe"
+        launcher=folder/("BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe")
         subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64",
                         "/reference:System.Windows.Forms.dll","/out:"+str(launcher),str(ANN/"alpha_launcher.cs")],check=True)
         pe_x64(launcher)
     m=manifest(folder,source,"WINDOWS_X64" if windows else "SOURCE_REQUIRES_PYTHON")
+    if alpha2:m["product"]="BCE_ANN_ALPHA2"
     (folder/"manifest.json").write_text(json.dumps(m,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     verify(folder)
 
 
-def smoke(folder,windows):
+def smoke(folder,windows,alpha2=False):
     with tempfile.TemporaryDirectory(prefix="ann smoke ") as tmp:
         temp=Path(tmp);tokenfile=temp/"private-session.json"
-        exe=[str(folder/"BCE-ANN-Alpha.exe")] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
+        exe=[str(folder/("BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe"))] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
         proc=subprocess.Popen(exe+["--session-only","--no-browser","--api-token-file",str(tokenfile)],cwd=temp,
                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
@@ -117,6 +120,10 @@ def smoke(folder,windows):
             checks["no_model"]=json.loads(request("GET","/api/status")[1])["status"]=="NOT_CONFIGURED"
             checks["no_dispatch"]=json.loads(request("POST","/api/generate",{})[1])["status"]=="HOLD_NOT_CONFIGURED"
             checks["hermes_empty"]=json.loads(request("GET","/v1/models")[1])["data"]==[]
+            if alpha2:
+                checks["provider_hold"]=json.loads(request("GET","/api/provider")[1])["status"]=="HOLD_NOT_CONFIGURED"
+                checks["map_hold"]=json.loads(request("POST","/api/map",{"role":"Rapid"})[1])["status"]=="HOLD_SELECTED_ROLE_UNAVAILABLE"
+                checks["hermes_stream_no_model"]=request("POST","/v1/chat/completions",{"model":"Rapid","messages":[{"role":"user","content":"test"}],"stream":True})[0]==409
             checks["shutdown"]=request("POST","/api/shutdown",{})[0]==200 and proc.wait(timeout=15)==0
             if not all(checks.values()):raise RuntimeError("HOLD_SMOKE "+str(checks))
             return checks
@@ -129,21 +136,23 @@ def smoke(folder,windows):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True)
     p.add_argument("--source",required=True);p.add_argument("--windows",action="store_true")
+    p.add_argument("--alpha2",action="store_true",help="Versioned Alpha 2 package")
     a=p.parse_args()
     if len(a.source)!=40 or any(c not in "0123456789abcdef" for c in a.source):raise ValueError("source SHA")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     name="BCE-ANN-Alpha-Windows-x64.zip" if a.windows else "BCE-ANN-Alpha-Source-Portable.zip"
+    if a.alpha2:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha2-")
     target=out/name
     if target.exists():raise FileExistsError(target)
     with tempfile.TemporaryDirectory(prefix="ann package ") as tmp:
-        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows)
+        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows,a.alpha2)
         with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             for file in sorted(folder.rglob("*")):
                 if file.is_file():z.write(file,file.relative_to(folder).as_posix())
         clean=Path(tmp)/"clean extracted";clean.mkdir()
         with zipfile.ZipFile(target) as z:z.extractall(clean)
         verify(clean)
-        checks=smoke(clean,a.windows)
+        checks=smoke(clean,a.windows,a.alpha2)
         verify(clean)
     result=dict(source=a.source,artifact=name,sha256=digest(target),bytes=target.stat().st_size,
                 checks=checks,windows_native=a.windows,actual_inference="NOT_RUN",gpu="HOLD")

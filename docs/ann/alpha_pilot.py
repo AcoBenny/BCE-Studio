@@ -27,11 +27,14 @@ import local_preflight as export
 import navigator as n
 import pilot_qualification as pilot
 import policy_memory as pm
+import product_chat as chat
+import product_observations as observations
 import real_model_probe as real
 
 SCHEMA = "BCE-ANN-ALPHA-PILOT-1"
 ROUTE = "Rapid-CPU"
 SCOPE = "llama.cpp-b13667-Windows-CPU-job-bounded-pilot-v1"
+OPAQUE_SCOPE = "llama.cpp-b13667-Windows-CPU-job-opaque-v2"
 PROMPT = "2 + 2 ="
 WORK = h.Workload(h.identity(["alpha-pilot-v1", PROMPT]), 32, 4)
 ERR = (ValueError, OSError, TypeError, KeyError, RuntimeError, http.client.HTTPException)
@@ -47,15 +50,32 @@ def job_cap(model, host, cap_mib=None):
     return desired
 
 
-def bounded_route(model, hardware, volume, cap, sample, *, role="Rapid", work=WORK):
+def bounded_route(model, hardware, volume, cap, sample, *, role="Rapid", work=WORK, scope=SCOPE):
     """Exact single CPU route for this *explicitly authorized, enforced* pilot."""
     h.require(h.digest(hardware) and h.digest(volume), "HOLD_HOST_IDENTITY")
     return h.Route(name=role+"-CPU", role=role, model=model, runtime_sha256=real.SERVER_SHA,
-                   hardware_sha256=hardware, volume_sha256=volume, scope=SCOPE,
+                   hardware_sha256=hardware, volume_sha256=volume, scope=scope,
                    workload=work, device="CPU", schedule=tuple((node,"CPU") for node in model.operators),
                    need=(cap,cap,0,0), resident=(model.file_bytes,0,model.file_bytes),
                    io_policy="RESIDENT", cache_bytes=0, prefetch_bytes=0,
                    compute_ms=None, verify_ms=None, moves=(), admitted=True, sample=sample)
+
+
+def execution_model(source, *, product=False):
+    """Opaque native CPU admission is independent of tensor-level optimization.
+    Never fabricate structural operators or admit shards. Full identity is mandatory.
+    """
+    mapping=source.model_map
+    if mapping["topology_status"]=="STRUCTURAL_TEMPLATE" or not product:
+        return h.Model.from_map(mapping),SCOPE
+    body=dict(mapping);key=body.pop("map_sha256")
+    h.require(mapping["fingerprint_status"]=="FULL_SHA256" and h.digest(key)
+              and h.identity(body)==key and h.digest(mapping["source_sha256"])
+              and mapping["shard_count"]==1 and not source.has_split_metadata
+              and h.integer(mapping["file_bytes"]) and mapping["file_bytes"]>0,
+              "HOLD_OPAQUE_MODEL_IDENTITY")
+    # This single stage means the owned backend computes the entire model, not an operator map.
+    return h.Model(mapping["source_sha256"],key,mapping["file_bytes"],("owned_native_full_model",)),OPAQUE_SCOPE
 
 
 def select_plan(governor, role="Rapid", work=WORK):
@@ -148,7 +168,7 @@ def listener_is_owned(port,pid):
 
 def local_post(port,key,path,body):
     """One bounded localhost POST, no redirects, retries, or external network."""
-    h.require(path in ("/tokenize","/completion") and type(port) is int and 0<port<=65535,
+    h.require(path in ("/tokenize","/completion","/apply-template") and type(port) is int and 0<port<=65535,
               "HOLD_POST_SCOPE")
     conn=http.client.HTTPConnection("127.0.0.1",port,timeout=60)
     try:
@@ -170,13 +190,14 @@ def validate_completion(reply, work=WORK):
               and h.integer(generated) and 0<generated<=work.output_tokens
               and h.integer(evaluated) and 0<evaluated<=work.prompt_tokens
               and reply.get("stop") is True,"HOLD_COMPLETION_CONTRACT")
-    return dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated)
+    finish={"limit":"length","eos":"stop","word":"stop"}.get(reply.get("stop_type"))
+    return dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated,finish_reason=finish)
 
 
-def sample_host(folder, hardware, volume, medium):
+def sample_host(folder, hardware, volume, medium, scope=SCOPE):
     sample=real.host_memory()
     sample.update(at=time.monotonic(),storage=shutil.disk_usage(folder).free,
-                  scope=SCOPE,hardware_sha256=hardware,volume_sha256=volume,
+                  scope=scope,hardware_sha256=hardware,volume_sha256=volume,
                   storage_medium=medium,origin="OS_JOB_PILOT_NOT_ENGINE_ALLOCATOR")
     return sample
 
@@ -207,6 +228,7 @@ def lookup_policy(plan, store, hardware, volume, sample):
                 memory=pm.PolicyMemory(store,volume)
                 entry=memory.lookup(plan,"MEASURED",sample())
                 result["status"]=entry["status"]
+                result["history"]=observations.baseline(store,dict(plan,strategy_sha256=key))
         except ERR:
             result["status"]="HOLD_POLICY_LOOKUP"
     return result
@@ -217,16 +239,22 @@ class CompletionRequest:
     prompt: str
     role: str = "Rapid"
     output_tokens: int = 64
+    messages: list | None = None
+    stream: bool = False
 
     def workload(self):
         h.require(type(self.prompt) is str and bool(self.prompt.strip())
                   and len(self.prompt.encode("utf-8")) <= 12000
                   and self.role in h.ROLES and type(self.output_tokens) is int
                   and 1 <= self.output_tokens <= 128, "HOLD_REQUEST_BOUND")
+        h.require(type(self.stream) is bool,"HOLD_STREAM_REQUEST")
+        if self.messages is not None:
+            validated=chat.messages(self.messages)
+            h.require(validated[-1]["content"]==self.prompt,"HOLD_CHAT_BINDING")
         # Leave explicit context headroom for special/control tokens.
         bound = real.CONTEXT - self.output_tokens - 16
         h.require(bound > 0, "HOLD_CONTEXT_BOUND")
-        return h.Workload(h.identity(["alpha-completion-v1", self.prompt, self.output_tokens]),
+        return h.Workload(h.identity(["alpha-completion-v1", self.prompt, self.output_tokens] if self.messages is None else ["alpha-chat-v2",self.messages,self.output_tokens]),
                           bound, self.output_tokens)
 
 
@@ -234,13 +262,21 @@ def check_cancel(cancel):
     h.require(cancel is None or not cancel.is_set(), "HOLD_CANCELLED")
 
 
-def cancellable_post(port, key, path, body, cancel, job):
+def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
     """Stop only the already-assigned owned Job, not an external server.
     Join the monitor before closing handles; HTTP still has its bounded timeout.
     """
     check_cancel(cancel)
+    def call():
+        if emit is None:return local_post(port,key,path,body)
+        h.require(path=="/completion","HOLD_POST_SCOPE")
+        conn=http.client.HTTPConnection("127.0.0.1",port,timeout=60)
+        try:
+            conn.request("POST",path,body=json.dumps(body).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+            return chat.stream_completion(conn.getresponse(),emit,lambda:cancel is not None and cancel.is_set(),time.monotonic()+120)
+        finally:conn.close()
     if cancel is None:
-        return local_post(port,key,path,body)
+        return call()
     done=threading.Event()
     def monitor():
         while not done.wait(.1):
@@ -250,7 +286,7 @@ def cancellable_post(port, key, path, body, cancel, job):
     watcher=threading.Thread(target=monitor)
     watcher.start()
     try:
-        result=local_post(port,key,path,body)
+        result=call()
         check_cancel(cancel)
         return result
     finally:
@@ -259,7 +295,7 @@ def cancellable_post(port, key, path, body, cancel, job):
 
 
 def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
-              policy_dir=None, request=None, cancel=None):
+              policy_dir=None, request=None, cancel=None, emit=None):
     """No new provider or model acquisition. One cold load + one small completion."""
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
                  role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
@@ -295,20 +331,25 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                 header=pilot.native_header(runtime.stream,runtime.initial[2])
                 h.require(pilot.native_match(header,"Windows",platform.machine())
                           and header["kind"]=="EXECUTABLE","HOLD_RUNTIME_HEADER")
-                model=h.Model.from_map(source.model_map)
+                mapping=source.model_map
+                receipt["model_map"]={"architecture":mapping["architecture"],"topology_status":mapping["topology_status"],"tensor_count":len(mapping["tensors"]),"macro_nodes":len(mapping["macro"]),"map_sha256":mapping["map_sha256"],"optimization":"HOLD_NO_OPERATOR_CONTROL"}
+                model,scope=execution_model(source,product=request is not None)
+                receipt["model_map"]["execution_scope"]="OPAQUE_NATIVE_FULL_MODEL" if scope==OPAQUE_SCOPE else "STRUCTURAL_FULL_MODEL"
+                if request is not None and request.messages is not None:
+                    h.require(source.has_chat_template,"HOLD_MODEL_CHAT_TEMPLATE_MISSING")
                 host=hd.discover(source.path.parent)
                 hardware,volume=host["hardware_sha256"],host["volume_sha256"]
                 medium=host["storage"]["medium"]
                 h.require(h.digest(hardware) and h.digest(volume) and medium in ("SSD","HDD"),
                           "HOLD_HOST_OR_VOLUME_IDENTITY")
-                sample=lambda:sample_host(source.path.parent,hardware,volume,medium)
+                sample=lambda:sample_host(source.path.parent,hardware,volume,medium,scope)
                 cap=job_cap(model,sample(),cap_mib)
                 check_cancel(cancel)
                 job=real.WinJob(cap)
                 try:
                     assert_guard(job,cap)
                     h.require(job.active()==0,"HOLD_JOB_NOT_EMPTY")
-                    route=bounded_route(model,hardware,volume,cap,sample,role=role,work=work)
+                    route=bounded_route(model,hardware,volume,cap,sample,role=role,work=work,scope=scope)
                     governor=h.Governor({role:model},(route,),hardware,partial=True)
                     plan=select_plan(governor,role,work)
                     h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
@@ -360,7 +401,16 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
                     real.counters(*real.get(port,key,"/metrics"))
                     h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    tokens=cancellable_post(port,key,"/tokenize",{"content":prompt,"add_special":True},cancel,job).get("tokens")
+                    if request is not None and request.messages is not None:
+                        # Runtime-native template only; do not guess a model format.
+                        templated=cancellable_post(port,key,"/apply-template",{"messages":request.messages},cancel,job)
+                        prompt=templated.get("prompt")
+                        h.require(type(prompt) is str and 0<len(prompt.encode("utf-8"))<=32768,"HOLD_CHAT_TEMPLATE")
+                        receipt["chat_template"]="RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED"
+                        h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                    token_body={"content":prompt,"add_special":True}
+                    if request is not None and request.messages is not None:token_body["parse_special"]=True
+                    tokens=cancellable_post(port,key,"/tokenize",token_body,cancel,job).get("tokens")
                     h.require(type(tokens) is list and 0<len(tokens)<=work.prompt_tokens
                               and all(h.integer(t) for t in tokens),"HOLD_PROMPT_TOKEN_BOUND")
                     assert_guard(job,cap)
@@ -368,12 +418,17 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
                     source.check();runtime.check()
                     check_cancel(cancel)
+                    streaming=request is not None and request.stream
+                    h.require(not streaming or callable(emit),"HOLD_STREAM_SINK")
                     receipt["requests_inference"]=1
                     receipt["real_dispatches"]=None  # unknown until a valid completion is observed
                     receipt["neural_inference"]="ATTEMPTED"
                     t=time.perf_counter()
-                    reply=cancellable_post(port,key,"/completion",{"prompt":prompt,"n_predict":work.output_tokens,
-                                     "temperature":0,"seed":1,"stream":False,"cache_prompt":False},cancel,job)
+                    payload={"prompt":tokens if request is not None and request.messages is not None else prompt,"n_predict":work.output_tokens,"temperature":0,"seed":1,"stream":streaming,"cache_prompt":False}
+                    if streaming:
+                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,emit=emit)
+                    else:
+                        reply=cancellable_post(port,key,"/completion",payload,cancel,job)
                     completion=validate_completion(reply,work)
                     elapsed=round((time.perf_counter()-t)*1_000_000)
                     receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
