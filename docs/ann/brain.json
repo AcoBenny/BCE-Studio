@@ -1148,80 +1148,80 @@
       "id": "A2-02",
       "type": "task",
       "status": "partial",
-      "summary": "Private atomic Windows configuration persistence, validated restoration, authenticated UI config/session refresh source PASS; alternative provider and actual GPU admission remain HOLD; owner desktop offline.",
+      "summary": "Pinned CPU archive identity diagnostic, exact runtime and bounded owned Job admission retained; parsed single-file unknown topology now independent opaque full-model CPU route. Alternative binary/GPU engine admission HOLD; no physical inference.",
       "links": [
         "A2-01"
       ],
       "source": {
-        "commit": "85af7195f87493f51803c282bed316b1d803cc29",
-        "path": "docs/ann/product_settings.py"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/alpha_pilot.py"
       }
     },
     {
       "id": "A2-03",
       "type": "task",
-      "status": "planned",
-      "summary": "Contextual chat, bounded tokenization, provider streaming and owned residency lifecycle.",
+      "status": "partial",
+      "summary": "Bounded multi-message text chat, model-declared template + native apply-template/tokenize and exact token IDs, native SSE events and matching task stop. Cold execution only; resident owner model and physical runtime contract NOT_RUN.",
       "links": [
         "A2-02"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/product_chat.py"
       }
     },
     {
       "id": "A2-04",
       "type": "task",
-      "status": "planned",
-      "summary": "Adaptive Navigator, Model Map and exact Carrier/SPARK scheduling where supported; no neural skipping.",
+      "status": "partial",
+      "summary": "Header-only model map diagnostics plus held full fingerprint at execution; structural or separately scoped opaque native CPU route; Navigator/Governor selection preserved. Carrier/SPARK actual operator control and measured adaptive route optimization HOLD.",
       "links": [
         "A2-03"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/product_controller.py"
       }
     },
     {
       "id": "A2-05",
       "type": "task",
-      "status": "planned",
-      "summary": "SSD policy measurements and equivalence-gated promotion; no synthetic speed claims.",
+      "status": "partial",
+      "summary": "Verified SSD exact strategy/model/map/runtime/host/volume/role observations read as bounded advisory historical statistics. No authority, equivalence, promotion or acceleration claim. Paired physical trials HOLD.",
       "links": [
         "A2-04"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/product_observations.py"
       }
     },
     {
       "id": "A2-06",
       "type": "task",
-      "status": "planned",
-      "summary": "Complete Web-First views, telemetry, actionable diagnostics, expanded Hermes API.",
+      "status": "partial",
+      "summary": "Five functional UI views, contextual tab memory, actual stream delta display and opt-in bounded Hermes multi-message/SSE localhost. HTTP fixture and asset checks PASS; visual browser interaction and actual Hermes/runtime NOT_RUN.",
       "links": [
         "A2-03",
         "A2-04",
         "A2-05"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/product_server.py"
       }
     },
     {
       "id": "A2-07",
       "type": "task",
-      "status": "planned",
-      "summary": "Versioned portable Windows Alpha 2, validated build, smoke, durable custody.",
+      "status": "partial",
+      "summary": "Versioned Alpha2 EXE/ZIP recipe and separate guarded Windows-2022 workflow prepared; clean source portable 9/9 PASS. Marker not issued; no Windows build requested in preparation turn. Free First, max 30 min, no model/Rust downloads.",
       "links": [
         "A2-06"
       ],
       "source": {
-        "commit": "d4364d7cd78be3f5ccb5caf89d4b495f63005052",
-        "path": "docs/ann/PRODUCT_DELIVERY_PLAN.md"
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": ".github/workflows/bce-ann-alpha2-build-once.yml"
       }
     },
     {
@@ -1261,6 +1261,42 @@
       ],
       "source": {
         "commit": "c169e820a31c865e664f8fc2a218678b67b0984e",
+        "path": "docs/graphify/g02/receipt.json"
+      }
+    },
+    {
+      "id": "E-048",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Alpha2 integration: 9 new focused fixture tests PASS (8 chat/provider/map/opaque/actual HTTP SSE, 1 exact advisory SSD receipt aggregation); 5 impacted focused tests PASS; JS syntax and 35 UI ID bindings PASS. Clean source package 9/9 real model-free smoke PASS; no physical inference/GPU/actual Hermes/visual browser or residency qualification. Owner desktop offline.",
+      "links": [
+        "A2-02",
+        "A2-03",
+        "A2-04",
+        "A2-05",
+        "A2-06",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "a9078239a0c8e978366a65c21e2880d8090125c3",
+        "path": "docs/ann/test_product_chat.py"
+      }
+    },
+    {
+      "id": "E-049",
+      "type": "evidence",
+      "status": "active",
+      "summary": "Mandatory Graphify G01/G02 locally FRESH 700/842 files, 11 parsed/831 reused. 17 changed graph blobs remotely verified. Source commit exact Git tree, graph artifact custody verified. Alpha2 source ZIP 110303 bytes SHA256 0e96431a16e81ff3043469f54fd4c5405d5d4c55de36a8ce502568e82afc2b36; no Windows native build this turn.",
+      "links": [
+        "A2-02",
+        "A2-03",
+        "A2-04",
+        "A2-05",
+        "A2-06",
+        "A2-07"
+      ],
+      "source": {
+        "commit": "63d7065136a65ea14828c7f3b2b7714587a5c696",
         "path": "docs/graphify/g02/receipt.json"
       }
     }
