@@ -5,3 +5,11 @@
 .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 26px;border-bottom:1px solid var(--line);background:#141b25}.tabs button{background:transparent;color:var(--muted);border:1px solid transparent}.tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--line);background:var(--surface)}main{display:block;max-width:1100px;min-height:0}.view{padding:24px}.view[hidden]{display:none}.view form{max-width:760px}.chat form{max-width:none}.view pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:16px;border:1px solid var(--line);border-radius:8px}.inline{flex-direction:row;align-items:center}.inline input{width:auto}#notice{position:sticky;bottom:0;background:var(--bg);padding:10px 24px;border-top:1px solid var(--line)}#notice:empty{display:none}.bubble.partial{border:1px dashed var(--warn)}.view dl{max-width:680px}#view-models h2{margin-bottom:20px}#discovery{margin-bottom:24px}
 
 .controls{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.bubble.error{border-left:3px solid var(--warn)}
+
+.live{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:14px;display:grid;gap:10px}
+.live[hidden]{display:none}.live-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.live-head strong{font-size:13px}.live-head #live-time{margin-left:auto}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--muted);flex:none}.pulse.running{background:var(--accent);animation:bce-pulse 1.5s ease-in-out infinite}
+@keyframes bce-pulse{0%,100%{box-shadow:0 0 0 0 #56d9bd22}50%{box-shadow:0 0 0 8px #56d9bd00}}
+@media(prefers-reduced-motion:reduce){.pulse.running{animation:none}}
+.live progress{width:100%;height:8px;accent-color:var(--accent)}.live progress[hidden]{display:none}.live-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.live-metrics div{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}.live-metrics span{display:block;color:var(--muted);font-size:11px}.live-metrics strong{font-size:13px;font-variant-numeric:tabular-nums}
+#reasoning-view{font-size:12px;color:var(--muted)}#reasoning-text{white-space:pre-wrap;overflow-wrap:anywhere}

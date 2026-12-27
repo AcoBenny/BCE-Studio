@@ -97,6 +97,22 @@ def host_memory():
                 system_commit_used=v.CommitTotal*v.PageSize)
 
 
+def host_cpu_ticks():
+    """Aggregate Windows CPU counters (kernel includes idle), observational only."""
+    get=win_api(C.WinDLL("kernel32",use_last_error=True),"GetSystemTimes",
+                [C.POINTER(W.FILETIME)]*3,W.BOOL)
+    idle,kernel,user=W.FILETIME(),W.FILETIME(),W.FILETIME()
+    h.require(bool(get(C.byref(idle),C.byref(kernel),C.byref(user))),"HOLD_CPU_TELEMETRY")
+    ticks=lambda t:(t.dwHighDateTime<<32)|t.dwLowDateTime
+    return ticks(idle),ticks(kernel)+ticks(user)
+
+
+def cpu_percent(before, after):
+    if before is None or after is None:return None
+    idle,total=after[0]-before[0],after[1]-before[1]
+    return round(100*(total-idle)/total,1) if total>0 and 0<=idle<=total else None
+
+
 class WinJob:
     """One owned process; explicit memory limit and kill-on-close. No global process scan."""
     def __init__(self, limit=JOB_LIMIT):

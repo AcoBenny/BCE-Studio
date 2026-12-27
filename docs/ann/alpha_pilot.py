@@ -52,6 +52,8 @@ def job_cap(model, host, cap_mib=None):
 
 PRODUCT_SCOPE="llama.cpp-b13667-Windows-CPU-job-product-v3/"
 CONTEXT_PROFILES=(256,512,1024,2048,4096)
+# Additional pre-launch fluctuation cushion, not a reduction of OS reserves.
+STARTUP_CUSHION=256*h.MIB
 
 
 def product_budget(model, host, context, cap_mib=None):
@@ -65,11 +67,13 @@ def product_budget(model, host, context, cap_mib=None):
     minimum=((model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
     desired=((2*model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
     available=min((margin[k] if h.integer(margin[k]) else 0) for k in ("ram","commit"))
-    cap=(min(desired,available)//h.MIB)*h.MIB if cap_mib is None else cap_mib*h.MIB
+    trial_available=max(0,available-STARTUP_CUSHION)
+    cap=(min(desired,trial_available)//h.MIB)*h.MIB if cap_mib is None else cap_mib*h.MIB
     return dict(cap_bytes=cap,minimum_bytes=minimum,preferred_bytes=desired,
                 ram_available_bytes=host.get("ram"),commit_available_bytes=host.get("commit"),
                 ram_floor_bytes=floors["ram"],commit_floor_bytes=floors["commit"],
-                fit=minimum<=cap<=available,allocator_estimate="NOT_MEASURED")
+                fit=minimum<=cap<=trial_available,startup_cushion_bytes=STARTUP_CUSHION,
+                available_after_floors_bytes=available,allocator_estimate="NOT_MEASURED")
 
 
 def resolve_profile(request, model, train, host, cap_mib=None):
@@ -249,7 +253,13 @@ def validate_completion(reply, work=WORK):
               and h.integer(evaluated) and 0<evaluated<=work.prompt_tokens
               and reply.get("stop") is True,"HOLD_COMPLETION_CONTRACT")
     finish={"limit":"length","eos":"stop","word":"stop"}.get(reply.get("stop_type"))
-    return dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated,finish_reason=finish)
+    result=dict(response=text,tokens_predicted=generated,tokens_evaluated=evaluated,finish_reason=finish)
+    # Display only an explicitly provided public summary, never reconstruct reasoning
+    # or infer it from special tokens. The pinned native endpoint may not provide it.
+    summary=reply.get("reasoning_summary")
+    if type(summary) is str and 0<len(summary.encode("utf-8"))<=8192 and summary.strip():
+        result["reasoning_summary"]=summary
+    return result
 
 
 def sample_host(folder, hardware, volume, medium, scope=SCOPE):
@@ -326,7 +336,7 @@ def check_cancel(cancel):
     h.require(cancel is None or not cancel.is_set(), "HOLD_CANCELLED")
 
 
-def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
+def cancellable_post(port, key, path, body, cancel, job, *, emit=None, tick=None):
     """Stop only the already-assigned owned Job, not an external server.
     Join the monitor before closing handles; HTTP still has its bounded timeout.
     """
@@ -339,14 +349,17 @@ def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
             conn.request("POST",path,body=json.dumps(body).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
             return chat.stream_completion(conn.getresponse(),emit,lambda:cancel is not None and cancel.is_set(),time.monotonic()+120,max_chars=max(4096,body.get("n_predict",0)*32))
         finally:conn.close()
-    if cancel is None:
+    if cancel is None and tick is None:
         return call()
     done=threading.Event()
     def monitor():
+        last=0
         while not done.wait(.1):
-            if cancel.is_set():
+            if cancel is not None and cancel.is_set():
                 job.kill(job.handle,1)
                 return
+            if tick is not None and time.monotonic()-last>=1:
+                last=time.monotonic();tick()
     watcher=threading.Thread(target=monitor)
     watcher.start()
     try:
@@ -359,7 +372,7 @@ def cancellable_post(port, key, path, body, cancel, job, *, emit=None):
 
 
 def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
-              policy_dir=None, request=None, cancel=None, emit=None, phase=None):
+              policy_dir=None, request=None, cancel=None, emit=None, phase=None, activity=None):
     """No new provider or model acquisition. One cold load + one small completion."""
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
                  role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
@@ -371,6 +384,25 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
     def progress(value):
         receipt["phase"]=value
         if phase is not None:phase(value)
+    def event(**data):
+        if activity is not None:activity(data)
+    def hashing(stage,done,total):
+        check_cancel(cancel)
+        now=time.monotonic()
+        if done==0 or done==total or now-hash_last.get(stage,0)>=.25:
+            hash_last[stage]=now
+            event(step=stage,bytes_done=done,bytes_total=total)
+    hash_last={}
+    def job_activity():
+        if activity is not None:
+            try: event(process=job.sample())
+            except ERR: pass  # observation only, never admission
+    def revalidate(stage):
+        result=governor.revalidate_active(plan,work)
+        diag=receipt.setdefault("diagnostics",{})
+        diag["revalidation"]={"stage":stage,"status":result["status"],"reason":result.get("reason")}
+        event(step=stage,diagnostics=diag.copy())
+        h.require(result["status"]=="ACTIVE_FIT_ONLY","HOLD_GOVERNOR_REVALIDATION")
     try:
         h.require(authorize is True,"HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
         h.require(request is None or type(request) is CompletionRequest, "HOLD_REQUEST_TYPE")
@@ -390,11 +422,13 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
         h.require(shutil.disk_usage(work_dir).free >= native.MAX_EXPANDED+256*h.MIB,"HOLD_WORK_STORAGE")
         # No new archive acquisition, no model copy. Temporary extracted verified runtime only.
         with tempfile.TemporaryDirectory(prefix="bce-ann-alpha-",dir=work_dir) as scratch:
+            event(step="ENGINE_ARCHIVE")
             folder=native.extract_verified(archive,Path(scratch)/"runtime")
+            check_cancel(cancel)
             cache=Path(scratch)/"cache";cache.mkdir()
             server=folder/"llama-server.exe"
-            with bridge.HeldFile(model_path,model=True) as source, bridge.HeldFile(
-                    server,runtime_max_bytes=bridge.gg.MAX_FILE) as runtime:
+            with bridge.HeldFile(model_path,model=True,progress=lambda done,total:hashing("MODEL_SHA256",done,total)) as source, bridge.HeldFile(
+                    server,runtime_max_bytes=bridge.gg.MAX_FILE,progress=lambda done,total:hashing("ENGINE_SHA256",done,total)) as runtime:
                 h.require(runtime.sha256==real.SERVER_SHA,"HOLD_PINNED_RUNTIME_DIGEST")
                 header=pilot.native_header(runtime.stream,runtime.initial[2])
                 h.require(pilot.native_match(header,"Windows",platform.machine())
@@ -405,9 +439,14 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                 receipt["model_map"]["execution_scope"]="OPAQUE_NATIVE_FULL_MODEL" if scope==OPAQUE_SCOPE else "STRUCTURAL_FULL_MODEL"
                 if request is not None and request.messages is not None:
                     h.require(source.has_chat_template,"HOLD_MODEL_CHAT_TEMPLATE_MISSING")
-                host=hd.discover(source.path.parent)
-                medium=host["storage"]["medium"]
                 progress("ADMISSION")
+                event(step="HOST_IDENTITY")
+                host=hd.discover(source.path.parent)
+                # Reuse actual OS-only GPU telemetry already observed; avoid extra polling
+                # that could contend with admission, no GPU performance claim.
+                event(gpu_os=[{"name":g["name"],"vram_total":g["vram_total"],"vram_free":g["vram_free"]}
+                              for g in host.get("accelerators",{}).get("nvidia_metadata") or []])
+                medium=host["storage"]["medium"]
                 if request is None:
                     hardware,volume=host["hardware_sha256"],host["volume_sha256"]
                     h.require(h.digest(hardware) and h.digest(volume) and medium in ("SSD","HDD"),
@@ -439,7 +478,10 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                             if metadata["storage"].get("identity_source")=="WINDOWS_NATIVE_GUID_SERIAL":
                                 h.require(hd.windows_volume(path)==metadata["volume_sha256"],"HOLD_VOLUME_CHANGED")
                         h.require(shutil.disk_usage(work_dir).free>=256*h.MIB,"HOLD_WORK_STORAGE")
-                        return sample_host(source.path.parent,hardware,volume,medium,scope)
+                        current=sample_host(source.path.parent,hardware,volume,medium,scope)
+                        diag=receipt["diagnostics"]
+                        diag["latest_fit"]={k:current.get(k) for k in ("ram","ram_total","commit","storage")}
+                        return current
                     budget=product_budget(model,sample(),request.context_tokens,cap_mib)
                     receipt["diagnostics"]["budget"]=budget
                     receipt["context_tokens"]=request.context_tokens
@@ -454,6 +496,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     route=bounded_route(model,hardware,volume,cap,sample,role=role,work=work,scope=scope)
                     governor=h.Governor({role:model},(route,),hardware,partial=True)
                     plan=select_plan(governor,role,work)
+                    receipt.setdefault("diagnostics",{})["reservation"]={k:plan[k] for k in ("status","reason","rejected") if k in plan}
                     h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
                     receipt.update(model_sha256=model.source_sha256,map_sha256=model.map_sha256,
                                    runtime_sha256=runtime.sha256,hardware_sha256=hardware,
@@ -461,8 +504,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                                    resource_scope="ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR",
                                    strategy_sha256=pm.binding(plan,"MEASURED")[2])
                     source.check();runtime.check()
-                    h.require(governor.revalidate_active(plan,work)["status"]=="ACTIVE_FIT_ONLY",
-                              "HOLD_GOVERNOR_REVALIDATION")
+                    revalidate("BEFORE_PROCESS")
                     with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as sock:
                         sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
                     key=secrets.token_urlsafe(32)
@@ -476,14 +518,16 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     h.require(job.active()==1,"HOLD_JOB_ASSIGNMENT")
                     # Held files and fresh cold fit before resuming the process.
                     source.check();runtime.check()
-                    h.require(governor.revalidate_active(plan,work)["status"]=="ACTIVE_FIT_ONLY",
-                              "HOLD_GOVERNOR_REVALIDATION")
+                    revalidate("BEFORE_RESUME")
                     check_cancel(cancel)
                     progress("LOADING")
                     start=time.monotonic();proc.resume()
                     deadline=start+90
+                    last_observation=0
                     while True:
                         check_cancel(cancel)
+                        if time.monotonic()-last_observation>=1:
+                            last_observation=time.monotonic();job_activity()
                         h.require(proc.alive(),"HOLD_MODEL_PROCESS_EXIT")
                         h.require(time.monotonic()<deadline,"HOLD_MODEL_READY_TIMEOUT")
                         if not listener_is_owned(port,proc.pid):
@@ -533,16 +577,18 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                     receipt["neural_inference"]="ATTEMPTED"
                     t=time.perf_counter()
                     payload={"prompt":tokens if request is not None and request.messages is not None else prompt,"n_predict":work.output_tokens,"temperature":0,"seed":1,"stream":streaming,"cache_prompt":False}
+                    live_options={"tick":job_activity} if activity is not None else {}
                     if streaming:
-                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,emit=emit)
+                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,emit=emit,**live_options)
                     else:
-                        reply=cancellable_post(port,key,"/completion",payload,cancel,job)
+                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,**live_options)
                     completion=validate_completion(reply,work)
                     elapsed=round((time.perf_counter()-t)*1_000_000)
                     receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
                                    completion=completion,wall_us=max(1,elapsed),
                                    memory=job.sample(),process_witness=witness["status"],
                                    policy_observation="HOLD_NO_INDEPENDENT_EXACT_EQUIVALENCE")
+                    event(step="VERIFYING_RESULT")
                     source.check(full=True);runtime.check(full=True)
                     receipt["status"]="PILOT_COMPLETION_PENDING_RELEASE"
                 finally:

@@ -2,6 +2,7 @@
 import argparse
 from contextlib import ExitStack
 from dataclasses import replace
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -47,9 +48,10 @@ def catalog():
 
 class HeldFile:
     """Reuse C13 regular-file identity and streamed hashing, keep descriptor until release."""
-    def __init__(self, path, *, model=False, runtime_max_bytes=MAX_RUNTIME):
+    def __init__(self, path, *, model=False, runtime_max_bytes=MAX_RUNTIME, progress=None):
         self.path = Path(os.path.abspath(os.fspath(path)))
         self.model = model
+        self.progress = progress
         h.require(h.integer(runtime_max_bytes) and 0 < runtime_max_bytes <= gg.MAX_FILE,
                   "HOLD_RUNTIME_SIZE_ENVELOPE")
         self.runtime_max_bytes = runtime_max_bytes
@@ -63,7 +65,7 @@ class HeldFile:
             size = self.initial[2]
             h.require(0 < size <= (gg.MAX_FILE if self.model else self.runtime_max_bytes), "HOLD_FILE_SIZE")
             report = mm._parse_ann_header(self.stream, size) if self.model else None
-            self.sha256 = gg._hash_file(self.stream)
+            self.sha256 = self._hash()
             self.check()
             if report is not None:
                 self.context_train=report["architecture_metadata"].get(report["architecture"]+".context_length")
@@ -76,12 +78,28 @@ class HeldFile:
             self.close()
             raise
 
+    def _hash(self):
+        if self.progress is None:
+            return gg._hash_file(self.stream)
+        # Exact same held descriptor, digest, size envelope and EOF checks as C13.
+        self.stream.seek(0)
+        size=self.initial[2]
+        digest=hashlib.sha256();done=0
+        self.progress(0,size)
+        while done<size:
+            chunk=self.stream.read(min(size-done,gg.HASH_CHUNK))
+            h.require(bool(chunk),"HOLD_SOURCE_CHANGED")
+            digest.update(chunk);done+=len(chunk)
+            self.progress(done,size)
+        h.require(not self.stream.read(1),"HOLD_SOURCE_CHANGED")
+        return digest.hexdigest()
+
     def check(self, *, full=False):
         h.require(self.stream is not None and not self.stream.closed
                   and gg._file_identity(self.stream) == self.initial == gg._path_identity(self.path),
                   "HOLD_SOURCE_CHANGED")
         if full:
-            h.require(gg._hash_file(self.stream) == self.sha256
+            h.require(self._hash() == self.sha256
                       and gg._file_identity(self.stream) == self.initial == gg._path_identity(self.path),
                       "HOLD_SOURCE_CHANGED")
 
@@ -327,11 +345,11 @@ class OwnedLocalBridge:
     """Production boundary for the one qualified-scope CPU provider.
     The legacy LocalBridge remains simulation-only and is never selected here.
     """
-    def generate(self, archive, model, work_dir, *, request, cancel, policy_dir=None, emit=None, phase=None):
+    def generate(self, archive, model, work_dir, *, request, cancel, policy_dir=None, emit=None, phase=None, activity=None):
         # Lazy import avoids the existing pilot -> HeldFile dependency cycle.
         import alpha_pilot
         return alpha_pilot.run_pilot(archive,model,work_dir,authorize=True,
-                     request=request,cancel=cancel,policy_dir=policy_dir,emit=emit,phase=phase)
+                     request=request,cancel=cancel,policy_dir=policy_dir,emit=emit,phase=phase,activity=activity)
 
 
 

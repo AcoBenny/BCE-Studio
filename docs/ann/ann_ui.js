@@ -55,12 +55,32 @@ function display(s){
   const t=s.task||{};
   $("route").textContent=t.role?t.role+" · "+(t.device||"CPU")+" · "+(t.selection||""): "Nicio rută activă";
   const phases={VERIFYING:"Verificare fișier și motor",ADMISSION:"Identitate și buget RAM/commit",LOADING:"Încărcare model",TOKENIZING:"Pregătire și tokenizare",GENERATING:"Generare",RELEASING:"Eliberare resurse",FINISHED:"Finalizat",HOLD:"Oprit înainte de confirmare"};
+  $("live-activity").hidden=!t.id;
+  const running=active&&t.status==="EXECUTION_PENDING";
+  $("live-pulse").classList.toggle("running",running);
   $("chat-progress").textContent=t.phase?(phases[t.phase]||t.phase)+" · context "+(t.context_tokens||"AUTO")+" · max "+(t.max_tokens||"—")+" tokeni":"";
+  const sec=v=>Number.isFinite(v)?(v/1000).toFixed(1)+" s":"—";
+  $("live-time").textContent=t.id?sec(t.elapsed_ms):"";
+  const a=t.activity||{},tele=t.telemetry||{};
+  const step={ENGINE_ARCHIVE:"Verificare/extragere motor",MODEL_SHA256:"SHA256 model",ENGINE_SHA256:"SHA256 executabil",HOST_IDENTITY:"Identificare host și volume",BEFORE_PROCESS:"Reverificare înainte de creare proces",BEFORE_RESUME:"Reverificare înainte de pornire",VERIFYING_RESULT:"Verificare integritate după generare"};
+  const measurable=running&&Number.isFinite(a.bytes_done)&&Number.isFinite(a.bytes_total)&&a.bytes_total>0&&a.bytes_done>=0&&a.bytes_done<=a.bytes_total;
+  $("hash-progress").hidden=!measurable;
+  if(measurable){$("hash-progress").max=a.bytes_total;$("hash-progress").value=a.bytes_done;}
+  const bytes=v=>Number.isFinite(v)?Math.round(v/1048576)+" MiB":"—";
+  const details=[step[a.step]||"",measurable?bytes(a.bytes_done)+" / "+bytes(a.bytes_total):"",running&&t.stream_chunks?String(t.stream_chunks)+" fragmente text primite (nu tokeni)":"",running&&t.activity_age_ms>20000?"Niciun progres măsurabil nou de "+sec(t.activity_age_ms)+"; operația poate fi încă în curs. Poți solicita oprirea.":""].filter(Boolean);
+  $("live-detail").textContent=details.join(" · ");
+  $("live-cpu").textContent=running&&Number.isFinite(tele.cpu_percent)?tele.cpu_percent+"%":"—";
+  $("live-ram").textContent=running?bytes(tele.ram_available):"—";
+  $("live-process").textContent=running&&t.live_process?bytes(t.live_process.working_set_bytes):"—";
+  $("live-vram").textContent=t.gpu_os?.length?t.gpu_os.map(g=>bytes(g.vram_free)+" liber").join(" / "):"—";
+  $("reasoning-text").textContent=t.completion?.reasoning_summary||"Motorul nu a furnizat un rezumat separat. Etapele de mai sus sunt activitate reală, nu raționament simulat.";
   $("resources").replaceChildren();
   const budget=t.diagnostics?.budget;
   const mib=v=>Number.isFinite(v)?Math.round(v/1048576)+" MiB":"—";
   if(t.diagnostics){metric("Identitate CPU",t.diagnostics.model_identity?.cpu?"verificată":"neconfirmată");metric("Volum model",t.diagnostics.model_identity?.volume?"verificat":"neconfirmat");metric("Volum lucru",t.diagnostics.work_identity?.volume?"verificat":"neconfirmat");metric("Tip mediu model",t.diagnostics.model_medium||"—");}
-  if(budget){metric("RAM disponibil",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit disponibil",mib(budget.commit_available_bytes));}
+  if(t.diagnostics?.revalidation){const r=t.diagnostics.revalidation;metric("Reverificare",r.stage+" · "+r.status+(r.reason?" · "+r.reason:""));}
+  if(t.diagnostics?.latest_fit){metric("RAM ultima probă",mib(t.diagnostics.latest_fit.ram));metric("Commit ultima probă",mib(t.diagnostics.latest_fit.commit));}
+  if(budget){metric("Marjă pornire",mib(budget.startup_cushion_bytes));metric("RAM disponibil",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit disponibil",mib(budget.commit_available_bytes));}
 
   metric("GPU",s.gpu||"—");
   metric("Configurare",s.settings||"—");
@@ -89,12 +109,18 @@ function display(s){
     }else {
       const reasons={HOLD_CPU_HOST_IDENTITY:"Identitatea CPU/host nu a putut fi confirmată.",HOLD_MODEL_VOLUME_IDENTITY:"Identitatea volumului modelului lipsește.",HOLD_WORK_VOLUME_IDENTITY:"Identitatea volumului de lucru lipsește.",HOLD_COLD_JOB_HEADROOM:"RAM sau commit insuficient după rezerva sistemului. Închide aplicații sau selectează un model/context mai mic.",HOLD_CONTEXT_AUTO_BOUND:"Niciun profil disponibil nu poate cuprinde cererea și ieșirea solicitată. Redu istoricul sau tokenii generați.",HOLD_MODEL_CONTEXT_UNVERIFIED:"Contextul solicitat depășește metadatele verificate. Alege un profil mai mic.",HOLD_PROMPT_TOKEN_BOUND:"Mesajul și istoricul depășesc bugetul de context. Redu istoricul sau mărește profilul dacă resursele permit.",HOLD_RUNTIME_CONTEXT_UNVERIFIED:"Motorul nu a confirmat contextul modelului.",HOLD_MODEL_PROCESS_EXIT:"Motorul s-a închis în timpul încărcării. Compatibilitatea modelului sau capul de memorie pot fi cauza.",HOLD_MODEL_READY_TIMEOUT:"Motorul nu a devenit disponibil în timpul permis."};
       const why=t.reason||t.status;
-      bubble("BCE · HOLD",(reasons[why]||why)+" ("+why+")","error");notice(why);
+      const gate=t.diagnostics?.revalidation;
+      const reserve=t.diagnostics?.reservation;
+      const detail=why==="HOLD_GOVERNOR_REVALIDATION"&&gate?gate.stage+" · "+gate.status+" · "+(gate.reason||"Identitate/contract schimbat"):
+        why==="HOLD_GOVERNOR_RESERVATION"&&reserve?JSON.stringify(reserve):"";
+      const specific={CAPACITY_OR_RESERVE_RAM:"RAM disponibil a scăzut sub cap și rezerva sistemului.",CAPACITY_OR_RESERVE_COMMIT:"Commit disponibil insuficient.",CAPACITY_OR_RESERVE_STORAGE:"Spațiu de stocare insuficient.",HOLD_VOLUME_CHANGED:"Identitatea volumului s-a schimbat.",HOLD_ACTIVE_BINDING:"Contractul sau rezervarea activă nu mai corespund."};
+      const explanation=specific[gate?.reason]||specific[gate?.status]||reasons[why]||why;
+      bubble("BCE · HOLD",explanation+" ("+why+")"+(detail?" · "+detail:""),"error");notice(why);
     }
     pendingTurn=null;
   }
 }
-async function refresh(){if(closed||sending||polling)return;polling=true;const version=epoch;try{const s=await api("/api/status");if(!sending&&version===epoch)display(s);}catch(e){notice("Server local indisponibil");}finally{polling=false;}}
+async function refresh(){if(closed||sending||polling)return;polling=true;const version=epoch;try{const s=await api("/api/status");if(!sending&&version===epoch)display(s);}catch(e){$("live-pulse").classList.remove("running");notice("Server local indisponibil; activitatea nu poate fi confirmată.");}finally{polling=false;}}
 $("config").addEventListener("submit",async e=>{
   e.preventDefault();notice("");
   const models={};for(const r of ["Rapid","Mediu","Complex"]){if($(r).value.trim())models[r]=$(r).value.trim();}
@@ -159,7 +185,7 @@ $("pick").onclick=()=>{
   if(!c||c.kind!=="GGUF"){
     notice("Alege un fișier compatibil cu tipul câmpului; runtime alternativ HOLD.");return;
   }
-  $(target).value=c.path;notice("Fișier selectat, nevalidat.");
+  $(target).value=c.path;notice("Model atribuit. Apasă Configurează modelele; admiterea se verifică înainte de inferență.");
 };
 $("host").onclick=async()=>{
   try{

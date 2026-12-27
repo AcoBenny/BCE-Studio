@@ -5,6 +5,7 @@ import time
 import uuid
 import re
 import itertools
+import copy
 
 import alpha_pilot as pilot
 import backend_bridge as bridge
@@ -83,6 +84,16 @@ class Controller:
     def busy(self):
         return self.thread is not None and self.thread.is_alive()
 
+    def _task_view(self):
+        if self.task is None:return None
+        result=dict(self.task)
+        if result["status"]=="EXECUTION_PENDING":
+            now=time.monotonic()
+            result.update(elapsed_ms=round((now-self.task_at)*1000),
+                          phase_elapsed_ms=round((now-self.phase_at)*1000),
+                          activity_age_ms=round((now-self.activity_at)*1000))
+        return result
+
     def status(self):
         with self.lock:
             models=self.config["models"] if self.config else {}
@@ -92,10 +103,10 @@ class Controller:
                                 "name":models[r].name if r in models else None,
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
                     "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
-                    "task":dict(self.task) if self.task else None,"active":self.busy(),
+                    "task":self._task_view(),"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
                     "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
-                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048}}
+                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
 
     def configuration(self):
         with self.lock:
@@ -227,25 +238,62 @@ class Controller:
                 return hold(why if re.fullmatch("HOLD_[A-Z0-9_]+",why) else "HOLD_REQUEST")
             taskid=uuid.uuid4().hex
             self.cancel=threading.Event()
+            self.task_at=self.phase_at=self.activity_at=time.monotonic()
             self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
                            device="CPU",device_selection="AUTO_ONLY_CPU_CANDIDATE_GPU_HOLD" if device=="AUTO" else "EXPLICIT_CPU",
                            real_dispatches=None,authority=False,stream_text="",streaming=request.stream,
-                           phase="VERIFYING",context_tokens=request.context_tokens,max_tokens=request.output_tokens)
+                           phase="VERIFYING",context_tokens=request.context_tokens,max_tokens=request.output_tokens,
+                           activity={},telemetry={},stream_chunks=0)
             self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
             self.thread.start()
             return dict(self.task)
 
     def _execute(self, taskid, config, request, cancel):
+        monitor_stop=threading.Event()
+        def monitor():
+            before=None
+            while not monitor_stop.is_set():
+                row={}
+                try:
+                    memory=pilot.real.host_memory()
+                    row.update(ram_available=memory["ram"],ram_total=memory["ram_total"],
+                               commit_available=memory["commit"])
+                except (OSError,ValueError,TypeError,KeyError,AttributeError):
+                    pass
+                try:
+                    ticks=pilot.real.host_cpu_ticks()
+                    row["cpu_percent"]=pilot.real.cpu_percent(before,ticks);before=ticks
+                except (OSError,ValueError,TypeError,KeyError,AttributeError):
+                    before=None
+                # Independent metrics; missing values are never invented.
+                with self.lock:
+                    if self.task and self.task["id"]==taskid:self.task["telemetry"]=row
+                if monitor_stop.wait(1):return
+        watcher=threading.Thread(target=monitor)
+        watcher.start()
         try:
             def emit(piece):
                 with self.lock:
                     if self.task and self.task["id"]==taskid:
                         self.task["stream_text"]+=piece
+                        self.task["stream_chunks"]+=1
+                        self.activity_at=time.monotonic()
             def phase(value):
                 with self.lock:
-                    if self.task and self.task["id"]==taskid:self.task["phase"]=value
+                    if self.task and self.task["id"]==taskid:
+                        self.task["phase"]=value
+                        self.task["activity"]={}
+                        self.phase_at=self.activity_at=time.monotonic()
+            def activity(data):
+                with self.lock:
+                    if self.task and self.task["id"]==taskid:
+                        if "step" in data:self.task["activity"]={k:data[k] for k in ("step","bytes_done","bytes_total") if k in data}
+                        if "process" in data:self.task["live_process"]=copy.deepcopy(data["process"])
+                        if "gpu_os" in data:self.task["gpu_os"]=copy.deepcopy(data["gpu_os"])
+                        if "diagnostics" in data:self.task["diagnostics"]=copy.deepcopy(data["diagnostics"])
+                        if "step" in data:self.activity_at=time.monotonic()
             r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
-                                   request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None,phase=phase)
+                                   request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None,phase=phase,activity=activity)
             # Retain only necessary UI fields; never export prompts, responses or private paths.
             view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms",
                     "wall_us","memory","policy","policy_observation","model_sha256","map_sha256","runtime_sha256",
@@ -263,9 +311,14 @@ class Controller:
             with self.lock:
                 self.quarantined=True
             view={"status":"HOLD_CONTROLLER_UNKNOWN","release":"HOLD_RELEASE_UNCONFIRMED","real_dispatches":None}
+        finally:
+            monitor_stop.set();watcher.join()
         with self.lock:
             if self.task and self.task["id"]==taskid:
                 self.task.update(view)
+                self.task["elapsed_ms"]=round((time.monotonic()-self.task_at)*1000)
+                self.task["activity"]={}
+                self.task.pop("live_process",None)
                 if view["status"]!="PILOT_COMPLETION_RELEASE_PASS":
                     self.task["stream_text"]=""
 

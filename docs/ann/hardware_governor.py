@@ -187,8 +187,9 @@ def fit_route(route, hardware_sha256):
         b = route.backend(lambda: s)
         fit, reason, _ = Router((b,)).fit(b)
         return fit, reason, s
-    except Exception:  # trusted sample failure is a HOLD, never a fallback after selection
-        return False, "HOLD_INVALID_SAMPLE", None
+    except Exception as exc:  # trusted sample failure is a HOLD, never a fallback after selection
+        reason=str(exc)
+        return False, reason if reason in ("HOLD_VOLUME_CHANGED","HOLD_WORK_STORAGE","HOLD_HOST_MEMORY") else "HOLD_INVALID_SAMPLE", None
 
 
 class Governor:
