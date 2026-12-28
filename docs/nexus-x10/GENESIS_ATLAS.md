@@ -43,3 +43,6 @@ Contextual scan versus hash-index selection with memory-entry guard. Related wor
 
 ## Cognitive Immune System
 Antibodies are counterexamples, vaccination replay before admission, quarantine excludes failing candidates, immunity retains versioned tests, regeneration repairs candidates, symbiosis transfers applicable contracts. Executed sequential mutant elimination in integer sum family. Blood typed contracts, Genetics mutation, Multiverse quarantine lineage, Seed Bank test recipes, SPARK admission, ELRAM bounded retention are hypotheses. Next: Cognitive Constitution, executable invariants and proof-carrying procedures.
+
+## Cognitive Constitution
+Restricted interval certificate checker, version and operation budget, compositional bounds. PCC precedent: https://personal.utdallas.edu/~hamlen/Papers/necula97proofcarrying.pdf. Blood candidate for typed contracts, not compiled; Merkle identity, Immune counterexamples, Genetics candidates, Multiverse lineage, Seed Bank custody and ELRAM budgets are hypotheses. Next: Cognitive Physics of Information, quantify irreducible work and reject impossible claims.
