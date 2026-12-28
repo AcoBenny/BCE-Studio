@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "name": "depth three insufficient",
+      "bad": false,
+      "good": true,
+      "want": true
+    },
+    {
+      "name": "single example overfit",
+      "bad": false,
+      "good": true,
+      "want": true
+    },
+    {
+      "name": "domain guard",
+      "bad": true,
+      "good": false,
+      "want": false
+    },
+    {
+      "name": "full recomputation",
+      "bad": 2,
+      "good": 1,
+      "want": 1
+    },
+    {
+      "name": "revision invalidation",
+      "bad": 9,
+      "good": 99,
+      "want": 99
+    },
+    {
+      "name": "state lost on restart",
+      "bad": false,
+      "good": true,
+      "want": true
+    }
+  ],
+  "correct": 1000,
+  "learn_ms": 2,
+  "rounds": [
+    {
+      "x": -19,
+      "survivors": 2
+    },
+    {
+      "x": -18,
+      "survivors": 1
+    }
+  ],
+  "winner": [
+    "double",
+    "plus3",
+    "square",
+    "mod5"
+  ],
+  "pool": 1555,
+  "serialized_chars": 98,
+  "scope": "synthetic composed grammar; graph serialized in memory, not disk; no LLM or adaptive cache"
+}
