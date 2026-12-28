@@ -49,3 +49,6 @@ Restricted interval certificate checker, version and operation budget, compositi
 
 ## Physics of Information
 Shannon entropy is source-distribution dependent; Kolmogorov complexity is uncomputable; no universal lossless shrinkage. Reference https://computationstructures.org/notes/index.html. Executed RLE/raw selection with bounded expansion; pseudorandom fixture is not proof of incompressibility. Gravity means dependency relevance, Relativity means hardware/workload cost, neither physical law. Blood contracts, Constitution bounds, Antimatter redundancy, Hologram and Seed Bank representations, Genetics discovery, ELRAM materialization are hypotheses. Next: Cognitive Event Horizon, cost-aware stopping and escalation.
+
+## Event Horizon
+Selective dependency evaluation and bounded threshold decisions; unknown on exhausted budget. Anytime control reference https://www.sciencedirect.com/science/article/pii/S0004370200000680. Gravity is dependency closure, Relativity hardware cost calibration pending. Blood contracts, Constitution bounds, Antimatter dead work, Genetics alternatives, Seed Bank and Hologram selective reconstruction, ELRAM budgets are hypotheses. Next: Cognitive Causality, minimal sufficient dependency proofs.
