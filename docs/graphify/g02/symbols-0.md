@@ -664,6 +664,14 @@
 - L1 G01 `docs_nexus_x10_bloodstream_fixture_run`
 - L1 G01 `docs_nexus_x10_bloodstream_fixture_run_attack`
 
+## docs/nexus-x10/constitution.js
+
+- L1–5:0 `run` (function_declaration)
+- L3–3:0 `run.verify` (function_declaration)
+- L1 G01 `docs_nexus_x10_constitution`
+- L1 G01 `docs_nexus_x10_constitution_run`
+- L3 G01 `docs_nexus_x10_constitution_run_verify`
+
 ## docs/nexus-x10/hologram.js
 
 - L1–12:0 `run` (function_declaration)
