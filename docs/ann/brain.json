@@ -1529,6 +1529,19 @@
         "commit": "d5858bd5aa2a83708e5088a1d41d35943c8f850f",
         "path": "docs/ann/alpha_pilot.py"
       }
+    },
+    {
+      "id": "A24-02",
+      "type": "task",
+      "status": "done",
+      "summary": "CPU source only. Held GGUF geometry for FP16 KV sizing, explicit fallback, fixed Job and OS safeguards. 10/10 new fixtures, 85 passed and two Windows-only skips across six targeted suites. Physical allocator, Windows inference and performance NOT_RUN.",
+      "links": [
+        "A24-01"
+      ],
+      "source": {
+        "commit": "d57fb02098a897e6cc7661439b127d8217ae4878",
+        "path": "docs/ann/alpha_pilot.py"
+      }
     }
   ]
 }

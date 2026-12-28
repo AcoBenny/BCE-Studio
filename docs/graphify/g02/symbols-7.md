@@ -309,6 +309,37 @@
 - L145 G01 `docs_ann_real_model_probe_winjob_limits`
 - L155 G01 `docs_ann_real_model_probe_winjob_sample`
 
+## docs/ann/test_adaptive_budget.py
+
+- L21–125:0 `BudgetTests` (ClassDef)
+- L22–24:4 `BudgetTests.setUp` (FunctionDef)
+- L26–29:4 `BudgetTests.test_gqa_and_context` (FunctionDef)
+- L31–34:4 `BudgetTests.test_asymmetric_and_arrays` (FunctionDef)
+- L36–39:4 `BudgetTests.test_gemma_no_unproven_sharing` (FunctionDef)
+- L41–49:4 `BudgetTests.test_unknown_not_zero_or_discounted` (FunctionDef)
+- L51–56:4 `BudgetTests.test_extreme_metadata_and_wrong_context` (FunctionDef)
+- L58–67:4 `BudgetTests.test_explicit_cap_and_floors` (FunctionDef)
+- L69–73:4 `BudgetTests.test_auto_uses_same_geometry` (FunctionDef)
+- L75–85:4 `BudgetTests.test_genuine_uint32_array_encoding` (FunctionDef)
+- L87–104:4 `BudgetTests.test_held_gguf_to_controller_budget` (FunctionDef)
+- L91–96:8 `BudgetTests.test_held_gguf_to_controller_budget.get` (FunctionDef)
+- L106–125:4 `BudgetTests.test_warm_controller_keeps_estimate_separate_from_live_sample` (FunctionDef)
+- L1 G01 `docs_ann_test_adaptive_budget`
+- L21 G01 `docs_ann_test_adaptive_budget_budgettests`
+- L22 G01 `docs_ann_test_adaptive_budget_budgettests_setup`
+- L31 G01 `docs_ann_test_adaptive_budget_budgettests_test_asymmetric_and_arrays`
+- L69 G01 `docs_ann_test_adaptive_budget_budgettests_test_auto_uses_same_geometry`
+- L58 G01 `docs_ann_test_adaptive_budget_budgettests_test_explicit_cap_and_floors`
+- L51 G01 `docs_ann_test_adaptive_budget_budgettests_test_extreme_metadata_and_wrong_context`
+- L36 G01 `docs_ann_test_adaptive_budget_budgettests_test_gemma_no_unproven_sharing`
+- L75 G01 `docs_ann_test_adaptive_budget_budgettests_test_genuine_uint32_array_encoding`
+- L26 G01 `docs_ann_test_adaptive_budget_budgettests_test_gqa_and_context`
+- L87 G01 `docs_ann_test_adaptive_budget_budgettests_test_held_gguf_to_controller_budget`
+- L91 G01 `docs_ann_test_adaptive_budget_budgettests_test_held_gguf_to_controller_budget_get`
+- L41 G01 `docs_ann_test_adaptive_budget_budgettests_test_unknown_not_zero_or_discounted`
+- L106 G01 `docs_ann_test_adaptive_budget_budgettests_test_warm_controller_keeps_estimate_separate_from_live_sample`
+- L1 G01 `docs_ann_test_adaptive_budget_rationale_1`
+
 ## docs/ann/test_hardware_governor.py
 
 - L21–25:0 `snapshot` (FunctionDef)

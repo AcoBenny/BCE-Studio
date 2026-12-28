@@ -67,3 +67,31 @@ The historical Alpha 2.3 ZIP does not include this change.
 Windows acceptance pending: two authorized short turns on the same local GGUF,
 same fixed context and threads. Compare COLD #1 and WARM #2, observe process identity,
 RAM and elapsed times, then stop and confirm OWNED_JOB_EXIT. Never modify a live model.
+
+## A24-02 | Adaptive CPU admission (source only)
+
+The product route, including AUTO and A24-01 sessions, uses a numeric GGUF
+geometry read from the held model descriptor. No new model format, converter,
+or runtime. This estimate applies only to the pinned b13667 CPU route with one
+sequence and default FP16 K/V. GPU and hybrid routes need their own estimates.
+
+For llama, qwen2, qwen2moe, qwen3, qwen3moe and gemma4 with usable geometry:
+KV bytes = context * block_count * max(KV heads per layer) * (K width + V width) * 2.
+Use explicit widths, otherwise embedding / attention heads for uniform non-Gemma
+geometry. For Gemma 4 require explicit full and sliding widths, use the larger,
+and grant no savings for shared layers or sliding windows. This is a conservative
+KV payload estimate, not a bound on total native memory. Incomplete geometry or
+other architectures retain the Alpha 2.3 context reserve, with estimated_kv_bytes
+null. The fallback is a trial policy, not proof the model will fit.
+
+Minimum trial = model file bytes + 512 MiB runtime allowance + context reserve,
+rounded up to MiB. Preferred adds another model file size. The cap remains
+bounded by the smaller current RAM and commit margin after OS floors and the
+256 MiB startup cushion. Windows Job constraints, admission rechecks, and
+remaining live headroom checks still apply. The session keeps its admitted cap.
+Warm diagnostics preserve the initial budget separately from fresh live samples.
+Private commit is process-wide. It cannot establish the KV allocation alone.
+
+Backend references at ggml-org/llama.cpp tag b13667: common/common.h (cache
+types), src/llama-model.cpp (width defaults), src/models/gemma4.cpp and
+src/llama-arch.cpp (SWA and sharing metadata). No cache precision override.
