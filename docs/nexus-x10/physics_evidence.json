@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "contradiction",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "arc consistency not satisfiability",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "ambiguity",
+      "before": 1,
+      "after": 2,
+      "expected": 2
+    },
+    {
+      "name": "transitive invalidation",
+      "before": [
+        "a",
+        "b"
+      ],
+      "after": [
+        "a",
+        "b",
+        "c"
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "cycle duplicate",
+      "before": 4,
+      "after": 3,
+      "expected": 3
+    },
+    {
+      "name": "unrelated node deletion",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "negative remainder",
+      "before": -1,
+      "after": 4,
+      "expected": 4
+    }
+  ],
+  "compile_ns": 313399328,
+  "samples_ns": [
+    {
+      "python": 10362490,
+      "native": 9452072
+    },
+    {
+      "python": 7466028,
+      "native": 8278193
+    },
+    {
+      "python": 15711190,
+      "native": 10260682
+    },
+    {
+      "python": 9384711,
+      "native": 9532840
+    },
+    {
+      "python": 10827467,
+      "native": 8991508
+    },
+    {
+      "python": 13371994,
+      "native": 11262848
+    },
+    {
+      "python": 10487104,
+      "native": 11243884
+    }
+  ],
+  "parity": 100000,
+  "python_traced_native_output_peak": 800274,
+  "db_bytes": 16384,
+  "scope": "Linux C native fixed kernel, preallocated input, output list included; no GPU; graph invalidation fixture"
+}
