@@ -481,6 +481,17 @@
 - L1 G01 `docs_nexus_x10_endosymbiosis_run`
 - L5 G01 `docs_nexus_x10_endosymbiosis_run_check`
 
+## docs/nexus-x10/seed_bank.js
+
+- L1–8:0 `run` (function_declaration)
+- L2–2:43 `run.generate` (function_declaration)
+- L4–4:16 `run.reject` (function_declaration)
+- L7–7:66 `run.<callback@7:66>` (arrow_function)
+- L1 G01 `docs_nexus_x10_seed_bank`
+- L1 G01 `docs_nexus_x10_seed_bank_run`
+- L2 G01 `docs_nexus_x10_seed_bank_run_generate`
+- L4 G01 `docs_nexus_x10_seed_bank_run_reject`
+
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 
 - L9–16:0 `fixture` (FunctionDef)

@@ -573,6 +573,23 @@
 - L15 G01 `docs_nexus_x10_integrated_operation`
 - L39 G01 `docs_nexus_x10_integrated_run`
 
+## docs/nexus-x10/seasons.js
+
+- L1–11:0 `run` (function_declaration)
+- L2–2:0 `run.work` (function_declaration)
+- L3–3:44 `run.<callback@3:44>` (arrow_function)
+- L3–3:105 `run.<callback@3:105>` (arrow_function)
+- L3–3:162 `run.<callback@3:162>` (arrow_function)
+- L4–4:0 `run.trial` (function_declaration)
+- L6–6:16 `run.check` (function_declaration)
+- L7–7:53 `run.<callback@7:53>` (arrow_function)
+- L7–7:109 `run.<callback@7:109>` (arrow_function)
+- L1 G01 `docs_nexus_x10_seasons`
+- L1 G01 `docs_nexus_x10_seasons_run`
+- L6 G01 `docs_nexus_x10_seasons_run_check`
+- L4 G01 `docs_nexus_x10_seasons_run_trial`
+- L2 G01 `docs_nexus_x10_seasons_run_work`
+
 ## docs/nexus-x10/wormholes.js
 
 - L1–10:0 `run` (function_declaration)

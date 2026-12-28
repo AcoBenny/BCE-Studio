@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1109 |
+| docs | 1118 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -225,6 +225,8 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/photosynthesis.js` — 5 / 8
 - `docs/nexus-x10/physics.py` — 6 / 25
 - `docs/nexus-x10/prometheus_experiment.js` — 3 / 3
+- `docs/nexus-x10/seasons.js` — 5 / 8
+- `docs/nexus-x10/seed_bank.js` — 4 / 6
 - `docs/nexus-x10/wormholes.js` — 5 / 9
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
