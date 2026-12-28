@@ -70,3 +70,6 @@ Executed endosymbiosis.js and recorded raw evidence. Three scoped counterexample
 
 ## Photosynthesis
 Prior Graphify run 52351015110 SUCCESS, receipts matched at 9ce415ae35694d23b12aefb3274497e230d7cb23. Executed photosynthesis.js; raw evidence saved. Three scoped checks, not full triple cycles; supplied confidence, modeled idle, no physical energy or scheduler, no actual compilation/prefetch. Prior foundry/fusion/merkle/integrated execution provenance remains unverified pending reproduction. Graphify sync required. No convergence.
+
+## Seasons custody and Seed Bank
+Graphify 52351256643 SUCCESS, receipts matched at 772695495809785986d7693738333051ad958c8e. Seasons rerun and saved; in-memory archive and modeled costs. Seed Bank executed, raw timings saved, 100000 same-generator parity, three input guards; no independent oracle, disk, cryptographic integrity or compilation. Full triple cycles pending. Prior evidence provenance obligations retained. Graphify sync required. No convergence.
