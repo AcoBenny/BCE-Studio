@@ -85,3 +85,6 @@ Graphify 52352375990 SUCCESS at e7ab3475bc95571263c224e779af33bc8098084e. Initia
 
 ## Constitution
 Graphify 52352670627 SUCCESS at 2c60cd365150e6a7f80e1fec7281dfe325f5b708. Executed constitution.js and saved evidence. Restricted interval certificate, three attacks and exhaustive 101 inputs; no general proof, hash binding, Blood execution or full triple cycles. Prior obligations retained. Graphify refresh required.
+
+## Physics of Information
+Graphify 52353052051 SUCCESS at 9eac592024c662d850373017ae8c81099051b2e9. Executed information_physics.js, raw evidence saved; RLE/raw comparison and expansion guard, no SSD, selective DAG execution or full triple cycles. Prior provenance obligations retained. Graphify refresh required.
