@@ -37,3 +37,6 @@ Seasons: bounded hot/cold tiers, modeled transition costs; scan benefits, perman
 
 ## Fossil Record and Multiverse
 Branching immutable chunk sharing preserves abandoned variants without full copies. Fossil delta replay and Multiverse chunk sharing executed; compare full JSON decode and materialization. Blood typed immutable handles, Genetics branching, Seed Bank regeneration, Hologram compression and Antimatter deduplication are hypotheses. Merkle integrity and contextual selection pending. Next: Cognitive Natural Selection with cost-aware survival and resurrection.
+
+## Natural Selection
+Contextual scan versus hash-index selection with memory-entry guard. Related work: https://arxiv.org/abs/1811.11597 and https://publikationen.bibliothek.kit.edu/en/1000071475. Pareto portfolios, hardware calibration, diversity and resurrection remain hypotheses. Blood compilation, Genetics candidates, Multiverse lineage, Seed Bank dormancy, Antimatter deduplication, SPARK selection and ELRAM budget. Next: Cognitive Immune System, quarantine and counterexample-driven repair.
