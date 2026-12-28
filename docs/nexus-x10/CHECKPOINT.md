@@ -58,3 +58,6 @@ Executed JS fixed-rule reconstruction, three scoped checks, 10000 parity. Raw ev
 
 ## Cognitive Archaeology
 Executed archaeology.js in JS runtime; raw archaeology_evidence.json. Three scoped counterexamples, 10000 heldout parity and 10000 exact reconstructions; bounded affine family only. Serialized ASCII JSON sizes exclude decoder, coarse learning timings; no end-to-end amortization. Triple full cycles incomplete. Graphify NOT_RUN prior blocker unresolved. Preserve prior obligations, no CI or other branch changes.
+
+## Cognitive Genetics
+Executed genetics.js and saved raw genetics_evidence.json. Fixed seed bounded evolutionary interpreter, 1000 heldout parity, three scoped checks (single sample fixture is not a genuine target-fitting overfit), coarse timing, baseline always first. Triple full cycles incomplete; no native compilation or general proof. Graphify NOT_RUN prior blocker unresolved. Preserve all prior obligations, no CI or other branch changes.
