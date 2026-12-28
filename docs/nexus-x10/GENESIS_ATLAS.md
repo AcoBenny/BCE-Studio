@@ -34,3 +34,6 @@ Idle-time synthesis, prefetch and anticipatory compilation are candidates only w
 
 ## Seasons and Seed Bank
 Seasons: bounded hot/cold tiers, modeled transition costs; scan benefits, permanent shift loses. Seed Bank: versioned bounded generative recipes, exact regeneration, compare materialization against raw parse. Blood compilation, Genetics discovery, Hologram compression, ELRAM archival and Antimatter deduplication are candidate integrations. Merkle verification, physical SSD and native compilation pending. Next: Cognitive Fossil Record, provenance and resurrection of procedures.
+
+## Fossil Record and Multiverse
+Branching immutable chunk sharing preserves abandoned variants without full copies. Fossil delta replay and Multiverse chunk sharing executed; compare full JSON decode and materialization. Blood typed immutable handles, Genetics branching, Seed Bank regeneration, Hologram compression and Antimatter deduplication are hypotheses. Merkle integrity and contextual selection pending. Next: Cognitive Natural Selection with cost-aware survival and resurrection.
