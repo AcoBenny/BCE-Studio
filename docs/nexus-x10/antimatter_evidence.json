@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "name": "integer cancellation",
+      "bad": null,
+      "good": "0",
+      "want": "0"
+    },
+    {
+      "name": "IEEE infinity cancellation",
+      "bad": 0,
+      "good": true,
+      "want": true
+    },
+    {
+      "name": "effectful cancellation",
+      "bad": 0,
+      "good": -1,
+      "want": -1
+    }
+  ],
+  "parity": 1000,
+  "scope": "pure exact integer cancellation; no general optimizer"
+}
