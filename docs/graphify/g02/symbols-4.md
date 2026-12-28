@@ -313,6 +313,19 @@
 - L22 G01 `docs_ann_test_product_chat_response`
 - L24 G01 `docs_ann_test_product_chat_response_getheader`
 
+## docs/nexus-x10/causality.js
+
+- L1–7:0 `run` (function_declaration)
+- L2–2:0 `run.work` (function_declaration)
+- L3–3:0 `run.trial` (function_declaration)
+- L4–4:46 `run.<callback@4:46>` (arrow_function)
+- L4–4:102 `run.<callback@4:102>` (arrow_function)
+- L4–4:153 `run.<callback@4:153>` (arrow_function)
+- L1 G01 `docs_nexus_x10_causality`
+- L1 G01 `docs_nexus_x10_causality_run`
+- L3 G01 `docs_nexus_x10_causality_run_trial`
+- L2 G01 `docs_nexus_x10_causality_run_work`
+
 ## docs/nexus-x10/event_horizon.js
 
 - L1–10:0 `run` (function_declaration)

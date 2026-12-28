@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1144 |
+| docs | 1148 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -213,6 +213,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/bloodstream_fixture.js` — 3 / 3
 - `docs/nexus-x10/bypass_experiment.js` — 3 / 3
 - `docs/nexus-x10/cambrian.js` — 3 / 3
+- `docs/nexus-x10/causality.js` — 4 / 6
 - `docs/nexus-x10/constitution.js` — 3 / 3
 - `docs/nexus-x10/endosymbiosis.js` — 3 / 3
 - `docs/nexus-x10/event_horizon.js` — 7 / 13
