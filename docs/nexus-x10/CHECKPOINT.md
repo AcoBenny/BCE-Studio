@@ -76,3 +76,6 @@ Graphify 52351256643 SUCCESS, receipts matched at 772695495809785986d76937383330
 
 ## Fossil custody and Multiverse
 Graphify 52351757659 SUCCESS, matching receipts at dab215cb139c58cd32c30a5982e5f8c51e37976b. Fossil rerun saved, asymmetric timing. Multiverse executed and saved, full decode comparison, three scoped guards not full cycles. No SSD, Merkle, amortization or parallel evolution. Prior evidence provenance obligations retained. Graphify sync required; no convergence.
+
+## Natural Selection
+Prior Graphify run 52352139895 SUCCESS. Executed selection.js, raw timings saved, fixed threshold and logical entry cap, three guard checks not full cycles. No learned evolution, physical memory, hardware calibration or amortization measurement. Prior provenance obligations retained. Graphify refresh required.
