@@ -1,0 +1,51 @@
+{
+  "parity": 256,
+  "nodes": 8320,
+  "fullNodes": 1048576,
+  "checks": [
+    {
+      "status": "yes",
+      "n": 1
+    },
+    {
+      "status": "no",
+      "n": 1
+    },
+    {
+      "status": "unknown",
+      "n": 1
+    }
+  ],
+  "samples": [
+    {
+      "full": 2598,
+      "selective": 19
+    },
+    {
+      "selective": 22,
+      "full": 2595
+    },
+    {
+      "full": 2548,
+      "selective": 23
+    },
+    {
+      "selective": 18,
+      "full": 2675
+    },
+    {
+      "full": 2532,
+      "selective": 22
+    },
+    {
+      "selective": 22,
+      "full": 2574
+    },
+    {
+      "full": 2736,
+      "selective": 24
+    }
+  ],
+  "sink": 3556595090048,
+  "scope": "fixed acyclic graph, nonnegative digits precondition not enforced, no hardware calibration or neural escalation; three scoped horizon cases not full adversarial cycles"
+}
