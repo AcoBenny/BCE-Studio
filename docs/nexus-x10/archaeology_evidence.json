@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "name": "outlier first pair",
+      "bad": -63321,
+      "good": 1065,
+      "want": 1065
+    },
+    {
+      "name": "distribution shift",
+      "bad": true,
+      "good": false,
+      "want": false
+    },
+    {
+      "name": "unsupported data",
+      "bad": true,
+      "good": false,
+      "want": false
+    }
+  ],
+  "rule": {
+    "m": 17,
+    "b": -23,
+    "errors": 1
+  },
+  "parity": 10000,
+  "rawBytes": 63459,
+  "packedBytes": 61,
+  "learn1000ms": [
+    54,
+    51,
+    60,
+    67,
+    66,
+    46,
+    44
+  ],
+  "scope": "bounded affine candidate family; deterministic synthetic data; validation distinct from heldout; decoder excluded from bytes"
+}
