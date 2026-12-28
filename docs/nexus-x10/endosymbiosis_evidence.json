@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "predicate moved before transform",
+      "bad": -200000,
+      "good": 100000,
+      "want": 100000
+    },
+    {
+      "name": "effect order",
+      "bad": "m1,f1,m2,f2",
+      "good": "m1,m2,f1,f2",
+      "want": "m1,m2,f1,f2"
+    },
+    {
+      "name": "sparse holes",
+      "bad": 103,
+      "good": 4,
+      "want": 4
+    }
+  ],
+  "parity": 1000,
+  "samples": [
+    {
+      "separate": 221,
+      "fused": 196
+    },
+    {
+      "fused": 206,
+      "separate": 234
+    },
+    {
+      "separate": 221,
+      "fused": 188
+    },
+    {
+      "fused": 181,
+      "separate": 199
+    },
+    {
+      "separate": 217,
+      "fused": 179
+    },
+    {
+      "fused": 168,
+      "separate": 197
+    },
+    {
+      "separate": 206,
+      "fused": 170
+    },
+    {
+      "fused": 210,
+      "separate": 206
+    },
+    {
+      "separate": 210,
+      "fused": 202
+    }
+  ],
+  "sink": 36000000,
+  "intermediateElements": {
+    "separate": 300000,
+    "fused": 0
+  },
+  "scope": "dense pure integer pipeline; logical intermediate element count not heap; coarse wall time; guards illustrative, not integrated generic optimizer"
+}
