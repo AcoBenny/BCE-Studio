@@ -456,6 +456,31 @@
 - L45 G01 `docs_ann_test_product_discovery_discoverytests_test_http_authenticated_discovery_post`
 - L28 G01 `docs_ann_test_product_discovery_discoverytests_test_link_skip`
 
+## docs/nexus-x10/endosymbiosis.js
+
+- L1–11:0 `run` (function_declaration)
+- L2–2:35 `run.<callback@2:35>` (arrow_function)
+- L3–3:15 `run.separate` (arrow_function)
+- L3–3:24 `run.separate.<callback@3:24>` (arrow_function)
+- L3–3:41 `run.separate.<callback@3:41>` (arrow_function)
+- L3–3:60 `run.separate.<callback@3:60>` (arrow_function)
+- L4–4:12 `run.fused` (arrow_function)
+- L5–5:16 `run.check` (function_declaration)
+- L6–6:50 `run.<callback@6:50>` (arrow_function)
+- L6–6:66 `run.<callback@6:66>` (arrow_function)
+- L6–6:83 `run.<callback@6:83>` (arrow_function)
+- L7–7:23 `run.<callback@7:23>` (arrow_function)
+- L7–7:63 `run.<callback@7:63>` (arrow_function)
+- L7–7:231 `run.guard` (arrow_function)
+- L8–8:48 `run.<callback@8:48>` (arrow_function)
+- L8–8:78 `run.<callback@8:78>` (arrow_function)
+- L8–8:156 `run.<callback@8:156>` (arrow_function)
+- L8–8:186 `run.<callback@8:186>` (arrow_function)
+- L11–11:84 `run.<callback@11:84>` (arrow_function)
+- L1 G01 `docs_nexus_x10_endosymbiosis`
+- L1 G01 `docs_nexus_x10_endosymbiosis_run`
+- L5 G01 `docs_nexus_x10_endosymbiosis_run_check`
+
 ## research/bce-executable-memory/BCE-008-B/test_core.py
 
 - L9–16:0 `fixture` (FunctionDef)
