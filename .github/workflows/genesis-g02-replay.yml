@@ -1,0 +1,72 @@
+name: GENESIS G02 exact evidence replay (once)
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g02-replay.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g02-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G02-REPLAY-REQUEST')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            docs/nexus-x10
+          sparse-checkout-cone-mode: false
+      - name: Replay five exact historical source files and emit raw evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(cat docs/nexus-x10/genesis-g02-replay.request)"
+          python3 -B - <<'PY'
+          import base64, hashlib, json, os, pathlib, platform, sqlite3, subprocess, sys, tempfile, time
+          expected = {"foundry.py":"439b85db0ef338c0c4238706680dae7ce6d2d569","merkle.py":"c8c154a685eb4648015ddb27fdee3b90c4afd6ba","integrated.py":"e9be75fd752c8ceb8a2b062417b89fe7e4500974","physics.py":"c5cd40d1a33ecbb232f0bdc62fb869a6d90cf5c4","fusion.py":"cfa9e26fe778e11157f8302f293ff37ef4f5ea31"}
+          base = pathlib.Path('docs/nexus-x10').resolve()
+          for name, blob in expected.items():
+              actual = subprocess.check_output(['git', 'hash-object', str(base/name)], text=True).strip()
+              if actual != blob:
+                  raise SystemExit('SOURCE_IDENTITY_HOLD: '+name)
+          meta = dict(schema='GENESIS-G02-HOSTED-1', commit=os.environ['GITHUB_SHA'],
+                      runner=os.environ.get('RUNNER_OS'), python=sys.version, sqlite=sqlite3.sqlite_version,
+                      machine=platform.machine(), platform=platform.platform(),
+                      cc=subprocess.check_output(['cc','--version'], text=True).splitlines()[0],
+                      scope='Linux synthetic fixture replay, no neural, Windows, physical GPU, or SSD qualification')
+          print('GENESIS_G02_META '+json.dumps(meta,sort_keys=True),flush=True)
+          failed=0
+          for name, blob in expected.items():
+              src=base/name
+              start=time.monotonic_ns()
+              with tempfile.TemporaryDirectory(prefix='genesis-g02-') as tmp:
+                  try:
+                      r=subprocess.run([sys.executable,'-B',str(src)],cwd=tmp,capture_output=True,timeout=90,check=False)
+                      code,stdout,stderr=r.returncode,r.stdout,r.stderr
+                  except subprocess.TimeoutExpired as e:
+                      code,stdout,stderr=124,e.stdout or b'',e.stderr or b''
+              parsed=None
+              try: parsed=json.loads(stdout)
+              except (ValueError,UnicodeDecodeError): pass
+              ok=code==0 and isinstance(parsed,dict)
+              failed+=not ok
+              out=dict(file=name,git_blob_sha=blob,source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
+                       returncode=code,wall_ns=time.monotonic_ns()-start,stdout_sha256=hashlib.sha256(stdout).hexdigest(),
+                       stderr_sha256=hashlib.sha256(stderr).hexdigest(),stdout_b64=base64.b64encode(stdout).decode(),
+                       stderr_b64=base64.b64encode(stderr).decode(),raw=parsed,status='FIXTURE_EXIT_OK' if ok else 'FAIL')
+              print('GENESIS_G02_RESULT '+json.dumps(out,sort_keys=True,separators=(',',':'),allow_nan=False),flush=True)
+          print('GENESIS_G02_DONE '+json.dumps(dict(total=len(expected),failed=failed)),flush=True)
+          sys.exit(bool(failed))
+          PY
