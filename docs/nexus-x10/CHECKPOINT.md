@@ -1,6 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Latest GENESIS checkpoint — G04 (2026-12-28)
+## Latest GENESIS checkpoint — G05 (2026-12-28)
+G00 retained; G01 physical Lenovo deferred; G02 5/5, G03–G04 148/148 retained. G05 exact deterministic admission/reference cache implemented opt-in, 31/31 Ubuntu and 31/31 Windows PASS (62/62) and 4320 paired output comparisons exact, Actions run 52370401727 at c22ed9030a41f01edbcb43e149636700660f7f78. Benchmarks show all cache phases slower; predeclared repeat gate fails on both hosts, **NO_PROMOTION / DEFAULT_DISABLED** (unique gate passes on both hosts). Negative evidence preserved, no 10x claim, no repeated tuning. See G05_EXACT_DETERMINISTIC_CACHE.md, G05_HOSTED_QUALIFICATION.md, G05_HOSTED_EVIDENCE_UBUNTU.json, G05_HOSTED_EVIDENCE_WINDOWS.json, G05_LOCAL_PREFLIGHT_EVIDENCE.json. G04/G03 sources unchanged. Expected $0 public standard compute; invoice unavailable; no paid fallback. Graphify sync requested; verify actual FRESH. Next G06 Carrier/SPARK demand adapter per roadmap, G05 activation not prerequisite.
+
+## Prior GENESIS checkpoint — G04 (2026-12-28)
 G00 retained; G01 physical Lenovo deferred to final; G02 5/5 and G03 76/76 retained. G04 bounded experimental single-owner SQLite reference registry implemented: final G04 36/36 Ubuntu and 36/36 Windows PASS, run 52368023949 at d25242b7902f1591d4c23b0867e5d069855fcf9b. Initial run 52367820206 Windows 3 cleanup errors, closed offline test helper explicitly; product source unchanged. See G04_BOUNDED_REGISTRY.md, G04_HOSTED_QUALIFICATION.md, G04_HOSTED_EVIDENCE.json, G04_INITIAL_FAILED_EVIDENCE.json. Main-page cap and rollback bytes actual; conservative journal bound not OS-enforced quota, external authority and physical/production qualification remain HOLD. No paid fallback, expected USD0 standard public compute; invoice unavailable. Graphify sync requested; verify actual G01/G02 separately. Next G05 exact deterministic admission/cache (not implemented).
 
 ## Prior GENESIS checkpoint — G03 (2026-12-28)
