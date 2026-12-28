@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1025 |
+| docs | 1101 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -208,6 +208,22 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_product_settings.py` — 7 / 32
 - `docs/ann/test_real_model_probe.py` — 13 / 26
 - `docs/ann/test_retrieval.py` — 12 / 32
+- `docs/nexus-x10/antimatter.js` — 4 / 5
+- `docs/nexus-x10/archaeology.js` — 3 / 3
+- `docs/nexus-x10/bloodstream_fixture.js` — 3 / 3
+- `docs/nexus-x10/bypass_experiment.js` — 3 / 3
+- `docs/nexus-x10/cambrian.js` — 3 / 3
+- `docs/nexus-x10/evolution_experiment.js` — 6 / 9
+- `docs/nexus-x10/foundry.py` — 6 / 16
+- `docs/nexus-x10/fusion.py` — 6 / 26
+- `docs/nexus-x10/genetics.js` — 3 / 3
+- `docs/nexus-x10/genome_experiment.js` — 5 / 7
+- `docs/nexus-x10/hologram.js` — 3 / 3
+- `docs/nexus-x10/integrated.py` — 12 / 42
+- `docs/nexus-x10/merkle.py` — 5 / 17
+- `docs/nexus-x10/physics.py` — 6 / 25
+- `docs/nexus-x10/prometheus_experiment.js` — 3 / 3
+- `docs/nexus-x10/wormholes.js` — 5 / 9
 - `research/bce-executable-memory/BCE-008-B/benchmark.py` — 10 / 24
 - `research/bce-executable-memory/BCE-008-B/core.py` — 36 / 98
 - `research/bce-executable-memory/BCE-008-B/genesis.py` — 23 / 64

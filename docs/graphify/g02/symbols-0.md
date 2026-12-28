@@ -630,6 +630,54 @@
 - L64 G01 `docs_ann_test_product_producttests_test_unknown_release_quarantine`
 - L1 G01 `docs_ann_test_product_rationale_1`
 
+## docs/nexus-x10/archaeology.js
+
+- L1–13:0 `run` (function_declaration)
+- L2–2:10 `run.fit` (arrow_function)
+- L2–2:120 `run.fit.<callback@2:120>` (arrow_function)
+- L3–3:14 `run.predict` (arrow_function)
+- L4–4:12 `run.learn` (arrow_function)
+- L4–4:61 `run.learn.<callback@4:61>` (arrow_function)
+- L5–5:35 `run.<callback@5:35>` (arrow_function)
+- L5–5:99 `run.<callback@5:99>` (arrow_function)
+- L6–6:16 `run.attack` (function_declaration)
+- L8–8:22 `run.<callback@8:22>` (arrow_function)
+- L9–9:33 `run.<callback@9:33>` (arrow_function)
+- L11–11:37 `run.<callback@11:37>` (arrow_function)
+- L1 G01 `docs_nexus_x10_archaeology`
+- L1 G01 `docs_nexus_x10_archaeology_run`
+- L6 G01 `docs_nexus_x10_archaeology_run_attack`
+
+## docs/nexus-x10/bloodstream_fixture.js
+
+- L1–6:0 `run` (function_declaration)
+- L1–1:30 `run.attack` (function_declaration)
+- L2–2:32 `run.get` (arrow_function)
+- L3–3:11 `run.<callback@3:11>` (arrow_function)
+- L3–3:58 `run.<callback@3:58>` (arrow_function)
+- L3–3:79 `run.<callback@3:79>` (arrow_function)
+- L4–4:10 `run.key` (arrow_function)
+- L4–4:95 `run.<callback@4:95>` (arrow_function)
+- L4–4:155 `run.<callback@4:155>` (arrow_function)
+- L4–4:190 `run.<callback@4:190>` (arrow_function)
+- L1 G01 `docs_nexus_x10_bloodstream_fixture`
+- L1 G01 `docs_nexus_x10_bloodstream_fixture_run`
+- L1 G01 `docs_nexus_x10_bloodstream_fixture_run_attack`
+
+## docs/nexus-x10/hologram.js
+
+- L1–12:0 `run` (function_declaration)
+- L2–2:19 `run.rule` (arrow_function)
+- L2–2:54 `run.<callback@2:54>` (arrow_function)
+- L3–3:13 `run.encode` (arrow_function)
+- L3–3:47 `run.encode.<callback@3:47>` (arrow_function)
+- L4–4:10 `run.get` (arrow_function)
+- L5–5:30 `run.attack` (function_declaration)
+- L7–7:34 `run.<callback@7:34>` (arrow_function)
+- L1 G01 `docs_nexus_x10_hologram`
+- L1 G01 `docs_nexus_x10_hologram_run`
+- L5 G01 `docs_nexus_x10_hologram_run_attack`
+
 ## research/bce-executable-memory/BCE-008-C/test_reader_c.py
 
 - L9–9:0 `check` (FunctionDef)

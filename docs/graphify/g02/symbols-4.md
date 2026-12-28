@@ -313,6 +313,72 @@
 - L22 G01 `docs_ann_test_product_chat_response`
 - L24 G01 `docs_ann_test_product_chat_response_getheader`
 
+## docs/nexus-x10/fusion.py
+
+- L3–24:0 `run` (FunctionDef)
+- L9–9:2 `run.ref` (FunctionDef)
+- L10–12:2 `run.safe` (FunctionDef)
+- L14–15:2 `run.attack` (FunctionDef)
+- L25–27:0 `rejected` (FunctionDef)
+- L1 G01 `docs_nexus_x10_fusion`
+- L25 G01 `docs_nexus_x10_fusion_rejected`
+- L3 G01 `docs_nexus_x10_fusion_run`
+- L14 G01 `docs_nexus_x10_fusion_run_attack`
+- L9 G01 `docs_nexus_x10_fusion_run_ref`
+- L10 G01 `docs_nexus_x10_fusion_run_safe`
+
+## docs/nexus-x10/genome_experiment.js
+
+- L1–18:0 `run` (function_declaration)
+- L2–2:23 `run.<callback@2:23>` (arrow_function)
+- L2–2:58 `run.<callback@2:58>` (arrow_function)
+- L2–2:75 `run.<callback@2:75>` (arrow_function)
+- L2–2:91 `run.<callback@2:91>` (arrow_function)
+- L2–2:114 `run.<callback@2:114>` (arrow_function)
+- L3–3:12 `run.evalp` (arrow_function)
+- L3–3:28 `run.evalp.<callback@3:28>` (arrow_function)
+- L3–3:60 `run.oracle` (arrow_function)
+- L4–4:0 `run.pool` (function_declaration)
+- L4–4:90 `run.pool.<callback@4:90>` (arrow_function)
+- L4–4:103 `run.pool.<callback@4:90>.<callback@4:103>` (arrow_function)
+- L5–5:36 `run.<callback@5:36>` (arrow_function)
+- L5–5:53 `run.fit` (arrow_function)
+- L5–5:72 `run.fit.<callback@5:72>` (arrow_function)
+- L5–5:84 `run.fit.<callback@5:72>.<callback@5:84>` (arrow_function)
+- L6–6:16 `run.check` (function_declaration)
+- L7–7:119 `run.<callback@7:119>` (arrow_function)
+- L8–8:20 `run.<callback@8:20>` (arrow_function)
+- L10–10:50 `run.<callback@10:50>` (arrow_function)
+- L10–10:66 `run.<callback@10:50>.<callback@10:66>` (arrow_function)
+- L10–10:102 `run.<callback@10:102>` (arrow_function)
+- L10–10:118 `run.<callback@10:102>.<callback@10:118>` (arrow_function)
+- L13–13:34 `run.node` (function_declaration)
+- L14–14:14 `run.compute` (arrow_function)
+- L14–14:39 `run.compute.<callback@14:39>` (arrow_function)
+- L14–14:66 `run.compute.<callback@14:66>` (arrow_function)
+- L16–16:48 `run.<callback@16:48>` (arrow_function)
+- L16–16:77 `run.<callback@16:77>` (arrow_function)
+- L18–18:57 `run.<callback@18:57>` (arrow_function)
+- L1 G01 `docs_nexus_x10_genome_experiment`
+- L1 G01 `docs_nexus_x10_genome_experiment_run`
+- L6 G01 `docs_nexus_x10_genome_experiment_run_check`
+- L13 G01 `docs_nexus_x10_genome_experiment_run_node`
+- L4 G01 `docs_nexus_x10_genome_experiment_run_pool`
+
+## docs/nexus-x10/physics.py
+
+- L4–39:0 `run` (FunctionDef)
+- L6–8:1 `run.check` (FunctionDef)
+- L9–17:1 `run.solve` (FunctionDef)
+- L30–30:2 `run.native` (FunctionDef)
+- L31–31:2 `run.ref` (FunctionDef)
+- L1 G01 `docs_nexus_x10_physics`
+- L4 G01 `docs_nexus_x10_physics_run`
+- L6 G01 `docs_nexus_x10_physics_run_check`
+- L30 G01 `docs_nexus_x10_physics_run_native`
+- L31 G01 `docs_nexus_x10_physics_run_ref`
+- L9 G01 `docs_nexus_x10_physics_run_solve`
+
 ## research/bce-executable-memory/BCE-008-B/reader.html
 
 

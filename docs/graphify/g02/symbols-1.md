@@ -426,6 +426,31 @@
 - L187 G01 `docs_ann_test_local_preflight_preflighttests_test_unknown_abi_stale_and_resident_hold`
 - L1 G01 `docs_ann_test_local_preflight_rationale_1`
 
+## docs/nexus-x10/genetics.js
+
+- L1–15:0 `run` (function_declaration)
+- L2–2:28 `run.rand` (arrow_function)
+- L3–3:11 `run.<callback@3:11>` (arrow_function)
+- L3–3:18 `run.<callback@3:18>` (arrow_function)
+- L3–3:25 `run.<callback@3:25>` (arrow_function)
+- L3–3:32 `run.<callback@3:32>` (arrow_function)
+- L3–3:39 `run.<callback@3:39>` (arrow_function)
+- L3–3:46 `run.<callback@3:46>` (arrow_function)
+- L4–4:11 `run.exec` (arrow_function)
+- L4–4:27 `run.exec.<callback@4:27>` (arrow_function)
+- L5–5:13 `run.target` (arrow_function)
+- L6–6:37 `run.score` (arrow_function)
+- L6–6:53 `run.score.<callback@6:53>` (arrow_function)
+- L7–7:31 `run.<callback@7:31>` (arrow_function)
+- L7–7:65 `run.<callback@7:31>.<callback@7:65>` (arrow_function)
+- L8–8:35 `run.<callback@8:35>` (arrow_function)
+- L8–8:89 `run.<callback@8:89>` (arrow_function)
+- L8–8:224 `run.<callback@8:224>` (arrow_function)
+- L10–10:16 `run.attack` (function_declaration)
+- L1 G01 `docs_nexus_x10_genetics`
+- L1 G01 `docs_nexus_x10_genetics_run`
+- L10 G01 `docs_nexus_x10_genetics_run_attack`
+
 ## research/bce-executable-memory/BCE-008-B/core.py
 
 - L7–7:0 `var` (FunctionDef)

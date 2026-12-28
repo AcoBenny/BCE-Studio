@@ -27,6 +27,9 @@
 ## .github/workflows/bce-mb2-c7-once.yml
 
 
+## .github/workflows/nexus-graphify-recovery.yml
+
+
 ## .github/workflows/raca-dev005.yml
 
 
@@ -518,6 +521,73 @@
 - L141 G01 `docs_ann_test_model_map_testmap_test_vocab_value_not_inferred_from_legacy_projection`
 - L159 G01 `docs_ann_test_model_map_testmap_test_wrong_role`
 - L163 G01 `docs_ann_test_model_map_testmap_test_wrong_shape`
+
+## docs/nexus-x10/bypass_experiment.js
+
+- L1–16:0 `run` (function_declaration)
+- L3–3:13 `run.assert` (arrow_function)
+- L4–4:11 `run.task` (arrow_function)
+- L5–5:10 `run.key` (arrow_function)
+- L6–6:0 `run.cache` (function_declaration)
+- L6–6:58 `run.cache.<callback@6:58>` (arrow_function)
+- L10–10:25 `run.<callback@10:25>` (arrow_function)
+- L10–10:44 `run.<callback@10:44>` (arrow_function)
+- L11–11:27 `run.<callback@11:27>` (arrow_function)
+- L12–12:24 `run.<callback@12:24>` (arrow_function)
+- L12–12:54 `run.<callback@12:24>.<callback@12:54>` (arrow_function)
+- L12–12:100 `run.<callback@12:100>` (arrow_function)
+- L12–12:130 `run.<callback@12:100>.<callback@12:130>` (arrow_function)
+- L12–12:243 `run.<callback@12:243>` (arrow_function)
+- L13–13:162 `run.<callback@13:162>` (arrow_function)
+- L13–13:228 `run.<callback@13:228>` (arrow_function)
+- L13–13:249 `run.<callback@13:249>` (arrow_function)
+- L14–14:86 `run.<callback@14:86>` (arrow_function)
+- L14–14:334 `run.<callback@14:334>` (arrow_function)
+- L1 G01 `docs_nexus_x10_bypass_experiment`
+- L1 G01 `docs_nexus_x10_bypass_experiment_run`
+- L6 G01 `docs_nexus_x10_bypass_experiment_run_cache`
+
+## docs/nexus-x10/integrated.py
+
+- L3–3:0 `enc` (FunctionDef)
+- L4–4:0 `key` (FunctionDef)
+- L5–11:0 `norm` (FunctionDef)
+- L12–14:0 `compute` (FunctionDef)
+- L15–20:0 `operation` (FunctionDef)
+- L21–38:0 `Engine` (ClassDef)
+- L22–23:1 `Engine.__init__` (FunctionDef)
+- L24–25:1 `Engine.evaluate` (FunctionDef)
+- L26–34:1 `Engine.visit` (FunctionDef)
+- L35–38:1 `Engine.invalidate` (FunctionDef)
+- L39–48:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_integrated`
+- L12 G01 `docs_nexus_x10_integrated_compute`
+- L3 G01 `docs_nexus_x10_integrated_enc`
+- L21 G01 `docs_nexus_x10_integrated_engine`
+- L24 G01 `docs_nexus_x10_integrated_engine_evaluate`
+- L22 G01 `docs_nexus_x10_integrated_engine_init`
+- L35 G01 `docs_nexus_x10_integrated_engine_invalidate`
+- L26 G01 `docs_nexus_x10_integrated_engine_visit`
+- L4 G01 `docs_nexus_x10_integrated_key`
+- L5 G01 `docs_nexus_x10_integrated_norm`
+- L15 G01 `docs_nexus_x10_integrated_operation`
+- L39 G01 `docs_nexus_x10_integrated_run`
+
+## docs/nexus-x10/wormholes.js
+
+- L1–10:0 `run` (function_declaration)
+- L2–2:16 `run.attack` (function_declaration)
+- L3–3:0 `run.norm` (function_declaration)
+- L3–3:258 `run.norm.<callback@3:258>` (arrow_function)
+- L3–3:346 `run.norm.<callback@3:346>` (arrow_function)
+- L4–4:59 `run.same` (arrow_function)
+- L7–7:28 `run.<callback@7:28>` (arrow_function)
+- L8–8:0 `run.evaln` (function_declaration)
+- L1 G01 `docs_nexus_x10_wormholes`
+- L1 G01 `docs_nexus_x10_wormholes_run`
+- L2 G01 `docs_nexus_x10_wormholes_run_attack`
+- L8 G01 `docs_nexus_x10_wormholes_run_evaln`
+- L3 G01 `docs_nexus_x10_wormholes_run_norm`
 
 ## research/bce-executable-memory/BCE-007/BCE-007_Cognitive_Navigation_Lab.html
 

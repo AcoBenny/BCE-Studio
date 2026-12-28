@@ -431,6 +431,60 @@
 - L80 G01 `docs_ann_test_retrieval_retrievaltests_test_no_graph_fallback`
 - L40 G01 `docs_ann_test_retrieval_retrievaltests_test_safe_paths`
 
+## docs/nexus-x10/antimatter.js
+
+- L1–8:0 `run` (function_declaration)
+- L2–2:16 `run.attack` (function_declaration)
+- L3–3:0 `run.simplify` (function_declaration)
+- L6–6:23 `run.read` (arrow_function)
+- L1 G01 `docs_nexus_x10_antimatter`
+- L1 G01 `docs_nexus_x10_antimatter_run`
+- L2 G01 `docs_nexus_x10_antimatter_run_attack`
+- L3 G01 `docs_nexus_x10_antimatter_run_simplify`
+
+## docs/nexus-x10/foundry.py
+
+- L4–53:0 `run` (FunctionDef)
+- L6–8:1 `run.check` (FunctionDef)
+- L11–15:2 `run.node` (FunctionDef)
+- L25–37:1 `run.Cache` (ClassDef)
+- L26–26:2 `run.Cache.__init__` (FunctionDef)
+- L27–37:2 `run.Cache.call` (FunctionDef)
+- L1 G01 `docs_nexus_x10_foundry`
+- L4 G01 `docs_nexus_x10_foundry_run`
+- L27 G01 `docs_nexus_x10_foundry_run_call`
+- L6 G01 `docs_nexus_x10_foundry_run_check`
+- L26 G01 `docs_nexus_x10_foundry_run_init`
+- L11 G01 `docs_nexus_x10_foundry_run_node`
+
+## docs/nexus-x10/merkle.py
+
+- L3–27:0 `run` (FunctionDef)
+- L4–4:1 `run.enc` (FunctionDef)
+- L5–5:1 `run.key` (FunctionDef)
+- L7–9:1 `run.attack` (FunctionDef)
+- L1 G01 `docs_nexus_x10_merkle`
+- L3 G01 `docs_nexus_x10_merkle_run`
+- L7 G01 `docs_nexus_x10_merkle_run_attack`
+- L4 G01 `docs_nexus_x10_merkle_run_enc`
+- L5 G01 `docs_nexus_x10_merkle_run_key`
+
+## docs/nexus-x10/prometheus_experiment.js
+
+- L1–19:0 `run` (function_declaration)
+- L2–2:16 `run.attack` (function_declaration)
+- L4–4:10 `run.fit` (arrow_function)
+- L4–4:38 `run.fit.<callback@4:38>` (arrow_function)
+- L4–4:62 `run.fit.<callback@4:38>.<callback@4:62>` (arrow_function)
+- L5–5:14 `run.predict` (arrow_function)
+- L10–10:33 `run.calc` (arrow_function)
+- L13–13:31 `run.<callback@13:31>` (arrow_function)
+- L13–13:82 `run.<callback@13:82>` (arrow_function)
+- L14–14:12 `run.route` (arrow_function)
+- L1 G01 `docs_nexus_x10_prometheus_experiment`
+- L1 G01 `docs_nexus_x10_prometheus_experiment_run`
+- L2 G01 `docs_nexus_x10_prometheus_experiment_run_attack`
+
 ## research/bce-executable-memory/BCE-008-C/adaptive.py
 
 - L14–15:0 `hv` (FunctionDef)

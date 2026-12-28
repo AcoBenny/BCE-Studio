@@ -576,6 +576,79 @@
 - L35 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_reply_bound_and_http`
 - L51 G01 `docs_ann_test_real_model_probe_realmodelguardtests_test_token_counters`
 
+## docs/nexus-x10/cambrian.js
+
+- L1–11:0 `run` (function_declaration)
+- L2–2:10 `run.gcd` (arrow_function)
+- L3–3:10 `run.sub` (arrow_function)
+- L4–4:36 `run.<callback@4:36>` (arrow_function)
+- L5–5:22 `run.<callback@5:22>` (arrow_function)
+- L6–6:14 `run.<callback@6:14>` (arrow_function)
+- L7–7:0 `run.route` (function_declaration)
+- L7–7:181 `run.route.<callback@7:181>` (arrow_function)
+- L7–7:226 `run.route.<callback@7:226>` (arrow_function)
+- L8–8:22 `run.<callback@8:22>` (arrow_function)
+- L8–8:38 `run.<callback@8:22>.<callback@8:38>` (arrow_function)
+- L8–8:79 `run.<callback@8:79>` (arrow_function)
+- L10–10:24 `run.<callback@10:24>` (arrow_function)
+- L10–10:86 `run.<callback@10:86>` (arrow_function)
+- L10–10:121 `run.<callback@10:121>` (arrow_function)
+- L1 G01 `docs_nexus_x10_cambrian`
+- L1 G01 `docs_nexus_x10_cambrian_run`
+- L7 G01 `docs_nexus_x10_cambrian_run_route`
+
+## docs/nexus-x10/evolution_experiment.js
+
+- L1–34:0 `run` (function_declaration)
+- L2–2:16 `run.cycle` (function_declaration)
+- L3–3:9 `run.eq` (arrow_function)
+- L6–6:34 `run.<callback@6:34>` (arrow_function)
+- L6–6:56 `run.<callback@6:56>` (arrow_function)
+- L7–7:34 `run.<callback@7:34>` (arrow_function)
+- L7–7:56 `run.<callback@7:56>` (arrow_function)
+- L8–8:28 `run.<callback@8:28>` (arrow_function)
+- L8–8:44 `run.<callback@8:44>` (arrow_function)
+- L10–10:11 `run.step` (arrow_function)
+- L10–10:52 `run.fold` (arrow_function)
+- L11–11:13 `run.prefix` (arrow_function)
+- L13–13:28 `run.<callback@13:28>` (arrow_function)
+- L13–13:71 `run.<callback@13:71>` (arrow_function)
+- L14–14:31 `run.<callback@14:31>` (arrow_function)
+- L14–14:57 `run.<callback@14:57>` (arrow_function)
+- L15–15:26 `run.<callback@15:26>` (arrow_function)
+- L15–15:52 `run.<callback@15:52>` (arrow_function)
+- L17–17:25 `run.fit` (arrow_function)
+- L18–18:27 `run.<callback@18:27>` (arrow_function)
+- L18–18:43 `run.<callback@18:43>` (arrow_function)
+- L19–19:22 `run.<callback@19:22>` (arrow_function)
+- L19–19:38 `run.<callback@19:38>` (arrow_function)
+- L20–20:13 `run.choose` (arrow_function)
+- L21–21:28 `run.<callback@21:28>` (arrow_function)
+- L21–21:47 `run.<callback@21:47>` (arrow_function)
+- L23–23:12 `run.bytes` (arrow_function)
+- L24–24:10 `run.key` (arrow_function)
+- L26–26:28 `run.<callback@26:28>` (arrow_function)
+- L26–26:52 `run.<callback@26:52>` (arrow_function)
+- L27–27:22 `run.<callback@27:22>` (arrow_function)
+- L27–27:40 `run.<callback@27:40>` (arrow_function)
+- L28–28:26 `run.<callback@28:26>` (arrow_function)
+- L28–28:35 `run.<callback@28:35>` (arrow_function)
+- L29–29:0 `run.work` (function_declaration)
+- L30–30:0 `run.adaptive` (function_declaration)
+- L30–30:76 `run.adaptive.call` (method_definition)
+- L30–30:357 `run.adaptive.stats` (method_definition)
+- L31–31:13 `run.rnd` (function_declaration)
+- L32–32:112 `run.<callback@32:112>` (arrow_function)
+- L32–32:203 `run.B` (arrow_function)
+- L32–32:266 `run.C` (arrow_function)
+- L32–32:303 `run.C.<callback@32:303>` (arrow_function)
+- L1 G01 `docs_nexus_x10_evolution_experiment`
+- L1 G01 `docs_nexus_x10_evolution_experiment_run`
+- L30 G01 `docs_nexus_x10_evolution_experiment_run_adaptive`
+- L2 G01 `docs_nexus_x10_evolution_experiment_run_cycle`
+- L31 G01 `docs_nexus_x10_evolution_experiment_run_rnd`
+- L29 G01 `docs_nexus_x10_evolution_experiment_run_work`
+
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
 - L8–9:0 `timed` (FunctionDef)
