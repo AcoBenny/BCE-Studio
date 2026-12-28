@@ -1,0 +1,103 @@
+{
+  "results": {
+    "shift": {
+      "fifo": {
+        "hits": 588,
+        "restores": 0,
+        "builds": 12,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 1788
+      },
+      "lru": {
+        "hits": 588,
+        "restores": 0,
+        "builds": 12,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 1788
+      },
+      "season": {
+        "hits": 588,
+        "restores": 0,
+        "builds": 12,
+        "writes": 8,
+        "peak": 8,
+        "modeledCost": 1828
+      }
+    },
+    "scan": {
+      "fifo": {
+        "hits": 238,
+        "restores": 0,
+        "builds": 362,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 36438
+      },
+      "lru": {
+        "hits": 357,
+        "restores": 0,
+        "builds": 243,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 24657
+      },
+      "season": {
+        "hits": 357,
+        "restores": 119,
+        "builds": 124,
+        "writes": 239,
+        "peak": 8,
+        "modeledCost": 15142
+      }
+    },
+    "stable": {
+      "fifo": {
+        "hits": 596,
+        "restores": 0,
+        "builds": 4,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 996
+      },
+      "lru": {
+        "hits": 596,
+        "restores": 0,
+        "builds": 4,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 996
+      },
+      "season": {
+        "hits": 596,
+        "restores": 0,
+        "builds": 4,
+        "writes": 0,
+        "peak": 0,
+        "modeledCost": 996
+      }
+    }
+  },
+  "checks": [
+    {
+      "n": "bounded archive",
+      "b": 9,
+      "g": 8,
+      "w": 8
+    },
+    {
+      "n": "revision",
+      "b": 4179595331,
+      "g": null,
+      "w": null
+    },
+    {
+      "n": "corruption",
+      "b": 0,
+      "g": null,
+      "w": null
+    }
+  ],
+  "scope": "executed JS fixture; archive in memory JSON, not SSD; costs hypothetical, oracle work excluded; guards isolated; no compression or real latency"
+}
