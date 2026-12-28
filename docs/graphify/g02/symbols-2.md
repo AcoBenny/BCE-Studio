@@ -547,6 +547,19 @@
 - L1 G01 `docs_nexus_x10_bypass_experiment_run`
 - L6 G01 `docs_nexus_x10_bypass_experiment_run_cache`
 
+## docs/nexus-x10/execution_atlas.js
+
+- L1–7:0 `run` (function_declaration)
+- L2–4:0 `run.replay` (function_declaration)
+- L2–2:133 `run.replay.load` (function_declaration)
+- L5–5:43 `run.<callback@5:43>` (arrow_function)
+- L5–5:90 `run.<callback@5:90>` (arrow_function)
+- L5–5:153 `run.<callback@5:153>` (arrow_function)
+- L1 G01 `docs_nexus_x10_execution_atlas`
+- L1 G01 `docs_nexus_x10_execution_atlas_run`
+- L2 G01 `docs_nexus_x10_execution_atlas_run_replay`
+- L2 G01 `docs_nexus_x10_execution_atlas_run_replay_load`
+
 ## docs/nexus-x10/integrated.py
 
 - L3–3:0 `enc` (FunctionDef)
