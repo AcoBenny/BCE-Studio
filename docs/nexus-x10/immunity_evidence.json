@@ -1,0 +1,42 @@
+{
+  "cycles": [
+    {
+      "input": [
+        0,
+        9007199254740991,
+        2
+      ],
+      "before": 3,
+      "after": 2
+    },
+    {
+      "input": [
+        0,
+        -3,
+        1
+      ],
+      "before": 2,
+      "after": 1
+    },
+    {
+      "input": [
+        7,
+        0
+      ],
+      "before": 1,
+      "after": 0
+    }
+  ],
+  "parity": 1000,
+  "samples": [
+    16,
+    15,
+    14,
+    14,
+    16,
+    19,
+    15
+  ],
+  "sink": 70000,
+  "scope": "three sequential counterexample admission cycles on one sum family; reverse accumulation versus forward BigInt oracle; no independent QA, persistence, automatic synthesis or cross-family transfer"
+}
