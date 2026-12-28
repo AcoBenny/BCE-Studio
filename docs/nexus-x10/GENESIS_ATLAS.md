@@ -40,3 +40,6 @@ Branching immutable chunk sharing preserves abandoned variants without full copi
 
 ## Natural Selection
 Contextual scan versus hash-index selection with memory-entry guard. Related work: https://arxiv.org/abs/1811.11597 and https://publikationen.bibliothek.kit.edu/en/1000071475. Pareto portfolios, hardware calibration, diversity and resurrection remain hypotheses. Blood compilation, Genetics candidates, Multiverse lineage, Seed Bank dormancy, Antimatter deduplication, SPARK selection and ELRAM budget. Next: Cognitive Immune System, quarantine and counterexample-driven repair.
+
+## Cognitive Immune System
+Antibodies are counterexamples, vaccination replay before admission, quarantine excludes failing candidates, immunity retains versioned tests, regeneration repairs candidates, symbiosis transfers applicable contracts. Executed sequential mutant elimination in integer sum family. Blood typed contracts, Genetics mutation, Multiverse quarantine lineage, Seed Bank test recipes, SPARK admission, ELRAM bounded retention are hypotheses. Next: Cognitive Constitution, executable invariants and proof-carrying procedures.
