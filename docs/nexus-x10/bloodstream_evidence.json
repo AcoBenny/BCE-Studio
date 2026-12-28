@@ -1,0 +1,23 @@
+{
+  "tests": [
+    {
+      "name": "dependency revision",
+      "bad": 2,
+      "good": 3,
+      "want": 3
+    },
+    {
+      "name": "effect identity",
+      "bad": 4,
+      "good": 5,
+      "want": 5
+    },
+    {
+      "name": "stale handle",
+      "bad": 9,
+      "good": null,
+      "want": null
+    }
+  ],
+  "scope": "JS semantic fixtures inspired by Blood; neither Blood compiler executed"
+}
