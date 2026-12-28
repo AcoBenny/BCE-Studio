@@ -68,3 +68,21 @@ def assemble_custody(folder, target):
             if len(data)!=size:raise ValueError("HOLD_RUNTIME_CUSTODY_CHANGED")
             out.write(data)
     return verify_archive(target)
+
+VULKAN_ASSET="llama-b13667-bin-win-vulkan-x64.zip"
+
+
+def stage_vulkan(path, folder):
+    import gpu_offload
+    safe_chain(path)
+    with tempfile.TemporaryDirectory() as tmp:
+        root=native.extract_verified(path,Path(tmp),vulkan=True)
+        gpu_offload.verify_dll(root)
+        if native.file_sha(root/"llama-server.exe")!=real.SERVER_SHA:
+            raise ValueError("HOLD_PINNED_SERVER_DIGEST")
+        if native.file_sha(root/"LICENSE-LLVM-OpenMP")!=native.file_sha(folder/"LICENSE-LLVM-OpenMP"):
+            raise ValueError("HOLD_RUNTIME_LICENSE")
+        target=folder/VULKAN_ASSET
+        shutil.copyfile(path,target)
+        if native.file_sha(target)!=native.VULKAN_SHA:
+            raise ValueError("HOLD_VULKAN_CUSTODY")

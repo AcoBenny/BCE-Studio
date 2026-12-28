@@ -1,3 +1,13 @@
+# Alpha 2.4 | Windows x64 experimental
+
+Extract the entire ZIP into a new local directory. Run BCE-ANN-Alpha24.exe there. The separate EXE is an identical launcher and requires its adjacent files. Both llama.cpp b13667 archives are bundled. No runtime or model download at launch.
+
+1. In Modele select an existing GGUF and save. In Chat select the desired role. AUTO in this package requests Vulkan first. A failed GPU check stops the request. Select CPU explicitly to use CPU. Persistent residency is opt-in. The adaptive budget and actual process counters are separate.
+2. In Performanță choose Testează CPU și GPU. This explicitly releases any existing session and authorizes up to four local completions with the same short fixed raw prompt, 32 output limit, selected thread count and fixed context (AUTO means 256 here). CPU and Vulkan are independent trials. Each uses one cold and one resident turn with prompt caching disabled. Stop in Chat to cancel. Unconfirmed release quarantines execution. Missing measurements or blocked trials are not speed results.
+3. The displayed REPORT_SHARE.json path is a fresh subdirectory under the workspace work directory. No upload. Contains Job memory including lifetime peaks, OS free VRAM snapshots, estimated KV/placement, backend-reported layers, and Job exit status. TTFT is end-to-end to the first nonempty text chunk including verification and cold load. Rate is predicted tokens divided by completion request wall time including prefill. These are not kernel timings, VRAM high-water marks or proof of numerical parity. No prompt, response, private paths or GGUF content in this export.
+
+Vulkan requires the A24-03 prerequisites below. Windows build smoke does not qualify physical inference. Hermes remains CPU. Earlier release instructions follow.
+
 # BCE Adaptive Neural Navigator — experimental Alpha
 
 Start BCE-ANN-Alpha23.exe for Alpha 2.3, BCE-ANN-Alpha22.exe for Alpha 2.2, BCE-ANN-Alpha21.exe for Alpha 2.1, BCE-ANN-Alpha2.exe for Alpha 2 (BCE-ANN-Alpha.exe for historical Alpha 1), or Start_BCE_ANN.cmd, from the extracted portable folder. The source-only fallback requires existing Python 3.12; Windows package includes a private Python runtime. The app opens a private localhost browser session; use its Close button for controlled shutdown.

@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[2]
 ANN=ROOT/"docs/ann"
 MODULES=("alpha_pilot","gpu_offload","backend_bridge","hardware_governor","hardware_discovery","ggml_native_probe",
          "pilot_qualification","local_preflight","local_registration","provider_observer","model_map",
-         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings","product_chat","product_observations","product_runtime")
+         "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings","product_chat","product_observations","product_runtime","product_diagnostic")
 EXTRA=("ann_ui.html","ann_ui.css","ann_ui.js","ALPHA_PRODUCT.md")
 DEPS=("research/bce-executable-memory/BCE-RACA/cognitive_frames.py",
       "research/bce-executable-memory/BCE-RACA/cog004_resources.py",
@@ -54,7 +54,8 @@ def pe_x64(path):
         if f.read(6)!=b"PE\0\0\x64\x86":raise RuntimeError("HOLD_PE_X64")
 
 
-def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,engine_license=None,alpha22=False,alpha23=False):
+def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,engine_license=None,alpha22=False,alpha23=False,vulkan=None):
+    if vulkan:alpha23=True
     folder.mkdir()
     dest=folder/"docs/ann";dest.mkdir(parents=True)
     for name in [m+".py" for m in MODULES]+list(EXTRA):
@@ -67,7 +68,8 @@ def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,e
     if alpha21 or alpha22 or alpha23:
         if engine_archive is None or engine_license is None:raise RuntimeError("HOLD_CPU_ENGINE_CUSTODY")
         engine.stage_engine(engine_archive,engine_license,folder/"engine")
-        launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe")
+        if vulkan:engine.stage_vulkan(vulkan,folder/"engine")
+        launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha24.exe" if vulkan else "BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe")
     elif alpha2:launcher_cmd=launcher_cmd.replace("BCE-ANN-Alpha.exe","BCE-ANN-Alpha2.exe")
     (folder/"Start_BCE_ANN.cmd").write_bytes(launcher_cmd.replace("\n","\r\n").encode())
     if windows:
@@ -85,21 +87,23 @@ def stage(folder,source,windows,alpha2=False,alpha21=False,engine_archive=None,e
             raise RuntimeError("HOLD_PYTHON_BUNDLE_OR_LICENSE")
         csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
         if not csc.is_file():raise RuntimeError("HOLD_CSC_MISSING")
-        launcher=folder/("BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe")
+        launcher=folder/("BCE-ANN-Alpha24.exe" if vulkan else "BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe")
         subprocess.run([str(csc),"/nologo","/target:winexe","/platform:x64",
                         "/reference:System.Windows.Forms.dll","/out:"+str(launcher),str(ANN/"alpha_launcher.cs")],check=True)
         pe_x64(launcher)
     m=manifest(folder,source,"WINDOWS_X64" if windows else "SOURCE_REQUIRES_PYTHON")
     if alpha21 or alpha22 or alpha23:m.update(product="BCE_ANN_ALPHA23" if alpha23 else "BCE_ANN_ALPHA22" if alpha22 else "BCE_ANN_ALPHA21",engine_archive_sha256=engine.native.ARCHIVE_SHA)
     elif alpha2:m["product"]="BCE_ANN_ALPHA2"
+    if vulkan:m.update(product="BCE_ANN_ALPHA24",vulkan_sha256=engine.native.VULKAN_SHA)
     (folder/"manifest.json").write_text(json.dumps(m,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     verify(folder)
 
 
-def smoke(folder,windows,alpha2=False,alpha21=False,alpha22=False,alpha23=False):
+def smoke(folder,windows,alpha2=False,alpha21=False,alpha22=False,alpha23=False,vulkan=None):
+    if vulkan:alpha23=True
     with tempfile.TemporaryDirectory(prefix="ann smoke ") as tmp:
         temp=Path(tmp);tokenfile=temp/"private-session.json"
-        exe=[str(folder/("BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe"))] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
+        exe=[str(folder/("BCE-ANN-Alpha24.exe" if vulkan else "BCE-ANN-Alpha23.exe" if alpha23 else "BCE-ANN-Alpha22.exe" if alpha22 else "BCE-ANN-Alpha21.exe" if alpha21 else "BCE-ANN-Alpha2.exe" if alpha2 else "BCE-ANN-Alpha.exe"))] if windows else [sys.executable,"-E","-s","-B",str(folder/"docs/ann/product_server.py")]
         proc=subprocess.Popen(exe+["--session-only","--no-browser","--api-token-file",str(tokenfile)],cwd=temp,
                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
@@ -138,7 +142,11 @@ def smoke(folder,windows,alpha2=False,alpha21=False,alpha22=False,alpha23=False)
                 model=temp/"fixture.gguf";model.touch()
                 status,response=request("POST","/api/config",{"models":{"Rapid":str(model)}})
                 checks["single_role_no_zip"]=status==200 and json.loads(response)["status"]=="CONFIGURED_NOT_ADMITTED"
-                checks["gpu_explicit_hold"]=json.loads(request("POST","/api/generate",{"device":"GPU","authorize":True})[1])["status"]=="HOLD_NO_ENGINE_GPU_ADMISSION"
+                if vulkan:
+                    checks["dual_runtime"]=cfg["vulkan_status"]=="VULKAN_VERIFIED" and digest(folder/"engine"/engine.VULKAN_ASSET)==engine.native.VULKAN_SHA
+                    checks["diagnostic_guard"]=request("POST","/api/diagnostic",{})[0]==409
+                    checks["diagnostic_ui"]=b'id="diagnose"' in request("GET","/")[1]
+                else:checks["gpu_explicit_hold"]=json.loads(request("POST","/api/generate",{"device":"GPU","authorize":True})[1])["status"]=="HOLD_NO_ENGINE_GPU_ADMISSION"
             if alpha22 or alpha23:
                 status,body=request("GET","/api/status")
                 checks["context_profiles"]=status==200 and json.loads(body)["capabilities"]["context_profiles"]==[256,512,1024,2048,4096]
@@ -164,16 +172,19 @@ def main():
     p.add_argument("--alpha2",action="store_true",help="Versioned Alpha 2 package")
     p.add_argument("--alpha21",action="store_true")
     p.add_argument("--alpha22",action="store_true")
+    p.add_argument("--alpha24",type=Path,help="verified Vulkan ZIP for dual build")
     p.add_argument("--alpha23",action="store_true")
     p.add_argument("--engine-archive",type=Path)
     p.add_argument("--engine-license",type=Path)
     a=p.parse_args()
+    if a.alpha24:a.alpha23=True
     if sum((a.alpha21,a.alpha2,a.alpha22,a.alpha23))>1:p.error("choose one version")
     if bool(a.engine_archive)!=bool(a.engine_license):p.error("engine archive and license must be specified together")
     if len(a.source)!=40 or any(c not in "0123456789abcdef" for c in a.source):raise ValueError("source SHA")
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     name="BCE-ANN-Alpha-Windows-x64.zip" if a.windows else "BCE-ANN-Alpha-Source-Portable.zip"
-    if a.alpha23:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha23-")
+    if a.alpha24:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha24-")
+    elif a.alpha23:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha23-")
     elif a.alpha22:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha22-")
     elif a.alpha21:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha21-")
     elif a.alpha2:name=name.replace("BCE-ANN-Alpha-","BCE-ANN-Alpha2-")
@@ -186,17 +197,22 @@ def main():
             custody=ANN/"runtime-assets"
             archive=engine.assemble_custody(custody,Path(tmp)/engine.native.ASSET)
             license_path=custody/"LICENSE-llama.cpp.txt"
-        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows,a.alpha2,a.alpha21,archive,license_path,alpha22=a.alpha22,alpha23=a.alpha23)
+        folder=Path(tmp)/"stage";stage(folder,a.source,a.windows,a.alpha2,a.alpha21,archive,license_path,alpha22=a.alpha22,alpha23=a.alpha23,vulkan=a.alpha24)
         with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             for file in sorted(folder.rglob("*")):
                 if file.is_file():z.write(file,file.relative_to(folder).as_posix())
         clean=Path(tmp)/"clean extracted";clean.mkdir()
         with zipfile.ZipFile(target) as z:z.extractall(clean)
         verify(clean)
-        checks=smoke(clean,a.windows,a.alpha2,a.alpha21,a.alpha22,a.alpha23)
+        checks=smoke(clean,a.windows,a.alpha2,a.alpha21,a.alpha22,a.alpha23,vulkan=a.alpha24)
         verify(clean)
+        if a.alpha24 and a.windows:
+            launcher=clean/"BCE-ANN-Alpha24.exe"
+            pe_x64(launcher)
+            shutil.copyfile(launcher,out/launcher.name)
+            (out/(launcher.name+".sha256")).write_text(digest(launcher)+"  "+launcher.name+"\n")
     result=dict(source=a.source,artifact=name,sha256=digest(target),bytes=target.stat().st_size,
-                checks=checks,windows_native=a.windows,actual_inference="NOT_RUN",gpu="HOLD")
+                checks=checks,windows_native=a.windows,actual_inference="NOT_RUN",gpu="BUNDLED_NOT_EXECUTED" if a.alpha24 else "HOLD")
     (out/"build-evidence.json").write_text(json.dumps(result,indent=2)+"\n")
     (out/(name+".sha256")).write_text(result["sha256"]+"  "+name+"\n")
     print(json.dumps(result))

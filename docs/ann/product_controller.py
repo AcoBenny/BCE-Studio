@@ -16,6 +16,7 @@ import hardware_discovery as hd
 import product_chat as chat
 import model_map as mm
 import product_runtime as runtime
+import product_diagnostic as diagnostic
 from product_settings import safe_chain
 
 ROLES=h.ROLES
@@ -112,6 +113,8 @@ class Controller:
         self.settings=settings
         self.workspace=Path(workspace) if workspace is not None else None
         self.bundled=runtime.bundled_archive(runtime_root) if runtime_root is not None else runtime.bundled_archive()
+        self.vulkan=self.bundled.with_name(runtime.VULKAN_ASSET)
+        self.dual=self.vulkan.exists() or (self.bundled.parent.parent/"BCE-ANN-Alpha24.exe").exists()
         self.settings_status="SESSION_ONLY" if settings is None else "NOT_SAVED"
         self.lock=threading.RLock()
         self.bridge=bridge.OwnedLocalBridge()
@@ -152,23 +155,28 @@ class Controller:
                     "roles":{r:{"status":"CONFIGURED_NOT_ADMITTED" if r in models else "UNAVAILABLE",
                                 "name":models[r].name if r in models else None,
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
-                    "gpu":"VULKAN_ZIP_REQUIRED","runtime":"LLAMA_CPP_B13667",
+                    "gpu":"VULKAN_BUNDLED_REQUIRES_ADMISSION" if self.dual else "VULKAN_ZIP_REQUIRED","runtime":"LLAMA_CPP_B13667",
                     "resident":self.engine is not None,"task":self._task_view(),"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
                     "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"VULKAN_PIN_AND_OFFLOAD_WITNESS_REQUIRED",
-                        "AUTO":"GPU_WITH_EXPLICIT_ZIP_ELSE_CPU","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_DEFAULT_SESSION_OPT_IN","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
+                        "AUTO":"GPU_FIRST_NO_RETRY" if self.dual else "GPU_WITH_EXPLICIT_ZIP_ELSE_CPU","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_DEFAULT_SESSION_OPT_IN","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
 
     def configuration(self):
         with self.lock:
+            vk="HOLD_VULKAN_CUSTODY"
+            try:
+                if self.dual and pilot.native.file_sha(local_path(str(self.vulkan)))==pilot.native.VULKAN_SHA:
+                    vk="VULKAN_VERIFIED"
+            except (OSError,ValueError):pass
             defaults=dict(archive="",work_dir=str(self.workspace / "work") if self.workspace else "",
                           policy_dir=str(self.workspace / "policy") if self.workspace else "")
             if self.config is None:return {"status":self.settings_status,"config":None,"defaults":defaults,
-                                            "runtime_status":runtime.runtime_status(self.bundled)}
+                                            "vulkan_status":vk,"runtime_status":runtime.runtime_status(self.bundled)}
             return {"status":self.settings_status,"config":dict(
                 archive="" if self.config["archive"]==self.bundled else str(self.config["archive"]),work_dir=str(self.config["work"]),
                 models={k:str(v) for k,v in self.config["models"].items()},
                 policy_dir=str(self.config["policy"]) if self.config["policy"] else ""),
-                    "defaults":defaults,"runtime_status":runtime.runtime_status(self.config["archive"])}
+                    "defaults":defaults,"vulkan_status":vk,"runtime_status":runtime.runtime_status(self.config["archive"])}
 
     def configure(self, body, *, persist=True):
         with self.lock:
@@ -254,8 +262,30 @@ class Controller:
                     if artifact.sha256!=pilot.native.ARCHIVE_SHA:return hold("HOLD_ARCHIVE_DIGEST")
                 return dict(status="CPU_ARCHIVE_IDENTITY_MATCH_NOT_ADMITTED",
                             archive_sha256=pilot.native.ARCHIVE_SHA,server_sha256=pilot.real.SERVER_SHA,
-                            gpu="HOLD_NO_ENGINE_GPU_ADMISSION",real_dispatches=0,authority=False)
+                            gpu=self.configuration()["vulkan_status"] if self.dual else "HOLD_NO_ENGINE_GPU_ADMISSION",real_dispatches=0,authority=False)
             except (ValueError,OSError,TypeError,RuntimeError):return hold("HOLD_RUNTIME_IDENTITY")
+
+    def diagnose(self, body):
+        with self.lock:
+            if self.busy() or self.closing or self.quarantined:return hold("HOLD_CONTROLLER_OCCUPIED")
+            if not self.config:return hold("HOLD_NOT_CONFIGURED")
+            if (type(body) is not dict or set(body)!={"role","context_tokens","threads","authorize"}
+                or body["authorize"] is not True or type(body["role"]) is not str
+                or body["role"] not in self.config["models"]
+                or type(body["context_tokens"]) is not int or body["context_tokens"] not in pilot.CONTEXT_PROFILES
+                or type(body["threads"]) is not int or body["threads"] not in (1,2,4,8)):
+                return hold("HOLD_DIAGNOSTIC_REQUEST")
+            if not self.dual or self.configuration()["vulkan_status"]!="VULKAN_VERIFIED":
+                return hold("HOLD_VULKAN_CUSTODY")
+            if not self._release_session():return hold("HOLD_RELEASE_UNCONFIRMED")
+            self.task_at=self.phase_at=self.activity_at=time.monotonic()
+            self.task=dict(id=uuid.uuid4().hex,status="EXECUTION_PENDING",diagnostic=True,
+                           role=body["role"],phase="VERIFYING",authority=False)
+            self.cancel=threading.Event()
+            self.thread=threading.Thread(target=diagnostic.execute,
+                args=(self,body["role"],body["context_tokens"],body["threads"]))
+            self.thread.start()
+            return dict(self.task)
 
     def generate(self, body):
         with self.lock:
@@ -276,6 +306,8 @@ class Controller:
                 gpu=body.get("gpu_archive","")
                 if type(gpu) is not str or (device=="CPU" and gpu):
                     raise ValueError("HOLD_GPU_ARCHIVE_SELECTION")
+                if self.dual and device!="CPU" and not gpu:
+                    gpu=str(self.vulkan)
                 if device=="GPU" and not gpu:
                     raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
                 if gpu:

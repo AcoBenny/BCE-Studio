@@ -438,7 +438,7 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
 
 
 def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_mib=None,
-            policy_dir=None, request=None, cancel=None, emit=None, phase=None, activity=None):
+            policy_dir=None, request=None, cancel=None, emit=None, phase=None, activity=None, expected_model=None):
     """One owned Job. Only the persistent controller may suspend between turns."""
     turn_start = time.monotonic()
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
@@ -500,6 +500,7 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
             server=folder/"llama-server.exe"
             with bridge.HeldFile(model_path,model=True,progress=lambda done,total:hashing("MODEL_SHA256",done,total)) as source, bridge.HeldFile(
                     server,runtime_max_bytes=bridge.gg.MAX_FILE,progress=lambda done,total:hashing("ENGINE_SHA256",done,total)) as runtime:
+                h.require(expected_model is None or source.sha256==expected_model,"HOLD_DIAGNOSTIC_MODEL_CHANGED")
                 h.require(runtime.sha256==real.SERVER_SHA,"HOLD_PINNED_RUNTIME_DIGEST")
                 header=pilot.native_header(runtime.stream,runtime.initial[2])
                 h.require(pilot.native_match(header,"Windows",platform.machine())

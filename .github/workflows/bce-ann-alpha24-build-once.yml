@@ -1,0 +1,73 @@
+name: BCE ANN Windows x64 Alpha 2.4 build (once)
+on:
+  push:
+    branches: [research/bce-adaptive-neural-navigator]
+    paths: ['docs/ann/windows-alpha24-build.request']
+permissions:
+  contents: write
+concurrency:
+  group: bce-ann-alpha24-build-once
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'ANN-ALPHA24-BUILD-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            docs/ann
+            research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+          sparse-checkout-cone-mode: false
+      - name: Verify build authorization and focused Windows tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected checkout' }
+          if ((Get-Content docs/ann/windows-alpha24-build.request -Raw).Trim() -ne (git rev-parse HEAD^)) { throw 'Unexpected request parent' }
+          py -3.12 -B -m unittest discover -s docs/ann -p test_delivery.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Product focused Windows tests failed' }
+      - name: Build native launcher, package runtime, validate clean extracted application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'BCE-ANN-Alpha24'
+          $vk = Join-Path $env:RUNNER_TEMP 'llama-b13667-bin-win-vulkan-x64.zip'
+          curl.exe -fLsS --retry 2 --max-time 120 --max-filesize 67108864 --proto '=https' --proto-redir '=https' -o $vk 'https://github.com/ggml-org/llama.cpp/releases/download/b13667/llama-b13667-bin-win-vulkan-x64.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $vk -Algorithm SHA256).Hash -ne '7e429f4cf81a30dc14952d61caf9e202950f22fadcc9acbc46ef3819578bafc8') { throw 'Vulkan custody HOLD' }
+          py -3.12 -B docs/ann/package_alpha.py --out $out --source $env:GITHUB_SHA --windows --alpha24 $vk
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Alpha BUILD_HOLD' }
+          Get-Content (Join-Path $out 'build-evidence.json')
+          $e = Get-Content (Join-Path $out 'build-evidence.json') -Raw | ConvertFrom-Json
+          if (!$e.checks.dual_runtime -or !$e.checks.diagnostic_guard -or !$e.checks.diagnostic_ui -or !$e.checks.auto_runtime -or !$e.checks.single_role_no_zip -or !$e.checks.context_profiles -or !$e.checks.context_bound -or !$e.checks.live_activity_ui -or !$e.checks.live_activity_contract -or !$e.windows_native -or $e.actual_inference -ne 'NOT_RUN' -or ($e.source -ne $env:GITHUB_SHA)) { throw 'Wrong build evidence' }
+          if ((Get-FileHash (Join-Path $out $e.artifact) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $e.sha256) { throw 'ZIP digest mismatch' }
+      - name: Permanently publish experimental Alpha only after Windows smoke
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'BCE-ANN-Alpha24'
+          $tag = 'ann-alpha24-' + $env:GITHUB_SHA.Substring(0,12)
+          $zip = Join-Path $out 'BCE-ANN-Alpha24-Windows-x64.zip'
+          $hash = "$zip.sha256"
+          $evidence = Join-Path $out 'build-evidence.json'
+          $exe = Join-Path $out 'BCE-ANN-Alpha24.exe'
+          $exeHash = "$exe.sha256"
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne ((Get-Content $exeHash -Raw) -split ' ')[0]) { throw 'Launcher digest mismatch' }
+          gh release create $tag $zip $hash $exe $exeHash $evidence --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --prerelease --title "BCE ANN experimental Windows Alpha 2.4" --notes "Model-free Windows x64 Alpha 2.4 launcher, bundled CPU and Vulkan b13667 archives. Download the ZIP and extract fully. The separate EXE is the launcher only and requires the adjacent package files. Model-free app smoke passed; physical chat/streaming/inference/GPU/Hermes owner acceptance NOT_RUN. No Stable promotion."
+          if ($LASTEXITCODE -ne 0) { throw 'Durable artifact publication HOLD' }
+          gh release view $tag --repo $env:GITHUB_REPOSITORY --json url,assets,isPrerelease
+          if ($LASTEXITCODE -ne 0) { throw 'Release verification HOLD' }

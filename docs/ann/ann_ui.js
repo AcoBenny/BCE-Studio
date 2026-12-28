@@ -53,6 +53,19 @@ function display(s){
   $("send").disabled=active||!configured||sending;$("clear").disabled=active||sending;$("stop").disabled=!active&&!s.resident;
   $("config").querySelectorAll("input,button").forEach(el=>el.disabled=active||s.status==="HOLD_RELEASE_UNCONFIRMED");
   const t=s.task||{};
+  $("diagnose").disabled=active||sending||!configured;
+  if(t.diagnostic){
+    const lines=[t.status+" · "+t.role+" · "+(t.device||"")+" "+(t.load_kind||"")+" "+t.phase];
+    const size=v=>Number.isFinite(v)?(v/1048576).toFixed(1)+" MiB":"—";
+    for(const run of t.report?.runs||[]){
+      lines.push(run.device+" · "+run.release+" "+(run.hold||""));
+      for(const row of run.turns)lines.push(row.kind+" · TTFT "+(row.ttft_ms??"—")+" ms · "+row.tokens_per_second+" t/s · "+row.backend_layers+" straturi GPU"+
+        "\nRAM privată "+size(row.job_bytes.private_bytes)+" · VRAM liberă "+size(row.vram_free_observed_bytes)+" · KV estimat "+size(row.estimated_kv_bytes));
+    }
+    if(t.report_path)lines.push(t.report_path);
+    $("comparison").textContent=lines.join("\n");
+    if(t.status!=="EXECUTION_PENDING")seen=t.id;
+  }
   $("route").textContent=t.role?t.role+" · "+(t.device||"CPU")+" · "+(t.selection||""): "Nicio rută activă";
   const phases={VERIFYING:"Verificare fișier și motor",ADMISSION:"Identitate și buget RAM/commit",LOADING:"Încărcare model",TOKENIZING:"Pregătire și tokenizare",GENERATING:"Generare",RELEASING:"Eliberare resurse",FINISHED:"Finalizat",HOLD:"Oprit înainte de confirmare"};
   $("live-activity").hidden=!t.id;
@@ -98,7 +111,7 @@ function display(s){
   metric("Configurare",s.settings||"—");
   metric("Commit privat măsurat",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
   metric("VRAM liberă · ultima probă OS",mib(t.diagnostics?.gpu_free_os_bytes));
-  if(t.load_kind)metric("Sesiune",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
+  if(t.load_kind&&!t.diagnostic)metric("Sesiune",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
   metric("Încărcare",t.load_ms!=null?t.load_ms+" ms":"—");
   metric("Tokeni/s",t.tokens_per_second??"—");
   metric("Policy Memory",t.policy?.status||"—");
@@ -141,6 +154,15 @@ $("config").addEventListener("submit",async e=>{
 });
 $("context-size").addEventListener("change",()=>{const max=Math.min(2048,(Number($("context-size").value)||4096)/2);$("max").max=String(max);if(Number($("max").value)>max)$("max").value=String(max);});
 $("mode").addEventListener("change",()=>{$("role").disabled=$("mode").value!=="manual";$("allow").hidden=$("mode").value!=="hybrid";});
+$("diagnose").addEventListener("click",async()=>{
+  if(active||sending)return;
+  $("diagnose").disabled=true;
+  try{
+    const t=await api("/api/diagnostic",{authorize:true,role:$("role").value,context_tokens:Number($("context-size").value)||256,threads:Number($("threads").value)});
+    $("comparison").textContent=t.status;
+  }catch(e){notice("Diagnostic indisponibil");}
+  refresh();
+});
 $("message").addEventListener("submit",async e=>{
   e.preventDefault();if(active||sending)return;notice("");$("send").disabled=true;sending=true;epoch++;
   const prompt=$("prompt").value;const mode=$("mode").value;
@@ -170,6 +192,8 @@ async function loadConfig(){
     "Motor CPU verificat · admiterea la inferență rămâne separată":
     "Motor CPU indisponibil · "+(r.runtime_status||"HOLD")+" · import avansat pentru recuperare";
   if(!r.config)openView("models");
+  $("runtime-summary").textContent+=r.vulkan_status==="VULKAN_VERIFIED"?" · Vulkan inclus și verificat":" · Vulkan neverificat";
+  $("gpu-archive").parentElement.hidden=r.vulkan_status==="VULKAN_VERIFIED";
   if(r.status&&r.status.startsWith("HOLD"))notice(r.status+" · configurează din nou fișierele.");
 }
 if(!token){notice("Deschide aplicația prin launcher pentru o sesiune autorizată.");}else{

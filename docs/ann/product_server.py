@@ -127,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             result=c.configure(data)
         elif path=="/api/map":
             result=c.inspect_model(data.get("role")) if set(data)=={"role"} else hold("HOLD_MAP_REQUEST")
+        elif path=="/api/diagnostic":
+            result=c.diagnose(data)
         elif path=="/api/generate":
             result=c.generate(data)
         elif path=="/api/stop":
