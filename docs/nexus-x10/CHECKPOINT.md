@@ -67,3 +67,6 @@ Executed cambrian.js; raw cambrian_evidence.json. 600 exact parity, actual algor
 
 ## Endosymbiosis
 Executed endosymbiosis.js and recorded raw evidence. Three scoped counterexamples, 1000 parity batches, alternating timing order, logical intermediate elements only. Guards illustrative, no generic optimizer, heap measurement or full triple cycles. Graphify refresh required after source change. Prior obligations retained.
+
+## Photosynthesis
+Prior Graphify run 52351015110 SUCCESS, receipts matched at 9ce415ae35694d23b12aefb3274497e230d7cb23. Executed photosynthesis.js; raw evidence saved. Three scoped checks, not full triple cycles; supplied confidence, modeled idle, no physical energy or scheduler, no actual compilation/prefetch. Prior foundry/fusion/merkle/integrated execution provenance remains unverified pending reproduction. Graphify sync required. No convergence.
