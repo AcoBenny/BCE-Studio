@@ -1,0 +1,62 @@
+name: GENESIS G05 exact cache qualification
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g05-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g05-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-cache:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G05-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/nexus-x10/genesis/
+            /docs/nexus-x10/genesis-g05-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Verify G03-G05 source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g05-tests.request)"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_cell.py)" = "81bfa59e4e98e1fdd8cf79090f1a8762e5fec78b"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/bounded_registry.py)" = "848adb59a1375df4a8dbf54771d9498dbfe4988a"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_cache.py)" = "b403a851bf2e5232cec31769c984a1989b3d85f7"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_exact_cache.py)" = "95bf2e5fa619bf9a83b5e546aa6a198a206f1a4a"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/benchmark_exact_cache.py)" = "40cdad161add3cdab63d6a34a257f51eaf13a874"
+          echo "G05_CUSTODY=PASS commit=$GITHUB_SHA"
+          sha256sum docs/nexus-x10/genesis/{exact_cell,bounded_registry,exact_cache,test_exact_cache,benchmark_exact_cache}.py
+      - name: Linux tests and paired benchmark
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -c 'import sqlite3,platform; print("SQLITE_VERSION="+sqlite3.sqlite_version+" HOST="+platform.platform())'
+          python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_cache.py -v
+          python3 -B docs/nexus-x10/genesis/benchmark_exact_cache.py
+      - name: Windows tests and paired benchmark
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -c 'import sqlite3,platform; print("SQLITE_VERSION="+sqlite3.sqlite_version+" HOST="+platform.platform())'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_cache.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3.12 -B docs/nexus-x10/genesis/benchmark_exact_cache.py
+          exit $LASTEXITCODE
