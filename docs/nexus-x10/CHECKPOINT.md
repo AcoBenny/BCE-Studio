@@ -91,3 +91,6 @@ Graphify 52353052051 SUCCESS at 9eac592024c662d850373017ae8c81099051b2e9. Execut
 
 ## Event Horizon
 Graphify 52353415073 SUCCESS at c51ad7e500bc565832dcf2c74a245817dd15202f. Executed event_horizon.js, saved evidence. Fixed DAG and threshold fixture; digit precondition not enforced; no hardware calibration, neural escalation or full triple cycles. Prior obligations retained. Graphify refresh required.
+
+## Causality
+Graphify 52355606324 SUCCESS at ba92c3e51b7262f4ea1a195be9ee55d2d1ba81d4. Executed causality.js and saved raw evidence. Three scoped counterexamples, aggregate parity and isolated rows; no real neural inference, general slicing or full triple cycles. Prior provenance obligations retained. Graphify refresh required.
