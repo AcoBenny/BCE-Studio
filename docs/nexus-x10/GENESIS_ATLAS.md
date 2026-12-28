@@ -55,3 +55,6 @@ Selective dependency evaluation and bounded threshold decisions; unknown on exha
 
 ## Cognitive Causality
 Dynamic branch dependency key, bounded FIFO reuse versus already sliced direct execution. Repeated and unique workloads expose tradeoffs. MoE routing is architectural, not arbitrary dense pruning: https://arxiv.org/abs/2101.03961 ; dense conversion requires accuracy-sparsity evaluation https://papers.neurips.cc/paper_files/paper/2024/file/4c2092ec0b1370cce3fb5965ab255fae-Paper-Conference.pdf. Carrier/Ripple/SPARK/Blood/Gravity/Event Horizon/Antimatter/Constitution/ELRAM mapping hypothetical. Next: Cognitive Atlas of Execution, trace reuse without changing neural semantics.
+
+## Execution Atlas
+Macro architecture identity; Micro operator and tensor identity; Dynamic observed routing; Predictive advisory prefetch only. MoE-Infinity precedent https://arxiv.org/abs/2401.14361 ; overlap-aware budget https://github.com/EfficientMoE/MoE-Infinity/blob/main/docs/configuration.md. Executed synthetic LRU versus spare-slot prefetch replay. No physical transfers, no actual model, unbounded history. Carrier transport, Ripple invalidation, SPARK prediction, Blood contracts, Gravity closure, Causality keys, Hologram compression, Constitution admission, ELRAM residency remain hypotheses. Next: consolidate divergent atlas for Astra review, without convergence.
