@@ -1516,6 +1516,19 @@
         "commit": "f9c910c69fa87541708a124cfa39a4c5cfcc8723",
         "path": "docs/ann/ALPHA_PRODUCT.md"
       }
+    },
+    {
+      "id": "A24-01",
+      "type": "task",
+      "status": "done",
+      "summary": "Source only. Optional persistent owned CPU Job, unchanged default cold route, same-profile warm turns, full held file checks, idle/stop release, load kind and elapsed telemetry. 12/12 session fixtures, 57 passed of 59 targeted tests (two Windows-only skipped). Windows execution, performance and packaging NOT_RUN.",
+      "links": [
+        "A23-03"
+      ],
+      "source": {
+        "commit": "d5858bd5aa2a83708e5088a1d41d35943c8f850f",
+        "path": "docs/ann/alpha_pilot.py"
+      }
     }
   ]
 }

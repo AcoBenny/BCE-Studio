@@ -48,3 +48,22 @@ Configure the existing GGUF, select AUTO context and send one short message. The
 
 ## Alpha 2.3 owner feedback
 Startup cap now leaves an additional 256 MiB cushion above the unchanged OS RAM/commit floors; the selected cap is still a trial ceiling, not a measured allocator requirement. A failed reservation/revalidation reports the exact gate and reason (e.g. RAM/commit/storage/identity), latest measured headroom and release. No retry or inference if fit fails. Live activity uses actual bytes hashed, phase and elapsed time, OS CPU/RAM samples, owned process working set where available and OS-only VRAM observed during admission. No real-time token count inferred from text fragments; throughput is reported only after genuine completion. The visible activity pulse means unresolved request, not proof of neural thinking. Optional explicit native reasoning_summary is displayed only if returned, never invented. Model-free tests do not establish physical support for Gemma 4 or GPU.
+
+## A24-01 | Optional persistent CPU session (source only)
+
+The chat form opts in per request via POST /api/generate with persistent=true.
+Omission or false uses the original cold route. The OpenAI-style endpoint remains cold.
+A successful session turn returns SESSION_COMPLETION_RESIDENT, not release proof.
+The controller owns one local CPU Job and one serial turn at a time. Stop, shutdown,
+reconfiguration, incompatible role/context/threads, or 90 seconds idle trigger disposal.
+Unconfirmed exit quarantines the controller. Never retry a failed turn automatically.
+AUTO reuses the originally admitted context. Select a larger explicit context to switch.
+Each turn still tokenizes, validates headroom and the owned process, and fully verifies
+the held model and runtime. Model changes are detected on use, not by an idle file watcher.
+No prompt cache reuse. No warm policy promotion. Session results report load_kind,
+turn, load_ms (zero on reuse), turn_ms (including verification), and completion wall_us.
+The historical Alpha 2.3 ZIP does not include this change.
+
+Windows acceptance pending: two authorized short turns on the same local GGUF,
+same fixed context and threads. Compare COLD #1 and WARM #2, observe process identity,
+RAM and elapsed times, then stop and confirm OWNED_JOB_EXIT. Never modify a live model.

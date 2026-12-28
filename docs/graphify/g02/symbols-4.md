@@ -169,6 +169,45 @@
 - L67 G01 `docs_ann_gguf_metadata_probe_rationale_67`
 - L66 G01 `docs_ann_gguf_metadata_probe_scan_header`
 
+## docs/ann/test_alpha24.py
+
+- L10–142:0 `SessionTests` (ClassDef)
+- L11–19:4 `SessionTests.setUp` (FunctionDef)
+- L21–26:4 `SessionTests.turn` (FunctionDef)
+- L28–39:4 `SessionTests.test_reuse_and_stop` (FunctionDef)
+- L41–48:4 `SessionTests.test_changed_gguf` (FunctionDef)
+- L50–56:4 `SessionTests.test_ownership_loss` (FunctionDef)
+- L58–63:4 `SessionTests.test_headroom_loss` (FunctionDef)
+- L65–70:4 `SessionTests.test_profile_switch_and_cold` (FunctionDef)
+- L72–77:4 `SessionTests.test_expire` (FunctionDef)
+- L79–84:4 `SessionTests.test_unconfirmed_exit_blocks_reuse` (FunctionDef)
+- L86–102:4 `SessionTests.test_busy_and_stop_warm` (FunctionDef)
+- L90–93:8 `SessionTests.test_busy_and_stop_warm.block` (FunctionDef)
+- L104–110:4 `SessionTests.test_explicit_opt_in_and_shutdown` (FunctionDef)
+- L112–129:4 `SessionTests.test_chat_templated_again_on_warm_stream` (FunctionDef)
+- L114–123:8 `SessionTests.test_chat_templated_again_on_warm_stream.post` (FunctionDef)
+- L131–137:4 `SessionTests.test_runtime_changed` (FunctionDef)
+- L139–142:4 `SessionTests.test_default_cold_does_not_retain` (FunctionDef)
+- L1 G01 `docs_ann_test_alpha24`
+- L1 G01 `docs_ann_test_alpha24_rationale_1`
+- L10 G01 `docs_ann_test_alpha24_sessiontests`
+- L11 G01 `docs_ann_test_alpha24_sessiontests_setup`
+- L86 G01 `docs_ann_test_alpha24_sessiontests_test_busy_and_stop_warm`
+- L90 G01 `docs_ann_test_alpha24_sessiontests_test_busy_and_stop_warm_block`
+- L41 G01 `docs_ann_test_alpha24_sessiontests_test_changed_gguf`
+- L112 G01 `docs_ann_test_alpha24_sessiontests_test_chat_templated_again_on_warm_stream`
+- L114 G01 `docs_ann_test_alpha24_sessiontests_test_chat_templated_again_on_warm_stream_post`
+- L139 G01 `docs_ann_test_alpha24_sessiontests_test_default_cold_does_not_retain`
+- L72 G01 `docs_ann_test_alpha24_sessiontests_test_expire`
+- L104 G01 `docs_ann_test_alpha24_sessiontests_test_explicit_opt_in_and_shutdown`
+- L58 G01 `docs_ann_test_alpha24_sessiontests_test_headroom_loss`
+- L50 G01 `docs_ann_test_alpha24_sessiontests_test_ownership_loss`
+- L65 G01 `docs_ann_test_alpha24_sessiontests_test_profile_switch_and_cold`
+- L28 G01 `docs_ann_test_alpha24_sessiontests_test_reuse_and_stop`
+- L131 G01 `docs_ann_test_alpha24_sessiontests_test_runtime_changed`
+- L79 G01 `docs_ann_test_alpha24_sessiontests_test_unconfirmed_exit_blocks_reuse`
+- L21 G01 `docs_ann_test_alpha24_sessiontests_turn`
+
 ## docs/ann/test_alpha_pilot.py
 
 - L17–153:0 `AlphaTests` (ClassDef)

@@ -2,7 +2,7 @@
 
 Generated from brain.json; do not edit manually.
 
-Tasks: 31/43 done. Ready: 4. In progress: 0. Waiting: 4.
+Tasks: 32/44 done. Ready: 4. In progress: 0. Waiting: 4.
 
 ## In Progress
 
@@ -75,6 +75,7 @@ None.
 | A23-01 | done | Source fix: 256 MiB startup cushion above unchanged RAM/commit floors; both live admission gates retained; exact failing predicate/stage and sample. Small fluctuation and larger HOLD/release fixtures PASS. Physical cause not proven; A23-01Q separate. | A22-04 |  | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/docs/ann/alpha_pilot.py) |
 | A23-02 | done | Source: activity animation, real hash progress, timer, CPU/RAM/process measurements, admission VRAM snapshot, actual stream chunks, native summary only if available, precise HOLD and idle terminal. 7 focused PASS, 1 Windows-only SKIP, 17/17 clean source smoke; Chromium interaction unavailable (binary absent). | A23-01 |  | [611e05b1](https://github.com/AcoBenny/BCE-Studio/blob/611e05b1ab3b09543a0ae496dd7f314b149bd87f/docs/ann/product_controller.py) |
 | A23-03 | done | Native Windows Alpha23 build SUCCESS: one standard public Windows-2022 run 52139688171, 8/8 focused (native CPU/RAM) and 17/17 clean extracted model-free smoke PASS. Pinned CPU engine and CPython bundled; release ann-alpha23-f9c910c69fa8 ZIP and SHA verified by independent GitHub REST API. Actual inference, GPU and adaptive/Hermes qualification independent. | A23-01, A23-02 |  | [f9c910c6](https://github.com/AcoBenny/BCE-Studio/blob/f9c910c69fa87541708a124cfa39a4c5cfcc8723/.github/workflows/bce-ann-alpha23-build-once.yml) |
+| A24-01 | done | Source only. Optional persistent owned CPU Job, unchanged default cold route, same-profile warm turns, full held file checks, idle/stop release, load kind and elapsed telemetry. 12/12 session fixtures, 57 passed of 59 targeted tests (two Windows-only skipped). Windows execution, performance and packaging NOT\_RUN. | A23-03 |  | [d5858bd5](https://github.com/AcoBenny/BCE-Studio/blob/d5858bd5aa2a83708e5088a1d41d35943c8f850f/docs/ann/alpha_pilot.py) |
 
 ## Ideas
 
