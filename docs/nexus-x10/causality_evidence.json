@@ -1,0 +1,145 @@
+{
+  "results": {
+    "repeat": {
+      "a": {
+        "sum": 6851564754000,
+        "calls": 4000
+      },
+      "b": {
+        "sum": 6851564754000,
+        "calls": 8
+      },
+      "samples": [
+        {
+          "direct": 223,
+          "cache": 16
+        },
+        {
+          "cache": 14,
+          "direct": 219
+        },
+        {
+          "direct": 204,
+          "cache": 11
+        },
+        {
+          "cache": 10,
+          "direct": 210
+        },
+        {
+          "direct": 214,
+          "cache": 13
+        },
+        {
+          "cache": 13,
+          "direct": 211
+        },
+        {
+          "direct": 215,
+          "cache": 12
+        }
+      ]
+    },
+    "unique": {
+      "a": {
+        "sum": 8645225099088,
+        "calls": 4000
+      },
+      "b": {
+        "sum": 8645225099088,
+        "calls": 4000
+      },
+      "samples": [
+        {
+          "direct": 201,
+          "cache": 209
+        },
+        {
+          "cache": 246,
+          "direct": 210
+        },
+        {
+          "direct": 221,
+          "cache": 207
+        },
+        {
+          "cache": 219,
+          "direct": 205
+        },
+        {
+          "direct": 200,
+          "cache": 208
+        },
+        {
+          "cache": 220,
+          "direct": 209
+        },
+        {
+          "direct": 189,
+          "cache": 198
+        }
+      ]
+    },
+    "shift": {
+      "a": {
+        "sum": 6934535284000,
+        "calls": 4000
+      },
+      "b": {
+        "sum": 6934535284000,
+        "calls": 32
+      },
+      "samples": [
+        {
+          "direct": 205,
+          "cache": 12
+        },
+        {
+          "cache": 11,
+          "direct": 203
+        },
+        {
+          "direct": 192,
+          "cache": 10
+        },
+        {
+          "cache": 11,
+          "direct": 197
+        },
+        {
+          "direct": 212,
+          "cache": 13
+        },
+        {
+          "cache": 11,
+          "direct": 201
+        },
+        {
+          "direct": 191,
+          "cache": 12
+        }
+      ]
+    }
+  },
+  "attacks": [
+    {
+      "name": "gate",
+      "bad": 2783323252,
+      "good": 1714394707,
+      "expected": 1714394707
+    },
+    {
+      "name": "revision",
+      "bad": 645466162,
+      "good": 1714394707,
+      "expected": 1714394707
+    },
+    {
+      "name": "active input",
+      "bad": 645466162,
+      "good": 3670631068,
+      "expected": 3670631068
+    }
+  ],
+  "scope": "conditional pure function, bounded FIFO cache versus already sliced direct baseline; aggregate parity plus isolated rows, no actual neural inference or full adversarial cycles"
+}
