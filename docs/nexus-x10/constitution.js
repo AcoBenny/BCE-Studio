@@ -1,0 +1,6 @@
+function run(){
+const policy={version:2,lo:0,hi:100,budget:4};
+function verify(c){if(c.version!==policy.version||!Array.isArray(c.ops)||c.ops.length>policy.budget||c.bounds.length!==c.ops.length+1)return false;let lo=0,hi=100;if(JSON.stringify(c.bounds[0])!==JSON.stringify([lo,hi]))return false;for(let i=0;i<c.ops.length;i++){let [op,k]=c.ops[i];if(!Number.isSafeInteger(k)||k<0||k>100)return false;if(op==="add"){lo+=k;hi+=k}else if(op==="mul"){lo*=k;hi*=k}else return false;if(hi>10000||JSON.stringify(c.bounds[i+1])!==JSON.stringify([lo,hi]))return false}return true}
+const c={version:2,ops:[["mul",2],["add",3]],bounds:[[0,100],[0,200],[3,203]]};const attacks=[{...c,version:1},{...c,bounds:[[0,100],[0,200],[0,1]]},{...c,ops:[["mul",2],["add",3],["add",0],["add",0],["add",0]]}];if(!verify(c)||attacks.some(verify))throw Error("guard");let parity=0;for(let x=0;x<=100;x++){let y=x;for(const [op,k] of c.ops)y=op==="mul"?y*k:y+k;if(y!==2*x+3||y<3||y>203)throw Error("parity");parity++}let samples=[];for(let j=0;j<7;j++){let t=Date.now();for(let i=0;i<10000;i++)if(!verify(c))throw Error("verify");samples.push(Date.now()-t)}return {parity,attacksRejected:3,samples,scope:"bounded interval certificate for restricted DSL, not general formal proof, no hash binding or Blood runtime; three attacks not full cycles"}
+}
+console.log(JSON.stringify(run()));
