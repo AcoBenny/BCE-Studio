@@ -1,0 +1,46 @@
+{
+  "samples": [
+    {
+      "indexed": 11,
+      "scan": 111,
+      "adaptive": 6
+    },
+    {
+      "adaptive": 5,
+      "scan": 110,
+      "indexed": 14
+    },
+    {
+      "indexed": 15,
+      "scan": 125,
+      "adaptive": 7
+    },
+    {
+      "adaptive": 7,
+      "scan": 109,
+      "indexed": 9
+    },
+    {
+      "indexed": 11,
+      "scan": 110,
+      "adaptive": 6
+    },
+    {
+      "adaptive": 6,
+      "scan": 99,
+      "indexed": 7
+    },
+    {
+      "indexed": 8,
+      "scan": 147,
+      "adaptive": 7
+    }
+  ],
+  "checks": [
+    "small",
+    "large",
+    "memory"
+  ],
+  "sink": 315000,
+  "scope": "fixed heuristic, set construction included, logical entry cap not heap, no learned evolution or calibration cost; two fixture cases parity"
+}
