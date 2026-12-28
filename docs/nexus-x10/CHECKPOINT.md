@@ -61,3 +61,6 @@ Executed archaeology.js in JS runtime; raw archaeology_evidence.json. Three scop
 
 ## Cognitive Genetics
 Executed genetics.js and saved raw genetics_evidence.json. Fixed seed bounded evolutionary interpreter, 1000 heldout parity, three scoped checks (single sample fixture is not a genuine target-fitting overfit), coarse timing, baseline always first. Triple full cycles incomplete; no native compilation or general proof. Graphify NOT_RUN prior blocker unresolved. Preserve all prior obligations, no CI or other branch changes.
+
+## Cognitive Cambrian Explosion
+Executed cambrian.js; raw cambrian_evidence.json. 600 exact parity, actual algorithm loop counts, routing variants and modeled fee; no wall-clock benchmark or full triple adversarial cycles. No coevolution implementation. Graphify NOT_RUN prior blocker unresolved. Preserve all prior obligations including evidence provenance, Blood and bounded cache. No CI or other branch changes.
