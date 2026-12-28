@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "name": "selective recomputation",
+      "before": 2,
+      "after": 1,
+      "expected": 1
+    },
+    {
+      "name": "revision identity",
+      "before": 9,
+      "after": 99,
+      "expected": 99
+    },
+    {
+      "name": "reopen",
+      "before": null,
+      "after": 9,
+      "expected": 9
+    },
+    {
+      "name": "interrupted transaction",
+      "before": 42,
+      "after": null,
+      "expected": null
+    },
+    {
+      "name": "one-hit pollution",
+      "before": 100,
+      "after": 0,
+      "expected": 0
+    },
+    {
+      "name": "payload cap",
+      "before": false,
+      "after": true,
+      "expected": true
+    },
+    {
+      "name": "oversize",
+      "before": true,
+      "after": false,
+      "expected": false
+    }
+  ],
+  "db_bytes": 12288,
+  "compile_ns": 75724,
+  "samples_ns": [
+    {
+      "compiled_eval": 48112377,
+      "direct": 52438080
+    },
+    {
+      "compiled_eval": 54929467,
+      "direct": 44633471
+    },
+    {
+      "compiled_eval": 42666926,
+      "direct": 35096772
+    },
+    {
+      "compiled_eval": 74955974,
+      "direct": 33414836
+    },
+    {
+      "compiled_eval": 75384110,
+      "direct": 33180652
+    }
+  ],
+  "python_traced_peak_bytes": 170912,
+  "parity": 2000,
+  "scope": "local filesystem SQLite, not verified physical SSD; Python bytecode not native; fixed expression; payload cap not heap cap"
+}
