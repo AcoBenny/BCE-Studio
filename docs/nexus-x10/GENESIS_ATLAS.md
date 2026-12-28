@@ -13,3 +13,6 @@ Roadmap DREAM -> DESTROY -> EVOLVE -> GENESIS (user-selected Astra Max) -> REBUI
 | Temporal Intelligence | bounded precomputation | persistent engine | wasted resources | hypothesis |
 | Dark Matter | redundancy detection | Merkle, Graphify | false equivalence | hypothesis |
 Preserve all outstanding obligations: reproduce prior execution evidence where provenance incomplete, integrated evaluator qualification, adaptive bounded cache, Graphify sync, Blood source audit/toolchains, original BCE source mapping. No CI or other branch changes.
+
+## Hologram experiment
+Fixed affine rule plus sparse exceptions, raw fallback and version guard. 10000 exact reconstructions, three scoped counterexamples. Synergies: Merkle rule identity, Antimatter redundancy removal, Blood typed decoder, ELRAM selective materialization, Carrier fragment transport; hypothetical only. No learned rule, physical memory measurement or full repair cycles. Raw fallback wrapper overhead retained.
