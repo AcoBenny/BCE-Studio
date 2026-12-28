@@ -28,3 +28,6 @@ Actual Euclidean modulo and subtraction GCD compete on 600 tasks with phase shif
 
 ## Endosymbiosis and ecological hypotheses
 Mycelium: distributed dependency/resource graph; Horizontal Gene Transfer: typed portable procedures; Metabolism: measured resource admission; Artificial Extinction: retire dominated strategies with rollback; Dormancy: SSD archival with revalidation; Endosymbiosis: fuse pure compatible pipelines. Executed dense map/filter/reduce fusion; effects, sparse semantics and predicate ordering constrain fusion. Supercompilation, partial evaluation and zero-copy across engines remain hypotheses.
+
+## Cognitive Photosynthesis
+Idle-time synthesis, prefetch and anticipatory compilation are candidates only when expected avoided foreground cost exceeds preparation, retention and invalidation costs. ELRAM budgets retention, SPARK selects candidates, Genetics synthesizes, Dormancy archives, Blood could compile typed pure procedures. Fixture executes deterministic work with modeled idle/confidence admissions; no real energy or scheduler evidence. Explore Cognitive Seasons: decay, renewal, resource-aware hibernation.
