@@ -1,0 +1,108 @@
+{
+  "run_id": 52380044341,
+  "job_id": 162017944383,
+  "conclusion": "success",
+  "source_commit": "7a01d8edf40303619a4f2583a34bfb2245008cf6",
+  "graph_commit": "b61d5e23e4c3f1e4a86297b51c6a2a995480c84a",
+  "g01": {
+    "artifacts": {
+      "ACTIVE_MAP.md": {
+        "bytes": 152145,
+        "sha256": "76ff90c725573f555e71cda3b58b185b1181860e77241c8074844608c79d07d4"
+      },
+      "GRAPH_REPORT.md": {
+        "bytes": 54822,
+        "sha256": "6a6880e2c0606f19ed9e0f9cc880bdaac86797aeb6a7c314561970ed3af3873d"
+      },
+      "INDEX.md": {
+        "bytes": 54080,
+        "sha256": "1c6728fc39e2518105fb16b8f0c3ec605f5317fc9736185738b3256a62a2f8ab"
+      },
+      "graph.json.gz": {
+        "bytes": 727415,
+        "sha256": "f6800d6d8cd61bb638a21f6ab99b7bd32e839c1e9c2771ab9740f6a089d0fe4d"
+      },
+      "inputs.json": {
+        "bytes": 95707,
+        "sha256": "ea651511804963b86e774737b928db6aa6311408d4fc6bf43d37d20246053752"
+      }
+    },
+    "commands": [
+      "extract . --code-only --no-cluster --max-workers 4",
+      "cluster-only . --no-label --no-viz"
+    ],
+    "edge_confidence": {
+      "EXTRACTED": 29516,
+      "INFERRED": 1502
+    },
+    "files_admitted": 752,
+    "files_with_nodes": 744,
+    "files_without_nodes": [
+      "app/converter.css",
+      "app/fcr.css",
+      "docs/ann/ann_ui.css",
+      "research/bce-executable-memory/BCE-017/studio.css",
+      "research/bce-executable-memory/BCE-023/theme.css",
+      "research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/REPORTS/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/UX/ux.css"
+    ],
+    "graph_bytes": 14966134,
+    "graph_sha256": "dbbd3c7abcd217357e6f22ab0e8902fac9020b9d148bfbe458eb35684a7ed72e",
+    "graphify_version": "0.9.132",
+    "input_tokens": 0,
+    "lock_sha256": "e1ce25aa28267dc59e95025e436878b4c8da85976d01690bf946a3d5467b5175",
+    "multigraph_links": 31018,
+    "nodes": 10272,
+    "output_tokens": 0,
+    "policy_sha256": "6a7afd78e90086ec2cd6083c77016ac8ff037941e75eefc314848472f2953238",
+    "schema": "BCE-GRAPHIFY-G01-1",
+    "source_commit": "7a01d8edf40303619a4f2583a34bfb2245008cf6",
+    "source_tree_sha256": "ea651511804963b86e774737b928db6aa6311408d4fc6bf43d37d20246053752"
+  },
+  "g02": {
+    "artifacts": {
+      "COVERAGE.json": "a1cd4b9c15b0f57043a78de5d556cb38a04dfe74e59ae175d6ddc1db8cc76f69",
+      "CROSS_LAYER.json": "28f8291347a892702b65a91e6fcfda2eadedf21068e661e8f15def55858c4823",
+      "MICRO_INDEX.md": "138b29543f847e50a2ea3f1b18e848cab329b3ca602dcf00c891ef93f40f9b7e",
+      "facts.json.gz": "369e38f0258213e7d829cc24051b2d567300811af8d21468c7f2dc05e92b6015",
+      "symbols-0.md": "c474508339de14cd808b0b90883ee292e9bdd59c84c94dd49dd7e4b22f8dd7b7",
+      "symbols-1.md": "76134b86f45579228a319f8a4f6bf76bb77c638c0025600767a9c9836c30165f",
+      "symbols-2.md": "c8c76d371956de520a802ef8813cb8263b4b1f2c719c30278fadf1197e3287d3",
+      "symbols-3.md": "221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c",
+      "symbols-4.md": "671cd07bcef247500133afe561f10098baa4719e56a96945298134ee0b210c61",
+      "symbols-5.md": "dc2ef5bab0393c1096341782fdc7785c16a244a2a8bc53d4c1879c5ac299a2fe",
+      "symbols-6.md": "b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6",
+      "symbols-7.md": "25ce5b08a14bd0e6bee5ef97ff3c89d3dbef228729ee1be5e928e54f1bc22dd6"
+    },
+    "cross_links": 670,
+    "extractor": "935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7",
+    "files": 905,
+    "g01_graph_sha256": "dbbd3c7abcd217357e6f22ab0e8902fac9020b9d148bfbe458eb35684a7ed72e",
+    "incremental": {
+      "parsed": 3,
+      "removed": 0,
+      "reused": 902
+    },
+    "inventory_sha256": "66981bcf84cd72bb919ff31694feeb7ffabf6e194b39c0528c7093210aadd4f9",
+    "native_file_dependencies": 2272,
+    "python_matched": 7170,
+    "python_symbols": 7283,
+    "schema": "BCE-GRAPHIFY-G02-1",
+    "source_commit": "7a01d8edf40303619a4f2583a34bfb2245008cf6",
+    "statuses": {
+      "CONFIG_KEYS": 11,
+      "CONFIG_REFERENCES": 125,
+      "G01_NATIVE_ONLY": 48,
+      "HTML_STRUCTURE": 17,
+      "JS_AST": 67,
+      "PYTHON_AST": 637
+    }
+  },
+  "raw_fresh_lines": [
+    "2026-12-28T20:34:18.7226427Z FRESH ea651511804963b86e774737b928db6aa6311408d4fc6bf43d37d20246053752 source 7a01d8edf40303619a4f2583a34bfb2245008cf6",
+    "2026-12-28T20:34:19.0585245Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"a1cd4b9c15b0f57043a78de5d556cb38a04dfe74e59ae175d6ddc1db8cc76f69\", \"CROSS_LAYER.json\": \"28f8291347a892702b65a91e6fcfda2eadedf21068e661e8f15def55858c4823\", \"MICRO_INDEX.md\": \"138b29543f847e50a2ea3f1b18e848cab329b3ca602dcf00c891ef93f40f9b7e\", \"facts.json.gz\": \"369e38f0258213e7d829cc24051b2d567300811af8d21468c7f2dc05e92b6015\", \"symbols-0.md\": \"c474508339de14cd808b0b90883ee292e9bdd59c84c94dd49dd7e4b22f8dd7b7\", \"symbols-1.md\": \"76134b86f45579228a319f8a4f6bf76bb77c638c0025600767a9c9836c30165f\", \"symbols-2.md\": \"c8c76d371956de520a802ef8813cb8263b4b1f2c719c30278fadf1197e3287d3\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"671cd07bcef247500133afe561f10098baa4719e56a96945298134ee0b210c61\", \"symbols-5.md\": \"dc2ef5bab0393c1096341782fdc7785c16a244a2a8bc53d4c1879c5ac299a2fe\", \"symbols-6.md\": \"b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6\", \"symbols-7.md\": \"25ce5b08a14bd0e6bee5ef97ff3c89d3dbef228729ee1be5e928e54f1bc22dd6\"}, \"cross_links\": 670, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 905, \"g01_graph_sha256\": \"dbbd3c7abcd217357e6f22ab0e8902fac9020b9d148bfbe458eb35684a7ed72e\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 902}, \"inventory_sha256\": \"66981bcf84cd72bb919ff31694feeb7ffabf6e194b39c0528c7093210aadd4f9\", \"native_file_dependencies\": 2272, \"python_matched\": 7170, \"python_symbols\": 7283, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"7a01d8edf40303619a4f2583a34bfb2245008cf6\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 125, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 637}}",
+    "2026-12-28T20:34:19.3114354Z FRESH ea651511804963b86e774737b928db6aa6311408d4fc6bf43d37d20246053752 source 7a01d8edf40303619a4f2583a34bfb2245008cf6",
+    "2026-12-28T20:34:19.6516165Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"a1cd4b9c15b0f57043a78de5d556cb38a04dfe74e59ae175d6ddc1db8cc76f69\", \"CROSS_LAYER.json\": \"28f8291347a892702b65a91e6fcfda2eadedf21068e661e8f15def55858c4823\", \"MICRO_INDEX.md\": \"138b29543f847e50a2ea3f1b18e848cab329b3ca602dcf00c891ef93f40f9b7e\", \"facts.json.gz\": \"369e38f0258213e7d829cc24051b2d567300811af8d21468c7f2dc05e92b6015\", \"symbols-0.md\": \"c474508339de14cd808b0b90883ee292e9bdd59c84c94dd49dd7e4b22f8dd7b7\", \"symbols-1.md\": \"76134b86f45579228a319f8a4f6bf76bb77c638c0025600767a9c9836c30165f\", \"symbols-2.md\": \"c8c76d371956de520a802ef8813cb8263b4b1f2c719c30278fadf1197e3287d3\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"671cd07bcef247500133afe561f10098baa4719e56a96945298134ee0b210c61\", \"symbols-5.md\": \"dc2ef5bab0393c1096341782fdc7785c16a244a2a8bc53d4c1879c5ac299a2fe\", \"symbols-6.md\": \"b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6\", \"symbols-7.md\": \"25ce5b08a14bd0e6bee5ef97ff3c89d3dbef228729ee1be5e928e54f1bc22dd6\"}, \"cross_links\": 670, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 905, \"g01_graph_sha256\": \"dbbd3c7abcd217357e6f22ab0e8902fac9020b9d148bfbe458eb35684a7ed72e\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 902}, \"inventory_sha256\": \"66981bcf84cd72bb919ff31694feeb7ffabf6e194b39c0528c7093210aadd4f9\", \"native_file_dependencies\": 2272, \"python_matched\": 7170, \"python_symbols\": 7283, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"7a01d8edf40303619a4f2583a34bfb2245008cf6\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 125, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 637}}"
+  ]
+}
