@@ -397,6 +397,18 @@
 - L35 G01 `docs_ann_test_product_settings_settingstests_test_save_failure_preserves_state`
 - L25 G01 `docs_ann_test_product_settings_settingstests_test_stale_path`
 
+## docs/nexus-x10/information_physics.js
+
+- L1–7:0 `run` (function_declaration)
+- L2–2:61 `run.<callback@2:61>` (arrow_function)
+- L2–2:170 `run.<callback@2:170>` (arrow_function)
+- L3–3:0 `run.encode` (function_declaration)
+- L4–4:0 `run.decode` (function_declaration)
+- L1 G01 `docs_nexus_x10_information_physics`
+- L1 G01 `docs_nexus_x10_information_physics_run`
+- L4 G01 `docs_nexus_x10_information_physics_run_decode`
+- L3 G01 `docs_nexus_x10_information_physics_run_encode`
+
 ## docs/nexus-x10/photosynthesis.js
 
 - L1–13:0 `run` (function_declaration)
