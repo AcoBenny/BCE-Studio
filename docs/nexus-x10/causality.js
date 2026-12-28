@@ -1,0 +1,8 @@
+function run(){
+function work(x){for(let i=0;i<200;i++)x=Math.imul(x^i,16777619)>>>0;return x}
+function trial(mode,trace){let cache=new Map(),calls=0,sum=0;for(const [gate,a,b,rev] of trace){const x=gate?a:b;const key=JSON.stringify([gate,x,rev]);let v;if(mode==="cache"&&cache.has(key))v=cache.get(key);else{v=work(x+rev);calls++;if(mode==="cache"){cache.set(key,v);if(cache.size>64)cache.delete(cache.keys().next().value)}}sum+=v}return {sum,calls}}
+const traces={repeat:Array.from({length:4000},(_,i)=>[i%2,i%8,i%8,1]),unique:Array.from({length:4000},(_,i)=>[i%2,i,i,1]),shift:Array.from({length:4000},(_,i)=>[i%2,i%8,i%8,Math.floor(i/1000)])};
+const results={};for(const [name,t] of Object.entries(traces)){let a=trial("direct",t),b=trial("cache",t);if(a.sum!==b.sum)throw Error("parity");for(const row of t)if(trial("direct",[row]).sum!==trial("cache",[row]).sum)throw Error("single");let samples=[];for(let j=0;j<7;j++){let p={};for(const k of j%2?["cache","direct"]:["direct","cache"]){let s=Date.now();for(let i=0;i<5;i++)trial(k,t);p[k]=Date.now()-s}samples.push(p)}results[name]={a,b,samples}}
+const attacks=[];for(const [name,t] of [["gate",[[0,1,2,0],[1,1,2,0]]],["revision",[[1,1,2,0],[1,1,2,1]]],["active input",[[1,1,2,0],[1,3,2,0]]]]){const bad=2*work((t[0][0]?t[0][1]:t[0][2])+t[0][3]),expected=trial("direct",t).sum,good=trial("cache",t).sum;if(bad===expected||good!==expected)throw Error(name);attacks.push({name,bad,good,expected})}return {results,attacks,scope:"conditional pure function, bounded FIFO cache versus already sliced direct baseline; aggregate parity plus isolated rows, no actual neural inference or full adversarial cycles"}
+}
+console.log(JSON.stringify(run()));
