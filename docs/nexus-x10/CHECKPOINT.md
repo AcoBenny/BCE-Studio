@@ -55,3 +55,6 @@ New roadmap and ten-concept atlas GENESIS_ATLAS.md; convergence deferred to user
 
 ## Cognitive Hologram
 Executed JS fixed-rule reconstruction, three scoped checks, 10000 parity. Raw evidence hologram_evidence.json. ASCII JSON sizes and coarse paired random-access timings, baseline always first. No learned compression or physical memory benchmark; triple full cycles incomplete. Graphify NOT_RUN, prior blocker unresolved. Preserve all prior obligations. No CI or application changes.
+
+## Cognitive Archaeology
+Executed archaeology.js in JS runtime; raw archaeology_evidence.json. Three scoped counterexamples, 10000 heldout parity and 10000 exact reconstructions; bounded affine family only. Serialized ASCII JSON sizes exclude decoder, coarse learning timings; no end-to-end amortization. Triple full cycles incomplete. Graphify NOT_RUN prior blocker unresolved. Preserve prior obligations, no CI or other branch changes.
