@@ -397,6 +397,55 @@
 - L35 G01 `docs_ann_test_product_settings_settingstests_test_save_failure_preserves_state`
 - L25 G01 `docs_ann_test_product_settings_settingstests_test_stale_path`
 
+## docs/nexus-x10/genesis/exact_cache.py
+
+- L19–20:0 `CacheError` (ClassDef)
+- L23–25:0 `Outcome` (ClassDef)
+- L27–29:0 `subject_id` (FunctionDef)
+- L31–41:0 `_prepare` (FunctionDef)
+- L43–45:0 `direct` (FunctionDef)
+- L47–54:0 `_candidate` (FunctionDef)
+- L56–209:0 `ExactCache` (ClassDef)
+- L64–78:4 `ExactCache.__init__` (FunctionDef)
+- L80–89:4 `ExactCache._memory` (FunctionDef)
+- L91–103:4 `ExactCache._trim` (FunctionDef)
+- L105–108:4 `ExactCache.state` (FunctionDef)
+- L110–113:4 `ExactCache.clear_memory` (FunctionDef)
+- L115–118:4 `ExactCache.set_source` (FunctionDef)
+- L120–123:4 `ExactCache.rotate_snapshot` (FunctionDef)
+- L125–127:4 `ExactCache.revoke_definition` (FunctionDef)
+- L129–133:4 `ExactCache._fact` (FunctionDef)
+- L135–138:4 `ExactCache._verified` (FunctionDef)
+- L140–144:4 `ExactCache._remember` (FunctionDef)
+- L146–158:4 `ExactCache.delete` (FunctionDef)
+- L160–209:4 `ExactCache.execute` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_exact_cache`
+- L19 G01 `docs_nexus_x10_genesis_exact_cache_cacheerror`
+- L47 G01 `docs_nexus_x10_genesis_exact_cache_candidate`
+- L43 G01 `docs_nexus_x10_genesis_exact_cache_direct`
+- L56 G01 `docs_nexus_x10_genesis_exact_cache_exactcache`
+- L110 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_clear_memory`
+- L146 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_delete`
+- L160 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_execute`
+- L129 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_fact`
+- L64 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_init`
+- L80 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_memory`
+- L140 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_remember`
+- L125 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_revoke_definition`
+- L120 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_rotate_snapshot`
+- L115 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_set_source`
+- L105 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_state`
+- L91 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_trim`
+- L135 G01 `docs_nexus_x10_genesis_exact_cache_exactcache_verified`
+- L23 G01 `docs_nexus_x10_genesis_exact_cache_outcome`
+- L31 G01 `docs_nexus_x10_genesis_exact_cache_prepare`
+- L1 G01 `docs_nexus_x10_genesis_exact_cache_rationale_1`
+- L147 G01 `docs_nexus_x10_genesis_exact_cache_rationale_147`
+- L20 G01 `docs_nexus_x10_genesis_exact_cache_rationale_20`
+- L28 G01 `docs_nexus_x10_genesis_exact_cache_rationale_28`
+- L57 G01 `docs_nexus_x10_genesis_exact_cache_rationale_57`
+- L27 G01 `docs_nexus_x10_genesis_exact_cache_subject_id`
+
 ## docs/nexus-x10/genesis/test_exact_cell.py
 
 - L12–13:0 `sha` (FunctionDef)

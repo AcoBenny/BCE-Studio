@@ -563,6 +563,22 @@
 - L2 G01 `docs_nexus_x10_execution_atlas_run_replay`
 - L2 G01 `docs_nexus_x10_execution_atlas_run_replay_load`
 
+## docs/nexus-x10/genesis/benchmark_exact_cache.py
+
+- L18–18:0 `h` (FunctionDef)
+- L28–34:0 `request` (FunctionDef)
+- L36–42:0 `corpus` (FunctionDef)
+- L44–94:0 `arm` (FunctionDef)
+- L96–132:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_benchmark_exact_cache`
+- L44 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_arm`
+- L36 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_corpus`
+- L18 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_h`
+- L96 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_main`
+- L1 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_rationale_1`
+- L45 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_rationale_45`
+- L28 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_request`
+
 ## docs/nexus-x10/integrated.py
 
 - L3–3:0 `enc` (FunctionDef)
