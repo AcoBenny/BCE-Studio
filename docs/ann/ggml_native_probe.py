@@ -30,13 +30,17 @@ def file_sha(path):
         return hashlib.file_digest(f,"sha256").hexdigest()
 
 
-def extract_verified(archive, folder):
+VULKAN_SHA="7e429f4cf81a30dc14952d61caf9e202950f22fadcc9acbc46ef3819578bafc8"
+
+
+def extract_verified(archive, folder, *, vulkan=False):
     """Only exact upstream release bytes; bounded archive extraction into a new private dir."""
+    expected=VULKAN_SHA if vulkan else ARCHIVE_SHA
     archive=Path(archive)
     h.require(0<archive.stat().st_size<=MAX_ARCHIVE,"HOLD_ARCHIVE_SIZE")
     # Open and hash the same handle used by ZipFile. Never accept checksum supplied by archive.
     with archive.open("rb") as f:
-        h.require(hashlib.file_digest(f,"sha256").hexdigest()==ARCHIVE_SHA,"HOLD_ARCHIVE_DIGEST")
+        h.require(hashlib.file_digest(f,"sha256").hexdigest()==expected,"HOLD_ARCHIVE_DIGEST")
         f.seek(0)
         with zipfile.ZipFile(f) as z:
             infos=z.infolist()
@@ -63,7 +67,7 @@ def extract_verified(archive, folder):
                     shutil.copyfileobj(source,target,1024*1024)
                 h.require(dest.stat().st_size==item.file_size,"HOLD_ARCHIVE_MEMBER_SIZE")
         f.seek(0)
-        h.require(hashlib.file_digest(f,"sha256").hexdigest()==ARCHIVE_SHA,"HOLD_ARCHIVE_CHANGED")
+        h.require(hashlib.file_digest(f,"sha256").hexdigest()==expected,"HOLD_ARCHIVE_CHANGED")
     matches=list(Path(folder).rglob("ggml.dll"))
     h.require(len(matches)==1 and all((matches[0].parent/name).is_file() for name in ("llama.dll","ggml-base.dll")),"HOLD_RELEASE_LAYOUT")
     return matches[0].parent

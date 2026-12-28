@@ -21,6 +21,7 @@ from dataclasses import dataclass, replace
 
 import backend_bridge as bridge
 import ggml_native_probe as native
+import gpu_offload as vk
 import hardware_discovery as hd
 import hardware_governor as h
 import local_preflight as export
@@ -96,20 +97,26 @@ def kv_bytes(geometry, context):
     return estimate
 
 
-def product_budget(model, host, context, cap_mib=None, *, geometry=None):
+def product_budget(model, host, context, cap_mib=None, *, geometry=None, layout=None):
     """Trial ceiling bounded by current OS headroom, never an allocator measurement."""
     h.require(type(context) is int and context in CONTEXT_PROFILES,"HOLD_CONTEXT_PROFILE")
     margin,floors=h.margins(host,True)
     kv=kv_bytes(geometry,context)
     extra=(context-real.CONTEXT)*h.MIB if kv is None else kv
     allowance=512*h.MIB+extra
-    minimum=((model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
-    desired=((2*model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
+    resident=model.file_bytes
+    if layout:
+        resident-=layout["weight_bytes"]
+        extra=layout["kv_cpu_bytes"]
+        allowance=vk.STAGING+512*h.MIB+extra
+    minimum=((resident+allowance+h.MIB-1)//h.MIB)*h.MIB
+    desired=((2*resident+allowance+h.MIB-1)//h.MIB)*h.MIB
     available=min((margin[k] if h.integer(margin[k]) else 0) for k in ("ram","commit"))
     trial_available=max(0,available-STARTUP_CUSHION)
     cap=(min(desired,trial_available)//h.MIB)*h.MIB if cap_mib is None else cap_mib*h.MIB
     return dict(cap_bytes=cap,minimum_bytes=minimum,preferred_bytes=desired,
-                backend="LLAMA_CPP_B13667_CPU",architecture=(geometry or {}).get("arch"),
+                backend="LLAMA_CPP_B13667_VULKAN" if layout else "LLAMA_CPP_B13667_CPU",
+                layout=layout,staging_bytes=vk.STAGING if layout else 0,architecture=(geometry or {}).get("arch"),
                 estimate_kind="LEGACY_UNKNOWN_GEOMETRY" if kv is None else "FULL_CONTEXT_F16_ENVELOPE",
                 estimated_kv_bytes=kv,context_tokens=context,model_file_bytes=model.file_bytes,
                 runtime_reserve_bytes=512*h.MIB,context_reserve_bytes=extra,
@@ -119,7 +126,7 @@ def product_budget(model, host, context, cap_mib=None, *, geometry=None):
                 available_after_floors_bytes=available,allocator_estimate="NOT_MEASURED")
 
 
-def resolve_profile(request, model, train, host, cap_mib=None, *, geometry=None):
+def resolve_profile(request, model, train, host, cap_mib=None, *, geometry=None, gpu=False):
     """Choose one context before launch; bytes are a conservative input hint,
     not a tokenizer. The runtime still tokenizes and enforces the exact bound.
     No truncation, hidden re-load or retry after admission.
@@ -133,7 +140,7 @@ def resolve_profile(request, model, train, host, cap_mib=None, *, geometry=None)
                 request.output_tokens<=min(2048,c//2) and c>=hint+request.output_tokens]
     h.require(bool(candidates),"HOLD_CONTEXT_AUTO_BOUND")
     for context in candidates:
-        if product_budget(model,host,context,cap_mib,geometry=geometry)["fit"]:
+        if gpu or product_budget(model,host,context,cap_mib,geometry=geometry)["fit"]:
             return replace(request,context_tokens=context)
     raise ValueError("HOLD_COLD_JOB_HEADROOM")
 
@@ -201,13 +208,13 @@ def assert_guard(job, cap):
 
 class SuspendedProcess:
     """Windows-only owned process: assignment occurs before first primary-thread instruction."""
-    def __init__(self, cmd, folder, env):
+    def __init__(self, cmd, folder, env, log=None):
         import _winapi
         import msvcrt
         self.api=_winapi
         self.process=self.thread=None
         self.pid=None
-        with open(os.devnull,"rb") as fin, open(os.devnull,"wb") as fout:
+        with open(os.devnull,"rb") as fin, open(log or os.devnull,"xb" if log else "wb") as fout:
             ih,oh=msvcrt.get_osfhandle(fin.fileno()),msvcrt.get_osfhandle(fout.fileno())
             startup=subprocess.STARTUPINFO()
             startup.dwFlags |= subprocess.STARTF_USESTDHANDLES
@@ -356,8 +363,10 @@ class CompletionRequest:
     stream: bool = False
     context_tokens: int = 256
     threads: int = 2
+    gpu: bool = False
 
     def workload(self):
+        h.require(type(self.gpu) is bool,"HOLD_DEVICE_SELECTION")
         h.require(type(self.context_tokens) is int and self.context_tokens in (0,*CONTEXT_PROFILES)
                   and type(self.threads) is int and 1<=self.threads<=8,"HOLD_CONTEXT_PROFILE")
         h.require(type(self.prompt) is str and bool(self.prompt.strip())
@@ -371,7 +380,7 @@ class CompletionRequest:
         # Leave explicit context headroom for special/control tokens.
         bound = (self.context_tokens or 4096) - self.output_tokens - 16
         h.require(bound > 0, "HOLD_CONTEXT_BOUND")
-        return h.Workload(h.identity(["alpha-product-v4-kv",self.prompt if self.messages is None else self.messages,self.output_tokens,self.context_tokens,self.threads]),
+        return h.Workload(h.identity(["alpha-product-vulkan-v1" if self.gpu else "alpha-product-v4-kv",self.prompt if self.messages is None else self.messages,self.output_tokens,self.context_tokens,self.threads]),
                           bound, self.output_tokens)
 
 
@@ -464,6 +473,10 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
     try:
         h.require(authorize is True,"HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
         h.require(request is None or type(request) is CompletionRequest, "HOLD_REQUEST_TYPE")
+        use_gpu=request is not None and request.gpu
+        gpu=layout=None
+        if use_gpu:
+            receipt.update(provider="LLAMA_CPP_B13667_VULKAN")
         work=WORK if request is None else request.workload()
         prompt=PROMPT if request is None else request.prompt
         role="Rapid" if request is None else request.role
@@ -481,7 +494,7 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
         # No new archive acquisition, no model copy. Temporary extracted verified runtime only.
         with tempfile.TemporaryDirectory(prefix="bce-ann-alpha-",dir=work_dir) as scratch:
             event(step="ENGINE_ARCHIVE")
-            folder=native.extract_verified(archive,Path(scratch)/"runtime")
+            folder=native.extract_verified(archive,Path(scratch)/"runtime",**({"vulkan":True} if use_gpu else {}))
             check_cancel(cancel)
             cache=Path(scratch)/"cache";cache.mkdir()
             server=folder/"llama-server.exe"
@@ -520,28 +533,42 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                     # Unknown declared context cannot enlarge the legacy envelope.
                     train=source.context_train
                     geometry=source.kv_geometry
+                    if use_gpu:
+                        progress("GPU_PROBE")
+                        gpu=vk.identify(server,real.environment(cache))
+                        hardware=h.identity([hardware,gpu["identity"],gpu["device"],native.VULKAN_SHA])
                     if not request.context_tokens:
                         host_memory=real.host_memory()
                         # Diagnostic of the smallest profile before selection.
-                        receipt["diagnostics"]["budget"]=product_budget(model,host_memory,real.CONTEXT,cap_mib,geometry=geometry)
-                        request=resolve_profile(request,model,train,host_memory,cap_mib,geometry=geometry)
+                        if not gpu:receipt["diagnostics"]["budget"]=product_budget(model,host_memory,real.CONTEXT,cap_mib,geometry=geometry)
+                        request=resolve_profile(request,model,train,host_memory,cap_mib,geometry=geometry,gpu=use_gpu)
                         work=request.workload()
                     h.require(request.context_tokens<=real.CONTEXT or
                               (h.integer(train) and request.context_tokens<=train),
                               "HOLD_MODEL_CONTEXT_UNVERIFIED")
                     h.require(request.threads<= (host["cpu"].get("logical_cpus") or 0),"HOLD_CPU_THREADS")
                     scope=PRODUCT_SCOPE+str(request.context_tokens)+"/"+str(request.threads)+"/"+work_host["volume_sha256"]
+                    if gpu:
+                        scope="b13667-vulkan/"+h.identity([scope,hardware])
+                        layout=vk.placement(mapping,geometry,kv_bytes(geometry,request.context_tokens),
+                                            min(gpu["engine_free"],vk.live(gpu)))
                     def sample():
                         # Recheck native identities across actual paths and working disk reserve.
                         for path,metadata in ((source.path.parent,host),(work_dir,work_host)):
                             if metadata["storage"].get("identity_source")=="WINDOWS_NATIVE_GUID_SERIAL":
                                 h.require(hd.windows_volume(path)==metadata["volume_sha256"],"HOLD_VOLUME_CHANGED")
                         h.require(shutil.disk_usage(work_dir).free>=256*h.MIB,"HOLD_WORK_STORAGE")
+                        if gpu:
+                            free=vk.live(gpu)
                         current=sample_host(source.path.parent,hardware,volume,medium,scope)
+                        if gpu:
+                            current.update(vram=min(free,gpu["engine_free"]),vram_total=gpu["total"],
+                                           vram_memory_kind="DEDICATED",gpu_scope="ACTUAL_ENGINE_BUDGET")
+                            receipt["diagnostics"]["gpu_free_os_bytes"]=free
                         diag=receipt["diagnostics"]
                         diag["latest_fit"]={k:current.get(k) for k in ("ram","ram_total","commit","storage")}
                         return current
-                    budget=product_budget(model,sample(),request.context_tokens,cap_mib,geometry=geometry)
+                    budget=product_budget(model,sample(),request.context_tokens,cap_mib,geometry=geometry,layout=layout)
                     receipt["diagnostics"]["budget"]=budget
                     receipt["context_tokens"]=request.context_tokens
                     receipt["max_tokens"]=request.output_tokens
@@ -552,9 +579,11 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                 try:
                     assert_guard(job,cap)
                     h.require(job.active()==0,"HOLD_JOB_NOT_EMPTY")
-                    route=bounded_route(model,hardware,volume,cap,sample,role=role,work=work,scope=scope)
-                    governor=h.Governor({role:model},(route,),hardware,partial=True)
-                    plan=select_plan(governor,role,work)
+                    route=(vk.route(model,hardware,volume,cap,sample,role,work,scope,layout) if gpu else
+                           bounded_route(model,hardware,volume,cap,sample,role=role,work=work,scope=scope))
+                    governor=h.Governor({role:route.model},(route,),hardware,partial=True)
+                    plan=(governor.reserve(mode="manual",role=role,route_name=route.name,workload=work)
+                          if gpu else select_plan(governor,role,work))
                     receipt.setdefault("diagnostics",{})["reservation"]={k:plan[k] for k in ("status","reason","rejected") if k in plan}
                     h.require(plan["status"]=="RESERVED_PLAN_ONLY","HOLD_GOVERNOR_RESERVATION")
                     receipt.update(model_sha256=model.source_sha256,map_sha256=model.map_sha256,
@@ -570,7 +599,13 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                     alias="bce-alpha-"+secrets.token_hex(12)
                     cmd=[str(server),"--model",str(source.path),"--alias",alias,"--host","127.0.0.1",
                          "--port",str(port),"--api-key",key,*(real.LOAD_FLAGS if request is None else product_flags(request.context_tokens,request.threads))]
-                    proc=SuspendedProcess(cmd,folder,real.environment(cache))
+                    if gpu:
+                        vk.verify_dll(folder)
+                        log=Path(scratch)/"startup.log"
+                        cmd=vk.flags(cmd,gpu,layout)
+                        proc=SuspendedProcess(cmd,folder,real.environment(cache),log=log)
+                    else:
+                        proc=SuspendedProcess(cmd,folder,real.environment(cache))
                     receipt["release"]="HOLD_RELEASE_UNCONFIRMED"
                     job.assign(proc.pid);assigned=True
                     assert_guard(job,cap)
@@ -600,9 +635,15 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                         h.require(real.json_reply(code,data).get("status")=="ok","HOLD_MODEL_HEALTH")
                         break
                     receipt["load_ms"]=round((time.monotonic()-start)*1000)
+                    if gpu:
+                        proof=vk.witness(log,gpu,layout)
+                        receipt["resource_scope"]="WINDOWS_JOB_HOST_ONLY_VRAM_OBSERVED"
                     loaded_threads = request.threads if persistent else None
                     turn = 1
                     while True:
+                        if gpu:
+                            receipt["diagnostics"]["offload"]=proof
+                            vk.verify_dll(folder)
                         if persistent:
                             check_cancel(cancel)
                             assert_guard(job,cap)
@@ -660,6 +701,8 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                                        policy_observation="HOLD_NO_INDEPENDENT_EXACT_EQUIVALENCE")
                         event(step="VERIFYING_RESULT")
                         source.check(full=True);runtime.check(full=True)
+                        if gpu:
+                            sample()
                         if not persistent:
                             break
                         check_cancel(cancel)

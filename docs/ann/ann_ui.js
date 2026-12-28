@@ -86,11 +86,19 @@ function display(s){
     metric("Rezervă runtime",mib(budget.runtime_reserve_bytes));
     metric("Marjă pornire",mib(budget.startup_cushion_bytes));metric("RAM la admitere",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit la admitere",mib(budget.commit_available_bytes));}
 
-  metric("GPU",s.gpu||"—");
+  const layout=budget?.layout, proof=t.diagnostics?.offload;
+  metric("GPU",proof?.device|| (t.device==="HYBRID"?"Neconfirmat":"—"));
+  if(layout){
+    metric("Straturi GPU planificate",layout.offloaded+"/"+layout.layers);
+    metric("Straturi raportate de motor",proof?.layers??"—");
+    metric("VRAM estimată",mib(layout.vram_need));
+    metric("KV estimat GPU / CPU",mib(layout.kv_gpu_bytes)+" / "+mib(layout.kv_cpu_bytes));
+    metric("Buffer model raportat",proof?proof.model_buffer_mib+" MiB":"—");
+  }
   metric("Configurare",s.settings||"—");
   metric("Commit privat măsurat",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
-  metric("VRAM","—");
-  if(t.load_kind)metric("Sesiune CPU",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
+  metric("VRAM liberă · ultima probă OS",mib(t.diagnostics?.gpu_free_os_bytes));
+  if(t.load_kind)metric("Sesiune",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
   metric("Încărcare",t.load_ms!=null?t.load_ms+" ms":"—");
   metric("Tokeni/s",t.tokens_per_second??"—");
   metric("Policy Memory",t.policy?.status||"—");
@@ -138,6 +146,7 @@ $("message").addEventListener("submit",async e=>{
   const prompt=$("prompt").value;const mode=$("mode").value;
   const context=$("chat-mode").value==="context";
   const body={mode,context_tokens:Number($("context-size").value),threads:Number($("threads").value),max_tokens:Number($("max").value),device:$("device").value,authorize:true,stream:$("stream").checked};
+  if(body.device!=="CPU"&&$("gpu-archive").value.trim())body.gpu_archive=$("gpu-archive").value.trim();
   if($("persistent").checked)body.persistent=true;
   if(context)body.messages=[...historyMessages,{role:"user",content:prompt}];else body.prompt=prompt;
   if(mode==="manual")body.role=$("role").value;

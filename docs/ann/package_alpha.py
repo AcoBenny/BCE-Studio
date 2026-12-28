@@ -17,7 +17,7 @@ import product_runtime as engine
 
 ROOT=Path(__file__).resolve().parents[2]
 ANN=ROOT/"docs/ann"
-MODULES=("alpha_pilot","backend_bridge","hardware_governor","hardware_discovery","ggml_native_probe",
+MODULES=("alpha_pilot","gpu_offload","backend_bridge","hardware_governor","hardware_discovery","ggml_native_probe",
          "pilot_qualification","local_preflight","local_registration","provider_observer","model_map",
          "navigator","policy_memory","real_model_probe","product_controller","product_server","product_discovery","product_settings","product_chat","product_observations","product_runtime")
 EXTRA=("ann_ui.html","ann_ui.css","ann_ui.js","ALPHA_PRODUCT.md")

@@ -1,4 +1,4 @@
-"""Single-flight CPU controller with cold default and opt-in owned residency."""
+"""Single-flight CPU/Vulkan controller with cold default and opt-in owned residency."""
 from pathlib import Path
 import threading
 import time
@@ -38,16 +38,17 @@ def local_path(value, directory=False):
     return p
 
 
-def choose(prompt, mode, role=None, allowed=None):
+def choose(prompt, mode, role=None, allowed=None, *, gpu=False):
+    suffix="-GPU" if gpu else "-CPU"
     if mode=="manual":
         if allowed is not None:
             raise ValueError("HOLD_SELECTION")
-        selected=nav.select_request(mode,role=role,route=str(role)+"-CPU")
+        selected=nav.select_request(mode,role=role,route=str(role)+suffix)
         return selected,"EXPLICIT_MANUAL"
     # Local bounded heuristic, *not* semantic classification or accuracy evidence.
     size=len(prompt.encode("utf-8"))
     category="simple" if size<=256 else "medium" if size<=1024 else "complex"
-    routes=[r+"-CPU" for r in allowed] if type(allowed) is list else None
+    routes=[r+suffix for r in allowed] if type(allowed) is list else None
     if mode=="hybrid" and (not allowed or any(r not in ROLES for r in allowed)):
         raise ValueError("HOLD_HYBRID_ALLOWLIST")
     if mode not in ("auto","hybrid") or role is not None or (mode=="auto" and allowed is not None):
@@ -103,7 +104,7 @@ class Controller:
             return end.value
         with self.lock:
             self.engine=engine
-            self.binding=(request.role,request.threads,result["context_tokens"])
+            self.binding=(request.role,request.threads,result["context_tokens"],request.gpu,config["archive"])
         return result
 
 
@@ -151,11 +152,11 @@ class Controller:
                     "roles":{r:{"status":"CONFIGURED_NOT_ADMITTED" if r in models else "UNAVAILABLE",
                                 "name":models[r].name if r in models else None,
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
-                    "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
+                    "gpu":"VULKAN_ZIP_REQUIRED","runtime":"LLAMA_CPP_B13667",
                     "resident":self.engine is not None,"task":self._task_view(),"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
-                    "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
-                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_DEFAULT_SESSION_OPT_IN","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
+                    "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"VULKAN_PIN_AND_OFFLOAD_WITNESS_REQUIRED",
+                        "AUTO":"GPU_WITH_EXPLICIT_ZIP_ELSE_CPU","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_DEFAULT_SESSION_OPT_IN","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
 
     def configuration(self):
         with self.lock:
@@ -263,25 +264,34 @@ class Controller:
             if self.config is None:
                 return hold("HOLD_NOT_CONFIGURED")
             try:
-                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream","context_tokens","threads","persistent"}:
+                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream","context_tokens","threads","persistent","gpu_archive"}:
                     raise ValueError("HOLD_REQUEST")
                 if body.get("authorize") is not True:
                     raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
                 persistent=body.get("persistent",False)
                 if type(persistent) is not bool:raise ValueError("HOLD_REQUEST")
                 device=body.get("device","CPU")
-                if device=="GPU":raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
-                if device not in ("CPU","AUTO"):raise ValueError("HOLD_DEVICE_SELECTION")
+                if device not in ("CPU","AUTO","GPU"):raise ValueError("HOLD_DEVICE_SELECTION")
+                config=self.config
+                gpu=body.get("gpu_archive","")
+                if type(gpu) is not str or (device=="CPU" and gpu):
+                    raise ValueError("HOLD_GPU_ARCHIVE_SELECTION")
+                if device=="GPU" and not gpu:
+                    raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
+                if gpu:
+                    archive=local_path(gpu)
+                    if archive.suffix.lower()!=".zip":raise ValueError("HOLD_GPU_ARCHIVE_SELECTION")
+                    config=dict(config,archive=archive)
                 history=chat.messages(body["messages"]) if "messages" in body else None
                 prompt=history[-1]["content"] if history is not None else body["prompt"]
                 if history is not None and "prompt" in body and body["prompt"]!=prompt:
                     raise ValueError("HOLD_CHAT_BINDING")
                 if type(prompt) is not str or not prompt.strip() or len(prompt.encode("utf-8"))>12000:
                     raise ValueError("HOLD_REQUEST_BOUND")
-                role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"))
+                role,reason=choose(prompt,body.get("mode","manual"),body.get("role"),body.get("allowed"),gpu=bool(gpu))
                 if body.get("mode")=="auto" and len(self.config["models"])==1:
                     role=next(iter(self.config["models"]));reason="AUTO_ONLY_CONFIGURED_ROLE"
-                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False),body.get("context_tokens",256),body.get("threads",2))
+                request=pilot.CompletionRequest(prompt,role,body.get("max_tokens",64),history,body.get("stream",False),body.get("context_tokens",256),body.get("threads",2),gpu=bool(gpu))
                 request.workload()
                 if role not in self.config["models"]:
                     raise ValueError("HOLD_SELECTED_ROLE_UNAVAILABLE")
@@ -289,7 +299,9 @@ class Controller:
                 why=str(exc)
                 return hold(why if re.fullmatch("HOLD_[A-Z0-9_]+",why) else "HOLD_REQUEST")
             if self.engine is not None:
-                if persistent and self.binding[:2]==(role,request.threads) and request.context_tokens in (0,self.binding[2]):
+                if (persistent and self.binding[:2]==(role,request.threads)
+                        and request.context_tokens in (0,self.binding[2])
+                        and self.binding[3:]==(request.gpu,config["archive"])):
                     self.idle_timer.cancel()
                     self.idle_timer=None
                 elif not self._release_session():
@@ -298,11 +310,12 @@ class Controller:
             self.cancel=threading.Event()
             self.task_at=self.phase_at=self.activity_at=time.monotonic()
             self.task=dict(id=taskid,status="EXECUTION_PENDING",role=role,selection=reason,
-                           device="CPU",device_selection="AUTO_ONLY_CPU_CANDIDATE_GPU_HOLD" if device=="AUTO" else "EXPLICIT_CPU",
+                           device="HYBRID" if gpu else "CPU",
+                           device_selection="VULKAN_GPU_FIRST" if gpu else "AUTO_CPU_NO_GPU_ZIP" if device=="AUTO" else "EXPLICIT_CPU",
                            real_dispatches=None,authority=False,stream_text="",streaming=request.stream,
                            phase="VERIFYING",context_tokens=request.context_tokens,max_tokens=request.output_tokens,
                            activity={},telemetry={},stream_chunks=0)
-            self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel,persistent))
+            self.thread=threading.Thread(target=self._execute,args=(taskid,config,request,self.cancel,persistent))
             self.thread.start()
             return dict(self.task)
 
