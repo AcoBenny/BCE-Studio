@@ -1,6 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Latest GENESIS checkpoint — G05 (2026-12-28)
+## Latest GENESIS checkpoint — G06 (2026-12-28)
+G00 retained; G01 physical Lenovo deferred; G02 5/5 and G03–G05 210/210 retained, G05 default DISABLED / NO_PROMOTION. G06 read-only typed Carrier/SPARK demand adapter implemented over exact original FCR015 source worker via Second Brain current reference: 28/28 Ubuntu and 28/28 Windows PASS, 56/56 new executions, 30 paired semantic receipts exact, original snapshots unchanged, Actions run 52376541705 at 7b75f91cc28af6fa3140571e30323f299231977b. All producers, finite witness, origin dedup, early conflict/unknown/budget/incomplete HOLD preserved; no performance/10x claim. See G06_CARRIER_SPARK_DEMAND_ADAPTER.md, G06_HOSTED_QUALIFICATION.md, G06_HOSTED_EVIDENCE_UBUNTU.json, G06_HOSTED_EVIDENCE_WINDOWS.json, G06_LOCAL_PREFLIGHT_EVIDENCE.json. No original source edits, G05 still disabled. Expected USD0 standard public compute; invoice unavailable; no paid fallback. Graphify sync requested; verify actual FRESH. Next G07 Ripple invalidation extension per roadmap (not implemented).
+
+## Prior GENESIS checkpoint — G05 (2026-12-28)
 G00 retained; G01 physical Lenovo deferred; G02 5/5, G03–G04 148/148 retained. G05 exact deterministic admission/reference cache implemented opt-in, 31/31 Ubuntu and 31/31 Windows PASS (62/62) and 4320 paired output comparisons exact, Actions run 52370401727 at c22ed9030a41f01edbcb43e149636700660f7f78. Benchmarks show all cache phases slower; predeclared repeat gate fails on both hosts, **NO_PROMOTION / DEFAULT_DISABLED** (unique gate passes on both hosts). Negative evidence preserved, no 10x claim, no repeated tuning. See G05_EXACT_DETERMINISTIC_CACHE.md, G05_HOSTED_QUALIFICATION.md, G05_HOSTED_EVIDENCE_UBUNTU.json, G05_HOSTED_EVIDENCE_WINDOWS.json, G05_LOCAL_PREFLIGHT_EVIDENCE.json. G04/G03 sources unchanged. Expected $0 public standard compute; invoice unavailable; no paid fallback. Graphify sync requested; verify actual FRESH. Next G06 Carrier/SPARK demand adapter per roadmap, G05 activation not prerequisite.
 
 ## Prior GENESIS checkpoint — G04 (2026-12-28)
