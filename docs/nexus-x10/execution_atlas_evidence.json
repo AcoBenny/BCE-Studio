@@ -1,0 +1,59 @@
+{
+  "results": {
+    "cycle": {
+      "lru": {
+        "miss": 2000,
+        "loads": 2000,
+        "waste": 0,
+        "peak": 4,
+        "correct": 0,
+        "attempt": 0
+      },
+      "atlas": {
+        "miss": 2000,
+        "loads": 2000,
+        "waste": 0,
+        "peak": 4,
+        "correct": 0,
+        "attempt": 0
+      }
+    },
+    "shift": {
+      "lru": {
+        "miss": 2000,
+        "loads": 2000,
+        "waste": 0,
+        "peak": 4,
+        "correct": 0,
+        "attempt": 0
+      },
+      "atlas": {
+        "miss": 2000,
+        "loads": 2000,
+        "waste": 0,
+        "peak": 4,
+        "correct": 0,
+        "attempt": 0
+      }
+    },
+    "local": {
+      "lru": {
+        "miss": 3,
+        "loads": 3,
+        "waste": 0,
+        "peak": 3,
+        "correct": 0,
+        "attempt": 0
+      },
+      "atlas": {
+        "miss": 3,
+        "loads": 3,
+        "waste": 0,
+        "peak": 3,
+        "correct": 0,
+        "attempt": 0
+      }
+    }
+  },
+  "scope": "synthetic residency replay, prefetch only into spare slots, no transfer overlap or SSD, no model output test, history unbounded, no full adversarial cycles"
+}
