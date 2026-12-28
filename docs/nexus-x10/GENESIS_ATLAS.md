@@ -16,3 +16,6 @@ Preserve all outstanding obligations: reproduce prior execution evidence where p
 
 ## Hologram experiment
 Fixed affine rule plus sparse exceptions, raw fallback and version guard. 10000 exact reconstructions, three scoped counterexamples. Synergies: Merkle rule identity, Antimatter redundancy removal, Blood typed decoder, ELRAM selective materialization, Carrier fragment transport; hypothetical only. No learned rule, physical memory measurement or full repair cycles. Raw fallback wrapper overhead retained.
+
+## Archaeology
+Bounded affine induction from observed samples, robust candidate selection and heldout validation. Three scoped counterexamples, 10000 heldout predictions and exact reconstruction of 10000 structured values. Synergies Hologram rule discovery, Prometheus synthesis, Neural DNA and Crystallization; Blood native decoder hypothetical. No general symbolic regression, recurrence/fractal search or MDL selection. Distribution shift rejection only when validation reveals it.
