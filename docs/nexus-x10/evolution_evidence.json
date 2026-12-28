@@ -1,0 +1,229 @@
+{
+  "checks": [
+    {
+      "name": "H1 same metadata mutation",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "H1 replacement same bytes",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "H1 lease revocation",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "H2 divergent prefix",
+      "before": 1258615615,
+      "after": 1393969400,
+      "expected": 1393969400
+    },
+    {
+      "name": "H2 model seed mismatch",
+      "before": 1405806049,
+      "after": 2421463014,
+      "expected": 2421463014
+    },
+    {
+      "name": "H2 position reset",
+      "before": 1258615615,
+      "after": 33555238,
+      "expected": 33555238
+    },
+    {
+      "name": "H3 reserve omitted",
+      "before": 3,
+      "after": 2,
+      "expected": 2
+    },
+    {
+      "name": "H3 KV omitted",
+      "before": 2,
+      "after": 1,
+      "expected": 1
+    },
+    {
+      "name": "H3 transfer omitted",
+      "before": "GPU",
+      "after": "CPU",
+      "expected": "CPU"
+    },
+    {
+      "name": "B sampling identity",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "B UTF8 budget",
+      "before": 2,
+      "after": 4,
+      "expected": 4
+    },
+    {
+      "name": "B oversized entry",
+      "before": true,
+      "after": false,
+      "expected": false
+    }
+  ],
+  "samples": [
+    {
+      "unique": 1,
+      "rep": 0,
+      "order": "CB",
+      "baseline_ms": 103,
+      "cache_ms": 1,
+      "used": 36,
+      "hits": 99,
+      "misses": 1
+    },
+    {
+      "unique": 1,
+      "rep": 1,
+      "order": "BC",
+      "baseline_ms": 90,
+      "cache_ms": 1,
+      "used": 36,
+      "hits": 99,
+      "misses": 1
+    },
+    {
+      "unique": 1,
+      "rep": 2,
+      "order": "CB",
+      "baseline_ms": 93,
+      "cache_ms": 1,
+      "used": 36,
+      "hits": 99,
+      "misses": 1
+    },
+    {
+      "unique": 1,
+      "rep": 3,
+      "order": "BC",
+      "baseline_ms": 119,
+      "cache_ms": 1,
+      "used": 36,
+      "hits": 99,
+      "misses": 1
+    },
+    {
+      "unique": 1,
+      "rep": 4,
+      "order": "CB",
+      "baseline_ms": 109,
+      "cache_ms": 1,
+      "used": 36,
+      "hits": 99,
+      "misses": 1
+    },
+    {
+      "unique": 10,
+      "rep": 0,
+      "order": "BC",
+      "baseline_ms": 109,
+      "cache_ms": 12,
+      "used": 357,
+      "hits": 90,
+      "misses": 10
+    },
+    {
+      "unique": 10,
+      "rep": 1,
+      "order": "CB",
+      "baseline_ms": 106,
+      "cache_ms": 12,
+      "used": 357,
+      "hits": 90,
+      "misses": 10
+    },
+    {
+      "unique": 10,
+      "rep": 2,
+      "order": "BC",
+      "baseline_ms": 94,
+      "cache_ms": 10,
+      "used": 357,
+      "hits": 90,
+      "misses": 10
+    },
+    {
+      "unique": 10,
+      "rep": 3,
+      "order": "CB",
+      "baseline_ms": 98,
+      "cache_ms": 10,
+      "used": 357,
+      "hits": 90,
+      "misses": 10
+    },
+    {
+      "unique": 10,
+      "rep": 4,
+      "order": "BC",
+      "baseline_ms": 94,
+      "cache_ms": 9,
+      "used": 357,
+      "hits": 90,
+      "misses": 10
+    },
+    {
+      "unique": 100,
+      "rep": 0,
+      "order": "CB",
+      "baseline_ms": 95,
+      "cache_ms": 95,
+      "used": 3659,
+      "hits": 0,
+      "misses": 100
+    },
+    {
+      "unique": 100,
+      "rep": 1,
+      "order": "BC",
+      "baseline_ms": 93,
+      "cache_ms": 94,
+      "used": 3659,
+      "hits": 0,
+      "misses": 100
+    },
+    {
+      "unique": 100,
+      "rep": 2,
+      "order": "CB",
+      "baseline_ms": 96,
+      "cache_ms": 94,
+      "used": 3659,
+      "hits": 0,
+      "misses": 100
+    },
+    {
+      "unique": 100,
+      "rep": 3,
+      "order": "BC",
+      "baseline_ms": 99,
+      "cache_ms": 99,
+      "used": 3659,
+      "hits": 0,
+      "misses": 100
+    },
+    {
+      "unique": 100,
+      "rep": 4,
+      "order": "CB",
+      "baseline_ms": 120,
+      "cache_ms": 97,
+      "used": 3659,
+      "hits": 0,
+      "misses": 100
+    }
+  ],
+  "scope": "CPU synthetic; H1/H2/H3 simulations; serialized payload budget only; no physical GPU or OS lease proof; cache admission is bounded not adaptive yet"
+}
