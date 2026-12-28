@@ -678,6 +678,26 @@
 - L1 G01 `docs_nexus_x10_hologram_run`
 - L5 G01 `docs_nexus_x10_hologram_run_attack`
 
+## docs/nexus-x10/immunity.js
+
+- L1–10:0 `run` (function_declaration)
+- L2–2:13 `run.oracle` (arrow_function)
+- L2–2:25 `run.oracle.<callback@2:25>` (arrow_function)
+- L3–3:15 `run.<callback@3:15>` (arrow_function)
+- L3–3:34 `run.<callback@3:15>.<callback@3:34>` (arrow_function)
+- L3–3:49 `run.<callback@3:49>` (arrow_function)
+- L3–3:61 `run.<callback@3:49>.<callback@3:61>` (arrow_function)
+- L3–3:94 `run.<callback@3:94>` (arrow_function)
+- L3–3:115 `run.<callback@3:94>.<callback@3:115>` (arrow_function)
+- L6–6:82 `run.<callback@6:82>` (arrow_function)
+- L6–6:200 `run.<callback@6:200>` (arrow_function)
+- L6–6:220 `run.<callback@6:200>.<callback@6:220>` (arrow_function)
+- L7–7:12 `run.fixed` (arrow_function)
+- L8–8:14 `run.vaccine` (arrow_function)
+- L8–8:34 `run.vaccine.<callback@8:34>` (arrow_function)
+- L1 G01 `docs_nexus_x10_immunity`
+- L1 G01 `docs_nexus_x10_immunity_run`
+
 ## research/bce-executable-memory/BCE-008-C/test_reader_c.py
 
 - L9–9:0 `check` (FunctionDef)
