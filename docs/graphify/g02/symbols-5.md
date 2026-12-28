@@ -665,6 +665,20 @@
 - L5 G01 `docs_nexus_x10_multiverse_run_decode`
 - L3 G01 `docs_nexus_x10_multiverse_run_fork`
 
+## docs/nexus-x10/selection.js
+
+- L1–10:0 `run` (function_declaration)
+- L2–2:11 `run.scan` (arrow_function)
+- L2–2:27 `run.scan.<callback@2:27>` (arrow_function)
+- L3–3:14 `run.indexed` (arrow_function)
+- L3–3:57 `run.indexed.<callback@3:57>` (arrow_function)
+- L4–4:25 `run.<callback@4:25>` (arrow_function)
+- L4–4:57 `run.<callback@4:25>.<callback@4:57>` (arrow_function)
+- L4–4:93 `run.<callback@4:25>.<callback@4:93>` (arrow_function)
+- L5–5:13 `run.choose` (arrow_function)
+- L1 G01 `docs_nexus_x10_selection`
+- L1 G01 `docs_nexus_x10_selection_run`
+
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
 - L8–9:0 `timed` (FunctionDef)
