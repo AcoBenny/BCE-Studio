@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "ambiguous induction",
+      "before": -17,
+      "after": null,
+      "expected": null
+    },
+    {
+      "name": "nonlinear counterexample",
+      "before": 9,
+      "after": null,
+      "expected": null
+    },
+    {
+      "name": "domain escape",
+      "before": 20005,
+      "after": null,
+      "expected": null
+    },
+    {
+      "name": "fragment dependency omission",
+      "before": 7,
+      "after": 8,
+      "expected": 8
+    },
+    {
+      "name": "operator revision",
+      "before": true,
+      "after": false,
+      "expected": false
+    },
+    {
+      "name": "mutable result alias",
+      "before": 9,
+      "after": 1,
+      "expected": 1
+    },
+    {
+      "name": "unknown route",
+      "before": "PROGRAM",
+      "after": "MODEL",
+      "expected": "MODEL"
+    },
+    {
+      "name": "missing model",
+      "before": "MODEL",
+      "after": "HOLD",
+      "expected": "HOLD"
+    },
+    {
+      "name": "invalid learned rule",
+      "before": "PROGRAM",
+      "after": "MODEL",
+      "expected": "MODEL"
+    }
+  ],
+  "heldout": 1000,
+  "rule": [
+    {
+      "a": 2,
+      "b": 3
+    }
+  ],
+  "scope": "bounded affine grammar; teacher synthetic; no LLM, no generalization outside declared affine domain; graph and router fixtures only"
+}
