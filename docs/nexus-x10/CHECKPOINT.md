@@ -64,3 +64,6 @@ Executed genetics.js and saved raw genetics_evidence.json. Fixed seed bounded ev
 
 ## Cognitive Cambrian Explosion
 Executed cambrian.js; raw cambrian_evidence.json. 600 exact parity, actual algorithm loop counts, routing variants and modeled fee; no wall-clock benchmark or full triple adversarial cycles. No coevolution implementation. Graphify NOT_RUN prior blocker unresolved. Preserve all prior obligations including evidence provenance, Blood and bounded cache. No CI or other branch changes.
+
+## Endosymbiosis
+Executed endosymbiosis.js and recorded raw evidence. Three scoped counterexamples, 1000 parity batches, alternating timing order, logical intermediate elements only. Guards illustrative, no generic optimizer, heap measurement or full triple cycles. Graphify refresh required after source change. Prior obligations retained.
