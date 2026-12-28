@@ -1,0 +1,44 @@
+{
+  "fixed": [
+    600,
+    344550
+  ],
+  "oracle": 300,
+  "variants": {
+    "locked": {
+      "total": 1599,
+      "choices": [
+        599,
+        1
+      ],
+      "errors": 0
+    },
+    "exploring": {
+      "total": 18804,
+      "choices": [
+        569,
+        31
+      ],
+      "errors": 0
+    },
+    "window": {
+      "total": 18669,
+      "choices": [
+        434,
+        166
+      ],
+      "errors": 0
+    },
+    "fee": {
+      "total": 19869,
+      "choices": [
+        434,
+        166
+      ],
+      "errors": 0
+    }
+  },
+  "guardCost": 900,
+  "parity": 600,
+  "scope": "actual GCD algorithms; loop counts not equivalent CPU time; routing fee modeled; oracle hindsight; no timing benchmark"
+}
