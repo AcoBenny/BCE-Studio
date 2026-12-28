@@ -1,0 +1,479 @@
+{
+  "schema": "BCE-GENESIS-G02-CUSTODY-1",
+  "source_commit": "5db3eae17c0a518dac1fc306fb182974c75f7037",
+  "workflow_run": 52362660063,
+  "job_id": 161958331646,
+  "workflow_conclusion": "success",
+  "raw_records": [
+    {
+      "kind": "META",
+      "data": {
+        "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "commit": "5db3eae17c0a518dac1fc306fb182974c75f7037",
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "runner": "Linux",
+        "schema": "GENESIS-G02-HOSTED-1",
+        "scope": "Linux synthetic fixture replay, no neural, Windows, physical GPU, or SSD qualification",
+        "sqlite": "3.45.1"
+      }
+    },
+    {
+      "kind": "RESULT",
+      "data": {
+        "file": "foundry.py",
+        "git_blob_sha": "439b85db0ef338c0c4238706680dae7ce6d2d569",
+        "raw": {
+          "checks": [
+            {
+              "after": 1,
+              "before": 2,
+              "expected": 1,
+              "name": "selective recomputation"
+            },
+            {
+              "after": 99,
+              "before": 9,
+              "expected": 99,
+              "name": "revision identity"
+            },
+            {
+              "after": 9,
+              "before": null,
+              "expected": 9,
+              "name": "reopen"
+            },
+            {
+              "after": null,
+              "before": 42,
+              "expected": null,
+              "name": "interrupted transaction"
+            },
+            {
+              "after": 0,
+              "before": 100,
+              "expected": 0,
+              "name": "one-hit pollution"
+            },
+            {
+              "after": true,
+              "before": false,
+              "expected": true,
+              "name": "payload cap"
+            },
+            {
+              "after": false,
+              "before": true,
+              "expected": false,
+              "name": "oversize"
+            }
+          ],
+          "compile_ns": 1150746,
+          "db_bytes": 12288,
+          "parity": 2000,
+          "python_traced_peak_bytes": 170912,
+          "samples_ns": [
+            {
+              "compiled_eval": 34804133,
+              "direct": 28101954
+            },
+            {
+              "compiled_eval": 35042517,
+              "direct": 26827468
+            },
+            {
+              "compiled_eval": 34538097,
+              "direct": 26864998
+            },
+            {
+              "compiled_eval": 34429875,
+              "direct": 26764640
+            },
+            {
+              "compiled_eval": 35820418,
+              "direct": 26884174
+            }
+          ],
+          "scope": "local filesystem SQLite, not verified physical SSD; Python bytecode not native; fixed expression; payload cap not heap cap"
+        },
+        "returncode": 0,
+        "source_sha256": "0abcf5ca8b868f9cdb74f641dea9b2634a6caafa84c50ea88f7f222fe53495ea",
+        "status": "FIXTURE_EXIT_OK",
+        "stderr_b64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_b64": "ewogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJuYW1lIjogInNlbGVjdGl2ZSByZWNvbXB1dGF0aW9uIiwKICAgICAgImJlZm9yZSI6IDIsCiAgICAgICJhZnRlciI6IDEsCiAgICAgICJleHBlY3RlZCI6IDEKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogInJldmlzaW9uIGlkZW50aXR5IiwKICAgICAgImJlZm9yZSI6IDksCiAgICAgICJhZnRlciI6IDk5LAogICAgICAiZXhwZWN0ZWQiOiA5OQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAicmVvcGVuIiwKICAgICAgImJlZm9yZSI6IG51bGwsCiAgICAgICJhZnRlciI6IDksCiAgICAgICJleHBlY3RlZCI6IDkKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogImludGVycnVwdGVkIHRyYW5zYWN0aW9uIiwKICAgICAgImJlZm9yZSI6IDQyLAogICAgICAiYWZ0ZXIiOiBudWxsLAogICAgICAiZXhwZWN0ZWQiOiBudWxsCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJvbmUtaGl0IHBvbGx1dGlvbiIsCiAgICAgICJiZWZvcmUiOiAxMDAsCiAgICAgICJhZnRlciI6IDAsCiAgICAgICJleHBlY3RlZCI6IDAKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogInBheWxvYWQgY2FwIiwKICAgICAgImJlZm9yZSI6IGZhbHNlLAogICAgICAiYWZ0ZXIiOiB0cnVlLAogICAgICAiZXhwZWN0ZWQiOiB0cnVlCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJvdmVyc2l6ZSIsCiAgICAgICJiZWZvcmUiOiB0cnVlLAogICAgICAiYWZ0ZXIiOiBmYWxzZSwKICAgICAgImV4cGVjdGVkIjogZmFsc2UKICAgIH0KICBdLAogICJkYl9ieXRlcyI6IDEyMjg4LAogICJjb21waWxlX25zIjogMTE1MDc0NiwKICAic2FtcGxlc19ucyI6IFsKICAgIHsKICAgICAgImNvbXBpbGVkX2V2YWwiOiAzNDgwNDEzMywKICAgICAgImRpcmVjdCI6IDI4MTAxOTU0CiAgICB9LAogICAgewogICAgICAiY29tcGlsZWRfZXZhbCI6IDM1MDQyNTE3LAogICAgICAiZGlyZWN0IjogMjY4Mjc0NjgKICAgIH0sCiAgICB7CiAgICAgICJjb21waWxlZF9ldmFsIjogMzQ1MzgwOTcsCiAgICAgICJkaXJlY3QiOiAyNjg2NDk5OAogICAgfSwKICAgIHsKICAgICAgImNvbXBpbGVkX2V2YWwiOiAzNDQyOTg3NSwKICAgICAgImRpcmVjdCI6IDI2NzY0NjQwCiAgICB9LAogICAgewogICAgICAiY29tcGlsZWRfZXZhbCI6IDM1ODIwNDE4LAogICAgICAiZGlyZWN0IjogMjY4ODQxNzQKICAgIH0KICBdLAogICJweXRob25fdHJhY2VkX3BlYWtfYnl0ZXMiOiAxNzA5MTIsCiAgInBhcml0eSI6IDIwMDAsCiAgInNjb3BlIjogImxvY2FsIGZpbGVzeXN0ZW0gU1FMaXRlLCBub3QgdmVyaWZpZWQgcGh5c2ljYWwgU1NEOyBQeXRob24gYnl0ZWNvZGUgbm90IG5hdGl2ZTsgZml4ZWQgZXhwcmVzc2lvbjsgcGF5bG9hZCBjYXAgbm90IGhlYXAgY2FwIgp9Cg==",
+        "stdout_sha256": "b0092b2c945c66d01943838b628598e09328cf2ef9bf7d5a0f7e53fcbbd32462",
+        "wall_ns": 382763557
+      }
+    },
+    {
+      "kind": "RESULT",
+      "data": {
+        "file": "merkle.py",
+        "git_blob_sha": "c8c154a685eb4648015ddb27fdee3b90c4afd6ba",
+        "raw": {
+          "checks": [
+            "ambiguous concatenation",
+            "type erasure",
+            "dependency revision",
+            "session loss",
+            "transitive invalidation",
+            "cycle duplication"
+          ],
+          "hash_10000_ns": [
+            32358342,
+            30919118,
+            31202486,
+            31023593,
+            31996567
+          ],
+          "median_ns": 31202486
+        },
+        "returncode": 0,
+        "source_sha256": "67dafb976f472f8aa35c818677fc90611ba9bd2fc0575ca4d7515303856edc2f",
+        "status": "FIXTURE_EXIT_OK",
+        "stderr_b64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_b64": "eyJjaGVja3MiOiBbImFtYmlndW91cyBjb25jYXRlbmF0aW9uIiwgInR5cGUgZXJhc3VyZSIsICJkZXBlbmRlbmN5IHJldmlzaW9uIiwgInNlc3Npb24gbG9zcyIsICJ0cmFuc2l0aXZlIGludmFsaWRhdGlvbiIsICJjeWNsZSBkdXBsaWNhdGlvbiJdLCAiaGFzaF8xMDAwMF9ucyI6IFszMjM1ODM0MiwgMzA5MTkxMTgsIDMxMjAyNDg2LCAzMTAyMzU5MywgMzE5OTY1NjddLCAibWVkaWFuX25zIjogMzEyMDI0ODZ9Cg==",
+        "stdout_sha256": "e14d061b06c209141879d9fd8be5bc6bb4ab04a8ffeda80af875b83d9e729d71",
+        "wall_ns": 199700381
+      }
+    },
+    {
+      "kind": "RESULT",
+      "data": {
+        "file": "integrated.py",
+        "git_blob_sha": "e9be75fd752c8ceb8a2b062417b89fe7e4500974",
+        "raw": {
+          "child": [
+            3849932318,
+            1
+          ],
+          "graphify": false,
+          "rss_kib": 19504,
+          "samples_ns": [
+            [
+              6009747,
+              7087106
+            ],
+            [
+              6171720,
+              86000
+            ],
+            [
+              6054561,
+              48451
+            ],
+            [
+              5995610,
+              43571
+            ],
+            [
+              6012662,
+              41457
+            ],
+            [
+              6173612,
+              41167
+            ],
+            [
+              6783180,
+              40907
+            ]
+          ],
+          "value": 3849932318
+        },
+        "returncode": 0,
+        "source_sha256": "e370b228f201b16d3e36b52bf0b19cf3cc7e3972c31bd526cff12c8a4b2f7207",
+        "status": "FIXTURE_EXIT_OK",
+        "stderr_b64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_b64": "eyJ2YWx1ZSI6IDM4NDk5MzIzMTgsICJjaGlsZCI6IFszODQ5OTMyMzE4LCAxXSwgInNhbXBsZXNfbnMiOiBbWzYwMDk3NDcsIDcwODcxMDZdLCBbNjE3MTcyMCwgODYwMDBdLCBbNjA1NDU2MSwgNDg0NTFdLCBbNTk5NTYxMCwgNDM1NzFdLCBbNjAxMjY2MiwgNDE0NTddLCBbNjE3MzYxMiwgNDExNjddLCBbNjc4MzE4MCwgNDA5MDddXSwgInJzc19raWIiOiAxOTUwNCwgImdyYXBoaWZ5IjogZmFsc2V9Cg==",
+        "stdout_sha256": "d1fe34e5bb2819f41fc34acee2437d639c1684307e79b17fc0aeb3fc10c45ca7",
+        "wall_ns": 152249886
+      }
+    },
+    {
+      "kind": "RESULT",
+      "data": {
+        "file": "physics.py",
+        "git_blob_sha": "c5cd40d1a33ecbb232f0bdc62fb869a6d90cf5c4",
+        "raw": {
+          "checks": [
+            {
+              "after": false,
+              "before": true,
+              "expected": false,
+              "name": "contradiction"
+            },
+            {
+              "after": false,
+              "before": true,
+              "expected": false,
+              "name": "arc consistency not satisfiability"
+            },
+            {
+              "after": 2,
+              "before": 1,
+              "expected": 2,
+              "name": "ambiguity"
+            },
+            {
+              "after": [
+                "a",
+                "b",
+                "c"
+              ],
+              "before": [
+                "a",
+                "b"
+              ],
+              "expected": [
+                "a",
+                "b",
+                "c"
+              ],
+              "name": "transitive invalidation"
+            },
+            {
+              "after": 3,
+              "before": 4,
+              "expected": 3,
+              "name": "cycle duplicate"
+            },
+            {
+              "after": false,
+              "before": true,
+              "expected": false,
+              "name": "unrelated node deletion"
+            },
+            {
+              "after": 4,
+              "before": -1,
+              "expected": 4,
+              "name": "negative remainder"
+            }
+          ],
+          "compile_ns": 607595334,
+          "db_bytes": 16384,
+          "parity": 100000,
+          "python_traced_native_output_peak": 800274,
+          "samples_ns": [
+            {
+              "native": 7824110,
+              "python": 8211122
+            },
+            {
+              "native": 7900372,
+              "python": 7921201
+            },
+            {
+              "native": 7505106,
+              "python": 8845125
+            },
+            {
+              "native": 8047166,
+              "python": 8507866
+            },
+            {
+              "native": 7640218,
+              "python": 8712727
+            },
+            {
+              "native": 7783885,
+              "python": 8067825
+            },
+            {
+              "native": 7627554,
+              "python": 8857437
+            }
+          ],
+          "scope": "Linux C native fixed kernel, preallocated input, output list included; no GPU; graph invalidation fixture"
+        },
+        "returncode": 0,
+        "source_sha256": "4dae477e8385e5c18275de820af4b2596a7ef87f16ab54a4eb4b6cffef673f1a",
+        "status": "FIXTURE_EXIT_OK",
+        "stderr_b64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_b64": "ewogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJuYW1lIjogImNvbnRyYWRpY3Rpb24iLAogICAgICAiYmVmb3JlIjogdHJ1ZSwKICAgICAgImFmdGVyIjogZmFsc2UsCiAgICAgICJleHBlY3RlZCI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJhcmMgY29uc2lzdGVuY3kgbm90IHNhdGlzZmlhYmlsaXR5IiwKICAgICAgImJlZm9yZSI6IHRydWUsCiAgICAgICJhZnRlciI6IGZhbHNlLAogICAgICAiZXhwZWN0ZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiYW1iaWd1aXR5IiwKICAgICAgImJlZm9yZSI6IDEsCiAgICAgICJhZnRlciI6IDIsCiAgICAgICJleHBlY3RlZCI6IDIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogInRyYW5zaXRpdmUgaW52YWxpZGF0aW9uIiwKICAgICAgImJlZm9yZSI6IFsKICAgICAgICAiYSIsCiAgICAgICAgImIiCiAgICAgIF0sCiAgICAgICJhZnRlciI6IFsKICAgICAgICAiYSIsCiAgICAgICAgImIiLAogICAgICAgICJjIgogICAgICBdLAogICAgICAiZXhwZWN0ZWQiOiBbCiAgICAgICAgImEiLAogICAgICAgICJiIiwKICAgICAgICAiYyIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiY3ljbGUgZHVwbGljYXRlIiwKICAgICAgImJlZm9yZSI6IDQsCiAgICAgICJhZnRlciI6IDMsCiAgICAgICJleHBlY3RlZCI6IDMKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogInVucmVsYXRlZCBub2RlIGRlbGV0aW9uIiwKICAgICAgImJlZm9yZSI6IHRydWUsCiAgICAgICJhZnRlciI6IGZhbHNlLAogICAgICAiZXhwZWN0ZWQiOiBmYWxzZQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAibmVnYXRpdmUgcmVtYWluZGVyIiwKICAgICAgImJlZm9yZSI6IC0xLAogICAgICAiYWZ0ZXIiOiA0LAogICAgICAiZXhwZWN0ZWQiOiA0CiAgICB9CiAgXSwKICAiY29tcGlsZV9ucyI6IDYwNzU5NTMzNCwKICAic2FtcGxlc19ucyI6IFsKICAgIHsKICAgICAgInB5dGhvbiI6IDgyMTExMjIsCiAgICAgICJuYXRpdmUiOiA3ODI0MTEwCiAgICB9LAogICAgewogICAgICAibmF0aXZlIjogNzkwMDM3MiwKICAgICAgInB5dGhvbiI6IDc5MjEyMDEKICAgIH0sCiAgICB7CiAgICAgICJweXRob24iOiA4ODQ1MTI1LAogICAgICAibmF0aXZlIjogNzUwNTEwNgogICAgfSwKICAgIHsKICAgICAgIm5hdGl2ZSI6IDgwNDcxNjYsCiAgICAgICJweXRob24iOiA4NTA3ODY2CiAgICB9LAogICAgewogICAgICAicHl0aG9uIjogODcxMjcyNywKICAgICAgIm5hdGl2ZSI6IDc2NDAyMTgKICAgIH0sCiAgICB7CiAgICAgICJuYXRpdmUiOiA3NzgzODg1LAogICAgICAicHl0aG9uIjogODA2NzgyNQogICAgfSwKICAgIHsKICAgICAgInB5dGhvbiI6IDg4NTc0MzcsCiAgICAgICJuYXRpdmUiOiA3NjI3NTU0CiAgICB9CiAgXSwKICAicGFyaXR5IjogMTAwMDAwLAogICJweXRob25fdHJhY2VkX25hdGl2ZV9vdXRwdXRfcGVhayI6IDgwMDI3NCwKICAiZGJfYnl0ZXMiOiAxNjM4NCwKICAic2NvcGUiOiAiTGludXggQyBuYXRpdmUgZml4ZWQga2VybmVsLCBwcmVhbGxvY2F0ZWQgaW5wdXQsIG91dHB1dCBsaXN0IGluY2x1ZGVkOyBubyBHUFU7IGdyYXBoIGludmFsaWRhdGlvbiBmaXh0dXJlIgp9Cg==",
+        "stdout_sha256": "fd819fa7b2bfa948233543fa16c4d861d50b338c7779876aa6bcbe4dd9571f4a",
+        "wall_ns": 885199861
+      }
+    },
+    {
+      "kind": "RESULT",
+      "data": {
+        "file": "fusion.py",
+        "git_blob_sha": "cfa9e26fe778e11157f8302f293ff37ef4f5ea31",
+        "raw": {
+          "checks": [
+            {
+              "bad_pass": false,
+              "fixed_pass": true,
+              "name": "narrow integer wrap"
+            },
+            {
+              "bad_pass": false,
+              "fixed_pass": true,
+              "name": "float truncation"
+            },
+            {
+              "bad_pass": false,
+              "fixed_pass": true,
+              "name": "square overflow domain"
+            }
+          ],
+          "compile_ns": 29434119,
+          "parity": 100000,
+          "peak_process_rss_kib": 21408,
+          "samples": [
+            {
+              "native_buffer": 220722,
+              "native_e2e": 26751406,
+              "order": [
+                "native_e2e",
+                "native_buffer",
+                "python"
+              ],
+              "python": 12016298
+            },
+            {
+              "native_buffer": 223727,
+              "native_e2e": 26038807,
+              "order": [
+                "python",
+                "native_e2e",
+                "native_buffer"
+              ],
+              "python": 11201588
+            },
+            {
+              "native_buffer": 223698,
+              "native_e2e": 25903575,
+              "order": [
+                "native_e2e",
+                "python",
+                "native_buffer"
+              ],
+              "python": 11485729
+            },
+            {
+              "native_buffer": 230641,
+              "native_e2e": 25722428,
+              "order": [
+                "native_e2e",
+                "python",
+                "native_buffer"
+              ],
+              "python": 11529160
+            },
+            {
+              "native_buffer": 222184,
+              "native_e2e": 25737325,
+              "order": [
+                "native_e2e",
+                "native_buffer",
+                "python"
+              ],
+              "python": 11905762
+            },
+            {
+              "native_buffer": 233666,
+              "native_e2e": 25647818,
+              "order": [
+                "native_buffer",
+                "native_e2e",
+                "python"
+              ],
+              "python": 11510314
+            },
+            {
+              "native_buffer": 220932,
+              "native_e2e": 25740441,
+              "order": [
+                "native_e2e",
+                "python",
+                "native_buffer"
+              ],
+              "python": 11473736
+            },
+            {
+              "native_buffer": 224348,
+              "native_e2e": 25751903,
+              "order": [
+                "native_e2e",
+                "python",
+                "native_buffer"
+              ],
+              "python": 11537636
+            },
+            {
+              "native_buffer": 223867,
+              "native_e2e": 25759096,
+              "order": [
+                "native_e2e",
+                "python",
+                "native_buffer"
+              ],
+              "python": 11482943
+            }
+          ],
+          "source": "#include <stdint.h>\nvoid kernel(const int32_t*x,int32_t*y,int n){for(int i=0;i<n;i++){int64_t v=x[i];v*=2;v+=3;v*=v;v=((v%5)+5)%5;y[i]=v;}}"
+        },
+        "returncode": 0,
+        "source_sha256": "92adcd71cd7af94e78484b7636232b1ad47086293f3a2798d10e6e419b3d6727",
+        "status": "FIXTURE_EXIT_OK",
+        "stderr_b64": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_b64": "ewogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJuYW1lIjogIm5hcnJvdyBpbnRlZ2VyIHdyYXAiLAogICAgICAiYmFkX3Bhc3MiOiBmYWxzZSwKICAgICAgImZpeGVkX3Bhc3MiOiB0cnVlCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJmbG9hdCB0cnVuY2F0aW9uIiwKICAgICAgImJhZF9wYXNzIjogZmFsc2UsCiAgICAgICJmaXhlZF9wYXNzIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAic3F1YXJlIG92ZXJmbG93IGRvbWFpbiIsCiAgICAgICJiYWRfcGFzcyI6IGZhbHNlLAogICAgICAiZml4ZWRfcGFzcyI6IHRydWUKICAgIH0KICBdLAogICJwYXJpdHkiOiAxMDAwMDAsCiAgImNvbXBpbGVfbnMiOiAyOTQzNDExOSwKICAic2FtcGxlcyI6IFsKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIsCiAgICAgICAgInB5dGhvbiIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNjc1MTQwNiwKICAgICAgIm5hdGl2ZV9idWZmZXIiOiAyMjA3MjIsCiAgICAgICJweXRob24iOiAxMjAxNjI5OAogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJweXRob24iLAogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgInB5dGhvbiI6IDExMjAxNTg4LAogICAgICAibmF0aXZlX2UyZSI6IDI2MDM4ODA3LAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIyMzcyNwogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAicHl0aG9uIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTkwMzU3NSwKICAgICAgInB5dGhvbiI6IDExNDg1NzI5LAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIyMzY5OAogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAicHl0aG9uIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTcyMjQyOCwKICAgICAgInB5dGhvbiI6IDExNTI5MTYwLAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIzMDY0MQogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIsCiAgICAgICAgInB5dGhvbiIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTczNzMyNSwKICAgICAgIm5hdGl2ZV9idWZmZXIiOiAyMjIxODQsCiAgICAgICJweXRob24iOiAxMTkwNTc2MgogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfYnVmZmVyIiwKICAgICAgICAibmF0aXZlX2UyZSIsCiAgICAgICAgInB5dGhvbiIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9idWZmZXIiOiAyMzM2NjYsCiAgICAgICJuYXRpdmVfZTJlIjogMjU2NDc4MTgsCiAgICAgICJweXRob24iOiAxMTUxMDMxNAogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAicHl0aG9uIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTc0MDQ0MSwKICAgICAgInB5dGhvbiI6IDExNDczNzM2LAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIyMDkzMgogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAicHl0aG9uIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTc1MTkwMywKICAgICAgInB5dGhvbiI6IDExNTM3NjM2LAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIyNDM0OAogICAgfSwKICAgIHsKICAgICAgIm9yZGVyIjogWwogICAgICAgICJuYXRpdmVfZTJlIiwKICAgICAgICAicHl0aG9uIiwKICAgICAgICAibmF0aXZlX2J1ZmZlciIKICAgICAgXSwKICAgICAgIm5hdGl2ZV9lMmUiOiAyNTc1OTA5NiwKICAgICAgInB5dGhvbiI6IDExNDgyOTQzLAogICAgICAibmF0aXZlX2J1ZmZlciI6IDIyMzg2NwogICAgfQogIF0sCiAgInBlYWtfcHJvY2Vzc19yc3Nfa2liIjogMjE0MDgsCiAgInNvdXJjZSI6ICIjaW5jbHVkZSA8c3RkaW50Lmg+XG52b2lkIGtlcm5lbChjb25zdCBpbnQzMl90KngsaW50MzJfdCp5LGludCBuKXtmb3IoaW50IGk9MDtpPG47aSsrKXtpbnQ2NF90IHY9eFtpXTt2Kj0yO3YrPTM7dio9djt2PSgodiU1KSs1KSU1O3lbaV09djt9fSIKfQo=",
+        "stdout_sha256": "ca97a606c0bae32e837ab93d8ea558a7598651305b47249286fd018d3f699bf4",
+        "wall_ns": 463061137
+      }
+    },
+    {
+      "kind": "DONE",
+      "data": {
+        "total": 5,
+        "failed": 0
+      }
+    }
+  ],
+  "readback_verification": {
+    "source_git_blob": true,
+    "source_sha256": true,
+    "stdout_sha256": true,
+    "stderr_sha256": true,
+    "parsed_stdout_equals_raw": true,
+    "verified_all": 5
+  },
+  "medians_ns": {
+    "foundry.py": {
+      "direct": 26864998,
+      "eval": 34804133
+    },
+    "merkle.py": {
+      "hash_10000": 31202486
+    },
+    "integrated.py": {
+      "cold": [
+        6009747,
+        7087106
+      ],
+      "warm_direct": 6113140.5,
+      "warm_cache": 42514
+    },
+    "physics.py": {
+      "python": 8507866,
+      "native": 7783885,
+      "compile": 607595334
+    },
+    "fusion.py": {
+      "python": 11510314,
+      "end_to_end": 25751903,
+      "buffer": 223727,
+      "compile": 29434119
+    }
+  },
+  "scope": "Exact source fixtures replayed on hosted standard Linux; no physical model inference, GPU, Windows, SSD or production qualification."
+}
