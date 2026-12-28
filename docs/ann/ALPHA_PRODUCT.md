@@ -95,3 +95,13 @@ Private commit is process-wide. It cannot establish the KV allocation alone.
 Backend references at ggml-org/llama.cpp tag b13667: common/common.h (cache
 types), src/llama-model.cpp (width defaults), src/models/gemma4.cpp and
 src/llama-arch.cpp (SWA and sharing metadata). No cache precision override.
+
+## A24-03 | Windows x64 RTX 3070 GPU-first (source only)
+
+Use the source UI after normal model/work/CPU configuration. In Chat select RTX 3070 and enter the absolute local path to [llama-b13667-bin-win-vulkan-x64.zip](https://github.com/ggml-org/llama.cpp/releases/download/b13667/llama-b13667-bin-win-vulkan-x64.zip). The runtime is not bundled or fetched automatically. Equivalent local /api/generate fields in addition to the normal request are "device":"GPU" and "gpu_archive":"C:\\runtime\\llama-b13667-bin-win-vulkan-x64.zip". AUTO with ZIP takes this same path. AUTO without ZIP selects CPU explicitly in telemetry. No CPU retry on a failed GPU request. Hermes and the standalone CPU pilot are unchanged.
+
+Requires one NVIDIA RTX 3070 (desktop or Laptop GPU), 8 GiB class, nvidia-smi reporting compute capability 8.6, Vulkan driver and a matching engine adapter with usable free-memory data. Intel memory is excluded. No CUDA kernel qualification. Pinned ZIP, server and Vulkan DLL identities are checked. The model-free device listing runs separately before the Job-protected model load. Use trusted local scratch storage for temporary server logs.
+
+The cold plan takes the smaller of Vulkan and OS free VRAM, reserves 1 GiB plus 768 MiB workspace, then assigns the largest fitting trailing group of whole transformer blocks including estimated FP16 KV. Input/output stay on CPU. Host admission accounts for remaining weights and KV, 512 MiB staging and 512 MiB workspace under existing RAM/commit floors and Job cap. Unknown KV geometry or no fitting block stops admission. No pruning, KV compression or speculative draft. The layer schedule is a placement request, not per-kernel proof.
+
+Before the first prompt BCE requires engine startup evidence for the selected device, exact layer count and a positive model buffer covering at least 95% of estimated GPU weights. OS free VRAM is sampled across turns, not hard-limited by Windows Job. Release and restart to replan. No mid-turn migration. Verify on Windows with a local GGUF before claiming throughput or capacity. Inspect diagnostics.budget.layout, diagnostics.offload and OS readings separately. Stop the session and verify resource release.

@@ -114,21 +114,21 @@
 ## docs/ann/ggml_native_probe.py
 
 - L28–30:0 `file_sha` (FunctionDef)
-- L33–69:0 `extract_verified` (FunctionDef)
-- L72–79:0 `function` (FunctionDef)
-- L82–88:0 `memory` (FunctionDef)
-- L91–163:0 `native_probe` (FunctionDef)
-- L166–183:0 `main` (FunctionDef)
+- L36–73:0 `extract_verified` (FunctionDef)
+- L76–83:0 `function` (FunctionDef)
+- L86–92:0 `memory` (FunctionDef)
+- L95–167:0 `native_probe` (FunctionDef)
+- L170–187:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_ggml_native_probe`
-- L33 G01 `docs_ann_ggml_native_probe_extract_verified`
+- L36 G01 `docs_ann_ggml_native_probe_extract_verified`
 - L28 G01 `docs_ann_ggml_native_probe_file_sha`
-- L72 G01 `docs_ann_ggml_native_probe_function`
-- L166 G01 `docs_ann_ggml_native_probe_main`
-- L82 G01 `docs_ann_ggml_native_probe_memory`
-- L91 G01 `docs_ann_ggml_native_probe_native_probe`
+- L76 G01 `docs_ann_ggml_native_probe_function`
+- L170 G01 `docs_ann_ggml_native_probe_main`
+- L86 G01 `docs_ann_ggml_native_probe_memory`
+- L95 G01 `docs_ann_ggml_native_probe_native_probe`
 - L1 G01 `docs_ann_ggml_native_probe_rationale_1`
-- L34 G01 `docs_ann_ggml_native_probe_rationale_34`
-- L92 G01 `docs_ann_ggml_native_probe_rationale_92`
+- L37 G01 `docs_ann_ggml_native_probe_rationale_37`
+- L96 G01 `docs_ann_ggml_native_probe_rationale_96`
 
 ## docs/ann/hardware_governor.py
 
