@@ -1,6 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Latest GENESIS checkpoint — G03 (2026-12-28)
+## Latest GENESIS checkpoint — G04 (2026-12-28)
+G00 retained; G01 physical Lenovo deferred to final; G02 5/5 and G03 76/76 retained. G04 bounded experimental single-owner SQLite reference registry implemented: final G04 36/36 Ubuntu and 36/36 Windows PASS, run 52368023949 at d25242b7902f1591d4c23b0867e5d069855fcf9b. Initial run 52367820206 Windows 3 cleanup errors, closed offline test helper explicitly; product source unchanged. See G04_BOUNDED_REGISTRY.md, G04_HOSTED_QUALIFICATION.md, G04_HOSTED_EVIDENCE.json, G04_INITIAL_FAILED_EVIDENCE.json. Main-page cap and rollback bytes actual; conservative journal bound not OS-enforced quota, external authority and physical/production qualification remain HOLD. No paid fallback, expected USD0 standard public compute; invoice unavailable. Graphify sync requested; verify actual G01/G02 separately. Next G05 exact deterministic admission/cache (not implemented).
+
+## Prior GENESIS checkpoint — G03 (2026-12-28)
 G00 comparator contract retained, G01 physical Lenovo postponed to final, G02 hosted provenance 5/5 retained. G03 exact bounded cell contract and reference oracle implemented in experimental namespace only: 38/38 Linux and 38/38 Windows standard-hosted tests PASS, Actions run 52365701801; exact commit `66ff8278da6b373c004f1f60ba397d7e6f2e0f6e`. See G03_EXACT_CELL_CONTRACT.md, G03_HOSTED_QUALIFICATION.md, G03_HOSTED_EVIDENCE.json. No production admission or 10x claim; external authority, dependency completeness, independent verification and physical qualification remain obligations. Free First, no paid fallback; invoice unavailable. Graphify request queued in this receipt commit, verify actual G01/G02 results separately. Next G04 bounded local registry/custody (not implemented).
 
 ## Historical checkpoint record
