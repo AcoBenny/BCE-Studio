@@ -1,0 +1,52 @@
+name: GENESIS G03 exact cell tests
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g03-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g03-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-cell:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G03-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/nexus-x10/genesis/
+            /docs/nexus-x10/genesis-g03-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Verify exact commit and source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g03-tests.request)"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_cell.py)" = "81bfa59e4e98e1fdd8cf79090f1a8762e5fec78b"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_exact_cell.py)" = "adacc56d8eec7049d1ba5ba083c6c3a51af45e95"
+          echo "G03_CUSTODY=PASS commit=$GITHUB_SHA"
+          sha256sum docs/nexus-x10/genesis/exact_cell.py docs/nexus-x10/genesis/test_exact_cell.py
+      - name: Linux reference tests
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python3 --version
+          python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_cell.py -v
+      - name: Windows reference tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_cell.py -v
+          exit $LASTEXITCODE
