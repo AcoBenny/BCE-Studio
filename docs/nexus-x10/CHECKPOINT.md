@@ -79,3 +79,6 @@ Graphify 52351757659 SUCCESS, matching receipts at dab215cb139c58cd32c30a5982e5f
 
 ## Natural Selection
 Prior Graphify run 52352139895 SUCCESS. Executed selection.js, raw timings saved, fixed threshold and logical entry cap, three guard checks not full cycles. No learned evolution, physical memory, hardware calibration or amortization measurement. Prior provenance obligations retained. Graphify refresh required.
+
+## Immune System
+Graphify 52352375990 SUCCESS at e7ab3475bc95571263c224e779af33bc8098084e. Initial fixture failed because first counterexample killed two mutants; corrected inputs isolate defects. Executed immunity.js and saved raw evidence. Three sequential counterexample cycles for one family; not full cycles per mechanism. No independent QA or persistent transfer. Prior obligations retained. Graphify refresh required.
