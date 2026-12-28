@@ -1,0 +1,139 @@
+name: GENESIS G07 atomic Ripple qualification
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g07-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g07-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ripple:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G07-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR003/compiler.py
+            /research/bce-executable-memory/BCE-FCR003/wir.py
+            /research/bce-executable-memory/BCE-FCR004/codec.py
+            /research/bce-executable-memory/BCE-FCR004/lift.py
+            /research/bce-executable-memory/BCE-FCR005/common.py
+            /research/bce-executable-memory/BCE-FCR006/env6.py
+            /research/bce-executable-memory/BCE-FCR006/grammar.py
+            /research/bce-executable-memory/BCE-FCR006/learn6.py
+            /research/bce-executable-memory/BCE-FCR006/lift6.py
+            /research/bce-executable-memory/BCE-FCR008/experiment.py
+            /research/bce-executable-memory/BCE-FCR012/prototype.py
+            /research/bce-executable-memory/BCE-FCR013/product.py
+            /research/bce-executable-memory/BCE-FCR014/pilot.py
+            /research/bce-executable-memory/BCE-FCR015/c25_scope.py
+            /research/bce-executable-memory/BCE-FCR015/studio.py
+            /research/bce-executable-memory/BCE-FCR015/carrier_spark.py
+            /research/bce-executable-memory/BCE-FCR015/cer_foundation.py
+            /research/bce-executable-memory/BCE-FCR015/cognitive_ops.py
+            /app/arena_fcr.py
+            /app/second_brain.py
+            /app/fcr-pins.json
+            /app/fcr-goal-pins.json
+            /research/mb2-neural/c25/install_core.py
+            /docs/nexus-x10/genesis/
+            /docs/nexus-x10/genesis-g07-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact G07, G04 and original source custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g07-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR003/compiler.py)" = "a226727a5e032cd679f8ae96d2c98bc02eebd751"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR003/wir.py)" = "6b1496954660fe221aa83f51a2a98a848b464b41"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR004/codec.py)" = "da1903119202e3bdd2448c05fa79d272f9dbeb27"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR004/lift.py)" = "e006fd89cb0f11b0628286c3d1d0dc7894fe354c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR005/common.py)" = "c3306f9b2a78e54b8575089ceb7980b4d1c0578d"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR006/env6.py)" = "5d179efe4206016d1b8b8101bb74b79eba63446d"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR006/grammar.py)" = "7c1922088d282d07424d667218ff364ff37fe932"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR006/learn6.py)" = "a0fbf1c0634857e2fa5a46e02bb0ac26822f3e56"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR006/lift6.py)" = "857bd22f231b17142a9555a591e2ce5d05419fc8"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR008/experiment.py)" = "118afef3bd6507d6354438203f4f47092303530e"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR012/prototype.py)" = "ec8c46bafd6234899348fd28e4f1d8b012132a9c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR013/product.py)" = "166aafd80a11fe98aa1f319a64f2e330f4154f25"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR014/pilot.py)" = "edb81d032057179d0f1673b05c1ece9ac8fc5368"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/c25_scope.py)" = "b8109116a6371cf5767a6544896495497b74d334"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/studio.py)" = "d8ad84e56148f493831c83129794c45c873c9322"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/carrier_spark.py)" = "39781d130f7b18a29ff236680941615be1201eff"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/cer_foundation.py)" = "87a486feefa44d062e9c75d78ec2cf60976ba215"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/cognitive_ops.py)" = "e3ba845c47624e587fe302b0e83e65953ba2c359"
+          test "$(git hash-object --no-filters app/arena_fcr.py)" = "4e546f94340a786fb13f8de2b7c7effa53fa3485"
+          test "$(git hash-object --no-filters app/second_brain.py)" = "c3fdca3ddc3c36b138ca653048e6b57904f3bb43"
+          test "$(git hash-object --no-filters app/fcr-pins.json)" = "564cbd783a3ae469ea3416ef00e8dca7623792c5"
+          test "$(git hash-object --no-filters app/fcr-goal-pins.json)" = "e977a4407250a245fdd978443a11d8346425aa05"
+          test "$(git hash-object --no-filters research/mb2-neural/c25/install_core.py)" = "0dea38e6443301b30bc9d97cfbda647f14132a25"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_cell.py)" = "81bfa59e4e98e1fdd8cf79090f1a8762e5fec78b"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/carrier_demand.py)" = "ea4700e86695917c22e665584f9eaa880d9ef3be"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_carrier_demand.py)" = "65aa24fb91a09abdab3402a3fd2378c30cad7c1b"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/bounded_registry.py)" = "848adb59a1375df4a8dbf54771d9498dbfe4988a"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_bounded_registry.py)" = "793c0428cc2f64b951648c0f6117517d2ccb8428"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/ripple_invalidation.py)" = "30376740f1fee4081a23cf4ab2eca1291ca86052"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_ripple_invalidation.py)" = "299b91b7e616d0510a553544895a5a851f4db192"
+          echo "G07_CUSTODY=PASS commit=$GITHUB_SHA"
+          sha256sum research/bce-executable-memory/BCE-FCR003/compiler.py
+          sha256sum research/bce-executable-memory/BCE-FCR003/wir.py
+          sha256sum research/bce-executable-memory/BCE-FCR004/codec.py
+          sha256sum research/bce-executable-memory/BCE-FCR004/lift.py
+          sha256sum research/bce-executable-memory/BCE-FCR005/common.py
+          sha256sum research/bce-executable-memory/BCE-FCR006/env6.py
+          sha256sum research/bce-executable-memory/BCE-FCR006/grammar.py
+          sha256sum research/bce-executable-memory/BCE-FCR006/learn6.py
+          sha256sum research/bce-executable-memory/BCE-FCR006/lift6.py
+          sha256sum research/bce-executable-memory/BCE-FCR008/experiment.py
+          sha256sum research/bce-executable-memory/BCE-FCR012/prototype.py
+          sha256sum research/bce-executable-memory/BCE-FCR013/product.py
+          sha256sum research/bce-executable-memory/BCE-FCR014/pilot.py
+          sha256sum research/bce-executable-memory/BCE-FCR015/c25_scope.py
+          sha256sum research/bce-executable-memory/BCE-FCR015/studio.py
+          sha256sum research/bce-executable-memory/BCE-FCR015/carrier_spark.py
+          sha256sum research/bce-executable-memory/BCE-FCR015/cer_foundation.py
+          sha256sum research/bce-executable-memory/BCE-FCR015/cognitive_ops.py
+          sha256sum app/arena_fcr.py
+          sha256sum app/second_brain.py
+          sha256sum app/fcr-pins.json
+          sha256sum app/fcr-goal-pins.json
+          sha256sum research/mb2-neural/c25/install_core.py
+          sha256sum docs/nexus-x10/genesis/exact_cell.py
+          sha256sum docs/nexus-x10/genesis/carrier_demand.py
+          sha256sum docs/nexus-x10/genesis/test_carrier_demand.py
+          sha256sum docs/nexus-x10/genesis/bounded_registry.py
+          sha256sum docs/nexus-x10/genesis/test_bounded_registry.py
+          sha256sum docs/nexus-x10/genesis/ripple_invalidation.py
+          sha256sum docs/nexus-x10/genesis/test_ripple_invalidation.py
+      - name: Linux focused Ripple tests
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -c 'import sqlite3,platform; print("SQLITE_VERSION="+sqlite3.sqlite_version+" HOST="+platform.platform())'
+          python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_ripple_invalidation.py -v
+      - name: Windows focused Ripple tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -c 'import sqlite3,platform; print("SQLITE_VERSION="+sqlite3.sqlite_version+" HOST="+platform.platform())'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_ripple_invalidation.py -v
+          exit $LASTEXITCODE
