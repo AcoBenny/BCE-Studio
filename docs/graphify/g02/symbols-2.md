@@ -27,6 +27,9 @@
 ## .github/workflows/bce-mb2-c7-once.yml
 
 
+## .github/workflows/genesis-g04-tests.yml
+
+
 ## .github/workflows/nexus-graphify-recovery.yml
 
 
