@@ -1,0 +1,42 @@
+name: NEXUS Graphify recovery
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/graphify-refresh.request]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: true
+      - name: Refresh committed code-only graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/the-impossible-dreams-about-me
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cat docs/nexus-x10/graphify-refresh.request)" = "$(git rev-parse HEAD^)"
+          git switch -C the-impossible-dreams-about-me
+          python3.12 -m venv "$RUNNER_TEMP/bce-graphify"
+          py="$RUNNER_TEMP/bce-graphify/bin/python"
+          "$py" -m pip install --disable-pip-version-check --only-binary=:all: --no-deps -r tools/graphify/requirements.txt
+          "$py" -m pip check
+          "$py" -B tools/graphify/g02.py refresh
+          "$py" -B tools/graphify/g01.py check
+          "$py" -B tools/graphify/g02.py check
+          git add -- docs/graphify
+          if ! git diff --cached --quiet; then
+            git -c user.name='BCE Graphify' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs(graphify): NEXUS refresh [skip ci]'
+          fi
+          "$py" -B tools/graphify/g01.py check
+          "$py" -B tools/graphify/g02.py check
+          git push origin HEAD:refs/heads/the-impossible-dreams-about-me
