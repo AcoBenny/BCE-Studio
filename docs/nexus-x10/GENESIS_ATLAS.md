@@ -22,3 +22,6 @@ Bounded affine induction from observed samples, robust candidate selection and h
 
 ## Genetics
 Bounded evolutionary search over six executable unary genes, crossover, mutation, elitism, error then length selection. Heldout parity and three scoped checks; no general equivalence proof, native compilation, MDL or amortization. Synergies Prometheus, Archaeology, Antimatter and Blood; interpreter overhead and search budget are conflicts.
+
+## Cambrian
+Actual Euclidean modulo and subtraction GCD compete on 600 tasks with phase shift. Compare static, hindsight oracle, greedy, periodic exploration, sliding window and modeled routing fee; exact parity. Domain guard alternative. Loop counts not equal CPU costs. Synergies Navigator, Governor, Genetics, Antimatter; conflicts exploration overhead and nonstationarity. Hypothesis: ecological niches keyed by input structure, not global winner.
