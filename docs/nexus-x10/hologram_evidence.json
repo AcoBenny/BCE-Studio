@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "name": "exception lost",
+      "bad": 7,
+      "good": 8,
+      "want": 8
+    },
+    {
+      "name": "expansion",
+      "bad": "rule",
+      "good": "raw",
+      "want": "raw"
+    },
+    {
+      "name": "version mismatch",
+      "bad": false,
+      "good": true,
+      "want": true
+    }
+  ],
+  "parity": 10000,
+  "rawBytes": 56307,
+  "encodedBytes": 184,
+  "noisyBytes": 107414,
+  "noisyEncodedBytes": 107433,
+  "samples": [
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      18
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      3,
+      15
+    ]
+  ],
+  "sink": 21007701540,
+  "scope": "ASCII JSON bytes; fixed known affine rule, not learned; coarse Date.now timing"
+}
