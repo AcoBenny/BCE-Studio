@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1137 |
+| docs | 1144 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -215,6 +215,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/cambrian.js` — 3 / 3
 - `docs/nexus-x10/constitution.js` — 3 / 3
 - `docs/nexus-x10/endosymbiosis.js` — 3 / 3
+- `docs/nexus-x10/event_horizon.js` — 7 / 13
 - `docs/nexus-x10/evolution_experiment.js` — 6 / 9
 - `docs/nexus-x10/fossil.js` — 3 / 3
 - `docs/nexus-x10/foundry.py` — 6 / 16

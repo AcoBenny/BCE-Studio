@@ -313,6 +313,24 @@
 - L22 G01 `docs_ann_test_product_chat_response`
 - L24 G01 `docs_ann_test_product_chat_response_getheader`
 
+## docs/nexus-x10/event_horizon.js
+
+- L1–10:0 `run` (function_declaration)
+- L2–2:42 `run.<callback@2:42>` (arrow_function)
+- L2–2:68 `run.work` (function_declaration)
+- L3–3:0 `run.full` (function_declaration)
+- L4–4:0 `run.selective` (function_declaration)
+- L4–4:43 `run.selective.visit` (function_declaration)
+- L4–4:105 `run.selective.visit.<callback@4:105>` (arrow_function)
+- L5–5:0 `run.horizon` (function_declaration)
+- L1 G01 `docs_nexus_x10_event_horizon`
+- L1 G01 `docs_nexus_x10_event_horizon_run`
+- L3 G01 `docs_nexus_x10_event_horizon_run_full`
+- L5 G01 `docs_nexus_x10_event_horizon_run_horizon`
+- L4 G01 `docs_nexus_x10_event_horizon_run_selective`
+- L4 G01 `docs_nexus_x10_event_horizon_run_selective_visit`
+- L2 G01 `docs_nexus_x10_event_horizon_run_work`
+
 ## docs/nexus-x10/fusion.py
 
 - L3–24:0 `run` (FunctionDef)
