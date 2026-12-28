@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "name": "narrow integer wrap",
+      "bad_pass": false,
+      "fixed_pass": true
+    },
+    {
+      "name": "float truncation",
+      "bad_pass": false,
+      "fixed_pass": true
+    },
+    {
+      "name": "square overflow domain",
+      "bad_pass": false,
+      "fixed_pass": true
+    }
+  ],
+  "parity": 100000,
+  "compile_ns": 110486889,
+  "samples": [
+    {
+      "order": [
+        "native_e2e",
+        "native_buffer",
+        "python"
+      ],
+      "native_e2e": 40606856,
+      "native_buffer": 231048,
+      "python": 38079080
+    },
+    {
+      "order": [
+        "python",
+        "native_e2e",
+        "native_buffer"
+      ],
+      "native_e2e": 68240979,
+      "native_buffer": 255285,
+      "python": 45108967
+    },
+    {
+      "order": [
+        "native_e2e",
+        "python",
+        "native_buffer"
+      ],
+      "native_e2e": 42245748,
+      "native_buffer": 525843,
+      "python": 27000223
+    },
+    {
+      "order": [
+        "native_e2e",
+        "python",
+        "native_buffer"
+      ],
+      "native_e2e": 42224665,
+      "native_buffer": 381976,
+      "python": 10188595
+    },
+    {
+      "order": [
+        "native_e2e",
+        "native_buffer",
+        "python"
+      ],
+      "native_e2e": 29098102,
+      "native_buffer": 235946,
+      "python": 14924005
+    },
+    {
+      "order": [
+        "native_buffer",
+        "native_e2e",
+        "python"
+      ],
+      "native_e2e": 32297937,
+      "native_buffer": 244258,
+      "python": 12777959
+    },
+    {
+      "order": [
+        "native_e2e",
+        "python",
+        "native_buffer"
+      ],
+      "native_e2e": 29643994,
+      "native_buffer": 266401,
+      "python": 15049636
+    },
+    {
+      "order": [
+        "native_e2e",
+        "python",
+        "native_buffer"
+      ],
+      "native_e2e": 35422168,
+      "native_buffer": 480485,
+      "python": 11634827
+    },
+    {
+      "order": [
+        "native_e2e",
+        "python",
+        "native_buffer"
+      ],
+      "native_e2e": 26838973,
+      "native_buffer": 348696,
+      "python": 11939616
+    }
+  ],
+  "peak_process_rss_kib": 102796,
+  "source": "#include <stdint.h>\nvoid kernel(const int32_t*x,int32_t*y,int n){for(int i=0;i<n;i++){int64_t v=x[i];v*=2;v+=3;v*=v;v=((v%5)+5)%5;y[i]=v;}}"
+}
