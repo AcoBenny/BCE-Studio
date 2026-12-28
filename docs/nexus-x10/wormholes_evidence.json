@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "name": "commutation",
+      "bad": false,
+      "good": true,
+      "want": true
+    },
+    {
+      "name": "double normalization",
+      "bad": false,
+      "good": true,
+      "want": true
+    },
+    {
+      "name": "unsafe float",
+      "bad": true,
+      "good": false,
+      "want": false
+    }
+  ],
+  "parity": 1000,
+  "scope": "in-memory integer normalization only"
+}
