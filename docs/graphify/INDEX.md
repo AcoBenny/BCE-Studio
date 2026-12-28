@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1000 |
+| docs | 1025 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -166,14 +166,15 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/local_registration.py` — 7 / 33
 - `docs/ann/model_map.py` — 18 / 50
 - `docs/ann/navigator.py` — 22 / 64
-- `docs/ann/package_alpha.py` — 10 / 53
+- `docs/ann/package_alpha.py` — 10 / 57
 - `docs/ann/pilot_qualification.py` — 19 / 66
 - `docs/ann/policy_memory.py` — 28 / 91
 - `docs/ann/product_chat.py` — 6 / 9
-- `docs/ann/product_controller.py` — 31 / 98
+- `docs/ann/product_controller.py` — 32 / 106
+- `docs/ann/product_diagnostic.py` — 8 / 22
 - `docs/ann/product_discovery.py` — 5 / 16
 - `docs/ann/product_observations.py` — 3 / 12
-- `docs/ann/product_runtime.py` — 9 / 26
+- `docs/ann/product_runtime.py` — 10 / 32
 - `docs/ann/product_server.py` — 16 / 63
 - `docs/ann/product_settings.py` — 8 / 16
 - `docs/ann/provider_observer.py` — 6 / 15
@@ -188,6 +189,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/ann/test_alpha_pilot.py` — 27 / 59
 - `docs/ann/test_backend_bridge.py` — 32 / 95
 - `docs/ann/test_brain.py` — 17 / 38
+- `docs/ann/test_delivery.py` — 15 / 35
 - `docs/ann/test_ggml_native_probe.py` — 14 / 35
 - `docs/ann/test_gguf_metadata_probe.py` — 12 / 38
 - `docs/ann/test_gpu_offload.py` — 17 / 38
@@ -804,7 +806,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c9/qualify.py` — 7 / 27
 - `tools/local-bridge/Invoke-BceLocalDelivery.ps1` — 4 / 7
 - `tools/local-bridge/bce_panda_rule.py` — 5 / 7
-- `tools/local-bridge/bce_windows.py` — 8 / 42
+- `tools/local-bridge/bce_windows.py` — 8 / 41
 - `tools/local-bridge/local_delivery.py` — 14 / 34
 - `tools/local-bridge/prepare_bce_final.py` — 4 / 17
 - `tools/local-bridge/verify_bce_restart.py` — 9 / 45

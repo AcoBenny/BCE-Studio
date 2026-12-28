@@ -235,18 +235,18 @@
 - L34–37:0 `manifest` (FunctionDef)
 - L40–46:0 `verify` (FunctionDef)
 - L49–54:0 `pe_x64` (FunctionDef)
-- L57–96:0 `stage` (FunctionDef)
-- L99–158:0 `smoke` (FunctionDef)
-- L116–122:12 `smoke.request` (FunctionDef)
-- L161–203:0 `main` (FunctionDef)
+- L57–99:0 `stage` (FunctionDef)
+- L102–166:0 `smoke` (FunctionDef)
+- L120–126:12 `smoke.request` (FunctionDef)
+- L169–219:0 `main` (FunctionDef)
 - L1 G01 `docs_ann_package_alpha`
 - L30 G01 `docs_ann_package_alpha_digest`
-- L161 G01 `docs_ann_package_alpha_main`
+- L169 G01 `docs_ann_package_alpha_main`
 - L34 G01 `docs_ann_package_alpha_manifest`
 - L49 G01 `docs_ann_package_alpha_pe_x64`
 - L1 G01 `docs_ann_package_alpha_rationale_1`
-- L99 G01 `docs_ann_package_alpha_smoke`
-- L116 G01 `docs_ann_package_alpha_smoke_request`
+- L102 G01 `docs_ann_package_alpha_smoke`
+- L120 G01 `docs_ann_package_alpha_smoke_request`
 - L57 G01 `docs_ann_package_alpha_stage`
 - L40 G01 `docs_ann_package_alpha_verify`
 
@@ -403,6 +403,37 @@
 - L223 G01 `docs_ann_test_backend_bridge_bridgetests_test_uncertain_unload_reconcile`
 - L227 G01 `docs_ann_test_backend_bridge_bridgetests_test_uncertain_unload_reconcile_uncertain`
 - L1 G01 `docs_ann_test_backend_bridge_rationale_1`
+
+## docs/ann/test_delivery.py
+
+- L12–95:0 `Delivery` (ClassDef)
+- L13–27:4 `Delivery.setUp` (FunctionDef)
+- L24–26:8 `Delivery.setUp.post` (FunctionDef)
+- L29–34:4 `Delivery.compare` (FunctionDef)
+- L36–52:4 `Delivery.test_compare` (FunctionDef)
+- L54–56:4 `Delivery.test_auto_gpu_without_zip_field` (FunctionDef)
+- L58–63:4 `Delivery.test_tamper_no_retry` (FunctionDef)
+- L65–68:4 `Delivery.test_requires_authorization` (FunctionDef)
+- L70–78:4 `Delivery.test_wrong_model_binding` (FunctionDef)
+- L72–74:8 `Delivery.test_wrong_model_binding.changed` (FunctionDef)
+- L80–88:4 `Delivery.test_unconfirmed_exit` (FunctionDef)
+- L81–83:8 `Delivery.test_unconfirmed_exit.fail` (FunctionDef)
+- L90–95:4 `Delivery.test_pressure_no_gpu_retry` (FunctionDef)
+- L1 G01 `docs_ann_test_delivery`
+- L12 G01 `docs_ann_test_delivery_delivery`
+- L29 G01 `docs_ann_test_delivery_delivery_compare`
+- L13 G01 `docs_ann_test_delivery_delivery_setup`
+- L24 G01 `docs_ann_test_delivery_delivery_setup_post`
+- L54 G01 `docs_ann_test_delivery_delivery_test_auto_gpu_without_zip_field`
+- L36 G01 `docs_ann_test_delivery_delivery_test_compare`
+- L90 G01 `docs_ann_test_delivery_delivery_test_pressure_no_gpu_retry`
+- L65 G01 `docs_ann_test_delivery_delivery_test_requires_authorization`
+- L58 G01 `docs_ann_test_delivery_delivery_test_tamper_no_retry`
+- L80 G01 `docs_ann_test_delivery_delivery_test_unconfirmed_exit`
+- L81 G01 `docs_ann_test_delivery_delivery_test_unconfirmed_exit_fail`
+- L70 G01 `docs_ann_test_delivery_delivery_test_wrong_model_binding`
+- L72 G01 `docs_ann_test_delivery_delivery_test_wrong_model_binding_changed`
+- L1 G01 `docs_ann_test_delivery_rationale_1`
 
 ## docs/ann/test_mission.py
 
