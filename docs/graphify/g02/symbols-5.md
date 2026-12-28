@@ -649,6 +649,22 @@
 - L31 G01 `docs_nexus_x10_evolution_experiment_run_rnd`
 - L29 G01 `docs_nexus_x10_evolution_experiment_run_work`
 
+## docs/nexus-x10/multiverse.js
+
+- L1–13:0 `run` (function_declaration)
+- L2–2:36 `run.<callback@2:36>` (arrow_function)
+- L2–2:140 `run.<callback@2:140>` (arrow_function)
+- L3–3:0 `run.fork` (function_declaration)
+- L5–5:69 `run.decode` (function_declaration)
+- L5–5:144 `run.decode.<callback@5:144>` (arrow_function)
+- L5–5:157 `run.decode.<callback@5:144>.<callback@5:157>` (arrow_function)
+- L7–7:16 `run.check` (function_declaration)
+- L1 G01 `docs_nexus_x10_multiverse`
+- L1 G01 `docs_nexus_x10_multiverse_run`
+- L7 G01 `docs_nexus_x10_multiverse_run_check`
+- L5 G01 `docs_nexus_x10_multiverse_run_decode`
+- L3 G01 `docs_nexus_x10_multiverse_run_fork`
+
 ## research/bce-executable-memory/BCE-008-B/benchmark.py
 
 - L8–9:0 `timed` (FunctionDef)

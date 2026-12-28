@@ -426,6 +426,16 @@
 - L187 G01 `docs_ann_test_local_preflight_preflighttests_test_unknown_abi_stale_and_resident_hold`
 - L1 G01 `docs_ann_test_local_preflight_rationale_1`
 
+## docs/nexus-x10/fossil.js
+
+- L1–9:0 `run` (function_declaration)
+- L2–2:36 `run.<callback@2:36>` (arrow_function)
+- L4–4:0 `run.restore` (function_declaration)
+- L6–6:24 `run.<callback@6:24>` (arrow_function)
+- L1 G01 `docs_nexus_x10_fossil`
+- L1 G01 `docs_nexus_x10_fossil_run`
+- L4 G01 `docs_nexus_x10_fossil_run_restore`
+
 ## docs/nexus-x10/genetics.js
 
 - L1–15:0 `run` (function_declaration)
