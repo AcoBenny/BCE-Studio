@@ -358,6 +358,43 @@
 - L9 G01 `docs_nexus_x10_fusion_run_ref`
 - L10 G01 `docs_nexus_x10_fusion_run_safe`
 
+## docs/nexus-x10/genesis/carrier_demand.py
+
+- L25–26:0 `DemandError` (ClassDef)
+- L28–29:0 `require` (FunctionDef)
+- L31–32:0 `fields` (FunctionDef)
+- L34–37:0 `ident` (FunctionDef)
+- L39–40:0 `sha` (FunctionDef)
+- L42–43:0 `arr` (FunctionDef)
+- L45–52:0 `reference_shape` (FunctionDef)
+- L54–99:0 `compile_demand` (FunctionDef)
+- L101–149:0 `_DemandSession` (ClassDef)
+- L103–107:4 `_DemandSession.__init__` (FunctionDef)
+- L109–111:4 `_DemandSession._live` (FunctionDef)
+- L113–117:4 `_DemandSession.current_reference` (FunctionDef)
+- L119–149:4 `_DemandSession.execute` (FunctionDef)
+- L152–164:0 `session` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_carrier_demand`
+- L42 G01 `docs_nexus_x10_genesis_carrier_demand_arr`
+- L54 G01 `docs_nexus_x10_genesis_carrier_demand_compile_demand`
+- L25 G01 `docs_nexus_x10_genesis_carrier_demand_demanderror`
+- L101 G01 `docs_nexus_x10_genesis_carrier_demand_demandsession`
+- L113 G01 `docs_nexus_x10_genesis_carrier_demand_demandsession_current_reference`
+- L119 G01 `docs_nexus_x10_genesis_carrier_demand_demandsession_execute`
+- L103 G01 `docs_nexus_x10_genesis_carrier_demand_demandsession_init`
+- L109 G01 `docs_nexus_x10_genesis_carrier_demand_demandsession_live`
+- L31 G01 `docs_nexus_x10_genesis_carrier_demand_fields`
+- L34 G01 `docs_nexus_x10_genesis_carrier_demand_ident`
+- L1 G01 `docs_nexus_x10_genesis_carrier_demand_rationale_1`
+- L102 G01 `docs_nexus_x10_genesis_carrier_demand_rationale_102`
+- L153 G01 `docs_nexus_x10_genesis_carrier_demand_rationale_153`
+- L26 G01 `docs_nexus_x10_genesis_carrier_demand_rationale_26`
+- L55 G01 `docs_nexus_x10_genesis_carrier_demand_rationale_55`
+- L45 G01 `docs_nexus_x10_genesis_carrier_demand_reference_shape`
+- L28 G01 `docs_nexus_x10_genesis_carrier_demand_require`
+- L152 G01 `docs_nexus_x10_genesis_carrier_demand_session`
+- L39 G01 `docs_nexus_x10_genesis_carrier_demand_sha`
+
 ## docs/nexus-x10/genome_experiment.js
 
 - L1–18:0 `run` (function_declaration)

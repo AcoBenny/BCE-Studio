@@ -481,6 +481,17 @@
 - L1 G01 `docs_nexus_x10_endosymbiosis_run`
 - L5 G01 `docs_nexus_x10_endosymbiosis_run_check`
 
+## docs/nexus-x10/genesis/benchmark_carrier_demand.py
+
+- L20–21:0 `digest` (FunctionDef)
+- L23–43:0 `run_arm` (FunctionDef)
+- L45–69:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_benchmark_carrier_demand`
+- L20 G01 `docs_nexus_x10_genesis_benchmark_carrier_demand_digest`
+- L45 G01 `docs_nexus_x10_genesis_benchmark_carrier_demand_main`
+- L1 G01 `docs_nexus_x10_genesis_benchmark_carrier_demand_rationale_1`
+- L23 G01 `docs_nexus_x10_genesis_benchmark_carrier_demand_run_arm`
+
 ## docs/nexus-x10/genesis/bounded_registry.py
 
 - L39–40:0 `RegistryError` (ClassDef)

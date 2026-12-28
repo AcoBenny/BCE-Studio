@@ -24,6 +24,9 @@
 ## .github/workflows/cog001-native-delivery.yml
 
 
+## .github/workflows/genesis-g06-tests.yml
+
+
 ## .github/workflows/raca-dev006.yml
 
 
