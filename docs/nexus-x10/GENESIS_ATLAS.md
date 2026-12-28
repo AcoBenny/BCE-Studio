@@ -19,3 +19,6 @@ Fixed affine rule plus sparse exceptions, raw fallback and version guard. 10000 
 
 ## Archaeology
 Bounded affine induction from observed samples, robust candidate selection and heldout validation. Three scoped counterexamples, 10000 heldout predictions and exact reconstruction of 10000 structured values. Synergies Hologram rule discovery, Prometheus synthesis, Neural DNA and Crystallization; Blood native decoder hypothetical. No general symbolic regression, recurrence/fractal search or MDL selection. Distribution shift rejection only when validation reveals it.
+
+## Genetics
+Bounded evolutionary search over six executable unary genes, crossover, mutation, elitism, error then length selection. Heldout parity and three scoped checks; no general equivalence proof, native compilation, MDL or amortization. Synergies Prometheus, Archaeology, Antimatter and Blood; interpreter overhead and search budget are conflicts.
