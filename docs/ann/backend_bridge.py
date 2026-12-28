@@ -46,6 +46,59 @@ def catalog():
                    authority=False, runtime_discovery="NOT_RUN")
 
 
+def kv_geometry(stream, size, report):
+    """Only numeric attention fields, from the same C13-checked descriptor.
+    C13 deliberately skips array contents and Gemma 4 SWA dimensions.
+    Replay metadata only when these fields exist. Never change the model map.
+    """
+    prefix = report["architecture"] + "."
+    names = ("block_count", "embedding_length", "attention.head_count",
+             "attention.head_count_kv", "attention.key_length", "attention.value_length",
+             "attention.key_length_swa", "attention.value_length_swa")
+    fields = report["metadata_fields"]
+    result = {"arch": report["architecture"]}
+    pending = set()
+    for name in names:
+        key = prefix + name
+        if key not in fields:
+            continue
+        field = fields[key]
+        if field["type"] == "UINT32":
+            if key in report["architecture_metadata"]:
+                result[name] = report["architecture_metadata"][key]
+            else:
+                pending.add(key)
+        elif (name in ("attention.head_count", "attention.head_count_kv")
+              and field.get("element_type") == "UINT32" and 0 < field["count"] <= 512):
+            pending.add(key)
+        else:
+            result[name] = None  # present but invalid, never infer from a different field
+    if pending:
+        stream.seek(0)
+        reader = gg.Reader(stream, size)
+        gg.require(reader.read(4) == b"GGUF" and reader.unpack("I") == 3
+                   and reader.unpack("Q") == report["tensor_count"]
+                   and reader.unpack("Q") == report["metadata_count"], "ANN header changed")
+        for _ in range(report["metadata_count"]):
+            key, kind = reader.name(), reader.unpack("I")
+            gg.require(key in fields and gg.TYPES.get(kind) == fields[key]["type"], "ANN field changed")
+            if key not in pending:
+                reader.value(kind, False)
+                continue
+            if kind == 9:
+                count = fields[key]["count"]
+                gg.require(reader.unpack("I") == 4 and reader.unpack("Q") == count, "ANN array changed")
+                value = tuple(reader.unpack("I") for _ in range(count))
+            else:
+                value = reader.value(kind, True)
+            result[key[len(prefix):]] = value
+            pending.remove(key)
+            if not pending:
+                break
+        gg.require(not pending, "ANN attention metadata changed")
+    return result
+
+
 class HeldFile:
     """Reuse C13 regular-file identity and streamed hashing, keep descriptor until release."""
     def __init__(self, path, *, model=False, runtime_max_bytes=MAX_RUNTIME, progress=None):
@@ -65,6 +118,8 @@ class HeldFile:
             size = self.initial[2]
             h.require(0 < size <= (gg.MAX_FILE if self.model else self.runtime_max_bytes), "HOLD_FILE_SIZE")
             report = mm._parse_ann_header(self.stream, size) if self.model else None
+            if report is not None:
+                self.kv_geometry = kv_geometry(self.stream, size, report)
             self.sha256 = self._hash()
             self.check()
             if report is not None:

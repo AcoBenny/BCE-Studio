@@ -80,11 +80,15 @@ function display(s){
   if(t.diagnostics){metric("Identitate CPU",t.diagnostics.model_identity?.cpu?"verificată":"neconfirmată");metric("Volum model",t.diagnostics.model_identity?.volume?"verificat":"neconfirmat");metric("Volum lucru",t.diagnostics.work_identity?.volume?"verificat":"neconfirmat");metric("Tip mediu model",t.diagnostics.model_medium||"—");}
   if(t.diagnostics?.revalidation){const r=t.diagnostics.revalidation;metric("Reverificare",r.stage+" · "+r.status+(r.reason?" · "+r.reason:""));}
   if(t.diagnostics?.latest_fit){metric("RAM ultima probă",mib(t.diagnostics.latest_fit.ram));metric("Commit ultima probă",mib(t.diagnostics.latest_fit.commit));}
-  if(budget){metric("Marjă pornire",mib(budget.startup_cushion_bytes));metric("RAM disponibil",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit disponibil",mib(budget.commit_available_bytes));}
+  if(budget){
+    metric("Buget la admitere",budget.architecture||"—");
+    metric("KV estimat",budget.estimated_kv_bytes==null?"Necunoscut · rezervă Alpha 2.3":mib(budget.estimated_kv_bytes)+" · FP16");
+    metric("Rezervă runtime",mib(budget.runtime_reserve_bytes));
+    metric("Marjă pornire",mib(budget.startup_cushion_bytes));metric("RAM la admitere",mib(budget.ram_available_bytes));metric("Rezervă RAM",mib(budget.ram_floor_bytes));metric("Cap proces",mib(budget.cap_bytes));metric("Minim trial",mib(budget.minimum_bytes));metric("Commit la admitere",mib(budget.commit_available_bytes));}
 
   metric("GPU",s.gpu||"—");
   metric("Configurare",s.settings||"—");
-  metric("RAM proces",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
+  metric("Commit privat măsurat",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
   metric("VRAM","—");
   if(t.load_kind)metric("Sesiune CPU",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
   metric("Încărcare",t.load_ms!=null?t.load_ms+" ms":"—");

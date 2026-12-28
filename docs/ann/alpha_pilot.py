@@ -56,27 +56,70 @@ CONTEXT_PROFILES=(256,512,1024,2048,4096)
 STARTUP_CUSHION=256*h.MIB
 
 
-def product_budget(model, host, context, cap_mib=None):
-    """Bounded trial envelope, NOT a measured allocator estimate.
-    Prefer the conservative cold cap; permit a smaller enforced cap only
-    above the model + fixed runtime allowance and context reserve.
-    No OS reserve reduction or unbounded allocation/retry.
+def kv_bytes(geometry, context):
+    """Pinned b13667 CPU, one sequence, default FP16 keys and values.
+    Full context for all layers, including shared/sliding layers (no savings assumed).
     """
+    if not geometry or geometry.get("arch") not in ("llama","qwen2","qwen2moe","qwen3","qwen3moe","gemma4"):
+        return None
+    def positive(n):
+        return type(n) is int and n > 0
+    layers = geometry.get("block_count")
+    if not positive(layers) or layers > 512:
+        return None
+    def heads(key):
+        v = geometry.get("attention."+key)
+        return v if isinstance(v,tuple) else (v,)*layers
+    q, kv = heads("head_count"), heads("head_count_kv")
+    if len(q)!=layers or len(kv)!=layers or any(
+            not positive(n) or not positive(k) or k>n or n%k for n,k in zip(q,kv)):
+        return None
+    width = geometry.get("embedding_length")
+    if not positive(width):
+        return None
+    implicit = width//q[0] if len(set(q))==1 and width%q[0]==0 else None
+    if geometry["arch"]=="gemma4":
+        implicit = None  # Gemma head dimensions need not equal embedding / heads
+    key = geometry.get("attention.key_length",implicit)
+    value = geometry.get("attention.value_length",implicit)
+    if not positive(key) or not positive(value):
+        return None
+    if geometry["arch"]=="gemma4":
+        sk,sv = geometry.get("attention.key_length_swa"),geometry.get("attention.value_length_swa")
+        if not positive(sk) or not positive(sv) or sk!=sv or key!=value:
+            return None
+        key,value = max(key,sk),max(value,sv)
+    # Reserve the widest layer even when KV heads vary. All admitted contexts
+    # are multiples of 256. Keep byte counts exactly representable in UI JSON.
+    estimate = context * layers * max(kv) * (key+value) * 2
+    h.require(estimate < 2**52,"HOLD_KV_SIZE")
+    return estimate
+
+
+def product_budget(model, host, context, cap_mib=None, *, geometry=None):
+    """Trial ceiling bounded by current OS headroom, never an allocator measurement."""
+    h.require(type(context) is int and context in CONTEXT_PROFILES,"HOLD_CONTEXT_PROFILE")
     margin,floors=h.margins(host,True)
-    allowance=512*h.MIB+(context-real.CONTEXT)*h.MIB
+    kv=kv_bytes(geometry,context)
+    extra=(context-real.CONTEXT)*h.MIB if kv is None else kv
+    allowance=512*h.MIB+extra
     minimum=((model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
     desired=((2*model.file_bytes+allowance+h.MIB-1)//h.MIB)*h.MIB
     available=min((margin[k] if h.integer(margin[k]) else 0) for k in ("ram","commit"))
     trial_available=max(0,available-STARTUP_CUSHION)
     cap=(min(desired,trial_available)//h.MIB)*h.MIB if cap_mib is None else cap_mib*h.MIB
     return dict(cap_bytes=cap,minimum_bytes=minimum,preferred_bytes=desired,
+                backend="LLAMA_CPP_B13667_CPU",architecture=(geometry or {}).get("arch"),
+                estimate_kind="LEGACY_UNKNOWN_GEOMETRY" if kv is None else "FULL_CONTEXT_F16_ENVELOPE",
+                estimated_kv_bytes=kv,context_tokens=context,model_file_bytes=model.file_bytes,
+                runtime_reserve_bytes=512*h.MIB,context_reserve_bytes=extra,
                 ram_available_bytes=host.get("ram"),commit_available_bytes=host.get("commit"),
                 ram_floor_bytes=floors["ram"],commit_floor_bytes=floors["commit"],
                 fit=minimum<=cap<=trial_available,startup_cushion_bytes=STARTUP_CUSHION,
                 available_after_floors_bytes=available,allocator_estimate="NOT_MEASURED")
 
 
-def resolve_profile(request, model, train, host, cap_mib=None):
+def resolve_profile(request, model, train, host, cap_mib=None, *, geometry=None):
     """Choose one context before launch; bytes are a conservative input hint,
     not a tokenizer. The runtime still tokenizes and enforces the exact bound.
     No truncation, hidden re-load or retry after admission.
@@ -90,7 +133,7 @@ def resolve_profile(request, model, train, host, cap_mib=None):
                 request.output_tokens<=min(2048,c//2) and c>=hint+request.output_tokens]
     h.require(bool(candidates),"HOLD_CONTEXT_AUTO_BOUND")
     for context in candidates:
-        if product_budget(model,host,context,cap_mib)["fit"]:
+        if product_budget(model,host,context,cap_mib,geometry=geometry)["fit"]:
             return replace(request,context_tokens=context)
     raise ValueError("HOLD_COLD_JOB_HEADROOM")
 
@@ -328,7 +371,7 @@ class CompletionRequest:
         # Leave explicit context headroom for special/control tokens.
         bound = (self.context_tokens or 4096) - self.output_tokens - 16
         h.require(bound > 0, "HOLD_CONTEXT_BOUND")
-        return h.Workload(h.identity(["alpha-product-v3",self.prompt if self.messages is None else self.messages,self.output_tokens,self.context_tokens,self.threads]),
+        return h.Workload(h.identity(["alpha-product-v4-kv",self.prompt if self.messages is None else self.messages,self.output_tokens,self.context_tokens,self.threads]),
                           bound, self.output_tokens)
 
 
@@ -476,11 +519,12 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                     hardware,volume=cpu_identity(host,work_host)
                     # Unknown declared context cannot enlarge the legacy envelope.
                     train=source.context_train
+                    geometry=source.kv_geometry
                     if not request.context_tokens:
                         host_memory=real.host_memory()
                         # Diagnostic of the smallest profile before selection.
-                        receipt["diagnostics"]["budget"]=product_budget(model,host_memory,real.CONTEXT,cap_mib)
-                        request=resolve_profile(request,model,train,host_memory,cap_mib)
+                        receipt["diagnostics"]["budget"]=product_budget(model,host_memory,real.CONTEXT,cap_mib,geometry=geometry)
+                        request=resolve_profile(request,model,train,host_memory,cap_mib,geometry=geometry)
                         work=request.workload()
                     h.require(request.context_tokens<=real.CONTEXT or
                               (h.integer(train) and request.context_tokens<=train),
@@ -497,7 +541,7 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                         diag=receipt["diagnostics"]
                         diag["latest_fit"]={k:current.get(k) for k in ("ram","ram_total","commit","storage")}
                         return current
-                    budget=product_budget(model,sample(),request.context_tokens,cap_mib)
+                    budget=product_budget(model,sample(),request.context_tokens,cap_mib,geometry=geometry)
                     receipt["diagnostics"]["budget"]=budget
                     receipt["context_tokens"]=request.context_tokens
                     receipt["max_tokens"]=request.output_tokens
@@ -640,7 +684,7 @@ def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_m
                             "cap_bytes","resource_scope","model_map","context_tokens")}
                         receipt.update(status="HOLD_NOT_RUN",release="HOLD_RELEASE_UNCONFIRMED",
                                        authority=False,real_dispatches=0,requests_inference=0,
-                                       neural_inference="NOT_RUN",load_ms=0,diagnostics={},
+                                       neural_inference="NOT_RUN",load_ms=0,diagnostics={"budget":dict(budget,at_admission=True)},
                                        max_tokens=request.output_tokens,turn=turn,load_kind="WARM")
                         progress("VERIFYING")
                         check_cancel(cancel)
