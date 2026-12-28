@@ -25,3 +25,6 @@ Bounded evolutionary search over six executable unary genes, crossover, mutation
 
 ## Cambrian
 Actual Euclidean modulo and subtraction GCD compete on 600 tasks with phase shift. Compare static, hindsight oracle, greedy, periodic exploration, sliding window and modeled routing fee; exact parity. Domain guard alternative. Loop counts not equal CPU costs. Synergies Navigator, Governor, Genetics, Antimatter; conflicts exploration overhead and nonstationarity. Hypothesis: ecological niches keyed by input structure, not global winner.
+
+## Endosymbiosis and ecological hypotheses
+Mycelium: distributed dependency/resource graph; Horizontal Gene Transfer: typed portable procedures; Metabolism: measured resource admission; Artificial Extinction: retire dominated strategies with rollback; Dormancy: SSD archival with revalidation; Endosymbiosis: fuse pure compatible pipelines. Executed dense map/filter/reduce fusion; effects, sparse semantics and predicate ordering constrain fusion. Supercompilation, partial evaluation and zero-copy across engines remain hypotheses.
