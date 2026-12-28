@@ -52,3 +52,6 @@ Shannon entropy is source-distribution dependent; Kolmogorov complexity is uncom
 
 ## Event Horizon
 Selective dependency evaluation and bounded threshold decisions; unknown on exhausted budget. Anytime control reference https://www.sciencedirect.com/science/article/pii/S0004370200000680. Gravity is dependency closure, Relativity hardware cost calibration pending. Blood contracts, Constitution bounds, Antimatter dead work, Genetics alternatives, Seed Bank and Hologram selective reconstruction, ELRAM budgets are hypotheses. Next: Cognitive Causality, minimal sufficient dependency proofs.
+
+## Cognitive Causality
+Dynamic branch dependency key, bounded FIFO reuse versus already sliced direct execution. Repeated and unique workloads expose tradeoffs. MoE routing is architectural, not arbitrary dense pruning: https://arxiv.org/abs/2101.03961 ; dense conversion requires accuracy-sparsity evaluation https://papers.neurips.cc/paper_files/paper/2024/file/4c2092ec0b1370cce3fb5965ab255fae-Paper-Conference.pdf. Carrier/Ripple/SPARK/Blood/Gravity/Event Horizon/Antimatter/Constitution/ELRAM mapping hypothetical. Next: Cognitive Atlas of Execution, trace reuse without changing neural semantics.
