@@ -46,3 +46,6 @@ Antibodies are counterexamples, vaccination replay before admission, quarantine 
 
 ## Cognitive Constitution
 Restricted interval certificate checker, version and operation budget, compositional bounds. PCC precedent: https://personal.utdallas.edu/~hamlen/Papers/necula97proofcarrying.pdf. Blood candidate for typed contracts, not compiled; Merkle identity, Immune counterexamples, Genetics candidates, Multiverse lineage, Seed Bank custody and ELRAM budgets are hypotheses. Next: Cognitive Physics of Information, quantify irreducible work and reject impossible claims.
+
+## Physics of Information
+Shannon entropy is source-distribution dependent; Kolmogorov complexity is uncomputable; no universal lossless shrinkage. Reference https://computationstructures.org/notes/index.html. Executed RLE/raw selection with bounded expansion; pseudorandom fixture is not proof of incompressibility. Gravity means dependency relevance, Relativity means hardware/workload cost, neither physical law. Blood contracts, Constitution bounds, Antimatter redundancy, Hologram and Seed Bank representations, Genetics discovery, ELRAM materialization are hypotheses. Next: Cognitive Event Horizon, cost-aware stopping and escalation.
