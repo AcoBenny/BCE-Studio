@@ -397,6 +397,22 @@
 - L35 G01 `docs_ann_test_product_settings_settingstests_test_save_failure_preserves_state`
 - L25 G01 `docs_ann_test_product_settings_settingstests_test_stale_path`
 
+## docs/nexus-x10/photosynthesis.js
+
+- L1–13:0 `run` (function_declaration)
+- L2–2:0 `run.work` (function_declaration)
+- L3–3:16 `run.check` (function_declaration)
+- L4–4:0 `run.simulate` (function_declaration)
+- L5–5:36 `run.<callback@5:36>` (arrow_function)
+- L6–6:14 `run.predict` (arrow_function)
+- L9–9:50 `run.<callback@9:50>` (arrow_function)
+- L9–9:82 `run.<callback@9:82>` (arrow_function)
+- L1 G01 `docs_nexus_x10_photosynthesis`
+- L1 G01 `docs_nexus_x10_photosynthesis_run`
+- L3 G01 `docs_nexus_x10_photosynthesis_run_check`
+- L4 G01 `docs_nexus_x10_photosynthesis_run_simulate`
+- L2 G01 `docs_nexus_x10_photosynthesis_run_work`
+
 ## research/bce-executable-memory/BCE-008-B/serve.py
 
 - L8–40:0 `serve` (FunctionDef)
