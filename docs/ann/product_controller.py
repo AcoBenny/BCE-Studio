@@ -1,4 +1,4 @@
-"""One real owned cold completion at a time; no synthetic provider or fallback."""
+"""Single-flight CPU controller with cold default and opt-in owned residency."""
 from pathlib import Path
 import threading
 import time
@@ -59,6 +59,54 @@ def choose(prompt, mode, role=None, allowed=None):
 
 
 class Controller:
+    IDLE_SECONDS = 90
+
+    def _release_session(self):
+        """Called under self.lock only when the generator is suspended."""
+        if self.idle_timer:
+            self.idle_timer.cancel()
+            self.idle_timer=None
+        if self.engine is None:
+            return not self.quarantined
+        engine,self.engine=self.engine,None
+        self.binding=None
+        release="HOLD_RELEASE_UNCONFIRMED"
+        try:
+            next(engine)
+        except StopIteration as end:
+            if isinstance(end.value,dict):
+                release=end.value.get("release",release)
+        except Exception:
+            pass
+        self.quarantined |= release!="OWNED_JOB_EXIT"
+        if self.task and self.task.get("release")=="OWNED_JOB_RESIDENT":
+            self.task.update(release=release,phase="HOLD" if self.quarantined else "UNLOADED")
+        return not self.quarantined
+
+    def _expire(self):
+        with self.lock:
+            if self.idle_timer is threading.current_thread():
+                self._release_session()
+
+    def _persistent_turn(self, config, request, cancel, emit, phase, activity):
+        engine=self.engine
+        self.engine=None
+        cold=engine is None
+        if cold:
+            engine=pilot._engine(config["archive"],config["models"][request.role],config["work"],
+                                 persistent=True,authorize=True,request=request,cancel=cancel,
+                                 policy_dir=config["policy"],emit=emit,phase=phase,activity=activity)
+        try:
+            result=next(engine) if cold else engine.send((request,cancel,emit,phase,activity))
+        except StopIteration as end:
+            self.binding=None
+            return end.value
+        with self.lock:
+            self.engine=engine
+            self.binding=(request.role,request.threads,result["context_tokens"])
+        return result
+
+
     def __init__(self, settings=None, *, workspace=None, runtime_root=None):
         self.settings=settings
         self.workspace=Path(workspace) if workspace is not None else None
@@ -66,6 +114,7 @@ class Controller:
         self.settings_status="SESSION_ONLY" if settings is None else "NOT_SAVED"
         self.lock=threading.RLock()
         self.bridge=bridge.OwnedLocalBridge()
+        self.engine=self.binding=self.idle_timer=None
         self.config=None
         self.task=None
         self.cancel=None
@@ -103,10 +152,10 @@ class Controller:
                                 "name":models[r].name if r in models else None,
                     "duplicate_path":r in models and sum(p==models[r] for p in models.values())>1} for r in ROLES},
                     "gpu":"HOLD_NO_ENGINE_GPU_ADMISSION","runtime":"LLAMA_CPP_B13667_CPU_ARCHIVE",
-                    "task":self._task_view(),"active":self.busy(),
+                    "resident":self.engine is not None,"task":self._task_view(),"active":self.busy(),
                     "memory_policy":"ADVISORY_ONLY","settings":self.settings_status,
                     "capabilities":{"CPU":"PINNED_RUNTIME_REQUIRED","GPU":"HOLD_NO_ENGINE_GPU_ADMISSION",
-                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_ONLY","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
+                        "AUTO":"CPU_ONLY_GPU_NOT_ADMITTED","chat":"NATIVE_TEMPLATE_REQUIRED","stream":"NATIVE_SSE_REQUIRED","residency":"COLD_DEFAULT_SESSION_OPT_IN","context_profiles":list(pilot.CONTEXT_PROFILES),"max_output":2048,"live_activity":"MEASURED_HOST_AND_HASH_PROGRESS","reasoning_summary":"OPTIONAL_EXPLICIT_PROVIDER_FIELD"}}
 
     def configuration(self):
         with self.lock:
@@ -124,6 +173,7 @@ class Controller:
         with self.lock:
             if self.busy() or self.closing or self.quarantined:
                 return hold("HOLD_CONTROLLER_OCCUPIED")
+            if not self._release_session():return hold("HOLD_RELEASE_UNCONFIRMED")
             try:
                 if type(body) is not dict or set(body)-{"archive","work_dir","models","policy_dir"}:
                     raise ValueError("HOLD_CONFIG")
@@ -213,10 +263,12 @@ class Controller:
             if self.config is None:
                 return hold("HOLD_NOT_CONFIGURED")
             try:
-                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream","context_tokens","threads"}:
+                if type(body) is not dict or set(body)-{"prompt","mode","role","allowed","max_tokens","device","authorize","messages","stream","context_tokens","threads","persistent"}:
                     raise ValueError("HOLD_REQUEST")
                 if body.get("authorize") is not True:
                     raise ValueError("HOLD_EXPLICIT_INFERENCE_AUTHORIZATION")
+                persistent=body.get("persistent",False)
+                if type(persistent) is not bool:raise ValueError("HOLD_REQUEST")
                 device=body.get("device","CPU")
                 if device=="GPU":raise ValueError("HOLD_NO_ENGINE_GPU_ADMISSION")
                 if device not in ("CPU","AUTO"):raise ValueError("HOLD_DEVICE_SELECTION")
@@ -236,6 +288,12 @@ class Controller:
             except (ValueError,TypeError,KeyError,UnicodeError) as exc:
                 why=str(exc)
                 return hold(why if re.fullmatch("HOLD_[A-Z0-9_]+",why) else "HOLD_REQUEST")
+            if self.engine is not None:
+                if persistent and self.binding[:2]==(role,request.threads) and request.context_tokens in (0,self.binding[2]):
+                    self.idle_timer.cancel()
+                    self.idle_timer=None
+                elif not self._release_session():
+                    return hold("HOLD_RELEASE_UNCONFIRMED")
             taskid=uuid.uuid4().hex
             self.cancel=threading.Event()
             self.task_at=self.phase_at=self.activity_at=time.monotonic()
@@ -244,11 +302,11 @@ class Controller:
                            real_dispatches=None,authority=False,stream_text="",streaming=request.stream,
                            phase="VERIFYING",context_tokens=request.context_tokens,max_tokens=request.output_tokens,
                            activity={},telemetry={},stream_chunks=0)
-            self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel))
+            self.thread=threading.Thread(target=self._execute,args=(taskid,self.config,request,self.cancel,persistent))
             self.thread.start()
             return dict(self.task)
 
-    def _execute(self, taskid, config, request, cancel):
+    def _execute(self, taskid, config, request, cancel, persistent=False):
         monitor_stop=threading.Event()
         def monitor():
             before=None
@@ -292,17 +350,21 @@ class Controller:
                         if "gpu_os" in data:self.task["gpu_os"]=copy.deepcopy(data["gpu_os"])
                         if "diagnostics" in data:self.task["diagnostics"]=copy.deepcopy(data["diagnostics"])
                         if "step" in data:self.activity_at=time.monotonic()
-            r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
+            if persistent:
+                r=self._persistent_turn(config,request,cancel,emit if request.stream else None,phase,activity)
+            else:
+                r=self.bridge.generate(config["archive"],config["models"][request.role],config["work"],
                                    request=request,cancel=cancel,policy_dir=config["policy"],emit=emit if request.stream else None,phase=phase,activity=activity)
             # Retain only necessary UI fields; never export prompts, responses or private paths.
-            view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms",
+            view={k:r[k] for k in ("status","reason","real_dispatches","neural_inference","release","load_ms","load_kind","turn","turn_ms",
                     "wall_us","memory","policy","policy_observation","model_sha256","map_sha256","runtime_sha256",
                     "resource_scope","chat_template","model_map","diagnostics","context_tokens","max_tokens","phase") if k in r}
-            if r.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and r.get("release")=="OWNED_JOB_EXIT":
+            resident=persistent and r.get("status")=="SESSION_COMPLETION_RESIDENT" and r.get("release")=="OWNED_JOB_RESIDENT"
+            if resident or (r.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and r.get("release")=="OWNED_JOB_EXIT"):
                 view["completion"]=r["completion"]
                 elapsed=r.get("wall_us")
                 view["tokens_per_second"]=round(r["completion"]["tokens_predicted"]*1e6/elapsed,2) if elapsed else None
-                view["observation_export"]=self._observe(config,r)
+                view["observation_export"]="SESSION_ONLY" if resident else self._observe(config,r)
             elif r.get("release") not in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED"):
                 with self.lock:
                     self.quarantined=True
@@ -319,7 +381,16 @@ class Controller:
                 self.task["elapsed_ms"]=round((time.monotonic()-self.task_at)*1000)
                 self.task["activity"]={}
                 self.task.pop("live_process",None)
-                if view["status"]!="PILOT_COMPLETION_RELEASE_PASS":
+                if self.engine is not None:
+                    if self.closing or cancel.is_set() or self.quarantined:
+                        self._release_session()
+                        self.task.update(status="HOLD_SESSION_STOPPED",phase="HOLD",stream_text="")
+                        self.task.pop("completion",None)
+                    else:
+                        self.idle_timer=threading.Timer(self.IDLE_SECONDS,self._expire)
+                        self.idle_timer.daemon=True
+                        self.idle_timer.start()
+                if view["status"] not in ("PILOT_COMPLETION_RELEASE_PASS","SESSION_COMPLETION_RESIDENT"):
                     self.task["stream_text"]=""
 
     @staticmethod
@@ -356,6 +427,9 @@ class Controller:
 
     def stop(self):
         with self.lock:
+            if self.engine is not None and self.idle_timer is not None:
+                ok=self._release_session()
+                return {"status":"UNLOADED" if ok else "HOLD_RELEASE_UNCONFIRMED","release":self.task["release"]}
             if self.busy():
                 self.cancel.set()
                 return {"status":"STOP_REQUESTED","release":"PENDING"}
@@ -368,6 +442,7 @@ class Controller:
             thread=self.thread
         if thread:
             thread.join()  # worker owns handles; never abandon it on shutdown
+        with self.lock:self._release_session()
         return self.status()
 
     def wait(self, taskid, seconds=1000):

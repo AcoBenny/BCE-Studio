@@ -50,7 +50,7 @@ function display(s){
     }
     for(const cb of $("allow").querySelectorAll("input")){cb.disabled=!available.includes(cb.value);if(cb.disabled)cb.checked=false;}
   }
-  $("send").disabled=active||!configured||sending;$("clear").disabled=active||sending;$("stop").disabled=!active;
+  $("send").disabled=active||!configured||sending;$("clear").disabled=active||sending;$("stop").disabled=!active&&!s.resident;
   $("config").querySelectorAll("input,button").forEach(el=>el.disabled=active||s.status==="HOLD_RELEASE_UNCONFIRMED");
   const t=s.task||{};
   $("route").textContent=t.role?t.role+" · "+(t.device||"CPU")+" · "+(t.selection||""): "Nicio rută activă";
@@ -86,6 +86,7 @@ function display(s){
   metric("Configurare",s.settings||"—");
   metric("RAM proces",t.memory?.private_bytes!=null?Math.round(t.memory.private_bytes/1048576)+" MiB":"—");
   metric("VRAM","—");
+  if(t.load_kind)metric("Sesiune CPU",t.load_kind+" · #"+t.turn+" · "+t.turn_ms+" ms total");
   metric("Încărcare",t.load_ms!=null?t.load_ms+" ms":"—");
   metric("Tokeni/s",t.tokens_per_second??"—");
   metric("Policy Memory",t.policy?.status||"—");
@@ -101,7 +102,7 @@ function display(s){
   if(t.id&&t.status!=="EXECUTION_PENDING"&&seen!==t.id){
     seen=t.id;
     if(partialBubble){partialBubble.remove();partialBubble=null;}
-    if(t.completion&&t.status==="PILOT_COMPLETION_RELEASE_PASS"){
+    if(t.completion&&["PILOT_COMPLETION_RELEASE_PASS","SESSION_COMPLETION_RESIDENT"].includes(t.status)){
       bubble("BCE · "+t.role,t.completion.response,"assistant");
       if(pendingTurn?.id===t.id&&pendingTurn.context){
         historyMessages.push({role:"user",content:pendingTurn.prompt},{role:"assistant",content:t.completion.response});
@@ -133,6 +134,7 @@ $("message").addEventListener("submit",async e=>{
   const prompt=$("prompt").value;const mode=$("mode").value;
   const context=$("chat-mode").value==="context";
   const body={mode,context_tokens:Number($("context-size").value),threads:Number($("threads").value),max_tokens:Number($("max").value),device:$("device").value,authorize:true,stream:$("stream").checked};
+  if($("persistent").checked)body.persistent=true;
   if(context)body.messages=[...historyMessages,{role:"user",content:prompt}];else body.prompt=prompt;
   if(mode==="manual")body.role=$("role").value;
   if(mode==="hybrid")body.allowed=[...$("allow").querySelectorAll("input:checked")].map(x=>x.value);

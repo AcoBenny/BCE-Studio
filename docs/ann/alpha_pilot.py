@@ -1,4 +1,4 @@
-"""ANS-11: one real, bounded owner-local llama.cpp CPU pilot; no acquisition or retry."""
+"""Bounded Windows CPU engine. Cold pilot and opt-in persistent product path."""
 import argparse
 import ctypes as C
 from ctypes import wintypes as W
@@ -373,7 +373,22 @@ def cancellable_post(port, key, path, body, cancel, job, *, emit=None, tick=None
 
 def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
               policy_dir=None, request=None, cancel=None, emit=None, phase=None, activity=None):
-    """No new provider or model acquisition. One cold load + one small completion."""
+    """Cold-only route. Return only after cleanup, as in Alpha 2.3."""
+    engine = _engine(archive, model_path, work_dir, authorize=authorize, cap_mib=cap_mib,
+                     policy_dir=policy_dir, request=request, cancel=cancel, emit=emit,
+                     phase=phase, activity=activity, persistent=False)
+    try:
+        next(engine)
+    except StopIteration as end:
+        return end.value
+    engine.close()
+    raise RuntimeError("HOLD_UNEXPECTED_RESIDENCY")
+
+
+def _engine(archive, model_path, work_dir, *, persistent, authorize=False, cap_mib=None,
+            policy_dir=None, request=None, cancel=None, emit=None, phase=None, activity=None):
+    """One owned Job. Only the persistent controller may suspend between turns."""
+    turn_start = time.monotonic()
     receipt=dict(schema=SCHEMA,status="HOLD_NOT_RUN",provider="LLAMA_CPP_B13667_CPU",
                  role="Rapid",roster="ONE_MODEL_RAPID_ONLY",selection="MANUAL",origin="LOCAL_OWNER_PILOT",requests_inference=0,
                  real_dispatches=0,neural_inference="NOT_RUN",authority=False,release="NOT_STARTED",
@@ -541,55 +556,102 @@ def run_pilot(archive, model_path, work_dir, *, authorize=False, cap_mib=None,
                         h.require(real.json_reply(code,data).get("status")=="ok","HOLD_MODEL_HEALTH")
                         break
                     receipt["load_ms"]=round((time.monotonic()-start)*1000)
-                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    loaded=real.loaded_model(real.json_reply(*real.get(port,key,"/v1/models")),alias)
-                    if request is not None and request.context_tokens>real.CONTEXT:
-                        h.require(h.integer(loaded.get("n_ctx_train")) and loaded["n_ctx_train"]>=request.context_tokens,"HOLD_RUNTIME_CONTEXT_UNVERIFIED")
-                    progress("TOKENIZING")
-                    witness=pilot.process_witness(proc.pid,runtime)
-                    h.require(witness["status"]=="PROCESS_IMAGE_FILE_MATCH","HOLD_PROCESS_WITNESS")
-                    source.check(full=True)
-                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    real.counters(*real.get(port,key,"/metrics"))
-                    h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    if request is not None and request.messages is not None:
-                        # Runtime-native template only; do not guess a model format.
-                        templated=cancellable_post(port,key,"/apply-template",{"messages":request.messages},cancel,job)
-                        prompt=templated.get("prompt")
-                        h.require(type(prompt) is str and 0<len(prompt.encode("utf-8"))<=32768,"HOLD_CHAT_TEMPLATE")
-                        receipt["chat_template"]="RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED"
+                    loaded_threads = request.threads if persistent else None
+                    turn = 1
+                    while True:
+                        if persistent:
+                            check_cancel(cancel)
+                            assert_guard(job,cap)
+                            remaining_fit(sample(),job.sample(),cap)
+                            h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                            h.require(real.json_reply(*real.get(port,key,"/health")).get("status")=="ok","HOLD_MODEL_HEALTH")
                         h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    token_body={"content":prompt,"add_special":True}
-                    if request is not None and request.messages is not None:token_body["parse_special"]=True
-                    tokens=cancellable_post(port,key,"/tokenize",token_body,cancel,job).get("tokens")
-                    h.require(type(tokens) is list and 0<len(tokens)<=work.prompt_tokens
-                              and all(h.integer(t) for t in tokens),"HOLD_PROMPT_TOKEN_BOUND")
-                    assert_guard(job,cap)
-                    remaining_fit(sample(),job.sample(),cap)
-                    h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
-                    source.check();runtime.check()
-                    check_cancel(cancel)
-                    streaming=request is not None and request.stream
-                    h.require(not streaming or callable(emit),"HOLD_STREAM_SINK")
-                    progress("GENERATING")
-                    receipt["requests_inference"]=1
-                    receipt["real_dispatches"]=None  # unknown until a valid completion is observed
-                    receipt["neural_inference"]="ATTEMPTED"
-                    t=time.perf_counter()
-                    payload={"prompt":tokens if request is not None and request.messages is not None else prompt,"n_predict":work.output_tokens,"temperature":0,"seed":1,"stream":streaming,"cache_prompt":False}
-                    live_options={"tick":job_activity} if activity is not None else {}
-                    if streaming:
-                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,emit=emit,**live_options)
-                    else:
-                        reply=cancellable_post(port,key,"/completion",payload,cancel,job,**live_options)
-                    completion=validate_completion(reply,work)
-                    elapsed=round((time.perf_counter()-t)*1_000_000)
-                    receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
-                                   completion=completion,wall_us=max(1,elapsed),
-                                   memory=job.sample(),process_witness=witness["status"],
-                                   policy_observation="HOLD_NO_INDEPENDENT_EXACT_EQUIVALENCE")
-                    event(step="VERIFYING_RESULT")
-                    source.check(full=True);runtime.check(full=True)
+                        loaded=real.loaded_model(real.json_reply(*real.get(port,key,"/v1/models")),alias)
+                        if request is not None and request.context_tokens>real.CONTEXT:
+                            h.require(h.integer(loaded.get("n_ctx_train")) and loaded["n_ctx_train"]>=request.context_tokens,"HOLD_RUNTIME_CONTEXT_UNVERIFIED")
+                        progress("TOKENIZING")
+                        witness=pilot.process_witness(proc.pid,runtime)
+                        h.require(witness["status"]=="PROCESS_IMAGE_FILE_MATCH","HOLD_PROCESS_WITNESS")
+                        source.check(full=True)
+                        if persistent:
+                            runtime.check(full=True)
+                        h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                        real.counters(*real.get(port,key,"/metrics"))
+                        h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                        if request is not None and request.messages is not None:
+                            # Runtime-native template only; do not guess a model format.
+                            templated=cancellable_post(port,key,"/apply-template",{"messages":request.messages},cancel,job)
+                            prompt=templated.get("prompt")
+                            h.require(type(prompt) is str and 0<len(prompt.encode("utf-8"))<=32768,"HOLD_CHAT_TEMPLATE")
+                            receipt["chat_template"]="RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED"
+                            h.require(listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                        token_body={"content":prompt,"add_special":True}
+                        if request is not None and request.messages is not None:token_body["parse_special"]=True
+                        tokens=cancellable_post(port,key,"/tokenize",token_body,cancel,job).get("tokens")
+                        h.require(type(tokens) is list and 0<len(tokens)<=work.prompt_tokens
+                                  and all(h.integer(t) for t in tokens),"HOLD_PROMPT_TOKEN_BOUND")
+                        assert_guard(job,cap)
+                        remaining_fit(sample(),job.sample(),cap)
+                        h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_LISTENER_OWNER")
+                        source.check();runtime.check()
+                        check_cancel(cancel)
+                        streaming=request is not None and request.stream
+                        h.require(not streaming or callable(emit),"HOLD_STREAM_SINK")
+                        progress("GENERATING")
+                        receipt["requests_inference"]=1
+                        receipt["real_dispatches"]=None  # unknown until a valid completion is observed
+                        receipt["neural_inference"]="ATTEMPTED"
+                        t=time.perf_counter()
+                        payload={"prompt":tokens if request is not None and request.messages is not None else prompt,"n_predict":work.output_tokens,"temperature":0,"seed":1,"stream":streaming,"cache_prompt":False}
+                        live_options={"tick":job_activity} if activity is not None else {}
+                        if streaming:
+                            reply=cancellable_post(port,key,"/completion",payload,cancel,job,emit=emit,**live_options)
+                        else:
+                            reply=cancellable_post(port,key,"/completion",payload,cancel,job,**live_options)
+                        completion=validate_completion(reply,work)
+                        elapsed=round((time.perf_counter()-t)*1_000_000)
+                        receipt.update(neural_inference="COMPLETION_OBSERVED",real_dispatches=1,
+                                       completion=completion,wall_us=max(1,elapsed),
+                                       memory=job.sample(),process_witness=witness["status"],
+                                       policy_observation="HOLD_NO_INDEPENDENT_EXACT_EQUIVALENCE")
+                        event(step="VERIFYING_RESULT")
+                        source.check(full=True);runtime.check(full=True)
+                        if not persistent:
+                            break
+                        check_cancel(cancel)
+                        assert_guard(job,cap)
+                        remaining_fit(sample(),job.sample(),cap)
+                        h.require(proc.alive() and listener_is_owned(port,proc.pid),"HOLD_SESSION_LOST")
+                        receipt.update(status="SESSION_COMPLETION_RESIDENT",release="OWNED_JOB_RESIDENT",
+                                       phase="RESIDENT",turn=turn,load_kind="COLD" if turn==1 else "WARM",
+                                       turn_ms=round((time.monotonic()-turn_start)*1000))
+                        # No worker callbacks while idle or during timer-driven disposal.
+                        phase=activity=emit=None
+                        incoming = yield dict(receipt)
+                        if incoming is None:
+                            break
+                        turn_start=time.monotonic()
+                        turn+=1
+                        request,cancel,emit,phase,activity=incoming
+                        # Original lease covers the fixed process envelope until verified exit.
+                        # Never carry a previous completion, policy binding or dispatch into a new turn.
+                        receipt={k:receipt[k] for k in ("schema","provider","role","model_sha256",
+                            "map_sha256","runtime_sha256","hardware_sha256","volume_sha256",
+                            "cap_bytes","resource_scope","model_map","context_tokens")}
+                        receipt.update(status="HOLD_NOT_RUN",release="HOLD_RELEASE_UNCONFIRMED",
+                                       authority=False,real_dispatches=0,requests_inference=0,
+                                       neural_inference="NOT_RUN",load_ms=0,diagnostics={},
+                                       max_tokens=request.output_tokens,turn=turn,load_kind="WARM")
+                        progress("VERIFYING")
+                        check_cancel(cancel)
+                        h.require(request.role==role and request.threads==loaded_threads
+                                  and request.context_tokens in (0,receipt["context_tokens"]),"HOLD_SESSION_PROFILE")
+                        request=replace(request,context_tokens=receipt["context_tokens"])
+                        work=request.workload()
+                        prompt=request.prompt
+                        if request.messages is not None:
+                            h.require(source.has_chat_template,"HOLD_MODEL_CHAT_TEMPLATE_MISSING")
+                    receipt["release"]="HOLD_RELEASE_UNCONFIRMED"
                     receipt["status"]="PILOT_COMPLETION_PENDING_RELEASE"
                 finally:
                     progress("RELEASING")
