@@ -82,3 +82,6 @@ Prior Graphify run 52352139895 SUCCESS. Executed selection.js, raw timings saved
 
 ## Immune System
 Graphify 52352375990 SUCCESS at e7ab3475bc95571263c224e779af33bc8098084e. Initial fixture failed because first counterexample killed two mutants; corrected inputs isolate defects. Executed immunity.js and saved raw evidence. Three sequential counterexample cycles for one family; not full cycles per mechanism. No independent QA or persistent transfer. Prior obligations retained. Graphify refresh required.
+
+## Constitution
+Graphify 52352670627 SUCCESS at 2c60cd365150e6a7f80e1fec7281dfe325f5b708. Executed constitution.js and saved evidence. Restricted interval certificate, three attacks and exhaustive 101 inputs; no general proof, hash binding, Blood execution or full triple cycles. Prior obligations retained. Graphify refresh required.
