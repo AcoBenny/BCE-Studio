@@ -43,8 +43,12 @@ def publish(reg,label,d,deps=(),a=2,b=3):
     return key
 
 def offline_edit(root,sql,args=()):
-    with sqlite3.connect(Path(root)/DB) as db:
-        db.execute(sql,args)
+    db=sqlite3.connect(Path(root)/DB)
+    try:
+        with db:
+            db.execute(sql,args)
+    finally:
+        db.close()
 
 class CrashRegistry(Registry):
     armed=False

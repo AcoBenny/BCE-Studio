@@ -35,7 +35,7 @@ jobs:
           test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g04-tests.request)"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_cell.py)" = "81bfa59e4e98e1fdd8cf79090f1a8762e5fec78b"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/bounded_registry.py)" = "848adb59a1375df4a8dbf54771d9498dbfe4988a"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_bounded_registry.py)" = "3763394e04170346bd8732d66c1302c936172554"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_bounded_registry.py)" = "793c0428cc2f64b951648c0f6117517d2ccb8428"
           echo "G04_CUSTODY=PASS commit=$GITHUB_SHA"
           sha256sum docs/nexus-x10/genesis/{exact_cell,bounded_registry,test_bounded_registry}.py
       - name: Linux custody tests
