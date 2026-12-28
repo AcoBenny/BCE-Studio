@@ -1,0 +1,58 @@
+{
+  "parity": 528384,
+  "fullBytes": 2498631,
+  "sharedBytes": 82479,
+  "chunks": 192,
+  "samples": [
+    {
+      "full": 16,
+      "shared": 33
+    },
+    {
+      "shared": 26,
+      "full": 14
+    },
+    {
+      "full": 15,
+      "shared": 30
+    },
+    {
+      "shared": 29,
+      "full": 19
+    },
+    {
+      "full": 32,
+      "shared": 42
+    },
+    {
+      "shared": 34,
+      "full": 27
+    },
+    {
+      "full": 21,
+      "shared": 30
+    }
+  ],
+  "checks": [
+    {
+      "n": "parent mutation",
+      "b": 9,
+      "g": 0,
+      "w": 0
+    },
+    {
+      "n": "missing parent",
+      "b": false,
+      "g": true,
+      "w": true
+    },
+    {
+      "n": "invalid offset",
+      "b": false,
+      "g": true,
+      "w": true
+    }
+  ],
+  "sink": -42,
+  "scope": "both parse entire JSON and materialize all generations; no cryptographic Merkle, SSD, parallel evolution or adaptive selection; three scoped guards, not full cycles"
+}
