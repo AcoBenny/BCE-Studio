@@ -31,3 +31,6 @@ Mycelium: distributed dependency/resource graph; Horizontal Gene Transfer: typed
 
 ## Cognitive Photosynthesis
 Idle-time synthesis, prefetch and anticipatory compilation are candidates only when expected avoided foreground cost exceeds preparation, retention and invalidation costs. ELRAM budgets retention, SPARK selects candidates, Genetics synthesizes, Dormancy archives, Blood could compile typed pure procedures. Fixture executes deterministic work with modeled idle/confidence admissions; no real energy or scheduler evidence. Explore Cognitive Seasons: decay, renewal, resource-aware hibernation.
+
+## Seasons and Seed Bank
+Seasons: bounded hot/cold tiers, modeled transition costs; scan benefits, permanent shift loses. Seed Bank: versioned bounded generative recipes, exact regeneration, compare materialization against raw parse. Blood compilation, Genetics discovery, Hologram compression, ELRAM archival and Antimatter deduplication are candidate integrations. Merkle verification, physical SSD and native compilation pending. Next: Cognitive Fossil Record, provenance and resurrection of procedures.
