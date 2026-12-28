@@ -88,3 +88,6 @@ Graphify 52352670627 SUCCESS at 2c60cd365150e6a7f80e1fec7281dfe325f5b708. Execut
 
 ## Physics of Information
 Graphify 52353052051 SUCCESS at 9eac592024c662d850373017ae8c81099051b2e9. Executed information_physics.js, raw evidence saved; RLE/raw comparison and expansion guard, no SSD, selective DAG execution or full triple cycles. Prior provenance obligations retained. Graphify refresh required.
+
+## Event Horizon
+Graphify 52353415073 SUCCESS at c51ad7e500bc565832dcf2c74a245817dd15202f. Executed event_horizon.js, saved evidence. Fixed DAG and threshold fixture; digit precondition not enforced; no hardware calibration, neural escalation or full triple cycles. Prior obligations retained. Graphify refresh required.
