@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "raw": 234004,
+      "packed": 2473,
+      "kind": "rle",
+      "samples": [
+        {
+          "raw": 14,
+          "packed": 45
+        },
+        {
+          "packed": 47,
+          "raw": 14
+        },
+        {
+          "raw": 12,
+          "packed": 48
+        },
+        {
+          "packed": 47,
+          "raw": 13
+        },
+        {
+          "raw": 14,
+          "packed": 47
+        },
+        {
+          "packed": 41,
+          "raw": 14
+        },
+        {
+          "raw": 11,
+          "packed": 52
+        }
+      ]
+    },
+    {
+      "raw": 234092,
+      "packed": 234092,
+      "kind": "raw",
+      "samples": [
+        {
+          "raw": 18,
+          "packed": 19
+        },
+        {
+          "packed": 15,
+          "raw": 19
+        },
+        {
+          "raw": 17,
+          "packed": 16
+        },
+        {
+          "packed": 16,
+          "raw": 17
+        },
+        {
+          "raw": 16,
+          "packed": 15
+        },
+        {
+          "packed": 16,
+          "raw": 16
+        },
+        {
+          "raw": 18,
+          "packed": 19
+        }
+      ]
+    }
+  ],
+  "parity": 131072,
+  "checks": {
+    "fallback": true,
+    "expansionRejected": true
+  },
+  "scope": "JSON RLE, deterministic pseudorandom not incompressible, decoder excluded, no SSD or full triple cycles"
+}
