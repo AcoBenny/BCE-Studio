@@ -36,6 +36,9 @@
 ## .github/workflows/genesis-g05-tests.yml
 
 
+## .github/workflows/genesis-g07-tests.yml
+
+
 ## app/alpha/Start_BCE_Reuse.cmd
 
 
@@ -441,6 +444,79 @@
 - L1 G01 `docs_nexus_x10_fossil`
 - L1 G01 `docs_nexus_x10_fossil_run`
 - L4 G01 `docs_nexus_x10_fossil_run_restore`
+
+## docs/nexus-x10/genesis/test_ripple_invalidation.py
+
+- L14–297:0 `RippleTests` (ClassDef)
+- L15–23:4 `RippleTests.setUp` (FunctionDef)
+- L25–28:4 `RippleTests.source` (FunctionDef)
+- L30–32:4 `RippleTests.change` (FunctionDef)
+- L34–36:4 `RippleTests.apply` (FunctionDef)
+- L38–39:4 `RippleTests.cell` (FunctionDef)
+- L41–42:4 `RippleTests.dep` (FunctionDef)
+- L44–46:4 `RippleTests.miss` (FunctionDef)
+- L48–50:4 `RippleTests.reopen` (FunctionDef)
+- L52–57:4 `RippleTests.image` (FunctionDef)
+- L59–63:4 `RippleTests.reject_unchanged` (FunctionDef)
+- L65–84:4 `RippleTests.test_exact_transitive_diamond_and_unrelated` (FunctionDef)
+- L86–106:4 `RippleTests.test_alternative_producer_retires_absence_and_range` (FunctionDef)
+- L108–117:4 `RippleTests.test_multi_root_union_and_negative_retired_once` (FunctionDef)
+- L119–130:4 `RippleTests.test_aba_revisions_not_reusable` (FunctionDef)
+- L132–139:4 `RippleTests.test_retire_reactivate_aba_and_tombstone_guard` (FunctionDef)
+- L141–151:4 `RippleTests.test_noop_preserves_revision_clock_and_negatives` (FunctionDef)
+- L153–161:4 `RippleTests.test_negative_reattest_separate_transaction` (FunctionDef)
+- L163–170:4 `RippleTests.test_explicit_range_revision_invalidates_only_dependents` (FunctionDef)
+- L172–175:4 `RippleTests.test_missing_dependency_no_receipt_and_missing_retire_refused` (FunctionDef)
+- L177–186:4 `RippleTests.test_cycles_rejected_and_valid_graph_still_invalidates` (FunctionDef)
+- L188–193:4 `RippleTests.test_fanout_boundary_and_atomic_hold` (FunctionDef)
+- L195–204:4 `RippleTests.test_stream_counts_duplicate_edges` (FunctionDef)
+- L206–211:4 `RippleTests.test_negative_scan_stream_bound` (FunctionDef)
+- L213–220:4 `RippleTests.test_node_cap_includes_negative_roots` (FunctionDef)
+- L222–239:4 `RippleTests.test_injected_failure_after_drop_and_first_revision_rolls_back` (FunctionDef)
+- L229–233:8 `RippleTests.test_injected_failure_after_drop_and_first_revision_rolls_back.fail` (FunctionDef)
+- L241–253:4 `RippleTests.test_budget_failure_after_full_plan_rolls_back` (FunctionDef)
+- L246–248:8 `RippleTests.test_budget_failure_after_full_plan_rolls_back.fail` (FunctionDef)
+- L255–258:4 `RippleTests.test_bad_second_change_no_partial_first_change` (FunctionDef)
+- L260–263:4 `RippleTests.test_scope_and_snapshot_guard` (FunctionDef)
+- L265–269:4 `RippleTests.test_forged_source_cell_and_duplicate_change` (FunctionDef)
+- L271–283:4 `RippleTests.test_bounds_and_malformed` (FunctionDef)
+- L285–297:4 `RippleTests.test_actual_original_fcr_fixture_not_modified_on_refusal_or_apply` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_ripple_invalidation`
+- L1 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rationale_1`
+- L14 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests`
+- L34 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_apply`
+- L38 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_cell`
+- L30 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_change`
+- L41 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_dep`
+- L52 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_image`
+- L44 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_miss`
+- L59 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_reject_unchanged`
+- L48 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_reopen`
+- L15 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_setup`
+- L25 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_source`
+- L119 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_aba_revisions_not_reusable`
+- L285 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_actual_original_fcr_fixture_not_modified_on_refusal_or_apply`
+- L86 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_alternative_producer_retires_absence_and_range`
+- L255 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_bad_second_change_no_partial_first_change`
+- L271 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_bounds_and_malformed`
+- L241 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_budget_failure_after_full_plan_rolls_back`
+- L246 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_budget_failure_after_full_plan_rolls_back_fail`
+- L177 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_cycles_rejected_and_valid_graph_still_invalidates`
+- L65 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_exact_transitive_diamond_and_unrelated`
+- L163 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_explicit_range_revision_invalidates_only_dependents`
+- L188 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_fanout_boundary_and_atomic_hold`
+- L265 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_forged_source_cell_and_duplicate_change`
+- L222 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_injected_failure_after_drop_and_first_revision_rolls_back`
+- L229 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_injected_failure_after_drop_and_first_revision_rolls_back_fail`
+- L172 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_missing_dependency_no_receipt_and_missing_retire_refused`
+- L108 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_multi_root_union_and_negative_retired_once`
+- L153 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_negative_reattest_separate_transaction`
+- L206 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_negative_scan_stream_bound`
+- L213 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_node_cap_includes_negative_roots`
+- L141 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_noop_preserves_revision_clock_and_negatives`
+- L132 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_retire_reactivate_aba_and_tombstone_guard`
+- L260 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_scope_and_snapshot_guard`
+- L195 G01 `docs_nexus_x10_genesis_test_ripple_invalidation_rippletests_test_stream_counts_duplicate_edges`
 
 ## docs/nexus-x10/genetics.js
 

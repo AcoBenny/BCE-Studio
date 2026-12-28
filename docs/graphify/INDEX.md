@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1517 |
+| docs | 1558 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -228,10 +228,12 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/carrier_demand.py` — 20 / 58
 - `docs/nexus-x10/genesis/exact_cache.py` — 26 / 83
 - `docs/nexus-x10/genesis/exact_cell.py` — 55 / 187
+- `docs/nexus-x10/genesis/ripple_invalidation.py` — 5 / 14
 - `docs/nexus-x10/genesis/test_bounded_registry.py` — 57 / 224
 - `docs/nexus-x10/genesis/test_carrier_demand.py` — 46 / 127
 - `docs/nexus-x10/genesis/test_exact_cache.py` — 46 / 212
 - `docs/nexus-x10/genesis/test_exact_cell.py` — 53 / 248
+- `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
 - `docs/nexus-x10/genetics.js` — 3 / 3
 - `docs/nexus-x10/genome_experiment.js` — 5 / 7
 - `docs/nexus-x10/hologram.js` — 3 / 3

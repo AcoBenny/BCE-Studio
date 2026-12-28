@@ -395,6 +395,16 @@
 - L152 G01 `docs_nexus_x10_genesis_carrier_demand_session`
 - L39 G01 `docs_nexus_x10_genesis_carrier_demand_sha`
 
+## docs/nexus-x10/genesis/ripple_invalidation.py
+
+- L19–134:0 `apply_delta` (FunctionDef)
+- L75–78:8 `apply_delta.charge` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_ripple_invalidation`
+- L19 G01 `docs_nexus_x10_genesis_ripple_invalidation_apply_delta`
+- L75 G01 `docs_nexus_x10_genesis_ripple_invalidation_apply_delta_charge`
+- L1 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_1`
+- L21 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_21`
+
 ## docs/nexus-x10/genome_experiment.js
 
 - L1–18:0 `run` (function_declaration)
