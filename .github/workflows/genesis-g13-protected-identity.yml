@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '63c74a69561db2b2a40b04b167174d2a83d1ee0b' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G13-PROBE-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'ebafc6891c29a65408578bd00fe405d373a77ff8' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G13-PROBE-REQUEST')
     runs-on: windows-2022
     timeout-minutes: 10
     env:
@@ -29,6 +29,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
             /docs/nexus-x10/genesis/.gitattributes
             /docs/nexus-x10/genesis/protected_identity_probe.py
             /docs/nexus-x10/genesis/test_protected_identity_probe.py
@@ -43,7 +44,8 @@ jobs:
           test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/protected_identity_probe.py)" = "733b09ea3ab9e0756e71244041e9ff39a74eeca4"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_protected_identity_probe.py)" = "b83dbbd8bfd5b1b144f7e1a3a33307b9db6c93cc"
-          echo "G13_CUSTODY=PASS commit=$GITHUB_SHA files=3"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          echo "G13_CUSTODY=PASS commit=$GITHUB_SHA files=4"
       - name: Native exclusion and lifecycle gate
         shell: pwsh
         run: |
