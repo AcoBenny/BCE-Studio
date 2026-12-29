@@ -1,0 +1,156 @@
+{
+  "stage": "GENESIS G11",
+  "status": "PASS_IN_RESTRICTED_SCOPE",
+  "real_model_admission": "HOLD",
+  "runtime_status": "NOT_ADMITTED",
+  "parent": "622568a64a3a0eced57fa7b08636b5a81450edd9",
+  "source": "76556b97a87a926b5879283329f5641fa0179000",
+  "source_pins": {
+    "docs/ann/model_map.py": "c08a1277bf2d00118c10cb518f98514afe995e23",
+    "docs/ann/test_model_map.py": "d803d30ced6a12ba6cd00a6de72c079a742b9056",
+    "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py": "3859ccc29bf6a1063ad02adb105f559f537369ab",
+    "research/bce-executable-memory/BCE-FCR015/conversion_contracts.py": "d19ef6d389678bd569a38ba08ce5508eadd4fa90",
+    "docs/nexus-x10/genesis/atlas_adapter.py": "c11d9ed294c3fc68710b793d3b303eaace4a5d52",
+    "docs/nexus-x10/genesis/test_atlas_adapter.py": "feca7cea307ecf4226be0b9be1fc4356667dcc22"
+  },
+  "run_id": 52467319744,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52467319744",
+  "prior_final_hosted_methods": 365,
+  "new_final_hosted_methods": 54,
+  "cumulative_final_hosted_methods": 419,
+  "prior_G10_exact_restorations": 600,
+  "hosted_boundary_checks": 168,
+  "local_final_methods": 27,
+  "local_boundary_checks": 84,
+  "hosts": {
+    "linux": {
+      "job_id": 162310370134,
+      "name": "atlas (ubuntu-24.04)",
+      "conclusion": "success",
+      "custody": [
+        "2026-12-29T06:48:04.7054079Z G11_CUSTODY=PASS commit=76556b97a87a926b5879283329f5641fa0179000 files=6"
+      ],
+      "test_count": 27,
+      "tests": [
+        "2026-12-29T06:48:04.8234784Z test_actual_nonzero_payload_read_and_unchanged (test_atlas_adapter.AtlasTests.test_actual_nonzero_payload_read_and_unchanged) ... ok",
+        "2026-12-29T06:48:04.8262558Z test_all_tensor_boundary_spans_against_ann (test_atlas_adapter.AtlasTests.test_all_tensor_boundary_spans_against_ann) ... ok",
+        "2026-12-29T06:48:04.8277469Z test_close_invalidates_lazy_spans (test_atlas_adapter.AtlasTests.test_close_invalidates_lazy_spans) ... ok",
+        "2026-12-29T06:48:04.8293300Z test_exact_optional_vocab (test_atlas_adapter.AtlasTests.test_exact_optional_vocab) ... ok",
+        "2026-12-29T06:48:04.8308895Z test_exact_tied_macro_order_and_all_roles (test_atlas_adapter.AtlasTests.test_exact_tied_macro_order_and_all_roles) ... ok",
+        "2026-12-29T06:48:04.8333070Z test_forged_span_and_session_reuse (test_atlas_adapter.AtlasTests.test_forged_span_and_session_reuse) ... ok",
+        "2026-12-29T06:48:04.8350975Z test_full_reverify_rejects_hash_change (test_atlas_adapter.AtlasTests.test_full_reverify_rejects_hash_change) ... ok",
+        "2026-12-29T06:48:04.8367370Z test_header_only_forged_hash_cannot_be_authority (test_atlas_adapter.AtlasTests.test_header_only_forged_hash_cannot_be_authority) ... ok",
+        "2026-12-29T06:48:04.8379096Z test_header_only_never_opens_verified_route (test_atlas_adapter.AtlasTests.test_header_only_never_opens_verified_route) ... ok",
+        "2026-12-29T06:48:04.8419928Z test_incomplete_role_and_geometry_hold (test_atlas_adapter.AtlasTests.test_incomplete_role_and_geometry_hold) ... ok",
+        "2026-12-29T06:48:04.8455150Z test_invalid_source_bounds_and_types (test_atlas_adapter.AtlasTests.test_invalid_source_bounds_and_types) ... ok",
+        "2026-12-29T06:48:04.8467798Z test_known_format_but_unqualified_quant_hold (test_atlas_adapter.AtlasTests.test_known_format_but_unqualified_quant_hold) ... ok",
+        "2026-12-29T06:48:04.8723253Z test_large_sparse_lazy_metadata_and_read_cap (test_atlas_adapter.AtlasTests.test_large_sparse_lazy_metadata_and_read_cap) ... ok",
+        "2026-12-29T06:48:04.8767783Z test_mutation_detected_after_read_no_bytes_returned (test_atlas_adapter.AtlasTests.test_mutation_detected_after_read_no_bytes_returned) ... ok",
+        "2026-12-29T06:48:04.8786842Z test_path_identity_change_closes_session (test_atlas_adapter.AtlasTests.test_path_identity_change_closes_session) ... ok",
+        "2026-12-29T06:48:04.8816734Z test_range_rejections_and_role_boundary (test_atlas_adapter.AtlasTests.test_range_rejections_and_role_boundary) ... ok",
+        "2026-12-29T06:48:04.8820127Z test_read_only_handle_not_writable (test_atlas_adapter.AtlasTests.test_read_only_handle_not_writable) ... ok",
+        "2026-12-29T06:48:04.8866351Z test_real_mutation_between_sessions_rejected (test_atlas_adapter.AtlasTests.test_real_mutation_between_sessions_rejected) ... ok",
+        "2026-12-29T06:48:04.8921834Z test_rehashed_forged_macro_dependencies (test_atlas_adapter.AtlasTests.test_rehashed_forged_macro_dependencies) ... ok",
+        "2026-12-29T06:48:04.9032981Z test_rehashed_forged_tensor_interval_shape_type (test_atlas_adapter.AtlasTests.test_rehashed_forged_tensor_interval_shape_type) ... ok",
+        "2026-12-29T06:48:04.9054827Z test_typed_geometry_restriction (test_atlas_adapter.AtlasTests.test_typed_geometry_restriction) ... ok",
+        "2026-12-29T06:48:04.9062808Z test_unknown_architecture_hold (test_atlas_adapter.AtlasTests.test_unknown_architecture_hold) ... ok",
+        "2026-12-29T06:48:04.9127069Z test_unknown_variant_or_shard_hold (test_atlas_adapter.AtlasTests.test_unknown_variant_or_shard_hold) ... ok",
+        "2026-12-29T06:48:04.9147925Z test_unprojected_asset_type_hold (test_atlas_adapter.AtlasTests.test_unprojected_asset_type_hold) ... ok",
+        "2026-12-29T06:48:04.9170510Z test_untied_and_supported_types (test_atlas_adapter.AtlasTests.test_untied_and_supported_types) ... ok",
+        "2026-12-29T06:48:04.9187739Z test_wrong_map_digest (test_atlas_adapter.AtlasTests.test_wrong_map_digest) ... ok",
+        "2026-12-29T06:48:04.9203189Z test_wrong_trusted_source_digest (test_atlas_adapter.AtlasTests.test_wrong_trusted_source_digest) ... ok"
+      ],
+      "summary": [
+        "2026-12-29T06:48:04.7252492Z Python 3.12.3",
+        "2026-12-29T06:48:04.9225340Z Ran 27 tests in 0.100s",
+        "2026-12-29T06:48:04.9226118Z OK"
+      ],
+      "lazy": {
+        "fixture_file_bytes": 14161760,
+        "macros": 7,
+        "map_json_bytes": 4970,
+        "materialized_spans": 1,
+        "range_construction_tracemalloc_peak": 2720,
+        "read_cap_bytes": 1048576,
+        "requested_spans": 4096,
+        "row_count": 131072,
+        "tensors": 20
+      },
+      "lazy_line": "2026-12-29T06:48:04.8719491Z G11_LAZY {\"fixture_file_bytes\": 14161760, \"macros\": 7, \"map_json_bytes\": 4970, \"materialized_spans\": 1, \"range_construction_tracemalloc_peak\": 2720, \"read_cap_bytes\": 1048576, \"requested_spans\": 4096, \"row_count\": 131072, \"tensors\": 20}"
+    },
+    "windows": {
+      "job_id": 162310370748,
+      "name": "atlas (windows-2022)",
+      "conclusion": "success",
+      "custody": [
+        "2026-12-29T06:48:10.9856646Z G11_CUSTODY=PASS commit=76556b97a87a926b5879283329f5641fa0179000 files=6"
+      ],
+      "test_count": 27,
+      "tests": [
+        "2026-12-29T06:48:13.6378732Z test_actual_nonzero_payload_read_and_unchanged (test_atlas_adapter.AtlasTests.test_actual_nonzero_payload_read_and_unchanged) ... ok",
+        "2026-12-29T06:48:13.6581323Z test_all_tensor_boundary_spans_against_ann (test_atlas_adapter.AtlasTests.test_all_tensor_boundary_spans_against_ann) ... ok",
+        "2026-12-29T06:48:13.6630390Z test_close_invalidates_lazy_spans (test_atlas_adapter.AtlasTests.test_close_invalidates_lazy_spans) ... ok",
+        "2026-12-29T06:48:13.6676520Z test_exact_optional_vocab (test_atlas_adapter.AtlasTests.test_exact_optional_vocab) ... ok",
+        "2026-12-29T06:48:13.6722268Z test_exact_tied_macro_order_and_all_roles (test_atlas_adapter.AtlasTests.test_exact_tied_macro_order_and_all_roles) ... ok",
+        "2026-12-29T06:48:13.6796498Z test_forged_span_and_session_reuse (test_atlas_adapter.AtlasTests.test_forged_span_and_session_reuse) ... ok",
+        "2026-12-29T06:48:13.6844124Z test_full_reverify_rejects_hash_change (test_atlas_adapter.AtlasTests.test_full_reverify_rejects_hash_change) ... ok",
+        "2026-12-29T06:48:13.6884006Z test_header_only_forged_hash_cannot_be_authority (test_atlas_adapter.AtlasTests.test_header_only_forged_hash_cannot_be_authority) ... ok",
+        "2026-12-29T06:48:13.6920934Z test_header_only_never_opens_verified_route (test_atlas_adapter.AtlasTests.test_header_only_never_opens_verified_route) ... ok",
+        "2026-12-29T06:48:13.7014508Z test_incomplete_role_and_geometry_hold (test_atlas_adapter.AtlasTests.test_incomplete_role_and_geometry_hold) ... ok",
+        "2026-12-29T06:48:13.7129841Z test_invalid_source_bounds_and_types (test_atlas_adapter.AtlasTests.test_invalid_source_bounds_and_types) ... ok",
+        "2026-12-29T06:48:13.7166033Z test_known_format_but_unqualified_quant_hold (test_atlas_adapter.AtlasTests.test_known_format_but_unqualified_quant_hold) ... ok",
+        "2026-12-29T06:48:13.8345578Z test_large_sparse_lazy_metadata_and_read_cap (test_atlas_adapter.AtlasTests.test_large_sparse_lazy_metadata_and_read_cap) ... ok",
+        "2026-12-29T06:48:13.8398723Z test_mutation_detected_after_read_no_bytes_returned (test_atlas_adapter.AtlasTests.test_mutation_detected_after_read_no_bytes_returned) ... ok",
+        "2026-12-29T06:48:13.8447583Z test_path_identity_change_closes_session (test_atlas_adapter.AtlasTests.test_path_identity_change_closes_session) ... ok",
+        "2026-12-29T06:48:13.8504556Z test_range_rejections_and_role_boundary (test_atlas_adapter.AtlasTests.test_range_rejections_and_role_boundary) ... ok",
+        "2026-12-29T06:48:13.8547015Z test_read_only_handle_not_writable (test_atlas_adapter.AtlasTests.test_read_only_handle_not_writable) ... ok",
+        "2026-12-29T06:48:13.8604364Z test_real_mutation_between_sessions_rejected (test_atlas_adapter.AtlasTests.test_real_mutation_between_sessions_rejected) ... ok",
+        "2026-12-29T06:48:13.8713246Z test_rehashed_forged_macro_dependencies (test_atlas_adapter.AtlasTests.test_rehashed_forged_macro_dependencies) ... ok",
+        "2026-12-29T06:48:13.8857154Z test_rehashed_forged_tensor_interval_shape_type (test_atlas_adapter.AtlasTests.test_rehashed_forged_tensor_interval_shape_type) ... ok",
+        "2026-12-29T06:48:13.8901552Z test_typed_geometry_restriction (test_atlas_adapter.AtlasTests.test_typed_geometry_restriction) ... ok",
+        "2026-12-29T06:48:13.8924559Z test_unknown_architecture_hold (test_atlas_adapter.AtlasTests.test_unknown_architecture_hold) ... ok",
+        "2026-12-29T06:48:13.9028900Z test_unknown_variant_or_shard_hold (test_atlas_adapter.AtlasTests.test_unknown_variant_or_shard_hold) ... ok",
+        "2026-12-29T06:48:13.9065729Z test_unprojected_asset_type_hold (test_atlas_adapter.AtlasTests.test_unprojected_asset_type_hold) ... ok",
+        "2026-12-29T06:48:13.9111017Z test_untied_and_supported_types (test_atlas_adapter.AtlasTests.test_untied_and_supported_types) ... ok",
+        "2026-12-29T06:48:13.9144991Z test_wrong_map_digest (test_atlas_adapter.AtlasTests.test_wrong_map_digest) ... ok",
+        "2026-12-29T06:48:13.9178204Z test_wrong_trusted_source_digest (test_atlas_adapter.AtlasTests.test_wrong_trusted_source_digest) ... ok"
+      ],
+      "summary": [
+        "2026-12-29T06:48:11.5958847Z Python 3.12.10",
+        "2026-12-29T06:48:13.9179605Z Ran 27 tests in 0.333s",
+        "2026-12-29T06:48:13.9179942Z OK"
+      ],
+      "lazy": {
+        "fixture_file_bytes": 14161760,
+        "macros": 7,
+        "map_json_bytes": 4970,
+        "materialized_spans": 1,
+        "range_construction_tracemalloc_peak": 36640,
+        "read_cap_bytes": 1048576,
+        "requested_spans": 4096,
+        "row_count": 131072,
+        "tensors": 20
+      },
+      "lazy_line": "2026-12-29T06:48:13.8326341Z G11_LAZY {\"fixture_file_bytes\": 14161760, \"macros\": 7, \"map_json_bytes\": 4970, \"materialized_spans\": 1, \"range_construction_tracemalloc_peak\": 36640, \"read_cap_bytes\": 1048576, \"requested_spans\": 4096, \"row_count\": 131072, \"tensors\": 20}"
+    }
+  },
+  "budget": {
+    "policy": "Free First",
+    "repo_public": true,
+    "runner_labels": [
+      "ubuntu-24.04",
+      "windows-2022"
+    ],
+    "paid_fallback": "HOLD; billing balance unavailable",
+    "expected_cost_usd": 0,
+    "actual_invoice": "unavailable"
+  },
+  "limitations": [
+    "Author-generated local synthetic fixture only; no actual model, runtime, telemetry, independent QA or physical qualification.",
+    "Only positive dense Llama structural template, F32/F16/Q4_0/Q8_0 and observed scalar types; not numerical/operator/epsilon/tokenizer proof.",
+    "Explicit general.type HOLD_GENERAL_TYPE_UNPROJECTED (original C13 report only type, not value). Historical SmolLM2 header includes general.type and null full-hash identities; not admitted by G11. Preserve historical ANN statuses; no parser or original modifications.",
+    "Trusted caller-provided digest pair required; digest identity is not external authority/signature. Full source streamed on admission and explicit reverify; check held descriptor/path before/after each read. Caller-controlled immutable local snapshot only; hostile concurrent writes/ABA, symlink-parent adversaries, in-process private-state tampering, physical device durability not qualified.",
+    "Retained memory O(tensors+macro), C13 bounded transient metadata and 1MiB hash chunks; one MiB read cap per call, no per-weight graph or payload cache; range construction tracemalloc only, not process RSS or real SSD performance.",
+    "No product integration, persistent cache, original source, Rust binary, BCE authority, model acquisition or merge."
+  ]
+}
