@@ -1,6 +1,6 @@
 # GENESIS Roadmap — execution status (2026-12-29)
 
-Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fixed denominator 22 principal stages G00–G21; substeps G12.x/G14.x do not inflate denominator. Current closed scoped disposition 14/22 (63.6%); reached 15/22 (68.2%, including G01 parked physical gate); 1 open touched gate and 7 not started. Closed means scoped completion or documented NO_CHANGE, not full physical/product qualification. G01 and G21 physical/review gates remain obligatory where applicable.
+Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fixed denominator 22 principal stages G00–G21; substeps G12.x/G14.x do not inflate denominator. Current closed scoped disposition 14/22 (63.6%); reached 16/22 (72.7%, including G01 physical and G15 GPU access HOLD); 2 open touched gates and 6 not started. Closed means scoped completion or documented NO_CHANGE, not full physical/product qualification. G01 and G21 physical/review gates remain obligatory where applicable.
 
 | Phase | ID | Scope/status |
 |---|---|---|
@@ -19,8 +19,8 @@ Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fi
 | III | G12 | Atlas Dynamic scoped cold CPU qualified G12.2b; opaque fields remain |
 | III | G13 | Protected identity NO_CHANGE original route |
 | III | G14 | PASS scoped real native Prefix/KV economic probe G14.2; original product NO_CHANGE |
-| III | G15 | NEXT: static placement sweep (not yet started) |
-| III | G16 | NOT_STARTED optional Atlas Predictive |
+| III | G15 | PARK/HOLD_GPU_ACCESS; NOT_RUN, original policy NO_CHANGE |
+| III | G16 | NEXT: optional Atlas Predictive eligibility gate (not yet started) |
 | IV | G17 | NOT_STARTED bounded PROMETHEUS/Genetics |
 | IV | G18 | NOT_STARTED optional compile/fuse |
 | IV | G19 | NOT_STARTED Blood audit |

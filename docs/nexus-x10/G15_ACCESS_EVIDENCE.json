@@ -1,0 +1,77 @@
+{
+  "schema": "BCE-GENESIS-G15-ACCESS-EVIDENCE-1",
+  "base": "6155bac4ea2aa436d1dcd59810ab68e69454ad5c",
+  "stage": "G15",
+  "decision": "HOLD_GPU_ACCESS",
+  "execution": "NOT_RUN",
+  "product_decision": "NO_CHANGE",
+  "prior_final_hosted_methods": 539,
+  "new_final_hosted_methods": 0,
+  "cumulative_final_hosted_methods": 539,
+  "environment": {
+    "cloud": {
+      "os": "Linux x86_64",
+      "nvidia_smi": "NOT_FOUND",
+      "nvidia_devices": "NOT_FOUND",
+      "dri_devices": "NOT_FOUND",
+      "nvidia_proc_version": "NOT_READABLE",
+      "vulkaninfo": "NOT_FOUND",
+      "gguf_workspace_depth_6": "NONE_FOUND"
+    },
+    "desktop": {
+      "listed": "offline",
+      "strict_match_attach": "unavailable",
+      "reason": "offline"
+    },
+    "model_admitted": false,
+    "gpu_admitted": false
+  },
+  "actual_gpu_dispatches": 0,
+  "measurements": {
+    "TTFT": "NOT_RUN",
+    "end_to_end": "NOT_RUN",
+    "throughput": "NOT_RUN",
+    "RAM": "NOT_RUN",
+    "VRAM": "NOT_RUN",
+    "offloaded_layers": "NOT_RUN",
+    "KV": "NOT_RUN",
+    "release": "NOT_RUN",
+    "parity": "NOT_RUN"
+  },
+  "source_pins": [
+    {
+      "blob": "50f3d8379797fb68c2cc45154233910876a25265",
+      "mode": "100644",
+      "path": "docs/ann/alpha_pilot.py"
+    },
+    {
+      "blob": "6a5ed5b7648ff07a41f1ccf58b775ed5f9dc18ac",
+      "mode": "100644",
+      "path": "docs/ann/gpu_offload.py"
+    },
+    {
+      "blob": "fde72a98447e0103e71931cbbe7a1b289ce9b61e",
+      "mode": "100644",
+      "path": "docs/ann/product_diagnostic.py"
+    }
+  ],
+  "graphify": {
+    "retained_status": "FRESH_PREVIOUS_SOURCE_UNCHANGED",
+    "fresh_checks_previous": 4,
+    "run": 52509352297,
+    "graph_commit": "8984f14a3210af4db0adf57a6fef6d1a1efa679d",
+    "source": "76d3b13bfeb3e2ff184066ef073935f0ea391811",
+    "g01_graph_sha256": "a8228327d45f2c829ba7a8dbdaa27d0cc686083747db82fae5a06bc4dfae4bdb",
+    "g02_graph_sha256": "a8228327d45f2c829ba7a8dbdaa27d0cc686083747db82fae5a06bc4dfae4bdb",
+    "inputs_blob": "ce02860f55d33881a387b0fbea517581b09e0947",
+    "new_indexed_source_delta": false,
+    "refresh_rerun": false
+  },
+  "actions": {
+    "new_jobs": 0,
+    "incremental_experiment_usd": 0,
+    "paid_fallback": false,
+    "historical_actual_billing": "UNAVAILABLE"
+  },
+  "physical_qualification": "NOT_RUN"
+}
