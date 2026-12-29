@@ -92,6 +92,11 @@ class MeasuredCallbackTests(unittest.TestCase):
         self.assertEqual(r["scope"],"MEASURED_CALLBACK_BODY_WALL_SUM_NOT_E2E_DELTA")
         self.assertEqual(len(c.finish()[0]),2)
 
+    def test_explicit_cap_is_narrow(self):
+        b=D.Binding("1"*64,"2"*64,D.SERVER,"3"*64,"4"*64)
+        for v in (True,2049,2048.0,1024,0):
+            self.assertEqual(D.run_local_cpu(b,None,None,None,authorize=True,cap_mib=v)["status"],"HOLD_OBSERVER_CAP")
+
     def test_timer_threadsafe_bounded_collector(self):
         c=D._Collector();t=D._TimedCallbacks(c)
         def run():

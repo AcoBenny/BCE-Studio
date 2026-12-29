@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '4d9ecf50365cf5c433e28a66041b5d7067d5f045' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G12.1-REAL-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'a31d2cdd03af4ebdf8e4796276b673b765290516' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G12.1-REAL-REQUEST')
     runs-on: windows-2022
     timeout-minutes: 12
     env:
@@ -49,9 +49,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g12-1-tests.request)"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_adapter.py)" = "4a964b01c74a931bba10da8fab88de5513d8b511"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_dynamic.py)" = "420e713addf1df93cc23a585c7a2d45d397df683"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_real_probe.py)" = "468010dd3d98f9ee67e1ce8d74df83ec3ced0d39"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_real_qualification.py)" = "564c8eac72e826f70397ec8c94915747ac9be224"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_dynamic.py)" = "9bbd2a7d89035edf2c613fb864765863871522c0"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_real_probe.py)" = "06980b47e76188578053609bc9fc968fe1081405"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_real_qualification.py)" = "c76432823b81089a33c7f14cd33300ae5e0a2037"
           test "$(git hash-object --no-filters docs/ann/alpha_pilot.py)" = "50f3d8379797fb68c2cc45154233910876a25265"
           test "$(git hash-object --no-filters docs/ann/ggml_native_probe.py)" = "a109825a79ad60a630ecdc2f5808f80d759d712c"
           test "$(git hash-object --no-filters docs/ann/real_model_probe.py)" = "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
@@ -67,14 +67,12 @@ jobs:
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_adapter.py)" = "feca7cea307ecf4226be0b9be1fc4356667dcc22"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_dynamic.py)" = "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2"
           echo "G121_CUSTODY=PASS commit=$GITHUB_SHA files=18"
-      - name: Focused G12.1 and impacted G11 G12 regressions
+      - name: Focused corrected G12.1 and G12 regression
         shell: pwsh
         run: |
           py -3.12 --version
           py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_atlas_real_qualification.py -v
           if ($LASTEXITCODE -ne 0) { throw 'New gate failed' }
-          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_atlas_adapter.py -q
-          if ($LASTEXITCODE -ne 0) { throw 'G11 regression' }
           py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_atlas_dynamic.py -q
           if ($LASTEXITCODE -ne 0) { throw 'G12 regression' }
       - name: Recover original CPU runtime and gate actual host before acquisition

@@ -82,7 +82,7 @@ def trace(stage):
         print("G121_ATLAS "+json.dumps(r,sort_keys=True),flush=True)
     # Sole authorized dispatch. No retry or fallback even on unknown effect.
     result=D.run_local_cpu(b,archive,model,stage,authorize=True,
-                           project_declared_model=True,measure_callback_cost=True)
+                           project_declared_model=True,measure_callback_cost=True,cap_mib=2048)
     return result
 
 
@@ -108,6 +108,7 @@ def main():
         return 0 if (r.get("status") in ("PASS_SCOPED","PASS_SCOPED_PARTIAL")
                      and r.get("real_trace")=="OBSERVED_SCOPED"
                      and r.get("real_dispatches")==1 and r.get("release")=="OWNED_JOB_EXIT"
+                     and r.get("cap_bytes")==2147483648
                      and r.get("declared_type_projection")=="EXACT_MODEL_SAME_HELD_HEADER"
                      and r.get("observations",{}).get("callback_body_timing",{}).get("handler_calls",0)>0) else 2
     except Exception as exc:

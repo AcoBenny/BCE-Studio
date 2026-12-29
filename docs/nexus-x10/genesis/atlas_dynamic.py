@@ -273,7 +273,7 @@ class _TimedCallbacks:
 
 
 def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
-                  project_declared_model=False, measure_callback_cost=False):
+                  project_declared_model=False, measure_callback_cost=False, cap_mib=None):
     """At most one explicitly authorized, existing local CPU model invocation.
 
     The original engine enforces admission, exact runtime and model identity,
@@ -284,6 +284,8 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
     entered = time.perf_counter_ns()
     if authorize is not True:
         return _empty("NOT_RUN_NOT_AUTHORIZED")
+    if cap_mib is not None and (type(cap_mib) is not int or cap_mib!=2048):
+        return _empty("HOLD_OBSERVER_CAP")
     if type(project_declared_model) is not bool or type(measure_callback_cost) is not bool:
         return _empty("HOLD_OBSERVER_OPTIONS")
     if type(binding) is not Binding or not binding.valid():
@@ -327,6 +329,7 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
                                                   threads=2, gpu=False)
                 engine = pilot._engine(archive, model, work_dir, persistent=False,
                     authorize=True, policy_dir=None, request=request, expected_model=binding.model_sha256,
+                    cap_mib=cap_mib,
                     phase=callbacks.phase, activity=callbacks.activity)
                 try:
                     next(engine)
@@ -337,7 +340,9 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
                     c.finish()
                     return _empty("HOLD_UNEXPECTED_RESIDENCY", attempted=True, session=c.session)
                 atlas.verify_current()
-                report = _project(binding, a, receipt, c, direct=True, verified=True)
+                cap_verified = cap_mib is None or (type(receipt) is dict and
+                            _int(receipt.get("cap_bytes"),cap_mib*1024**2,cap_mib*1024**2))
+                report = _project(binding, a, receipt, c, direct=True, verified=cap_verified)
                 if report["status"] in ("PASS_SCOPED", "PASS_SCOPED_PARTIAL"):
                     report["observations"]["adapter_end_to_end_ns"] = time.perf_counter_ns()-entered
                     if a.get("declared_type_projection")=="EXACT_MODEL_SAME_HELD_HEADER":
@@ -356,6 +361,8 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
                         v=receipt.get(key)
                         if v is None or _int(v,0,1):
                             report["backend_reported_"+key]=v
+                    if _int(receipt.get("cap_bytes"),1):
+                        report["backend_reported_cap_bytes"]=receipt["cap_bytes"]
                     if receipt.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED","HOLD_RELEASE_UNCONFIRMED"):
                         report["backend_reported_release"]=receipt["release"]
                 return report
