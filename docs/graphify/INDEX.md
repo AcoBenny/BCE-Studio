@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1963 |
+| docs | 1998 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -237,6 +237,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/exact_cell.py` — 55 / 187
 - `docs/nexus-x10/genesis/exact_representation_probe.py` — 26 / 102
 - `docs/nexus-x10/genesis/native_batch_probe.py` — 20 / 70
+- `docs/nexus-x10/genesis/prefix_kv_probe.py` — 21 / 60
 - `docs/nexus-x10/genesis/protected_identity_probe.py` — 30 / 88
 - `docs/nexus-x10/genesis/ripple_invalidation.py` — 5 / 14
 - `docs/nexus-x10/genesis/test_atlas_adapter.py` — 34 / 104
@@ -252,6 +253,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_exact_cell.py` — 53 / 248
 - `docs/nexus-x10/genesis/test_exact_representation_probe.py` — 18 / 26
 - `docs/nexus-x10/genesis/test_native_batch_probe.py` — 11 / 27
+- `docs/nexus-x10/genesis/test_prefix_kv_probe.py` — 14 / 42
 - `docs/nexus-x10/genesis/test_protected_identity_probe.py` — 22 / 68
 - `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
 - `docs/nexus-x10/genetics.js` — 3 / 3
@@ -821,7 +823,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/mb2-neural/c21/test_restart_recovery.py` — 11 / 29
 - `research/mb2-neural/c21/test_rights.py` — 18 / 47
 - `research/mb2-neural/c21/test_studio.py` — 17 / 45
-- `research/mb2-neural/c21/test_studio_completion.py` — 34 / 92
+- `research/mb2-neural/c21/test_studio_completion.py` — 34 / 91
 - `research/mb2-neural/c24/test_h2.py` — 19 / 40
 - `research/mb2-neural/c24/test_h3.py` — 18 / 50
 - `research/mb2-neural/c24/test_h4.py` — 15 / 34

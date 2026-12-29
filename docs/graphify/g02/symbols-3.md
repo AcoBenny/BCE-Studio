@@ -446,6 +446,48 @@
 - L57 G01 `docs_nexus_x10_genesis_exact_cache_rationale_57`
 - L27 G01 `docs_nexus_x10_genesis_exact_cache_subject_id`
 
+## docs/nexus-x10/genesis/prefix_kv_probe.py
+
+- L25–26:0 `need` (FunctionDef)
+- L28–29:0 `token_ids` (FunctionDef)
+- L31–36:0 `lcp` (FunctionDef)
+- L38–39:0 `number` (FunctionDef)
+- L41–41:0 `digest_text` (FunctionDef)
+- L43–59:0 `Tap` (ClassDef)
+- L45–46:4 `Tap.__init__` (FunctionDef)
+- L47–47:4 `Tap.__getattr__` (FunctionDef)
+- L48–59:4 `Tap.readline` (FunctionDef)
+- L61–96:0 `project` (FunctionDef)
+- L98–122:0 `evaluate` (FunctionDef)
+- L103–104:8 `evaluate.parity` (FunctionDef)
+- L124–147:0 `RequestWitness` (ClassDef)
+- L125–127:4 `RequestWitness.__init__` (FunctionDef)
+- L128–129:4 `RequestWitness.prepare` (FunctionDef)
+- L130–132:4 `RequestWitness.stream` (FunctionDef)
+- L133–147:4 `RequestWitness.post` (FunctionDef)
+- L149–215:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_prefix_kv_probe`
+- L41 G01 `docs_nexus_x10_genesis_prefix_kv_probe_digest_text`
+- L98 G01 `docs_nexus_x10_genesis_prefix_kv_probe_evaluate`
+- L103 G01 `docs_nexus_x10_genesis_prefix_kv_probe_evaluate_parity`
+- L31 G01 `docs_nexus_x10_genesis_prefix_kv_probe_lcp`
+- L25 G01 `docs_nexus_x10_genesis_prefix_kv_probe_need`
+- L38 G01 `docs_nexus_x10_genesis_prefix_kv_probe_number`
+- L61 G01 `docs_nexus_x10_genesis_prefix_kv_probe_project`
+- L1 G01 `docs_nexus_x10_genesis_prefix_kv_probe_rationale_1`
+- L44 G01 `docs_nexus_x10_genesis_prefix_kv_probe_rationale_44`
+- L124 G01 `docs_nexus_x10_genesis_prefix_kv_probe_requestwitness`
+- L125 G01 `docs_nexus_x10_genesis_prefix_kv_probe_requestwitness_init`
+- L133 G01 `docs_nexus_x10_genesis_prefix_kv_probe_requestwitness_post`
+- L128 G01 `docs_nexus_x10_genesis_prefix_kv_probe_requestwitness_prepare`
+- L130 G01 `docs_nexus_x10_genesis_prefix_kv_probe_requestwitness_stream`
+- L149 G01 `docs_nexus_x10_genesis_prefix_kv_probe_run`
+- L43 G01 `docs_nexus_x10_genesis_prefix_kv_probe_tap`
+- L47 G01 `docs_nexus_x10_genesis_prefix_kv_probe_tap_getattr`
+- L45 G01 `docs_nexus_x10_genesis_prefix_kv_probe_tap_init`
+- L48 G01 `docs_nexus_x10_genesis_prefix_kv_probe_tap_readline`
+- L28 G01 `docs_nexus_x10_genesis_prefix_kv_probe_token_ids`
+
 ## docs/nexus-x10/genesis/protected_identity_probe.py
 
 - L30–31:0 `Hold` (ClassDef)
@@ -704,6 +746,37 @@
 - L247 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_result_binding_changes_by_owner`
 - L182 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_type_and_delimiter_attack`
 - L176 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_wire_c13_convention_and_key_permutation`
+
+## docs/nexus-x10/genesis/test_prefix_kv_probe.py
+
+- L4–53:0 `ContractTests` (ClassDef)
+- L5–8:4 `ContractTests.event` (FunctionDef)
+- L9–11:4 `ContractTests.receipt` (FunctionDef)
+- L12–14:4 `ContractTests.test_exact_native_shape_contract` (FunctionDef)
+- L15–18:4 `ContractTests.test_missing_slot_or_timing_holds` (FunctionDef)
+- L19–22:4 `ContractTests.test_missing_token_or_multitoken_first_holds` (FunctionDef)
+- L23–26:4 `ContractTests.test_no_reuse_outside_prefix` (FunctionDef)
+- L27–31:4 `ContractTests.test_counter_and_memory_mismatch_hold` (FunctionDef)
+- L32–34:4 `ContractTests.test_token_types_and_lcp` (FunctionDef)
+- L35–40:4 `ContractTests.test_tap_frames_same_bytes` (FunctionDef)
+- L36–38:8 `ContractTests.test_tap_frames_same_bytes.R` (ClassDef)
+- L37–37:12 `ContractTests.test_tap_frames_same_bytes.R.__init__` (FunctionDef)
+- L38–38:12 `ContractTests.test_tap_frames_same_bytes.R.readline` (FunctionDef)
+- L41–53:4 `ContractTests.test_evaluate_parity_and_invalidation` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe`
+- L4 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests`
+- L5 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_event`
+- L9 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_receipt`
+- L27 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_counter_and_memory_mismatch_hold`
+- L41 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_evaluate_parity_and_invalidation`
+- L12 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_exact_native_shape_contract`
+- L15 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_missing_slot_or_timing_holds`
+- L19 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_missing_token_or_multitoken_first_holds`
+- L23 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_no_reuse_outside_prefix`
+- L35 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes`
+- L37 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes_init`
+- L38 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes_readline`
+- L32 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_token_types_and_lcp`
 
 ## docs/nexus-x10/information_physics.js
 
