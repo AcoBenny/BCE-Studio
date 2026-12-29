@@ -1,0 +1,288 @@
+{
+  "stage": "G12",
+  "status": "PASS_IN_RESTRICTED_SOURCE_SCOPE",
+  "parent": "23f1afc333eeeee2a1aeb812843379e2b096a4d7",
+  "source": "bff67da34daabf584e6b36cdb98afaf0bca963ef",
+  "test_run": 52472861506,
+  "tests_passed": 48,
+  "tests_total": 48,
+  "prior_final_methods": 419,
+  "cumulative_final_methods": 467,
+  "prior_g11_subchecks": 168,
+  "jobs": [
+    {
+      "job_id": 162328468792,
+      "name": "telemetry (ubuntu-24.04)",
+      "conclusion": "success",
+      "logs": [
+        "2026-12-29T07:27:13.0404459Z \u001b[36;1mecho \"G12_CUSTODY=PASS commit=$GITHUB_SHA files=13\"\u001b[0m",
+        "2026-12-29T07:27:13.0650126Z G12_CUSTODY=PASS commit=bff67da34daabf584e6b36cdb98afaf0bca963ef files=13",
+        "2026-12-29T07:27:13.0771639Z Python 3.12.3",
+        "2026-12-29T07:27:13.3317544Z Ran 24 tests in 0.013s",
+        "2026-12-29T07:27:13.3318006Z OK"
+      ],
+      "benchmark": {
+        "evidence_class": "MEASURED_SYNTHETIC_CALLBACK_MICROBENCH",
+        "profiles": {
+          "128": {
+            "callbacks_per_repeat": 128,
+            "median_delta_ns_per_callback": 872.4921875,
+            "repeats": [
+              {
+                "baseline_ns": 2895,
+                "delta_ns": 185644,
+                "dropped": 0,
+                "instrumented_ns": 188539,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 2651,
+                "delta_ns": 111679,
+                "dropped": 0,
+                "instrumented_ns": 114330,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 2452,
+                "delta_ns": 97048,
+                "dropped": 0,
+                "instrumented_ns": 99500,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 2345,
+                "delta_ns": 97864,
+                "dropped": 0,
+                "instrumented_ns": 100209,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 2291,
+                "delta_ns": 116643,
+                "dropped": 0,
+                "instrumented_ns": 118934,
+                "retained": 128
+              }
+            ]
+          },
+          "2048": {
+            "callbacks_per_repeat": 2048,
+            "median_delta_ns_per_callback": 670.37060546875,
+            "repeats": [
+              {
+                "baseline_ns": 43434,
+                "delta_ns": 1390487,
+                "dropped": 1920,
+                "instrumented_ns": 1433921,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 42546,
+                "delta_ns": 1407553,
+                "dropped": 1920,
+                "instrumented_ns": 1450099,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 43480,
+                "delta_ns": 1372919,
+                "dropped": 1920,
+                "instrumented_ns": 1416399,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 42794,
+                "delta_ns": 1366502,
+                "dropped": 1920,
+                "instrumented_ns": 1409296,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 52871,
+                "delta_ns": 1365994,
+                "dropped": 1920,
+                "instrumented_ns": 1418865,
+                "retained": 128
+              }
+            ]
+          }
+        },
+        "real_backend_overhead": "NOT_RUN",
+        "real_trace": "NOT_RUN"
+      },
+      "tests": 24
+    },
+    {
+      "job_id": 162328469138,
+      "name": "telemetry (windows-2022)",
+      "conclusion": "success",
+      "logs": [
+        "2026-12-29T07:27:13.2313467Z \u001b[36;1mecho \"G12_CUSTODY=PASS commit=$GITHUB_SHA files=13\"\u001b[0m\r",
+        "2026-12-29T07:27:13.7380877Z G12_CUSTODY=PASS commit=bff67da34daabf584e6b36cdb98afaf0bca963ef files=13\r",
+        "2026-12-29T07:27:14.1898233Z Python 3.12.10\r",
+        "2026-12-29T07:27:15.9819556Z Ran 24 tests in 0.020s\r"
+      ],
+      "benchmark": {
+        "evidence_class": "MEASURED_SYNTHETIC_CALLBACK_MICROBENCH",
+        "profiles": {
+          "128": {
+            "callbacks_per_repeat": 128,
+            "median_delta_ns_per_callback": 1009.375,
+            "repeats": [
+              {
+                "baseline_ns": 4600,
+                "delta_ns": 142600,
+                "dropped": 0,
+                "instrumented_ns": 147200,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 4400,
+                "delta_ns": 141300,
+                "dropped": 0,
+                "instrumented_ns": 145700,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 4200,
+                "delta_ns": 129200,
+                "dropped": 0,
+                "instrumented_ns": 133400,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 4000,
+                "delta_ns": 128800,
+                "dropped": 0,
+                "instrumented_ns": 132800,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 4000,
+                "delta_ns": 129000,
+                "dropped": 0,
+                "instrumented_ns": 133000,
+                "retained": 128
+              }
+            ]
+          },
+          "2048": {
+            "callbacks_per_repeat": 2048,
+            "median_delta_ns_per_callback": 848.828125,
+            "repeats": [
+              {
+                "baseline_ns": 74600,
+                "delta_ns": 1742200,
+                "dropped": 1920,
+                "instrumented_ns": 1816800,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 74200,
+                "delta_ns": 1735800,
+                "dropped": 1920,
+                "instrumented_ns": 1810000,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 73800,
+                "delta_ns": 1739400,
+                "dropped": 1920,
+                "instrumented_ns": 1813200,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 74000,
+                "delta_ns": 1738400,
+                "dropped": 1920,
+                "instrumented_ns": 1812400,
+                "retained": 128
+              },
+              {
+                "baseline_ns": 73800,
+                "delta_ns": 1725400,
+                "dropped": 1920,
+                "instrumented_ns": 1799200,
+                "retained": 128
+              }
+            ]
+          }
+        },
+        "real_backend_overhead": "NOT_RUN",
+        "real_trace": "NOT_RUN"
+      },
+      "tests": 24
+    }
+  ],
+  "source_pins": {
+    "docs/ann/alpha_pilot.py": {
+      "blob": "50f3d8379797fb68c2cc45154233910876a25265",
+      "digest": "9cd803b719acd23144938ed2b0cd73a940d1317fb5b25c5a3bf0a258e8e8d97e"
+    },
+    "docs/ann/ggml_native_probe.py": {
+      "blob": "a109825a79ad60a630ecdc2f5808f80d759d712c",
+      "digest": "51dd5e9767523bc45a4c01af5e37a659c69913ffe0ce19f41f0072aafedfb030"
+    },
+    "docs/ann/real_model_probe.py": {
+      "blob": "5fcd8050c1e8ac7442a4d79e485aabec440ca9db",
+      "digest": "9fdf5c8356b5188765c6ef13a1694539cb55d4d367059dfe745e15accff17ee4"
+    },
+    "docs/ann/backend_bridge.py": {
+      "blob": "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf",
+      "digest": "a0e25aea85af6edddb7c776a8fb45e1782e7ebe7f9b7d85af3b7e8708c4511cf"
+    },
+    "docs/ann/model_map.py": {
+      "blob": "c08a1277bf2d00118c10cb518f98514afe995e23",
+      "digest": "1c07921b1a835c0e2db8db545a8eab1dc7a3895e8549893956487b69260c06da"
+    },
+    "docs/ann/hardware_discovery.py": {
+      "blob": "710edf012c217fca344f20c689174786dfaa84ba",
+      "digest": "0f3fb08e65ceaad9d01d8da45f05ef6541f2018923a889bd838272251fd1b501"
+    },
+    "docs/ann/hardware_governor.py": {
+      "blob": "749525eb07149498352f54d41f76926961519d44",
+      "digest": "5d3848d5dfedbb87d06dd40b3b7ffab41adc44bdf58fba5586751a80d4ae65c5"
+    },
+    "docs/ann/product_observations.py": {
+      "blob": "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9",
+      "digest": "9a252fb6e601361698a01c2632e1f1d0da55cf69dcffc407e43c2d790853da1f"
+    },
+    "docs/nexus-x10/genesis/atlas_adapter.py": {
+      "blob": "c11d9ed294c3fc68710b793d3b303eaace4a5d52",
+      "digest": "9728ee575be374aa66b3d4e9f1c058d34d151d153b08c5d500a8fba41ab6e248"
+    },
+    "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py": {
+      "digest": "62a18536e271fa9c085e4dd6d5a78d2c044fa563ebe22767fc68eed33c4cd67f",
+      "blob": "3859ccc29bf6a1063ad02adb105f559f537369ab"
+    },
+    "research/bce-executable-memory/BCE-FCR015/conversion_contracts.py": {
+      "digest": "e501f0effd842f5ab8d8dc797d12cad6c9167fd949560c30ef7eae5cdd4f9010",
+      "blob": "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+    },
+    "docs/nexus-x10/genesis/atlas_dynamic.py": {
+      "blob": "af7ad67217acf3684a371c61c800e6bc9c50874f"
+    },
+    "docs/nexus-x10/genesis/test_atlas_dynamic.py": {
+      "blob": "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2"
+    }
+  },
+  "real_trace": "NOT_RUN",
+  "real_dispatches": 0,
+  "real_backend_overhead": "NOT_RUN",
+  "physical_qualification": "NOT_RUN",
+  "cost": {
+    "repository_public": true,
+    "runner": "standard hosted",
+    "expected_usd": 0,
+    "actual_billing": "UNAVAILABLE",
+    "paid_fallback": false
+  },
+  "restrictions": {
+    "G05": "DISABLED",
+    "G07": "RESTRICTED",
+    "G08": "NO_CHANGE",
+    "G09": "NO_CHANGE",
+    "G10": "NO_CHANGE",
+    "G11_general_type": "HOLD"
+  }
+}

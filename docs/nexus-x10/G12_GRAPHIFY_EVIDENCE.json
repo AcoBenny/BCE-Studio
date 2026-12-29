@@ -1,0 +1,136 @@
+{
+  "stage": "G12",
+  "status": "FRESH",
+  "run_id": 52472947132,
+  "job_id": 162328754763,
+  "tested_source": "bff67da34daabf584e6b36cdb98afaf0bca963ef",
+  "source_commit": "3b6cbdbc850ffb738dea90dc293b2df42f8f1482",
+  "graph_commit": "78c96b143a8061b7145e3a02f165f2032acc441b",
+  "g01": {
+    "artifacts": {
+      "ACTIVE_MAP.md": {
+        "bytes": 152145,
+        "sha256": "76ff90c725573f555e71cda3b58b185b1181860e77241c8074844608c79d07d4"
+      },
+      "GRAPH_REPORT.md": {
+        "bytes": 56164,
+        "sha256": "246ebb6529ca9a8f9b4bf151bd49df04159bf42110d0d34260abcbd4682d45f0"
+      },
+      "INDEX.md": {
+        "bytes": 54721,
+        "sha256": "600327b1a2dbe3df49bb8dc7e9b6f36f766f385888ef67dc9c5a3e6339f8a2e3"
+      },
+      "graph.json.gz": {
+        "bytes": 746151,
+        "sha256": "d49313f56415fcbfce04c7de5447e818e67b6b3cb8c457626ee81ef15617513f"
+      },
+      "inputs.json": {
+        "bytes": 96954,
+        "sha256": "78e9e57b8fc7b6a51cba9182ba68775bcf435a88a0daaa5b8956f53cf5a40288"
+      }
+    },
+    "commands": [
+      "extract . --code-only --no-cluster --max-workers 4",
+      "cluster-only . --no-label --no-viz"
+    ],
+    "edge_confidence": {
+      "EXTRACTED": 30202,
+      "INFERRED": 1524
+    },
+    "files_admitted": 762,
+    "files_with_nodes": 754,
+    "files_without_nodes": [
+      "app/converter.css",
+      "app/fcr.css",
+      "docs/ann/ann_ui.css",
+      "research/bce-executable-memory/BCE-017/studio.css",
+      "research/bce-executable-memory/BCE-023/theme.css",
+      "research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/REPORTS/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/UX/ux.css"
+    ],
+    "graph_bytes": 15313787,
+    "graph_sha256": "32a51b4e93ebb5474e59805157fe9a9221c52205e52554cce7db3310bd6ecb5f",
+    "graphify_version": "0.9.132",
+    "input_tokens": 0,
+    "lock_sha256": "e1ce25aa28267dc59e95025e436878b4c8da85976d01690bf946a3d5467b5175",
+    "multigraph_links": 31726,
+    "nodes": 10535,
+    "output_tokens": 0,
+    "policy_sha256": "6a7afd78e90086ec2cd6083c77016ac8ff037941e75eefc314848472f2953238",
+    "schema": "BCE-GRAPHIFY-G01-1",
+    "source_commit": "3b6cbdbc850ffb738dea90dc293b2df42f8f1482",
+    "source_tree_sha256": "78e9e57b8fc7b6a51cba9182ba68775bcf435a88a0daaa5b8956f53cf5a40288"
+  },
+  "g02": {
+    "artifacts": {
+      "COVERAGE.json": "f80ec59ef47b57b5d5786d898970a257c6d5e401a617fb644b170d850aa340bd",
+      "CROSS_LAYER.json": "d2bd27065f828fbba21e63929fe3eba8756cd73b4bc0807ba51970d12be72346",
+      "MICRO_INDEX.md": "b09c394baf5fee0c936a34fa335a64adf7567e47617e73126bd1976290ea4b24",
+      "facts.json.gz": "ff80fc8e2803ce0114681666460582e06cbd08894a9fee653418ea8ea7c2f271",
+      "symbols-0.md": "810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0",
+      "symbols-1.md": "2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712",
+      "symbols-2.md": "849e98b1867ff36a6c155644b08edc3bcaabecedd519fca7f88ec2ceef5e94d0",
+      "symbols-3.md": "221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c",
+      "symbols-4.md": "ffa217400699cad5bef32afefd70cb10a04ba3d768dce834021c9cb40110fc65",
+      "symbols-5.md": "c69a8c80abe743847648c7456ce90b86c1c5888f4a4e3a9f8b82f56cbb22d898",
+      "symbols-6.md": "80391743edb53c3601ac23fa8f713a3b5297fd8bf92d6866b210a1d7a45934b5",
+      "symbols-7.md": "72c14c97bee306f9f2fb2a4bc616b92cfa6131eb68690e7e46393326b1406496"
+    },
+    "cross_links": 731,
+    "extractor": "935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7",
+    "files": 920,
+    "g01_graph_sha256": "32a51b4e93ebb5474e59805157fe9a9221c52205e52554cce7db3310bd6ecb5f",
+    "incremental": {
+      "parsed": 3,
+      "removed": 0,
+      "reused": 917
+    },
+    "inventory_sha256": "c16d5f54bb2d918c3e70008f9d49f00b47406bd57905bd8783154d7489a0b281",
+    "native_file_dependencies": 2295,
+    "python_matched": 7396,
+    "python_symbols": 7514,
+    "schema": "BCE-GRAPHIFY-G02-1",
+    "source_commit": "3b6cbdbc850ffb738dea90dc293b2df42f8f1482",
+    "statuses": {
+      "CONFIG_KEYS": 11,
+      "CONFIG_REFERENCES": 130,
+      "G01_NATIVE_ONLY": 48,
+      "HTML_STRUCTURE": 17,
+      "JS_AST": 67,
+      "PYTHON_AST": 647
+    }
+  },
+  "verified_inputs": [
+    {
+      "blob": "af7ad67217acf3684a371c61c800e6bc9c50874f",
+      "mode": "100644",
+      "path": "docs/nexus-x10/genesis/atlas_dynamic.py"
+    },
+    {
+      "blob": "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2",
+      "mode": "100644",
+      "path": "docs/nexus-x10/genesis/test_atlas_dynamic.py"
+    }
+  ],
+  "g12_ast_coverage": [
+    {
+      "path": "docs/nexus-x10/genesis/atlas_dynamic.py",
+      "matched": 16,
+      "total": 16
+    },
+    {
+      "path": "docs/nexus-x10/genesis/test_atlas_dynamic.py",
+      "matched": 29,
+      "total": 29
+    }
+  ],
+  "g12_unmatched": [],
+  "parse_errors": [],
+  "logs": [
+    "2026-12-29T07:28:39.7661471Z FRESH 78e9e57b8fc7b6a51cba9182ba68775bcf435a88a0daaa5b8956f53cf5a40288 source 3b6cbdbc850ffb738dea90dc293b2df42f8f1482",
+    "2026-12-29T07:28:40.2880497Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"f80ec59ef47b57b5d5786d898970a257c6d5e401a617fb644b170d850aa340bd\", \"CROSS_LAYER.json\": \"d2bd27065f828fbba21e63929fe3eba8756cd73b4bc0807ba51970d12be72346\", \"MICRO_INDEX.md\": \"b09c394baf5fee0c936a34fa335a64adf7567e47617e73126bd1976290ea4b24\", \"facts.json.gz\": \"ff80fc8e2803ce0114681666460582e06cbd08894a9fee653418ea8ea7c2f271\", \"symbols-0.md\": \"810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0\", \"symbols-1.md\": \"2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712\", \"symbols-2.md\": \"849e98b1867ff36a6c155644b08edc3bcaabecedd519fca7f88ec2ceef5e94d0\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"ffa217400699cad5bef32afefd70cb10a04ba3d768dce834021c9cb40110fc65\", \"symbols-5.md\": \"c69a8c80abe743847648c7456ce90b86c1c5888f4a4e3a9f8b82f56cbb22d898\", \"symbols-6.md\": \"80391743edb53c3601ac23fa8f713a3b5297fd8bf92d6866b210a1d7a45934b5\", \"symbols-7.md\": \"72c14c97bee306f9f2fb2a4bc616b92cfa6131eb68690e7e46393326b1406496\"}, \"cross_links\": 731, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 920, \"g01_graph_sha256\": \"32a51b4e93ebb5474e59805157fe9a9221c52205e52554cce7db3310bd6ecb5f\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 917}, \"inventory_sha256\": \"c16d5f54bb2d918c3e70008f9d49f00b47406bd57905bd8783154d7489a0b281\", \"native_file_dependencies\": 2295, \"python_matched\": 7396, \"python_symbols\": 7514, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"3b6cbdbc850ffb738dea90dc293b2df42f8f1482\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 130, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 647}}",
+    "2026-12-29T07:28:40.6725824Z FRESH 78e9e57b8fc7b6a51cba9182ba68775bcf435a88a0daaa5b8956f53cf5a40288 source 3b6cbdbc850ffb738dea90dc293b2df42f8f1482",
+    "2026-12-29T07:28:41.1849169Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"f80ec59ef47b57b5d5786d898970a257c6d5e401a617fb644b170d850aa340bd\", \"CROSS_LAYER.json\": \"d2bd27065f828fbba21e63929fe3eba8756cd73b4bc0807ba51970d12be72346\", \"MICRO_INDEX.md\": \"b09c394baf5fee0c936a34fa335a64adf7567e47617e73126bd1976290ea4b24\", \"facts.json.gz\": \"ff80fc8e2803ce0114681666460582e06cbd08894a9fee653418ea8ea7c2f271\", \"symbols-0.md\": \"810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0\", \"symbols-1.md\": \"2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712\", \"symbols-2.md\": \"849e98b1867ff36a6c155644b08edc3bcaabecedd519fca7f88ec2ceef5e94d0\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"ffa217400699cad5bef32afefd70cb10a04ba3d768dce834021c9cb40110fc65\", \"symbols-5.md\": \"c69a8c80abe743847648c7456ce90b86c1c5888f4a4e3a9f8b82f56cbb22d898\", \"symbols-6.md\": \"80391743edb53c3601ac23fa8f713a3b5297fd8bf92d6866b210a1d7a45934b5\", \"symbols-7.md\": \"72c14c97bee306f9f2fb2a4bc616b92cfa6131eb68690e7e46393326b1406496\"}, \"cross_links\": 731, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 920, \"g01_graph_sha256\": \"32a51b4e93ebb5474e59805157fe9a9221c52205e52554cce7db3310bd6ecb5f\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 917}, \"inventory_sha256\": \"c16d5f54bb2d918c3e70008f9d49f00b47406bd57905bd8783154d7489a0b281\", \"native_file_dependencies\": 2295, \"python_matched\": 7396, \"python_symbols\": 7514, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"3b6cbdbc850ffb738dea90dc293b2df42f8f1482\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 130, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 647}}"
+  ]
+}
