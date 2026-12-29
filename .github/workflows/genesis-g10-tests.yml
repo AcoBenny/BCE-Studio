@@ -1,0 +1,72 @@
+name: GENESIS G10 exact representation economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g10-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g10-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  representation:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G10-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR004/codec.py
+            /research/bce-executable-memory/BCE-FCR004/lift.py
+            /research/bce-executable-memory/BCE-FCR003/compiler.py
+            /research/bce-executable-memory/BCE-FCR003/wir.py
+            /docs/nexus-x10/genesis/exact_representation_probe.py
+            /docs/nexus-x10/genesis/test_exact_representation_probe.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g10-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact original codec and experimental custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g10-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR004/codec.py)" = "da1903119202e3bdd2448c05fa79d272f9dbeb27"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR004/lift.py)" = "e006fd89cb0f11b0628286c3d1d0dc7894fe354c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR003/compiler.py)" = "a226727a5e032cd679f8ae96d2c98bc02eebd751"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR003/wir.py)" = "6b1496954660fe221aa83f51a2a98a848b464b41"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/exact_representation_probe.py)" = "51a37e8f3129fa5c846399586471edecac80ef2c"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_exact_representation_probe.py)" = "f7d9cb0af2b04dd4d3c221aac502d791ca3d0793"
+          echo "G10_CUSTODY=PASS commit=$GITHUB_SHA files=6"
+          sha256sum research/bce-executable-memory/BCE-FCR004/codec.py research/bce-executable-memory/BCE-FCR004/lift.py research/bce-executable-memory/BCE-FCR003/compiler.py research/bce-executable-memory/BCE-FCR003/wir.py docs/nexus-x10/genesis/exact_representation_probe.py docs/nexus-x10/genesis/test_exact_representation_probe.py
+      - name: Focused adversarial tests Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_representation_probe.py -v
+      - name: Exact matched full lifecycle trials Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: python3 -B -u docs/nexus-x10/genesis/exact_representation_probe.py
+      - name: Focused adversarial tests Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_exact_representation_probe.py -v
+          exit $LASTEXITCODE
+      - name: Exact matched full lifecycle trials Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 -B -u docs/nexus-x10/genesis/exact_representation_probe.py
+          exit $LASTEXITCODE
