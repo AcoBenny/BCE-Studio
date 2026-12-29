@@ -1,0 +1,1700 @@
+{
+  "schema": "BCE-GENESIS-G12.2B-WINDOWS-JOB-1",
+  "status": "PASS_SCOPED_REAL_INFERENCE_AFTER_LAUNCHER_CORRECTION",
+  "base": "8f130b6b4ca158661775f28a0e4604bb6b8737e9",
+  "first": {
+    "run_id": 52489678083,
+    "job_id": 162384387777,
+    "source_commit": "ab55fbe661aa371758bab906bf7eeeb7428ba7fb",
+    "conclusion": "failure",
+    "new_methods": "5/5",
+    "total_methods": "45/45",
+    "evidence_file": "G12_2B_MEMBERSHIP_FIRST.json",
+    "root": {
+      "active_after": 2,
+      "active_before": 2,
+      "event": "ORIGINAL_SAMPLE_RETURN",
+      "list_stable": true,
+      "listed_after": [
+        7276,
+        5980
+      ],
+      "listed_pids": [
+        7276,
+        5980
+      ],
+      "members": [
+        {
+          "creation_filetime": 134430095705779660,
+          "exit_filetime": 0,
+          "image_basename": "llama-server.exe",
+          "image_path_sha256": "1034f6e6628163d27edfcbb85ab0014b7c29985ef9df0138aa26d3ccd8007bf5",
+          "owned_pid": true,
+          "pid": 7276,
+          "state": "LIVE",
+          "status": "HANDLE_VERIFIED"
+        },
+        {
+          "creation_filetime": 134430095705840660,
+          "exit_filetime": 0,
+          "image_basename": "conhost.exe",
+          "image_path_sha256": "25e0269c150da6800f66ccbec3c8db662a0488f45d137cb56a8c13591360b0e3",
+          "owned_pid": false,
+          "pid": 5980,
+          "state": "LIVE",
+          "status": "HANDLE_VERIFIED"
+        }
+      ],
+      "observed_active": 2,
+      "owned_pid": 7276,
+      "status": "NATIVE_LIST_OBSERVED",
+      "time_ns": 250078000000
+    },
+    "extra_process_creation_delta_100ns": 60992,
+    "release_list_empty": true,
+    "exact_exit_time": "NOT_OBSERVED",
+    "model_free_control": "CONHOST_LIVE_MEMBER_AND_CHILD_CREATE_REJECTED"
+  },
+  "correction": {
+    "source_commit": "5f5caedf6eb8af79efd5a0a1edfcd0eaf2fba373",
+    "run_id": 52490194397,
+    "job_id": 162386120156,
+    "conclusion": "success",
+    "new_final_methods": "10/10",
+    "total_methods": "50/50",
+    "launcher": "isolated runtime subclass, exact original __init__ source equality except CREATE_NO_WINDOW replaced by DETACHED_PROCESS, restores original class on exit; original files unchanged",
+    "no_breakaway": true,
+    "original_active_limit": 1,
+    "cap_bytes": 2147483648,
+    "model_free_inert": {
+      "final": {
+        "active_after": 0,
+        "active_before": 0,
+        "list_stable": true,
+        "listed_after": [],
+        "listed_pids": [],
+        "members": [],
+        "owned_pid": 1052,
+        "status": "NATIVE_LIST_OBSERVED",
+        "time_ns": 359125000000
+      },
+      "rows": [
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357000000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357109000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357218000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357312000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357421000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357515000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357625000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357718000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357828000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 357921000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358015000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358125000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358218000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358328000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358421000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358531000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358625000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358734000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358828000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 358921000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            1052
+          ],
+          "listed_pids": [
+            1052
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097202527000,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 1052,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359031000000
+        },
+        {
+          "active_after": 0,
+          "active_before": 0,
+          "list_stable": true,
+          "listed_after": [],
+          "listed_pids": [],
+          "members": [],
+          "owned_pid": 1052,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359125000000
+        }
+      ],
+      "status": "DETACHED_INERT_PASS"
+    },
+    "model_free_adversarial": {
+      "child_executed": false,
+      "parent_result": "CHILD_CREATE_REJECTED",
+      "released": true,
+      "rows": [
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359125000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359234000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359328000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359437000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359531000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359640000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359734000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359843000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 359937000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360046000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360140000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360234000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360343000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360437000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360546000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360640000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360750000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360843000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 360953000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 361046000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "list_stable": true,
+          "listed_after": [
+            3396
+          ],
+          "listed_pids": [
+            3396
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097223771570,
+              "exit_filetime": 0,
+              "image_basename": "python.exe",
+              "image_path_sha256": "0d8ab5571316f085232c5430f0eaeaf24603c8bc8a66331082d4d87da37d372c",
+              "owned_pid": true,
+              "pid": 3396,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 361156000000
+        },
+        {
+          "active_after": 0,
+          "active_before": 0,
+          "list_stable": true,
+          "listed_after": [],
+          "listed_pids": [],
+          "members": [],
+          "owned_pid": 3396,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 361250000000
+        }
+      ],
+      "status": "CONTROL_PASS"
+    },
+    "preflight": {
+      "active_processes_after": 0,
+      "archive_bytes": 27763086,
+      "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "host_guard": "HOST_JOB_GUARD_PASS",
+      "model_downloads": 0,
+      "real_dispatches": 0,
+      "runtime_custody": "REASSEMBLED_46_EXISTING_GIT_PARTS",
+      "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+      "status": "RUNTIME_HOST_PREFLIGHT_PASS"
+    },
+    "atlas": {
+      "architecture": "llama",
+      "declared_type_projection": "EXACT_MODEL_SAME_HELD_HEADER",
+      "file_bytes": 144811072,
+      "macro_count": 63,
+      "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+      "max_read_bytes": 1048576,
+      "runtime_status": "NOT_ADMITTED",
+      "schema": "BCE-GENESIS-ATLAS-1",
+      "source_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+      "status": "VERIFIED_STRUCTURAL_ONLY",
+      "tensor_count": 272
+    },
+    "trace": {
+      "authority": false,
+      "backend_invoked": true,
+      "binding": {
+        "hardware_sha256": "d0db9313a73beefa725cd9741759e1938f6136ad0f7fb28536734e05eee3ceec",
+        "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+        "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+        "role": "Rapid",
+        "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+        "volume_sha256": "4799cd033fcc0b4075e3b9c48b8cc7a36476089a3dbb5bfd4f93f7530b2973f5"
+      },
+      "callback_dropped": 0,
+      "callback_invalid": 0,
+      "callback_scope": "BOUNDED_SAMPLED_NOT_COMPLETE",
+      "cap_bytes": 2147483648,
+      "capabilities": {
+        "backend_instrumentation_overhead": "NOT_RUN",
+        "kv_cache_actual": "OPAQUE",
+        "model_ram_actual": "OPAQUE",
+        "native_allocator": "OPAQUE",
+        "native_session_id": "UNSUPPORTED",
+        "operators": "UNSUPPORTED",
+        "process_vram": "OPAQUE",
+        "quantized_blocks": "UNSUPPORTED",
+        "transfers": "UNSUPPORTED",
+        "weight_residency": "OPAQUE"
+      },
+      "declared_type_projection": "EXACT_MODEL_SAME_HELD_HEADER",
+      "estimates": {
+        "kv_cache_bytes": {
+          "bytes": 5898240,
+          "kind": "PLAN_ESTIMATE_FULL_CONTEXT_F16"
+        }
+      },
+      "evidence_class": "DIRECT_OWNED_BACKEND",
+      "observation_scope": "ORIGINAL_BACKEND_RESPONSE_AND_WINDOWS_OS_JOB",
+      "observations": {
+        "adapter_end_to_end_ns": 19313575100,
+        "backend_completion_wall_us": 46512,
+        "backend_load_ms": 266,
+        "callback_body_timing": {
+          "handler_calls": 26,
+          "handler_wall_max_ns": 66300,
+          "handler_wall_sum_ns": 700500,
+          "scope": "MEASURED_CALLBACK_BODY_WALL_SUM_NOT_E2E_DELTA"
+        },
+        "callbacks": [
+          {
+            "elapsed_ns": 213700,
+            "phase": "VERIFYING"
+          },
+          {
+            "elapsed_ns": 1562300,
+            "step": "ENGINE_ARCHIVE"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 144811072,
+            "elapsed_ns": 3478638600,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "bytes_done": 144811072,
+            "bytes_total": 144811072,
+            "elapsed_ns": 3614474200,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 10240,
+            "elapsed_ns": 3618736600,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "bytes_done": 10240,
+            "bytes_total": 10240,
+            "elapsed_ns": 3618827500,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "elapsed_ns": 3620719100,
+            "phase": "ADMISSION"
+          },
+          {
+            "elapsed_ns": 3620751000,
+            "step": "HOST_IDENTITY"
+          },
+          {
+            "elapsed_ns": 9290472100,
+            "step": "BEFORE_PROCESS"
+          },
+          {
+            "elapsed_ns": 9300830600,
+            "step": "BEFORE_RESUME"
+          },
+          {
+            "elapsed_ns": 9300867600,
+            "phase": "LOADING"
+          },
+          {
+            "elapsed_ns": 9302095400,
+            "process_job": {
+              "active_processes": 1,
+              "job_limit_bytes": 2147483648,
+              "peak_job_commit_bytes": 389120,
+              "peak_process_commit_bytes": 389120,
+              "peak_working_set_bytes": 1327104,
+              "private_bytes": 389120,
+              "working_set_bytes": 1327104
+            }
+          },
+          {
+            "elapsed_ns": 9574429700,
+            "phase": "TOKENIZING"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 10240,
+            "elapsed_ns": 9575999100,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "bytes_done": 10240,
+            "bytes_total": 10240,
+            "elapsed_ns": 9576083300,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 144811072,
+            "elapsed_ns": 9577109300,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "bytes_done": 144811072,
+            "bytes_total": 144811072,
+            "elapsed_ns": 9722928100,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "elapsed_ns": 9750746100,
+            "phase": "GENERATING"
+          },
+          {
+            "elapsed_ns": 9797673900,
+            "step": "VERIFYING_RESULT"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 144811072,
+            "elapsed_ns": 9798188400,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "bytes_done": 144811072,
+            "bytes_total": 144811072,
+            "elapsed_ns": 9946608300,
+            "step": "MODEL_SHA256"
+          },
+          {
+            "bytes_done": 0,
+            "bytes_total": 10240,
+            "elapsed_ns": 9947797500,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "bytes_done": 10240,
+            "bytes_total": 10240,
+            "elapsed_ns": 9947903600,
+            "step": "ENGINE_SHA256"
+          },
+          {
+            "elapsed_ns": 9948262600,
+            "phase": "RELEASING"
+          },
+          {
+            "elapsed_ns": 9965360600,
+            "phase": "FINISHED"
+          }
+        ],
+        "os_process_job_memory": {
+          "active_processes": 1,
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 234491904,
+          "peak_process_commit_bytes": 234491904,
+          "peak_working_set_bytes": 191254528,
+          "private_bytes": 234491904,
+          "working_set_bytes": 191254528
+        },
+        "tokens_evaluated": 4,
+        "tokens_predicted": 4
+      },
+      "physical_qualification": "NOT_RUN",
+      "real_dispatches": 1,
+      "real_trace": "OBSERVED_SCOPED",
+      "release": "OWNED_JOB_EXIT",
+      "schema": "BCE-GENESIS-ATLAS-DYNAMIC-1",
+      "session": "56d978486add4f0298eb55d6cd4584dc",
+      "session_scope": "CALLER_OWNED_COLD_INVOCATION_NOT_NATIVE_SESSION",
+      "status": "PASS_SCOPED"
+    },
+    "membership": {
+      "diagnostic_only": true,
+      "errors": 0,
+      "omitted": 0,
+      "predicate_dropped": 0,
+      "predicates": [
+        {
+          "architecture_equal": true,
+          "cpu_model_present": [
+            true,
+            true
+          ],
+          "digest_equal": true,
+          "event": "ORIGINAL_CPU_IDENTITY_ENTRY",
+          "host_id_equal": true,
+          "host_id_valid": [
+            true,
+            true
+          ],
+          "logical_cpu_equal": true,
+          "model_digest_valid": true,
+          "model_equal": true,
+          "os_equal": true,
+          "process_cpu_equal": true,
+          "ram_total_equal": true,
+          "ram_total_present": [
+            true,
+            true
+          ],
+          "volume_valid": [
+            true,
+            true
+          ],
+          "work_digest_valid": true
+        },
+        {
+          "architecture_equal": true,
+          "cpu_model_present": [
+            true,
+            true
+          ],
+          "digest_equal": true,
+          "event": "ORIGINAL_CPU_IDENTITY_ENTRY",
+          "host_id_equal": true,
+          "host_id_valid": [
+            true,
+            true
+          ],
+          "logical_cpu_equal": true,
+          "model_digest_valid": true,
+          "model_equal": true,
+          "os_equal": true,
+          "process_cpu_equal": true,
+          "ram_total_equal": true,
+          "ram_total_present": [
+            true,
+            true
+          ],
+          "volume_valid": [
+            true,
+            true
+          ],
+          "work_digest_valid": true
+        },
+        {
+          "active_processes": 1,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 389120,
+          "private_bytes": 389120
+        },
+        {
+          "active_processes": 1,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 233865216,
+          "private_bytes": 233857024
+        },
+        {
+          "active_one": true,
+          "active_processes": 1,
+          "cap_bytes": 2147483648,
+          "event": "ORIGINAL_REMAINING_FIT_ENTRY",
+          "exact_cap": true,
+          "job_limit_bytes": 2147483648,
+          "peak_in_cap": true,
+          "peak_job_commit_bytes": 233865216,
+          "private_bytes": 233857024,
+          "private_in_cap": true
+        },
+        {
+          "active_processes": 1,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 234491904,
+          "private_bytes": 234491904
+        }
+      ],
+      "rows": [
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "event": "ORIGINAL_SAMPLE_RETURN",
+          "list_stable": true,
+          "listed_after": [
+            900
+          ],
+          "listed_pids": [
+            900
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097636933600,
+              "exit_filetime": 0,
+              "image_basename": "llama-server.exe",
+              "image_path_sha256": "51fc0fc6874bea11393e95c6fbbe1c58cc1264400b3e86a7d38e5b3e95765c17",
+              "owned_pid": true,
+              "pid": 900,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "observed_active": 1,
+          "owned_pid": 900,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 400437000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "event": "ORIGINAL_SAMPLE_RETURN",
+          "list_stable": true,
+          "listed_after": [
+            900
+          ],
+          "listed_pids": [
+            900
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097636933600,
+              "exit_filetime": 0,
+              "image_basename": "llama-server.exe",
+              "image_path_sha256": "51fc0fc6874bea11393e95c6fbbe1c58cc1264400b3e86a7d38e5b3e95765c17",
+              "owned_pid": true,
+              "pid": 900,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "observed_active": 1,
+          "owned_pid": 900,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 400906000000
+        },
+        {
+          "active_after": 1,
+          "active_before": 1,
+          "event": "ORIGINAL_SAMPLE_RETURN",
+          "list_stable": true,
+          "listed_after": [
+            900
+          ],
+          "listed_pids": [
+            900
+          ],
+          "members": [
+            {
+              "creation_filetime": 134430097636933600,
+              "exit_filetime": 0,
+              "image_basename": "llama-server.exe",
+              "image_path_sha256": "51fc0fc6874bea11393e95c6fbbe1c58cc1264400b3e86a7d38e5b3e95765c17",
+              "owned_pid": true,
+              "pid": 900,
+              "state": "LIVE",
+              "status": "HANDLE_VERIFIED"
+            }
+          ],
+          "observed_active": 1,
+          "owned_pid": 900,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 400953000000
+        },
+        {
+          "active_after": 0,
+          "active_before": 0,
+          "event": "ORIGINAL_CLOSE_ENTRY",
+          "list_stable": true,
+          "listed_after": [],
+          "listed_pids": [],
+          "members": [],
+          "observed_active": null,
+          "owned_pid": 900,
+          "status": "NATIVE_LIST_OBSERVED",
+          "time_ns": 401109000000
+        }
+      ]
+    },
+    "cleanup": "PASS"
+  },
+  "tests": {
+    "prior_retained": 483,
+    "new_unique": 10,
+    "cumulative_scoped": 493,
+    "repeated_regressions_excluded": true
+  },
+  "model_acquisitions": 2,
+  "acquired_exact_same_model_each_run": true,
+  "model_committed": false,
+  "cost": {
+    "windows_standard_jobs": 2,
+    "graphify_standard_jobs": 1,
+    "paid_fallback": false,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE"
+  },
+  "scope": {
+    "original_ANN_BCE_FCR015_and_runtime_blobs_unchanged": true,
+    "original_product_route_not_promoted": true,
+    "physical_qualification": "NOT_RUN",
+    "actual_instrumentation_e2e_overhead": "NOT_RUN",
+    "callback_body_timing_only": true,
+    "prior_cpu_identity_failure": "NOT_REPRODUCED_NOT_GENERALIZED",
+    "G05": "DISABLED",
+    "G07": "RESTRICTED",
+    "G08_G09_G10": "NO_CHANGE"
+  },
+  "graphify": {
+    "run_id": 52490221213,
+    "job_id": 162386211235,
+    "source_commit": "17e4c22479eee61240fbbf9a2c0304d2da53c505",
+    "graph_only_commit": "4fa42523a47996c8961832f55af7c0b54e0d2ad1",
+    "fresh_count": 4,
+    "scope": [
+      {
+        "path": "docs/nexus-x10/genesis/atlas_job_membership.py",
+        "matched": 12,
+        "total": 12,
+        "blob": "b0d8397af745fa1d4b7602143d5bd4b872cf6f22",
+        "pinned": true
+      },
+      {
+        "path": "docs/nexus-x10/genesis/test_atlas_job_membership.py",
+        "matched": 7,
+        "total": 7,
+        "blob": "ebc0d99136e1c929780be60a6cba19dd78d0542b",
+        "pinned": true
+      },
+      {
+        "path": "docs/nexus-x10/genesis/atlas_detached_launcher.py",
+        "matched": 8,
+        "total": 9,
+        "blob": "39753bff5a39afaf6de995ba3d522f7b74ab1a1f",
+        "pinned": true
+      },
+      {
+        "path": "docs/nexus-x10/genesis/test_atlas_detached_launcher.py",
+        "matched": 7,
+        "total": 7,
+        "blob": "33c0bd6f9ca6d679147807b4653447207ed1ffd2",
+        "pinned": true
+      }
+    ],
+    "parse_errors": [],
+    "unmatched": "nested detached_class.DetachedSuspendedProcess (AST known, G01 not matched); no freshness failure",
+    "g01_graph_sha256": "a1dcb4bd46590f329b27f3c309885b170c4d60bdde23a6eed86ff2b59bf7a268"
+  },
+  "next": "G13 only on exact protected identity amortization with measured benefits; full per-turn verification remains. Detached launcher is scoped to the experimental G12.2b route; original product promotion and Lenovo/GPU qualification require separate authorization/evidence."
+}
