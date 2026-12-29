@@ -834,6 +834,52 @@
 - L29 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_unique_permutation_compact`
 - L1 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_rationale_1`
 
+## docs/nexus-x10/genesis/test_protected_identity_probe.py
+
+- L14–25:0 `ContractTests` (ClassDef)
+- L15–20:4 `ContractTests.test_exact_binding` (FunctionDef)
+- L21–25:4 `ContractTests.test_non_windows_fails_closed` (FunctionDef)
+- L28–208:0 `NativeTests` (ClassDef)
+- L29–34:4 `NativeTests.setUp` (FunctionDef)
+- L36–37:4 `NativeTests.pair` (FunctionDef)
+- L39–43:4 `NativeTests.test_parity_baseline_and_protected` (FunctionDef)
+- L45–53:4 `NativeTests.test_write_and_truncate_denied` (FunctionDef)
+- L55–62:4 `NativeTests.test_preexisting_native_writer_excluded` (FunctionDef)
+- L64–87:4 `NativeTests.test_preexisting_writable_mapping_excluded` (FunctionDef)
+- L89–105:4 `NativeTests.test_external_process_write_delete_open` (FunctionDef)
+- L96–99:8 `NativeTests.test_external_process_write_delete_open.attempt` (FunctionDef)
+- L107–114:4 `NativeTests.test_delete_rename_replace_denied` (FunctionDef)
+- L116–128:4 `NativeTests.test_ancestor_replacement_is_not_path_authority` (FunctionDef)
+- L130–136:4 `NativeTests.test_same_size_and_metadata_restored_mutation_rejected` (FunctionDef)
+- L138–141:4 `NativeTests.test_runtime_corruption_rejected` (FunctionDef)
+- L143–155:4 `NativeTests.test_preexisting_hardlink_rejected_and_post_link_fail_closed` (FunctionDef)
+- L157–172:4 `NativeTests.test_reparse_ancestor_rejected` (FunctionDef)
+- L174–188:4 `NativeTests.test_epoch_owner_runtime_and_revocation` (FunctionDef)
+- L190–196:4 `NativeTests.test_cancel_releases_both_handles` (FunctionDef)
+- L198–208:4 `NativeTests.test_owned_child_exit_revokes_fixture_lease` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_protected_identity_probe`
+- L14 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_contracttests`
+- L15 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_contracttests_test_exact_binding`
+- L21 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_contracttests_test_non_windows_fails_closed`
+- L28 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests`
+- L36 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_pair`
+- L29 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_setup`
+- L116 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_ancestor_replacement_is_not_path_authority`
+- L190 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_cancel_releases_both_handles`
+- L107 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_delete_rename_replace_denied`
+- L174 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_epoch_owner_runtime_and_revocation`
+- L89 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_external_process_write_delete_open`
+- L96 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_external_process_write_delete_open_attempt`
+- L198 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_owned_child_exit_revokes_fixture_lease`
+- L39 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_parity_baseline_and_protected`
+- L143 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_preexisting_hardlink_rejected_and_post_link_fail_closed`
+- L55 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_preexisting_native_writer_excluded`
+- L64 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_preexisting_writable_mapping_excluded`
+- L157 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_reparse_ancestor_rejected`
+- L138 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_runtime_corruption_rejected`
+- L130 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_same_size_and_metadata_restored_mutation_rejected`
+- L45 G01 `docs_nexus_x10_genesis_test_protected_identity_probe_nativetests_test_write_and_truncate_denied`
+
 ## docs/nexus-x10/merkle.py
 
 - L3–27:0 `run` (FunctionDef)

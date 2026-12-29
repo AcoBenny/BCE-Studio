@@ -446,6 +446,64 @@
 - L57 G01 `docs_nexus_x10_genesis_exact_cache_rationale_57`
 - L27 G01 `docs_nexus_x10_genesis_exact_cache_subject_id`
 
+## docs/nexus-x10/genesis/protected_identity_probe.py
+
+- L30–31:0 `Hold` (ClassDef)
+- L33–34:0 `need` (FunctionDef)
+- L36–37:0 `is_digest` (FunctionDef)
+- L39–47:0 `plain_path` (FunctionDef)
+- L49–64:0 `native_volume_and_path` (FunctionDef)
+- L66–128:0 `IdentityFile` (ClassDef)
+- L68–72:4 `IdentityFile.__init__` (FunctionDef)
+- L74–101:4 `IdentityFile.__enter__` (FunctionDef)
+- L103–113:4 `IdentityFile._check` (FunctionDef)
+- L115–118:4 `IdentityFile._full` (FunctionDef)
+- L120–122:4 `IdentityFile.verify` (FunctionDef)
+- L124–125:4 `IdentityFile.close` (FunctionDef)
+- L127–128:4 `IdentityFile.__exit__` (FunctionDef)
+- L131–142:0 `Binding` (ClassDef)
+- L138–142:4 `Binding.valid` (FunctionDef)
+- L144–184:0 `Pair` (ClassDef)
+- L146–152:4 `Pair.__init__` (FunctionDef)
+- L154–162:4 `Pair.__enter__` (FunctionDef)
+- L164–175:4 `Pair.verify` (FunctionDef)
+- L178–178:4 `Pair.bytes_hashed` (FunctionDef)
+- L180–182:4 `Pair.close` (FunctionDef)
+- L184–184:4 `Pair.__exit__` (FunctionDef)
+- L186–196:0 `fixture` (FunctionDef)
+- L198–207:0 `timed` (FunctionDef)
+- L209–230:0 `benchmark` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_protected_identity_probe`
+- L209 G01 `docs_nexus_x10_genesis_protected_identity_probe_benchmark`
+- L131 G01 `docs_nexus_x10_genesis_protected_identity_probe_binding`
+- L138 G01 `docs_nexus_x10_genesis_protected_identity_probe_binding_valid`
+- L186 G01 `docs_nexus_x10_genesis_protected_identity_probe_fixture`
+- L30 G01 `docs_nexus_x10_genesis_protected_identity_probe_hold`
+- L66 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile`
+- L103 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_check`
+- L124 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_close`
+- L74 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_enter`
+- L127 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_exit`
+- L115 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_full`
+- L68 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_init`
+- L120 G01 `docs_nexus_x10_genesis_protected_identity_probe_identityfile_verify`
+- L36 G01 `docs_nexus_x10_genesis_protected_identity_probe_is_digest`
+- L49 G01 `docs_nexus_x10_genesis_protected_identity_probe_native_volume_and_path`
+- L33 G01 `docs_nexus_x10_genesis_protected_identity_probe_need`
+- L144 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair`
+- L178 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_bytes_hashed`
+- L180 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_close`
+- L154 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_enter`
+- L184 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_exit`
+- L146 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_init`
+- L164 G01 `docs_nexus_x10_genesis_protected_identity_probe_pair_verify`
+- L39 G01 `docs_nexus_x10_genesis_protected_identity_probe_plain_path`
+- L1 G01 `docs_nexus_x10_genesis_protected_identity_probe_rationale_1`
+- L145 G01 `docs_nexus_x10_genesis_protected_identity_probe_rationale_145`
+- L187 G01 `docs_nexus_x10_genesis_protected_identity_probe_rationale_187`
+- L67 G01 `docs_nexus_x10_genesis_protected_identity_probe_rationale_67`
+- L198 G01 `docs_nexus_x10_genesis_protected_identity_probe_timed`
+
 ## docs/nexus-x10/genesis/test_carrier_demand.py
 
 - L14–14:0 `h` (FunctionDef)
