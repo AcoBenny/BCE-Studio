@@ -1,0 +1,131 @@
+name: GENESIS G14.1 exact warm counter probe
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g14-1-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g141-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '5cdc279dd27fb67d41bf2fc0987a9b1c830e3249' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G141-PROBE-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis/atlas_adapter.py
+            /docs/nexus-x10/genesis/atlas_dynamic.py
+            /docs/nexus-x10/genesis/atlas_real_probe.py
+            /docs/nexus-x10/genesis/atlas_diagnostic.py
+            /docs/nexus-x10/genesis/test_atlas_diagnostic.py
+            /docs/nexus-x10/genesis/atlas_job_membership.py
+            /docs/nexus-x10/genesis/test_atlas_job_membership.py
+            /docs/nexus-x10/genesis/atlas_detached_launcher.py
+            /docs/nexus-x10/genesis/prefix_kv_probe.py
+            /docs/nexus-x10/genesis/warm_counter_probe.py
+            /docs/nexus-x10/genesis/test_warm_counter_probe.py
+            /docs/nexus-x10/genesis/test_prefix_kv_probe.py
+            /docs/nexus-x10/genesis/test_atlas_detached_launcher.py
+            /docs/nexus-x10/genesis/test_atlas_real_qualification.py
+            /docs/nexus-x10/genesis/test_atlas_adapter.py
+            /docs/nexus-x10/genesis/test_atlas_dynamic.py
+            /docs/nexus-x10/genesis-g14-1-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g14-1-tests.request)"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_adapter.py)" = "4a964b01c74a931bba10da8fab88de5513d8b511"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_dynamic.py)" = "9bbd2a7d89035edf2c613fb864765863871522c0"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_real_probe.py)" = "06980b47e76188578053609bc9fc968fe1081405"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_real_qualification.py)" = "c76432823b81089a33c7f14cd33300ae5e0a2037"
+          test "$(git hash-object --no-filters docs/ann/alpha_pilot.py)" = "50f3d8379797fb68c2cc45154233910876a25265"
+          test "$(git hash-object --no-filters docs/ann/ggml_native_probe.py)" = "a109825a79ad60a630ecdc2f5808f80d759d712c"
+          test "$(git hash-object --no-filters docs/ann/real_model_probe.py)" = "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+          test "$(git hash-object --no-filters docs/ann/backend_bridge.py)" = "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+          test "$(git hash-object --no-filters docs/ann/model_map.py)" = "c08a1277bf2d00118c10cb518f98514afe995e23"
+          test "$(git hash-object --no-filters docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object --no-filters docs/ann/hardware_governor.py)" = "749525eb07149498352f54d41f76926961519d44"
+          test "$(git hash-object --no-filters docs/ann/product_observations.py)" = "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9"
+          test "$(git hash-object --no-filters docs/ann/product_runtime.py)" = "5c168ea33b20cff3bbcb33e242b91380b2c0ae89"
+          test "$(git hash-object --no-filters docs/ann/test_model_map.py)" = "d803d30ced6a12ba6cd00a6de72c079a742b9056"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_adapter.py)" = "feca7cea307ecf4226be0b9be1fc4356667dcc22"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_dynamic.py)" = "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_diagnostic.py)" = "b31b77238191387a4c6a921c84d4ae66e7cfbd4c"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_diagnostic.py)" = "8fe99e0f634af64b694973787c0ef7eddd121fca"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_job_membership.py)" = "b0d8397af745fa1d4b7602143d5bd4b872cf6f22"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_job_membership.py)" = "ebc0d99136e1c929780be60a6cba19dd78d0542b"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_detached_launcher.py)" = "39753bff5a39afaf6de995ba3d522f7b74ab1a1f"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_detached_launcher.py)" = "33c0bd6f9ca6d679147807b4653447207ed1ffd2"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/prefix_kv_probe.py)" = "2163b6fb16c542354d5cbc980a4dfb96d7054ed1"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_prefix_kv_probe.py)" = "ad488c57f81a01eb9d17ecbe32813e4624f6ab13"
+          test "$(git hash-object --no-filters docs/ann/product_chat.py)" = "473a9708dfee53e651fc99bb23f91552713ef629"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/warm_counter_probe.py)" = "81aa846cb4fdb4c5dca411450e51eda6ae599428"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_warm_counter_probe.py)" = "42ac7778af1152676e919c3845b938afc04f81da"
+          echo "G141_CUSTODY=PASS commit=$GITHUB_SHA files=29"
+      - name: Focused exact warm counter tests
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_warm_counter_probe.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Warm counter contract HOLD' }
+      - name: Recover original CPU runtime and gate actual host before acquisition
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g141-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          py -3.12 -B docs/nexus-x10/genesis/atlas_real_probe.py --mode preflight --stage $stage
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime or host HOLD; no model acquisition' }
+      - name: Acquire one previously verified small GGUF
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g141-$env:GITHUB_RUN_ID"
+          $model = Join-Path $stage 'SmolLM2-135M-Instruct-Q8_0.gguf'
+          curl.exe --fail --location --max-time 240 --max-filesize 150000000 --output $model 'https://huggingface.co/lmstudio-community/SmolLM2-135M-Instruct-GGUF/resolve/91e94c6d3178482531fc34c5532744446f584317/SmolLM2-135M-Instruct-Q8_0.gguf'
+          if ($LASTEXITCODE -ne 0) { throw 'Single pinned model acquisition failed; no retry' }
+          if ((Get-Item $model).Length -ne 144811072) { throw 'Pinned model size mismatch' }
+          if ((Get-FileHash -Algorithm SHA256 $model).Hash.ToLowerInvariant() -ne '40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357') { throw 'Pinned model checksum mismatch' }
+          Write-Host "G121_MODEL_VERIFIED bytes=$((Get-Item $model).Length)"
+      - name: Single owned persistent exact native warm counter experiment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g141-$env:GITHUB_RUN_ID"
+          py -3.12 -B docs/nexus-x10/genesis/warm_counter_probe.py --stage $stage
+          if ($LASTEXITCODE -ne 0) { throw 'Exact G14.1 probe HOLD; no retry' }
+      - name: Remove disposable inputs and runtime
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g141-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+          if (Test-Path -LiteralPath $stage) { throw 'Cleanup HOLD' }
+          Write-Host 'G121_CLEANUP=PASS'
