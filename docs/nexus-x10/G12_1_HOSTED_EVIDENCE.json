@@ -1,0 +1,143 @@
+{
+  "schema": "BCE-GENESIS-G12.1-HOSTED-1",
+  "status": "PASS_IN_RESTRICTED_SOURCE_SCOPE_AND_REAL_FILE_STRUCTURE / REAL_INFERENCE_HOLD",
+  "base": "4d9ecf50365cf5c433e28a66041b5d7067d5f045",
+  "source_commit": "a31d2cdd03af4ebdf8e4796276b673b765290516",
+  "corrected_source_commit": "25cd5fa83adc2037b592854755352213b5f87574",
+  "model": {
+    "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
+    "source_revision": "91e94c6d3178482531fc34c5532744446f584317",
+    "license": "Apache-2.0",
+    "bytes": 144811072,
+    "sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+    "acquisitions": 1,
+    "committed": false
+  },
+  "first": {
+    "run_id": 52481820418,
+    "job_id": 162358021745,
+    "workflow_conclusion": "failure",
+    "python": "3.12.10",
+    "methods_new": "11/11",
+    "regression_g11_g12": "51/51",
+    "preflight": {
+      "active_processes_after": 0,
+      "archive_bytes": 27763086,
+      "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "host_guard": "HOST_JOB_GUARD_PASS",
+      "model_downloads": 0,
+      "real_dispatches": 0,
+      "runtime_custody": "REASSEMBLED_46_EXISTING_GIT_PARTS",
+      "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+      "status": "RUNTIME_HOST_PREFLIGHT_PASS"
+    },
+    "atlas": {
+      "architecture": "llama",
+      "declared_type_projection": "EXACT_MODEL_SAME_HELD_HEADER",
+      "file_bytes": 144811072,
+      "macro_count": 63,
+      "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+      "max_read_bytes": 1048576,
+      "runtime_status": "NOT_ADMITTED",
+      "schema": "BCE-GENESIS-ATLAS-1",
+      "source_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+      "status": "VERIFIED_STRUCTURAL_ONLY",
+      "tensor_count": 272
+    },
+    "trace": {
+      "authority": false,
+      "backend_hold_reason": "HOLD_LIVE_JOB_ACCOUNTING",
+      "backend_invoked": true,
+      "backend_reported_real_dispatches": 0,
+      "backend_reported_release": "OWNED_JOB_EXIT",
+      "backend_reported_requests_inference": 0,
+      "backend_status": "HOLD_PILOT",
+      "capabilities": {
+        "backend_instrumentation_overhead": "NOT_RUN",
+        "kv_cache_actual": "OPAQUE",
+        "model_ram_actual": "OPAQUE",
+        "native_allocator": "OPAQUE",
+        "native_session_id": "UNSUPPORTED",
+        "operators": "UNSUPPORTED",
+        "process_vram": "OPAQUE",
+        "quantized_blocks": "UNSUPPORTED",
+        "transfers": "UNSUPPORTED",
+        "weight_residency": "OPAQUE"
+      },
+      "estimates": {},
+      "observations": {},
+      "physical_qualification": "NOT_RUN",
+      "real_dispatches": null,
+      "real_trace": "HOLD",
+      "release": "UNVERIFIED",
+      "schema": "BCE-GENESIS-ATLAS-DYNAMIC-1",
+      "session": "6c731ca852d24d8780ffff6a57f3a2df",
+      "session_scope": "CALLER_OWNED_COLD_INVOCATION_NOT_NATIVE_SESSION",
+      "status": "HOLD_IDENTITY_OR_RECEIPT"
+    },
+    "cleanup": "PASS"
+  },
+  "bounded_correction": {
+    "run_id": 52482256341,
+    "job_id": 162359486008,
+    "workflow_conclusion": "failure",
+    "python": "3.12.10",
+    "methods_new": "12/12",
+    "regression_g12": "24/24",
+    "requested_original_cap_mib": 2048,
+    "cap_applied_to_real_engine": false,
+    "hold": {
+      "real_dispatches": 0,
+      "real_trace": "NOT_RUN",
+      "reason": "HOLD_CPU_HOST_IDENTITY",
+      "stage": "preflight",
+      "status": "HOLD"
+    },
+    "model_acquisition": "SKIPPED",
+    "trace": "SKIPPED",
+    "cleanup": "PASS",
+    "reason": "Original cpu_identity requires a syntactically valid CPU digest and equality between two discover() reports; exact individual failing predicate was not exposed."
+  },
+  "accounting_guard": "Original remaining_fit checks active_processes==1, job_limit_bytes==cap, 0<private_bytes<=cap, 0<peak_job_commit_bytes<=cap; exact individual failing predicate not exposed. Correction never reached backend, so benefit unproven.",
+  "tests": {
+    "retained_prior": 467,
+    "new_final_scoped": 12,
+    "cumulative_final_scoped": 479,
+    "first_execution_total": 62,
+    "correction_execution_total": 36,
+    "repeated_regressions_excluded_from_cumulative": true
+  },
+  "cost": {
+    "public_standard_windows_jobs": 2,
+    "public_standard_graphify_job": 1,
+    "paid_fallback": false,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE",
+    "no_further_retry": true
+  },
+  "actual_backend_observations": {
+    "inference": "HOLD",
+    "callback_body_timing": "NOT_RUN",
+    "actual_instrumentation_overhead": "NOT_RUN",
+    "actual_ram_vram_kv_residency_allocator": "OPAQUE",
+    "operators_blocks_transfers_native_session": "UNSUPPORTED"
+  },
+  "restrictions": {
+    "original_BCE_ANN_FCR015_blobs_unchanged": true,
+    "Rust_rebuild": false,
+    "merge": false,
+    "physical_qualification": "NOT_RUN",
+    "G05": "DISABLED",
+    "G07": "RESTRICTED",
+    "G08_G09_G10": "NO_CHANGE",
+    "unknown_general_type": "HOLD",
+    "header_is_neural_authority": false
+  },
+  "graphify": {
+    "run_id": 52482280757,
+    "source_commit": "7cf56a211c881643892b3cfd30f418f3fb39b908",
+    "graph_only_commit": "ab719892aa7d7f143db68f77c13a8710f0ebd837",
+    "status": "FRESH_G01_G02"
+  }
+}
