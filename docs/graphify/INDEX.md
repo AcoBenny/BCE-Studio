@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 2299 |
+| docs | 2350 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -238,6 +238,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/exact_cache.py` — 26 / 83
 - `docs/nexus-x10/genesis/exact_cell.py` — 55 / 187
 - `docs/nexus-x10/genesis/exact_representation_probe.py` — 26 / 102
+- `docs/nexus-x10/genesis/linux_isolated_c17.py` — 34 / 122
 - `docs/nexus-x10/genesis/native_batch_probe.py` — 20 / 70
 - `docs/nexus-x10/genesis/neural_memory.py` — 25 / 64
 - `docs/nexus-x10/genesis/neural_memory_blocker_probe.py` — 13 / 44
@@ -259,6 +260,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_exact_cache.py` — 46 / 212
 - `docs/nexus-x10/genesis/test_exact_cell.py` — 53 / 248
 - `docs/nexus-x10/genesis/test_exact_representation_probe.py` — 18 / 26
+- `docs/nexus-x10/genesis/test_linux_isolated_c17.py` — 17 / 41
 - `docs/nexus-x10/genesis/test_native_batch_probe.py` — 11 / 27
 - `docs/nexus-x10/genesis/test_neural_memory.py` — 20 / 51
 - `docs/nexus-x10/genesis/test_neural_memory_blocker_probe.py` — 9 / 15

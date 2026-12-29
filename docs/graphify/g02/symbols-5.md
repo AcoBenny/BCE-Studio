@@ -872,6 +872,41 @@
 - L102 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests_test_timer_threadsafe_bounded_collector_run`
 - L1 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_rationale_1`
 
+## docs/nexus-x10/genesis/test_linux_isolated_c17.py
+
+- L13–139:0 `IsolatedTests` (ClassDef)
+- L15–17:4 `IsolatedTests.setUpClass` (FunctionDef)
+- L19–28:4 `IsolatedTests.test_native_parent_readback_and_refusals` (FunctionDef)
+- L30–40:4 `IsolatedTests.test_exact_atlas_fixture_parity_and_release` (FunctionDef)
+- L42–51:4 `IsolatedTests.test_actual_linux_missing_commit_fail_closed` (FunctionDef)
+- L53–57:4 `IsolatedTests.test_authorize_and_precancel` (FunctionDef)
+- L59–69:4 `IsolatedTests.test_invalid_or_tampered_fixture` (FunctionDef)
+- L71–83:4 `IsolatedTests.test_native_cancellation_owned_exit` (FunctionDef)
+- L73–76:8 `IsolatedTests.test_native_cancellation_owned_exit.cancel` (FunctionDef)
+- L85–91:4 `IsolatedTests.test_concurrent_slot_denial_and_release` (FunctionDef)
+- L93–101:4 `IsolatedTests.test_pressure_guard_rejects_before_worker` (FunctionDef)
+- L103–106:4 `IsolatedTests.test_frame_bounds_and_duplicate_refusal` (FunctionDef)
+- L108–117:4 `IsolatedTests.test_result_binding_and_parity_attack` (FunctionDef)
+- L119–125:4 `IsolatedTests.test_no_contract_promotion_into_live` (FunctionDef)
+- L127–139:4 `IsolatedTests.test_inherited_lower_cap_not_raised` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17`
+- L13 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests`
+- L15 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_setupclass`
+- L42 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_actual_linux_missing_commit_fail_closed`
+- L53 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_authorize_and_precancel`
+- L85 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_concurrent_slot_denial_and_release`
+- L30 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_exact_atlas_fixture_parity_and_release`
+- L103 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_frame_bounds_and_duplicate_refusal`
+- L127 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_inherited_lower_cap_not_raised`
+- L59 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_invalid_or_tampered_fixture`
+- L71 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_native_cancellation_owned_exit`
+- L73 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_native_cancellation_owned_exit_cancel`
+- L19 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_native_parent_readback_and_refusals`
+- L119 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_no_contract_promotion_into_live`
+- L93 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_pressure_guard_rejects_before_worker`
+- L108 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_isolatedtests_test_result_binding_and_parity_attack`
+- L1 G01 `docs_nexus_x10_genesis_test_linux_isolated_c17_rationale_1`
+
 ## docs/nexus-x10/multiverse.js
 
 - L1–13:0 `run` (function_declaration)
