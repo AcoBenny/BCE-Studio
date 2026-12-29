@@ -1,0 +1,57 @@
+name: GENESIS G13 protected identity economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g13-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g13-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '63c74a69561db2b2a40b04b167174d2a83d1ee0b' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G13-PROBE-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis/protected_identity_probe.py
+            /docs/nexus-x10/genesis/test_protected_identity_probe.py
+            /docs/nexus-x10/genesis-g13-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Verify exact parent and source custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g13-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/protected_identity_probe.py)" = "733b09ea3ab9e0756e71244041e9ff39a74eeca4"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_protected_identity_probe.py)" = "b83dbbd8bfd5b1b144f7e1a3a33307b9db6c93cc"
+          echo "G13_CUSTODY=PASS commit=$GITHUB_SHA files=3"
+      - name: Native exclusion and lifecycle gate
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_protected_identity_probe.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Native exclusion or lifecycle HOLD; no economy run' }
+      - name: Matched full digest versus protected descriptor benchmark
+        shell: pwsh
+        run: |
+          py -3.12 -B docs/nexus-x10/genesis/protected_identity_probe.py --benchmark
+          if ($LASTEXITCODE -ne 0) { throw 'Economic probe HOLD' }
