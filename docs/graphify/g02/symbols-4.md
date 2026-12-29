@@ -577,6 +577,54 @@
 - L62 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_work_cap_atomic_cleanup`
 - L109 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_wrong_cell_digest_rejected`
 
+## docs/nexus-x10/genesis/test_universal_placement.py
+
+- L14–15:0 `host` (FunctionDef)
+- L18–19:0 `model` (FunctionDef)
+- L22–23:0 `cpu` (FunctionDef)
+- L26–27:0 `gpu` (FunctionDef)
+- L30–31:0 `run` (FunctionDef)
+- L34–118:0 `UniversalTests` (ClassDef)
+- L35–38:4 `UniversalTests.test_cpu_only_low_resources_context` (FunctionDef)
+- L39–42:4 `UniversalTests.test_very_low_resource_holds_floors` (FunctionDef)
+- L43–47:4 `UniversalTests.test_model_alternative_explicit_only` (FunctionDef)
+- L48–49:4 `UniversalTests.test_device_policy_no_silent_fallback` (FunctionDef)
+- L50–55:4 `UniversalTests.test_vendor_neutral_dedicated_suffix` (FunctionDef)
+- L56–59:4 `UniversalTests.test_lower_vram_chooses_fewer_layers` (FunctionDef)
+- L60–63:4 `UniversalTests.test_gpu_unknown_or_shared_not_double_counted` (FunctionDef)
+- L64–67:4 `UniversalTests.test_wrong_device_or_runtime_binding` (FunctionDef)
+- L68–71:4 `UniversalTests.test_stale_host_and_capability` (FunctionDef)
+- L72–76:4 `UniversalTests.test_context_no_truncation_or_thread_overcommit` (FunctionDef)
+- L77–80:4 `UniversalTests.test_deterministic_multi_device_and_neutral_ranking` (FunctionDef)
+- L81–84:4 `UniversalTests.test_model_map_invalid_and_roster_limits` (FunctionDef)
+- L85–88:4 `UniversalTests.test_a24_exact_known_kv_budget` (FunctionDef)
+- L89–92:4 `UniversalTests.test_fixtures_never_live_authority` (FunctionDef)
+- L93–95:4 `UniversalTests.test_multiple_resources_pressure_hold` (FunctionDef)
+- L97–118:4 `UniversalTests.test_exact_original_held_map_and_budget_parity` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_universal_placement`
+- L22 G01 `docs_nexus_x10_genesis_test_universal_placement_cpu`
+- L26 G01 `docs_nexus_x10_genesis_test_universal_placement_gpu`
+- L14 G01 `docs_nexus_x10_genesis_test_universal_placement_host`
+- L18 G01 `docs_nexus_x10_genesis_test_universal_placement_model`
+- L30 G01 `docs_nexus_x10_genesis_test_universal_placement_run`
+- L34 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests`
+- L85 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_a24_exact_known_kv_budget`
+- L72 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_context_no_truncation_or_thread_overcommit`
+- L35 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_cpu_only_low_resources_context`
+- L77 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_deterministic_multi_device_and_neutral_ranking`
+- L48 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_device_policy_no_silent_fallback`
+- L97 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_exact_original_held_map_and_budget_parity`
+- L89 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_fixtures_never_live_authority`
+- L60 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_gpu_unknown_or_shared_not_double_counted`
+- L56 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_lower_vram_chooses_fewer_layers`
+- L43 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_model_alternative_explicit_only`
+- L81 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_model_map_invalid_and_roster_limits`
+- L93 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_multiple_resources_pressure_hold`
+- L68 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_stale_host_and_capability`
+- L50 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_vendor_neutral_dedicated_suffix`
+- L39 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_very_low_resource_holds_floors`
+- L64 G01 `docs_nexus_x10_genesis_test_universal_placement_universaltests_test_wrong_device_or_runtime_binding`
+
 ## docs/nexus-x10/genome_experiment.js
 
 - L1–18:0 `run` (function_declaration)

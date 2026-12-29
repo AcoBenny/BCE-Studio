@@ -842,6 +842,55 @@
 - L5 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_metrics`
 - L9 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_row`
 
+## docs/nexus-x10/genesis/universal_placement.py
+
+- L35–36:0 `need` (FunctionDef)
+- L39–39:0 `digest` (FunctionDef)
+- L42–42:0 `positive` (FunctionDef)
+- L45–45:0 `ceil_mib` (FunctionDef)
+- L49–69:0 `Host` (ClassDef)
+- L61–67:4 `Host.valid` (FunctionDef)
+- L68–69:4 `Host.budget` (FunctionDef)
+- L73–86:0 `Model` (ClassDef)
+- L81–86:4 `Model.valid` (FunctionDef)
+- L90–128:0 `Capability` (ClassDef)
+- L111–127:4 `Capability.reason` (FunctionDef)
+- L128–128:4 `Capability.key` (FunctionDef)
+- L131–158:0 `model_from_held` (FunctionDef)
+- L161–174:0 `envelope` (FunctionDef)
+- L177–183:0 `score` (FunctionDef)
+- L186–202:0 `candidate` (FunctionDef)
+- L205–245:0 `propose` (FunctionDef)
+- L248–272:0 `capture_host` (FunctionDef)
+- L275–295:0 `scan` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_universal_placement`
+- L186 G01 `docs_nexus_x10_genesis_universal_placement_candidate`
+- L90 G01 `docs_nexus_x10_genesis_universal_placement_capability`
+- L128 G01 `docs_nexus_x10_genesis_universal_placement_capability_key`
+- L111 G01 `docs_nexus_x10_genesis_universal_placement_capability_reason`
+- L248 G01 `docs_nexus_x10_genesis_universal_placement_capture_host`
+- L45 G01 `docs_nexus_x10_genesis_universal_placement_ceil_mib`
+- L39 G01 `docs_nexus_x10_genesis_universal_placement_digest`
+- L161 G01 `docs_nexus_x10_genesis_universal_placement_envelope`
+- L49 G01 `docs_nexus_x10_genesis_universal_placement_host`
+- L68 G01 `docs_nexus_x10_genesis_universal_placement_host_budget`
+- L61 G01 `docs_nexus_x10_genesis_universal_placement_host_valid`
+- L73 G01 `docs_nexus_x10_genesis_universal_placement_model`
+- L131 G01 `docs_nexus_x10_genesis_universal_placement_model_from_held`
+- L81 G01 `docs_nexus_x10_genesis_universal_placement_model_valid`
+- L35 G01 `docs_nexus_x10_genesis_universal_placement_need`
+- L42 G01 `docs_nexus_x10_genesis_universal_placement_positive`
+- L205 G01 `docs_nexus_x10_genesis_universal_placement_propose`
+- L1 G01 `docs_nexus_x10_genesis_universal_placement_rationale_1`
+- L132 G01 `docs_nexus_x10_genesis_universal_placement_rationale_132`
+- L162 G01 `docs_nexus_x10_genesis_universal_placement_rationale_162`
+- L178 G01 `docs_nexus_x10_genesis_universal_placement_rationale_178`
+- L206 G01 `docs_nexus_x10_genesis_universal_placement_rationale_206`
+- L249 G01 `docs_nexus_x10_genesis_universal_placement_rationale_249`
+- L276 G01 `docs_nexus_x10_genesis_universal_placement_rationale_276`
+- L275 G01 `docs_nexus_x10_genesis_universal_placement_scan`
+- L177 G01 `docs_nexus_x10_genesis_universal_placement_score`
+
 ## docs/nexus-x10/genesis/warm_counter_probe.py
 
 - L26–30:0 `integer_value` (FunctionDef)

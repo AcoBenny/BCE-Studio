@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 2066 |
+| docs | 2116 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -258,7 +258,9 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_prefix_kv_probe.py` — 14 / 42
 - `docs/nexus-x10/genesis/test_protected_identity_probe.py` — 22 / 68
 - `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
+- `docs/nexus-x10/genesis/test_universal_placement.py` — 23 / 114
 - `docs/nexus-x10/genesis/test_warm_counter_probe.py` — 15 / 41
+- `docs/nexus-x10/genesis/universal_placement.py` — 27 / 62
 - `docs/nexus-x10/genesis/warm_counter_probe.py` — 22 / 88
 - `docs/nexus-x10/genetics.js` — 3 / 3
 - `docs/nexus-x10/genome_experiment.js` — 5 / 7
