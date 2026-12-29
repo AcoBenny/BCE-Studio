@@ -1,0 +1,82 @@
+name: GENESIS G12 Atlas Dynamic telemetry
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g12-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g12-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  telemetry:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G12-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/alpha_pilot.py
+            /docs/ann/ggml_native_probe.py
+            /docs/ann/real_model_probe.py
+            /docs/ann/backend_bridge.py
+            /docs/ann/model_map.py
+            /docs/ann/hardware_discovery.py
+            /docs/ann/hardware_governor.py
+            /docs/ann/product_observations.py
+            /docs/nexus-x10/genesis/atlas_adapter.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/atlas_dynamic.py
+            /docs/nexus-x10/genesis/test_atlas_dynamic.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g12-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g12-tests.request)"
+          test "$(git hash-object --no-filters docs/ann/alpha_pilot.py)" = "50f3d8379797fb68c2cc45154233910876a25265"
+          test "$(git hash-object --no-filters docs/ann/ggml_native_probe.py)" = "a109825a79ad60a630ecdc2f5808f80d759d712c"
+          test "$(git hash-object --no-filters docs/ann/real_model_probe.py)" = "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+          test "$(git hash-object --no-filters docs/ann/backend_bridge.py)" = "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+          test "$(git hash-object --no-filters docs/ann/model_map.py)" = "c08a1277bf2d00118c10cb518f98514afe995e23"
+          test "$(git hash-object --no-filters docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object --no-filters docs/ann/hardware_governor.py)" = "749525eb07149498352f54d41f76926961519d44"
+          test "$(git hash-object --no-filters docs/ann/product_observations.py)" = "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_adapter.py)" = "c11d9ed294c3fc68710b793d3b303eaace4a5d52"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_dynamic.py)" = "af7ad67217acf3684a371c61c800e6bc9c50874f"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_dynamic.py)" = "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2"
+          echo "G12_CUSTODY=PASS commit=$GITHUB_SHA files=13"
+      - name: Focused G12 Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_atlas_dynamic.py -v
+          python3 -B docs/nexus-x10/genesis/atlas_dynamic.py --overhead
+      - name: Focused G12 Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_atlas_dynamic.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3.12 -B docs/nexus-x10/genesis/atlas_dynamic.py --overhead
+          exit $LASTEXITCODE
