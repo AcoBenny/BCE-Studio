@@ -731,6 +731,22 @@
 - L46 G01 `docs_nexus_x10_genesis_exact_representation_probe_valid`
 - L299 G01 `docs_nexus_x10_genesis_exact_representation_probe_worker`
 
+## docs/nexus-x10/genesis/test_atlas_diagnostic.py
+
+- L5–32:0 `PredicateTests` (ClassDef)
+- L6–9:4 `PredicateTests.host` (FunctionDef)
+- L11–16:4 `PredicateTests.test_equal_host` (FunctionDef)
+- L18–22:4 `PredicateTests.test_missing_and_mismatch` (FunctionDef)
+- L24–27:4 `PredicateTests.test_job_exact` (FunctionDef)
+- L29–32:4 `PredicateTests.test_job_rejects_each_condition` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic`
+- L5 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests`
+- L6 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests_host`
+- L11 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests_test_equal_host`
+- L24 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests_test_job_exact`
+- L29 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests_test_job_rejects_each_condition`
+- L18 G01 `docs_nexus_x10_genesis_test_atlas_diagnostic_predicatetests_test_missing_and_mismatch`
+
 ## docs/nexus-x10/genesis/test_bounded_registry.py
 
 - L15–16:0 `h` (FunctionDef)

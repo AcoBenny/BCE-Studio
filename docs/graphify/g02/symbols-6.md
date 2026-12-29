@@ -487,6 +487,27 @@
 - L1 G01 `docs_nexus_x10_endosymbiosis_run`
 - L5 G01 `docs_nexus_x10_endosymbiosis_run_check`
 
+## docs/nexus-x10/genesis/atlas_diagnostic.py
+
+- L15–16:0 `digest` (FunctionDef)
+- L18–33:0 `cpu_predicates` (FunctionDef)
+- L35–41:0 `job_predicates` (FunctionDef)
+- L43–83:0 `Observer` (ClassDef)
+- L44–53:4 `Observer.__init__` (FunctionDef)
+- L55–59:4 `Observer.add` (FunctionDef)
+- L61–83:4 `Observer.__call__` (FunctionDef)
+- L85–101:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_atlas_diagnostic`
+- L18 G01 `docs_nexus_x10_genesis_atlas_diagnostic_cpu_predicates`
+- L15 G01 `docs_nexus_x10_genesis_atlas_diagnostic_digest`
+- L35 G01 `docs_nexus_x10_genesis_atlas_diagnostic_job_predicates`
+- L85 G01 `docs_nexus_x10_genesis_atlas_diagnostic_main`
+- L43 G01 `docs_nexus_x10_genesis_atlas_diagnostic_observer`
+- L55 G01 `docs_nexus_x10_genesis_atlas_diagnostic_observer_add`
+- L61 G01 `docs_nexus_x10_genesis_atlas_diagnostic_observer_call`
+- L44 G01 `docs_nexus_x10_genesis_atlas_diagnostic_observer_init`
+- L1 G01 `docs_nexus_x10_genesis_atlas_diagnostic_rationale_1`
+
 ## docs/nexus-x10/genesis/benchmark_carrier_demand.py
 
 - L20–21:0 `digest` (FunctionDef)

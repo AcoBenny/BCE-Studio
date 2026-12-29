@@ -21,6 +21,9 @@
 ## .github/workflows/bce-wq01-wq03-fix-once.yml
 
 
+## .github/workflows/genesis-g12-2a-diagnostic.yml
+
+
 ## .github/workflows/raca-dev010.yml
 
 
