@@ -33,6 +33,9 @@
 ## .github/workflows/genesis-g10-tests.yml
 
 
+## .github/workflows/genesis-g12-1-real-telemetry.yml
+
+
 ## .github/workflows/raca-dev004.yml
 
 
@@ -714,6 +717,47 @@
 - L81 G01 `docs_nexus_x10_genesis_test_atlas_dynamic_dynamictests_test_wrong_role_runtime`
 - L151 G01 `docs_nexus_x10_genesis_test_atlas_dynamic_dynamictests_test_wrong_sample_cap_dropped`
 - L1 G01 `docs_nexus_x10_genesis_test_atlas_dynamic_rationale_1`
+
+## docs/nexus-x10/genesis/test_atlas_real_qualification.py
+
+- L18–81:0 `DeclaredTypeTests` (ClassDef)
+- L19–22:4 `DeclaredTypeTests.setUp` (FunctionDef)
+- L24–26:4 `DeclaredTypeTests.map` (FunctionDef)
+- L28–29:4 `DeclaredTypeTests.opened` (FunctionDef)
+- L31–37:4 `DeclaredTypeTests.test_exact_model_opt_in` (FunctionDef)
+- L39–42:4 `DeclaredTypeTests.test_default_preserves_g11_hold` (FunctionDef)
+- L44–47:4 `DeclaredTypeTests.test_no_inference_from_absent` (FunctionDef)
+- L49–53:4 `DeclaredTypeTests.test_other_values_hold` (FunctionDef)
+- L55–57:4 `DeclaredTypeTests.test_wrong_metadata_type_hold` (FunctionDef)
+- L59–63:4 `DeclaredTypeTests.test_unprojected_value_hold` (FunctionDef)
+- L65–70:4 `DeclaredTypeTests.test_same_file_digest_stays_required` (FunctionDef)
+- L72–76:4 `DeclaredTypeTests.test_header_only_never_authority` (FunctionDef)
+- L78–81:4 `DeclaredTypeTests.test_option_is_boolean` (FunctionDef)
+- L84–109:0 `MeasuredCallbackTests` (ClassDef)
+- L85–93:4 `MeasuredCallbackTests.test_actual_callback_body_timing` (FunctionDef)
+- L95–98:4 `MeasuredCallbackTests.test_explicit_cap_is_narrow` (FunctionDef)
+- L100–109:4 `MeasuredCallbackTests.test_timer_threadsafe_bounded_collector` (FunctionDef)
+- L102–103:8 `MeasuredCallbackTests.test_timer_threadsafe_bounded_collector.run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification`
+- L18 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests`
+- L24 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_map`
+- L28 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_opened`
+- L19 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_setup`
+- L39 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_default_preserves_g11_hold`
+- L31 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_exact_model_opt_in`
+- L72 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_header_only_never_authority`
+- L44 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_no_inference_from_absent`
+- L78 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_option_is_boolean`
+- L49 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_other_values_hold`
+- L65 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_same_file_digest_stays_required`
+- L59 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_unprojected_value_hold`
+- L55 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_declaredtypetests_test_wrong_metadata_type_hold`
+- L84 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests`
+- L85 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests_test_actual_callback_body_timing`
+- L95 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests_test_explicit_cap_is_narrow`
+- L100 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests_test_timer_threadsafe_bounded_collector`
+- L102 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_measuredcallbacktests_test_timer_threadsafe_bounded_collector_run`
+- L1 G01 `docs_nexus_x10_genesis_test_atlas_real_qualification_rationale_1`
 
 ## docs/nexus-x10/multiverse.js
 

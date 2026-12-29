@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1816 |
+| docs | 1853 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -222,8 +222,9 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/fossil.js` — 3 / 3
 - `docs/nexus-x10/foundry.py` — 6 / 16
 - `docs/nexus-x10/fusion.py` — 6 / 26
-- `docs/nexus-x10/genesis/atlas_adapter.py` — 38 / 106
-- `docs/nexus-x10/genesis/atlas_dynamic.py` — 22 / 57
+- `docs/nexus-x10/genesis/atlas_adapter.py` — 40 / 111
+- `docs/nexus-x10/genesis/atlas_dynamic.py` — 29 / 69
+- `docs/nexus-x10/genesis/atlas_real_probe.py` — 8 / 34
 - `docs/nexus-x10/genesis/benchmark_carrier_demand.py` — 5 / 31
 - `docs/nexus-x10/genesis/benchmark_exact_cache.py` — 8 / 36
 - `docs/nexus-x10/genesis/bounded_registry.py` — 49 / 203
@@ -236,6 +237,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/ripple_invalidation.py` — 5 / 14
 - `docs/nexus-x10/genesis/test_atlas_adapter.py` — 34 / 104
 - `docs/nexus-x10/genesis/test_atlas_dynamic.py` — 31 / 64
+- `docs/nexus-x10/genesis/test_atlas_real_qualification.py` — 20 / 46
 - `docs/nexus-x10/genesis/test_bounded_registry.py` — 57 / 224
 - `docs/nexus-x10/genesis/test_carrier_demand.py` — 46 / 127
 - `docs/nexus-x10/genesis/test_elram_streaming_probe.py` — 18 / 36
