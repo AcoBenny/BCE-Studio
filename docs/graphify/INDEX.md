@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 1998 |
+| docs | 2035 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -256,6 +256,8 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_prefix_kv_probe.py` — 14 / 42
 - `docs/nexus-x10/genesis/test_protected_identity_probe.py` — 22 / 68
 - `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
+- `docs/nexus-x10/genesis/test_warm_counter_probe.py` — 15 / 41
+- `docs/nexus-x10/genesis/warm_counter_probe.py` — 22 / 88
 - `docs/nexus-x10/genetics.js` — 3 / 3
 - `docs/nexus-x10/genome_experiment.js` — 5 / 7
 - `docs/nexus-x10/hologram.js` — 3 / 3
@@ -528,7 +530,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/BCE-FCR015/contrast_compiler.py` — 10 / 40
 - `research/bce-executable-memory/BCE-FCR015/conversion_contracts.py` — 33 / 72
 - `research/bce-executable-memory/BCE-FCR015/gguf_inspector.py` — 30 / 102
-- `research/bce-executable-memory/BCE-FCR015/hybrid_cost.py` — 15 / 26
+- `research/bce-executable-memory/BCE-FCR015/hybrid_cost.py` — 15 / 25
 - `research/bce-executable-memory/BCE-FCR015/hybrid_engine.py` — 30 / 149
 - `research/bce-executable-memory/BCE-FCR015/legion.py` — 14 / 51
 - `research/bce-executable-memory/BCE-FCR015/llama_decoder.py` — 36 / 102

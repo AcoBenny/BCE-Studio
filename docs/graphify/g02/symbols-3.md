@@ -778,6 +778,82 @@
 - L38 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes_readline`
 - L32 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_token_types_and_lcp`
 
+## docs/nexus-x10/genesis/test_warm_counter_probe.py
+
+- L5–6:0 `metrics` (FunctionDef)
+- L9–10:0 `row` (FunctionDef)
+- L13–62:0 `CounterTests` (ClassDef)
+- L14–16:4 `CounterTests.test_exact_native_schema` (FunctionDef)
+- L17–19:4 `CounterTests.test_http_and_missing` (FunctionDef)
+- L20–22:4 `CounterTests.test_fraction_bounds_and_nan` (FunctionDef)
+- L23–25:4 `CounterTests.test_duplicates_and_types` (FunctionDef)
+- L26–28:4 `CounterTests.test_label_and_alias_hold` (FunctionDef)
+- L29–31:4 `CounterTests.test_idle_native_gauge` (FunctionDef)
+- L32–37:4 `CounterTests.test_warm_exact_ledger` (FunctionDef)
+- L38–44:4 `CounterTests.test_cold_nonzero_and_replay` (FunctionDef)
+- L45–51:4 `CounterTests.test_external_activity_and_reset` (FunctionDef)
+- L52–58:4 `CounterTests.test_invalid_delta_no_commit` (FunctionDef)
+- L59–62:4 `CounterTests.test_native_evidence_no_other_content` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_warm_counter_probe`
+- L13 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests`
+- L38 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_cold_nonzero_and_replay`
+- L23 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_duplicates_and_types`
+- L14 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_exact_native_schema`
+- L45 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_external_activity_and_reset`
+- L20 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_fraction_bounds_and_nan`
+- L17 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_http_and_missing`
+- L29 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_idle_native_gauge`
+- L52 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_invalid_delta_no_commit`
+- L26 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_label_and_alias_hold`
+- L59 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_native_evidence_no_other_content`
+- L32 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_countertests_test_warm_exact_ledger`
+- L5 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_metrics`
+- L9 G01 `docs_nexus_x10_genesis_test_warm_counter_probe_row`
+
+## docs/nexus-x10/genesis/warm_counter_probe.py
+
+- L26–30:0 `integer_value` (FunctionDef)
+- L33–37:0 `metric_lines` (FunctionDef)
+- L40–44:0 `evidence` (FunctionDef)
+- L47–64:0 `snapshot` (FunctionDef)
+- L67–86:0 `Ledger` (ClassDef)
+- L68–69:4 `Ledger.__init__` (FunctionDef)
+- L70–73:4 `Ledger.guard` (FunctionDef)
+- L74–76:4 `Ledger.before_post` (FunctionDef)
+- L77–86:4 `Ledger.accept` (FunctionDef)
+- L89–158:0 `SessionWitness` (ClassDef)
+- L91–96:4 `SessionWitness.__init__` (FunctionDef)
+- L97–103:4 `SessionWitness.owner` (FunctionDef)
+- L104–111:4 `SessionWitness.record` (FunctionDef)
+- L112–119:4 `SessionWitness.get` (FunctionDef)
+- L120–137:4 `SessionWitness.counters` (FunctionDef)
+- L138–141:4 `SessionWitness.read` (FunctionDef)
+- L142–155:4 `SessionWitness.post` (FunctionDef)
+- L156–158:4 `SessionWitness.prepare` (FunctionDef)
+- L161–212:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_warm_counter_probe`
+- L40 G01 `docs_nexus_x10_genesis_warm_counter_probe_evidence`
+- L26 G01 `docs_nexus_x10_genesis_warm_counter_probe_integer_value`
+- L67 G01 `docs_nexus_x10_genesis_warm_counter_probe_ledger`
+- L77 G01 `docs_nexus_x10_genesis_warm_counter_probe_ledger_accept`
+- L74 G01 `docs_nexus_x10_genesis_warm_counter_probe_ledger_before_post`
+- L70 G01 `docs_nexus_x10_genesis_warm_counter_probe_ledger_guard`
+- L68 G01 `docs_nexus_x10_genesis_warm_counter_probe_ledger_init`
+- L33 G01 `docs_nexus_x10_genesis_warm_counter_probe_metric_lines`
+- L1 G01 `docs_nexus_x10_genesis_warm_counter_probe_rationale_1`
+- L90 G01 `docs_nexus_x10_genesis_warm_counter_probe_rationale_90`
+- L161 G01 `docs_nexus_x10_genesis_warm_counter_probe_run`
+- L89 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness`
+- L120 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_counters`
+- L112 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_get`
+- L91 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_init`
+- L97 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_owner`
+- L142 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_post`
+- L156 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_prepare`
+- L138 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_read`
+- L104 G01 `docs_nexus_x10_genesis_warm_counter_probe_sessionwitness_record`
+- L47 G01 `docs_nexus_x10_genesis_warm_counter_probe_snapshot`
+
 ## docs/nexus-x10/information_physics.js
 
 - L1–7:0 `run` (function_declaration)
