@@ -448,6 +448,42 @@
 - L1 G01 `docs_nexus_x10_fossil_run`
 - L4 G01 `docs_nexus_x10_fossil_run_restore`
 
+## docs/nexus-x10/genesis/backend_capability.py
+
+- L35–37:0 `_imports` (FunctionDef)
+- L40–41:0 `_canonical` (FunctionDef)
+- L44–45:0 `_zero` (FunctionDef)
+- L48–49:0 `_windows_x64` (FunctionDef)
+- L52–55:0 `_same_host` (FunctionDef)
+- L58–63:0 `_guard_budget` (FunctionDef)
+- L66–99:0 `_check_witness` (FunctionDef)
+- L102–111:0 `_make_cpu` (FunctionDef)
+- L114–155:0 `_worker` (FunctionDef)
+- L158–177:0 `_probe_cpu` (FunctionDef)
+- L180–186:0 `_paths` (FunctionDef)
+- L189–192:0 `_status` (FunctionDef)
+- L195–250:0 `bridge` (FunctionDef)
+- L253–271:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_backend_capability`
+- L195 G01 `docs_nexus_x10_genesis_backend_capability_bridge`
+- L40 G01 `docs_nexus_x10_genesis_backend_capability_canonical`
+- L66 G01 `docs_nexus_x10_genesis_backend_capability_check_witness`
+- L58 G01 `docs_nexus_x10_genesis_backend_capability_guard_budget`
+- L35 G01 `docs_nexus_x10_genesis_backend_capability_imports`
+- L253 G01 `docs_nexus_x10_genesis_backend_capability_main`
+- L102 G01 `docs_nexus_x10_genesis_backend_capability_make_cpu`
+- L180 G01 `docs_nexus_x10_genesis_backend_capability_paths`
+- L158 G01 `docs_nexus_x10_genesis_backend_capability_probe_cpu`
+- L1 G01 `docs_nexus_x10_genesis_backend_capability_rationale_1`
+- L115 G01 `docs_nexus_x10_genesis_backend_capability_rationale_115`
+- L197 G01 `docs_nexus_x10_genesis_backend_capability_rationale_197`
+- L67 G01 `docs_nexus_x10_genesis_backend_capability_rationale_67`
+- L52 G01 `docs_nexus_x10_genesis_backend_capability_same_host`
+- L189 G01 `docs_nexus_x10_genesis_backend_capability_status`
+- L48 G01 `docs_nexus_x10_genesis_backend_capability_windows_x64`
+- L114 G01 `docs_nexus_x10_genesis_backend_capability_worker`
+- L44 G01 `docs_nexus_x10_genesis_backend_capability_zero`
+
 ## docs/nexus-x10/genesis/elram_streaming_probe.py
 
 - L51–52:0 `ProbeHold` (ClassDef)
