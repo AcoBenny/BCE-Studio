@@ -1,0 +1,260 @@
+{
+  "schema": "BCE-GENESIS-G15R-EVIDENCE-1",
+  "base": "a65440b611eab5875ca1962794cc37229ec5cf71",
+  "source_commit": "024818e7c9758995f0bfeb7d44778b76cb4f4610",
+  "run_id": 52513876842,
+  "retained_final_methods": 539,
+  "new_final_hosted_methods": 32,
+  "cumulative_final_methods": 571,
+  "same_local_methods": 16,
+  "source_pins": [
+    {
+      "path": "research/bce-executable-memory/BCE-RACA/cog004_resources.py",
+      "sha": "0588f2b4fbd701359d3bdf54003e6a7e911df44c"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-RACA/cognitive_frames.py",
+      "sha": "f4238cf7906686ed938fa147f41e2f2f8d7774fb"
+    },
+    {
+      "path": "docs/ann/hardware_discovery.py",
+      "sha": "710edf012c217fca344f20c689174786dfaa84ba"
+    },
+    {
+      "path": "docs/ann/hardware_governor.py",
+      "sha": "749525eb07149498352f54d41f76926961519d44"
+    },
+    {
+      "path": "docs/ann/gpu_offload.py",
+      "sha": "6a5ed5b7648ff07a41f1ccf58b775ed5f9dc18ac"
+    },
+    {
+      "path": "docs/ann/alpha_pilot.py",
+      "sha": "50f3d8379797fb68c2cc45154233910876a25265"
+    },
+    {
+      "path": "docs/ann/backend_bridge.py",
+      "sha": "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+    },
+    {
+      "path": "docs/ann/model_map.py",
+      "sha": "c08a1277bf2d00118c10cb518f98514afe995e23"
+    },
+    {
+      "path": "docs/ann/ggml_native_probe.py",
+      "sha": "a109825a79ad60a630ecdc2f5808f80d759d712c"
+    },
+    {
+      "path": "docs/ann/real_model_probe.py",
+      "sha": "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+    },
+    {
+      "path": "docs/ann/test_model_map.py",
+      "sha": "d803d30ced6a12ba6cd00a6de72c079a742b9056"
+    },
+    {
+      "path": "docs/ann/product_chat.py",
+      "sha": "473a9708dfee53e651fc99bb23f91552713ef629"
+    },
+    {
+      "path": "docs/ann/navigator.py",
+      "sha": "f563cb2f126b45e72bb73fe76d836db0357a5278"
+    },
+    {
+      "path": "docs/ann/policy_memory.py",
+      "sha": "a2bd068dd9d0e44ba6118f0fead93752e40ff93b"
+    },
+    {
+      "path": "docs/ann/local_preflight.py",
+      "sha": "71787f0a374683de3f247b43c7054e36a5112e96"
+    },
+    {
+      "path": "docs/ann/pilot_qualification.py",
+      "sha": "c1660d72e341f540079ab29c265be7b653e0945d"
+    },
+    {
+      "path": "docs/ann/local_registration.py",
+      "sha": "ff57e8581b4f68e1fc08368bb2c2efdd8e043afc"
+    },
+    {
+      "path": "docs/ann/provider_observer.py",
+      "sha": "3cd4d3b7c3f5f04bed87ba0f15eac28d1851d34b"
+    },
+    {
+      "path": "docs/ann/product_observations.py",
+      "sha": "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py",
+      "sha": "3859ccc29bf6a1063ad02adb105f559f537369ab"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-FCR015/conversion_contracts.py",
+      "sha": "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 162466082469,
+      "name": "qualify (windows-2022)",
+      "conclusion": "success",
+      "methods": 16,
+      "custody": true,
+      "scan": {
+        "admission": "HOLD",
+        "api_capabilities": {
+          "CPU": "NOT_QUALIFIED",
+          "CUDA": "NOT_QUALIFIED",
+          "DirectML": "NOT_QUALIFIED",
+          "Metal": "NOT_QUALIFIED",
+          "Other": "NOT_QUALIFIED",
+          "ROCm": "NOT_QUALIFIED",
+          "Vulkan": "NOT_QUALIFIED"
+        },
+        "architecture": "AMD64",
+        "authority": false,
+        "backend_capability_count": 0,
+        "commit_available": 17880076288,
+        "identity_presence": {
+          "cpu": true,
+          "gpu_inventory": true,
+          "gpu_telemetry": false,
+          "host": true,
+          "volume": true
+        },
+        "logical_cpus": 4,
+        "nvidia_device_count": null,
+        "platform_device_count": 1,
+        "process_cpus": null,
+        "ram_available": 14745612288,
+        "ram_total": 17174360064,
+        "real_dispatches": 0,
+        "status": "METADATA_ONLY",
+        "storage_free": 157864439808,
+        "storage_medium": "UNKNOWN",
+        "system": "Windows"
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve exact checkout bytes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact source and parent custody",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux resource planning contract and actual metadata only",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Windows resource planning contract and actual metadata only",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 162466082854,
+      "name": "qualify (ubuntu-24.04)",
+      "conclusion": "success",
+      "methods": 16,
+      "custody": true,
+      "scan": {
+        "admission": "HOLD",
+        "api_capabilities": {
+          "CPU": "NOT_QUALIFIED",
+          "CUDA": "NOT_QUALIFIED",
+          "DirectML": "NOT_QUALIFIED",
+          "Metal": "NOT_QUALIFIED",
+          "Other": "NOT_QUALIFIED",
+          "ROCm": "NOT_QUALIFIED",
+          "Vulkan": "NOT_QUALIFIED"
+        },
+        "architecture": "x86_64",
+        "authority": false,
+        "backend_capability_count": 0,
+        "commit_available": null,
+        "identity_presence": {
+          "cpu": true,
+          "gpu_inventory": true,
+          "gpu_telemetry": false,
+          "host": true,
+          "volume": true
+        },
+        "logical_cpus": 4,
+        "nvidia_device_count": null,
+        "platform_device_count": 0,
+        "process_cpus": 4,
+        "ram_available": 15832317952,
+        "ram_total": 16760324096,
+        "real_dispatches": 0,
+        "status": "METADATA_ONLY",
+        "storage_free": 91100971008,
+        "storage_medium": "HDD",
+        "system": "Linux"
+      },
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve exact checkout bytes",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact source and parent custody",
+          "conclusion": "success"
+        },
+        {
+          "name": "Linux resource planning contract and actual metadata only",
+          "conclusion": "success"
+        },
+        {
+          "name": "Windows resource planning contract and actual metadata only",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "physical_gpu_economics": "PARK_NOT_RUN",
+  "actual_dispatches": 0,
+  "capability_registry": "NOT_CONNECTED",
+  "product_decision": "NO_CHANGE",
+  "hardware_invariant": "CAPABILITY_FIRST_VENDOR_NEUTRAL_PLAN_ONLY",
+  "billing": {
+    "policy": "FREE_FIRST",
+    "standard_public_jobs": 3,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE",
+    "paid_fallback": false
+  }
+}
