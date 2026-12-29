@@ -1,0 +1,254 @@
+{
+  "schema": "BCE-GENESIS-G12.2A-DIAGNOSTIC-1",
+  "status": "EXACT_FAILING_PREDICATE_IDENTIFIED / REAL_INFERENCE_HOLD",
+  "base": "b779f972921c142bd3d042ff51f397fd6d75cde8",
+  "source_commit": "721c6f02b58fc4b4761d24753b599e053b2f52ae",
+  "run_id": 52486059126,
+  "job_id": 162372226837,
+  "workflow_conclusion": "failure",
+  "tests": {
+    "new": "4/4",
+    "retained_regressions": "36/36",
+    "cumulative_final_scoped": 483
+  },
+  "runtime": {
+    "active_processes_after": 0,
+    "archive_bytes": 27763086,
+    "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "host_guard": "HOST_JOB_GUARD_PASS",
+    "model_downloads": 0,
+    "real_dispatches": 0,
+    "runtime_custody": "REASSEMBLED_46_EXISTING_GIT_PARTS",
+    "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+    "status": "RUNTIME_HOST_PREFLIGHT_PASS"
+  },
+  "atlas": {
+    "architecture": "llama",
+    "declared_type_projection": "EXACT_MODEL_SAME_HELD_HEADER",
+    "file_bytes": 144811072,
+    "macro_count": 63,
+    "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+    "max_read_bytes": 1048576,
+    "runtime_status": "NOT_ADMITTED",
+    "schema": "BCE-GENESIS-ATLAS-1",
+    "source_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "status": "VERIFIED_STRUCTURAL_ONLY",
+    "tensor_count": 272
+  },
+  "backend_trace": {
+    "authority": false,
+    "backend_hold_reason": "HOLD_LIVE_JOB_ACCOUNTING",
+    "backend_invoked": true,
+    "backend_reported_cap_bytes": 2147483648,
+    "backend_reported_real_dispatches": 0,
+    "backend_reported_release": "OWNED_JOB_EXIT",
+    "backend_reported_requests_inference": 0,
+    "backend_status": "HOLD_PILOT",
+    "capabilities": {
+      "backend_instrumentation_overhead": "NOT_RUN",
+      "kv_cache_actual": "OPAQUE",
+      "model_ram_actual": "OPAQUE",
+      "native_allocator": "OPAQUE",
+      "native_session_id": "UNSUPPORTED",
+      "operators": "UNSUPPORTED",
+      "process_vram": "OPAQUE",
+      "quantized_blocks": "UNSUPPORTED",
+      "transfers": "UNSUPPORTED",
+      "weight_residency": "OPAQUE"
+    },
+    "estimates": {},
+    "observations": {},
+    "physical_qualification": "NOT_RUN",
+    "real_dispatches": null,
+    "real_trace": "HOLD",
+    "release": "UNVERIFIED",
+    "schema": "BCE-GENESIS-ATLAS-DYNAMIC-1",
+    "session": "48b167e90edf4588973bd051f8547559",
+    "session_scope": "CALLER_OWNED_COLD_INVOCATION_NOT_NATIVE_SESSION",
+    "status": "HOLD_IDENTITY_OR_RECEIPT"
+  },
+  "predicate_witnesses": [
+    {
+      "diagnostic_only": true,
+      "dropped": 0,
+      "evidence": "ORIGINAL_PYTHON_GATE_ARGUMENTS",
+      "job_samples_seen": 1,
+      "observation_errors": 0,
+      "rows": [
+        {
+          "active_processes": 1,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 397312,
+          "private_bytes": 397312
+        },
+        {
+          "architecture_equal": true,
+          "cpu_model_present": [
+            true,
+            true
+          ],
+          "digest_equal": true,
+          "event": "ORIGINAL_CPU_IDENTITY_ENTRY",
+          "host_id_equal": true,
+          "host_id_valid": [
+            true,
+            true
+          ],
+          "logical_cpu_equal": true,
+          "model_digest_valid": true,
+          "model_equal": true,
+          "os_equal": true,
+          "process_cpu_equal": true,
+          "ram_total_equal": true,
+          "ram_total_present": [
+            true,
+            true
+          ],
+          "volume_valid": [
+            true,
+            true
+          ],
+          "work_digest_valid": true
+        }
+      ]
+    },
+    {
+      "diagnostic_only": true,
+      "dropped": 0,
+      "evidence": "ORIGINAL_PYTHON_GATE_ARGUMENTS",
+      "job_samples_seen": 2,
+      "observation_errors": 0,
+      "rows": [
+        {
+          "architecture_equal": true,
+          "cpu_model_present": [
+            true,
+            true
+          ],
+          "digest_equal": true,
+          "event": "ORIGINAL_CPU_IDENTITY_ENTRY",
+          "host_id_equal": true,
+          "host_id_valid": [
+            true,
+            true
+          ],
+          "logical_cpu_equal": true,
+          "model_digest_valid": true,
+          "model_equal": true,
+          "os_equal": true,
+          "process_cpu_equal": true,
+          "ram_total_equal": true,
+          "ram_total_present": [
+            true,
+            true
+          ],
+          "volume_valid": [
+            true,
+            true
+          ],
+          "work_digest_valid": true
+        },
+        {
+          "architecture_equal": true,
+          "cpu_model_present": [
+            true,
+            true
+          ],
+          "digest_equal": true,
+          "event": "ORIGINAL_CPU_IDENTITY_ENTRY",
+          "host_id_equal": true,
+          "host_id_valid": [
+            true,
+            true
+          ],
+          "logical_cpu_equal": true,
+          "model_digest_valid": true,
+          "model_equal": true,
+          "os_equal": true,
+          "process_cpu_equal": true,
+          "ram_total_equal": true,
+          "ram_total_present": [
+            true,
+            true
+          ],
+          "volume_valid": [
+            true,
+            true
+          ],
+          "work_digest_valid": true
+        },
+        {
+          "active_processes": 1,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 389120,
+          "private_bytes": 389120
+        },
+        {
+          "active_processes": 2,
+          "event": "OS_JOB_SAMPLE_RETURN",
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 240455680,
+          "private_bytes": 233922560
+        },
+        {
+          "active_one": false,
+          "active_processes": 2,
+          "cap_bytes": 2147483648,
+          "event": "ORIGINAL_REMAINING_FIT_ENTRY",
+          "exact_cap": true,
+          "job_limit_bytes": 2147483648,
+          "peak_in_cap": true,
+          "peak_job_commit_bytes": 240455680,
+          "private_bytes": 233922560,
+          "private_in_cap": true
+        }
+      ]
+    }
+  ],
+  "root_gate": {
+    "active_one": false,
+    "active_processes": 2,
+    "cap_bytes": 2147483648,
+    "event": "ORIGINAL_REMAINING_FIT_ENTRY",
+    "exact_cap": true,
+    "job_limit_bytes": 2147483648,
+    "peak_in_cap": true,
+    "peak_job_commit_bytes": 240455680,
+    "private_bytes": 233922560,
+    "private_in_cap": true
+  },
+  "root_cause_boundary": "Original gate saw ActiveProcesses=2 immediately after assert_guard, which requires ActiveProcessLimit=1 and exact flags. Exact membership, image and lifetime of second accounted process are not established. G12.1 prior CPU identity HOLD did not reproduce; its exact prior failed subpredicate remains unknown.",
+  "model_acquisitions": 1,
+  "cleanup": "PASS",
+  "original_source_unchanged": true,
+  "paid_fallback": false,
+  "expected_incremental_usd": 0,
+  "actual_billing": "UNAVAILABLE",
+  "physical_qualification": "NOT_RUN",
+  "graphify": {
+    "run_id": 52486107077,
+    "job_id": 162372388117,
+    "source_commit": "f5273ef891b44d2b7b48d8f45dd4bb576f702152",
+    "graph_only_commit": "90b8c98da061784c170369cd959a2c5d6a99c74f",
+    "fresh_count": 4,
+    "scope": [
+      {
+        "path": "docs/nexus-x10/genesis/atlas_diagnostic.py",
+        "matched": 8,
+        "total": 8,
+        "blob": "b31b77238191387a4c6a921c84d4ae66e7cfbd4c"
+      },
+      {
+        "path": "docs/nexus-x10/genesis/test_atlas_diagnostic.py",
+        "matched": 6,
+        "total": 6,
+        "blob": "8fe99e0f634af64b694973787c0ef7eddd121fca"
+      }
+    ],
+    "parse_errors": [],
+    "g01_graph_sha256": "c5e0be9af07bab78445ce08c4298d898fe821a77c6a8875cd550a34831ea1803"
+  },
+  "next": "G12.2B one bounded Windows native Job membership diagnostic: validate JobObjectBasicProcessIdList and exact owner PID, query only Job-member image identity/lifetime with native handles, distinguish live extra process from accounting/termination anomaly. No cap relaxation or inference reattempt until verified corrective change. Prefer no model acquisition in model-free control; one real model load only if needed and explicitly admitted."
+}
