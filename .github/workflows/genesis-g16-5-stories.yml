@@ -1,0 +1,92 @@
+name: GENESIS G16.5 exact Stories260K private probe
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-5-stories.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g165-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '178f4be7be99fa719f4867cd46db5bfe8c4dddad' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G165-PROBE-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/*.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/*.py
+            /docs/nexus-x10/genesis/*.py
+            /docs/nexus-x10/genesis-g16-5-stories.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-5-stories.request)"
+          git diff --exit-code HEAD^ HEAD -- research/ docs/ann/ app/ docs/nexus-x10/genesis/atlas_c17.py docs/nexus-x10/genesis/neural_memory.py docs/nexus-x10/genesis/universal_placement.py
+          git diff --exit-code HEAD -- research/ docs/ann/ docs/nexus-x10/genesis/
+          echo G165_SOURCE_CUSTODY=PASS
+      - name: Dependencies and refusal controls
+        shell: pwsh
+        run: |
+          py -3.12 -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.3.5
+          if ($LASTEXITCODE -ne 0) { throw 'NumPy HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_stories260k_probe.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Refusal controls HOLD' }
+      - name: Private ephemeral exact source and actual admission
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g165-$env:GITHUB_RUN_ID"
+          $created = $false
+          try {
+            New-Item -ItemType Directory -Path $stage -ErrorAction Stop | Out-Null
+            $created = $true
+            $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
+            icacls.exe $stage /inheritance:r /grant:r "*${sid}:(OI)(CI)F" | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw 'Private ACL HOLD' }
+            icacls.exe $stage /setowner "*${sid}" | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw 'Private owner HOLD' }
+            $acl = Get-Acl -LiteralPath $stage
+            $owner = $acl.GetOwner([Security.Principal.SecurityIdentifier])
+            $rules = @($acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
+            if (!$acl.AreAccessRulesProtected -or $owner.Value -ne $sid.Value -or $rules.Count -ne 1 -or $rules[0].IdentityReference.Value -ne $sid.Value -or $rules[0].AccessControlType -ne 'Allow') { throw 'Private ACL unverified' }
+            $env:G165_STAGE = $stage
+            $env:PYTHONPATH = 'docs/nexus-x10/genesis'
+            py -3.12 -B -c "import os; from pathlib import Path; import stories260k_probe as p; s=Path(os.environ['G165_STAGE']); p.a.verify_sources(); p.a._fit(p.a.placement.capture_host(s,s),p.ARRAY,False); print('G165_HOST_PREFLIGHT=PASS')"
+            if ($LASTEXITCODE -ne 0) { throw 'Original live host preflight HOLD; no recovery on runner' }
+            $model = Join-Path $stage 'stories260K.gguf'
+            curl.exe --proto '=https' --proto-redir '=https' --fail --location --silent --show-error --max-time 60 --max-filesize 1185376 --output $model 'https://huggingface.co/ggml-org/models-moved/resolve/7ae2acaf51ef0706af00804d8fdd6ae9e70829ae/tinyllamas/stories260K.gguf'
+            if ($LASTEXITCODE -ne 0) { throw 'Pinned acquisition HOLD' }
+            if ((Get-Item -LiteralPath $model).Length -ne 1185376 -or (Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -ne '047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b') { throw 'Exact source HOLD' }
+            (Get-Item -LiteralPath $model).IsReadOnly = $true
+            Write-Host 'G165_PRIVATE_SOURCE=PASS'
+            py -3.12 -B docs/nexus-x10/genesis/stories260k_probe.py $model $stage
+            if ($LASTEXITCODE -ne 0) { throw 'Probe error; HOLD' }
+          } finally {
+            if ($created -and (Test-Path -LiteralPath $stage)) {
+              Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object { $_.IsReadOnly = $false }
+              Remove-Item -LiteralPath $stage -Recurse -Force
+            }
+            if ($created -and (Test-Path -LiteralPath $stage)) { throw 'Cleanup HOLD' }
+            if ($created) { Write-Host 'G165_PRIVATE_CLEANUP=PASS' }
+          }
