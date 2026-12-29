@@ -373,6 +373,19 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
         return _empty("HOLD_LOCAL_PREFLIGHT")
 
 
+def run_c17_cpu(binding,brain,work_dir,*,authorize=False,requested_array_bytes=4*1024**2,
+                cache_bytes=None,read_ahead_cap=4,project_declared_model=False,
+                prompt='ab',limit=3,cancel=None):
+    """Explicit G16.2 C17 provider; does not alter the original ANN cold route.
+    Lazy import preserves the original dependency-free ANN observer.
+    Only the existing authored-fixture scope is admitted; otherwise HOLD.
+    """
+    from atlas_c17 import run
+    return run(binding,brain,work_dir,authorize=authorize,requested_array_bytes=requested_array_bytes,
+               cache_bytes=cache_bytes,read_ahead_cap=read_ahead_cap,
+               project_declared_model=project_declared_model,prompt=prompt,limit=limit,cancel=cancel)
+
+
 def overhead():
     """Measured Python callback projection cost only; no ANN dispatch or model."""
     value = {"step": "MODEL_SHA256", "bytes_done": 10, "bytes_total": 20}

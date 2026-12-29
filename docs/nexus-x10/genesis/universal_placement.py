@@ -245,6 +245,36 @@ def propose(host,models,capabilities,*,prompt_tokens,output_tokens,context=None,
                 fallback='PRE_DISPATCH_EXPLICIT_POLICY_ONLY',physical_qualification='NOT_RUN')
 
 
+def propose_c17(host,*,requested_array_bytes,fixture=False,now_ns=None):
+    """Explicit C17 CPU streaming resource profile, never an A24 capability.
+    Existing conservative host floors; bounded original array estimate only.
+    No allocation, model admission, process/RSS enforcement or implicit fallback.
+    """
+    from neural_memory import ad
+    need(now_ns is None or fixture is True,'HOLD_LIVE_CLOCK_OVERRIDE')
+    now=time.monotonic_ns() if now_ns is None else now_ns
+    need(type(fixture) is bool and type(host) is Host and host.valid(now,fixture),'HOLD_HOST_SNAPSHOT')
+    need(type(requested_array_bytes) is int and ad.MIN_BUDGET<=requested_array_bytes<=ad.MAX_BUDGET,'HOLD_C17_ARRAY_CAP')
+    m,floors=margins(host.budget(),True)
+    allowance=CPU_WORKSPACE+STARTUP_CUSHION
+    residual=min(m['ram'],m['commit'])-allowance
+    chosen=min(requested_array_bytes,residual)
+    fit=(chosen>=ad.MIN_BUDGET and host.storage>=floors['storage']+RUNTIME_EXPANSION)
+    selected=None
+    if fit:
+        selected=dict(profile='C17_CPU_STREAMING_ARRAY_ESTIMATE',api='CPU',kind='CPU',
+                      cpu_sha256=host.cpu_sha256,volume_sha256=host.volume_sha256,
+                      work_volume_sha256=host.work_volume_sha256,sample_ns=host.sample_ns,
+                      array_budget_bytes=chosen,requested_array_bytes=requested_array_bytes,
+                      available_after_floors=m,floors=floors,host_budget_observed={k:getattr(host,k) for k in ('ram_total','ram','commit','storage')},
+                      workspace_allowance_bytes=CPU_WORKSPACE,startup_cushion_bytes=STARTUP_CUSHION,
+                      model_resident_bytes='OPAQUE',kv_dtype='FP32',process_cap='NOT_ENFORCED',
+                      placement='C17_DEMAND_FILE_TO_CPU',threads='NOT_CONTROLLED_BY_PLANNER')
+    return dict(status='PLAN_ONLY' if fit else 'HOLD_C17_HOST_RESERVE',selected=selected,
+                fixture=fixture,authority=False,real_dispatches=0,performance='NOT_MEASURED',
+                physical_qualification='NOT_RUN',fallback='NONE')
+
+
 def capture_host(model_folder,work_folder):
     """Use actual original host discovery and OS sample. Fail if identity/commit is unknown."""
     sys.path.insert(0,str(ANN));sys.path.insert(0,str(RACA))
