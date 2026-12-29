@@ -1,0 +1,153 @@
+{
+  "stage": "G10",
+  "status": "FRESH",
+  "run_id": 52460493090,
+  "job_id": 162287955165,
+  "tested_source": "bfb91061fe489b360946108322e108a07e31f48c",
+  "source_commit": "783d48c51f0833e060e4430dbbd0ca50df9eb913",
+  "graph_commit": "ee812656adcde445d81f33e0ace5356329d89c45",
+  "g01": {
+    "artifacts": {
+      "ACTIVE_MAP.md": {
+        "bytes": 152145,
+        "sha256": "76ff90c725573f555e71cda3b58b185b1181860e77241c8074844608c79d07d4"
+      },
+      "GRAPH_REPORT.md": {
+        "bytes": 56831,
+        "sha256": "0556da0d6f45febd1e10c97f3372918b9888dd45ad37a9c940d9a878891f43da"
+      },
+      "INDEX.md": {
+        "bytes": 54485,
+        "sha256": "f01cc66b6b5cedd440821bf5c055993d9738d121f81db57fc97cfd5b2e56f9df"
+      },
+      "graph.json.gz": {
+        "bytes": 737273,
+        "sha256": "8de22eee08888c0073e18b895ee900f71477c7042ae881501f0b6e433a9284d2"
+      },
+      "inputs.json": {
+        "bytes": 96476,
+        "sha256": "2dd04e0e35e14c83ad5d74a50940c3af364d4b200091fa4a5cffff21117184ad"
+      }
+    },
+    "commands": [
+      "extract . --code-only --no-cluster --max-workers 4",
+      "cluster-only . --no-label --no-viz"
+    ],
+    "edge_confidence": {
+      "EXTRACTED": 29885,
+      "INFERRED": 1510
+    },
+    "files_admitted": 758,
+    "files_with_nodes": 750,
+    "files_without_nodes": [
+      "app/converter.css",
+      "app/fcr.css",
+      "docs/ann/ann_ui.css",
+      "research/bce-executable-memory/BCE-017/studio.css",
+      "research/bce-executable-memory/BCE-023/theme.css",
+      "research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/REPORTS/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/UX/ux.css"
+    ],
+    "graph_bytes": 15155850,
+    "graph_sha256": "cfeac4a46e19e452865283594b5ca03202769a1c3b96425ee1faf4aa7a1d49ba",
+    "graphify_version": "0.9.132",
+    "input_tokens": 0,
+    "lock_sha256": "e1ce25aa28267dc59e95025e436878b4c8da85976d01690bf946a3d5467b5175",
+    "multigraph_links": 31395,
+    "nodes": 10409,
+    "output_tokens": 0,
+    "policy_sha256": "6a7afd78e90086ec2cd6083c77016ac8ff037941e75eefc314848472f2953238",
+    "schema": "BCE-GRAPHIFY-G01-1",
+    "source_commit": "783d48c51f0833e060e4430dbbd0ca50df9eb913",
+    "source_tree_sha256": "2dd04e0e35e14c83ad5d74a50940c3af364d4b200091fa4a5cffff21117184ad"
+  },
+  "g02": {
+    "artifacts": {
+      "COVERAGE.json": "29725676c024f3748fa4ae8847185b8eec1b56820909ae46e5ee9df9639302f7",
+      "CROSS_LAYER.json": "4c7035a5286ee8a47d1ac0e5b690798335218f005fb290d9a58e0a1a533bc164",
+      "MICRO_INDEX.md": "e096d4a09289438ee99f0910fe5bdea253bad872636fd75fdbc95ffcfd34b435",
+      "facts.json.gz": "89d9175c0f031a0939d29315efec0e85b57f5a094b0b12e262b056d288c468bc",
+      "symbols-0.md": "810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0",
+      "symbols-1.md": "2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712",
+      "symbols-2.md": "35d498e04380d761915edc8b6c076ff69550ae79a4e831315a64b1a0ff3f3517",
+      "symbols-3.md": "221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c",
+      "symbols-4.md": "f5e19a6ccbf0d0b792acf995999fb07401f5fbd5eda3de078b99d1fad9b2433e",
+      "symbols-5.md": "7d6e7c0957c9b2e57cfeadb78f88b754cdbe141ffde6c26fa7c1441d609f8a4a",
+      "symbols-6.md": "b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6",
+      "symbols-7.md": "2a9369c0c1f74b7f4f9b8dc3767e8807532fccd154b2f0562a5194740ee26ba4"
+    },
+    "cross_links": 725,
+    "extractor": "935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7",
+    "files": 914,
+    "g01_graph_sha256": "cfeac4a46e19e452865283594b5ca03202769a1c3b96425ee1faf4aa7a1d49ba",
+    "incremental": {
+      "parsed": 3,
+      "removed": 0,
+      "reused": 911
+    },
+    "inventory_sha256": "91e5e110bb40d51116151267d257785796f52479550847a383f493924f147ba0",
+    "native_file_dependencies": 2284,
+    "python_matched": 7291,
+    "python_symbols": 7409,
+    "schema": "BCE-GRAPHIFY-G02-1",
+    "source_commit": "783d48c51f0833e060e4430dbbd0ca50df9eb913",
+    "statuses": {
+      "CONFIG_KEYS": 11,
+      "CONFIG_REFERENCES": 128,
+      "G01_NATIVE_ONLY": 48,
+      "HTML_STRUCTURE": 17,
+      "JS_AST": 67,
+      "PYTHON_AST": 643
+    }
+  },
+  "verified_inputs": [
+    {
+      "blob": "51a37e8f3129fa5c846399586471edecac80ef2c",
+      "mode": "100644",
+      "path": "docs/nexus-x10/genesis/exact_representation_probe.py"
+    },
+    {
+      "blob": "f7d9cb0af2b04dd4d3c221aac502d791ca3d0793",
+      "mode": "100644",
+      "path": "docs/nexus-x10/genesis/test_exact_representation_probe.py"
+    }
+  ],
+  "g10_ast_coverage": [
+    {
+      "path": "docs/nexus-x10/genesis/exact_representation_probe.py",
+      "matched": 24,
+      "total": 27
+    },
+    {
+      "path": "docs/nexus-x10/genesis/test_exact_representation_probe.py",
+      "matched": 16,
+      "total": 16
+    }
+  ],
+  "g10_unmatched": [
+    {
+      "line": 246,
+      "name": "counters.IO",
+      "path": "docs/nexus-x10/genesis/exact_representation_probe.py"
+    },
+    {
+      "line": 249,
+      "name": "counters.Mem",
+      "path": "docs/nexus-x10/genesis/exact_representation_probe.py"
+    },
+    {
+      "line": 277,
+      "name": "allocated.Info",
+      "path": "docs/nexus-x10/genesis/exact_representation_probe.py"
+    }
+  ],
+  "logs": [
+    "2026-12-29T05:59:03.1239191Z FRESH 2dd04e0e35e14c83ad5d74a50940c3af364d4b200091fa4a5cffff21117184ad source 783d48c51f0833e060e4430dbbd0ca50df9eb913",
+    "2026-12-29T05:59:03.5408252Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"29725676c024f3748fa4ae8847185b8eec1b56820909ae46e5ee9df9639302f7\", \"CROSS_LAYER.json\": \"4c7035a5286ee8a47d1ac0e5b690798335218f005fb290d9a58e0a1a533bc164\", \"MICRO_INDEX.md\": \"e096d4a09289438ee99f0910fe5bdea253bad872636fd75fdbc95ffcfd34b435\", \"facts.json.gz\": \"89d9175c0f031a0939d29315efec0e85b57f5a094b0b12e262b056d288c468bc\", \"symbols-0.md\": \"810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0\", \"symbols-1.md\": \"2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712\", \"symbols-2.md\": \"35d498e04380d761915edc8b6c076ff69550ae79a4e831315a64b1a0ff3f3517\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"f5e19a6ccbf0d0b792acf995999fb07401f5fbd5eda3de078b99d1fad9b2433e\", \"symbols-5.md\": \"7d6e7c0957c9b2e57cfeadb78f88b754cdbe141ffde6c26fa7c1441d609f8a4a\", \"symbols-6.md\": \"b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6\", \"symbols-7.md\": \"2a9369c0c1f74b7f4f9b8dc3767e8807532fccd154b2f0562a5194740ee26ba4\"}, \"cross_links\": 725, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 914, \"g01_graph_sha256\": \"cfeac4a46e19e452865283594b5ca03202769a1c3b96425ee1faf4aa7a1d49ba\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 911}, \"inventory_sha256\": \"91e5e110bb40d51116151267d257785796f52479550847a383f493924f147ba0\", \"native_file_dependencies\": 2284, \"python_matched\": 7291, \"python_symbols\": 7409, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"783d48c51f0833e060e4430dbbd0ca50df9eb913\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 128, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 643}}",
+    "2026-12-29T05:59:03.8543846Z FRESH 2dd04e0e35e14c83ad5d74a50940c3af364d4b200091fa4a5cffff21117184ad source 783d48c51f0833e060e4430dbbd0ca50df9eb913",
+    "2026-12-29T05:59:04.2673648Z FRESH G02 {\"artifacts\": {\"COVERAGE.json\": \"29725676c024f3748fa4ae8847185b8eec1b56820909ae46e5ee9df9639302f7\", \"CROSS_LAYER.json\": \"4c7035a5286ee8a47d1ac0e5b690798335218f005fb290d9a58e0a1a533bc164\", \"MICRO_INDEX.md\": \"e096d4a09289438ee99f0910fe5bdea253bad872636fd75fdbc95ffcfd34b435\", \"facts.json.gz\": \"89d9175c0f031a0939d29315efec0e85b57f5a094b0b12e262b056d288c468bc\", \"symbols-0.md\": \"810291799f0a79397b9379c8971af5809ee1a57148349dc680217761cba21bd0\", \"symbols-1.md\": \"2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712\", \"symbols-2.md\": \"35d498e04380d761915edc8b6c076ff69550ae79a4e831315a64b1a0ff3f3517\", \"symbols-3.md\": \"221c2898cc37667ee33696c8e000c153903c1fddaf412f4d7bf5055d7a4afd9c\", \"symbols-4.md\": \"f5e19a6ccbf0d0b792acf995999fb07401f5fbd5eda3de078b99d1fad9b2433e\", \"symbols-5.md\": \"7d6e7c0957c9b2e57cfeadb78f88b754cdbe141ffde6c26fa7c1441d609f8a4a\", \"symbols-6.md\": \"b1e99be9cafd1a71d8ac1c80c0d072ce63b35c48b9020f362238ee4ec3d071b6\", \"symbols-7.md\": \"2a9369c0c1f74b7f4f9b8dc3767e8807532fccd154b2f0562a5194740ee26ba4\"}, \"cross_links\": 725, \"extractor\": \"935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7\", \"files\": 914, \"g01_graph_sha256\": \"cfeac4a46e19e452865283594b5ca03202769a1c3b96425ee1faf4aa7a1d49ba\", \"incremental\": {\"parsed\": 3, \"removed\": 0, \"reused\": 911}, \"inventory_sha256\": \"91e5e110bb40d51116151267d257785796f52479550847a383f493924f147ba0\", \"native_file_dependencies\": 2284, \"python_matched\": 7291, \"python_symbols\": 7409, \"schema\": \"BCE-GRAPHIFY-G02-1\", \"source_commit\": \"783d48c51f0833e060e4430dbbd0ca50df9eb913\", \"statuses\": {\"CONFIG_KEYS\": 11, \"CONFIG_REFERENCES\": 128, \"G01_NATIVE_ONLY\": 48, \"HTML_STRUCTURE\": 17, \"JS_AST\": 67, \"PYTHON_AST\": 643}}",
+    "2026-12-29T05:59:06.2978574Z    783d48c..ee81265  HEAD -> the-impossible-dreams-about-me"
+  ],
+  "policy": "docs-only final records excluded from code inventory; no claim complete symbol correspondence"
+}
