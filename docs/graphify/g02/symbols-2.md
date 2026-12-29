@@ -747,6 +747,47 @@
 - L47 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reject_partial_reordered_or_fabricated_answer`
 - L1 G01 `docs_nexus_x10_genesis_test_native_batch_probe_rationale_1`
 
+## docs/nexus-x10/genesis/test_neural_memory.py
+
+- L14–134:0 `NeuralMemoryTests` (ClassDef)
+- L15–16:4 `NeuralMemoryTests.generate` (FunctionDef)
+- L17–22:4 `NeuralMemoryTests.test_exact_original_parity` (FunctionDef)
+- L23–32:4 `NeuralMemoryTests.test_native_boundaries_real_reads` (FunctionDef)
+- L33–40:4 `NeuralMemoryTests.test_explicit_demand_only` (FunctionDef)
+- L41–45:4 `NeuralMemoryTests.test_cache_hit_and_decoded_misses` (FunctionDef)
+- L46–52:4 `NeuralMemoryTests.test_budget_not_expanded` (FunctionDef)
+- L53–57:4 `NeuralMemoryTests.test_unsupported_routes_hold` (FunctionDef)
+- L58–62:4 `NeuralMemoryTests.test_invalid_cap_and_budget` (FunctionDef)
+- L63–64:4 `NeuralMemoryTests.test_wrong_expected_source_rejected` (FunctionDef)
+- L65–70:4 `NeuralMemoryTests.test_cancellation_releases` (FunctionDef)
+- L71–77:4 `NeuralMemoryTests.test_bounded_trace_no_tensor_payload` (FunctionDef)
+- L78–87:4 `NeuralMemoryTests.test_pending_raw_identity_and_revision` (FunctionDef)
+- L88–89:4 `NeuralMemoryTests.test_default_trace_disabled` (FunctionDef)
+- L90–95:4 `NeuralMemoryTests.test_event_bound_fail_closed` (FunctionDef)
+- L96–109:4 `NeuralMemoryTests.test_file_revision_rejected_or_native_denial` (FunctionDef)
+- L110–129:4 `NeuralMemoryTests.test_scale_fixture_pressure` (FunctionDef)
+- L130–134:4 `NeuralMemoryTests.test_no_reuse_across_requests` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_neural_memory`
+- L14 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests`
+- L15 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_generate`
+- L71 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_bounded_trace_no_tensor_payload`
+- L46 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_budget_not_expanded`
+- L41 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_cache_hit_and_decoded_misses`
+- L65 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_cancellation_releases`
+- L88 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_default_trace_disabled`
+- L90 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_event_bound_fail_closed`
+- L17 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_exact_original_parity`
+- L33 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_explicit_demand_only`
+- L96 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_file_revision_rejected_or_native_denial`
+- L58 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_invalid_cap_and_budget`
+- L23 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_native_boundaries_real_reads`
+- L130 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_no_reuse_across_requests`
+- L78 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_pending_raw_identity_and_revision`
+- L110 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_scale_fixture_pressure`
+- L53 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_unsupported_routes_hold`
+- L63 G01 `docs_nexus_x10_genesis_test_neural_memory_neuralmemorytests_test_wrong_expected_source_rejected`
+- L1 G01 `docs_nexus_x10_genesis_test_neural_memory_rationale_1`
+
 ## docs/nexus-x10/integrated.py
 
 - L3–3:0 `enc` (FunctionDef)

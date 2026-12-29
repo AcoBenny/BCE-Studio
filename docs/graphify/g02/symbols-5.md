@@ -661,6 +661,54 @@
 - L31 G01 `docs_nexus_x10_evolution_experiment_run_rnd`
 - L29 G01 `docs_nexus_x10_evolution_experiment_run_work`
 
+## docs/nexus-x10/genesis/neural_memory.py
+
+- L30–31:0 `need` (FunctionDef)
+- L34–35:0 `sha` (FunctionDef)
+- L38–44:0 `verify_sources` (FunctionDef)
+- L58–59:0 `canonical` (FunctionDef)
+- L62–186:0 `MemoryDecoder` (ClassDef)
+- L64–72:4 `MemoryDecoder.__init__` (FunctionDef)
+- L74–86:4 `MemoryDecoder.allocate_kv` (FunctionDef)
+- L88–93:4 `MemoryDecoder.event` (FunctionDef)
+- L95–110:4 `MemoryDecoder.raw` (FunctionDef)
+- L112–121:4 `MemoryDecoder.hit` (FunctionDef)
+- L123–141:4 `MemoryDecoder.decode` (FunctionDef)
+- L143–148:4 `MemoryDecoder.mat` (FunctionDef)
+- L150–154:4 `MemoryDecoder.rows` (FunctionDef)
+- L156–161:4 `MemoryDecoder.step` (FunctionDef)
+- L163–165:4 `MemoryDecoder._release_state` (FunctionDef)
+- L167–186:4 `MemoryDecoder.observation` (FunctionDef)
+- L189–207:0 `generate` (FunctionDef)
+- L196–199:4 `generate.factory` (FunctionDef)
+- L210–212:0 `parity` (FunctionDef)
+- L215–231:0 `probe` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_neural_memory`
+- L58 G01 `docs_nexus_x10_genesis_neural_memory_canonical`
+- L189 G01 `docs_nexus_x10_genesis_neural_memory_generate`
+- L196 G01 `docs_nexus_x10_genesis_neural_memory_generate_factory`
+- L62 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder`
+- L74 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_allocate_kv`
+- L123 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_decode`
+- L88 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_event`
+- L112 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_hit`
+- L64 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_init`
+- L143 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_mat`
+- L167 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_observation`
+- L95 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_raw`
+- L163 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_release_state`
+- L150 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_rows`
+- L156 G01 `docs_nexus_x10_genesis_neural_memory_memorydecoder_step`
+- L30 G01 `docs_nexus_x10_genesis_neural_memory_need`
+- L210 G01 `docs_nexus_x10_genesis_neural_memory_parity`
+- L215 G01 `docs_nexus_x10_genesis_neural_memory_probe`
+- L1 G01 `docs_nexus_x10_genesis_neural_memory_rationale_1`
+- L191 G01 `docs_nexus_x10_genesis_neural_memory_rationale_191`
+- L216 G01 `docs_nexus_x10_genesis_neural_memory_rationale_216`
+- L63 G01 `docs_nexus_x10_genesis_neural_memory_rationale_63`
+- L34 G01 `docs_nexus_x10_genesis_neural_memory_sha`
+- L38 G01 `docs_nexus_x10_genesis_neural_memory_verify_sources`
+
 ## docs/nexus-x10/genesis/test_atlas_dynamic.py
 
 - L13–219:0 `DynamicTests` (ClassDef)
