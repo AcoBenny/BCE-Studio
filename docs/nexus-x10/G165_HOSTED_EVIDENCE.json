@@ -1,0 +1,170 @@
+{
+  "schema": "BCE-GENESIS-G16.5-EVIDENCE-1",
+  "parent": "178f4be7be99fa719f4867cd46db5bfe8c4dddad",
+  "source_commit": "67c18d8ee59593b2ccf558fca19b9f57b5ad5812",
+  "acl_correction_commit": "0dc366000da6150da94c583e2cb33d098bae9926",
+  "source_recovery": {
+    "publisher_revision": "7ae2acaf51ef0706af00804d8fdd6ae9e70829ae",
+    "source_bytes": 1185376,
+    "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+    "private_archive": {
+      "bytes": 1186828,
+      "sha256": "305febd39c54db4247181ed1ae65047ee4f96bca4ff9e81b80471d5d72693d70",
+      "archive_integrity": "PASS",
+      "inner_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+      "persistent_private_user_library": "SAVED",
+      "published_to_github": false
+    },
+    "rights_scope": "DOCUMENTARY_UPSTREAM_MIT_AND_CONVERSION_LINEAGE; OWNER_AUTHORIZED_PRIVATE_RECOVERY_AND_EXACT_PROBE; NO_INDEPENDENT_LEGAL_CERTIFICATION_OR_REDISTRIBUTION",
+    "embedded_license": null
+  },
+  "local": {
+    "g11_structural": "PASS",
+    "host": "HOLD_HOST_RESOURCE_OR_VOLUME",
+    "dispatches": 0,
+    "tests": "4/4 local refusal controls"
+  },
+  "first_hosted": {
+    "run_id": 52563518880,
+    "job_id": 162636671216,
+    "conclusion": "failure",
+    "tests": "4/4",
+    "stopped": "Private ACL unverified",
+    "model_acquired": false,
+    "dispatches": 0,
+    "cleanup": "PASS",
+    "artifacts": 0
+  },
+  "final_hosted": {
+    "run_id": 52563935949,
+    "job_id": 162638120262,
+    "conclusion": "success",
+    "tests": "4/4",
+    "acl": {
+      "protected": true,
+      "owner": true,
+      "count": 1,
+      "only_owner": true,
+      "full": true,
+      "inherit": true
+    },
+    "fresh_host_preflight": "PASS",
+    "exact_source": "PASS",
+    "result": {
+      "allocated_kv_array_bytes": 10240,
+      "authority": false,
+      "binding": {
+        "artifact_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+        "manifest_sha256": "7e2be135b904c5f8249af7e219ff48dac9533712e934b59c27d6e52b2de29792",
+        "map_sha256": "06594005045a272cff33ec5117e7a5ccb5c60847ddfbf32828746d0132eca6f0",
+        "provider_sha256": "0c1d79c81bdd6f82bc105445ae4a56bb388b1e12d49e735201380439273b4c5a",
+        "role": "Rapid",
+        "runtime_sha256": "68f36f63386a72ae91452b35053d9f7d7116419f32181fef03afcad2de5eb24f",
+        "session": "6dd5468ebfdc474c955360de813ad4d6",
+        "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b"
+      },
+      "conversion": {
+        "bytes": 1192523,
+        "manifest_sha256": "7e2be135b904c5f8249af7e219ff48dac9533712e934b59c27d6e52b2de29792",
+        "sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+        "status": "CONTAINER_PASS"
+      },
+      "dispatches": 1,
+      "end_to_end_ns": 7140487600,
+      "generated_tokens": 4,
+      "host": {
+        "commit": 17834532864,
+        "ram": 14695428096,
+        "ram_total": 17174360064,
+        "storage": 157860229120
+      },
+      "map": {
+        "architecture": "llama",
+        "macro_count": 13,
+        "map_scope": "G11_SAME_C14_HELD_PAYLOAD",
+        "map_sha256": "06594005045a272cff33ec5117e7a5ccb5c60847ddfbf32828746d0132eca6f0",
+        "source_bytes": 1185376,
+        "tensor_count": 48
+      },
+      "mapped_event_count": 3368,
+      "observations": {
+        "admitted_cache_bytes": 0,
+        "admitted_slab_bytes": 44032,
+        "artifact_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+        "async_transfer": "UNSUPPORTED",
+        "authority": false,
+        "budget_bytes": 4194304,
+        "cache_hits": 0,
+        "decoded_misses": 1872,
+        "decoded_raw_bytes": 8323072,
+        "device": "CPU",
+        "effective_read_ahead": 4,
+        "estimated_array_envelope_bytes": 218848,
+        "event_count": 3368,
+        "event_sha256": "07ac44c006683e7d6f4eb42b4aa20f5c58a2bdb164051a54394723286af8e8db",
+        "forward_steps": 8,
+        "gpu_transfer": "UNSUPPORTED",
+        "lookup_misses": 600,
+        "manifest_sha256": "7e2be135b904c5f8249af7e219ff48dac9533712e934b59c27d6e52b2de29792",
+        "mat_calls": 288,
+        "original_admitted_read_ahead": 4,
+        "peak_decoded_cache_bytes": 0,
+        "peak_raw_slab_bytes": 44032,
+        "physical_ssd_io": "UNOBSERVED",
+        "raw_bytes": 8323072,
+        "read_ahead_calls": 504,
+        "read_calls": 600,
+        "reader_integrity_read_bytes": 1192523,
+        "reader_tensor_read_bytes": 8323072,
+        "reader_tensor_requested_bytes": 8323072,
+        "released": true,
+        "role": "C17_EXPLICIT_BRAIN_ROUTE",
+        "route": "C17_ADAPTIVE_CPU",
+        "rows_calls": 96,
+        "runtime_sha256": "68f36f63386a72ae91452b35053d9f7d7116419f32181fef03afcad2de5eb24f",
+        "session": "6dd5468ebfdc474c955360de813ad4d6",
+        "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b"
+      },
+      "output_sha256": "e8af57e974a31a8ef14faa83cd9ecee8d059032e53a7aeb14db83f84e2cea530",
+      "physical_ssd": "UNOBSERVED",
+      "product_decision": "NO_CHANGE",
+      "reference": "HOLD_REFERENCE",
+      "release": "READER_KV_CACHE_RELEASED",
+      "source": {
+        "authority": false,
+        "macros": 13,
+        "map_sha256": "06594005045a272cff33ec5117e7a5ccb5c60847ddfbf32828746d0132eca6f0",
+        "source_bytes": 1185376,
+        "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+        "tensors": 48
+      },
+      "status": "OBSERVED_SCOPED_TRAINED_C17",
+      "stop": "TOKEN_LIMIT",
+      "trained_model_qualification": "NOT_QUALIFIED"
+    },
+    "cleanup": "PASS",
+    "artifacts": 0
+  },
+  "counting": {
+    "previous": 717,
+    "new_final_methods": 4,
+    "total": 721,
+    "local_and_first_run_duplicates_counted": false,
+    "trained_probe_count": 1
+  },
+  "billing": {
+    "public_standard_windows_jobs": 2,
+    "paid_fallback": false,
+    "account_billing": "NOT_VERIFIED",
+    "expected_cost_usd": 0
+  },
+  "limits": {
+    "strict_reference": "HOLD_REFERENCE, 27/400 historical KQ failures",
+    "physical_ssd": "UNOBSERVED",
+    "gpu": "UNSUPPORTED_BY_C17",
+    "original_linux_live": "HOLD",
+    "peak_process_rss": "NOT_MEASURED",
+    "exact_reference_parity": "NOT_RUN",
+    "original_product": "NO_CHANGE"
+  }
+}
