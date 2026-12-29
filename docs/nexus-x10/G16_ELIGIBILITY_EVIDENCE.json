@@ -1,0 +1,382 @@
+{
+  "schema": "BCE-GENESIS-G16-ELIGIBILITY-1",
+  "base": "166dd6b851a84f563fb75b0079ff0340133b9465",
+  "decision": "NO_EVIDENCE_PARK",
+  "product_decision": "NO_CHANGE",
+  "scope": "QUALIFIED_EXISTING_ANN_ROUTES_ONLY",
+  "source_and_receipt_pins": [
+    {
+      "path": "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md",
+      "blob": "178b3ce8bc65e34f2c01cf22f88eb6108f46d918"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_UNIFICATION.md",
+      "blob": "2041ad42fc9e70af9b00a7518153872f50d48156"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md",
+      "blob": "e6793bc0c8657446bdfd031634349df18eaa7996"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_ATLAS.md",
+      "blob": "e903018899439197d66bfef650d9dcfcf9ecba7a"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_MASTER_ATLAS.md",
+      "blob": "14ef73061f15d9e1040b9db674d9796fb5da9cda"
+    },
+    {
+      "path": "docs/nexus-x10/execution_atlas.js",
+      "blob": "2e4605c513b73c1e1dbfbe4e99eabf1b1a2f135f"
+    },
+    {
+      "path": "docs/nexus-x10/execution_atlas_evidence.json",
+      "blob": "b7905f6c3d119ad636f6209c9405bbf086bf13ae"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/atlas_adapter.py",
+      "blob": "4a964b01c74a931bba10da8fab88de5513d8b511"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/atlas_dynamic.py",
+      "blob": "9bbd2a7d89035edf2c613fb864765863871522c0"
+    },
+    {
+      "path": "docs/nexus-x10/G12_2B_EVIDENCE.json",
+      "blob": "4b0ebcc853d4eabfcc9acb9d191a5f6537e8afee"
+    },
+    {
+      "path": "docs/nexus-x10/G14_2_HOSTED_EVIDENCE.json",
+      "blob": "51aef770d8e4db2e855e0119b074a531344b8a52"
+    },
+    {
+      "path": "docs/nexus-x10/G151_HOSTED_EVIDENCE.json",
+      "blob": "5c97063c7ff152b42ae9a3e00ed9298b10186831"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/backend_capability.py",
+      "blob": "bdaefd752c75bee4f5193a2b80c51752091ab0ae"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/universal_placement.py",
+      "blob": "55308250d1e17689702ea1a0029e0a8904a8a52f"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS-G09-PROBE.md",
+      "blob": "9c35af89add838ca7e9290772cd247bcda337473"
+    },
+    {
+      "path": "docs/ann/provider_observer.py",
+      "blob": "3cd4d3b7c3f5f04bed87ba0f15eac28d1851d34b"
+    },
+    {
+      "path": "docs/ann/backend_bridge.py",
+      "blob": "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+    },
+    {
+      "path": "docs/ann/alpha_pilot.py",
+      "blob": "50f3d8379797fb68c2cc45154233910876a25265"
+    },
+    {
+      "path": "docs/ann/real_model_probe.py",
+      "blob": "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+    },
+    {
+      "path": "docs/ann/hardware_governor.py",
+      "blob": "749525eb07149498352f54d41f76926961519d44"
+    },
+    {
+      "path": "docs/ann/navigator.py",
+      "blob": "f563cb2f126b45e72bb73fe76d836db0357a5278"
+    },
+    {
+      "path": "docs/ann/gpu_offload.py",
+      "blob": "6a5ed5b7648ff07a41f1ccf58b775ed5f9dc18ac"
+    },
+    {
+      "path": "docs/ann/ggml_native_probe.py",
+      "blob": "a109825a79ad60a630ecdc2f5808f80d759d712c"
+    },
+    {
+      "path": "research/bce-executable-memory/BCE-RACA/cog004_resources.py",
+      "blob": "0588f2b4fbd701359d3bdf54003e6a7e911df44c"
+    },
+    {
+      "path": "docs/nexus-x10/prometheus_experiment.js",
+      "blob": "a4a5588dc0412b87fa0224eb7c36446e78ae0551"
+    },
+    {
+      "path": "docs/nexus-x10/prometheus_evidence.json",
+      "blob": "bc386a461ecb3584c32c6e1becc9c59e49a63bb1"
+    },
+    {
+      "path": "docs/nexus-x10/genetics.js",
+      "blob": "e2825db78fbfd0c3e64faa4d1cb1209652275419"
+    },
+    {
+      "path": "docs/nexus-x10/genetics_evidence.json",
+      "blob": "cf6a94b6e2421619a523c86ef5df6f9c88a52401"
+    },
+    {
+      "path": "tools/graphify/g01.py",
+      "blob": "f11e47c834da694bbe9baf2ae4be3a151a455f6f"
+    },
+    {
+      "path": "tools/graphify/g02.py",
+      "blob": "68ddba30fc2ea7aa3bb4e59b855ec66692aa4401"
+    },
+    {
+      "path": "tools/graphify/policy.json",
+      "blob": "d64b468bb8f0953016bb8f15ab9a76b9ed5d124b"
+    },
+    {
+      "path": "docs/graphify/receipt.json",
+      "blob": "d812a613946e6d4e4907804997052ee1330c1418"
+    },
+    {
+      "path": "docs/graphify/g02/receipt.json",
+      "blob": "9ebd4ce886614eea24c2269e03f16d32dbe61d39"
+    }
+  ],
+  "gate": {
+    "actual_safe_transfer_api": "UNSUPPORTED_IN_QUALIFIED_ROUTE",
+    "actual_identity_bound_residency_miss_events": "NOT_EXPOSED",
+    "qualified_gpu": "HOLD_EXACT_DEVICE_AND_MEMORY_BINDING",
+    "eligible": false,
+    "reason": "No engine-controlled transfer authority and no measured identity-bound residency misses; neither condition satisfied"
+  },
+  "g12": {
+    "run_id": 52490194397,
+    "status": "PASS_SCOPED",
+    "real_dispatches": 1,
+    "capabilities": {
+      "backend_instrumentation_overhead": "NOT_RUN",
+      "kv_cache_actual": "OPAQUE",
+      "model_ram_actual": "OPAQUE",
+      "native_allocator": "OPAQUE",
+      "native_session_id": "UNSUPPORTED",
+      "operators": "UNSUPPORTED",
+      "process_vram": "OPAQUE",
+      "quantized_blocks": "UNSUPPORTED",
+      "transfers": "UNSUPPORTED",
+      "weight_residency": "OPAQUE"
+    },
+    "callback_scope": "BOUNDED_SAMPLED_NOT_COMPLETE",
+    "observed_keys": [
+      "adapter_end_to_end_ns",
+      "backend_completion_wall_us",
+      "backend_load_ms",
+      "callback_body_timing",
+      "callbacks",
+      "os_process_job_memory",
+      "tokens_evaluated",
+      "tokens_predicted"
+    ],
+    "binding": {
+      "hardware_sha256": "d0db9313a73beefa725cd9741759e1938f6136ad0f7fb28536734e05eee3ceec",
+      "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+      "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+      "role": "Rapid",
+      "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+      "volume_sha256": "4799cd033fcc0b4075e3b9c48b8cc7a36476089a3dbb5bfd4f93f7530b2973f5"
+    }
+  },
+  "g14_2": {
+    "run_id": 52509324891,
+    "verified_turns": 9,
+    "final_counters": [
+      489,
+      312,
+      36
+    ],
+    "cache_off_on_token_counts": [
+      {
+        "turn": 1,
+        "cache_n": 0,
+        "prompt_n": 89,
+        "common_prefix_bound": 0
+      },
+      {
+        "turn": 2,
+        "cache_n": 0,
+        "prompt_n": 89,
+        "common_prefix_bound": 89
+      },
+      {
+        "turn": 3,
+        "cache_n": 88,
+        "prompt_n": 1,
+        "common_prefix_bound": 89
+      },
+      {
+        "turn": 4,
+        "cache_n": 48,
+        "prompt_n": 43,
+        "common_prefix_bound": 48
+      },
+      {
+        "turn": 5,
+        "cache_n": 0,
+        "prompt_n": 91,
+        "common_prefix_bound": 91
+      },
+      {
+        "turn": 6,
+        "cache_n": 90,
+        "prompt_n": 1,
+        "common_prefix_bound": 91
+      },
+      {
+        "turn": 7,
+        "cache_n": 0,
+        "prompt_n": 87,
+        "common_prefix_bound": 0
+      },
+      {
+        "turn": 8,
+        "cache_n": 0,
+        "prompt_n": 87,
+        "common_prefix_bound": 87
+      },
+      {
+        "turn": 9,
+        "cache_n": 86,
+        "prompt_n": 1,
+        "common_prefix_bound": 87
+      }
+    ],
+    "actual_kv_bytes": "OPAQUE",
+    "interpretation": "Exact native token-prefix counters, NOT transfer misses, weights residency, bytes or SSD I/O"
+  },
+  "g15_1": {
+    "run_id": 52520024630,
+    "registered_capabilities": 1,
+    "allocated_bytes": 1048576,
+    "model_loads": 0,
+    "model_residency": "NOT_TESTED",
+    "model_budget": "HOLD_MODEL_WORKLOAD_UNQUALIFIED",
+    "gpu": "HOLD_EXACT_DEVICE_AND_MEMORY_BINDING"
+  },
+  "historical_atlas": {
+    "results": {
+      "cycle": {
+        "lru": {
+          "miss": 2000,
+          "loads": 2000,
+          "waste": 0,
+          "peak": 4,
+          "correct": 0,
+          "attempt": 0
+        },
+        "atlas": {
+          "miss": 2000,
+          "loads": 2000,
+          "waste": 0,
+          "peak": 4,
+          "correct": 0,
+          "attempt": 0
+        }
+      },
+      "shift": {
+        "lru": {
+          "miss": 2000,
+          "loads": 2000,
+          "waste": 0,
+          "peak": 4,
+          "correct": 0,
+          "attempt": 0
+        },
+        "atlas": {
+          "miss": 2000,
+          "loads": 2000,
+          "waste": 0,
+          "peak": 4,
+          "correct": 0,
+          "attempt": 0
+        }
+      },
+      "local": {
+        "lru": {
+          "miss": 3,
+          "loads": 3,
+          "waste": 0,
+          "peak": 3,
+          "correct": 0,
+          "attempt": 0
+        },
+        "atlas": {
+          "miss": 3,
+          "loads": 3,
+          "waste": 0,
+          "peak": 3,
+          "correct": 0,
+          "attempt": 0
+        }
+      }
+    },
+    "scope": "synthetic residency replay, prefetch only into spare slots, no transfer overlap or SSD, no model output test, history unbounded, no full adversarial cycles"
+  },
+  "previous_relational_g09": "NO_CHANGE_EXACT_RELATION_SCOPE_NOT_NEURAL_TRANSFER",
+  "new_execution": {
+    "tests": 0,
+    "prefetch_attempts": 0,
+    "real_dispatches": 0,
+    "model_downloads": 0,
+    "benchmark": "NOT_RUN",
+    "actual_misses": "UNOBSERVED_NOT_ZERO",
+    "latency": "NOT_RUN",
+    "ram": "NOT_RUN",
+    "vram": "NOT_RUN",
+    "ssd_io": "NOT_RUN",
+    "energy": "NOT_RUN",
+    "benefit": "NOT_DEMONSTRATED"
+  },
+  "previous_final_hosted": 623,
+  "new_final_hosted": 0,
+  "cumulative_final_hosted": 623,
+  "budget": {
+    "policy": "Free First",
+    "jobs": 0,
+    "incremental_usd": 0,
+    "paid_fallback": false,
+    "ceiling_usd": 5
+  },
+  "graph": {
+    "decision": "FRESH_PRESERVED_EXACT_INDEXED_SCOPE_NO_REFRESH_REQUIRED",
+    "prior_run": 52520196734,
+    "prior_graph_commit": "afbac5b05e784c51579a4b57f7a3803938e17211",
+    "source_commit": "d2b20f50c8d565ce2c248328c05af6fc197a34f4",
+    "base": "166dd6b851a84f563fb75b0079ff0340133b9465",
+    "prior_checks": 4,
+    "g01_receipt_blob": "d812a613946e6d4e4907804997052ee1330c1418",
+    "g02_receipt_blob": "9ebd4ce886614eea24c2269e03f16d32dbe61d39",
+    "g01_graph_sha256": "ffe502f3dce31f01ce863e663264677537e01a88e9963749ce2858ab6fe1015c",
+    "g02_g01_graph_sha256": "ffe502f3dce31f01ce863e663264677537e01a88e9963749ce2858ab6fe1015c",
+    "inventory_sha256": "e88bef53908fab88cc41d991d95e20070cf67ba7f3fc64d3b6904af5b60b32d4",
+    "comparison_source_to_base": [
+      "docs/graphify/GRAPH_REPORT.md",
+      "docs/graphify/INDEX.md",
+      "docs/graphify/g02/COVERAGE.json",
+      "docs/graphify/g02/CROSS_LAYER.json",
+      "docs/graphify/g02/MICRO_INDEX.md",
+      "docs/graphify/g02/facts.json.gz",
+      "docs/graphify/g02/receipt.json",
+      "docs/graphify/g02/symbols-1.md",
+      "docs/graphify/g02/symbols-2.md",
+      "docs/graphify/g02/symbols-7.md",
+      "docs/graphify/graph.json.gz",
+      "docs/graphify/inputs.json",
+      "docs/graphify/receipt.json",
+      "docs/nexus-x10/CHECKPOINT.md",
+      "docs/nexus-x10/G151_GRAPHIFY_EVIDENCE.json",
+      "docs/nexus-x10/G151_HOSTED_EVIDENCE.json",
+      "docs/nexus-x10/GENESIS-G15.1-BACKEND-CAPABILITY.md",
+      "docs/nexus-x10/GENESIS_PROGRESS.md",
+      "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md"
+    ],
+    "selected_deltas": [],
+    "fresh_check": "Prior exact receipts and Git comparison + original G01/G02 inventory predicates; no new native check or extraction run"
+  },
+  "physical_qualification": "NOT_RUN",
+  "next": "G17 independent bounded pure task family; G16 reopen only exact eligible real transfer/miss trace"
+}
