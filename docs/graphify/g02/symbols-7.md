@@ -463,6 +463,36 @@
 - L26 G01 `docs_nexus_x10_foundry_run_init`
 - L11 G01 `docs_nexus_x10_foundry_run_node`
 
+## docs/nexus-x10/genesis/atlas_job_membership.py
+
+- L21–30:0 `decode_ids` (FunctionDef)
+- L32–43:0 `job_ids` (FunctionDef)
+- L45–99:0 `MemberReader` (ClassDef)
+- L46–55:4 `MemberReader.__init__` (FunctionDef)
+- L57–87:4 `MemberReader.member` (FunctionDef)
+- L89–99:4 `MemberReader.snapshot` (FunctionDef)
+- L101–128:0 `MembershipObserver` (ClassDef)
+- L102–107:4 `MembershipObserver.__init__` (FunctionDef)
+- L109–117:4 `MembershipObserver.append` (FunctionDef)
+- L119–128:4 `MembershipObserver.__call__` (FunctionDef)
+- L130–177:0 `control` (FunctionDef)
+- L179–200:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_atlas_job_membership`
+- L130 G01 `docs_nexus_x10_genesis_atlas_job_membership_control`
+- L21 G01 `docs_nexus_x10_genesis_atlas_job_membership_decode_ids`
+- L32 G01 `docs_nexus_x10_genesis_atlas_job_membership_job_ids`
+- L179 G01 `docs_nexus_x10_genesis_atlas_job_membership_main`
+- L45 G01 `docs_nexus_x10_genesis_atlas_job_membership_memberreader`
+- L46 G01 `docs_nexus_x10_genesis_atlas_job_membership_memberreader_init`
+- L57 G01 `docs_nexus_x10_genesis_atlas_job_membership_memberreader_member`
+- L89 G01 `docs_nexus_x10_genesis_atlas_job_membership_memberreader_snapshot`
+- L101 G01 `docs_nexus_x10_genesis_atlas_job_membership_membershipobserver`
+- L109 G01 `docs_nexus_x10_genesis_atlas_job_membership_membershipobserver_append`
+- L119 G01 `docs_nexus_x10_genesis_atlas_job_membership_membershipobserver_call`
+- L102 G01 `docs_nexus_x10_genesis_atlas_job_membership_membershipobserver_init`
+- L1 G01 `docs_nexus_x10_genesis_atlas_job_membership_rationale_1`
+- L131 G01 `docs_nexus_x10_genesis_atlas_job_membership_rationale_131`
+
 ## docs/nexus-x10/genesis/exact_cell.py
 
 - L83–84:0 `ContractError` (ClassDef)

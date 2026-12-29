@@ -361,6 +361,28 @@
 - L9 G01 `docs_nexus_x10_fusion_run_ref`
 - L10 G01 `docs_nexus_x10_fusion_run_safe`
 
+## docs/nexus-x10/genesis/atlas_detached_launcher.py
+
+- L20–23:0 `only_flag_changed` (FunctionDef)
+- L25–55:0 `detached_class` (FunctionDef)
+- L28–51:4 `detached_class.DetachedSuspendedProcess` (ClassDef)
+- L29–51:8 `detached_class.DetachedSuspendedProcess.__init__` (FunctionDef)
+- L57–67:0 `single_live_row` (FunctionDef)
+- L69–72:0 `empty_row` (FunctionDef)
+- L74–101:0 `inert_control` (FunctionDef)
+- L103–111:0 `accepted_membership` (FunctionDef)
+- L113–145:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_atlas_detached_launcher`
+- L103 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_accepted_membership`
+- L25 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_detached_class`
+- L29 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_detached_class_init`
+- L69 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_empty_row`
+- L74 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_inert_control`
+- L113 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_main`
+- L20 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_only_flag_changed`
+- L1 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_rationale_1`
+- L57 G01 `docs_nexus_x10_genesis_atlas_detached_launcher_single_live_row`
+
 ## docs/nexus-x10/genesis/atlas_dynamic.py
 
 - L60–71:0 `Binding` (ClassDef)
@@ -478,6 +500,42 @@
 - L75 G01 `docs_nexus_x10_genesis_ripple_invalidation_apply_delta_charge`
 - L1 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_1`
 - L21 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_21`
+
+## docs/nexus-x10/genesis/test_atlas_detached_launcher.py
+
+- L5–29:0 `LauncherTests` (ClassDef)
+- L6–8:4 `LauncherTests.row` (FunctionDef)
+- L9–12:4 `LauncherTests.test_flag_only` (FunctionDef)
+- L13–15:4 `LauncherTests.test_exact_member` (FunctionDef)
+- L16–18:4 `LauncherTests.test_extra_and_unknown_rejected` (FunctionDef)
+- L19–26:4 `LauncherTests.test_limit_and_release` (FunctionDef)
+- L27–29:4 `LauncherTests.test_incomplete_receipt` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher`
+- L5 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests`
+- L6 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_row`
+- L13 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_test_exact_member`
+- L16 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_test_extra_and_unknown_rejected`
+- L9 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_test_flag_only`
+- L27 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_test_incomplete_receipt`
+- L19 G01 `docs_nexus_x10_genesis_test_atlas_detached_launcher_launchertests_test_limit_and_release`
+
+## docs/nexus-x10/genesis/test_atlas_job_membership.py
+
+- L5–9:0 `buf` (FunctionDef)
+- L11–25:0 `MembershipTests` (ClassDef)
+- L12–15:4 `MembershipTests.test_exact_native_list` (FunctionDef)
+- L16–17:4 `MembershipTests.test_reject_incomplete` (FunctionDef)
+- L18–20:4 `MembershipTests.test_reject_duplicate_and_zero` (FunctionDef)
+- L21–23:4 `MembershipTests.test_reject_out_of_bound_and_bad_buffer` (FunctionDef)
+- L24–25:4 `MembershipTests.test_reject_oversized_pid` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_atlas_job_membership`
+- L5 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_buf`
+- L11 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests`
+- L12 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_exact_native_list`
+- L18 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_duplicate_and_zero`
+- L16 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_incomplete`
+- L21 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_out_of_bound_and_bad_buffer`
+- L24 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_oversized_pid`
 
 ## docs/nexus-x10/genesis/test_elram_streaming_probe.py
 
