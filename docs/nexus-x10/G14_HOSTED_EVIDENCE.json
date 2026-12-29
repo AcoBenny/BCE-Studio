@@ -1,0 +1,256 @@
+{
+  "schema": "BCE-GENESIS-G14-HOSTED-EVIDENCE-1",
+  "base": "3565120a6912dbeb07c44a8bfed15bd67cc195be",
+  "source_commit": "d11d40bac799e370c4ec784a89e06a2ab55b4b3c",
+  "run": {
+    "id": 52504074112,
+    "name": "GENESIS G14 exact prefix KV probe",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 1,
+    "jobs_url": "https://api.github.com/repos/AcoBenny/BCE-Studio/actions/runs/52504074112/jobs",
+    "logs_url": "https://api.github.com/repos/AcoBenny/BCE-Studio/actions/runs/52504074112/logs",
+    "workflow_id": 472835425
+  },
+  "job": {
+    "id": 162433084060,
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Preserve exact checkout bytes",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact source and parent custody",
+        "conclusion": "success"
+      },
+      {
+        "name": "Focused exact prefix witness tests",
+        "conclusion": "success"
+      },
+      {
+        "name": "Recover original CPU runtime and gate actual host before acquisition",
+        "conclusion": "success"
+      },
+      {
+        "name": "Acquire one previously verified small GGUF",
+        "conclusion": "success"
+      },
+      {
+        "name": "Single owned persistent exact native prefix experiment",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Remove disposable inputs and runtime",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "retained_final_methods": 509,
+  "new_final_hosted_methods": 8,
+  "cumulative_final_methods": 517,
+  "local_same_methods": 8,
+  "preflight": {
+    "active_processes_after": 0,
+    "archive_bytes": 27763086,
+    "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "host_guard": "HOST_JOB_GUARD_PASS",
+    "model_downloads": 0,
+    "real_dispatches": 0,
+    "runtime_custody": "REASSEMBLED_46_EXISTING_GIT_PARTS",
+    "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+    "status": "RUNTIME_HOST_PREFLIGHT_PASS"
+  },
+  "model": {
+    "bytes": 144811072,
+    "sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+    "revision": "91e94c6d3178482531fc34c5532744446f584317",
+    "acquisition": "PREVIOUSLY_QUALIFIED_EXACT_PIN",
+    "cleanup": "PASS"
+  },
+  "receipt": {
+    "actual_kv_bytes": "OPAQUE",
+    "attempted_turns": 2,
+    "backend_completion_receipts": [
+      {
+        "memory": {
+          "active_processes": 1,
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 234471424,
+          "peak_process_commit_bytes": 234471424,
+          "peak_working_set_bytes": 193536000,
+          "private_bytes": 234471424,
+          "working_set_bytes": 193536000
+        },
+        "real_dispatches": 1,
+        "status": "SESSION_COMPLETION_RESIDENT",
+        "tokens_evaluated": 89,
+        "tokens_predicted": 4,
+        "turn": 1,
+        "wall_us": 217761
+      }
+    ],
+    "full_logits": "UNSUPPORTED",
+    "observed_backend_dispatches": 1,
+    "physical_qualification": "NOT_RUN",
+    "product_decision": "NO_CHANGE",
+    "reason": "HOLD_NONZERO_TOKEN_COUNTER",
+    "release": "OWNED_JOB_EXIT",
+    "rows": [
+      {
+        "backend_completion_wall_us": 217761,
+        "cache_n": 0,
+        "cache_prompt": false,
+        "client_first_token_ns": 194613600,
+        "common_prefix_bound": 0,
+        "finish_reason": "length",
+        "generated_tokens": [
+          4461,
+          2654,
+          5724,
+          2382
+        ],
+        "label": "P",
+        "memory": {
+          "active_processes": 1,
+          "job_limit_bytes": 2147483648,
+          "peak_job_commit_bytes": 234471424,
+          "private_bytes": 234471424
+        },
+        "output_sha256": "9dea2e48045ccb28c53211267705ab6336ec056c697c728dfbb6a8c6d55aad64",
+        "predicted_ms": 22.919,
+        "predicted_n": 4,
+        "prompt_ms": 181.788,
+        "prompt_n": 89,
+        "prompt_tokens": [
+          34486,
+          451,
+          5972,
+          351,
+          1876,
+          17837,
+          42,
+          216,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382,
+          4461,
+          2654,
+          5724,
+          2382
+        ],
+        "slot": 0,
+        "turn": 1,
+        "turn_end_to_end_ns": 7424139900
+      }
+    ],
+    "schema": "BCE-GENESIS-G14-1",
+    "status": "HOLD",
+    "unknown_dispatch_effect": false,
+    "verified_turns": 1
+  },
+  "cache_on_dispatched": 0,
+  "deterministic_cross_mode_parity": "NOT_RUN",
+  "prefix_invalidation": "NOT_RUN",
+  "economics": "NOT_DEMONSTRATED",
+  "triggering_metric_name_and_value": "NOT_CAPTURED",
+  "billing": {
+    "policy": "FREE_FIRST",
+    "standard_public_jobs": 2,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE",
+    "paid_fallback": false
+  },
+  "product_decision": "NO_CHANGE"
+}
