@@ -1,6 +1,9 @@
 # G17 — Bounded PROMETHEUS/Genetics resume contract (prepared, NOT_STARTED)
 Prepared by G16 eligibility decision, base 166dd6b851a84f563fb75b0079ff0340133b9465; G17 execution not authorized by preparation alone.
 
+## G16.2 resume rectification (2026-12-29)
+Current universe planner blob d836f298d345a1fc42b158a5bcaf6daefff0853f at source 446ea1a7c8529e0e2ad924601e5d1d91f1bcdc06. Only additive C17 profile was added; original G15R envelope body unchanged (source diff 30 additions, zero deletions). Retain historical proposed comparator's exact original function, pin current source at G17 execution, no C17/ANN or physical qualification. G16.1/.2 refinements closed in scope, 699/699 final hosted new-method ledger and fresh Graphify. No need to rerun neural gates without new evidence.
+
 ## Proposed exact family (owner-relevant, low-resource)
 Use a pure CPU-only byte-budget calculation from qualified G15R `genesis/universal_placement.py::envelope` (blob 55308250d1e17689702ea1a0029e0a8904a8a52f) and original `cog004_resources.margins` (blob 0588f2b4fbd701359d3bdf54003e6a7e911df44c). Choose narrow exact candidate for CPU-only minimum/preferred/cap/fit projection, on already validated integer model/KV and host budgets. Not backend admission, GPU, actual placement or neuronal authority. Freeze full dictionary parity with original CPU envelope and stronger hand-coded direct equivalent where applicable, including all floors, cap, bytes and HOLD behavior. Do not optimize the original route. G15R existing exact A24 parity fixture and G15.1 resource guard retained. This family proposed without user choosing a specific pure operation; G17 may choose a narrower equally grounded one before implementation if documented.
 
