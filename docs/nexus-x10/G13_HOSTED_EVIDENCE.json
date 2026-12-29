@@ -1,0 +1,554 @@
+{
+  "schema": "BCE-GENESIS-G13-PROTECTED-IDENTITY-1",
+  "status": "PASS_RESTRICTED_SAME_DESCRIPTOR_ECONOMIC_PROBE / NO_CHANGE_ORIGINAL_NEURAL_ROUTE",
+  "base": "63c74a69561db2b2a40b04b167174d2a83d1ee0b",
+  "prior_retained": 493,
+  "new_final_hosted": 16,
+  "cumulative_scoped": 509,
+  "attempts": [
+    {
+      "run_id": 52500665801,
+      "job_id": 162421448837,
+      "source_commit": "ebafc6891c29a65408578bd00fe405d373a77ff8",
+      "conclusion": "failure",
+      "reason": "sparse checkout omitted original conversion_contracts dependency; no real native tests executed"
+    },
+    {
+      "run_id": 52500773635,
+      "job_id": 162421827733,
+      "source_commit": "46931efd7bd4f30237459e1fe86b29bc0c8dca7d",
+      "conclusion": "failure",
+      "reason": "5/16 passed, 11 HOLD_NATIVE_FINAL_PATH errors; benchmark not run. Exact textual mismatch not exported; canonicalized only internally generated fixture roots, did not loosen path equality."
+    },
+    {
+      "run_id": 52500968632,
+      "job_id": 162422497823,
+      "source_commit": "d01135776ccdb238549ba9057bd27741b68c4664",
+      "conclusion": "success",
+      "tests": "16/16",
+      "native_methods": "14/14",
+      "test_results": [
+        "test_exact_binding (test_protected_identity_probe.ContractTests.test_exact_binding) ... ok",
+        "test_non_windows_fails_closed (test_protected_identity_probe.ContractTests.test_non_windows_fails_closed) ... ok",
+        "test_ancestor_replacement_is_not_path_authority (test_protected_identity_probe.NativeTests.test_ancestor_replacement_is_not_path_authority) ... ok",
+        "test_cancel_releases_both_handles (test_protected_identity_probe.NativeTests.test_cancel_releases_both_handles) ... ok",
+        "test_delete_rename_replace_denied (test_protected_identity_probe.NativeTests.test_delete_rename_replace_denied) ... ok",
+        "test_epoch_owner_runtime_and_revocation (test_protected_identity_probe.NativeTests.test_epoch_owner_runtime_and_revocation) ... ok",
+        "test_external_process_write_delete_open (test_protected_identity_probe.NativeTests.test_external_process_write_delete_open) ... ok",
+        "test_owned_child_exit_revokes_fixture_lease (test_protected_identity_probe.NativeTests.test_owned_child_exit_revokes_fixture_lease) ... ok",
+        "test_parity_baseline_and_protected (test_protected_identity_probe.NativeTests.test_parity_baseline_and_protected) ... ok",
+        "test_preexisting_hardlink_rejected_and_post_link_fail_closed (test_protected_identity_probe.NativeTests.test_preexisting_hardlink_rejected_and_post_link_fail_closed) ... ok",
+        "test_preexisting_native_writer_excluded (test_protected_identity_probe.NativeTests.test_preexisting_native_writer_excluded) ... ok",
+        "test_preexisting_writable_mapping_excluded (test_protected_identity_probe.NativeTests.test_preexisting_writable_mapping_excluded) ... ok",
+        "test_reparse_ancestor_rejected (test_protected_identity_probe.NativeTests.test_reparse_ancestor_rejected) ... ok",
+        "test_runtime_corruption_rejected (test_protected_identity_probe.NativeTests.test_runtime_corruption_rejected) ... ok",
+        "test_same_size_and_metadata_restored_mutation_rejected (test_protected_identity_probe.NativeTests.test_same_size_and_metadata_restored_mutation_rejected) ... ok",
+        "test_write_and_truncate_denied (test_protected_identity_probe.NativeTests.test_write_and_truncate_denied) ... ok"
+      ],
+      "benchmarks": "18/18 matched pairs, 36 timed executions; six of six gates"
+    }
+  ],
+  "benchmarks": {
+    "backend_inference": "NOT_RUN",
+    "economic_gate": "3/3 faster and >=10% median total including admission+close",
+    "external_path_consumer_admission": "HOLD",
+    "product_decision": "NO_CHANGE",
+    "results": [
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 43993800,
+          "protected": 25034600
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 16777216,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 23481100,
+              "checks": 1,
+              "close_ns": 36300,
+              "logical_hash_bytes": 33574912,
+              "parity": true,
+              "total_ns": 44946500,
+              "turn_ns": 21429100
+            },
+            "protected": {
+              "admission_ns": 24122400,
+              "checks": 1,
+              "close_ns": 30600,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 25166600,
+              "turn_ns": 1013600
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 21746100,
+              "checks": 1,
+              "close_ns": 33600,
+              "logical_hash_bytes": 33574912,
+              "parity": true,
+              "total_ns": 43102500,
+              "turn_ns": 21322800
+            },
+            "protected": {
+              "admission_ns": 23405600,
+              "checks": 1,
+              "close_ns": 27400,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 24403400,
+              "turn_ns": 970400
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 22547900,
+              "checks": 1,
+              "close_ns": 32800,
+              "logical_hash_bytes": 33574912,
+              "parity": true,
+              "total_ns": 43993800,
+              "turn_ns": 21413100
+            },
+            "protected": {
+              "admission_ns": 24255600,
+              "checks": 1,
+              "close_ns": 28000,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 25034600,
+              "turn_ns": 751000
+            }
+          }
+        ],
+        "turns": 1,
+        "wins": 3
+      },
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 108390300,
+          "protected": 27405300
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 16777216,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 24251200,
+              "checks": 4,
+              "close_ns": 34200,
+              "logical_hash_bytes": 83937280,
+              "parity": true,
+              "total_ns": 110152400,
+              "turn_ns": 85867000
+            },
+            "protected": {
+              "admission_ns": 23896400,
+              "checks": 4,
+              "close_ns": 26800,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 27171400,
+              "turn_ns": 3248200
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 21848300,
+              "checks": 4,
+              "close_ns": 33900,
+              "logical_hash_bytes": 83937280,
+              "parity": true,
+              "total_ns": 107442000,
+              "turn_ns": 85559800
+            },
+            "protected": {
+              "admission_ns": 24189800,
+              "checks": 4,
+              "close_ns": 27200,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 27405300,
+              "turn_ns": 3188300
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 21709900,
+              "checks": 4,
+              "close_ns": 44500,
+              "logical_hash_bytes": 83937280,
+              "parity": true,
+              "total_ns": 108390300,
+              "turn_ns": 86635900
+            },
+            "protected": {
+              "admission_ns": 24503100,
+              "checks": 4,
+              "close_ns": 26100,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 27678000,
+              "turn_ns": 3148800
+            }
+          }
+        ],
+        "turns": 4,
+        "wins": 3
+      },
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 193872300,
+          "protected": 30723800
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 16777216,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 21752500,
+              "checks": 8,
+              "close_ns": 35400,
+              "logical_hash_bytes": 151087104,
+              "parity": true,
+              "total_ns": 193392600,
+              "turn_ns": 171604700
+            },
+            "protected": {
+              "admission_ns": 24184500,
+              "checks": 8,
+              "close_ns": 27300,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 30723800,
+              "turn_ns": 6512000
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 21788500,
+              "checks": 8,
+              "close_ns": 34200,
+              "logical_hash_bytes": 151087104,
+              "parity": true,
+              "total_ns": 193872300,
+              "turn_ns": 172049600
+            },
+            "protected": {
+              "admission_ns": 24008700,
+              "checks": 8,
+              "close_ns": 28100,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 30357000,
+              "turn_ns": 6320200
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 21659200,
+              "checks": 8,
+              "close_ns": 37100,
+              "logical_hash_bytes": 151087104,
+              "parity": true,
+              "total_ns": 222027200,
+              "turn_ns": 200330900
+            },
+            "protected": {
+              "admission_ns": 24728200,
+              "checks": 8,
+              "close_ns": 28100,
+              "logical_hash_bytes": 16787456,
+              "parity": true,
+              "total_ns": 30928900,
+              "turn_ns": 6172600
+            }
+          }
+        ],
+        "turns": 8,
+        "wins": 3
+      },
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 357965500,
+          "protected": 182144200
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 144811072,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 179342400,
+              "checks": 1,
+              "close_ns": 31400,
+              "logical_hash_bytes": 289642624,
+              "parity": true,
+              "total_ns": 357628700,
+              "turn_ns": 178254900
+            },
+            "protected": {
+              "admission_ns": 181125000,
+              "checks": 1,
+              "close_ns": 29100,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 182144200,
+              "turn_ns": 990100
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 179092200,
+              "checks": 1,
+              "close_ns": 35000,
+              "logical_hash_bytes": 289642624,
+              "parity": true,
+              "total_ns": 357965500,
+              "turn_ns": 178838300
+            },
+            "protected": {
+              "admission_ns": 181082900,
+              "checks": 1,
+              "close_ns": 28300,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 181908600,
+              "turn_ns": 797400
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 180914400,
+              "checks": 1,
+              "close_ns": 31700,
+              "logical_hash_bytes": 289642624,
+              "parity": true,
+              "total_ns": 359344100,
+              "turn_ns": 178398000
+            },
+            "protected": {
+              "admission_ns": 181174300,
+              "checks": 1,
+              "close_ns": 29700,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 182223100,
+              "turn_ns": 1019100
+            }
+          }
+        ],
+        "turns": 1,
+        "wins": 3
+      },
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 899376500,
+          "protected": 184666700
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 144811072,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 178969300,
+              "checks": 4,
+              "close_ns": 33100,
+              "logical_hash_bytes": 724106560,
+              "parity": true,
+              "total_ns": 899376500,
+              "turn_ns": 720374100
+            },
+            "protected": {
+              "admission_ns": 180772500,
+              "checks": 4,
+              "close_ns": 25700,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 183961900,
+              "turn_ns": 3163700
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 178700900,
+              "checks": 4,
+              "close_ns": 34300,
+              "logical_hash_bytes": 724106560,
+              "parity": true,
+              "total_ns": 895777600,
+              "turn_ns": 717042400
+            },
+            "protected": {
+              "admission_ns": 181393500,
+              "checks": 4,
+              "close_ns": 28400,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 184666700,
+              "turn_ns": 3244800
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 227231600,
+              "checks": 4,
+              "close_ns": 31500,
+              "logical_hash_bytes": 724106560,
+              "parity": true,
+              "total_ns": 950035700,
+              "turn_ns": 722772600
+            },
+            "protected": {
+              "admission_ns": 182485200,
+              "checks": 4,
+              "close_ns": 28600,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 185754800,
+              "turn_ns": 3241000
+            }
+          }
+        ],
+        "turns": 4,
+        "wins": 3
+      },
+      {
+        "all_exact": true,
+        "median_total_ns": {
+          "full": 1620895600,
+          "protected": 191468600
+        },
+        "net_benefit": true,
+        "runtime_bytes": 10240,
+        "source_bytes": 144811072,
+        "trials": [
+          {
+            "full": {
+              "admission_ns": 178850200,
+              "checks": 8,
+              "close_ns": 33800,
+              "logical_hash_bytes": 1303391808,
+              "parity": true,
+              "total_ns": 1616192700,
+              "turn_ns": 1437308700
+            },
+            "protected": {
+              "admission_ns": 181046100,
+              "checks": 8,
+              "close_ns": 29100,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 187506500,
+              "turn_ns": 6431300
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 181450900,
+              "checks": 8,
+              "close_ns": 34900,
+              "logical_hash_bytes": 1303391808,
+              "parity": true,
+              "total_ns": 1624057100,
+              "turn_ns": 1442571300
+            },
+            "protected": {
+              "admission_ns": 185180600,
+              "checks": 8,
+              "close_ns": 28900,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 191733700,
+              "turn_ns": 6524200
+            }
+          },
+          {
+            "full": {
+              "admission_ns": 179610100,
+              "checks": 8,
+              "close_ns": 34000,
+              "logical_hash_bytes": 1303391808,
+              "parity": true,
+              "total_ns": 1620895600,
+              "turn_ns": 1441251500
+            },
+            "protected": {
+              "admission_ns": 185104100,
+              "checks": 8,
+              "close_ns": 27900,
+              "logical_hash_bytes": 144821312,
+              "parity": true,
+              "total_ns": 191468600,
+              "turn_ns": 6336600
+            }
+          }
+        ],
+        "turns": 8,
+        "wins": 3
+      }
+    ],
+    "schema": "BCE-GENESIS-G13-PROBE-1",
+    "scope": "LOCAL_NTFS_SAME_DESCRIPTOR_FIXTURES_ONLY"
+  },
+  "scope": {
+    "threat_model": "trusted caller and OS, regular local fixed-volume NTFS, native read-only handle with FILE_SHARE_READ only, no admin/kernel/raw-volume bypass; no external pathname consumer admission",
+    "protections": "original C13 streamed SHA-256, native file ID/volume/size/write/change/path and single-link checks, no reparse components, binding owner/source/runtime/PID/epoch + monotonic turn, cancel and child exit revocation; close both handles on failure",
+    "evidence_boundaries": "adversarial tests passed, including original/native file writer and writable view after original file and mapping handles closed, cross-process write/delete open rejected, direct write/truncate/replacement, stale owner/revision, same-size restored-mtime corruption, aliases/reparse, actual fixture child exit. Ancestor and post-link tests accept denial or detected change; exact branch not separately logged. No proof of complete external path/child runtime custody, no actual neural path dispatch here; full per-turn verification retained.",
+    "model_files": "NO_MODEL_DOWNLOADS; deterministic non-model source and runtime fixtures; no real runtime inference or mutation",
+    "measurement": "E2E admission + turn checks + close, OS cache not controlled, logical hashed bytes not physical disk I/O, no actual memory/physical storage measurement; no speedup claim for ANN or Lenovo",
+    "product_decision": "NO_CHANGE",
+    "physical_qualification": "NOT_RUN",
+    "preserved": {
+      "G05": "DISABLED",
+      "G07": "RESTRICTED",
+      "G08_G09_G10": "NO_CHANGE",
+      "G12_2B": "REAL_COLD_CPU_SCOPED_PASS"
+    }
+  },
+  "cost": {
+    "public_standard_windows_jobs": 3,
+    "graphify_standard_job": 1,
+    "paid_fallback": false,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE"
+  },
+  "graphify": {
+    "run_id": 52500993264,
+    "job_id": 162422584152,
+    "source_commit": "b263d8814b40066954eaeaf6cf1b3d37fff719ca",
+    "graph_only_commit": "4a57abd4528ccb6260842a64dc7cbb941d9bf7fd",
+    "fresh_count": 4,
+    "scope": [
+      {
+        "path": "docs/nexus-x10/genesis/protected_identity_probe.py",
+        "matched": 25,
+        "total": 25,
+        "blob": "d4c3980e0dba8f24d78c58b00a64d5924a17449f",
+        "pinned": true
+      },
+      {
+        "path": "docs/nexus-x10/genesis/test_protected_identity_probe.py",
+        "matched": 21,
+        "total": 21,
+        "blob": "e398d10a2936a76540bcd84db3f98ca91e4388a3",
+        "pinned": true
+      }
+    ],
+    "parse_errors": [],
+    "g01_graph_sha256": "6197b00f8485f01baa8cf953708446070491a60b032a51288e2c75ad9c7f0031"
+  },
+  "original_files_unchanged": true,
+  "next": "G14 exact prefix/KV experiment only on actual supported native backend API and deterministic parity, otherwise HOLD/NO_CHANGE; preserve full per-turn identity checks."
+}

@@ -1,0 +1,140 @@
+{
+  "g1": {
+    "artifacts": {
+      "ACTIVE_MAP.md": {
+        "bytes": 152145,
+        "sha256": "76ff90c725573f555e71cda3b58b185b1181860e77241c8074844608c79d07d4"
+      },
+      "GRAPH_REPORT.md": {
+        "bytes": 58072,
+        "sha256": "4770299be966d8705934601c2ffdd25f562549eaa0e223ebdf18710252ccb3b8"
+      },
+      "INDEX.md": {
+        "bytes": 55378,
+        "sha256": "bd81ccbef8f321812981cacc51484b3117b983a2a251ed7df886f2f41acd4c4b"
+      },
+      "graph.json.gz": {
+        "bytes": 758128,
+        "sha256": "d3e8ad549805d04924913897f6089b65e2144e88d6e46aa363ebe4767d2c6a02"
+      },
+      "inputs.json": {
+        "bytes": 98225,
+        "sha256": "6897d3b46a56b9f8920a3a92946976886e87eaba57135dcc9784bb781caf67ab"
+      }
+    },
+    "commands": [
+      "extract . --code-only --no-cluster --max-workers 4",
+      "cluster-only . --no-label --no-viz"
+    ],
+    "edge_confidence": {
+      "EXTRACTED": 30601,
+      "INFERRED": 1544
+    },
+    "files_admitted": 772,
+    "files_with_nodes": 764,
+    "files_without_nodes": [
+      "app/converter.css",
+      "app/fcr.css",
+      "docs/ann/ann_ui.css",
+      "research/bce-executable-memory/BCE-017/studio.css",
+      "research/bce-executable-memory/BCE-023/theme.css",
+      "research/bce-executable-memory/BCE-RACA/ADAPTIVE/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/REPORTS/adaptive.css",
+      "research/bce-executable-memory/BCE-RACA/UX/ux.css"
+    ],
+    "graph_bytes": 15523833,
+    "graph_sha256": "6197b00f8485f01baa8cf953708446070491a60b032a51288e2c75ad9c7f0031",
+    "graphify_version": "0.9.132",
+    "input_tokens": 0,
+    "lock_sha256": "e1ce25aa28267dc59e95025e436878b4c8da85976d01690bf946a3d5467b5175",
+    "multigraph_links": 32145,
+    "nodes": 10686,
+    "output_tokens": 0,
+    "policy_sha256": "6a7afd78e90086ec2cd6083c77016ac8ff037941e75eefc314848472f2953238",
+    "schema": "BCE-GRAPHIFY-G01-1",
+    "source_commit": "b263d8814b40066954eaeaf6cf1b3d37fff719ca",
+    "source_tree_sha256": "6897d3b46a56b9f8920a3a92946976886e87eaba57135dcc9784bb781caf67ab"
+  },
+  "g2": {
+    "artifacts": {
+      "COVERAGE.json": "409cdccef8772d43bb0de49d7606576ca3d1cfa902827ed3b986d1a984d4b36e",
+      "CROSS_LAYER.json": "e2dadf20812e9f0fee406faad46f80f6f8492597bbbe60fa1c1ce5fcd3a07302",
+      "MICRO_INDEX.md": "65edbacfb4c2de70a316c6411e19c6f7d247ea16eeaa97c4759c5b404c3768b4",
+      "facts.json.gz": "5b1e97daef277efa2773028272240665fc6e0fac4acc31b7e24be1123c11417c",
+      "symbols-0.md": "6d486d43026b8a3ed44319570a25104f85c550f20b4ad5d30c77e64594157817",
+      "symbols-1.md": "2639c93465544ea03f92104aabccc07e984781d34610a92f0108c3556967e712",
+      "symbols-2.md": "c7bc1e9c42ec619848e3f4278b3d6ca120755957d3302762ae437b926902a9de",
+      "symbols-3.md": "f00ac8d772b2d61c03520e5e828b9e03f1d92230caade49b4eb499c4e84543af",
+      "symbols-4.md": "b147e56110c72fd3e0a373bf8b158f0a46791581cead1c8c5d296fba1f850a51",
+      "symbols-5.md": "c9796fa9c8e378f1996f412f2e5d284f9eb235664dfd893d1ee078af6b7d4012",
+      "symbols-6.md": "f02feeede8474c0bdf43314f7ec10a3ef1e1fdf1e1b3d03211a7af37ba21b684",
+      "symbols-7.md": "4370f5352fdeed204b800587e334ebd9f3ee40c50ae8ca4e9a5a0bc5dc14cc88"
+    },
+    "cross_links": 741,
+    "extractor": "935efc21dffd8bdd6a696b5518d6b114b0858c3c2a6dbb218f483cc0995b36a7",
+    "files": 935,
+    "g01_graph_sha256": "6197b00f8485f01baa8cf953708446070491a60b032a51288e2c75ad9c7f0031",
+    "incremental": {
+      "parsed": 3,
+      "removed": 0,
+      "reused": 932
+    },
+    "inventory_sha256": "4b58372f31b2967692b02824470723caeb5b8b4fd0a6e98cc684108ed0683c7d",
+    "native_file_dependencies": 2332,
+    "python_matched": 7521,
+    "python_symbols": 7640,
+    "schema": "BCE-GRAPHIFY-G02-1",
+    "source_commit": "b263d8814b40066954eaeaf6cf1b3d37fff719ca",
+    "statuses": {
+      "CONFIG_KEYS": 11,
+      "CONFIG_REFERENCES": 135,
+      "G01_NATIVE_ONLY": 48,
+      "HTML_STRUCTURE": 17,
+      "JS_AST": 67,
+      "PYTHON_AST": 657
+    }
+  },
+  "scope": [
+    {
+      "path": "docs/nexus-x10/genesis/protected_identity_probe.py",
+      "matched": 25,
+      "total": 25,
+      "blob": "d4c3980e0dba8f24d78c58b00a64d5924a17449f",
+      "pinned": true
+    },
+    {
+      "path": "docs/nexus-x10/genesis/test_protected_identity_probe.py",
+      "matched": 21,
+      "total": 21,
+      "blob": "e398d10a2936a76540bcd84db3f98ca91e4388a3",
+      "pinned": true
+    }
+  ],
+  "parse_errors": [],
+  "scope_unmatched": [],
+  "changed": [
+    ".github/workflows/genesis-g13-protected-identity.yml",
+    "docs/graphify/GRAPH_REPORT.md",
+    "docs/graphify/INDEX.md",
+    "docs/graphify/g02/COVERAGE.json",
+    "docs/graphify/g02/CROSS_LAYER.json",
+    "docs/graphify/g02/MICRO_INDEX.md",
+    "docs/graphify/g02/facts.json.gz",
+    "docs/graphify/g02/receipt.json",
+    "docs/graphify/g02/symbols-3.md",
+    "docs/graphify/g02/symbols-6.md",
+    "docs/graphify/g02/symbols-7.md",
+    "docs/graphify/graph.json.gz",
+    "docs/graphify/inputs.json",
+    "docs/graphify/receipt.json",
+    "docs/nexus-x10/genesis-g13-tests.request",
+    "docs/nexus-x10/genesis/protected_identity_probe.py",
+    "docs/nexus-x10/genesis/test_protected_identity_probe.py",
+    "docs/nexus-x10/graphify-refresh.request"
+  ],
+  "head": "4a57abd4528ccb6260842a64dc7cbb941d9bf7fd",
+  "source_commit": "b263d8814b40066954eaeaf6cf1b3d37fff719ca",
+  "fresh_count": 4,
+  "run_id": 52500993264,
+  "job_id": 162422584152
+}
