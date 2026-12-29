@@ -233,4 +233,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--benchmark",action="store_true",required=True)
     a=p.parse_args()
     with tempfile.TemporaryDirectory(prefix="bce-g13-") as work:
-        print("G13_BENCH "+json.dumps(benchmark(Path(work)),sort_keys=True),flush=True)
+        # Only the internally created fixture root is canonicalized; arbitrary
+        # input paths still must pass native final-path equality in IdentityFile.
+        print("G13_BENCH "+json.dumps(benchmark(Path(work).resolve(strict=True)),sort_keys=True),flush=True)

@@ -29,7 +29,7 @@ class NativeTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix="bce-g13-native-")
         self.addCleanup(self.temp.cleanup)
-        self.root=Path(self.temp.name)
+        self.root=Path(self.temp.name).resolve(strict=True)
         self.a=self.root/"source.bin";self.b=self.root/"runtime.bin"
         self.sh=fixture(self.a,65536);self.rh=fixture(self.b,10240,b"runtime")
 
@@ -132,17 +132,17 @@ class NativeTests(unittest.TestCase):
         with self.a.open("r+b") as f:
             x=f.read(1);f.seek(0);f.write(bytes([x[0]^1]))
         os.utime(self.a,ns=(st.st_atime_ns,st.st_mtime_ns))
-        with self.assertRaises(Hold):
+        with self.assertRaisesRegex(Hold,"HOLD_DIGEST_CHANGED"):
             with self.pair():pass
 
     def test_runtime_corruption_rejected(self):
         with self.b.open("r+b") as f:f.write(b"bad")
-        with self.assertRaises(Hold):
+        with self.assertRaisesRegex(Hold,"HOLD_DIGEST_CHANGED"):
             with self.pair():pass
 
     def test_preexisting_hardlink_rejected_and_post_link_fail_closed(self):
         link=self.root/"alias";os.link(self.a,link)
-        with self.assertRaises(Hold):
+        with self.assertRaisesRegex(Hold,"HOLD_ALIAS_LINK_COUNT"):
             with self.pair():pass
         link.unlink()
         with self.pair() as p:
@@ -166,7 +166,7 @@ class NativeTests(unittest.TestCase):
                              capture_output=True,timeout=10)
             self.assertEqual(r.returncode,0,r.stderr.decode(errors="replace"))
         try:
-            with self.assertRaises(Hold):
+            with self.assertRaisesRegex(Hold,"HOLD_REPARSE_PATH"):
                 with IdentityFile(link/"source.bin",sh,True):pass
         finally:
             os.rmdir(link)
