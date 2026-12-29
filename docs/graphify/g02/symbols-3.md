@@ -747,6 +747,38 @@
 - L182 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_type_and_delimiter_attack`
 - L176 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_wire_c13_convention_and_key_permutation`
 
+## docs/nexus-x10/genesis/test_prefix_kv_native.py
+
+- L7–12:0 `metrics` (FunctionDef)
+- L15–20:0 `row` (FunctionDef)
+- L23–75:0 `ThreeAxisTests` (ClassDef)
+- L24–26:4 `ThreeAxisTests.test_exact_native_schema_and_numbers` (FunctionDef)
+- L27–29:4 `ThreeAxisTests.test_missing_cached_and_semantic_drift` (FunctionDef)
+- L30–32:4 `ThreeAxisTests.test_cached_labels_duplicates_and_type` (FunctionDef)
+- L33–35:4 `ThreeAxisTests.test_bad_cache_count` (FunctionDef)
+- L36–38:4 `ThreeAxisTests.test_idle_mandatory` (FunctionDef)
+- L39–41:4 `ThreeAxisTests.test_cold_cache_must_zero` (FunctionDef)
+- L42–51:4 `ThreeAxisTests.test_exact_ledger_all_turns` (FunctionDef)
+- L52–58:4 `ThreeAxisTests.test_unaccounted_cache_and_replay` (FunctionDef)
+- L59–63:4 `ThreeAxisTests.test_outside_prefix_and_cache_off` (FunctionDef)
+- L64–72:4 `ThreeAxisTests.test_first_warm_pair_and_divergence` (FunctionDef)
+- L73–75:4 `ThreeAxisTests.test_cold_warm_parity_hold` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_prefix_kv_native`
+- L7 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_metrics`
+- L15 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_row`
+- L23 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests`
+- L33 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_bad_cache_count`
+- L30 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_cached_labels_duplicates_and_type`
+- L39 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_cold_cache_must_zero`
+- L73 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_cold_warm_parity_hold`
+- L42 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_exact_ledger_all_turns`
+- L24 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_exact_native_schema_and_numbers`
+- L64 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_first_warm_pair_and_divergence`
+- L36 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_idle_mandatory`
+- L27 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_missing_cached_and_semantic_drift`
+- L59 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_outside_prefix_and_cache_off`
+- L52 G01 `docs_nexus_x10_genesis_test_prefix_kv_native_threeaxistests_test_unaccounted_cache_and_replay`
+
 ## docs/nexus-x10/genesis/test_prefix_kv_probe.py
 
 - L4–53:0 `ContractTests` (ClassDef)

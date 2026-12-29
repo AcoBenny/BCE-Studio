@@ -531,6 +531,39 @@
 - L253 G01 `docs_nexus_x10_genesis_elram_streaming_probe_walk_tick`
 - L369 G01 `docs_nexus_x10_genesis_elram_streaming_probe_worker`
 
+## docs/nexus-x10/genesis/prefix_kv_native.py
+
+- L27–45:0 `snapshot3` (FunctionDef)
+- L48–70:0 `Ledger3` (ClassDef)
+- L49–50:4 `Ledger3.__init__` (FunctionDef)
+- L51–54:4 `Ledger3.guard` (FunctionDef)
+- L55–70:4 `Ledger3.accept` (FunctionDef)
+- L73–103:0 `NativeWitness` (ClassDef)
+- L74–75:4 `NativeWitness.__init__` (FunctionDef)
+- L76–83:4 `NativeWitness.record` (FunctionDef)
+- L84–100:4 `NativeWitness.counters` (FunctionDef)
+- L101–103:4 `NativeWitness.prepare` (FunctionDef)
+- L106–107:0 `parity` (FunctionDef)
+- L110–123:0 `evaluate` (FunctionDef)
+- L126–130:0 `trace_terminal` (FunctionDef)
+- L133–192:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_prefix_kv_native`
+- L110 G01 `docs_nexus_x10_genesis_prefix_kv_native_evaluate`
+- L48 G01 `docs_nexus_x10_genesis_prefix_kv_native_ledger3`
+- L55 G01 `docs_nexus_x10_genesis_prefix_kv_native_ledger3_accept`
+- L51 G01 `docs_nexus_x10_genesis_prefix_kv_native_ledger3_guard`
+- L49 G01 `docs_nexus_x10_genesis_prefix_kv_native_ledger3_init`
+- L73 G01 `docs_nexus_x10_genesis_prefix_kv_native_nativewitness`
+- L84 G01 `docs_nexus_x10_genesis_prefix_kv_native_nativewitness_counters`
+- L74 G01 `docs_nexus_x10_genesis_prefix_kv_native_nativewitness_init`
+- L101 G01 `docs_nexus_x10_genesis_prefix_kv_native_nativewitness_prepare`
+- L76 G01 `docs_nexus_x10_genesis_prefix_kv_native_nativewitness_record`
+- L106 G01 `docs_nexus_x10_genesis_prefix_kv_native_parity`
+- L1 G01 `docs_nexus_x10_genesis_prefix_kv_native_rationale_1`
+- L133 G01 `docs_nexus_x10_genesis_prefix_kv_native_run`
+- L27 G01 `docs_nexus_x10_genesis_prefix_kv_native_snapshot3`
+- L126 G01 `docs_nexus_x10_genesis_prefix_kv_native_trace_terminal`
+
 ## docs/nexus-x10/genesis/test_ripple_invalidation.py
 
 - L14–297:0 `RippleTests` (ClassDef)
