@@ -579,6 +579,29 @@
 - L45 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_rationale_45`
 - L28 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_request`
 
+## docs/nexus-x10/genesis/test_native_batch_probe.py
+
+- L10–76:0 `ProbeTests` (ClassDef)
+- L12–25:4 `ProbeTests.setUpClass` (FunctionDef)
+- L27–34:4 `ProbeTests.test_reference_individual_and_persistent_exact_each_size` (FunctionDef)
+- L36–39:4 `ProbeTests.test_reference_source_digest_refusal` (FunctionDef)
+- L41–45:4 `ProbeTests.test_complete_ordered_oracle` (FunctionDef)
+- L47–52:4 `ProbeTests.test_reject_partial_reordered_or_fabricated_answer` (FunctionDef)
+- L54–62:4 `ProbeTests.test_reject_forged_proof_and_negative_proof` (FunctionDef)
+- L64–73:4 `ProbeTests.test_batch_shared_cap_and_per_goal_bound` (FunctionDef)
+- L75–76:4 `ProbeTests.test_no_partial_summary` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_native_batch_probe`
+- L10 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests`
+- L12 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_setupclass`
+- L64 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_batch_shared_cap_and_per_goal_bound`
+- L41 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_complete_ordered_oracle`
+- L75 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_no_partial_summary`
+- L27 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reference_individual_and_persistent_exact_each_size`
+- L36 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reference_source_digest_refusal`
+- L54 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reject_forged_proof_and_negative_proof`
+- L47 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reject_partial_reordered_or_fabricated_answer`
+- L1 G01 `docs_nexus_x10_genesis_test_native_batch_probe_rationale_1`
+
 ## docs/nexus-x10/integrated.py
 
 - L3–3:0 `enc` (FunctionDef)

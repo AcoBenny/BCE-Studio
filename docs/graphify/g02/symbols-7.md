@@ -561,6 +561,47 @@
 - L240 G01 `docs_nexus_x10_genesis_exact_cell_value_id`
 - L492 G01 `docs_nexus_x10_genesis_exact_cell_verify_reference_result`
 
+## docs/nexus-x10/genesis/native_batch_probe.py
+
+- L32–34:0 `require` (FunctionDef)
+- L36–37:0 `sha` (FunctionDef)
+- L39–41:0 `canonical` (FunctionDef)
+- L43–46:0 `sources` (FunctionDef)
+- L48–65:0 `fixture_data` (FunctionDef)
+- L67–81:0 `seed` (FunctionDef)
+- L83–86:0 `verify_exe` (FunctionDef)
+- L88–90:0 `requests` (FunctionDef)
+- L92–101:0 `batch_rows` (FunctionDef)
+- L103–120:0 `validate_rows` (FunctionDef)
+- L122–161:0 `one_group` (FunctionDef)
+- L142–144:8 `one_group.query` (FunctionDef)
+- L165–169:0 `sources_loaded` (FunctionDef)
+- L171–198:0 `worker` (FunctionDef)
+- L200–245:0 `measured_arm` (FunctionDef)
+- L247–260:0 `summarize` (FunctionDef)
+- L262–288:0 `controls` (FunctionDef)
+- L290–324:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_native_batch_probe`
+- L92 G01 `docs_nexus_x10_genesis_native_batch_probe_batch_rows`
+- L39 G01 `docs_nexus_x10_genesis_native_batch_probe_canonical`
+- L262 G01 `docs_nexus_x10_genesis_native_batch_probe_controls`
+- L48 G01 `docs_nexus_x10_genesis_native_batch_probe_fixture_data`
+- L290 G01 `docs_nexus_x10_genesis_native_batch_probe_main`
+- L200 G01 `docs_nexus_x10_genesis_native_batch_probe_measured_arm`
+- L122 G01 `docs_nexus_x10_genesis_native_batch_probe_one_group`
+- L142 G01 `docs_nexus_x10_genesis_native_batch_probe_one_group_query`
+- L1 G01 `docs_nexus_x10_genesis_native_batch_probe_rationale_1`
+- L88 G01 `docs_nexus_x10_genesis_native_batch_probe_requests`
+- L32 G01 `docs_nexus_x10_genesis_native_batch_probe_require`
+- L67 G01 `docs_nexus_x10_genesis_native_batch_probe_seed`
+- L36 G01 `docs_nexus_x10_genesis_native_batch_probe_sha`
+- L43 G01 `docs_nexus_x10_genesis_native_batch_probe_sources`
+- L165 G01 `docs_nexus_x10_genesis_native_batch_probe_sources_loaded`
+- L247 G01 `docs_nexus_x10_genesis_native_batch_probe_summarize`
+- L103 G01 `docs_nexus_x10_genesis_native_batch_probe_validate_rows`
+- L83 G01 `docs_nexus_x10_genesis_native_batch_probe_verify_exe`
+- L171 G01 `docs_nexus_x10_genesis_native_batch_probe_worker`
+
 ## docs/nexus-x10/genesis/test_exact_cache.py
 
 - L12–12:0 `h` (FunctionDef)
