@@ -1,0 +1,53 @@
+name: GENESIS G16.6R Windows harness endpoint
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-6r-harness.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g166r-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '267e25a580117ab41341c9af7a4e6d98bc1a2719' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G166R-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/*.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/harness_endpoint.py
+            /docs/nexus-x10/genesis/test_harness_endpoint.py
+            /docs/nexus-x10/genesis-g16-6r-harness.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-6r-harness.request)"
+          git diff --exit-code HEAD^ HEAD -- research/ docs/ann/ app/
+          git diff --exit-code HEAD -- research/ docs/ann/ docs/nexus-x10/genesis/
+          echo G166R_SOURCE_CUSTODY=PASS
+      - name: Windows real localhost transport and original controller refusal
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_harness_endpoint.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Harness contract HOLD' }
