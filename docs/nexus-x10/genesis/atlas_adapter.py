@@ -102,7 +102,35 @@ def header_preview(path):
             "runtime_status":"NOT_ADMITTED","range_access":False}
 
 
-def _metadata_scope(report):
+def _declared_model_type(stream,size,report):
+    """Read one selected scalar via the original bounded C13 Reader.
+
+    Same held descriptor as the validated header and subsequent full hash;
+    no tensor bytes, new parser, metadata edits, or inferred declaration.
+    """
+    key="general.type"
+    fields=report["metadata_fields"]
+    if key not in fields:
+        return None
+    need(fields[key].get("type")=="STRING","HOLD_GENERAL_TYPE_UNPROJECTED")
+    stream.seek(0)
+    r=gg.Reader(stream,size)
+    need(r.read(4)==b"GGUF" and r.unpack("I")==3,"HOLD_GENERAL_TYPE_UNPROJECTED")
+    nt,nm=r.unpack("Q"),r.unpack("Q")
+    need(nt==report["tensor_count"] and nm==report["metadata_count"]==len(fields),
+         "HOLD_GENERAL_TYPE_UNPROJECTED")
+    for expected in fields:
+        name,t=r.name(),r.unpack("I")
+        need(name==expected and gg.TYPES.get(t)==fields[name]["type"],
+             "HOLD_GENERAL_TYPE_UNPROJECTED")
+        value=r.value(t,name==key)
+        if name==key:
+            need(type(value) is str and value=="model","HOLD_GENERAL_TYPE_NOT_MODEL")
+            return value
+    raise Hold("HOLD_GENERAL_TYPE_UNPROJECTED")
+
+
+def _metadata_scope(report,declared_type=None):
     """Restrict the existing template to observed exact scalar types."""
     fields=report["metadata_fields"]
     if report["architecture"]=="llama":
@@ -114,12 +142,13 @@ def _metadata_scope(report):
                  type(v) is float and math.isfinite(v) and v>0,"HOLD_ROPE_FIELD_TYPE")
     # C13 records general.type but the ANN template does not inspect it. Do not
     # claim model topology for a declared adapter or unknown asset type.
-    # Report retains no general.type value; require its absence in this
-    # narrower subset, or a separately qualified projection in a later batch.
-    need("general.type" not in fields,"HOLD_GENERAL_TYPE_UNPROJECTED")
+    # Report retains no general.type value; default G11 still requires absence.
+    # G12.1 explicitly opts into exact same-descriptor scalar projection.
+    need("general.type" not in fields or (fields["general.type"].get("type")=="STRING"
+         and declared_type=="model"),"HOLD_GENERAL_TYPE_UNPROJECTED")
 
 
-def _validate_projection(report, m, expected_source, expected_map):
+def _validate_projection(report, m, expected_source, expected_map, *, declared_type=None):
     """Validate identities and original ANN projection; no external map accepted."""
     need(type(m) is dict and set(m)==MAP_KEYS,"HOLD_MAP_SCHEMA")
     need(m["schema"]==mm.SCHEMA and m["format"]=="GGUF_V3_LE"
@@ -134,7 +163,7 @@ def _validate_projection(report, m, expected_source, expected_map):
     if m["topology_status"]!="STRUCTURAL_TEMPLATE":
         raise Hold(m["topology_status"] if type(m["topology_status"]) is str
                    and m["topology_status"].startswith("HOLD_") else "HOLD_TOPOLOGY")
-    _metadata_scope(report)
+    _metadata_scope(report,declared_type)
     need(m["architecture"]=="llama" and m["shard_count"]==1,"HOLD_TOPOLOGY")
     tensors=m["tensors"]
     need(len(tensors)==report["tensor_count"]==len(report["tensors"])
@@ -190,9 +219,11 @@ class Atlas:
     new incompatible writes; not an enforcement mechanism against arbitrary
     Python code in the same process. No runtime or scheduling authorization.
     """
-    def __init__(self,path,expected_source_sha256,expected_map_sha256):
+    def __init__(self,path,expected_source_sha256,expected_map_sha256,*,project_declared_model=False):
         need(is_digest(expected_source_sha256) and is_digest(expected_map_sha256),
              "HOLD_TRUSTED_DIGESTS_REQUIRED")
+        need(type(project_declared_model) is bool,"HOLD_DECLARED_TYPE_OPTION")
+        self._project_declared_model=project_declared_model;self._declared_type=None
         self._path=Path(os.path.abspath(os.fspath(path)))
         self._source=expected_source_sha256;self._map_digest=expected_map_sha256
         self._lock=threading.RLock()
@@ -211,12 +242,16 @@ class Atlas:
                 need(24<=size<=gg.MAX_FILE,"HOLD_FILE_SIZE")
                 report=mm._parse_ann_header(self._stream,size)
                 self._check()
+                if self._project_declared_model:
+                    self._declared_type=_declared_model_type(self._stream,size,report)
+                    self._check()
                 actual=gg._hash_file(self._stream)
                 self._check()
                 need(hmac.compare_digest(actual,self._source),"HOLD_MODEL_DIGEST")
                 report.update(sha256=actual,hash_status="FULL_SHA256")
                 m=mm._from_inspection(report)
-                self._nodes=_validate_projection(report,m,self._source,self._map_digest)
+                self._nodes=_validate_projection(report,m,self._source,self._map_digest,
+                                                 declared_type=self._declared_type)
                 self._map=m
                 self._by_id={n.id:n for n in self._nodes}
                 self._check()
@@ -248,7 +283,7 @@ class Atlas:
             if self._stream is not None:
                 self._stream.close()
                 self._stream=None
-            self._map=None;self._nodes=();self._by_id={}
+            self._map=None;self._nodes=();self._by_id={};self._declared_type=None
 
     def __exit__(self,*_):
         self.close()
@@ -267,11 +302,14 @@ class Atlas:
     def receipt(self):
         with self._lock:
             self._ready()
-            return {"schema":SCHEMA,"status":"VERIFIED_STRUCTURAL_ONLY",
+            receipt={"schema":SCHEMA,"status":"VERIFIED_STRUCTURAL_ONLY",
                     "source_sha256":self._source,"map_sha256":self._map_digest,
                     "architecture":self._map["architecture"],"file_bytes":self._map["file_bytes"],
                     "tensor_count":len(self._map["tensors"]),"macro_count":len(self._nodes),
                     "runtime_status":"NOT_ADMITTED","max_read_bytes":MAX_READ_BYTES}
+            if self._declared_type=="model":
+                receipt["declared_type_projection"]="EXACT_MODEL_SAME_HELD_HEADER"
+            return receipt
 
     def macro(self):
         with self._lock:

@@ -12,6 +12,7 @@ import importlib
 import json
 from pathlib import Path
 import platform
+import re
 import statistics
 import sys
 import threading
@@ -33,7 +34,7 @@ SOURCE_PINS = {
     "docs/ann/hardware_discovery.py": "0f3fb08e65ceaad9d01d8da45f05ef6541f2018923a889bd838272251fd1b501",
     "docs/ann/hardware_governor.py": "5d3848d5dfedbb87d06dd40b3b7ffab41adc44bdf58fba5586751a80d4ae65c5",
     "docs/ann/product_observations.py": "9a252fb6e601361698a01c2632e1f1d0da55cf69dcffc407e43c2d790853da1f",
-    "docs/nexus-x10/genesis/atlas_adapter.py": "9728ee575be374aa66b3d4e9f1c058d34d151d153b08c5d500a8fba41ab6e248",
+    "docs/nexus-x10/genesis/atlas_adapter.py": "adf37016746b88202ba62df40b5456a9a674c9c0a91cb390ee020edb7056b967",
     "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py": "62a18536e271fa9c085e4dd6d5a78d2c044fa563ebe22767fc68eed33c4cd67f",
     "research/bce-executable-memory/BCE-FCR015/conversion_contracts.py": "e501f0effd842f5ab8d8dc797d12cad6c9167fd949560c30ef7eae5cdd4f9010"
 }
@@ -240,7 +241,39 @@ def _project(binding, atlas, receipt, collector, *, direct=False, verified=False
     return result
 
 
-def run_local_cpu(binding, archive, model, work_dir, *, authorize=False):
+class _TimedCallbacks:
+    """Actual callback-body wall durations; includes timer resolution, excludes
+    the recording lock after each handler and backend-side preparation/polling.
+    Sum may overlap threads; not a counterfactual end-to-end overhead."""
+    def __init__(self, collector):
+        self.collector=collector
+        self.lock=threading.Lock()
+        self.calls=0;self.total_ns=0;self.max_ns=0
+
+    def _call(self, fn, value):
+        begin=time.perf_counter_ns()
+        try:
+            fn(value)
+        finally:
+            elapsed=max(0,time.perf_counter_ns()-begin)
+            with self.lock:
+                self.calls+=1;self.total_ns+=elapsed
+                self.max_ns=max(self.max_ns,elapsed)
+
+    def phase(self,value):
+        self._call(self.collector.phase,value)
+
+    def activity(self,value):
+        self._call(self.collector.activity,value)
+
+    def receipt(self):
+        with self.lock:
+            return dict(handler_calls=self.calls,handler_wall_sum_ns=self.total_ns,
+                        handler_wall_max_ns=self.max_ns,scope="MEASURED_CALLBACK_BODY_WALL_SUM_NOT_E2E_DELTA")
+
+
+def run_local_cpu(binding, archive, model, work_dir, *, authorize=False,
+                  project_declared_model=False, measure_callback_cost=False):
     """At most one explicitly authorized, existing local CPU model invocation.
 
     The original engine enforces admission, exact runtime and model identity,
@@ -251,6 +284,8 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False):
     entered = time.perf_counter_ns()
     if authorize is not True:
         return _empty("NOT_RUN_NOT_AUTHORIZED")
+    if type(project_declared_model) is not bool or type(measure_callback_cost) is not bool:
+        return _empty("HOLD_OBSERVER_OPTIONS")
     if type(binding) is not Binding or not binding.valid():
         return _empty("HOLD_BINDING")
     if platform.system() != "Windows" or platform.machine().lower() not in ("amd64", "x86_64"):
@@ -273,7 +308,8 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False):
         if (Path(pilot.__file__).resolve() != ann / "alpha_pilot.py"
                 or pilot.real.SERVER_SHA != SERVER or pilot.native.ARCHIVE_SHA != ARCHIVE):
             return _empty("HOLD_RUNTIME_SOURCE")
-        with Atlas(model, binding.model_sha256, binding.map_sha256) as atlas:
+        with Atlas(model, binding.model_sha256, binding.map_sha256,
+                   project_declared_model=project_declared_model) as atlas:
             a = atlas.receipt()
             if not _atlas_matches(a, binding):
                 return _empty("HOLD_ATLAS")
@@ -283,13 +319,15 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False):
                 return _empty("HOLD_HOST_BINDING")
             atlas.verify_current()
             c = _Collector()
+            timed = _TimedCallbacks(c) if measure_callback_cost else None
+            callbacks = timed if timed is not None else c
             try:
                 request = pilot.CompletionRequest("Reply OK.", role=binding.role,
                                                   output_tokens=4, context_tokens=256,
                                                   threads=2, gpu=False)
                 engine = pilot._engine(archive, model, work_dir, persistent=False,
                     authorize=True, policy_dir=None, request=request, expected_model=binding.model_sha256,
-                    phase=c.phase, activity=c.activity)
+                    phase=callbacks.phase, activity=callbacks.activity)
                 try:
                     next(engine)
                 except StopIteration as end:
@@ -302,6 +340,24 @@ def run_local_cpu(binding, archive, model, work_dir, *, authorize=False):
                 report = _project(binding, a, receipt, c, direct=True, verified=True)
                 if report["status"] in ("PASS_SCOPED", "PASS_SCOPED_PARTIAL"):
                     report["observations"]["adapter_end_to_end_ns"] = time.perf_counter_ns()-entered
+                    if a.get("declared_type_projection")=="EXACT_MODEL_SAME_HELD_HEADER":
+                        report["declared_type_projection"]=a["declared_type_projection"]
+                    if timed is not None:
+                        report["observations"]["callback_body_timing"]=timed.receipt()
+                elif type(receipt) is dict:
+                    # Only allowlisted status/reason of the directly returned backend.
+                    # Never forward a failed receipt as an admitted observation.
+                    reason=receipt.get("reason")
+                    if type(reason) is str and re.fullmatch(r"HOLD_[A-Z0-9_]{1,100}",reason):
+                        report["backend_hold_reason"]=reason
+                    if receipt.get("status") in ("HOLD_PILOT","HOLD_RELEASE_OR_COMPLETION"):
+                        report["backend_status"]=receipt["status"]
+                    for key in ("requests_inference","real_dispatches"):
+                        v=receipt.get(key)
+                        if v is None or _int(v,0,1):
+                            report["backend_reported_"+key]=v
+                    if receipt.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED","HOLD_RELEASE_UNCONFIRMED"):
+                        report["backend_reported_release"]=receipt["release"]
                 return report
             except Exception:
                 c.finish()
