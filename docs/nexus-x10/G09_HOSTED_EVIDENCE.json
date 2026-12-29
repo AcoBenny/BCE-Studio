@@ -1,0 +1,1764 @@
+{
+  "stage": "GENESIS G09",
+  "decision": "NO_CHANGE",
+  "functional": "PASS_IN_SCOPE",
+  "parent": "3241e990b01b0ede03d307985790330f4da26625",
+  "source": "16b2960da3e54cd31f8f55273da253f3a9d649c1",
+  "source_pins": {
+    "research/bce-executable-memory/BCE-009/adaptive.py": "d961fa9efd188f6ac949221ad47f2795586b5810",
+    "research/bce-executable-memory/BCE-009/core.py": "c41c048b547883b116f05de2e722a5a97b44180a",
+    "research/bce-executable-memory/BCE-009/genesis.py": "2362cde6eb68a987254ab389e074b4684313a61c",
+    "research/bce-executable-memory/BCE-009/runtime.py": "9f2f6dbbb6e1cd150e4e9250ccd70042a9e0faf1",
+    "research/bce-executable-memory/BCE-012/bridge.py": "cf07b124c6a49dfe66dd5f841683d65def8b62a1",
+    "research/bce-executable-memory/BCE-011-D/supervisor.py": "ad21864374ff82e754ae23034c0e3a3cb8848682",
+    "research/bce-executable-memory/BCE-011-D/serve.py": "a877b55aad095fd28414c2357db0fcac093dc351",
+    "docs/nexus-x10/genesis/elram_streaming_probe.py": "f248a90bf3ea950dfdf8efd98e5cfcf3b4445450",
+    "docs/nexus-x10/genesis/test_elram_streaming_probe.py": "ebc964c03094de67564c1d7d09a7d40ceec8652e"
+  },
+  "run_id": 52456320816,
+  "run_url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52456320816",
+  "prior_final_hosted_methods": 315,
+  "new_final_hosted_methods": 22,
+  "cumulative_final_hosted_methods": 337,
+  "prior_G08_exact_results": 390,
+  "G09_exact_results": 216,
+  "G09_worker_trials": 108,
+  "gate_predeclared_path": "docs/nexus-x10/GENESIS-G09-PROBE.md",
+  "local_final_methods": 11,
+  "local_final_results": 108,
+  "roles": [
+    "actual original indexed BFS",
+    "SQLite indexed BFS RAM frontier",
+    "ELRAM indexed streaming disk frontier"
+  ],
+  "hosts": {
+    "linux": {
+      "job_id": 162274310068,
+      "host": {
+        "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "sqlite": "3.45.1",
+        "io_scope": "process IO, not physical SSD",
+        "peak_scope": "single worker lifetime high-water RSS/WS"
+      },
+      "custody": [
+        "2026-12-29T05:25:44.0942757Z G09_CUSTODY=PASS commit=16b2960da3e54cd31f8f55273da253f3a9d649c1 files=9"
+      ],
+      "tests": [
+        "2026-12-29T05:25:44.3377140Z test_exact_three_arms_negative_cycle (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_negative_cycle) ... ok",
+        "2026-12-29T05:25:44.3749043Z test_exact_three_arms_skewed_alternative (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_skewed_alternative) ... ok",
+        "2026-12-29T05:25:44.4090449Z test_exact_three_arms_uniform (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_uniform) ... ok",
+        "2026-12-29T05:25:44.4627145Z test_extra_rule_or_negative_unsupported (test_elram_streaming_probe.StreamingProbeTests.test_extra_rule_or_negative_unsupported) ... ok",
+        "2026-12-29T05:25:44.4932761Z test_forged_and_missing_proof_rejected (test_elram_streaming_probe.StreamingProbeTests.test_forged_and_missing_proof_rejected) ... ok",
+        "2026-12-29T05:25:44.5205929Z test_inactive_or_missing_source_rejected (test_elram_streaming_probe.StreamingProbeTests.test_inactive_or_missing_source_rejected) ... ok",
+        "2026-12-29T05:25:44.5454376Z test_node_cap_atomic_cleanup (test_elram_streaming_probe.StreamingProbeTests.test_node_cap_atomic_cleanup) ... ok",
+        "2026-12-29T05:25:44.5593846Z test_source_revision_mismatch_hold (test_elram_streaming_probe.StreamingProbeTests.test_source_revision_mismatch_hold) ... ok",
+        "2026-12-29T05:25:44.5930900Z test_unsupported_goals_hold_without_spool (test_elram_streaming_probe.StreamingProbeTests.test_unsupported_goals_hold_without_spool) ... ok",
+        "2026-12-29T05:25:44.6194928Z test_work_cap_atomic_cleanup (test_elram_streaming_probe.StreamingProbeTests.test_work_cap_atomic_cleanup) ... ok",
+        "2026-12-29T05:25:44.6390455Z test_wrong_cell_digest_rejected (test_elram_streaming_probe.StreamingProbeTests.test_wrong_cell_digest_rejected) ... ok"
+      ],
+      "rows": 54,
+      "results": 108,
+      "gates": [
+        {
+          "shape": "uniform",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": true,
+            "disk_vs_sqlite": true,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": true
+          },
+          "pass": false
+        },
+        {
+          "shape": "skewed",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": true,
+            "disk_vs_sqlite": false,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": false
+          },
+          "pass": false
+        },
+        {
+          "shape": "negative",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": true,
+            "disk_vs_sqlite": false,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": false
+          },
+          "pass": false
+        }
+      ],
+      "medians": [
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 27058176,
+          "cold_e2e_ms": 91.572283,
+          "warm_query_ms": 1.027656,
+          "both_checked_ms": 92.887229,
+          "full_cleanup_ms": 93.0173,
+          "supervisor_total_ms": 102.724995,
+          "setup_ms": 6.099334,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 689426,
+            "read_bytes": 0,
+            "syscr": 84,
+            "syscw": 3,
+            "wchar": 65540,
+            "write_bytes": 69632
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 164209,
+              "read_bytes": 0,
+              "syscr": 25,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160113,
+              "read_bytes": 0,
+              "syscr": 24,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26628096,
+          "cold_e2e_ms": 92.083805,
+          "warm_query_ms": 0.93326,
+          "both_checked_ms": 93.314967,
+          "full_cleanup_ms": 94.262982,
+          "supervisor_total_ms": 104.34014,
+          "setup_ms": 8.918923,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 820570,
+            "read_bytes": 0,
+            "syscr": 96,
+            "syscw": 31,
+            "wchar": 124488,
+            "write_bytes": 151552
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 164228,
+              "read_bytes": 0,
+              "syscr": 26,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160132,
+              "read_bytes": 0,
+              "syscr": 25,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26509312,
+          "cold_e2e_ms": 96.436363,
+          "warm_query_ms": 3.307043,
+          "both_checked_ms": 100.095218,
+          "full_cleanup_ms": 100.790846,
+          "supervisor_total_ms": 111.0763,
+          "setup_ms": 9.023206,
+          "disk_peak_sampled_bytes": 102400,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 820570,
+            "read_bytes": 0,
+            "syscr": 104,
+            "syscw": 41,
+            "wchar": 150112,
+            "write_bytes": 192512
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 164228,
+              "read_bytes": 0,
+              "syscr": 30,
+              "syscw": 5,
+              "wchar": 12812,
+              "write_bytes": 20480
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160132,
+              "read_bytes": 0,
+              "syscr": 29,
+              "syscw": 5,
+              "wchar": 12812,
+              "write_bytes": 20480
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 27090944,
+          "cold_e2e_ms": 88.998887,
+          "warm_query_ms": 1.053195,
+          "both_checked_ms": 90.320258,
+          "full_cleanup_ms": 90.450373,
+          "supervisor_total_ms": 100.351344,
+          "setup_ms": 5.448907,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 681138,
+            "read_bytes": 0,
+            "syscr": 76,
+            "syscw": 3,
+            "wchar": 65540,
+            "write_bytes": 69632
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 155953,
+              "read_bytes": 0,
+              "syscr": 19,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160081,
+              "read_bytes": 0,
+              "syscr": 22,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26603520,
+          "cold_e2e_ms": 91.907659,
+          "warm_query_ms": 0.929036,
+          "both_checked_ms": 93.116587,
+          "full_cleanup_ms": 93.857668,
+          "supervisor_total_ms": 104.074216,
+          "setup_ms": 9.152435,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 812602,
+            "read_bytes": 0,
+            "syscr": 108,
+            "syscw": 31,
+            "wchar": 124488,
+            "write_bytes": 151552
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 155924,
+              "read_bytes": 0,
+              "syscr": 17,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160468,
+              "read_bytes": 0,
+              "syscr": 46,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26628096,
+          "cold_e2e_ms": 95.236964,
+          "warm_query_ms": 3.592052,
+          "both_checked_ms": 98.968249,
+          "full_cleanup_ms": 99.629417,
+          "supervisor_total_ms": 109.262372,
+          "setup_ms": 8.788213,
+          "disk_peak_sampled_bytes": 114688,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 812602,
+            "read_bytes": 0,
+            "syscr": 116,
+            "syscw": 47,
+            "wchar": 174688,
+            "write_bytes": 217088
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 155924,
+              "read_bytes": 0,
+              "syscr": 21,
+              "syscw": 8,
+              "wchar": 25100,
+              "write_bytes": 32768
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 160468,
+              "read_bytes": 0,
+              "syscr": 50,
+              "syscw": 8,
+              "wchar": 25100,
+              "write_bytes": 32768
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 27054080,
+          "cold_e2e_ms": 89.130588,
+          "warm_query_ms": 0.604609,
+          "both_checked_ms": 90.028089,
+          "full_cleanup_ms": 90.153917,
+          "supervisor_total_ms": 99.760937,
+          "setup_ms": 5.796828,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 627794,
+            "read_bytes": 0,
+            "syscr": 57,
+            "syscw": 3,
+            "wchar": 65540,
+            "write_bytes": 69632
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 131345,
+              "read_bytes": 0,
+              "syscr": 11,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 131345,
+              "read_bytes": 0,
+              "syscr": 11,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26669056,
+          "cold_e2e_ms": 92.842358,
+          "warm_query_ms": 0.735961,
+          "both_checked_ms": 93.850361,
+          "full_cleanup_ms": 95.147836,
+          "supervisor_total_ms": 105.133057,
+          "setup_ms": 10.303196,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 761834,
+            "read_bytes": 0,
+            "syscr": 250,
+            "syscw": 31,
+            "wchar": 124488,
+            "write_bytes": 151552
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 133316,
+              "read_bytes": 0,
+              "syscr": 134,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 132308,
+              "read_bytes": 0,
+              "syscr": 71,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26591232,
+          "cold_e2e_ms": 95.329011,
+          "warm_query_ms": 3.301169,
+          "both_checked_ms": 98.813516,
+          "full_cleanup_ms": 99.507327,
+          "supervisor_total_ms": 109.111894,
+          "setup_ms": 8.856414,
+          "disk_peak_sampled_bytes": 114688,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 69632,
+            "rchar": 761834,
+            "read_bytes": 0,
+            "syscr": 258,
+            "syscw": 46,
+            "wchar": 170592,
+            "write_bytes": 212992
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 133316,
+              "read_bytes": 0,
+              "syscr": 138,
+              "syscw": 8,
+              "wchar": 25100,
+              "write_bytes": 32768
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 132308,
+              "read_bytes": 0,
+              "syscr": 75,
+              "syscw": 7,
+              "wchar": 21004,
+              "write_bytes": 28672
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30883840,
+          "cold_e2e_ms": 128.080416,
+          "warm_query_ms": 1.305774,
+          "both_checked_ms": 129.983941,
+          "full_cleanup_ms": 130.151209,
+          "supervisor_total_ms": 142.467572,
+          "setup_ms": 42.443149,
+          "disk_peak_sampled_bytes": 253952,
+          "index_bytes": 0,
+          "final_stage_bytes": 253952,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 258048,
+            "rchar": 2536730,
+            "read_bytes": 0,
+            "syscr": 153,
+            "syscw": 3,
+            "wchar": 253956,
+            "write_bytes": 258048
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 553331,
+              "read_bytes": 0,
+              "syscr": 36,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 557427,
+              "read_bytes": 0,
+              "syscr": 37,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26939392,
+          "cold_e2e_ms": 107.966485,
+          "warm_query_ms": 1.102319,
+          "both_checked_ms": 109.65857,
+          "full_cleanup_ms": 110.414898,
+          "supervisor_total_ms": 120.07492,
+          "setup_ms": 25.646562,
+          "disk_peak_sampled_bytes": 364544,
+          "index_bytes": 110592,
+          "final_stage_bytes": 364544,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 258048,
+            "rchar": 3044698,
+            "read_bytes": 0,
+            "syscr": 173,
+            "syscw": 52,
+            "wchar": 398920,
+            "write_bytes": 425984
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 553348,
+              "read_bytes": 0,
+              "syscr": 37,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 557444,
+              "read_bytes": 0,
+              "syscr": 38,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26939392,
+          "cold_e2e_ms": 119.82948,
+          "warm_query_ms": 3.367921,
+          "both_checked_ms": 123.840128,
+          "full_cleanup_ms": 124.615739,
+          "supervisor_total_ms": 134.779821,
+          "setup_ms": 23.321688,
+          "disk_peak_sampled_bytes": 376832,
+          "index_bytes": 110592,
+          "final_stage_bytes": 364544,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 258048,
+            "rchar": 3044698,
+            "read_bytes": 0,
+            "syscr": 181,
+            "syscw": 62,
+            "wchar": 424544,
+            "write_bytes": 466944
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 553348,
+              "read_bytes": 0,
+              "syscr": 41,
+              "syscw": 5,
+              "wchar": 12812,
+              "write_bytes": 20480
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 557444,
+              "read_bytes": 0,
+              "syscr": 42,
+              "syscw": 5,
+              "wchar": 12812,
+              "write_bytes": 20480
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30482432,
+          "cold_e2e_ms": 123.310539,
+          "warm_query_ms": 3.030331,
+          "both_checked_ms": 126.930902,
+          "full_cleanup_ms": 127.104133,
+          "supervisor_total_ms": 138.27905,
+          "setup_ms": 36.878527,
+          "disk_peak_sampled_bytes": 249856,
+          "index_bytes": 0,
+          "final_stage_bytes": 249856,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2471098,
+            "read_bytes": 0,
+            "syscr": 140,
+            "syscw": 3,
+            "wchar": 249860,
+            "write_bytes": 253952
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 528691,
+              "read_bytes": 0,
+              "syscr": 28,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 541011,
+              "read_bytes": 0,
+              "syscr": 33,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26939392,
+          "cold_e2e_ms": 106.991937,
+          "warm_query_ms": 2.815516,
+          "both_checked_ms": 110.46228,
+          "full_cleanup_ms": 111.237039,
+          "supervisor_total_ms": 121.159438,
+          "setup_ms": 23.543953,
+          "disk_peak_sampled_bytes": 356352,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2974314,
+            "read_bytes": 0,
+            "syscr": 375,
+            "syscw": 51,
+            "wchar": 390728,
+            "write_bytes": 417792
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 528660,
+              "read_bytes": 0,
+              "syscr": 26,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 544516,
+              "read_bytes": 0,
+              "syscr": 252,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26939392,
+          "cold_e2e_ms": 111.815682,
+          "warm_query_ms": 8.719749,
+          "both_checked_ms": 121.168834,
+          "full_cleanup_ms": 121.9417,
+          "supervisor_total_ms": 132.2069,
+          "setup_ms": 22.903241,
+          "disk_peak_sampled_bytes": 479232,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2974315,
+            "read_bytes": 0,
+            "syscr": 383,
+            "syscw": 115,
+            "wchar": 637536,
+            "write_bytes": 679936
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 528660,
+              "read_bytes": 0,
+              "syscr": 30,
+              "syscw": 32,
+              "wchar": 123404,
+              "write_bytes": 131072
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 544516,
+              "read_bytes": 0,
+              "syscr": 256,
+              "syscw": 32,
+              "wchar": 123404,
+              "write_bytes": 131072
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30814208,
+          "cold_e2e_ms": 126.857452,
+          "warm_query_ms": 1.934175,
+          "both_checked_ms": 129.412852,
+          "full_cleanup_ms": 129.583822,
+          "supervisor_total_ms": 141.086554,
+          "setup_ms": 39.55312,
+          "disk_peak_sampled_bytes": 249856,
+          "index_bytes": 0,
+          "final_stage_bytes": 249856,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2401370,
+            "read_bytes": 0,
+            "syscr": 117,
+            "syscw": 3,
+            "wchar": 249860,
+            "write_bytes": 253952
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 499987,
+              "read_bytes": 0,
+              "syscr": 19,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 499987,
+              "read_bytes": 0,
+              "syscr": 19,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 27070464,
+          "cold_e2e_ms": 116.823624,
+          "warm_query_ms": 3.580036,
+          "both_checked_ms": 121.003165,
+          "full_cleanup_ms": 121.877896,
+          "supervisor_total_ms": 131.96097,
+          "setup_ms": 27.489234,
+          "disk_peak_sampled_bytes": 356352,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2925549,
+            "read_bytes": 0,
+            "syscr": 1662,
+            "syscw": 51,
+            "wchar": 390728,
+            "write_bytes": 417792
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 516292,
+              "read_bytes": 0,
+              "syscr": 1038,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 508117,
+              "read_bytes": 0,
+              "syscr": 527,
+              "syscw": 0,
+              "wchar": 0,
+              "write_bytes": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 27070464,
+          "cold_e2e_ms": 121.049371,
+          "warm_query_ms": 8.081272,
+          "both_checked_ms": 129.762402,
+          "full_cleanup_ms": 130.449643,
+          "supervisor_total_ms": 140.3464,
+          "setup_ms": 26.33433,
+          "disk_peak_sampled_bytes": 475136,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": null,
+          "io_medians": {
+            "cancelled_write_bytes": 253952,
+            "rchar": 2925550,
+            "read_bytes": 0,
+            "syscr": 1670,
+            "syscw": 100,
+            "wchar": 576096,
+            "write_bytes": 618496
+          },
+          "query_io_medians": [
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 516292,
+              "read_bytes": 0,
+              "syscr": 1042,
+              "syscw": 31,
+              "wchar": 119308,
+              "write_bytes": 126976
+            },
+            {
+              "cancelled_write_bytes": 0,
+              "rchar": 508117,
+              "read_bytes": 0,
+              "syscr": 531,
+              "syscw": 18,
+              "wchar": 66060,
+              "write_bytes": 73728
+            }
+          ]
+        }
+      ]
+    },
+    "windows": {
+      "job_id": 162274310279,
+      "host": {
+        "host": "Windows-2022Server-10.0.20348-SP0",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "sqlite": "3.49.1",
+        "io_scope": "process IO, not physical SSD",
+        "peak_scope": "single worker lifetime high-water RSS/WS"
+      },
+      "custody": [
+        "2026-12-29T05:25:49.3939219Z G09_CUSTODY=PASS commit=16b2960da3e54cd31f8f55273da253f3a9d649c1 files=9"
+      ],
+      "tests": [
+        "2026-12-29T05:25:51.9007588Z test_exact_three_arms_negative_cycle (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_negative_cycle) ... ok",
+        "2026-12-29T05:25:52.1222467Z test_exact_three_arms_skewed_alternative (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_skewed_alternative) ... ok",
+        "2026-12-29T05:25:52.3484009Z test_exact_three_arms_uniform (test_elram_streaming_probe.StreamingProbeTests.test_exact_three_arms_uniform) ... ok",
+        "2026-12-29T05:25:52.5773913Z test_extra_rule_or_negative_unsupported (test_elram_streaming_probe.StreamingProbeTests.test_extra_rule_or_negative_unsupported) ... ok",
+        "2026-12-29T05:25:52.7735033Z test_forged_and_missing_proof_rejected (test_elram_streaming_probe.StreamingProbeTests.test_forged_and_missing_proof_rejected) ... ok",
+        "2026-12-29T05:25:53.0319512Z test_inactive_or_missing_source_rejected (test_elram_streaming_probe.StreamingProbeTests.test_inactive_or_missing_source_rejected) ... ok",
+        "2026-12-29T05:25:53.2114698Z test_node_cap_atomic_cleanup (test_elram_streaming_probe.StreamingProbeTests.test_node_cap_atomic_cleanup) ... ok",
+        "2026-12-29T05:25:53.3481249Z test_source_revision_mismatch_hold (test_elram_streaming_probe.StreamingProbeTests.test_source_revision_mismatch_hold) ... ok",
+        "2026-12-29T05:25:53.5171672Z test_unsupported_goals_hold_without_spool (test_elram_streaming_probe.StreamingProbeTests.test_unsupported_goals_hold_without_spool) ... ok",
+        "2026-12-29T05:25:53.7205398Z test_work_cap_atomic_cleanup (test_elram_streaming_probe.StreamingProbeTests.test_work_cap_atomic_cleanup) ... ok",
+        "2026-12-29T05:25:53.8908874Z test_wrong_cell_digest_rejected (test_elram_streaming_probe.StreamingProbeTests.test_wrong_cell_digest_rejected) ... ok"
+      ],
+      "rows": 54,
+      "results": 108,
+      "gates": [
+        {
+          "shape": "uniform",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": false,
+            "disk_vs_sqlite": true,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": true
+          },
+          "pass": false
+        },
+        {
+          "shape": "skewed",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": false,
+            "disk_vs_sqlite": false,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": false
+          },
+          "pass": false
+        },
+        {
+          "shape": "negative",
+          "checks": {
+            "rss_vs_sqlite": false,
+            "rss_vs_original": true,
+            "lat_vs_sqlite": false,
+            "lat_vs_original": false,
+            "disk_vs_sqlite": false,
+            "read_vs_sqlite": true,
+            "write_vs_sqlite": false
+          },
+          "pass": false
+        }
+      ],
+      "medians": [
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 26517504,
+          "cold_e2e_ms": 151.8739,
+          "warm_query_ms": 2.7526,
+          "both_checked_ms": 155.7184,
+          "full_cleanup_ms": 156.3119,
+          "supervisor_total_ms": 168.4051,
+          "setup_ms": 8.8957,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": 18124800,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 482,
+            "read_bytes": 688892,
+            "read_ops": 74,
+            "write_bytes": 65540,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 118,
+              "read_bytes": 164100,
+              "read_ops": 23,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 118,
+              "read_bytes": 160004,
+              "read_ops": 22,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26046464,
+          "cold_e2e_ms": 198.8468,
+          "warm_query_ms": 2.5932,
+          "both_checked_ms": 203.4701,
+          "full_cleanup_ms": 204.2478,
+          "supervisor_total_ms": 217.131,
+          "setup_ms": 58.1672,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 16908288,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 774,
+            "read_bytes": 819980,
+            "read_ops": 85,
+            "write_bytes": 124488,
+            "write_ops": 30
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 136,
+              "read_bytes": 164116,
+              "read_ops": 24,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 136,
+              "read_bytes": 160020,
+              "read_ops": 23,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "uniform",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26046464,
+          "cold_e2e_ms": 225.0941,
+          "warm_query_ms": 21.0373,
+          "both_checked_ms": 247.7915,
+          "full_cleanup_ms": 248.5738,
+          "supervisor_total_ms": 262.4739,
+          "setup_ms": 62.5052,
+          "disk_peak_sampled_bytes": 102400,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 16846848,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 1128,
+            "read_bytes": 819980,
+            "read_ops": 93,
+            "write_bytes": 150112,
+            "write_ops": 40
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 313,
+              "read_bytes": 164116,
+              "read_ops": 28,
+              "write_bytes": 12812,
+              "write_ops": 5
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 313,
+              "read_bytes": 160020,
+              "read_ops": 27,
+              "write_bytes": 12812,
+              "write_ops": 5
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 26529792,
+          "cold_e2e_ms": 149.3324,
+          "warm_query_ms": 2.5809,
+          "both_checked_ms": 153.1348,
+          "full_cleanup_ms": 153.6787,
+          "supervisor_total_ms": 165.4298,
+          "setup_ms": 8.1873,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": 17973248,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 470,
+            "read_bytes": 680604,
+            "read_ops": 66,
+            "write_bytes": 65540,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 110,
+              "read_bytes": 155844,
+              "read_ops": 17,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 114,
+              "read_bytes": 159972,
+              "read_ops": 20,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26038272,
+          "cold_e2e_ms": 199.1663,
+          "warm_query_ms": 3.3766,
+          "both_checked_ms": 203.8114,
+          "full_cleanup_ms": 204.5222,
+          "supervisor_total_ms": 216.258,
+          "setup_ms": 60.1967,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 16961536,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 802,
+            "read_bytes": 812012,
+            "read_ops": 97,
+            "write_bytes": 124488,
+            "write_ops": 30
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 122,
+              "read_bytes": 155812,
+              "read_ops": 15,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 178,
+              "read_bytes": 160356,
+              "read_ops": 44,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "skewed",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26349568,
+          "cold_e2e_ms": 221.4635,
+          "warm_query_ms": 21.7339,
+          "both_checked_ms": 244.5098,
+          "full_cleanup_ms": 245.2339,
+          "supervisor_total_ms": 257.063,
+          "setup_ms": 57.433,
+          "disk_peak_sampled_bytes": 114688,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 17276928,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 1156,
+            "read_bytes": 812012,
+            "read_ops": 105,
+            "write_bytes": 174688,
+            "write_ops": 46
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 299,
+              "read_bytes": 155812,
+              "read_ops": 19,
+              "write_bytes": 25100,
+              "write_ops": 8
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 355,
+              "read_bytes": 160356,
+              "read_ops": 48,
+              "write_bytes": 25100,
+              "write_ops": 8
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 26509312,
+          "cold_e2e_ms": 149.5123,
+          "warm_query_ms": 1.916,
+          "both_checked_ms": 152.5858,
+          "full_cleanup_ms": 153.1657,
+          "supervisor_total_ms": 165.0412,
+          "setup_ms": 8.4634,
+          "disk_peak_sampled_bytes": 65536,
+          "index_bytes": 0,
+          "final_stage_bytes": 65536,
+          "peak_commit_bytes": 18104320,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 454,
+            "read_bytes": 627260,
+            "read_ops": 47,
+            "write_bytes": 65540,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 104,
+              "read_bytes": 131236,
+              "read_ops": 9,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 104,
+              "read_bytes": 131236,
+              "read_ops": 9,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26243072,
+          "cold_e2e_ms": 201.5312,
+          "warm_query_ms": 4.0007,
+          "both_checked_ms": 206.9779,
+          "full_cleanup_ms": 207.6978,
+          "supervisor_total_ms": 220.8871,
+          "setup_ms": 57.94,
+          "disk_peak_sampled_bytes": 90648,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 17080320,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 1108,
+            "read_bytes": 761244,
+            "read_ops": 239,
+            "write_bytes": 124488,
+            "write_ops": 30
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 366,
+              "read_bytes": 133204,
+              "read_ops": 132,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 240,
+              "read_bytes": 132196,
+              "read_ops": 69,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 128,
+          "shape": "negative",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 25976832,
+          "cold_e2e_ms": 227.2796,
+          "warm_query_ms": 23.2677,
+          "both_checked_ms": 255.3141,
+          "full_cleanup_ms": 256.0522,
+          "supervisor_total_ms": 268.6816,
+          "setup_ms": 59.2554,
+          "disk_peak_sampled_bytes": 114688,
+          "index_bytes": 24576,
+          "final_stage_bytes": 90112,
+          "peak_commit_bytes": 17121280,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 1462,
+            "read_bytes": 761244,
+            "read_ops": 247,
+            "write_bytes": 170592,
+            "write_ops": 45
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 543,
+              "read_bytes": 133204,
+              "read_ops": 136,
+              "write_bytes": 25100,
+              "write_ops": 8
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 417,
+              "read_bytes": 132196,
+              "read_ops": 73,
+              "write_bytes": 21004,
+              "write_ops": 7
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30715904,
+          "cold_e2e_ms": 198.8273,
+          "warm_query_ms": 2.9831,
+          "both_checked_ms": 203.1821,
+          "full_cleanup_ms": 203.7779,
+          "supervisor_total_ms": 216.7244,
+          "setup_ms": 58.1097,
+          "disk_peak_sampled_bytes": 253952,
+          "index_bytes": 0,
+          "final_stage_bytes": 253952,
+          "peak_commit_bytes": 21524480,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 482,
+            "read_bytes": 2536188,
+            "read_ops": 143,
+            "write_bytes": 253956,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 118,
+              "read_bytes": 553220,
+              "read_ops": 34,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 118,
+              "read_bytes": 557316,
+              "read_ops": 35,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26243072,
+          "cold_e2e_ms": 234.9021,
+          "warm_query_ms": 2.8925,
+          "both_checked_ms": 239.324,
+          "full_cleanup_ms": 240.0491,
+          "supervisor_total_ms": 252.7148,
+          "setup_ms": 88.6972,
+          "disk_peak_sampled_bytes": 364544,
+          "index_bytes": 110592,
+          "final_stage_bytes": 364544,
+          "peak_commit_bytes": 17096704,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 774,
+            "read_bytes": 3044108,
+            "read_ops": 162,
+            "write_bytes": 398920,
+            "write_ops": 51
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 136,
+              "read_bytes": 553236,
+              "read_ops": 35,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 136,
+              "read_bytes": 557332,
+              "read_ops": 36,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "uniform",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26419200,
+          "cold_e2e_ms": 245.2442,
+          "warm_query_ms": 21.4904,
+          "both_checked_ms": 268.3673,
+          "full_cleanup_ms": 269.1486,
+          "supervisor_total_ms": 281.6939,
+          "setup_ms": 79.6718,
+          "disk_peak_sampled_bytes": 376832,
+          "index_bytes": 110592,
+          "final_stage_bytes": 364544,
+          "peak_commit_bytes": 17182720,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 1128,
+            "read_bytes": 3044108,
+            "read_ops": 170,
+            "write_bytes": 424544,
+            "write_ops": 61
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 313,
+              "read_bytes": 553236,
+              "read_ops": 39,
+              "write_bytes": 12812,
+              "write_ops": 5
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 313,
+              "read_bytes": 557332,
+              "read_ops": 40,
+              "write_bytes": 12812,
+              "write_ops": 5
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30490624,
+          "cold_e2e_ms": 196.6663,
+          "warm_query_ms": 4.5956,
+          "both_checked_ms": 202.8738,
+          "full_cleanup_ms": 203.4867,
+          "supervisor_total_ms": 216.4486,
+          "setup_ms": 54.0429,
+          "disk_peak_sampled_bytes": 249856,
+          "index_bytes": 0,
+          "final_stage_bytes": 249856,
+          "peak_commit_bytes": 21491712,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 470,
+            "read_bytes": 2470556,
+            "read_ops": 130,
+            "write_bytes": 249860,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 110,
+              "read_bytes": 528580,
+              "read_ops": 26,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 114,
+              "read_bytes": 540900,
+              "read_ops": 31,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26546176,
+          "cold_e2e_ms": 226.6576,
+          "warm_query_ms": 11.4653,
+          "both_checked_ms": 239.7052,
+          "full_cleanup_ms": 240.4537,
+          "supervisor_total_ms": 252.7004,
+          "setup_ms": 82.6823,
+          "disk_peak_sampled_bytes": 356352,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": 18161664,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 1192,
+            "read_bytes": 2973724,
+            "read_ops": 364,
+            "write_bytes": 390728,
+            "write_ops": 50
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 122,
+              "read_bytes": 528548,
+              "read_ops": 24,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 568,
+              "read_bytes": 544404,
+              "read_ops": 250,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "skewed",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26411008,
+          "cold_e2e_ms": 252.7078,
+          "warm_query_ms": 37.9668,
+          "both_checked_ms": 292.8737,
+          "full_cleanup_ms": 293.7113,
+          "supervisor_total_ms": 307.3174,
+          "setup_ms": 79.9059,
+          "disk_peak_sampled_bytes": 479232,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": 17219584,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 1546,
+            "read_bytes": 2973724,
+            "read_ops": 372,
+            "write_bytes": 637536,
+            "write_ops": 114
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 299,
+              "read_bytes": 528548,
+              "read_ops": 28,
+              "write_bytes": 123404,
+              "write_ops": 32
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 745,
+              "read_bytes": 544404,
+              "read_ops": 254,
+              "write_bytes": 123404,
+              "write_ops": 32
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "original_bfs",
+          "peak_rss_bytes": 30732288,
+          "cold_e2e_ms": 201.975,
+          "warm_query_ms": 3.2598,
+          "both_checked_ms": 206.6364,
+          "full_cleanup_ms": 207.2806,
+          "supervisor_total_ms": 220.968,
+          "setup_ms": 57.13,
+          "disk_peak_sampled_bytes": 249856,
+          "index_bytes": 0,
+          "final_stage_bytes": 249856,
+          "peak_commit_bytes": 21434368,
+          "io_medians": {
+            "other_bytes": 11714,
+            "other_ops": 454,
+            "read_bytes": 2400828,
+            "read_ops": 107,
+            "write_bytes": 249860,
+            "write_ops": 2
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3148,
+              "other_ops": 104,
+              "read_bytes": 499876,
+              "read_ops": 17,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3148,
+              "other_ops": 104,
+              "read_bytes": 499876,
+              "read_ops": 17,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "sqlite_indexed",
+          "peak_rss_bytes": 26497024,
+          "cold_e2e_ms": 264.7762,
+          "warm_query_ms": 21.4444,
+          "both_checked_ms": 287.9833,
+          "full_cleanup_ms": 288.8215,
+          "supervisor_total_ms": 301.7032,
+          "setup_ms": 84.286,
+          "disk_peak_sampled_bytes": 356352,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": 18092032,
+          "io_medians": {
+            "other_bytes": 19576,
+            "other_ops": 3796,
+            "read_bytes": 2924956,
+            "read_ops": 1651,
+            "write_bytes": 390728,
+            "write_ops": 50
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 3724,
+              "other_ops": 2158,
+              "read_bytes": 516180,
+              "read_ops": 1036,
+              "write_bytes": 0,
+              "write_ops": 0
+            },
+            {
+              "other_bytes": 3724,
+              "other_ops": 1136,
+              "read_bytes": 508004,
+              "read_ops": 525,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          ]
+        },
+        {
+          "size": 1024,
+          "shape": "negative",
+          "mode": "elram_disk",
+          "peak_rss_bytes": 26402816,
+          "cold_e2e_ms": 292.4611,
+          "warm_query_ms": 47.0972,
+          "both_checked_ms": 343.1187,
+          "full_cleanup_ms": 343.9126,
+          "supervisor_total_ms": 357.0903,
+          "setup_ms": 81.5938,
+          "disk_peak_sampled_bytes": 475136,
+          "index_bytes": 106496,
+          "final_stage_bytes": 356352,
+          "peak_commit_bytes": 17498112,
+          "io_medians": {
+            "other_bytes": 29400,
+            "other_ops": 4150,
+            "read_bytes": 2924956,
+            "read_ops": 1659,
+            "write_bytes": 576096,
+            "write_ops": 99
+          },
+          "query_io_medians": [
+            {
+              "other_bytes": 8636,
+              "other_ops": 2335,
+              "read_bytes": 516180,
+              "read_ops": 1040,
+              "write_bytes": 119308,
+              "write_ops": 31
+            },
+            {
+              "other_bytes": 8636,
+              "other_ops": 1313,
+              "read_bytes": 508004,
+              "read_ops": 529,
+              "write_bytes": 66060,
+              "write_ops": 18
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "budget": {
+    "policy": "Free First",
+    "repo_public": true,
+    "runner_labels": [
+      "ubuntu-24.04",
+      "windows-2022"
+    ],
+    "paid_fallback": "HOLD; billing balance unavailable",
+    "expected_cost_usd": 0,
+    "actual_invoice": "unavailable"
+  },
+  "limitations": [
+    "Authored positive ground distinct reach only; no FCR015 reuse or general negative proof.",
+    "128/1024 cells, 3 repeats; hosted physical Lenovo NOT_RUN.",
+    "Single-worker lifetime RSS/WS and Windows peak commit; no whole-system RAM or hard cap.",
+    "Process logical read/write transfer bytes and Linux read_bytes/write_bytes counters are not measured physical SSD I/O.",
+    "Sampled file-size peaks, not hard OS total disk cap; per-sidecar page-count limit.",
+    "OS cache not flushed; private fixture creation excluded; sidecar build, verification and cleanup included; production import, updates and external races not qualified.",
+    "No Rust, original source or authority changes; no activation, no merge."
+  ]
+}
