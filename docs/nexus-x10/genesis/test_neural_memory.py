@@ -112,7 +112,9 @@ class NeuralMemoryTests(unittest.TestCase):
         sys.path.insert(0,str(ROOT/'research/mb2-neural/c17'))
         try:
             from scale_fixture import build
-            with tempfile.TemporaryDirectory() as td:
+            # Hosted Windows TEMP can be an alias; use our resolved checkout root
+            # and let the original builder reject any remaining linked ancestor.
+            with tempfile.TemporaryDirectory(dir=ROOT) as td:
                 p,receipt=build(td)
                 digest=m.sha(p)
                 ref=m.ad.generate(p,digest,'ab',3,cache_bytes=0,trace=True)

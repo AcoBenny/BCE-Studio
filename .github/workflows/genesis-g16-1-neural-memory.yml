@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'c84a458630251241188261aa1153af405201e52e' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G161-PROBE-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '5f87f76c363e082347633e01982e6601e513beae' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G161-PROBE-REQUEST')
     strategy:
       fail-fast: false
       matrix:
@@ -67,7 +67,7 @@ jobs:
           test "$(git hash-object --no-filters research/mb2-neural/c13/test_inspector.py)" = "89ec4d5b37da7dc4b895b260d3e40127d028f5e3"
           test "$(git hash-object --no-filters research/mb2-neural/c17/scale_fixture.py)" = "7eca7268fa9b79365da778ee4214755c4037f357"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory.py)" = "c275f07b96cead81c5afafb644da4e14551863f1"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_neural_memory.py)" = "136af6905c21ec08e5a191101aca37cdb097f473"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_neural_memory.py)" = "ef7862e9bd72968915720bbf7933ba02f70dc592"
           echo "G161_CUSTODY=PASS commit=$GITHUB_SHA"
       - name: Qualify CPU-only Linux
         if: matrix.os == 'ubuntu-24.04'
