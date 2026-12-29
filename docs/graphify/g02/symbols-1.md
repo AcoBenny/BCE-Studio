@@ -567,6 +567,33 @@
 - L253 G01 `docs_nexus_x10_genesis_elram_streaming_probe_walk_tick`
 - L369 G01 `docs_nexus_x10_genesis_elram_streaming_probe_worker`
 
+## docs/nexus-x10/genesis/neural_memory_blocker_probe.py
+
+- L25–26:0 `need` (FunctionDef)
+- L29–40:0 `parse_counters` (FunctionDef)
+- L43–46:0 `delta` (FunctionDef)
+- L49–50:0 `proc_io` (FunctionDef)
+- L53–55:0 `kernel_mode` (FunctionDef)
+- L58–71:0 `host` (FunctionDef)
+- L74–101:0 `cgroup` (FunctionDef)
+- L104–112:0 `storage` (FunctionDef)
+- L115–121:0 `accelerator` (FunctionDef)
+- L124–158:0 `child` (FunctionDef)
+- L161–176:0 `probe` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe`
+- L115 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_accelerator`
+- L74 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_cgroup`
+- L124 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_child`
+- L43 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_delta`
+- L58 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_host`
+- L53 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_kernel_mode`
+- L25 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_need`
+- L29 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_parse_counters`
+- L161 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_probe`
+- L49 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_proc_io`
+- L1 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_rationale_1`
+- L104 G01 `docs_nexus_x10_genesis_neural_memory_blocker_probe_storage`
+
 ## docs/nexus-x10/genesis/prefix_kv_native.py
 
 - L27–45:0 `snapshot3` (FunctionDef)
@@ -599,6 +626,25 @@
 - L133 G01 `docs_nexus_x10_genesis_prefix_kv_native_run`
 - L27 G01 `docs_nexus_x10_genesis_prefix_kv_native_snapshot3`
 - L126 G01 `docs_nexus_x10_genesis_prefix_kv_native_trace_terminal`
+
+## docs/nexus-x10/genesis/test_neural_memory_blocker_probe.py
+
+- L6–33:0 `BlockerProbeTests` (ClassDef)
+- L7–11:4 `BlockerProbeTests.test_exact_kernel_modes` (FunctionDef)
+- L13–15:4 `BlockerProbeTests.test_os_counter_units` (FunctionDef)
+- L17–19:4 `BlockerProbeTests.test_bad_counter_format_refused` (FunctionDef)
+- L21–23:4 `BlockerProbeTests.test_counter_delta_exact` (FunctionDef)
+- L25–28:4 `BlockerProbeTests.test_counter_revision_and_unknown_refused` (FunctionDef)
+- L30–33:4 `BlockerProbeTests.test_known_fixture_and_cap` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe`
+- L6 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests`
+- L17 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_bad_counter_format_refused`
+- L21 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_counter_delta_exact`
+- L25 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_counter_revision_and_unknown_refused`
+- L7 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_exact_kernel_modes`
+- L30 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_known_fixture_and_cap`
+- L13 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_blockerprobetests_test_os_counter_units`
+- L1 G01 `docs_nexus_x10_genesis_test_neural_memory_blocker_probe_rationale_1`
 
 ## docs/nexus-x10/genesis/test_ripple_invalidation.py
 
