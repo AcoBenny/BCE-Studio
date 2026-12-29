@@ -405,6 +405,43 @@
 - L1 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_1`
 - L21 G01 `docs_nexus_x10_genesis_ripple_invalidation_rationale_21`
 
+## docs/nexus-x10/genesis/test_elram_streaming_probe.py
+
+- L12–136:0 `StreamingProbeTests` (ClassDef)
+- L13–18:4 `StreamingProbeTests.setUp` (FunctionDef)
+- L20–24:4 `StreamingProbeTests.prepare` (FunctionDef)
+- L26–29:4 `StreamingProbeTests.mutate` (FunctionDef)
+- L31–32:4 `StreamingProbeTests.test_exact_three_arms_uniform` (FunctionDef)
+- L34–35:4 `StreamingProbeTests.test_exact_three_arms_skewed_alternative` (FunctionDef)
+- L37–38:4 `StreamingProbeTests.test_exact_three_arms_negative_cycle` (FunctionDef)
+- L40–60:4 `StreamingProbeTests.parity` (FunctionDef)
+- L62–72:4 `StreamingProbeTests.test_work_cap_atomic_cleanup` (FunctionDef)
+- L74–80:4 `StreamingProbeTests.test_node_cap_atomic_cleanup` (FunctionDef)
+- L82–88:4 `StreamingProbeTests.test_unsupported_goals_hold_without_spool` (FunctionDef)
+- L90–95:4 `StreamingProbeTests.test_source_revision_mismatch_hold` (FunctionDef)
+- L97–107:4 `StreamingProbeTests.test_inactive_or_missing_source_rejected` (FunctionDef)
+- L109–113:4 `StreamingProbeTests.test_wrong_cell_digest_rejected` (FunctionDef)
+- L115–125:4 `StreamingProbeTests.test_extra_rule_or_negative_unsupported` (FunctionDef)
+- L127–136:4 `StreamingProbeTests.test_forged_and_missing_proof_rejected` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe`
+- L1 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_rationale_1`
+- L12 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests`
+- L26 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_mutate`
+- L40 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_parity`
+- L20 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_prepare`
+- L13 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_setup`
+- L37 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_exact_three_arms_negative_cycle`
+- L34 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_exact_three_arms_skewed_alternative`
+- L31 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_exact_three_arms_uniform`
+- L115 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_extra_rule_or_negative_unsupported`
+- L127 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_forged_and_missing_proof_rejected`
+- L97 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_inactive_or_missing_source_rejected`
+- L74 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_node_cap_atomic_cleanup`
+- L90 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_source_revision_mismatch_hold`
+- L82 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_unsupported_goals_hold_without_spool`
+- L62 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_work_cap_atomic_cleanup`
+- L109 G01 `docs_nexus_x10_genesis_test_elram_streaming_probe_streamingprobetests_test_wrong_cell_digest_rejected`
+
 ## docs/nexus-x10/genome_experiment.js
 
 - L1–18:0 `run` (function_declaration)
