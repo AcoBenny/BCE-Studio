@@ -1,0 +1,91 @@
+name: GENESIS G16.1 exact C17 neural memory
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-1-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g161-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'c84a458630251241188261aa1153af405201e52e' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G161-PROBE-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/brain_container.py
+            /research/bce-executable-memory/BCE-FCR015/llama_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/neural_generation.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/mb2-neural/c15/tiny-mixed.bcebrain
+            /research/mb2-neural/c15/test_decoder.py
+            /research/mb2-neural/c13/test_inspector.py
+            /research/mb2-neural/c17/scale_fixture.py
+            /docs/nexus-x10/genesis/neural_memory.py
+            /docs/nexus-x10/genesis/test_neural_memory.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-1-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-1-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py)" = "b405ff3243f6110e5954a510e38f81c4ee9a0177"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/brain_container.py)" = "21d9c56927b490a0415c8a317b9881470fc9e788"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/llama_decoder.py)" = "27b90d4d6a1c003675b063cf05a2587595562ae7"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/neural_generation.py)" = "5cf57801755276a069d21caf08b45a0f8901d1e9"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/mb2-neural/c15/tiny-mixed.bcebrain)" = "99fb947c8736aa2b95737cea863189a1d19c54db"
+          test "$(git hash-object --no-filters research/mb2-neural/c15/test_decoder.py)" = "0656696c91242f521ce5f0058acbc8d1f4909947"
+          test "$(git hash-object --no-filters research/mb2-neural/c13/test_inspector.py)" = "89ec4d5b37da7dc4b895b260d3e40127d028f5e3"
+          test "$(git hash-object --no-filters research/mb2-neural/c17/scale_fixture.py)" = "7eca7268fa9b79365da778ee4214755c4037f357"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory.py)" = "c275f07b96cead81c5afafb644da4e14551863f1"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_neural_memory.py)" = "136af6905c21ec08e5a191101aca37cdb097f473"
+          echo "G161_CUSTODY=PASS commit=$GITHUB_SHA"
+      - name: Qualify CPU-only Linux
+        if: matrix.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 --version
+          python3.12 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          python3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_neural_memory.py -v
+          python3.12 -B docs/nexus-x10/genesis/neural_memory.py --brain research/mb2-neural/c15/tiny-mixed.bcebrain --expected 233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911
+      - name: Qualify CPU-only Windows
+        if: matrix.os == 'windows-2022'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          if ($LASTEXITCODE -ne 0) { throw 'NumPy dependency HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_neural_memory.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Exact C17 memory HOLD' }
+          py -3.12 -B docs/nexus-x10/genesis/neural_memory.py --brain research/mb2-neural/c15/tiny-mixed.bcebrain --expected 233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911
+          if ($LASTEXITCODE -ne 0) { throw 'Exact C17 comparison HOLD' }
