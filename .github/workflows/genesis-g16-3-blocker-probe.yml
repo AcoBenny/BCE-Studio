@@ -1,0 +1,75 @@
+name: GENESIS G16.3 Linux containment and blocker evidence
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-3-blocker-probe.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g163-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '6d35a5667c8e56d5208fdc20cf3ef852960b4055' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G163-BLOCKER-PROBE')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/brain_container.py
+            /research/bce-executable-memory/BCE-FCR015/llama_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/neural_generation.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/mb2-neural/c15/tiny-mixed.bcebrain
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /docs/nexus-x10/genesis/neural_memory.py
+            /docs/nexus-x10/genesis/neural_memory_blocker_probe.py
+            /docs/nexus-x10/genesis/test_neural_memory_blocker_probe.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-3-blocker-probe.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-3-blocker-probe.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py)" = "b405ff3243f6110e5954a510e38f81c4ee9a0177"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/brain_container.py)" = "21d9c56927b490a0415c8a317b9881470fc9e788"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/llama_decoder.py)" = "27b90d4d6a1c003675b063cf05a2587595562ae7"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/neural_generation.py)" = "5cf57801755276a069d21caf08b45a0f8901d1e9"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/mb2-neural/c15/tiny-mixed.bcebrain)" = "99fb947c8736aa2b95737cea863189a1d19c54db"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cog004_resources.py)" = "0588f2b4fbd701359d3bdf54003e6a7e911df44c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cognitive_frames.py)" = "f4238cf7906686ed938fa147f41e2f2f8d7774fb"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory.py)" = "c275f07b96cead81c5afafb644da4e14551863f1"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory_blocker_probe.py)" = "98530b70150365f24f99fb1ce171310f8ea2fb65"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_neural_memory_blocker_probe.py)" = "5f835d71d212f258b170dc5fc529307f05a21c0c"
+          echo "G163_CUSTODY=PASS commit=$GITHUB_SHA"
+      - name: Linux exact child address-space witness and storage accounting
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 --version
+          python3.12 -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          python3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_neural_memory_blocker_probe.py -v
+          python3.12 -B docs/nexus-x10/genesis/neural_memory_blocker_probe.py
