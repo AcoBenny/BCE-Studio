@@ -1,0 +1,145 @@
+name: GENESIS G08 Native batch ABI economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g08-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g08-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-batch:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G08-TEST-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-009/adaptive.py
+            /research/bce-executable-memory/BCE-009/core.py
+            /research/bce-executable-memory/BCE-009/genesis.py
+            /research/bce-executable-memory/BCE-009/runtime.py
+            /research/bce-executable-memory/BCE-011-D/serve.py
+            /research/bce-executable-memory/BCE-011-D/supervisor.py
+            /research/bce-executable-memory/BCE-011-D/winjob.py
+            /research/bce-executable-memory/BCE-012/bridge.py
+            /research/bce-executable-memory/BCE-017/studio.css
+            /research/bce-executable-memory/BCE-017/studio.html
+            /research/bce-executable-memory/BCE-017/studio.js
+            /research/bce-executable-memory/BCE-017/studio.py
+            /research/bce-executable-memory/BCE-018/evolution.html
+            /research/bce-executable-memory/BCE-018/evolution.js
+            /research/bce-executable-memory/BCE-018/evolution.py
+            /research/bce-executable-memory/BCE-019/cognition.html
+            /research/bce-executable-memory/BCE-019/cognition.js
+            /research/bce-executable-memory/BCE-020/imagination.html
+            /research/bce-executable-memory/BCE-020/imagination.js
+            /research/bce-executable-memory/BCE-021/plasticity.html
+            /research/bce-executable-memory/BCE-021/plasticity.js
+            /research/bce-executable-memory/BCE-022-R2/adapter_r2.py
+            /research/bce-executable-memory/BCE-022-R2/cognition_r2.py
+            /research/bce-executable-memory/BCE-022-R2/imagination_r2.py
+            /research/bce-executable-memory/BCE-022-R2/plasticity_r2.py
+            /research/bce-executable-memory/BCE-022-R2/session_r2.py
+            /research/bce-executable-memory/BCE-022/native_adapter.py
+            /research/bce-executable-memory/BCE-023/theme.css
+            /research/bce-executable-memory/BCE-023/theme.js
+            /app/launch.py
+            /app/arena_service.py
+            /app/arena_workspace.py
+            /app/second_brain.py
+            /app/native_runtime.py
+            /app/native_qualification.py
+            /app/pins.json
+            /research/mb2-neural/c25/install_core.py
+            /app/native-product.json
+            /app/native/NOTICES.txt
+            /app/native/build.json
+            /app/native/engine.exe
+            /app/native/qualification.json
+            /docs/nexus-x10/genesis/native_batch_probe.py
+            /docs/nexus-x10/genesis/test_native_batch_probe.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g08-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Existing source and exact original executable custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g08-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/adaptive.py)" = "d961fa9efd188f6ac949221ad47f2795586b5810"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/core.py)" = "c41c048b547883b116f05de2e722a5a97b44180a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/genesis.py)" = "2362cde6eb68a987254ab389e074b4684313a61c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/runtime.py)" = "9f2f6dbbb6e1cd150e4e9250ccd70042a9e0faf1"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-011-D/serve.py)" = "a877b55aad095fd28414c2357db0fcac093dc351"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-011-D/supervisor.py)" = "ad21864374ff82e754ae23034c0e3a3cb8848682"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-011-D/winjob.py)" = "4bcbee3c6b3be1f7220b4db90fe8d1ef30187af9"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-012/bridge.py)" = "cf07b124c6a49dfe66dd5f841683d65def8b62a1"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-017/studio.css)" = "499f62ed787305d538e8ee1496f18ebf0701f9eb"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-017/studio.html)" = "c5adf6245d7d390dea1b2f8094373f06638f3a52"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-017/studio.js)" = "bc30c20ecb3e18b81f89940c674d239fcb71a42a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-017/studio.py)" = "9fc64f6b743d350c4d5f185b5c525e7673bdc02a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-018/evolution.html)" = "073b16f0735354f7c50b382c6b1ae56051b320a5"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-018/evolution.js)" = "fa61c35cb22549a94e98ef2b4c966f789dab7318"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-018/evolution.py)" = "814758e4e92d2d4592f9b3f1c617f8c7c9e9cf14"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-019/cognition.html)" = "c43b2413b017483b08a865ce6f2d08900c4c854a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-019/cognition.js)" = "5340fc0a6e5839a255e11f9445c1269ff3d19bec"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-020/imagination.html)" = "2a945661e9e07dff00af361a96526c6b9ff2cb3a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-020/imagination.js)" = "270d35abe5a21de56da12f7ac2587b1f1e521c49"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-021/plasticity.html)" = "238b8f4408b10bf77e214167f1e465c05fb8b817"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-021/plasticity.js)" = "3ea5a38b567cff67c138d04c58e6b8d0929314d5"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022-R2/adapter_r2.py)" = "b55882b8d59527ca273d25e5e0a9deda678cc1e6"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022-R2/cognition_r2.py)" = "77d05200386cd51b166bf4c6bea1e81a295568de"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022-R2/imagination_r2.py)" = "0e4f97ec14591b122e328dba820c480bdb230b58"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022-R2/plasticity_r2.py)" = "3fd1ff7b0c39cf45f4cb9f8e3f200f03febb0fb7"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022-R2/session_r2.py)" = "6c8e05489ad8d38ad90aa652d4d7f1e88c48abf6"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-022/native_adapter.py)" = "d8e81a1e0fd3461bb8a43815fce5185549dc5c67"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-023/theme.css)" = "c3bc5957d42806d445d93a98aa34053aa64562e5"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-023/theme.js)" = "75c36c260e06c7bf64f9010a02ce5edff3ab770b"
+          test "$(git hash-object --no-filters app/launch.py)" = "0ee65ec0b6d79dfe86598e3920d8deb5f9cd195d"
+          test "$(git hash-object --no-filters app/arena_service.py)" = "1c3ef34dc2a583f81e84efd6afcb494438e9af41"
+          test "$(git hash-object --no-filters app/arena_workspace.py)" = "7101f69c258e3d96a2975b657bdba9e2985f6db8"
+          test "$(git hash-object --no-filters app/second_brain.py)" = "c3fdca3ddc3c36b138ca653048e6b57904f3bb43"
+          test "$(git hash-object --no-filters app/native_runtime.py)" = "c4a8f89d8a42dad4737c454028084a67b32af8ce"
+          test "$(git hash-object --no-filters app/native_qualification.py)" = "ac0ebb7ebb7546f18c8ee821886025fa7061c2ec"
+          test "$(git hash-object --no-filters app/pins.json)" = "5e554003bb188a28da877380dbf6dd757b41aaf1"
+          test "$(git hash-object --no-filters research/mb2-neural/c25/install_core.py)" = "0dea38e6443301b30bc9d97cfbda647f14132a25"
+          test "$(git hash-object --no-filters app/native-product.json)" = "60430da583784d8ff2392c37882fb004f16185c0"
+          test "$(git hash-object --no-filters app/native/NOTICES.txt)" = "eebb065fe1d52f78407ee5ac79efd74f0a40e441"
+          test "$(git hash-object --no-filters app/native/build.json)" = "11fb8200fbc75ccfbba9942faa896fc2735f80b6"
+          test "$(git hash-object --no-filters app/native/engine.exe)" = "ac2037b223ee6c35f4eba689ef4b380cf0c9b445"
+          test "$(git hash-object --no-filters app/native/qualification.json)" = "c9663caaf973c3f9e47c634797f03e9b50aff259"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/native_batch_probe.py)" = "86ccb00db67065bdc6300aa6c123455333c428a8"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_native_batch_probe.py)" = "41fc0e845eaf7c53dcbdc722f97616b39d2a529d"
+          echo "G08_CUSTODY=PASS commit=$GITHUB_SHA files=44"
+          sha256sum app/native/engine.exe
+          sha256sum docs/nexus-x10/genesis/native_batch_probe.py docs/nexus-x10/genesis/test_native_batch_probe.py
+      - name: Focused G08 oracle and rejection checks
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -c 'import sqlite3,platform; print("SQLITE_VERSION="+sqlite3.sqlite_version+" HOST="+platform.platform())'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_native_batch_probe.py -v
+          exit $LASTEXITCODE
+      - name: Actual same-binary read-only ABI trials
+        shell: pwsh
+        run: |
+          py -3.12 -B -u docs/nexus-x10/genesis/native_batch_probe.py
+          exit $LASTEXITCODE
+      - name: Final retained binary identity
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object --no-filters app/native/engine.exe)" = "ac2037b223ee6c35f4eba689ef4b380cf0c9b445"
+          sha256sum app/native/engine.exe
