@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   probe:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '178f4be7be99fa719f4867cd46db5bfe8c4dddad' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G165-PROBE-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '58e45df1c9c1c602ad6d43f3a7dc1b74ecfa2cf1' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G165-PROBE-REQUEST')
     runs-on: windows-2022
     timeout-minutes: 10
     env:
@@ -62,14 +62,22 @@ jobs:
             New-Item -ItemType Directory -Path $stage -ErrorAction Stop | Out-Null
             $created = $true
             $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
-            icacls.exe $stage /inheritance:r /grant:r "*${sid}:(OI)(CI)F" | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw 'Private ACL HOLD' }
-            icacls.exe $stage /setowner "*${sid}" | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw 'Private owner HOLD' }
+            # Create an explicit protected DACL, not a merge with existing ACEs.
+            $acl = Get-Acl -LiteralPath $stage
+            $sddl = "O:$($sid.Value)D:P(A;OICI;FA;;;$($sid.Value))"
+            $sections = [Security.AccessControl.AccessControlSections]::Owner -bor [Security.AccessControl.AccessControlSections]::Access
+            $acl.SetSecurityDescriptorSddlForm($sddl, $sections)
+            Set-Acl -LiteralPath $stage -AclObject $acl
             $acl = Get-Acl -LiteralPath $stage
             $owner = $acl.GetOwner([Security.Principal.SecurityIdentifier])
             $rules = @($acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
-            if (!$acl.AreAccessRulesProtected -or $owner.Value -ne $sid.Value -or $rules.Count -ne 1 -or $rules[0].IdentityReference.Value -ne $sid.Value -or $rules[0].AccessControlType -ne 'Allow') { throw 'Private ACL unverified' }
+            $protected = $acl.AreAccessRulesProtected
+            $owned = $owner.Value -eq $sid.Value
+            $onlyOwner = $rules.Count -eq 1 -and $rules[0].IdentityReference.Value -eq $sid.Value -and $rules[0].AccessControlType -eq 'Allow' -and !$rules[0].IsInherited
+            $fullControl = $onlyOwner -and $rules[0].FileSystemRights -eq [Security.AccessControl.FileSystemRights]::FullControl
+            $inherit = $onlyOwner -and $rules[0].InheritanceFlags -eq ([Security.AccessControl.InheritanceFlags]::ContainerInherit -bor [Security.AccessControl.InheritanceFlags]::ObjectInherit) -and $rules[0].PropagationFlags -eq [Security.AccessControl.PropagationFlags]::None
+            Write-Host "G165_ACL protected=$protected owner=$owned count=$($rules.Count) only_owner=$onlyOwner full=$fullControl inherit=$inherit"
+            if (!$protected -or !$owned -or !$onlyOwner -or !$fullControl -or !$inherit) { throw 'Private ACL unverified' }
             $env:G165_STAGE = $stage
             $env:PYTHONPATH = 'docs/nexus-x10/genesis'
             py -3.12 -B -c "import os; from pathlib import Path; import stories260k_probe as p; s=Path(os.environ['G165_STAGE']); p.a.verify_sources(); p.a._fit(p.a.placement.capture_host(s,s),p.ARRAY,False); print('G165_HOST_PREFLIGHT=PASS')"
