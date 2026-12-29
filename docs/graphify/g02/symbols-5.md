@@ -661,6 +661,62 @@
 - L31 G01 `docs_nexus_x10_evolution_experiment_run_rnd`
 - L29 G01 `docs_nexus_x10_evolution_experiment_run_work`
 
+## docs/nexus-x10/genesis/atlas_c17.py
+
+- L46–56:0 `Binding` (ClassDef)
+- L52–54:4 `Binding.valid` (FunctionDef)
+- L55–56:4 `Binding.fixture` (FunctionDef)
+- L59–66:0 `verify_sources` (FunctionDef)
+- L69–71:0 `_provider_id` (FunctionDef)
+- L74–76:0 `_failure` (FunctionDef)
+- L79–84:0 `_empty` (FunctionDef)
+- L87–106:0 `_held_map` (FunctionDef)
+- L109–110:0 `_host_key` (FunctionDef)
+- L113–116:0 `_fit` (FunctionDef)
+- L119–126:0 `_span` (FunctionDef)
+- L129–133:0 `_FixtureReader` (ClassDef)
+- L131–133:4 `_FixtureReader._bind` (FunctionDef)
+- L136–219:0 `_Decoder` (ClassDef)
+- L137–149:4 `_Decoder.__init__` (FunctionDef)
+- L151–172:4 `_Decoder._admit` (FunctionDef)
+- L174–182:4 `_Decoder.allocate_kv` (FunctionDef)
+- L184–186:4 `_Decoder.step` (FunctionDef)
+- L188–211:4 `_Decoder.event` (FunctionDef)
+- L213–219:4 `_Decoder.observation` (FunctionDef)
+- L222–223:0 `_released` (FunctionDef)
+- L226–272:0 `_execute` (FunctionDef)
+- L235–239:4 `_execute.factory` (FunctionDef)
+- L275–297:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_atlas_c17`
+- L46 G01 `docs_nexus_x10_genesis_atlas_c17_binding`
+- L55 G01 `docs_nexus_x10_genesis_atlas_c17_binding_fixture`
+- L52 G01 `docs_nexus_x10_genesis_atlas_c17_binding_valid`
+- L136 G01 `docs_nexus_x10_genesis_atlas_c17_decoder`
+- L151 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_admit`
+- L174 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_allocate_kv`
+- L188 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_event`
+- L137 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_init`
+- L213 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_observation`
+- L184 G01 `docs_nexus_x10_genesis_atlas_c17_decoder_step`
+- L79 G01 `docs_nexus_x10_genesis_atlas_c17_empty`
+- L226 G01 `docs_nexus_x10_genesis_atlas_c17_execute`
+- L235 G01 `docs_nexus_x10_genesis_atlas_c17_execute_factory`
+- L74 G01 `docs_nexus_x10_genesis_atlas_c17_failure`
+- L113 G01 `docs_nexus_x10_genesis_atlas_c17_fit`
+- L129 G01 `docs_nexus_x10_genesis_atlas_c17_fixturereader`
+- L131 G01 `docs_nexus_x10_genesis_atlas_c17_fixturereader_bind`
+- L87 G01 `docs_nexus_x10_genesis_atlas_c17_held_map`
+- L109 G01 `docs_nexus_x10_genesis_atlas_c17_host_key`
+- L69 G01 `docs_nexus_x10_genesis_atlas_c17_provider_id`
+- L1 G01 `docs_nexus_x10_genesis_atlas_c17_rationale_1`
+- L120 G01 `docs_nexus_x10_genesis_atlas_c17_rationale_120`
+- L277 G01 `docs_nexus_x10_genesis_atlas_c17_rationale_277`
+- L88 G01 `docs_nexus_x10_genesis_atlas_c17_rationale_88`
+- L222 G01 `docs_nexus_x10_genesis_atlas_c17_released`
+- L275 G01 `docs_nexus_x10_genesis_atlas_c17_run`
+- L119 G01 `docs_nexus_x10_genesis_atlas_c17_span`
+- L59 G01 `docs_nexus_x10_genesis_atlas_c17_verify_sources`
+
 ## docs/nexus-x10/genesis/neural_memory.py
 
 - L30–31:0 `need` (FunctionDef)

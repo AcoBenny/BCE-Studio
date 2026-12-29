@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 2213 |
+| docs | 2277 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -223,9 +223,10 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/foundry.py` — 6 / 16
 - `docs/nexus-x10/fusion.py` — 6 / 26
 - `docs/nexus-x10/genesis/atlas_adapter.py` — 40 / 111
+- `docs/nexus-x10/genesis/atlas_c17.py` — 29 / 70
 - `docs/nexus-x10/genesis/atlas_detached_launcher.py` — 10 / 39
 - `docs/nexus-x10/genesis/atlas_diagnostic.py` — 10 / 23
-- `docs/nexus-x10/genesis/atlas_dynamic.py` — 29 / 69
+- `docs/nexus-x10/genesis/atlas_dynamic.py` — 31 / 73
 - `docs/nexus-x10/genesis/atlas_job_membership.py` — 15 / 44
 - `docs/nexus-x10/genesis/atlas_real_probe.py` — 8 / 32
 - `docs/nexus-x10/genesis/backend_capability.py` — 19 / 79
@@ -244,6 +245,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/protected_identity_probe.py` — 30 / 88
 - `docs/nexus-x10/genesis/ripple_invalidation.py` — 5 / 14
 - `docs/nexus-x10/genesis/test_atlas_adapter.py` — 34 / 104
+- `docs/nexus-x10/genesis/test_atlas_c17.py` — 31 / 75
 - `docs/nexus-x10/genesis/test_atlas_detached_launcher.py` — 8 / 23
 - `docs/nexus-x10/genesis/test_atlas_diagnostic.py` — 7 / 17
 - `docs/nexus-x10/genesis/test_atlas_dynamic.py` — 31 / 64
@@ -264,7 +266,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
 - `docs/nexus-x10/genesis/test_universal_placement.py` — 23 / 114
 - `docs/nexus-x10/genesis/test_warm_counter_probe.py` — 15 / 41
-- `docs/nexus-x10/genesis/universal_placement.py` — 27 / 62
+- `docs/nexus-x10/genesis/universal_placement.py` — 29 / 67
 - `docs/nexus-x10/genesis/warm_counter_probe.py` — 22 / 88
 - `docs/nexus-x10/genetics.js` — 3 / 3
 - `docs/nexus-x10/genome_experiment.js` — 5 / 7
@@ -541,7 +543,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `research/bce-executable-memory/BCE-FCR015/hybrid_cost.py` — 15 / 25
 - `research/bce-executable-memory/BCE-FCR015/hybrid_engine.py` — 30 / 149
 - `research/bce-executable-memory/BCE-FCR015/legion.py` — 14 / 51
-- `research/bce-executable-memory/BCE-FCR015/llama_decoder.py` — 36 / 102
+- `research/bce-executable-memory/BCE-FCR015/llama_decoder.py` — 36 / 100
 - `research/bce-executable-memory/BCE-FCR015/model_inventory.py` — 8 / 41
 - `research/bce-executable-memory/BCE-FCR015/model_plan.py` — 3 / 19
 - `research/bce-executable-memory/BCE-FCR015/neural_generation.py` — 5 / 21

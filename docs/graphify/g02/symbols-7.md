@@ -36,6 +36,9 @@
 ## .github/workflows/genesis-g16-1-neural-memory.yml
 
 
+## .github/workflows/genesis-g16-2-neural-integration.yml
+
+
 ## .github/workflows/raca-dev006.yml
 
 
