@@ -1,0 +1,169 @@
+{
+  "scope": "G16.3 diagnostic only; not production admission, trained-model qualification or physical hardware qualification",
+  "parent": "6d35a5667c8e56d5208fdc20cf3ef852960b4055",
+  "source_commit": "f2a7097b81018f615b790ccbc7d9282d91f970de",
+  "run": 52556073984,
+  "job": 162610732087,
+  "conclusion": "success",
+  "prior_cumulative": 699,
+  "new_methods": 6,
+  "final_cumulative": 705,
+  "local_repeat_counted": false,
+  "git_blob_pins": {
+    "research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py": "b405ff3243f6110e5954a510e38f81c4ee9a0177",
+    "research/bce-executable-memory/BCE-FCR015/brain_container.py": "21d9c56927b490a0415c8a317b9881470fc9e788",
+    "research/bce-executable-memory/BCE-FCR015/llama_decoder.py": "27b90d4d6a1c003675b063cf05a2587595562ae7",
+    "research/bce-executable-memory/BCE-FCR015/neural_generation.py": "5cf57801755276a069d21caf08b45a0f8901d1e9",
+    "research/bce-executable-memory/BCE-FCR015/conversion_contracts.py": "d19ef6d389678bd569a38ba08ce5508eadd4fa90",
+    "research/bce-executable-memory/BCE-FCR015/gguf_inspector.py": "3859ccc29bf6a1063ad02adb105f559f537369ab",
+    "research/mb2-neural/c15/tiny-mixed.bcebrain": "99fb947c8736aa2b95737cea863189a1d19c54db",
+    "research/bce-executable-memory/BCE-RACA/cog004_resources.py": "0588f2b4fbd701359d3bdf54003e6a7e911df44c",
+    "research/bce-executable-memory/BCE-RACA/cognitive_frames.py": "f4238cf7906686ed938fa147f41e2f2f8d7774fb",
+    "docs/nexus-x10/genesis/neural_memory.py": "c275f07b96cead81c5afafb644da4e14551863f1",
+    "docs/nexus-x10/genesis/neural_memory_blocker_probe.py": "98530b70150365f24f99fb1ce171310f8ea2fb65",
+    "docs/nexus-x10/genesis/test_neural_memory_blocker_probe.py": "5f835d71d212f258b170dc5fc529307f05a21c0c"
+  },
+  "observed": {
+    "accelerator": {
+      "accelerator_capability": "UNVERIFIED",
+      "gpu_transfer": "UNSUPPORTED_BY_C17",
+      "nvidia_device_nodes": 0,
+      "render_device_nodes": 0,
+      "scope": "VISIBLE_OS_NODES_NOT_BACKEND_CAPABILITY"
+    },
+    "authority": false,
+    "cgroup": {
+      "status": "OPAQUE"
+    },
+    "child": {
+      "address_space_hard_bytes": 268435456,
+      "admission": "DIAGNOSTIC_AUTHORED_FIXTURE_NOT_G16_2_LIVE_ADMISSION",
+      "authority": false,
+      "elapsed_ns": 16196120,
+      "fixture_sha256": "233d66c6f77a4715cf05bda75e6551b014e416077eff3cf143c371667429d911",
+      "integrity_read_bytes": 66547,
+      "io_scope": "PROCESS_WINDOW_INCLUDES_VERIFICATION_NOT_EXACT_TENSOR_OR_PHYSICAL_MEDIUM",
+      "logical_tensor_bytes": 237472,
+      "logical_tensor_read_calls": 84,
+      "os_process_io_delta": {
+        "rchar": 578872,
+        "read_bytes": 0,
+        "syscr": 115
+      },
+      "output_sha256": "53b308046124ecf50e252cc037511b4ce762994f12241e189e3299ec0af370dc",
+      "oversized_mapping": "ENOMEM",
+      "peak_rss_bytes": 38739968,
+      "released": true,
+      "status": "PASS_SCOPED_LINUX_CAPPED_AUTHORED_FIXTURE",
+      "vm_hwm_bytes": 38785024,
+      "vm_peak_bytes": 118665216
+    },
+    "child_exit": 0,
+    "gpu": "NOT_RUN",
+    "host": {
+      "engine_commit": "UNVERIFIED",
+      "global_memory_counters": {
+        "CommitLimit": 11601379328,
+        "Committed_AS": 2034929664,
+        "MemAvailable": 15687593984,
+        "MemTotal": 16760320000
+      },
+      "kernel_overcommit": "HEURISTIC",
+      "original_commit_available": null,
+      "original_live_admission": "HOLD_COMMIT_UNKNOWN",
+      "scope": "OS_GLOBAL_COUNTERS_NOT_ENGINE_ADMISSION"
+    },
+    "physical_ssd": "UNOBSERVED",
+    "product_decision": "NO_CHANGE",
+    "schema": "BCE-GENESIS-G16.3-DIAGNOSTIC-1",
+    "status": "PASS_NEW_CAPABILITY_EVIDENCE",
+    "storage": {
+      "block_device_major": 259,
+      "block_device_minor": 1,
+      "kernel_rotational_flag": null,
+      "physical_medium": "UNATTESTED",
+      "scope": "VIRTUAL_OR_KERNEL_BLOCK_METADATA_NOT_PHYSICAL_DEVICE"
+    },
+    "total_ns": 142753687,
+    "trained_model": "NOT_RUN"
+  },
+  "historical_model": {
+    "source_commit": "6d35a5667c8e56d5208fdc20cf3ef852960b4055",
+    "blobs": {
+      "research/mb2-neural/c21/real-conversion/CONVERSION-CUSTODY.md": "db1c0aef2a3cecaf5d2a2cd304d8399e424ed8b4",
+      "research/mb2-neural/c21/internal-f32/source-free-result.json": "53b0d517a57e2cdd4defa01100b8d6b8752ceeaa",
+      "research/mb2-neural/c21/internal-f32/numerical-execution/README.md": "03cbe65badf229271590261722ba6550e87b4a37",
+      "research/mb2-neural/c21/STORIES260K-COMPATIBILITY.md": "9d523cff4287d3b3ab6d4b91810e64bdae2177db",
+      "docs/ann/real-gguf-metadata-evidence.json": "a88beee429403fa20f0de408fc8fb98e6924e63e"
+    },
+    "stories260k": {
+      "source_bytes": 1185376,
+      "source_sha256": "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b",
+      "brain_bytes": 1192523,
+      "brain_sha256": "2d11b4f9070fd2ab0093015424e5c745b3988a066e5143ae214509c1d1ac0875",
+      "manifest_sha256": "7e2be135b904c5f8249af7e219ff48dac9533712e934b59c27d6e52b2de29792",
+      "layers": 5,
+      "context": 128,
+      "hidden": 64,
+      "vocab": 512,
+      "tensors": 48,
+      "precision": "F32",
+      "historical_internal_source_free": {
+        "source_denied": true,
+        "selected": [
+          55,
+          64,
+          64
+        ],
+        "emitted": [
+          54,
+          64,
+          64
+        ],
+        "stops": [
+          "UNSUPPORTED_PIECE",
+          "TOKEN_LIMIT",
+          "TOKEN_LIMIT"
+        ],
+        "wall_seconds": 2.52,
+        "peak_rss_kib": 29304,
+        "tamper_refused": true,
+        "cancel": true,
+        "reopened": true
+      },
+      "historical_strict_kq": {
+        "failed": 27,
+        "total": 400,
+        "max_abs": 0.00006103515625,
+        "threshold_exclusive": 0.00002,
+        "top3_exact": true,
+        "logit_max_abs": 0.00000762939453125
+      },
+      "local_exact_bytes": "NOT_FOUND_IN_INSPECTED_WORKSPACE_OR_BRANCH_TREE",
+      "owner_desktop": "OFFLINE",
+      "rights": "NEW_EXPLICIT_SCOPE_REQUIRED; OLD CONVERSION GRANT TTL EXPIRED; NO REDISTRIBUTION",
+      "genesis_admission": "HOLD; AUTHORED_FIXTURES_ONLY"
+    },
+    "smollm2": {
+      "layers": 30,
+      "context": 8192,
+      "vocab": 49152,
+      "c17_caps": {
+        "layers": 16,
+        "context": 512,
+        "vocab": 8192
+      },
+      "decision": "INELIGIBLE_ORIGINAL_C17_LIMITS; NOT_RUN"
+    }
+  },
+  "free_first": {
+    "repo_public": true,
+    "runner_labels": [
+      "ubuntu-24.04"
+    ],
+    "paid_fallback": false,
+    "expected_compute_usd": 0,
+    "account_billing": "UNAVAILABLE_NOT_CLAIMED"
+  },
+  "decision": "PASS_SCOPED_LINUX_CAPPED_AUTHORED_FIXTURE / ORIGINAL_LINUX_ADMISSION_HOLD / TRAINED_MODEL_HOLD / PHYSICAL_SSD_UNOBSERVED / GPU_TRANSFER_UNSUPPORTED_BY_C17 / ORIGINAL_PRODUCT_NO_CHANGE"
+}

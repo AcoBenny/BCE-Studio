@@ -1,6 +1,6 @@
 # GENESIS Roadmap — execution status (2026-12-29)
 
-Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fixed denominator 22 principal stages G00–G21; substeps G12.x/G14.x/G16.x do not inflate denominator. Current closed scoped disposition 15/22 (68.2%); reached 17/22 (77.3%, including G01 physical and G15 GPU access HOLD); 2 open touched gates and 5 not started. G16 closed as scoped NO_CHANGE for predictive optimization; user requested a G16.1/G16.2 neural-memory refinement before G17. G16.1 scoped C17 logical interface PASS; G16.2 scoped Atlas Dynamic + universal C17 CPU profile PASS on authored Windows fixture with real host fit. Linux live preflight HOLD; trained model and physical NOT_RUN; original product unchanged. Closed means scoped completion or documented NO_CHANGE, not full physical/product qualification. G01 and G21 physical/review gates remain obligatory where applicable.
+Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fixed denominator 22 principal stages G00–G21; substeps G12.x/G14.x/G16.x do not inflate denominator. Current closed scoped disposition 15/22 (68.2%); reached 17/22 (77.3%, including G01 physical and G15 GPU access HOLD); 2 open touched gates and 5 not started. G16 closed as scoped NO_CHANGE for predictive optimization; user requested a G16.1/G16.2 neural-memory refinement before G17. G16.1 scoped C17 logical interface PASS; G16.2 scoped Atlas Dynamic + universal C17 CPU profile PASS on authored Windows fixture with real host fit. G16.3 diagnostic audit: Linux exact child address-space cap and authored fixture PASS, original live admission HOLD; identified private historically executed Stories260K, unavailable for new admission; physical SSD UNOBSERVED and GPU NOT_RUN/UNSUPPORTED by C17. Original product unchanged. Closed means scoped completion or documented NO_CHANGE, not full physical/product qualification. G01 and G21 physical/review gates remain obligatory where applicable.
 
 | Phase | ID | Scope/status |
 |---|---|---|
@@ -20,11 +20,11 @@ Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fi
 | III | G13 | Protected identity NO_CHANGE original route |
 | III | G14 | PASS scoped real native Prefix/KV economic probe G14.2; original product NO_CHANGE |
 | III | G15 | G15R planner PASS; G15.1 real model-free CPU capability bridge PASS in scope; GPU binding/economics PARK/NOT_RUN; original policy NO_CHANGE |
-| III | G16 | ANN predictive PARK/NO_CHANGE; G16.1/.2 exact C17 logical interface + Atlas Dynamic/universal profile PASS in scope; Windows authored fixture live fit PASS; Linux live/ANN external HOLD; trained model NOT_RUN |
-| IV | G17 | NEXT: bounded PROMETHEUS/Genetics, resume contract prepared, NOT_STARTED |
+| III | G16 | ANN predictive PARK/NO_CHANGE; G16.1/.2 exact C17 logical interface + Atlas Dynamic/universal profile PASS in scope; Windows authored fixture live fit PASS; Linux live/ANN external HOLD; G16.3 diagnostic Linux capped fixture PASS, actual trained model HOLD, physical unobserved; G16.4 recommended native isolated admission and exact model recovery |
+| IV | G17 | Independent next after G16 refinements or if prerequisite HOLD: bounded PROMETHEUS/Genetics, resume contract prepared, NOT_STARTED |
 | IV | G18 | NOT_STARTED optional compile/fuse |
 | IV | G19 | NOT_STARTED Blood audit |
 | IV | G20 | NOT_STARTED adaptive selection |
 | V | G21 | NOT_STARTED matched mixed workload and independent review |
 
-699/699 cumulative final scoped hosted methods. Product route remains unchanged; do not infer speedup/overall qualification from task completion percentages.
+705/705 cumulative final scoped hosted methods. Product route remains unchanged; do not infer speedup/overall qualification from task completion percentages.
