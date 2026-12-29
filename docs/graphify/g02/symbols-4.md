@@ -358,6 +358,47 @@
 - L9 G01 `docs_nexus_x10_fusion_run_ref`
 - L10 G01 `docs_nexus_x10_fusion_run_safe`
 
+## docs/nexus-x10/genesis/atlas_dynamic.py
+
+- L59–70:0 `Binding` (ClassDef)
+- L67–70:4 `Binding.valid` (FunctionDef)
+- L73–74:0 `_int` (FunctionDef)
+- L77–90:0 `_memory` (FunctionDef)
+- L93–143:0 `_Collector` (ClassDef)
+- L95–102:4 `_Collector.__init__` (FunctionDef)
+- L104–114:4 `_Collector._record` (FunctionDef)
+- L116–117:4 `_Collector.phase` (FunctionDef)
+- L119–136:4 `_Collector.activity` (FunctionDef)
+- L138–143:4 `_Collector.finish` (FunctionDef)
+- L146–153:0 `_empty` (FunctionDef)
+- L156–162:0 `_atlas_matches` (FunctionDef)
+- L165–240:0 `_project` (FunctionDef)
+- L243–310:0 `run_local_cpu` (FunctionDef)
+- L313–338:0 `overhead` (FunctionDef)
+- L316–317:4 `overhead.noop` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_atlas_dynamic`
+- L156 G01 `docs_nexus_x10_genesis_atlas_dynamic_atlas_matches`
+- L59 G01 `docs_nexus_x10_genesis_atlas_dynamic_binding`
+- L67 G01 `docs_nexus_x10_genesis_atlas_dynamic_binding_valid`
+- L93 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector`
+- L119 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector_activity`
+- L138 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector_finish`
+- L95 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector_init`
+- L116 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector_phase`
+- L104 G01 `docs_nexus_x10_genesis_atlas_dynamic_collector_record`
+- L146 G01 `docs_nexus_x10_genesis_atlas_dynamic_empty`
+- L73 G01 `docs_nexus_x10_genesis_atlas_dynamic_int`
+- L77 G01 `docs_nexus_x10_genesis_atlas_dynamic_memory`
+- L313 G01 `docs_nexus_x10_genesis_atlas_dynamic_overhead`
+- L316 G01 `docs_nexus_x10_genesis_atlas_dynamic_overhead_noop`
+- L165 G01 `docs_nexus_x10_genesis_atlas_dynamic_project`
+- L1 G01 `docs_nexus_x10_genesis_atlas_dynamic_rationale_1`
+- L166 G01 `docs_nexus_x10_genesis_atlas_dynamic_rationale_166`
+- L244 G01 `docs_nexus_x10_genesis_atlas_dynamic_rationale_244`
+- L314 G01 `docs_nexus_x10_genesis_atlas_dynamic_rationale_314`
+- L94 G01 `docs_nexus_x10_genesis_atlas_dynamic_rationale_94`
+- L243 G01 `docs_nexus_x10_genesis_atlas_dynamic_run_local_cpu`
+
 ## docs/nexus-x10/genesis/carrier_demand.py
 
 - L25–26:0 `DemandError` (ClassDef)
