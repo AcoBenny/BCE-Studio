@@ -1,0 +1,136 @@
+name: GENESIS G15.1 universal backend capability bridge
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g15-1-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g151-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '9949d931f822b4c5c26955f0c29cf86a3e2dc8b8' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G151-PROBE-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /docs/ann/hardware_discovery.py
+            /docs/ann/hardware_governor.py
+            /docs/ann/gpu_offload.py
+            /docs/ann/alpha_pilot.py
+            /docs/ann/backend_bridge.py
+            /docs/ann/model_map.py
+            /docs/ann/ggml_native_probe.py
+            /docs/ann/real_model_probe.py
+            /docs/ann/test_model_map.py
+            /docs/ann/product_chat.py
+            /docs/ann/navigator.py
+            /docs/ann/policy_memory.py
+            /docs/ann/local_preflight.py
+            /docs/ann/pilot_qualification.py
+            /docs/ann/local_registration.py
+            /docs/ann/provider_observer.py
+            /docs/ann/product_observations.py
+            /docs/ann/product_runtime.py
+            /docs/ann/product_settings.py
+            /docs/ann/runtime-assets/cpu.b13667.part.*
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/universal_placement.py
+            /docs/nexus-x10/genesis/test_universal_placement.py
+            /docs/nexus-x10/genesis/backend_capability.py
+            /docs/nexus-x10/genesis/test_backend_capability.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g15-1-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g15-1-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cog004_resources.py)" = "0588f2b4fbd701359d3bdf54003e6a7e911df44c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cognitive_frames.py)" = "f4238cf7906686ed938fa147f41e2f2f8d7774fb"
+          test "$(git hash-object --no-filters docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object --no-filters docs/ann/hardware_governor.py)" = "749525eb07149498352f54d41f76926961519d44"
+          test "$(git hash-object --no-filters docs/ann/gpu_offload.py)" = "6a5ed5b7648ff07a41f1ccf58b775ed5f9dc18ac"
+          test "$(git hash-object --no-filters docs/ann/alpha_pilot.py)" = "50f3d8379797fb68c2cc45154233910876a25265"
+          test "$(git hash-object --no-filters docs/ann/backend_bridge.py)" = "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+          test "$(git hash-object --no-filters docs/ann/model_map.py)" = "c08a1277bf2d00118c10cb518f98514afe995e23"
+          test "$(git hash-object --no-filters docs/ann/ggml_native_probe.py)" = "a109825a79ad60a630ecdc2f5808f80d759d712c"
+          test "$(git hash-object --no-filters docs/ann/real_model_probe.py)" = "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+          test "$(git hash-object --no-filters docs/ann/test_model_map.py)" = "d803d30ced6a12ba6cd00a6de72c079a742b9056"
+          test "$(git hash-object --no-filters docs/ann/product_chat.py)" = "473a9708dfee53e651fc99bb23f91552713ef629"
+          test "$(git hash-object --no-filters docs/ann/navigator.py)" = "f563cb2f126b45e72bb73fe76d836db0357a5278"
+          test "$(git hash-object --no-filters docs/ann/policy_memory.py)" = "a2bd068dd9d0e44ba6118f0fead93752e40ff93b"
+          test "$(git hash-object --no-filters docs/ann/local_preflight.py)" = "71787f0a374683de3f247b43c7054e36a5112e96"
+          test "$(git hash-object --no-filters docs/ann/pilot_qualification.py)" = "c1660d72e341f540079ab29c265be7b653e0945d"
+          test "$(git hash-object --no-filters docs/ann/local_registration.py)" = "ff57e8581b4f68e1fc08368bb2c2efdd8e043afc"
+          test "$(git hash-object --no-filters docs/ann/provider_observer.py)" = "3cd4d3b7c3f5f04bed87ba0f15eac28d1851d34b"
+          test "$(git hash-object --no-filters docs/ann/product_observations.py)" = "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/universal_placement.py)" = "55308250d1e17689702ea1a0029e0a8904a8a52f"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_universal_placement.py)" = "2a1077aa960e14397efc6fd204d41a67cc578c4d"
+          test "$(git hash-object --no-filters docs/ann/product_runtime.py)" = "5c168ea33b20cff3bbcb33e242b91380b2c0ae89"
+          test "$(git hash-object --no-filters docs/ann/product_settings.py)" = "39c7b57107a827b08ce8cb1b30a98434e063b02d"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/backend_capability.py)" = "bdaefd752c75bee4f5193a2b80c51752091ab0ae"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_backend_capability.py)" = "2199191024e00b097c1dd14d4829412038aa07e4"
+          echo "G151_CUSTODY=PASS commit=$GITHUB_SHA"
+      - name: Linux capability contracts and missing-runtime HOLD
+        if: matrix.os == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 --version
+          python3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_backend_capability.py -v
+          stage="$(mktemp -d)"
+          trap 'rmdir "$stage"' EXIT
+          python3.12 -B docs/nexus-x10/genesis/backend_capability.py --runtime-dir "$stage" --model-folder "$stage" --work "$stage"
+      - name: Windows capability contracts
+        if: matrix.os == 'windows-2022'
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_backend_capability.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Capability contract HOLD' }
+      - name: Recover existing exact CPU archive and observe actual backend without model
+        if: matrix.os == 'windows-2022'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:G151_STAGE = Join-Path $env:RUNNER_TEMP "genesis-g151-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $env:G151_STAGE | Out-Null
+          py -3.12 -B -c "import os,sys; from pathlib import Path; sys.path[:0]=['docs/ann','research/bce-executable-memory/BCE-RACA']; import product_runtime as p; a=Path(os.environ['G151_STAGE'])/'llama-b13667-bin-win-cpu-x64.zip'; p.assemble_custody(Path('docs/ann/runtime-assets').absolute(),a); print('G151_ARCHIVE_CUSTODY',a.stat().st_size)"
+          if ($LASTEXITCODE -ne 0) { throw 'Existing CPU custody HOLD' }
+          py -3.12 -B docs/nexus-x10/genesis/backend_capability.py --runtime-dir $env:G151_STAGE --model-folder $env:G151_STAGE --work $env:G151_STAGE --require-cpu-witness
+          if ($LASTEXITCODE -ne 0) { throw 'Native capability HOLD; no model acquisition or fallback' }
+      - name: Remove disposable archive and probe inputs
+        if: always() && matrix.os == 'windows-2022'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP "genesis-g151-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+          if (Test-Path -LiteralPath $stage) { throw 'Cleanup HOLD' }
+          Write-Host 'G151_CLEANUP=PASS'
