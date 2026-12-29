@@ -675,6 +675,62 @@
 - L1 G01 `docs_nexus_x10_constitution_run`
 - L3 G01 `docs_nexus_x10_constitution_run_verify`
 
+## docs/nexus-x10/genesis/exact_representation_probe.py
+
+- L36–37:0 `Hold` (ClassDef)
+- L39–41:0 `need` (FunctionDef)
+- L43–44:0 `sha` (FunctionDef)
+- L46–49:0 `valid` (FunctionDef)
+- L51–54:0 `identity` (FunctionDef)
+- L56–58:0 `records` (FunctionDef)
+- L60–61:0 `machine` (FunctionDef)
+- L63–66:0 `restore_machine` (FunctionDef)
+- L68–73:0 `import_codec` (FunctionDef)
+- L75–78:0 `import_lift` (FunctionDef)
+- L80–115:0 `fixture` (FunctionDef)
+- L117–159:0 `candidate` (FunctionDef)
+- L161–205:0 `decode_payload` (FunctionDef)
+- L207–217:0 `prepare` (FunctionDef)
+- L219–230:0 `decode_bound` (FunctionDef)
+- L232–236:0 `bounded_read` (FunctionDef)
+- L238–241:0 `exclusive` (FunctionDef)
+- L243–267:0 `counters` (FunctionDef)
+- L246–248:8 `counters.IO` (ClassDef)
+- L249–252:8 `counters.Mem` (ClassDef)
+- L269–270:0 `io_delta` (FunctionDef)
+- L272–285:0 `allocated` (FunctionDef)
+- L277–279:4 `allocated.Info` (ClassDef)
+- L287–293:0 `sample` (FunctionDef)
+- L295–297:0 `dep_bytes` (FunctionDef)
+- L299–336:0 `worker` (FunctionDef)
+- L338–369:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_exact_representation_probe`
+- L272 G01 `docs_nexus_x10_genesis_exact_representation_probe_allocated`
+- L232 G01 `docs_nexus_x10_genesis_exact_representation_probe_bounded_read`
+- L117 G01 `docs_nexus_x10_genesis_exact_representation_probe_candidate`
+- L243 G01 `docs_nexus_x10_genesis_exact_representation_probe_counters`
+- L219 G01 `docs_nexus_x10_genesis_exact_representation_probe_decode_bound`
+- L161 G01 `docs_nexus_x10_genesis_exact_representation_probe_decode_payload`
+- L295 G01 `docs_nexus_x10_genesis_exact_representation_probe_dep_bytes`
+- L238 G01 `docs_nexus_x10_genesis_exact_representation_probe_exclusive`
+- L80 G01 `docs_nexus_x10_genesis_exact_representation_probe_fixture`
+- L36 G01 `docs_nexus_x10_genesis_exact_representation_probe_hold`
+- L51 G01 `docs_nexus_x10_genesis_exact_representation_probe_identity`
+- L68 G01 `docs_nexus_x10_genesis_exact_representation_probe_import_codec`
+- L75 G01 `docs_nexus_x10_genesis_exact_representation_probe_import_lift`
+- L269 G01 `docs_nexus_x10_genesis_exact_representation_probe_io_delta`
+- L60 G01 `docs_nexus_x10_genesis_exact_representation_probe_machine`
+- L338 G01 `docs_nexus_x10_genesis_exact_representation_probe_main`
+- L39 G01 `docs_nexus_x10_genesis_exact_representation_probe_need`
+- L207 G01 `docs_nexus_x10_genesis_exact_representation_probe_prepare`
+- L1 G01 `docs_nexus_x10_genesis_exact_representation_probe_rationale_1`
+- L56 G01 `docs_nexus_x10_genesis_exact_representation_probe_records`
+- L63 G01 `docs_nexus_x10_genesis_exact_representation_probe_restore_machine`
+- L287 G01 `docs_nexus_x10_genesis_exact_representation_probe_sample`
+- L43 G01 `docs_nexus_x10_genesis_exact_representation_probe_sha`
+- L46 G01 `docs_nexus_x10_genesis_exact_representation_probe_valid`
+- L299 G01 `docs_nexus_x10_genesis_exact_representation_probe_worker`
+
 ## docs/nexus-x10/genesis/test_bounded_registry.py
 
 - L15–16:0 `h` (FunctionDef)

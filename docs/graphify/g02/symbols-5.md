@@ -30,6 +30,9 @@
 ## .github/workflows/bce-wq04-com-isolation-once.yml
 
 
+## .github/workflows/genesis-g10-tests.yml
+
+
 ## .github/workflows/raca-dev004.yml
 
 

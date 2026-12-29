@@ -698,6 +698,43 @@
 - L1 G01 `docs_nexus_x10_genesis_test_exact_cache_rationale_1`
 - L23 G01 `docs_nexus_x10_genesis_test_exact_cache_request`
 
+## docs/nexus-x10/genesis/test_exact_representation_probe.py
+
+- L9–111:0 `ExactRepresentationTests` (ClassDef)
+- L10–17:4 `ExactRepresentationTests.assert_roundtrip` (FunctionDef)
+- L19–20:4 `ExactRepresentationTests.test_random_exact` (FunctionDef)
+- L22–27:4 `ExactRepresentationTests.test_structured_exact_real_recipe` (FunctionDef)
+- L29–34:4 `ExactRepresentationTests.test_unique_permutation_compact` (FunctionDef)
+- L36–40:4 `ExactRepresentationTests.test_shift_delta_exact` (FunctionDef)
+- L42–46:4 `ExactRepresentationTests.test_repeated_rle_exact` (FunctionDef)
+- L48–55:4 `ExactRepresentationTests.test_expansion_fallback_before_dispatch` (FunctionDef)
+- L57–62:4 `ExactRepresentationTests.test_corrupt_payload_and_truncation` (FunctionDef)
+- L64–70:4 `ExactRepresentationTests.test_rehashed_false_data_rejected` (FunctionDef)
+- L72–79:4 `ExactRepresentationTests.test_stale_revision_and_interface` (FunctionDef)
+- L81–83:4 `ExactRepresentationTests.test_rle_expansion_and_noncanonical` (FunctionDef)
+- L85–89:4 `ExactRepresentationTests.test_delta_padding_truncated_redundant` (FunctionDef)
+- L91–97:4 `ExactRepresentationTests.test_program_domain_and_padding` (FunctionDef)
+- L99–104:4 `ExactRepresentationTests.test_source_domain_and_envelope` (FunctionDef)
+- L106–111:4 `ExactRepresentationTests.test_exclusive_output_unchanged` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_exact_representation_probe`
+- L9 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests`
+- L10 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_assert_roundtrip`
+- L57 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_corrupt_payload_and_truncation`
+- L85 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_delta_padding_truncated_redundant`
+- L106 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_exclusive_output_unchanged`
+- L48 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_expansion_fallback_before_dispatch`
+- L91 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_program_domain_and_padding`
+- L19 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_random_exact`
+- L64 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_rehashed_false_data_rejected`
+- L42 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_repeated_rle_exact`
+- L81 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_rle_expansion_and_noncanonical`
+- L36 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_shift_delta_exact`
+- L99 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_source_domain_and_envelope`
+- L72 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_stale_revision_and_interface`
+- L22 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_structured_exact_real_recipe`
+- L29 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_exactrepresentationtests_test_unique_permutation_compact`
+- L1 G01 `docs_nexus_x10_genesis_test_exact_representation_probe_rationale_1`
+
 ## docs/nexus-x10/merkle.py
 
 - L3–27:0 `run` (FunctionDef)
