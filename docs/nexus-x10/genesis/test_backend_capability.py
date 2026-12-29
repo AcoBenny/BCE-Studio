@@ -1,5 +1,6 @@
 """Contract fixtures only; hosted native model-free witness is a separate CLI run."""
 import hashlib
+import os
 import tempfile
 import time
 import unittest
@@ -168,6 +169,14 @@ class BridgeTests(unittest.TestCase):
                 return receipt()
             with patch.object(b,'ARCHIVE',sha), patch.object(b,'_windows_x64',return_value=True), patch.object(b.u,'capture_host',side_effect=lambda *_:host()), patch.object(b,'_probe_cpu',side_effect=mutate):
                 r=b.bridge(p,p,p)
-            self.assertEqual(r['status'],'HOLD_SOURCE_CHANGED');self.assertEqual(r['registered_capabilities'],0)
+            # Windows C13 native descriptor denies competing writes up front.
+            # POSIX allows the write; full digest/path recheck must reject it.
+            if os.name=='nt':
+                self.assertEqual(r['status'],'HOLD_PERMISSIONERROR')
+                self.assertEqual(archive.read_bytes(),b'unit-only')
+            else:
+                self.assertEqual(r['status'],'HOLD_SOURCE_CHANGED')
+                self.assertEqual(archive.read_bytes(),b'unit-else')
+            self.assertEqual(r['registered_capabilities'],0)
 
 if __name__=='__main__':unittest.main()

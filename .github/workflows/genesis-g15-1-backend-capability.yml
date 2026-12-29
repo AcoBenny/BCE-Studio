@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '9949d931f822b4c5c26955f0c29cf86a3e2dc8b8' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G151-PROBE-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '2d7eb8300101804f32a21730b05ef1500f81a847' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G151-PROBE-REQUEST')
     strategy:
       fail-fast: false
       matrix:
@@ -95,7 +95,7 @@ jobs:
           test "$(git hash-object --no-filters docs/ann/product_runtime.py)" = "5c168ea33b20cff3bbcb33e242b91380b2c0ae89"
           test "$(git hash-object --no-filters docs/ann/product_settings.py)" = "39c7b57107a827b08ce8cb1b30a98434e063b02d"
           test "$(git hash-object --no-filters docs/nexus-x10/genesis/backend_capability.py)" = "bdaefd752c75bee4f5193a2b80c51752091ab0ae"
-          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_backend_capability.py)" = "2199191024e00b097c1dd14d4829412038aa07e4"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_backend_capability.py)" = "01e656d99fbb2d70ff68538aef8278de1a7b6d53"
           echo "G151_CUSTODY=PASS commit=$GITHUB_SHA"
       - name: Linux capability contracts and missing-runtime HOLD
         if: matrix.os == 'ubuntu-24.04'
