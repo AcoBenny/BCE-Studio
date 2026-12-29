@@ -15,6 +15,9 @@
 ## .github/workflows/bce-wq01-wq03-once.yml
 
 
+## .github/workflows/genesis-g16-6r-harness.yml
+
+
 ## .github/workflows/raca-dev007.yml
 
 
@@ -445,6 +448,90 @@
 - L28 G01 `docs_nexus_x10_genesis_exact_cache_rationale_28`
 - L57 G01 `docs_nexus_x10_genesis_exact_cache_rationale_57`
 - L27 G01 `docs_nexus_x10_genesis_exact_cache_subject_id`
+
+## docs/nexus-x10/genesis/harness_endpoint.py
+
+- L63–65:0 `need` (FunctionDef)
+- L68–75:0 `verify_sources` (FunctionDef)
+- L89–94:0 `unique` (FunctionDef)
+- L97–98:0 `nonfinite` (FunctionDef)
+- L101–102:0 `reason` (FunctionDef)
+- L105–134:0 `normalize` (FunctionDef)
+- L137–152:0 `usage` (FunctionDef)
+- L156–163:0 `Lease` (ClassDef)
+- L166–288:0 `Server` (ClassDef)
+- L172–183:4 `Server.__init__` (FunctionDef)
+- L185–193:4 `Server.process_request` (FunctionDef)
+- L195–199:4 `Server.process_request_thread` (FunctionDef)
+- L201–203:4 `Server.handle_error` (FunctionDef)
+- L205–207:4 `Server.configured` (FunctionDef)
+- L209–218:4 `Server.capabilities` (FunctionDef)
+- L220–248:4 `Server.start` (FunctionDef)
+- L250–263:4 `Server.abort` (FunctionDef)
+- L265–271:4 `Server.cancel` (FunctionDef)
+- L273–276:4 `Server.done` (FunctionDef)
+- L278–288:4 `Server.seal` (FunctionDef)
+- L291–495:0 `Handler` (ClassDef)
+- L294–296:4 `Handler.setup` (FunctionDef)
+- L298–299:4 `Handler.log_message` (FunctionDef)
+- L301–302:4 `Handler.send_error` (FunctionDef)
+- L304–307:4 `Handler.header` (FunctionDef)
+- L309–320:4 `Handler.permitted` (FunctionDef)
+- L322–333:4 `Handler.headers_for` (FunctionDef)
+- L335–339:4 `Handler.reply` (FunctionDef)
+- L341–342:4 `Handler.error` (FunctionDef)
+- L344–353:4 `Handler.body` (FunctionDef)
+- L355–368:4 `Handler.do_GET` (FunctionDef)
+- L370–402:4 `Handler.do_POST` (FunctionDef)
+- L404–410:4 `Handler.disconnected` (FunctionDef)
+- L412–495:4 `Handler.turn` (FunctionDef)
+- L417–421:8 `Handler.turn.event` (FunctionDef)
+- L422–427:8 `Handler.turn.chunk` (FunctionDef)
+- L428–432:8 `Handler.turn.fail` (FunctionDef)
+- L498–533:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_harness_endpoint`
+- L291 G01 `docs_nexus_x10_genesis_harness_endpoint_handler`
+- L344 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_body`
+- L404 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_disconnected`
+- L355 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_do_get`
+- L370 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_do_post`
+- L341 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_error`
+- L304 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_header`
+- L322 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_headers_for`
+- L298 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_log_message`
+- L309 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_permitted`
+- L335 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_reply`
+- L301 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_send_error`
+- L294 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_setup`
+- L412 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_turn`
+- L422 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_turn_chunk`
+- L417 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_turn_event`
+- L428 G01 `docs_nexus_x10_genesis_harness_endpoint_handler_turn_fail`
+- L156 G01 `docs_nexus_x10_genesis_harness_endpoint_lease`
+- L498 G01 `docs_nexus_x10_genesis_harness_endpoint_main`
+- L63 G01 `docs_nexus_x10_genesis_harness_endpoint_need`
+- L97 G01 `docs_nexus_x10_genesis_harness_endpoint_nonfinite`
+- L105 G01 `docs_nexus_x10_genesis_harness_endpoint_normalize`
+- L1 G01 `docs_nexus_x10_genesis_harness_endpoint_rationale_1`
+- L106 G01 `docs_nexus_x10_genesis_harness_endpoint_rationale_106`
+- L405 G01 `docs_nexus_x10_genesis_harness_endpoint_rationale_405`
+- L499 G01 `docs_nexus_x10_genesis_harness_endpoint_rationale_499`
+- L101 G01 `docs_nexus_x10_genesis_harness_endpoint_reason`
+- L166 G01 `docs_nexus_x10_genesis_harness_endpoint_server`
+- L250 G01 `docs_nexus_x10_genesis_harness_endpoint_server_abort`
+- L265 G01 `docs_nexus_x10_genesis_harness_endpoint_server_cancel`
+- L209 G01 `docs_nexus_x10_genesis_harness_endpoint_server_capabilities`
+- L205 G01 `docs_nexus_x10_genesis_harness_endpoint_server_configured`
+- L273 G01 `docs_nexus_x10_genesis_harness_endpoint_server_done`
+- L201 G01 `docs_nexus_x10_genesis_harness_endpoint_server_handle_error`
+- L172 G01 `docs_nexus_x10_genesis_harness_endpoint_server_init`
+- L185 G01 `docs_nexus_x10_genesis_harness_endpoint_server_process_request`
+- L195 G01 `docs_nexus_x10_genesis_harness_endpoint_server_process_request_thread`
+- L278 G01 `docs_nexus_x10_genesis_harness_endpoint_server_seal`
+- L220 G01 `docs_nexus_x10_genesis_harness_endpoint_server_start`
+- L89 G01 `docs_nexus_x10_genesis_harness_endpoint_unique`
+- L137 G01 `docs_nexus_x10_genesis_harness_endpoint_usage`
+- L68 G01 `docs_nexus_x10_genesis_harness_endpoint_verify_sources`
 
 ## docs/nexus-x10/genesis/linux_isolated_c17.py
 
