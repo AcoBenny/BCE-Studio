@@ -19,7 +19,7 @@ Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fi
 | III | G12 | Atlas Dynamic scoped cold CPU qualified G12.2b; opaque fields remain |
 | III | G13 | Protected identity NO_CHANGE original route |
 | III | G14 | PASS scoped real native Prefix/KV economic probe G14.2; original product NO_CHANGE |
-| III | G15 | G15R universal resource planner PASS; G15.1 generic capability bridge NEXT; actual GPU economics PARK/NOT_RUN; original policy NO_CHANGE |
+| III | G15 | G15R planner PASS; G15.1 real model-free CPU capability bridge PASS in scope; GPU binding/economics PARK/NOT_RUN; original policy NO_CHANGE |
 | III | G16 | NEXT: optional Atlas Predictive eligibility gate (not yet started) |
 | IV | G17 | NOT_STARTED bounded PROMETHEUS/Genetics |
 | IV | G18 | NOT_STARTED optional compile/fuse |
@@ -27,4 +27,4 @@ Authoritative plan: [GENESIS_ROADMAP_INSTANT.md](GENESIS_ROADMAP_INSTANT.md). Fi
 | IV | G20 | NOT_STARTED adaptive selection |
 | V | G21 | NOT_STARTED matched mixed workload and independent review |
 
-571/571 cumulative final scoped hosted methods. Product route remains unchanged; do not infer speedup/overall qualification from task completion percentages.
+623/623 cumulative final scoped hosted methods. Product route remains unchanged; do not infer speedup/overall qualification from task completion percentages.

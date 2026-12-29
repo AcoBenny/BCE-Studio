@@ -1,0 +1,301 @@
+{
+  "schema": "BCE-GENESIS-G15.1-HOSTED-EVIDENCE-1",
+  "base": "9949d931f822b4c5c26955f0c29cf86a3e2dc8b8",
+  "source_commit": "82bdd96e4ac1c28805fd96c7abbeaefb35e7b492",
+  "source_pins": [
+    {
+      "path": "docs/nexus-x10/genesis/backend_capability.py",
+      "sha": "bdaefd752c75bee4f5193a2b80c51752091ab0ae",
+      "exact": true
+    },
+    {
+      "path": "docs/nexus-x10/genesis/test_backend_capability.py",
+      "sha": "01e656d99fbb2d70ff68538aef8278de1a7b6d53",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/genesis-g15-1-backend-capability.yml",
+      "sha": "7f3b81057d7bae821df23c328142ce6b3e6ffe75",
+      "exact": true
+    },
+    {
+      "path": "docs/nexus-x10/genesis-g15-1-tests.request",
+      "sha": "fa96df7af56e76fd36337c256fb4060e236ea43a",
+      "exact": true
+    }
+  ],
+  "final_run_id": 52520024630,
+  "initial_run": {
+    "id": 52519870073,
+    "source_commit": "2d7eb8300101804f32a21730b05ef1500f81a847",
+    "windows": {
+      "job_id": 162486292563,
+      "passed": 25,
+      "failed": 1,
+      "expected": "HOLD_SOURCE_CHANGED",
+      "observed": "HOLD_PERMISSIONERROR",
+      "cause": "C13 Windows reader denies writes on held archive; native protection upheld",
+      "native_probe": "SKIPPED"
+    },
+    "ubuntu": {
+      "job_id": 162486293006,
+      "passed": 26
+    },
+    "counted": false
+  },
+  "final_jobs": [
+    {
+      "runner": "ubuntu-24.04",
+      "job_id": 162486827386,
+      "tests": 26,
+      "passed": 26,
+      "result": {
+        "authority": false,
+        "gpu": "HOLD_EXACT_DEVICE_AND_MEMORY_BINDING",
+        "model_downloads": 0,
+        "model_loads": 0,
+        "physical_qualification": "NOT_RUN",
+        "product_decision": "NO_CHANGE",
+        "real_dispatches": 0,
+        "registered_capabilities": 0,
+        "schema": "BCE-GENESIS-G15.1-1",
+        "status": "HOLD_RUNTIME_MISSING"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job_id": 162486827663,
+      "tests": 26,
+      "passed": 26,
+      "archive_bytes": 27763086,
+      "archive_origin": "46 existing Git parts via original assemble_custody",
+      "cleanup": "PASS",
+      "result": {
+        "authority": false,
+        "budget_scope": "ACTUAL_OS_SAMPLE_MODEL_PLACEMENT_ESTIMATE_ONLY",
+        "capability": {
+          "api": "CPU",
+          "budget_profile": "A24_F16_CONSERVATIVE",
+          "contexts": [
+            256,
+            512,
+            1024,
+            2048,
+            4096
+          ],
+          "device_sha256": null,
+          "engine_free": null,
+          "evidence": "BACKEND_WITNESSED",
+          "fp16_kv": true,
+          "host_sha256": "d0db9313a73beefa725cd9741759e1938f6136ad0f7fb28536734e05eee3ceec",
+          "kind": "CPU",
+          "max_threads": 4,
+          "os_free": null,
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "sample_ns": 834781000000,
+          "static_suffix": false,
+          "volume_sha256": "165c72c0529de2c8676d9d4ab28906f4e746c18b40e651d241d8221fcdf0328b",
+          "vram_total": null,
+          "witness_sha256": "bc6af8c4327b4656ab443155e4829f211a00f1090f5442a097e895f7e0ac9c60",
+          "work_volume_sha256": "165c72c0529de2c8676d9d4ab28906f4e746c18b40e651d241d8221fcdf0328b"
+        },
+        "elapsed_ns": 19649492900,
+        "gpu": "HOLD_EXACT_DEVICE_AND_MEMORY_BINDING",
+        "host": {
+          "commit": 17845116928,
+          "cores": 4,
+          "cpu_sha256": "d0db9313a73beefa725cd9741759e1938f6136ad0f7fb28536734e05eee3ceec",
+          "hardware_sha256": "d2584e05507aa8e90ba3703d09bb438dde2cbfd33c9c152193ab719d910cbcc4",
+          "origin": "OS_OBSERVED",
+          "ram": 14711623680,
+          "ram_total": 17174360064,
+          "sample_ns": 834781000000,
+          "storage": 157781266432,
+          "volume_sha256": "165c72c0529de2c8676d9d4ab28906f4e746c18b40e651d241d8221fcdf0328b",
+          "work_volume_sha256": "165c72c0529de2c8676d9d4ab28906f4e746c18b40e651d241d8221fcdf0328b"
+        },
+        "model_downloads": 0,
+        "model_loads": 0,
+        "native_witness": {
+          "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+          "authority": false,
+          "guard": {
+            "active_processes_after": 0,
+            "host_before": {
+              "commit": 17819009024,
+              "ram": 14670610432,
+              "ram_total": 17174360064,
+              "system_commit_used": 2442358784
+            },
+            "job_limit_bytes": 2147483648,
+            "model_loads": 0,
+            "status": "HOST_JOB_GUARD_PASS"
+          },
+          "model_downloads": 0,
+          "model_loads": 0,
+          "native": {
+            "allocated_bytes": 1048576,
+            "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+            "authority": false,
+            "backend_free": "RETURNED",
+            "buffer_clear": "RETURNED",
+            "buffer_free": "RETURNED",
+            "devices": [
+              {
+                "index": 0,
+                "kind": "CPU",
+                "memory": {
+                  "free_bytes": 14676688896,
+                  "scope": "GGML_DEVICE_REPORT_NOT_MODEL_BUDGET",
+                  "status": "OBSERVED",
+                  "total_bytes": 17174360064
+                }
+              }
+            ],
+            "dll_sha256": {
+              "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+              "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+              "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+            },
+            "engine_model_budget": "HOLD_MODEL_WORKLOAD_UNQUALIFIED",
+            "gpu_qualification": "NOT_RUN",
+            "llama_backend_free": "RETURNED",
+            "model_loads": 0,
+            "model_residency": "NOT_TESTED",
+            "qualification": "SCOPED_CPU_ABI_ONLY",
+            "real_dispatches": 0,
+            "release": "b13667",
+            "requested_bytes": 1048576,
+            "schema": "BCE-ANN-GGML-NATIVE-PROBE-1",
+            "status": "NATIVE_CPU_ABI_ALLOCATOR_PASS"
+          },
+          "options": {
+            "status": "PINNED_RUNTIME_OPTIONS_PASS",
+            "version_exit": true
+          },
+          "profiles": [
+            [
+              256,
+              1
+            ],
+            [
+              256,
+              2
+            ],
+            [
+              256,
+              3
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              512,
+              1
+            ],
+            [
+              512,
+              2
+            ],
+            [
+              512,
+              3
+            ],
+            [
+              512,
+              4
+            ],
+            [
+              1024,
+              1
+            ],
+            [
+              1024,
+              2
+            ],
+            [
+              1024,
+              3
+            ],
+            [
+              1024,
+              4
+            ],
+            [
+              2048,
+              1
+            ],
+            [
+              2048,
+              2
+            ],
+            [
+              2048,
+              3
+            ],
+            [
+              2048,
+              4
+            ],
+            [
+              4096,
+              1
+            ],
+            [
+              4096,
+              2
+            ],
+            [
+              4096,
+              3
+            ],
+            [
+              4096,
+              4
+            ]
+          ],
+          "real_dispatches": 0,
+          "release": "b13667",
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "schema": "BCE-GENESIS-G15.1-1",
+          "status": "CPU_NATIVE_MODEL_FREE_PASS"
+        },
+        "other_apis": "HOLD_NO_QUALIFIED_CAPABILITY_PROVIDER",
+        "physical_qualification": "NOT_RUN",
+        "plan": null,
+        "product_decision": "NO_CHANGE",
+        "profile_scope": "PARSER_ONLY_NO_MODEL_LOAD",
+        "real_dispatches": 0,
+        "registered_capabilities": 1,
+        "schema": "BCE-GENESIS-G15.1-1",
+        "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+        "vulkan_archive_present": false,
+        "worker_released": true
+      }
+    }
+  ],
+  "new_final_test_executions": 52,
+  "previous": 571,
+  "cumulative": 623,
+  "local_regression": {
+    "g15r": 16,
+    "bridge": 26,
+    "counted": false
+  },
+  "model_free_profile_parser_successes": 20,
+  "real_model_downloads": 0,
+  "real_model_loads": 0,
+  "real_dispatches": 0,
+  "scope": "WINDOWS_X64_CPU_NATIVE_MODEL_FREE_ONLY",
+  "physical_qualification": "NOT_RUN",
+  "budget": {
+    "policy": "FREE_FIRST",
+    "standard_public_jobs": 5,
+    "expected_incremental_usd": 0,
+    "actual_billing": "UNAVAILABLE",
+    "paid_fallback": false,
+    "ceiling_usd": 5
+  },
+  "product_decision": "NO_CHANGE"
+}
