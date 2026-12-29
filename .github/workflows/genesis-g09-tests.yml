@@ -1,0 +1,78 @@
+name: GENESIS G09 ELRAM streaming economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g09-tests.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g09-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  streaming:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G09-TEST-REQUEST')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-009/adaptive.py
+            /research/bce-executable-memory/BCE-009/core.py
+            /research/bce-executable-memory/BCE-009/genesis.py
+            /research/bce-executable-memory/BCE-009/runtime.py
+            /research/bce-executable-memory/BCE-012/bridge.py
+            /research/bce-executable-memory/BCE-011-D/supervisor.py
+            /research/bce-executable-memory/BCE-011-D/serve.py
+            /docs/nexus-x10/genesis/elram_streaming_probe.py
+            /docs/nexus-x10/genesis/test_elram_streaming_probe.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g09-tests.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and experimental custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g09-tests.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/adaptive.py)" = "d961fa9efd188f6ac949221ad47f2795586b5810"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/core.py)" = "c41c048b547883b116f05de2e722a5a97b44180a"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/genesis.py)" = "2362cde6eb68a987254ab389e074b4684313a61c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-009/runtime.py)" = "9f2f6dbbb6e1cd150e4e9250ccd70042a9e0faf1"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-012/bridge.py)" = "cf07b124c6a49dfe66dd5f841683d65def8b62a1"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-011-D/supervisor.py)" = "ad21864374ff82e754ae23034c0e3a3cb8848682"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-011-D/serve.py)" = "a877b55aad095fd28414c2357db0fcac093dc351"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/elram_streaming_probe.py)" = "f248a90bf3ea950dfdf8efd98e5cfcf3b4445450"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_elram_streaming_probe.py)" = "ebc964c03094de67564c1d7d09a7d40ceec8652e"
+          echo "G09_CUSTODY=PASS commit=$GITHUB_SHA files=9"
+          sha256sum docs/nexus-x10/genesis/elram_streaming_probe.py docs/nexus-x10/genesis/test_elram_streaming_probe.py
+      - name: Focused adversarial tests Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: python3 -B -m unittest discover -s docs/nexus-x10/genesis -p test_elram_streaming_probe.py -v
+      - name: Exact matched full lifecycle trials Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: python3 -B -u docs/nexus-x10/genesis/elram_streaming_probe.py
+      - name: Focused adversarial tests Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_elram_streaming_probe.py -v
+          exit $LASTEXITCODE
+      - name: Exact matched full lifecycle trials Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -3.12 -B -u docs/nexus-x10/genesis/elram_streaming_probe.py
+          exit $LASTEXITCODE
