@@ -1,0 +1,137 @@
+name: GENESIS G16.4 Linux native isolated C17 admission
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-4-isolated-admission.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g164-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '927fc5bb636be703c437b6dd15fadf3329cec651' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G164-ISOLATED-ADMISSION')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/brain_container.py
+            /research/bce-executable-memory/BCE-FCR015/llama_decoder.py
+            /research/bce-executable-memory/BCE-FCR015/neural_generation.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/mb2-neural/c15/tiny-mixed.bcebrain
+            /research/mb2-neural/c15/test_decoder.py
+            /research/mb2-neural/c13/test_inspector.py
+            /research/mb2-neural/c17/scale_fixture.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /docs/ann/alpha_pilot.py
+            /docs/ann/backend_bridge.py
+            /docs/ann/ggml_native_probe.py
+            /docs/ann/gpu_offload.py
+            /docs/ann/hardware_discovery.py
+            /docs/ann/hardware_governor.py
+            /docs/ann/local_preflight.py
+            /docs/ann/local_registration.py
+            /docs/ann/model_map.py
+            /docs/ann/navigator.py
+            /docs/ann/pilot_qualification.py
+            /docs/ann/policy_memory.py
+            /docs/ann/product_chat.py
+            /docs/ann/product_observations.py
+            /docs/ann/product_settings.py
+            /docs/ann/provider_observer.py
+            /docs/ann/real_model_probe.py
+            /docs/ann/test_model_map.py
+            /docs/nexus-x10/genesis/atlas_adapter.py
+            /docs/nexus-x10/genesis/neural_memory.py
+            /docs/nexus-x10/genesis/test_atlas_dynamic.py
+            /docs/nexus-x10/genesis/test_universal_placement.py
+            /docs/nexus-x10/genesis/test_neural_memory.py
+            /docs/nexus-x10/genesis/atlas_dynamic.py
+            /docs/nexus-x10/genesis/universal_placement.py
+            /docs/nexus-x10/genesis/atlas_c17.py
+            /docs/nexus-x10/genesis/test_atlas_c17.py
+            /docs/nexus-x10/genesis/neural_memory_blocker_probe.py
+            /docs/nexus-x10/genesis/linux_isolated_c17.py
+            /docs/nexus-x10/genesis/test_linux_isolated_c17.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-4-isolated-admission.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-4-isolated-admission.request)"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/adaptive_decoder.py)" = "b405ff3243f6110e5954a510e38f81c4ee9a0177"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/brain_container.py)" = "21d9c56927b490a0415c8a317b9881470fc9e788"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/llama_decoder.py)" = "27b90d4d6a1c003675b063cf05a2587595562ae7"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/neural_generation.py)" = "5cf57801755276a069d21caf08b45a0f8901d1e9"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/conversion_contracts.py)" = "d19ef6d389678bd569a38ba08ce5508eadd4fa90"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-FCR015/gguf_inspector.py)" = "3859ccc29bf6a1063ad02adb105f559f537369ab"
+          test "$(git hash-object --no-filters research/mb2-neural/c15/tiny-mixed.bcebrain)" = "99fb947c8736aa2b95737cea863189a1d19c54db"
+          test "$(git hash-object --no-filters research/mb2-neural/c15/test_decoder.py)" = "0656696c91242f521ce5f0058acbc8d1f4909947"
+          test "$(git hash-object --no-filters research/mb2-neural/c13/test_inspector.py)" = "89ec4d5b37da7dc4b895b260d3e40127d028f5e3"
+          test "$(git hash-object --no-filters research/mb2-neural/c17/scale_fixture.py)" = "7eca7268fa9b79365da778ee4214755c4037f357"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cog004_resources.py)" = "0588f2b4fbd701359d3bdf54003e6a7e911df44c"
+          test "$(git hash-object --no-filters research/bce-executable-memory/BCE-RACA/cognitive_frames.py)" = "f4238cf7906686ed938fa147f41e2f2f8d7774fb"
+          test "$(git hash-object --no-filters docs/ann/alpha_pilot.py)" = "50f3d8379797fb68c2cc45154233910876a25265"
+          test "$(git hash-object --no-filters docs/ann/backend_bridge.py)" = "28ba1bbd52ea6f81a1a3343fa89077afbe7b99bf"
+          test "$(git hash-object --no-filters docs/ann/ggml_native_probe.py)" = "a109825a79ad60a630ecdc2f5808f80d759d712c"
+          test "$(git hash-object --no-filters docs/ann/gpu_offload.py)" = "6a5ed5b7648ff07a41f1ccf58b775ed5f9dc18ac"
+          test "$(git hash-object --no-filters docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object --no-filters docs/ann/hardware_governor.py)" = "749525eb07149498352f54d41f76926961519d44"
+          test "$(git hash-object --no-filters docs/ann/local_preflight.py)" = "71787f0a374683de3f247b43c7054e36a5112e96"
+          test "$(git hash-object --no-filters docs/ann/local_registration.py)" = "ff57e8581b4f68e1fc08368bb2c2efdd8e043afc"
+          test "$(git hash-object --no-filters docs/ann/model_map.py)" = "c08a1277bf2d00118c10cb518f98514afe995e23"
+          test "$(git hash-object --no-filters docs/ann/navigator.py)" = "f563cb2f126b45e72bb73fe76d836db0357a5278"
+          test "$(git hash-object --no-filters docs/ann/pilot_qualification.py)" = "c1660d72e341f540079ab29c265be7b653e0945d"
+          test "$(git hash-object --no-filters docs/ann/policy_memory.py)" = "a2bd068dd9d0e44ba6118f0fead93752e40ff93b"
+          test "$(git hash-object --no-filters docs/ann/product_chat.py)" = "473a9708dfee53e651fc99bb23f91552713ef629"
+          test "$(git hash-object --no-filters docs/ann/product_observations.py)" = "a80a45ed1740f37d8ae223acf4fa882ff48ee9a9"
+          test "$(git hash-object --no-filters docs/ann/product_settings.py)" = "39c7b57107a827b08ce8cb1b30a98434e063b02d"
+          test "$(git hash-object --no-filters docs/ann/provider_observer.py)" = "3cd4d3b7c3f5f04bed87ba0f15eac28d1851d34b"
+          test "$(git hash-object --no-filters docs/ann/real_model_probe.py)" = "5fcd8050c1e8ac7442a4d79e485aabec440ca9db"
+          test "$(git hash-object --no-filters docs/ann/test_model_map.py)" = "d803d30ced6a12ba6cd00a6de72c079a742b9056"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_adapter.py)" = "4a964b01c74a931bba10da8fab88de5513d8b511"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory.py)" = "c275f07b96cead81c5afafb644da4e14551863f1"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_dynamic.py)" = "e11b3b64c1fff556aaf16b6ea7cb8f50d8a3ffd2"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_universal_placement.py)" = "2a1077aa960e14397efc6fd204d41a67cc578c4d"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_neural_memory.py)" = "ef7862e9bd72968915720bbf7933ba02f70dc592"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_dynamic.py)" = "043cfba4560b4c273575c06f7b1f91f4a71335b8"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/universal_placement.py)" = "d836f298d345a1fc42b158a5bcaf6daefff0853f"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/atlas_c17.py)" = "7cfd0fec8fcf080a7ba19173cd0f110e248c5ce8"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_atlas_c17.py)" = "35608340b2413e3a060bed6746efeacdf10062a1"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/neural_memory_blocker_probe.py)" = "98530b70150365f24f99fb1ce171310f8ea2fb65"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/linux_isolated_c17.py)" = "eaf332ed661f8f95f4f6b762a32695afe301245d"
+          test "$(git hash-object --no-filters docs/nexus-x10/genesis/test_linux_isolated_c17.py)" = "c4d86ba95a266cbb054e9da22e7e9baa3cf06dc8"
+          echo "G164_CUSTODY=PASS commit=$GITHUB_SHA"
+      - name: Qualify native owned worker and Atlas contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 --version
+          python3.12 -m venv "$RUNNER_TEMP/g164-venv"
+          py="$RUNNER_TEMP/g164-venv/bin/python"
+          "$py" -m pip install --only-binary=:all: --no-deps numpy==2.3.5
+          "$py" -B -m unittest discover -s docs/nexus-x10/genesis -p test_linux_isolated_c17.py -v
+          "$py" -B docs/nexus-x10/genesis/linux_isolated_c17.py
