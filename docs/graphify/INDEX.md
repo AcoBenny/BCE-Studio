@@ -8,7 +8,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 | Group | Nodes |
 |---|---:|
 | app | 664 |
-| docs | 2350 |
+| docs | 2365 |
 | research/bce-executable-memory/BCE-008 | 26 |
 | research/bce-executable-memory/BCE-008-B | 88 |
 | research/bce-executable-memory/BCE-008-C | 156 |
@@ -246,6 +246,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/prefix_kv_probe.py` — 21 / 60
 - `docs/nexus-x10/genesis/protected_identity_probe.py` — 30 / 88
 - `docs/nexus-x10/genesis/ripple_invalidation.py` — 5 / 14
+- `docs/nexus-x10/genesis/stories260k_probe.py` — 8 / 29
 - `docs/nexus-x10/genesis/test_atlas_adapter.py` — 34 / 104
 - `docs/nexus-x10/genesis/test_atlas_c17.py` — 31 / 75
 - `docs/nexus-x10/genesis/test_atlas_detached_launcher.py` — 8 / 23
@@ -268,6 +269,7 @@ Use exact source paths and node IDs; confirm inferred edges in source.
 - `docs/nexus-x10/genesis/test_prefix_kv_probe.py` — 14 / 42
 - `docs/nexus-x10/genesis/test_protected_identity_probe.py` — 22 / 68
 - `docs/nexus-x10/genesis/test_ripple_invalidation.py` — 36 / 180
+- `docs/nexus-x10/genesis/test_stories260k_probe.py` — 7 / 14
 - `docs/nexus-x10/genesis/test_universal_placement.py` — 23 / 114
 - `docs/nexus-x10/genesis/test_warm_counter_probe.py` — 15 / 41
 - `docs/nexus-x10/genesis/universal_placement.py` — 29 / 67

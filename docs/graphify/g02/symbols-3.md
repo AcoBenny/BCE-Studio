@@ -613,6 +613,23 @@
 - L67 G01 `docs_nexus_x10_genesis_protected_identity_probe_rationale_67`
 - L198 G01 `docs_nexus_x10_genesis_protected_identity_probe_timed`
 
+## docs/nexus-x10/genesis/stories260k_probe.py
+
+- L29–40:0 `source_check` (FunctionDef)
+- L43–50:0 `StoriesReader` (ClassDef)
+- L44–50:4 `StoriesReader._bind` (FunctionDef)
+- L53–54:0 `_provider` (FunctionDef)
+- L57–153:0 `run` (FunctionDef)
+- L113–122:8 `run.factory` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_stories260k_probe`
+- L53 G01 `docs_nexus_x10_genesis_stories260k_probe_provider`
+- L1 G01 `docs_nexus_x10_genesis_stories260k_probe_rationale_1`
+- L57 G01 `docs_nexus_x10_genesis_stories260k_probe_run`
+- L113 G01 `docs_nexus_x10_genesis_stories260k_probe_run_factory`
+- L29 G01 `docs_nexus_x10_genesis_stories260k_probe_source_check`
+- L43 G01 `docs_nexus_x10_genesis_stories260k_probe_storiesreader`
+- L44 G01 `docs_nexus_x10_genesis_stories260k_probe_storiesreader_bind`
+
 ## docs/nexus-x10/genesis/test_carrier_demand.py
 
 - L14–14:0 `h` (FunctionDef)
@@ -876,6 +893,21 @@
 - L37 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes_init`
 - L38 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_tap_frames_same_bytes_readline`
 - L32 G01 `docs_nexus_x10_genesis_test_prefix_kv_probe_contracttests_test_token_types_and_lcp`
+
+## docs/nexus-x10/genesis/test_stories260k_probe.py
+
+- L10–37:0 `Refusals` (ClassDef)
+- L11–15:4 `Refusals.test_explicit_authorization` (FunctionDef)
+- L17–22:4 `Refusals.test_wrong_size` (FunctionDef)
+- L24–30:4 `Refusals.test_exact_size_wrong_content` (FunctionDef)
+- L32–37:4 `Refusals.test_original_fixture_allowlist_unchanged` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_stories260k_probe`
+- L1 G01 `docs_nexus_x10_genesis_test_stories260k_probe_rationale_1`
+- L10 G01 `docs_nexus_x10_genesis_test_stories260k_probe_refusals`
+- L24 G01 `docs_nexus_x10_genesis_test_stories260k_probe_refusals_test_exact_size_wrong_content`
+- L11 G01 `docs_nexus_x10_genesis_test_stories260k_probe_refusals_test_explicit_authorization`
+- L32 G01 `docs_nexus_x10_genesis_test_stories260k_probe_refusals_test_original_fixture_allowlist_unchanged`
+- L17 G01 `docs_nexus_x10_genesis_test_stories260k_probe_refusals_test_wrong_size`
 
 ## docs/nexus-x10/genesis/test_warm_counter_probe.py
 
