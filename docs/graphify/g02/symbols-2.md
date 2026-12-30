@@ -36,6 +36,9 @@
 ## .github/workflows/genesis-g12-2b-membership.yml
 
 
+## .github/workflows/genesis-g16-10r-preflight.yml
+
+
 ## .github/workflows/genesis-g16-4-isolated-admission.yml
 
 
@@ -663,6 +666,67 @@
 - L45 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_rationale_45`
 - L28 G01 `docs_nexus_x10_genesis_benchmark_exact_cache_request`
 
+## docs/nexus-x10/genesis/native_preflight_economics.py
+
+- L29–31:0 `require` (FunctionDef)
+- L34–63:0 `Ledger` (ClassDef)
+- L35–36:4 `Ledger.__init__` (FunctionDef)
+- L38–57:4 `Ledger.call` (FunctionDef)
+- L59–63:4 `Ledger.wrap` (FunctionDef)
+- L61–62:8 `Ledger.wrap.timed` (FunctionDef)
+- L66–68:0 `install` (FunctionDef)
+- L71–75:0 `read_receipt` (FunctionDef)
+- L78–82:0 `write_receipt` (FunctionDef)
+- L85–94:0 `verify_ledger` (FunctionDef)
+- L97–108:0 `load` (FunctionDef)
+- L111–116:0 `identity_hooks` (FunctionDef)
+- L114–115:4 `identity_hooks.traced` (FunctionDef)
+- L119–128:0 `command_phase` (FunctionDef)
+- L131–147:0 `parent_hooks` (FunctionDef)
+- L141–142:4 `parent_hooks.run` (FunctionDef)
+- L143–146:4 `parent_hooks.discover_traced` (FunctionDef)
+- L150–171:0 `worker_hooks` (FunctionDef)
+- L160–164:4 `worker_hooks.sample_traced` (FunctionDef)
+- L167–170:4 `worker_hooks.run_traced` (FunctionDef)
+- L174–186:0 `worker` (FunctionDef)
+- L189–193:0 `traced_argv` (FunctionDef)
+- L196–221:0 `trace_transport` (FunctionDef)
+- L198–216:4 `trace_transport.transport_run` (FunctionDef)
+- L224–240:0 `scope` (FunctionDef)
+- L243–276:0 `measure` (FunctionDef)
+- L279–295:0 `summarize` (FunctionDef)
+- L298–310:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_native_preflight_economics`
+- L119 G01 `docs_nexus_x10_genesis_native_preflight_economics_command_phase`
+- L111 G01 `docs_nexus_x10_genesis_native_preflight_economics_identity_hooks`
+- L114 G01 `docs_nexus_x10_genesis_native_preflight_economics_identity_hooks_traced`
+- L66 G01 `docs_nexus_x10_genesis_native_preflight_economics_install`
+- L34 G01 `docs_nexus_x10_genesis_native_preflight_economics_ledger`
+- L38 G01 `docs_nexus_x10_genesis_native_preflight_economics_ledger_call`
+- L35 G01 `docs_nexus_x10_genesis_native_preflight_economics_ledger_init`
+- L59 G01 `docs_nexus_x10_genesis_native_preflight_economics_ledger_wrap`
+- L61 G01 `docs_nexus_x10_genesis_native_preflight_economics_ledger_wrap_timed`
+- L97 G01 `docs_nexus_x10_genesis_native_preflight_economics_load`
+- L298 G01 `docs_nexus_x10_genesis_native_preflight_economics_main`
+- L243 G01 `docs_nexus_x10_genesis_native_preflight_economics_measure`
+- L131 G01 `docs_nexus_x10_genesis_native_preflight_economics_parent_hooks`
+- L143 G01 `docs_nexus_x10_genesis_native_preflight_economics_parent_hooks_discover_traced`
+- L141 G01 `docs_nexus_x10_genesis_native_preflight_economics_parent_hooks_run`
+- L1 G01 `docs_nexus_x10_genesis_native_preflight_economics_rationale_1`
+- L71 G01 `docs_nexus_x10_genesis_native_preflight_economics_read_receipt`
+- L29 G01 `docs_nexus_x10_genesis_native_preflight_economics_require`
+- L224 G01 `docs_nexus_x10_genesis_native_preflight_economics_scope`
+- L279 G01 `docs_nexus_x10_genesis_native_preflight_economics_summarize`
+- L196 G01 `docs_nexus_x10_genesis_native_preflight_economics_trace_transport`
+- L198 G01 `docs_nexus_x10_genesis_native_preflight_economics_trace_transport_transport_run`
+- L189 G01 `docs_nexus_x10_genesis_native_preflight_economics_traced_argv`
+- L85 G01 `docs_nexus_x10_genesis_native_preflight_economics_verify_ledger`
+- L174 G01 `docs_nexus_x10_genesis_native_preflight_economics_worker`
+- L150 G01 `docs_nexus_x10_genesis_native_preflight_economics_worker_hooks`
+- L167 G01 `docs_nexus_x10_genesis_native_preflight_economics_worker_hooks_run_traced`
+- L160 G01 `docs_nexus_x10_genesis_native_preflight_economics_worker_hooks_sample_traced`
+- L78 G01 `docs_nexus_x10_genesis_native_preflight_economics_write_receipt`
+
 ## docs/nexus-x10/genesis/test_backend_capability.py
 
 - L17–18:0 `host` (FunctionDef)
@@ -752,6 +816,45 @@
 - L54 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reject_forged_proof_and_negative_proof`
 - L47 G01 `docs_nexus_x10_genesis_test_native_batch_probe_probetests_test_reject_partial_reordered_or_fabricated_answer`
 - L1 G01 `docs_nexus_x10_genesis_test_native_batch_probe_rationale_1`
+
+## docs/nexus-x10/genesis/test_native_preflight_economics.py
+
+- L12–107:0 `EconomicsTests` (ClassDef)
+- L13–20:4 `EconomicsTests.test_exact_nested_accounting` (FunctionDef)
+- L22–29:4 `EconomicsTests.test_original_exception_propagates` (FunctionDef)
+- L25–25:8 `EconomicsTests.test_original_exception_propagates.bad` (FunctionDef)
+- L31–36:4 `EconomicsTests.test_wrapped_once` (FunctionDef)
+- L34–34:8 `EconomicsTests.test_wrapped_once.f` (FunctionDef)
+- L38–40:4 `EconomicsTests.test_invalid_clock_balance_refused` (FunctionDef)
+- L42–48:4 `EconomicsTests.test_transport_preserves_interpreter_flags_and_arguments` (FunctionDef)
+- L50–55:4 `EconomicsTests.test_transport_rejects_different_worker_or_flags` (FunctionDef)
+- L57–60:4 `EconomicsTests.test_command_separation` (FunctionDef)
+- L62–69:4 `EconomicsTests.test_receipt_exclusive_and_bounded` (FunctionDef)
+- L71–76:4 `EconomicsTests.test_refusal_status_preserved` (FunctionDef)
+- L78–82:4 `EconomicsTests.fixture_rows` (FunctionDef)
+- L84–90:4 `EconomicsTests.test_summary_never_promotes_authority` (FunctionDef)
+- L92–99:4 `EconomicsTests.test_missing_trace_and_refusal_not_pass` (FunctionDef)
+- L101–104:4 `EconomicsTests.test_differing_scope_not_parity` (FunctionDef)
+- L106–107:4 `EconomicsTests.test_incomplete_trial_matrix_refused` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_native_preflight_economics`
+- L12 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests`
+- L78 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_fixture_rows`
+- L57 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_command_separation`
+- L101 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_differing_scope_not_parity`
+- L13 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_exact_nested_accounting`
+- L106 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_incomplete_trial_matrix_refused`
+- L38 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_invalid_clock_balance_refused`
+- L92 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_missing_trace_and_refusal_not_pass`
+- L22 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_original_exception_propagates`
+- L25 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_original_exception_propagates_bad`
+- L62 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_receipt_exclusive_and_bounded`
+- L71 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_refusal_status_preserved`
+- L84 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_summary_never_promotes_authority`
+- L42 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_transport_preserves_interpreter_flags_and_arguments`
+- L50 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_transport_rejects_different_worker_or_flags`
+- L31 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_wrapped_once`
+- L34 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_economicstests_test_wrapped_once_f`
+- L1 G01 `docs_nexus_x10_genesis_test_native_preflight_economics_rationale_1`
 
 ## docs/nexus-x10/genesis/test_neural_memory.py
 
