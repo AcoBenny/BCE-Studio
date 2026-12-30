@@ -164,6 +164,7 @@ class Lease:
 
 
 class Server(ThreadingHTTPServer):
+    success_status = "PILOT_COMPLETION_RELEASE_PASS"
     allow_reuse_address = False
     daemon_threads = False
     block_on_close = True
@@ -449,7 +450,7 @@ class Handler(BaseHTTPRequestHandler):
                 if lease.cancelled:
                     fail("HOLD_CANCELLED")
                     return
-                if stream and status in ("EXECUTION_PENDING", "PILOT_COMPLETION_RELEASE_PASS"):
+                if stream and status in ("EXECUTION_PENDING", server.success_status):
                     current = t.get("stream_text")
                     need(type(current) is str and current.startswith(observed)
                          and len(current.encode("utf-8")) <= MAX_TEXT, "HOLD_STREAM_REVISION")
@@ -457,7 +458,7 @@ class Handler(BaseHTTPRequestHandler):
                         event(chunk({"content":current[len(observed):]}))
                         observed = current
                 if status != "EXECUTION_PENDING" and not server.controller.busy():
-                    if status != "PILOT_COMPLETION_RELEASE_PASS":
+                    if status != server.success_status:
                         fail(reason(status))
                         return
                     # Check stream equality before sealing the terminal response.
