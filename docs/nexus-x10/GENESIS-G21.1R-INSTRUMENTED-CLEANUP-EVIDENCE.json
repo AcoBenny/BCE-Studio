@@ -1,0 +1,88 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "456b761502d61c601f15a20ec629a364a76d5023",
+  "source": "924ad2e8c56ca0b4e8fbc0097551976b679f89a9",
+  "graph_parent": "01f81cd48cff405e348454ec7d3d302f5b5fb7ec",
+  "marker": "670a6927396d1d582323226f883e0c11adfb80a4",
+  "run": 52817774210,
+  "job": 163495498513,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52817774210/job/163495498513",
+  "runner": "windows-2022",
+  "attempt": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "scope": "One real nonstreaming gateway completion and original owner cleanup. Counts classify entries by name after cleanup. No contents read by the observer. No attribution to earlier runs.",
+  "receipts": {
+    "G211R_CLEANUP_LINEAGE": "PASS",
+    "G211R_CLEANUP_CUSTODY": "PASS",
+    "G211R_CLEANUP_OBSERVER": {
+      "calls": 1,
+      "cleanup": false,
+      "credentials": {
+        "api": "ABSENT",
+        "owner": "ABSENT"
+      },
+      "directories": {
+        "policy": {
+          "lock": 1,
+          "other": 0,
+          "report": 1,
+          "state": "PRESENT"
+        },
+        "session": {
+          "lock": 0,
+          "other": 1,
+          "report": 0,
+          "state": "PRESENT"
+        },
+        "work": {
+          "state": "ABSENT"
+        },
+        "workspace": {
+          "lock": 0,
+          "other": 1,
+          "report": 0,
+          "state": "PRESENT"
+        }
+      },
+      "errors": 0,
+      "operations": {
+        "api.acl": "RETURNED",
+        "api.identity": "MATCH",
+        "api.parent_acl": "RETURNED",
+        "api.remove": "RETURNED",
+        "api.unlink": "RETURNED",
+        "owner.acl": "RETURNED",
+        "owner.identity": "MATCH",
+        "owner.parent_acl": "RETURNED",
+        "owner.remove": "RETURNED",
+        "owner.unlink": "RETURNED",
+        "policy.chain": "RETURNED",
+        "policy.rmdir": "NOT_EMPTY",
+        "session.acl": "RETURNED",
+        "session.rmdir": "NOT_EMPTY",
+        "work.chain": "RETURNED",
+        "work.rmdir": "RETURNED",
+        "workspace.chain": "RETURNED",
+        "workspace.rmdir": "NOT_EMPTY"
+      }
+    },
+    "G211R_CLEANUP_EXIT": {
+      "absence_confirmed": true,
+      "cleanup_confirmed": false,
+      "credentials": {
+        "api": "ABSENT",
+        "owner": "ABSENT"
+      },
+      "decision": "HOLD",
+      "first_failure": "policy.rmdir",
+      "owner_cleanup": "HOLD_RESIDUAL",
+      "owner_exit": 2,
+      "release_confirmed": true,
+      "shutdown_accepted": true,
+      "turn_confirmed": true
+    },
+    "G211R_DISPOSAL": "WITHHELD"
+  }
+}

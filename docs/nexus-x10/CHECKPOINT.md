@@ -8,6 +8,26 @@ One nonstreaming loopback CPU turn is necessary to reach both the original polic
 
 Six new Cloud integration tests passed on temporary fixture entries, including nested failure ordering, both credential outcomes and redaction. These tests cover the original Python cleanup sequence with a fixture ACL boundary. Windows results remain separate. G01 excludes probe helpers. G02 admits the new workflow.
 
+### Windows result — first failure identified, HOLD_RESIDUAL
+
+[Run 52817774210, job 163495498513](https://github.com/AcoBenny/BCE-Studio/actions/runs/52817774210/job/163495498513) completed failure. [Sanitized receipts](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json), blob `d5efcc125293455b806f315a614bbe767bceb441`. One windows-2022 job, attempt 1, no retry. Exact source `924ad2e8c56ca0b4e8fbc0097551976b679f89a9`, Graphify parent `01f81cd48cff405e348454ec7d3d302f5b5fb7ec`, marker `670a6927396d1d582323226f883e0c11adfb80a4`. Pre-marker Graphify checks and GitHub readback passed. G01 retained 808 admitted files. G02 indexed one new workflow and reused 988 entries, total 989. G01/G02 receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `6d41b34e6fcae2e55bddebc35f494c95f80a1b73`.
+
+Lineage and custody passed. One cold turn, original native release and authenticated owner shutdown confirmed. One observed cleanup, zero observer errors, 18 operation outcomes reconciled against the [original cleanup order](genesis/portable_service.py#L123).
+
+| Operation | Observed outcome |
+| --- | --- |
+| Session, parent and credential ACL checks | All returned normally |
+| API and owner identities | Both matched their original tuples |
+| API and owner unlink and removal | All returned normally. Child and parent independently observed both files absent |
+| Work directory | Removed, absence observed |
+| Policy directory | First failure at `policy.rmdir` with `NOT_EMPTY`. The later scan counted one regular `ann-policy.lock`, one regular entry matching the observation-report name pattern and zero other entries |
+| Workspace and session | Both subsequent rmdir calls returned `NOT_EMPTY`. One remaining entry in each directory |
+| Final owner status | Cleanup false, exit 2, HOLD_RESIDUAL. Temporary disposal withheld |
+
+The demonstrated obstruction in this job was a nonempty policy directory. [Policy Memory](../ann/policy_memory.py#L141) can unlock and close its descriptor while retaining a file. [Observation export](../ann/product_controller.py#L442) can leave a report. The later name counts establish neither an active lock nor the report contents, provenance or integrity. The exact residual in run 52812340241 remains unknown. No forced deletion, ACL change or inference retry. All previous scoped results retained. Full qualification remains HOLD.
+
+Next product action is to separate policy and observation retention from temporary session cleanup in a reviewed experimental candidate. Preserve identity checks, explicit ownership and refusal to delete unknown entries. Keep native cancellation separate.
+
 ## G21.1R — residual cleanup diagnosis (2026-12-30)
 
 Anchor `74c847e0915f71b600dc0dbb4dd9259372d98012`. [Source and log findings](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Job 163477030687 of run 52812340241 attempted owner cleanup, which failed. The individual operation is unknown. The probe short-circuited both credential existence checks. Lock-file and observation-report residue remain conditional. No artifact supplied the missing states. **HOLD_RELEASE_OR_CLEANUP** retained.
