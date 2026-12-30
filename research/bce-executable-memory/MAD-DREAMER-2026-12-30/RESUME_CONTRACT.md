@@ -9,3 +9,6 @@ Read E01_DESIGN_FREEZE.md and MD-RC02-05_CONVERGENCE.md. No replay. Next RC07 re
 
 ## Current resume override | MD-RC07
 Read MD-RC07_FINAL_REVIEW.md and E01_DESIGN_FREEZE.md; retain RC01–06 evidence. Await owner authorization for one bounded preparation batch, otherwise PARK. No replay, new engine, execution, CI, costs or merge. Independent review remains HOLD. If actual BCE reuse infeasible, PARK rather than replace core.
+
+## Current resume override | MD-E01-P01
+PARK E01. Read MD-E01-P01_PREPARATION_DECISION.md. No further conceptual loop or preparation without material change and owner authorization. No execution, CI, costs or merge.
