@@ -1,0 +1,111 @@
+name: GENESIS G16.9R Windows portable harness delivery
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-9r-delivery.request]
+permissions:
+  contents: write
+concurrency:
+  group: genesis-g169r-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  delivery:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '6c897b23ab359146f20ec7888763261b8f405c71' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G169R-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 18
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/*.py
+            /docs/ann/runtime-assets/cpu.b13667.part.*
+            /docs/ann/runtime-assets/LICENSE-llama.cpp.txt
+            /docs/ann/runtime-assets/.gitattributes
+            /.gitattributes
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/*.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-9r-delivery.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and branch custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-9r-delivery.request)"
+          git diff --exit-code HEAD^ HEAD -- research/ docs/ann/ app/ docs/nexus-x10/genesis/resource_harness_endpoint.py docs/nexus-x10/genesis/harness_endpoint.py docs/nexus-x10/genesis/warm_harness_endpoint.py docs/nexus-x10/genesis/universal_placement.py docs/nexus-x10/genesis/backend_capability.py
+          git diff --exit-code HEAD -- research/ docs/ann/ docs/nexus-x10/genesis/
+          echo G169R_SOURCE_CUSTODY=PASS
+      - name: Build from exact custody and test clean extracted portable launch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:G169R_OUT = Join-Path $env:RUNNER_TEMP "BCE Genesis G169R-$env:GITHUB_RUN_ID"
+          py -3.12 --version
+          py -3.12 -B docs/nexus-x10/genesis/build_portable_harness.py --out $env:G169R_OUT --source $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Portable build HOLD' }
+          $log = Join-Path $env:G169R_OUT 'windows-tests.log'
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_portable_harness.py -v 2>&1 | Tee-Object -FilePath $log
+          if ($LASTEXITCODE -ne 0) { throw 'Windows portable qualification HOLD' }
+          $text = Get-Content -LiteralPath $log -Raw
+          if ($text -notmatch 'Ran 15 tests' -or $text -notmatch '(?m)^OK\s*$' -or $text -match 'skipped=') { throw 'Unexpected test count or skipped tests' }
+          $native = (Get-Content -LiteralPath $log | Where-Object { $_ -match '^BCE_PACKAGED_NATIVE ' })
+          if (@($native).Count -ne 1 -or $text -notmatch 'G169R_PACKAGED_HTTP_NO_MODEL=PASS dispatches=0' -or $text -notmatch 'G169R_PACKAGED_INVALID_GGUF=PASS dispatches=0') { throw 'Native or HTTP evidence HOLD' }
+          $p = Join-Path $env:G169R_OUT 'build-evidence.json'
+          $e = Get-Content -LiteralPath $p -Raw | ConvertFrom-Json
+          $e | Add-Member NoteProperty windows_tests 15
+          $e | Add-Member NoteProperty windows_passed 15
+          $e | Add-Member NoteProperty packaged_native ($native.Substring('BCE_PACKAGED_NATIVE '.Length) | ConvertFrom-Json)
+          $e | Add-Member NoteProperty model_free_http 'PASS'
+          $e | Add-Member NoteProperty invalid_gguf_refusal 'PASS'
+          $e | Add-Member NoteProperty owned_exit 'PASS'
+          $e | Add-Member NoteProperty actual_trained_inference 'NOT_RUN_NO_ELIGIBLE_TRAINED_MODEL_USED'
+          $e | Add-Member NoteProperty actual_named_harness 'NOT_RUN'
+          $e | Add-Member NoteProperty no_models_or_secrets_in_artifact $true
+          $e | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $p -Encoding utf8
+          Get-Content -LiteralPath $p
+          if ((Get-FileHash -LiteralPath (Join-Path $env:G169R_OUT $e.artifact) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $e.sha256) { throw 'Final ZIP digest HOLD' }
+      - name: Publish only verified experimental portable prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "BCE Genesis G169R-$env:GITHUB_RUN_ID"
+          $receipt = Join-Path $out 'build-evidence.json'
+          $e = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
+          if ($e.source -ne $env:GITHUB_SHA -or $e.windows_passed -ne 15 -or $e.model_included -ne $false -or $e.actual_named_harness -ne 'NOT_RUN') { throw 'Publication gate HOLD' }
+          $tag = 'genesis-g169r-' + $env:GITHUB_SHA.Substring(0,12)
+          $zip = Join-Path $out $e.artifact
+          gh release create $tag $zip "$zip.sha256" $receipt --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --prerelease --title "BCE Genesis G16.9R experimental Windows portable" --notes "Model-free packaged CPython and existing pinned CPU runtime. Windows portable lifecycle contract and native model-free probe PASS. Trained inference, real named harness, performance and Stable NOT_RUN. No models or credentials bundled."
+          if ($LASTEXITCODE -ne 0) { throw 'Experimental publication HOLD' }
+          $remote = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$remote.prerelease -or $remote.draft -or $remote.tag_name -ne $tag -or @($remote.assets).Count -ne 3) { throw 'Release verification HOLD' }
+          $asset = $remote.assets | Where-Object { $_.name -eq $e.artifact }
+          if ($null -eq $asset -or $asset.size -ne $e.bytes) { throw 'Release ZIP size HOLD' }
+          if ($asset.digest -ne ('sha256:' + $e.sha256)) {
+            $readback = Join-Path $out 'readback'
+            New-Item -ItemType Directory -Path $readback -ErrorAction Stop | Out-Null
+            gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern $e.artifact --dir $readback
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath (Join-Path $readback $e.artifact) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $e.sha256) { throw 'Release ZIP readback HOLD' }
+          }
+          Write-Host ('G169R_RELEASE_VERIFIED ' + ($remote | Select-Object id,html_url,tag_name,prerelease,@{n='asset';e={$asset | Select-Object id,name,size,digest,browser_download_url}} | ConvertTo-Json -Compress -Depth 5))
+      - name: Remove only this job owned build output
+        if: always()
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "BCE Genesis G169R-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force -ErrorAction Stop }
