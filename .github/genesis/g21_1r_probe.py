@@ -1,7 +1,7 @@
 """One disposable hosted Windows G21.1R evidence probe; no product modifications."""
 import argparse
 import hashlib
-import http.client
+import http.client as http_client
 import importlib.metadata
 import ipaddress
 import json
@@ -45,6 +45,17 @@ def need(ok, code):
 def reason(exc):
     s = str(exc)
     return s if SAFE_CODES.fullmatch(s) else "HOLD_" + type(exc).__name__.upper()
+
+def fault(exc):
+    # Report only this probe's function/line and exception class, never raw paths,
+    # credentials, exception arguments or traceback contents.
+    data = {"reason": reason(exc), "exception_type": type(exc).__name__}
+    tb = exc.__traceback__
+    while tb is not None:
+        if tb.tb_frame.f_globals is globals():
+            data["probe_site"] = {"function": tb.tb_frame.f_code.co_name, "line": tb.tb_lineno}
+        tb = tb.tb_next
+    return data
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -198,7 +209,7 @@ def http(port, method, path, key=None, body=None, extra=None, timeout=215):
     if body is not None:
         headers["Content-Type"]="application/json"
         body=canonical(body)
-    conn=http.client.HTTPConnection("127.0.0.1",port,timeout=timeout)
+    conn=http_client.HTTPConnection("127.0.0.1",port,timeout=timeout)
     try:
         conn.request(method,path,body,headers)
         r=conn.getresponse()
@@ -408,7 +419,7 @@ def direct_control(root,bundle,model,req,aider_row):
 def cancellation(port,key,req):
     # Separate scoped gateway probe, not represented as an Aider client feature.
     body=dict(req);body["stream"]=True;body["stream_options"]={"include_usage":True}
-    rid=uuid.uuid4().hex; conn=http.client.HTTPConnection("127.0.0.1",port,timeout=45)
+    rid=uuid.uuid4().hex; conn=http_client.HTTPConnection("127.0.0.1",port,timeout=45)
     try:
         conn.request("POST","/v1/chat/completions",canonical(body),{"Authorization":"Bearer "+key,"Content-Type":"application/json","X-BCE-Request-ID":rid})
         response=conn.getresponse()
@@ -432,6 +443,7 @@ def cancellation(port,key,req):
 def main_run(args):
     root=Path(args.work).absolute();bundle=Path(args.bundle).absolute();model=Path(args.model).absolute()
     need(os.name=="nt","HOLD_WINDOWS_REQUIRED")
+    need(callable(http_client.HTTPConnection),"HOLD_HTTP_TRANSPORT_BINDING")
     need(model.stat().st_size==144811072 and sha_file(model)==MODEL_SHA,"HOLD_MODEL_CUSTODY")
     m=json.loads((bundle/"manifest.json").read_bytes())
     need(m["source"]==RELEASE_SOURCE and m["engine_archive_sha256"]==ARCHIVE_SHA and not m["model_included"],"HOLD_PACKAGE_METADATA")
@@ -480,7 +492,7 @@ def main_run(args):
         cancellation(port,key,observed[-1])
         outcome="PASS_SCOPED_NAMED_AIDER_AND_TEXT_TOKEN_COUNT_PARITY"
     except Exception as exc:
-        receipt("HOLD",{"reason":reason(exc)})
+        receipt("HOLD",fault(exc))
     finally:
         released=False;cleanup=False;exit_code=None
         if server is not None:
@@ -488,7 +500,7 @@ def main_run(args):
                 try:
                     code,res=http(port,"POST","/v1/bce/shutdown",owner,{"session_id":sid},timeout=15)
                     need(code==202,"HOLD_OWNER_SHUTDOWN")
-                except Exception as exc:receipt("STOP_HOLD",{"reason":reason(exc)})
+                except Exception as exc:receipt("STOP_HOLD",fault(exc))
             try: exit_code=server.wait(timeout=40)
             except subprocess.TimeoutExpired:pass
             if exit_code is not None:
@@ -520,5 +532,5 @@ def main():
 if __name__=="__main__":
     try:raise SystemExit(main())
     except Exception as exc:
-        receipt("PRECONDITION_HOLD",{"reason":reason(exc)})
+        receipt("PRECONDITION_HOLD",fault(exc))
         raise SystemExit(2)

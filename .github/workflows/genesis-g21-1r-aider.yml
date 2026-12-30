@@ -40,10 +40,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g21-1r-aider.request)"
-          test "$(git rev-parse HEAD^^)" = "fa1311aea37c2a5c167ec700d1064476693004e0"
+          test "$(git rev-parse HEAD^^)" = "8dabfb53ba1214a1e36734e757dd896c5038db2d"
           test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-aider.request"
-          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' .github/workflows/genesis-g21-1r-aider.yml docs/nexus-x10/CHECKPOINT.md | sort)"
-          test "$(git rev-parse HEAD:.github/genesis/g21_1r_probe.py)" = "86014643a97bb1bcaa968541afce51ec25ef8a60"
+          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' .github/genesis/g21_1r_probe.py .github/workflows/genesis-g21-1r-aider.yml docs/nexus-x10/CHECKPOINT.md | sort)"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_probe.py)" = "e211936c702bdef72cb647c2704770248b23dcc8"
           echo G211R_EXACT_CUSTODY=PASS
       - name: Verify published Aider wheel and isolated dependencies
         shell: pwsh
