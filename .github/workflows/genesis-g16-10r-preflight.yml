@@ -1,0 +1,94 @@
+name: GENESIS G16.10R Windows native preflight economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-10r-probe.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g1610r-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G1610R-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/*.py
+            /.gitattributes
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/*.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-10r-probe.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and branch custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-10r-probe.request)"
+          git diff --exit-code 049daccc38d85d7dca3359562241fa868c63b39c HEAD -- research/ docs/ann/ app/ docs/nexus-x10/genesis/backend_capability.py docs/nexus-x10/genesis/universal_placement.py docs/nexus-x10/genesis/resource_harness_endpoint.py docs/nexus-x10/genesis/portable_harness.py docs/nexus-x10/genesis/portable_service.py docs/nexus-x10/genesis/portable_acl.py docs/nexus-x10/genesis/portable_manifest.py docs/nexus-x10/genesis/harness_endpoint.py docs/nexus-x10/genesis/warm_harness_endpoint.py
+          echo G1610R_SOURCE_CUSTODY=PASS
+      - name: Windows diagnostic contracts and exact existing G16.9R release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "BCE Genesis G1610R-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_native_preflight_economics.py -v 2>&1 | Tee-Object -FilePath (Join-Path $out 'tests.log')
+          if ($LASTEXITCODE -ne 0) { throw 'Diagnostic contracts HOLD' }
+          $log = Get-Content -LiteralPath (Join-Path $out 'tests.log') -Raw
+          if ($log -notmatch 'Ran 13 tests' -or $log -notmatch '(?m)^OK\s*$' -or $log -match 'skipped=') { throw 'Test count HOLD' }
+          $name = 'BCE-Genesis-G16.9R-Windows-x64.zip'
+          gh release download genesis-g169r-885f8aa3872c --repo $env:GITHUB_REPOSITORY --pattern $name --dir $out
+          if ($LASTEXITCODE -ne 0) { throw 'Existing portable asset HOLD' }
+          $zip = Join-Path $out $name
+          if ((Get-Item -LiteralPath $zip).Length -ne 40916003 -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a') { throw 'Existing portable ZIP custody HOLD' }
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $out 'bundle')
+          Write-Host 'G1610R_EXISTING_RELEASE_HASH=PASS'
+      - name: Paired original and traced model-free Windows preflight
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "BCE Genesis G1610R-$env:GITHUB_RUN_ID"
+          $bundle = Join-Path $out 'bundle'
+          $engine = Join-Path $bundle 'engine'
+          $python = Join-Path $bundle 'runtime/python.exe'
+          $script = Join-Path $env:GITHUB_WORKSPACE 'docs/nexus-x10/genesis/native_preflight_economics.py'
+          $rows = @()
+          foreach ($mode in @('installed-baseline','installed-traced','portable-baseline','portable-traced')) {
+            $row = Join-Path $out "$mode.json"
+            if ($mode.StartsWith('installed')) {
+              py -3.12 -I -B $script --root $env:GITHUB_WORKSPACE --runtime $engine --work $out --mode $mode --output $row
+            } else {
+              & $python -I -B -S $script --root $bundle --runtime $engine --work $out --mode $mode --output $row
+            }
+            if ($LASTEXITCODE -ne 0) { throw "Exact diagnostic execution HOLD: $mode" }
+            $rows += $row
+          }
+          py -3.12 -I -B $script --summarize @rows
+          if ($LASTEXITCODE -ne 0) { throw 'Measurement reconciliation HOLD' }
+      - name: Clean exact job-owned directory
+        if: always()
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "BCE Genesis G1610R-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force -ErrorAction Stop }
