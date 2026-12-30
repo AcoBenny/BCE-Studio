@@ -1,0 +1,56 @@
+{
+  "stage": "G17",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "source_commit": "31f16e014c2f0c0ec0bd48988f0ffd48ecccb38e",
+  "diagnostic_commit": "6f81846c4fa9f8549aa3adf5874f22dafe896059",
+  "graph_publication_commit": "9a251c92f9d1590f3828fe5b0cb2870b444ceeca",
+  "run_id": 52717239862,
+  "job_id": 163153836585,
+  "conclusion": "success",
+  "G01": "FRESH",
+  "G02": "FRESH",
+  "fresh_checks": 4,
+  "scope": {
+    "docs/nexus-x10/genesis/bounded_genetics.py": {
+      "matched": 36,
+      "total": 38
+    },
+    "docs/nexus-x10/genesis/test_bounded_genetics.py": {
+      "matched": 21,
+      "total": 22
+    }
+  },
+  "scope_matched": 57,
+  "scope_total": 60,
+  "scope_unmatched": [
+    {
+      "line": 338,
+      "name": "windows_resources.Mem",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 342,
+      "name": "windows_resources.IO",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 23,
+      "name": "BoundedGeneticsTests.test_no_alias_or_effects.Trap",
+      "path": "docs/nexus-x10/genesis/test_bounded_genetics.py"
+    }
+  ],
+  "parse_errors": [],
+  "global_coverage": [
+    8275,
+    8398
+  ],
+  "incremental": {
+    "parsed": 3,
+    "removed": 0,
+    "reused": 984
+  },
+  "graph_digest": "e1e988ba6c11fac63923f4e191ca564421ddd6478788539ed3604f51ae74d6de",
+  "g01_inputs_sha256": "59381c82b90e91d2598fac9268a13b13fa1f04f416e979acd1b29218b9e381cd",
+  "subsequent_changes": "documentation and evidence only"
+}
