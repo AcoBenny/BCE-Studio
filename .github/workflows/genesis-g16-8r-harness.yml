@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   contracts:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '43c1846f551b1ec8bf778c47357d53e6b4c394fe' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G168R-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'a8a50db67afa9c34883d529e3e79950428686891' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G168R-REQUEST')
     runs-on: windows-2022
     timeout-minutes: 12
     env:
@@ -53,7 +53,7 @@ jobs:
           py -3.12 --version
           $env:G168R_STAGE = Join-Path $env:GITHUB_WORKSPACE "g168r-private-$env:GITHUB_RUN_ID"
           New-Item -ItemType Directory -Path $env:G168R_STAGE -ErrorAction Stop | Out-Null
-          py -3.12 -B -c "import sys,os,pathlib; sys.path.insert(0,'docs/ann'); import product_runtime as p; print('G168R_CUSTODY='+str(p.assemble_custody(pathlib.Path('docs/ann/runtime-assets'),pathlib.Path(os.environ['G168R_STAGE'])/'llama-b13667-bin-win-cpu-x64.zip')))"
+          py -3.12 -B -c "import sys,os,pathlib; sys.path.insert(0,'docs/ann'); import product_runtime as p; print('G168R_CUSTODY='+str(p.assemble_custody(pathlib.Path('docs/ann/runtime-assets').resolve(strict=True),pathlib.Path(os.environ['G168R_STAGE'])/'llama-b13667-bin-win-cpu-x64.zip')))"
           if ($LASTEXITCODE -ne 0) { throw 'Custody HOLD' }
           py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_resource_harness_endpoint.py -v
           if ($LASTEXITCODE -ne 0) { throw 'Resource harness HOLD' }
