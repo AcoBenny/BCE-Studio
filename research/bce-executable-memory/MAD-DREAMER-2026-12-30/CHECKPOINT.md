@@ -3,3 +3,6 @@ Date 2026-12-30. Owner authorized public documentation only, no code, CI, cost, 
 
 ## MD-RC05 update | 2026-12-30
 Superseding status: RC02–04 targeted audit and design consolidated in MD-RC02-05_CONVERGENCE.md (commit 55b9347f22fa70da500dc47cd06e57b17981ac19). Original archive unchanged. E01 DESIGN READY / NOT_RUN; no implementation authorization, independent HOLD, external novelty NOT_RUN. Next MD-RC06 read-only design freeze review; no execution. Graphify docs-only refresh not applicable; freshness unverified. ANN ledger unchanged.
+
+## MD-RC06 | 2026-12-30
+Conceptual E01 protocol frozen in E01_DESIGN_FREEZE.md, commit ab13908959a2266d7141a519a3b2b3aaff4642d5. Pilot 210 cases, explicit tolerances, coverage, matched synthesis baseline, verifier and economics. Executable preregistration HOLD (fixture manifest, seeds, resource caps, runtime pins, independent custody); E01 NOT_RUN, implementation NOT_AUTHORIZED. Next RC07 independent protocol review and owner decision. All negative evidence retained. Documentation only.
