@@ -1,0 +1,72 @@
+name: GENESIS G16.8R Windows harness endpoint
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g16-8r-harness.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g168r-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '43c1846f551b1ec8bf778c47357d53e6b4c394fe' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G168R-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /docs/ann/*.py
+            /docs/ann/runtime-assets/cpu.b13667.part.*
+            /.gitattributes
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /docs/nexus-x10/genesis/*.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g16-8r-harness.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g16-8r-harness.request)"
+          git diff --exit-code HEAD^ HEAD -- research/ docs/ann/ app/ docs/nexus-x10/genesis/harness_endpoint.py docs/nexus-x10/genesis/warm_harness_endpoint.py docs/nexus-x10/genesis/backend_capability.py docs/nexus-x10/genesis/universal_placement.py
+          git diff --exit-code HEAD -- research/ docs/ann/ docs/nexus-x10/genesis/
+          echo G168R_SOURCE_CUSTODY=PASS
+      - name: Windows resource endpoint and actual model-free capability observation
+        shell: pwsh
+        run: |
+          py -3.12 --version
+          $env:G168R_STAGE = Join-Path $env:GITHUB_WORKSPACE "g168r-private-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $env:G168R_STAGE -ErrorAction Stop | Out-Null
+          py -3.12 -B -c "import sys,os,pathlib; sys.path.insert(0,'docs/ann'); import product_runtime as p; print('G168R_CUSTODY='+str(p.assemble_custody(pathlib.Path('docs/ann/runtime-assets'),pathlib.Path(os.environ['G168R_STAGE'])/'llama-b13667-bin-win-cpu-x64.zip')))"
+          if ($LASTEXITCODE -ne 0) { throw 'Custody HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_resource_harness_endpoint.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Resource harness HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_harness_endpoint.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Cold regression HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_backend_capability.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Native bridge regression HOLD' }
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_universal_placement.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'Universal planner regression HOLD' }
+          Write-Host 'G168R_TRAINED_INFERENCE=NOT_RUN_NO_ELIGIBLE_TRAINED_GGUF_IN_REPO_CUSTODY'
+      - name: Remove only this job owned stage
+        if: always()
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:GITHUB_WORKSPACE "g168r-private-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop }
