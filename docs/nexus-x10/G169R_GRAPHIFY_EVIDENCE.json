@@ -1,0 +1,55 @@
+{
+  "stage": "G16.9R",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "source_commit": "bfa7850dec7fa5a1f20781d357480d3a6f327ac7",
+  "graph_publication_commit": "e2f007957aef38f33481e7a2807ae98a7f479ebe",
+  "run_id": 52708221907,
+  "job_id": 163123752995,
+  "conclusion": "success",
+  "G01": "FRESH",
+  "G02": "FRESH",
+  "fresh_checks": 4,
+  "scope": {
+    "docs/nexus-x10/genesis/build_portable_harness.py": {
+      "matched": 6,
+      "total": 6
+    },
+    "docs/nexus-x10/genesis/portable_acl.py": {
+      "matched": 14,
+      "total": 14
+    },
+    "docs/nexus-x10/genesis/portable_harness.py": {
+      "matched": 1,
+      "total": 1
+    },
+    "docs/nexus-x10/genesis/portable_manifest.py": {
+      "matched": 9,
+      "total": 9
+    },
+    "docs/nexus-x10/genesis/portable_service.py": {
+      "matched": 15,
+      "total": 15
+    },
+    "docs/nexus-x10/genesis/test_portable_harness.py": {
+      "matched": 31,
+      "total": 31
+    }
+  },
+  "scope_matched": 76,
+  "scope_total": 76,
+  "scope_unmatched": [],
+  "parse_errors": [],
+  "global_coverage": [
+    8173,
+    8293
+  ],
+  "incremental": {
+    "parsed": 7,
+    "removed": 0,
+    "reused": 974
+  },
+  "graph_digest": "f81d66b6d3b030a2afd5a6af0569fd0cc78ab5e8c9988d7ae9ab46994aab3b02",
+  "g01_inputs_sha256": "f1ce70029fc1e7dcbf05f0fae39d8ab691b621c021375d496b2b015528b1dd4e",
+  "subsequent_changes": "documentation and evidence only"
+}

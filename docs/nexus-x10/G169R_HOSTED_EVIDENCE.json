@@ -1,0 +1,124 @@
+{
+  "stage": "G16.9R",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "starting_commit": "6c897b23ab359146f20ec7888763261b8f405c71",
+  "source_commit": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+  "attempts": [
+    {
+      "source": "d5245fc95fa4bc4e10e75c00278fdbc256cd749b",
+      "run_id": 52707444503,
+      "job_id": 163121212624,
+      "result": "failure",
+      "failure": "HOLD_PACKAGE_REPARSE at Python root member, before build/test",
+      "repair": "omit unused python3.exe reparse alias; preserve strict required source and destination checks; fail closed on inaccessible manifest walk",
+      "cleanup": "PASS",
+      "counted": 0
+    },
+    {
+      "source": "1dbedbe42a371583dcac84b52d805480fb601d02",
+      "run_id": 52707641039,
+      "job_id": 163121877653,
+      "result": "failure",
+      "build": "PASS",
+      "tests": "14/15",
+      "failure": "HOLD_NATIVE_CHECK; G15.1 bridge's actual reason was not surfaced by this packaging wrapper",
+      "repair": "surface exact sanitized native reason on failure; no protection, budget or admission change. Exact cause of transient refusal not demonstrated.",
+      "cleanup": "PASS",
+      "counted": 0
+    },
+    {
+      "source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "run_id": 52707979318,
+      "job_id": 163122950724,
+      "result": "success",
+      "tests": "15/15",
+      "seconds": 30.37,
+      "cleanup": "PASS",
+      "publication": "PASS",
+      "counted": 15
+    }
+  ],
+  "build": {
+    "artifact": "BCE-Genesis-G16.9R-Windows-x64.zip",
+    "bytes": 40916003,
+    "engine_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "files": 895,
+    "manifest_sha256": "b9ae3df9513a3ca1c0bdf4208e2ee6dad8671f4254d7c3aa5d4dfecc290e16fe",
+    "model_included": false,
+    "physical_qualification": "NOT_RUN",
+    "python": "3.12.10",
+    "restore": "PASS",
+    "sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+    "source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "source_files": 39,
+    "stage": "G16.9R"
+  },
+  "native": {
+    "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "authority": false,
+    "elapsed_ns": 21171753400,
+    "model_loads": 0,
+    "profiles": 20,
+    "real_dispatches": 0,
+    "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+    "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+    "worker_released": true
+  },
+  "release": {
+    "release_id": 503606970,
+    "tag": "genesis-g169r-885f8aa3872c",
+    "target": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "prerelease": true,
+    "draft": false,
+    "url": "https://github.com/AcoBenny/BCE-Studio/releases/tag/genesis-g169r-885f8aa3872c",
+    "assets": [
+      {
+        "id": 970309090,
+        "name": "BCE-Genesis-G16.9R-Windows-x64.zip",
+        "bytes": 40916003,
+        "digest": "sha256:8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/genesis-g169r-885f8aa3872c/BCE-Genesis-G16.9R-Windows-x64.zip",
+        "state": "uploaded"
+      },
+      {
+        "id": 970309092,
+        "name": "BCE-Genesis-G16.9R-Windows-x64.zip.sha256",
+        "bytes": 102,
+        "digest": "sha256:0df455142bc7eee636d69f4ead8cfa6e9096866b8631d7a4cfde332542be136e",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/genesis-g169r-885f8aa3872c/BCE-Genesis-G16.9R-Windows-x64.zip.sha256",
+        "state": "uploaded"
+      },
+      {
+        "id": 970309088,
+        "name": "build-evidence.json",
+        "bytes": 1300,
+        "digest": "sha256:23ff964fa017b540b0a1231871eac830df221e7f85e1e02a3d913cfeb88414d9",
+        "url": "https://github.com/AcoBenny/BCE-Studio/releases/download/genesis-g169r-885f8aa3872c/build-evidence.json",
+        "state": "uploaded"
+      }
+    ]
+  },
+  "tag_object": {
+    "sha": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "type": "commit",
+    "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/commits/885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33"
+  },
+  "previous_final": 798,
+  "new_final": 15,
+  "cumulative_final": 813,
+  "actual_trained_model_inference": "NOT_RUN_NO_ELIGIBLE_TRAINED_GGUF_USED",
+  "model_downloads": 0,
+  "real_dispatches": 0,
+  "actual_named_harness": "NOT_RUN",
+  "actual_protocol": "REAL Windows packaged HTTP loopback no-model and invalid GGUF refusal. Auth, origin, catalog, exact role/context/GPU HOLD, SSE error no DONE, private plan receipt, owner shutdown, exact credential cleanup PASS; no fixture completions counted as inference.",
+  "credentials": "Owner-only protected DACL verified by native GetNamedSecurityInfoW; separate API and control tokens, no package or public token; exact identity remove, no recursive application cleanup.",
+  "package": "Portable Windows x64 .cmd One-Click launcher, existing pinned b13667 ZIP and standard-library CPython 3.12.10, no global install or model download; ZIP and internal manifest integrity, not signed or Stable; model roles explicitly configured per launch.",
+  "application_native_check_overhead": "21.171753400 s observed whole model-free bridge, includes discovery/exact guard; not TTFT or economic benefit; prior transient refusal root cause not demonstrated",
+  "product": "ORIGINAL_NO_CHANGE",
+  "test_policy": "Windows Actions exclusive intermediate product testing; cloud development only; laptop excluded until final Stable; graph-only sync hosted",
+  "billing": "Public standard Free First expected USD0 incremental, no paid jobs, account billing inaccessible",
+  "physical": "NOT_RUN",
+  "merge": false,
+  "rust_rebuild": false
+}
