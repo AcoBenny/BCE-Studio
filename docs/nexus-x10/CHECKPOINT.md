@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — residual cleanup diagnosis (2026-12-30)
+
+Anchor `74c847e0915f71b600dc0dbb4dd9259372d98012`. [Source and log findings](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Job 163477030687 of run 52812340241 attempted owner cleanup, which failed. The individual operation is unknown. The probe short-circuited both credential existence checks. Lock-file and observation-report residue remain conditional. No artifact supplied the missing states. **HOLD_RELEASE_OR_CLEANUP** retained.
+
+Prepared an inactive external observer for that exact owner source and a [separate native cancellation contract](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md). Six new isolated observer tests passed in Cloud. No replay, workflow change, request, model acquisition or runtime qualification. Reuse 844/844 scoped checks, 10/10 NativeFence, 9/9 comparator, 7/7 identity and all prior real scoped outcomes without increasing the historical count. Graphify G01/G02 admitted inventories unchanged. Next evidence needed is the first failing owner operation and independent credential and directory outcomes in a separately authorized diagnostic. No deletion or permission workaround.
+
 ## G21.1R — matched detached direct control (2026-12-30)
 
 Owner anchor `147262b15aacc3a57d02ee7c9e4ca731b6289078` on `the-impossible-dreams-about-me`. Apply [direct accounting contract](GENESIS-G21.1R-DIRECT-JOB-ACCOUNTING-ROOT-CAUSE.md). Preserve prior run 52807526249 and 844/844 scoped checks. AEGIS Unified GUIDED, AGD, Product First. Only the experimental direct probe binds G12.2b to the original cold engine and rebinds its wrapper. No global replacement or gateway dispatch in this control. Original BCE and G16.9R unchanged. No laptop, other model, paid API, rebuild, publication, merge or Stable.
