@@ -1,0 +1,62 @@
+name: GENESIS G17 bounded exact CPU genetics economics
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g17-probe.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g17-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  genetics:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G17-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /.gitattributes
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /docs/nexus-x10/genesis/*.py
+            /docs/nexus-x10/genesis/.gitattributes
+            /docs/nexus-x10/genesis-g17-probe.request
+          sparse-checkout-cone-mode: false
+      - name: Exact anchor and protected source custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g17-probe.request)"
+          git diff --exit-code 0a5040950f728c471f543ba334be6ee0831b0b43 HEAD -- research/ docs/ann/ app/ docs/nexus-x10/genesis/universal_placement.py docs/nexus-x10/genesis/backend_capability.py docs/nexus-x10/genesis/resource_harness_endpoint.py
+          echo G17_SOURCE_CUSTODY=PASS
+      - name: Windows algebra, adversarial contract and matched economics
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "BCE-Genesis-G17-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          py -3.12 -B -m unittest discover -s docs/nexus-x10/genesis -p test_bounded_genetics.py -v 2>&1 | Tee-Object -FilePath (Join-Path $out 'tests.log')
+          if ($LASTEXITCODE -ne 0) { throw 'G17 contract HOLD' }
+          $log = Get-Content -LiteralPath (Join-Path $out 'tests.log') -Raw
+          if ($log -notmatch 'Ran 18 tests' -or $log -notmatch '(?m)^OK\s*$' -or $log -match 'skipped=') { throw 'G17 test count HOLD' }
+          py -3.12 -B docs/nexus-x10/genesis/bounded_genetics.py --source $env:GITHUB_SHA --output (Join-Path $out 'evidence.json')
+          if ($LASTEXITCODE -ne 0) { throw 'G17 exact economic probe HOLD' }
+      - name: Clean exact job-owned directory
+        if: always()
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "BCE-Genesis-G17-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force -ErrorAction Stop }
