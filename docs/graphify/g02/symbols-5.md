@@ -48,6 +48,9 @@
 ## .github/workflows/genesis-g16-7r-harness.yml
 
 
+## .github/workflows/genesis-g17-bounded-genetics.yml
+
+
 ## .github/workflows/raca-dev004.yml
 
 
@@ -722,6 +725,87 @@
 - L275 G01 `docs_nexus_x10_genesis_atlas_c17_run`
 - L119 G01 `docs_nexus_x10_genesis_atlas_c17_span`
 - L59 G01 `docs_nexus_x10_genesis_atlas_c17_verify_sources`
+
+## docs/nexus-x10/genesis/bounded_genetics.py
+
+- L35–36:0 `need` (FunctionDef)
+- L39–40:0 `digest` (FunctionDef)
+- L43–51:0 `pins` (FunctionDef)
+- L54–59:0 `domain` (FunctionDef)
+- L63–66:0 `Case` (ClassDef)
+- L69–75:0 `prepare` (FunctionDef)
+- L78–91:0 `guard` (FunctionDef)
+- L94–95:0 `reference` (FunctionDef)
+- L98–107:0 `margins_and_units` (FunctionDef)
+- L110–115:0 `assemble` (FunctionDef)
+- L118–121:0 `direct` (FunctionDef)
+- L124–124:0 `v` (FunctionDef)
+- L127–127:0 `const` (FunctionDef)
+- L130–152:0 `compile_expr` (FunctionDef)
+- L133–149:4 `compile_expr.visit` (FunctionDef)
+- L155–175:0 `interpret` (FunctionDef)
+- L185–189:0 `Candidate` (ClassDef)
+- L192–196:0 `make_candidate` (FunctionDef)
+- L199–214:0 `certify` (FunctionDef)
+- L217–223:0 `candidate_project` (FunctionDef)
+- L226–234:0 `genes` (FunctionDef)
+- L237–242:0 `case_at` (FunctionDef)
+- L245–254:0 `training_values` (FunctionDef)
+- L257–278:0 `held_values` (FunctionDef)
+- L281–304:0 `search` (FunctionDef)
+- L307–313:0 `plan_receipt` (FunctionDef)
+- L316–318:0 `validate_receipt` (FunctionDef)
+- L321–323:0 `rollback` (FunctionDef)
+- L326–332:0 `compare` (FunctionDef)
+- L335–351:0 `windows_resources` (FunctionDef)
+- L338–341:4 `windows_resources.Mem` (ClassDef)
+- L342–343:4 `windows_resources.IO` (ClassDef)
+- L354–364:0 `time_batch` (FunctionDef)
+- L367–389:0 `benchmark` (FunctionDef)
+- L392–409:0 `economics` (FunctionDef)
+- L412–451:0 `run` (FunctionDef)
+- L414–415:4 `run.timed` (FunctionDef)
+- L454–468:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_bounded_genetics`
+- L110 G01 `docs_nexus_x10_genesis_bounded_genetics_assemble`
+- L367 G01 `docs_nexus_x10_genesis_bounded_genetics_benchmark`
+- L185 G01 `docs_nexus_x10_genesis_bounded_genetics_candidate`
+- L217 G01 `docs_nexus_x10_genesis_bounded_genetics_candidate_project`
+- L63 G01 `docs_nexus_x10_genesis_bounded_genetics_case`
+- L237 G01 `docs_nexus_x10_genesis_bounded_genetics_case_at`
+- L199 G01 `docs_nexus_x10_genesis_bounded_genetics_certify`
+- L326 G01 `docs_nexus_x10_genesis_bounded_genetics_compare`
+- L130 G01 `docs_nexus_x10_genesis_bounded_genetics_compile_expr`
+- L133 G01 `docs_nexus_x10_genesis_bounded_genetics_compile_expr_visit`
+- L127 G01 `docs_nexus_x10_genesis_bounded_genetics_const`
+- L39 G01 `docs_nexus_x10_genesis_bounded_genetics_digest`
+- L118 G01 `docs_nexus_x10_genesis_bounded_genetics_direct`
+- L54 G01 `docs_nexus_x10_genesis_bounded_genetics_domain`
+- L392 G01 `docs_nexus_x10_genesis_bounded_genetics_economics`
+- L226 G01 `docs_nexus_x10_genesis_bounded_genetics_genes`
+- L78 G01 `docs_nexus_x10_genesis_bounded_genetics_guard`
+- L257 G01 `docs_nexus_x10_genesis_bounded_genetics_held_values`
+- L155 G01 `docs_nexus_x10_genesis_bounded_genetics_interpret`
+- L454 G01 `docs_nexus_x10_genesis_bounded_genetics_main`
+- L192 G01 `docs_nexus_x10_genesis_bounded_genetics_make_candidate`
+- L98 G01 `docs_nexus_x10_genesis_bounded_genetics_margins_and_units`
+- L35 G01 `docs_nexus_x10_genesis_bounded_genetics_need`
+- L43 G01 `docs_nexus_x10_genesis_bounded_genetics_pins`
+- L307 G01 `docs_nexus_x10_genesis_bounded_genetics_plan_receipt`
+- L69 G01 `docs_nexus_x10_genesis_bounded_genetics_prepare`
+- L1 G01 `docs_nexus_x10_genesis_bounded_genetics_rationale_1`
+- L131 G01 `docs_nexus_x10_genesis_bounded_genetics_rationale_131`
+- L200 G01 `docs_nexus_x10_genesis_bounded_genetics_rationale_200`
+- L94 G01 `docs_nexus_x10_genesis_bounded_genetics_reference`
+- L321 G01 `docs_nexus_x10_genesis_bounded_genetics_rollback`
+- L412 G01 `docs_nexus_x10_genesis_bounded_genetics_run`
+- L414 G01 `docs_nexus_x10_genesis_bounded_genetics_run_timed`
+- L281 G01 `docs_nexus_x10_genesis_bounded_genetics_search`
+- L354 G01 `docs_nexus_x10_genesis_bounded_genetics_time_batch`
+- L245 G01 `docs_nexus_x10_genesis_bounded_genetics_training_values`
+- L124 G01 `docs_nexus_x10_genesis_bounded_genetics_v`
+- L316 G01 `docs_nexus_x10_genesis_bounded_genetics_validate_receipt`
+- L335 G01 `docs_nexus_x10_genesis_bounded_genetics_windows_resources`
 
 ## docs/nexus-x10/genesis/neural_memory.py
 

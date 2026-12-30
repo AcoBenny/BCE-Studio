@@ -543,6 +543,54 @@
 - L21 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_out_of_bound_and_bad_buffer`
 - L24 G01 `docs_nexus_x10_genesis_test_atlas_job_membership_membershiptests_test_reject_oversized_pid`
 
+## docs/nexus-x10/genesis/test_bounded_genetics.py
+
+- L10–141:0 `BoundedGeneticsTests` (ClassDef)
+- L11–11:4 `BoundedGeneticsTests.known` (FunctionDef)
+- L13–14:4 `BoundedGeneticsTests.test_exact_source_pins` (FunctionDef)
+- L16–20:4 `BoundedGeneticsTests.test_scalar_domain_strict` (FunctionDef)
+- L22–29:4 `BoundedGeneticsTests.test_no_alias_or_effects` (FunctionDef)
+- L23–24:8 `BoundedGeneticsTests.test_no_alias_or_effects.Trap` (ClassDef)
+- L24–24:12 `BoundedGeneticsTests.test_no_alias_or_effects.Trap.__eq__` (FunctionDef)
+- L31–34:4 `BoundedGeneticsTests.test_case_binding_rejects_mutation` (FunctionDef)
+- L36–40:4 `BoundedGeneticsTests.test_dsl_type_and_operators` (FunctionDef)
+- L42–45:4 `BoundedGeneticsTests.test_dsl_depth_bound` (FunctionDef)
+- L47–51:4 `BoundedGeneticsTests.test_only_proved_normal_forms` (FunctionDef)
+- L53–63:4 `BoundedGeneticsTests.test_ceil_boundary_full_dictionary` (FunctionDef)
+- L65–71:4 `BoundedGeneticsTests.test_storage_guard_mutant_killed` (FunctionDef)
+- L73–80:4 `BoundedGeneticsTests.test_preferred_is_not_minimum` (FunctionDef)
+- L82–87:4 `BoundedGeneticsTests.test_low_memory_and_high_range` (FunctionDef)
+- L89–95:4 `BoundedGeneticsTests.test_training_heldout_disjoint_bounded` (FunctionDef)
+- L97–105:4 `BoundedGeneticsTests.test_deterministic_search_and_counterexamples` (FunctionDef)
+- L107–115:4 `BoundedGeneticsTests.test_revision_and_receipt_tampering` (FunctionDef)
+- L117–122:4 `BoundedGeneticsTests.test_source_file_corruption_rejected` (FunctionDef)
+- L124–133:4 `BoundedGeneticsTests.test_economics_refuses_negative_pair` (FunctionDef)
+- L135–138:4 `BoundedGeneticsTests.test_amortization_strict_integer_boundary` (FunctionDef)
+- L140–141:4 `BoundedGeneticsTests.test_rollback_no_authority` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_bounded_genetics`
+- L10 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests`
+- L11 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_known`
+- L135 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_amortization_strict_integer_boundary`
+- L31 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_case_binding_rejects_mutation`
+- L53 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_ceil_boundary_full_dictionary`
+- L97 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_deterministic_search_and_counterexamples`
+- L42 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_dsl_depth_bound`
+- L36 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_dsl_type_and_operators`
+- L124 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_economics_refuses_negative_pair`
+- L13 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_exact_source_pins`
+- L82 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_low_memory_and_high_range`
+- L22 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_no_alias_or_effects`
+- L24 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_no_alias_or_effects_eq`
+- L47 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_only_proved_normal_forms`
+- L73 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_preferred_is_not_minimum`
+- L107 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_revision_and_receipt_tampering`
+- L140 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_rollback_no_authority`
+- L16 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_scalar_domain_strict`
+- L117 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_source_file_corruption_rejected`
+- L65 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_storage_guard_mutant_killed`
+- L89 G01 `docs_nexus_x10_genesis_test_bounded_genetics_boundedgeneticstests_test_training_heldout_disjoint_bounded`
+- L1 G01 `docs_nexus_x10_genesis_test_bounded_genetics_rationale_1`
+
 ## docs/nexus-x10/genesis/test_elram_streaming_probe.py
 
 - L12–136:0 `StreamingProbeTests` (ClassDef)
