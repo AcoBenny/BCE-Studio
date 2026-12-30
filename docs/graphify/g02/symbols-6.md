@@ -620,6 +620,23 @@
 - L69 G01 `docs_nexus_x10_genesis_bounded_registry_snapshot_id`
 - L57 G01 `docs_nexus_x10_genesis_bounded_registry_wire`
 
+## docs/nexus-x10/genesis/build_portable_harness.py
+
+- L70–78:0 `copy_inputs` (FunctionDef)
+- L80–84:0 `pe_x64` (FunctionDef)
+- L86–106:0 `copy_python` (FunctionDef)
+- L108–114:0 `launchers` (FunctionDef)
+- L116–143:0 `build` (FunctionDef)
+- L145–147:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_build_portable_harness`
+- L116 G01 `docs_nexus_x10_genesis_build_portable_harness_build`
+- L70 G01 `docs_nexus_x10_genesis_build_portable_harness_copy_inputs`
+- L86 G01 `docs_nexus_x10_genesis_build_portable_harness_copy_python`
+- L108 G01 `docs_nexus_x10_genesis_build_portable_harness_launchers`
+- L145 G01 `docs_nexus_x10_genesis_build_portable_harness_main`
+- L80 G01 `docs_nexus_x10_genesis_build_portable_harness_pe_x64`
+- L1 G01 `docs_nexus_x10_genesis_build_portable_harness_rationale_1`
+
 ## docs/nexus-x10/genesis/test_atlas_c17.py
 
 - L23–27:0 `snapshot` (FunctionDef)

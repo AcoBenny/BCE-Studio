@@ -18,6 +18,9 @@
 ## .github/workflows/genesis-g16-6r-harness.yml
 
 
+## .github/workflows/genesis-g16-9r-delivery.yml
+
+
 ## .github/workflows/raca-dev007.yml
 
 
@@ -600,6 +603,64 @@
 - L228 G01 `docs_nexus_x10_genesis_linux_isolated_c17_worker`
 - L255 G01 `docs_nexus_x10_genesis_linux_isolated_c17_worker_host`
 
+## docs/nexus-x10/genesis/portable_manifest.py
+
+- L15–16:0 `need` (FunctionDef)
+- L18–24:0 `safe_chain` (FunctionDef)
+- L26–27:0 `sha` (FunctionDef)
+- L29–34:0 `unique` (FunctionDef)
+- L36–42:0 `relative` (FunctionDef)
+- L44–45:0 `walk_error` (FunctionDef)
+- L47–67:0 `inventory` (FunctionDef)
+- L69–74:0 `write` (FunctionDef)
+- L76–91:0 `verify` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_portable_manifest`
+- L47 G01 `docs_nexus_x10_genesis_portable_manifest_inventory`
+- L15 G01 `docs_nexus_x10_genesis_portable_manifest_need`
+- L1 G01 `docs_nexus_x10_genesis_portable_manifest_rationale_1`
+- L36 G01 `docs_nexus_x10_genesis_portable_manifest_relative`
+- L18 G01 `docs_nexus_x10_genesis_portable_manifest_safe_chain`
+- L26 G01 `docs_nexus_x10_genesis_portable_manifest_sha`
+- L29 G01 `docs_nexus_x10_genesis_portable_manifest_unique`
+- L76 G01 `docs_nexus_x10_genesis_portable_manifest_verify`
+- L44 G01 `docs_nexus_x10_genesis_portable_manifest_walk_error`
+- L69 G01 `docs_nexus_x10_genesis_portable_manifest_write`
+
+## docs/nexus-x10/genesis/portable_service.py
+
+- L23–38:0 `DeliveryHandler` (ClassDef)
+- L24–38:4 `DeliveryHandler.do_POST` (FunctionDef)
+- L40–64:0 `DeliveryServer` (ClassDef)
+- L41–46:4 `DeliveryServer.__init__` (FunctionDef)
+- L48–51:4 `DeliveryServer.start` (FunctionDef)
+- L53–58:4 `DeliveryServer.begin_stop` (FunctionDef)
+- L60–64:4 `DeliveryServer.capabilities` (FunctionDef)
+- L66–70:0 `exact_session_path` (FunctionDef)
+- L72–80:0 `read_credential` (FunctionDef)
+- L82–91:0 `call` (FunctionDef)
+- L93–98:0 `owner_stop` (FunctionDef)
+- L100–108:0 `client_probe` (FunctionDef)
+- L110–121:0 `role_paths` (FunctionDef)
+- L123–139:0 `cleanup` (FunctionDef)
+- L141–203:0 `run` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_portable_service`
+- L82 G01 `docs_nexus_x10_genesis_portable_service_call`
+- L123 G01 `docs_nexus_x10_genesis_portable_service_cleanup`
+- L100 G01 `docs_nexus_x10_genesis_portable_service_client_probe`
+- L23 G01 `docs_nexus_x10_genesis_portable_service_deliveryhandler`
+- L24 G01 `docs_nexus_x10_genesis_portable_service_deliveryhandler_do_post`
+- L40 G01 `docs_nexus_x10_genesis_portable_service_deliveryserver`
+- L53 G01 `docs_nexus_x10_genesis_portable_service_deliveryserver_begin_stop`
+- L60 G01 `docs_nexus_x10_genesis_portable_service_deliveryserver_capabilities`
+- L41 G01 `docs_nexus_x10_genesis_portable_service_deliveryserver_init`
+- L48 G01 `docs_nexus_x10_genesis_portable_service_deliveryserver_start`
+- L66 G01 `docs_nexus_x10_genesis_portable_service_exact_session_path`
+- L93 G01 `docs_nexus_x10_genesis_portable_service_owner_stop`
+- L1 G01 `docs_nexus_x10_genesis_portable_service_rationale_1`
+- L72 G01 `docs_nexus_x10_genesis_portable_service_read_credential`
+- L110 G01 `docs_nexus_x10_genesis_portable_service_role_paths`
+- L141 G01 `docs_nexus_x10_genesis_portable_service_run`
+
 ## docs/nexus-x10/genesis/prefix_kv_probe.py
 
 - L25–26:0 `need` (FunctionDef)
@@ -917,6 +978,73 @@
 - L247 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_result_binding_changes_by_owner`
 - L182 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_type_and_delimiter_attack`
 - L176 G01 `docs_nexus_x10_genesis_test_exact_cell_wireandidentity_test_wire_c13_convention_and_key_permutation`
+
+## docs/nexus-x10/genesis/test_portable_harness.py
+
+- L23–54:0 `Manifest` (ClassDef)
+- L24–27:4 `Manifest.setUp` (FunctionDef)
+- L28–29:4 `Manifest.make` (FunctionDef)
+- L30–31:4 `Manifest.test_roundtrip` (FunctionDef)
+- L32–34:4 `Manifest.test_mutation` (FunctionDef)
+- L35–39:4 `Manifest.test_missing_extra` (FunctionDef)
+- L40–45:4 `Manifest.test_model_and_credentials_not_allowed` (FunctionDef)
+- L46–50:4 `Manifest.test_bad_paths` (FunctionDef)
+- L51–54:4 `Manifest.test_duplicate_manifest` (FunctionDef)
+- L57–78:0 `ACL` (ClassDef)
+- L58–65:4 `ACL.test_owner_only_create_read_remove` (FunctionDef)
+- L66–71:4 `ACL.test_unprotected_inherited_file_rejected` (FunctionDef)
+- L72–78:4 `ACL.test_changed_credential_not_deleted` (FunctionDef)
+- L81–229:0 `Package` (ClassDef)
+- L83–87:4 `Package.setUpClass` (FunctionDef)
+- L88–94:4 `Package.cmd` (FunctionDef)
+- L95–97:4 `Package.invoke` (FunctionDef)
+- L98–113:4 `Package.launch` (FunctionDef)
+- L115–117:4 `Package.read_lines` (FunctionDef)
+- L118–123:4 `Package.ensure_stopped` (FunctionDef)
+- L124–127:4 `Package.finish_if_live` (FunctionDef)
+- L128–134:4 `Package.read_ready` (FunctionDef)
+- L135–144:4 `Package.request` (FunctionDef)
+- L145–145:4 `Package.code` (FunctionDef)
+- L146–154:4 `Package.finish` (FunctionDef)
+- L155–162:4 `Package.test_zip_bytes_and_manifest` (FunctionDef)
+- L163–184:4 `Package.test_actual_one_click_no_model_owner_lifecycle` (FunctionDef)
+- L185–202:4 `Package.test_actual_registered_invalid_model_refusal` (FunctionDef)
+- L203–213:4 `Package.test_actual_packaged_native_model_free` (FunctionDef)
+- L214–220:4 `Package.test_port_collision_no_credentials` (FunctionDef)
+- L221–229:4 `Package.test_tampered_package_never_launches` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_test_portable_harness`
+- L57 G01 `docs_nexus_x10_genesis_test_portable_harness_acl`
+- L72 G01 `docs_nexus_x10_genesis_test_portable_harness_acl_test_changed_credential_not_deleted`
+- L58 G01 `docs_nexus_x10_genesis_test_portable_harness_acl_test_owner_only_create_read_remove`
+- L66 G01 `docs_nexus_x10_genesis_test_portable_harness_acl_test_unprotected_inherited_file_rejected`
+- L23 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest`
+- L28 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_make`
+- L24 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_setup`
+- L46 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_bad_paths`
+- L51 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_duplicate_manifest`
+- L35 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_missing_extra`
+- L40 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_model_and_credentials_not_allowed`
+- L32 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_mutation`
+- L30 G01 `docs_nexus_x10_genesis_test_portable_harness_manifest_test_roundtrip`
+- L81 G01 `docs_nexus_x10_genesis_test_portable_harness_package`
+- L88 G01 `docs_nexus_x10_genesis_test_portable_harness_package_cmd`
+- L145 G01 `docs_nexus_x10_genesis_test_portable_harness_package_code`
+- L118 G01 `docs_nexus_x10_genesis_test_portable_harness_package_ensure_stopped`
+- L146 G01 `docs_nexus_x10_genesis_test_portable_harness_package_finish`
+- L124 G01 `docs_nexus_x10_genesis_test_portable_harness_package_finish_if_live`
+- L95 G01 `docs_nexus_x10_genesis_test_portable_harness_package_invoke`
+- L98 G01 `docs_nexus_x10_genesis_test_portable_harness_package_launch`
+- L115 G01 `docs_nexus_x10_genesis_test_portable_harness_package_read_lines`
+- L128 G01 `docs_nexus_x10_genesis_test_portable_harness_package_read_ready`
+- L135 G01 `docs_nexus_x10_genesis_test_portable_harness_package_request`
+- L83 G01 `docs_nexus_x10_genesis_test_portable_harness_package_setupclass`
+- L163 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_actual_one_click_no_model_owner_lifecycle`
+- L203 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_actual_packaged_native_model_free`
+- L185 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_actual_registered_invalid_model_refusal`
+- L214 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_port_collision_no_credentials`
+- L221 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_tampered_package_never_launches`
+- L155 G01 `docs_nexus_x10_genesis_test_portable_harness_package_test_zip_bytes_and_manifest`
+- L1 G01 `docs_nexus_x10_genesis_test_portable_harness_rationale_1`
 
 ## docs/nexus-x10/genesis/test_prefix_kv_native.py
 

@@ -771,6 +771,46 @@
 - L34 G01 `docs_nexus_x10_genesis_neural_memory_sha`
 - L38 G01 `docs_nexus_x10_genesis_neural_memory_verify_sources`
 
+## docs/nexus-x10/genesis/portable_acl.py
+
+- L14–15:0 `SecurityAttributes` (ClassDef)
+- L17–18:0 `ACL` (ClassDef)
+- L20–111:0 `WindowsACL` (ClassDef)
+- L21–39:4 `WindowsACL.__init__` (FunctionDef)
+- L25–26:8 `WindowsACL.__init__.signature` (FunctionDef)
+- L41–44:4 `WindowsACL.string_sid` (FunctionDef)
+- L46–55:4 `WindowsACL.current_sid` (FunctionDef)
+- L57–60:4 `WindowsACL.attributes` (FunctionDef)
+- L62–75:4 `WindowsACL.verify` (FunctionDef)
+- L77–83:4 `WindowsACL.new_root` (FunctionDef)
+- L85–97:4 `WindowsACL.write` (FunctionDef)
+- L99–100:4 `WindowsACL.identity` (FunctionDef)
+- L102–106:4 `WindowsACL.read` (FunctionDef)
+- L108–111:4 `WindowsACL.remove` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_portable_acl`
+- L17 G01 `docs_nexus_x10_genesis_portable_acl_acl`
+- L1 G01 `docs_nexus_x10_genesis_portable_acl_rationale_1`
+- L14 G01 `docs_nexus_x10_genesis_portable_acl_securityattributes`
+- L20 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl`
+- L57 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_attributes`
+- L46 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_current_sid`
+- L99 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_identity`
+- L21 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_init`
+- L25 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_init_signature`
+- L77 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_new_root`
+- L102 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_read`
+- L108 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_remove`
+- L41 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_string_sid`
+- L62 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_verify`
+- L85 G01 `docs_nexus_x10_genesis_portable_acl_windowsacl_write`
+
+## docs/nexus-x10/genesis/portable_harness.py
+
+- L14–41:0 `main` (FunctionDef)
+- L1 G01 `docs_nexus_x10_genesis_portable_harness`
+- L14 G01 `docs_nexus_x10_genesis_portable_harness_main`
+- L1 G01 `docs_nexus_x10_genesis_portable_harness_rationale_1`
+
 ## docs/nexus-x10/genesis/test_atlas_dynamic.py
 
 - L13–219:0 `DynamicTests` (ClassDef)
