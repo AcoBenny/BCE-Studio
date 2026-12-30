@@ -1,0 +1,59 @@
+{
+  "stage": "G16.7R",
+  "date": "2026-12-30",
+  "repo": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "db2c6465ae8015576e29bcc648b28eb308898c44",
+  "source_commit": "39d39a2980006ae736a0ab227e76a974bbd87555",
+  "run_id": 52700360744,
+  "job_id": 163097994342,
+  "runner": "windows-2022 standard public",
+  "conclusion": "success",
+  "new_methods": 28,
+  "passed": 28,
+  "skipped": 0,
+  "new_suite_seconds": 0.601,
+  "regressions": [
+    {
+      "stage": "G16.6R",
+      "passed": 20,
+      "seconds": 1.101
+    },
+    {
+      "stage": "G14.2",
+      "passed": 11,
+      "seconds": 0.003
+    }
+  ],
+  "prior": 741,
+  "cumulative": 769,
+  "markers": [
+    "G167R_SOURCE_CUSTODY=PASS",
+    "G167R_NATIVE_OVERLAY_CONSTRUCTION=PASS dispatches=0",
+    "G167R_ORIGINAL_WRONG_MODEL=PASS dispatches=0",
+    "G167R_ORIGINAL_NO_MODEL=PASS dispatches=0",
+    "G167R_LIVE_ECONOMICS=NOT_RUN_NO_LOCAL_ELIGIBLE_MODEL"
+  ],
+  "real_model_dispatches": 0,
+  "actual_model_inference": "NOT_RUN",
+  "actual_harness_client": "NOT_RUN",
+  "native_live_release": "NOT_RUN",
+  "economics": "HOLD_NOT_RUN",
+  "model_access": {
+    "desktop": "offline",
+    "workspace_eligible_model": false,
+    "only_inspected_gguf": "private Stories260K, incompatible scope"
+  },
+  "qualification": "CONTRACT_FIXTURES_AND_MODEL_FREE_NATIVE_CHECKS_ONLY",
+  "source_blobs": {
+    "harness_endpoint.py": "ae4e1fde41fab0883452b8aec17240eafd4e732d",
+    "warm_harness_endpoint.py": "2f7ee8545a96aad5e6c0719bc121fe2539e68f2f",
+    "test_warm_harness_endpoint.py": "6091f45db24a9ef75596ff43094136925ff9d6fc"
+  },
+  "paid_fallback": false,
+  "expected_usd": 0,
+  "account_billing": "NOT_VERIFIED",
+  "artifact_count": 0,
+  "original_product": "NO_CHANGE",
+  "linux": "PARK"
+}

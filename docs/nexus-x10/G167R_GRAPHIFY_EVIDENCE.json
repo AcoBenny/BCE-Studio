@@ -1,0 +1,44 @@
+{
+  "stage": "G16.7R",
+  "repo": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "source_commit": "7b93568900b38ba0af1fdeeea7cac67cab13dfde",
+  "graph_publication_commit": "c6cfaa263b76437013cea41c38bd62fb382d853c",
+  "run_id": 52700463479,
+  "job_id": 163098341871,
+  "conclusion": "success",
+  "G01": "FRESH",
+  "G02": "FRESH",
+  "fresh_checks": 4,
+  "scope": {
+    "docs/nexus-x10/genesis/harness_endpoint.py": {
+      "matched": 38,
+      "total": 38
+    },
+    "docs/nexus-x10/genesis/test_harness_endpoint.py": {
+      "matched": 36,
+      "total": 36
+    },
+    "docs/nexus-x10/genesis/test_warm_harness_endpoint.py": {
+      "matched": 51,
+      "total": 51
+    },
+    "docs/nexus-x10/genesis/warm_harness_endpoint.py": {
+      "matched": 35,
+      "total": 35
+    }
+  },
+  "scope_total": 160,
+  "scope_matched": 160,
+  "new_symbols": 86,
+  "parse_errors": [],
+  "g02_parsed": 4,
+  "g02_reused": 967,
+  "g02_global_coverage": [
+    8026,
+    8146
+  ],
+  "graph_digest": "e1ed1b3ce0d83966eed9a314e0520895c872be46a25a2dd6503fd0a2c433aade",
+  "g01_inputs_sha256": "d489af44e65678c5af7d6fe441ffda3eb7b6c29e3333830b928ce82bc9841de6",
+  "subsequent_changes": "documentation/evidence only; no indexed code changes"
+}
