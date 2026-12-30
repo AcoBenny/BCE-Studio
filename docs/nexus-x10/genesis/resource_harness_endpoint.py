@@ -207,17 +207,40 @@ class NativeFence:
         need(type(r) is dict,'HOLD_NATIVE_RESULT')
         if r.get('status')!='PILOT_COMPLETION_RELEASE_PASS':return
         c=r.get('completion',{});m=r.get('memory',{})
+        need(type(c) is dict and type(m) is dict,'HOLD_NATIVE_RECEIPT_SHAPE')
         need(self.attempts==1 and self.tokens is not None and r.get('release')=='OWNED_JOB_EXIT'
-             and type(r.get('real_dispatches')) is int and r['real_dispatches']==1 and r.get('neural_inference')=='COMPLETION_OBSERVED'
-             and r.get('role')==self.intent.role and r.get('context_tokens')==self.plan['context']
-             and r.get('model_sha256')==self.plan['model_sha256'] and r.get('map_sha256')==self.plan['map_sha256']
-             and r.get('runtime_sha256')==self.runtime.sha256==backend.ARCHIVE and r.get('hardware_sha256')==self.plan['host_sha256']
-             and r.get('volume_sha256')==self.plan['volume_sha256'] and r.get('cap_bytes')==self.plan['cap_bytes']
-             and r.get('resource_scope')=='ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR'
-             and r.get('chat_template')=='RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED'
-             and m.get('job_limit_bytes')==self.plan['cap_bytes'] and m.get('active_processes')==1
-             and c.get('tokens_evaluated')==len(self.tokens) and type(c.get('tokens_predicted')) is int
-             and 0<c['tokens_predicted']<=self.intent.output,'HOLD_NATIVE_PLAN_RECEIPT')
+             and type(r.get('real_dispatches')) is int and r['real_dispatches']==1 and r.get('neural_inference')=='COMPLETION_OBSERVED',
+             'HOLD_NATIVE_DISPATCH_RECEIPT')
+        need(r.get('role')==self.intent.role and r.get('context_tokens')==self.plan['context'],'HOLD_NATIVE_REQUEST_RECEIPT')
+        need(r.get('model_sha256')==self.plan['model_sha256'] and r.get('map_sha256')==self.plan['map_sha256'],
+             'HOLD_NATIVE_MODEL_RECEIPT')
+        # Outer HeldFile is the ZIP; the original alpha_pilot receipt identifies
+        # the independently pinned extracted llama-server.exe. Never conflate them.
+        need(self.runtime.sha256==backend.ARCHIVE,'HOLD_NATIVE_ARCHIVE_RECEIPT')
+        need(r.get('runtime_sha256')==self.plan.get('runtime_sha256')==backend.SERVER,'HOLD_NATIVE_EXECUTABLE_RECEIPT')
+        need(r.get('hardware_sha256')==self.plan['host_sha256'] and r.get('volume_sha256')==self.plan['volume_sha256'],
+             'HOLD_NATIVE_HOST_RECEIPT')
+        need(r.get('cap_bytes')==self.plan['cap_bytes'] and r.get('resource_scope')=='ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR'
+             and m.get('job_limit_bytes')==self.plan['cap_bytes'] and m.get('active_processes')==1,'HOLD_NATIVE_RESOURCE_RECEIPT')
+        need(r.get('chat_template')=='RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED','HOLD_NATIVE_TEMPLATE_RECEIPT')
+        need(c.get('tokens_evaluated')==len(self.tokens) and type(c.get('tokens_predicted')) is int
+             and 0<c['tokens_predicted']<=self.intent.output,'HOLD_NATIVE_TOKEN_RECEIPT')
+
+
+# Only explicitly authored receipt codes may enter the newly exported plan diagnostic.
+# Never export arbitrary exception text, paths, response bytes or credentials.
+PLAN_RECEIPT_REASONS=frozenset((
+    'HOLD_NATIVE_RESULT','HOLD_NATIVE_RECEIPT_SHAPE','HOLD_NATIVE_DISPATCH_RECEIPT',
+    'HOLD_NATIVE_REQUEST_RECEIPT','HOLD_NATIVE_MODEL_RECEIPT','HOLD_NATIVE_ARCHIVE_RECEIPT',
+    'HOLD_NATIVE_EXECUTABLE_RECEIPT','HOLD_NATIVE_HOST_RECEIPT','HOLD_NATIVE_RESOURCE_RECEIPT',
+    'HOLD_NATIVE_TEMPLATE_RECEIPT','HOLD_NATIVE_TOKEN_RECEIPT','HOLD_RESOURCE_REQUEST_BINDING','HOLD_PLAN_STALE',
+))
+
+
+def plan_reason(r):
+    if r.get('status')=='PILOT_COMPLETION_RELEASE_PASS':return None
+    code=r.get('reason')
+    return code if type(code) is str and code in PLAN_RECEIPT_REASONS else 'HOLD_RESOURCE_PLAN_UNCLASSIFIED'
 
 
 class ResourceBridge:
@@ -247,9 +270,9 @@ class ResourceBridge:
         if evidence is not None:
             evidence.update(observed_prompt_tokens=len(fence.tokens) if fence and fence.tokens is not None else None,
                             native_completion_attempts=fence.attempts if fence else 0,
-                            elapsed_ns=time.perf_counter_ns()-started,release=r.get('release'))
+                            elapsed_ns=time.perf_counter_ns()-started,release=r.get('release'),reason=plan_reason(r))
         diagnostics=r.setdefault('diagnostics',{})
-        diagnostics['resource_plan']=evidence or dict(status='HOLD',authority=False,probe_release='UNKNOWN' if state['probe_unconfirmed'] else 'NO_UNCONFIRMED_PROBE',reason=r.get('reason'))
+        diagnostics['resource_plan']=evidence or dict(status='HOLD',authority=False,probe_release='UNKNOWN' if state['probe_unconfirmed'] else 'NO_UNCONFIRMED_PROBE',reason=plan_reason(r))
         return r
 
 

@@ -20,6 +20,9 @@ MODEL_SHA = "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357"
 MAP_SHA = "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6"
 ZIP_SHA = "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a"
 ARCHIVE_SHA = "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91"
+SERVER_SHA = "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81"
+CANDIDATE_GATEWAY = "docs/nexus-x10/genesis/resource_harness_endpoint.py"
+CANDIDATE_GATEWAY_SHA = "fba98858028736be4c9a4a85e9fc97c41225d72500e6d3a044dd7e993e8d5d27"
 AIDER_SHA = "64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e"
 AIDER_COMMIT = "253f0368b873ba30d8ee26e463718f0c03614ddf"
 RELEASE_SOURCE = "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33"
@@ -309,7 +312,7 @@ def get_plan(port,key,rid):
     if status!=200:return {"http_status":status}
     plan=row.get("plan") or {}
     return {"status":row.get("status"),"release":row.get("release"),"real_dispatches":row.get("real_dispatches"),"role":row.get("role"),
-            "plan":{k:plan.get(k) for k in ("model_sha256","map_sha256","runtime_archive_sha256","context","threads","cap_bytes",
+            "plan":{k:plan.get(k) for k in ("model_sha256","map_sha256","runtime_archive_sha256","runtime_sha256","context","threads","cap_bytes",
                                                       "observed_prompt_tokens","native_completion_attempts","native_worker_released","release","elapsed_ns","reason")}}
 
 def run_client(root,port,key,streaming,server):
@@ -347,13 +350,28 @@ def run_client(root,port,key,streaming,server):
     receipt("AIDER",base)
     return req,base
 
+def bundle_identity(bundle, candidate_source=None, candidate_manifest_sha=None):
+    m=json.loads((bundle/"manifest.json").read_bytes())
+    need(m["engine_archive_sha256"]==ARCHIVE_SHA and m["model_included"] is False,"HOLD_PACKAGE_METADATA")
+    if candidate_source is None and candidate_manifest_sha is None:
+        need(m["source"]==RELEASE_SOURCE,"HOLD_PACKAGE_METADATA")
+    else:
+        need(type(candidate_source) is str and re.fullmatch(r"[0-9a-f]{40}",candidate_source)
+             and candidate_source!=RELEASE_SOURCE and type(candidate_manifest_sha) is str
+             and re.fullmatch(r"[0-9a-f]{64}",candidate_manifest_sha),"HOLD_CANDIDATE_IDENTITY")
+        need(m["source"]==candidate_source and sha_file(bundle/"manifest.json")==candidate_manifest_sha
+             and m["files"][CANDIDATE_GATEWAY]["sha256"]==CANDIDATE_GATEWAY_SHA
+             and sha_file(bundle/CANDIDATE_GATEWAY)==CANDIDATE_GATEWAY_SHA,"HOLD_CANDIDATE_MANIFEST")
+    return m
+
+
 def direct_worker(args):
     # Frozen bundled CPython, original ANN direct cold path. No product edits.
     bundle=Path(args.bundle)
     sys.path.insert(0,str(bundle/"docs/nexus-x10/genesis"))
     import portable_manifest as pm
     m=pm.verify(bundle)
-    need(m["source"]==RELEASE_SOURCE and m["engine_archive_sha256"]==ARCHIVE_SHA,"HOLD_DIRECT_MANIFEST")
+    need(m==bundle_identity(bundle,args.candidate_source,args.candidate_manifest_sha),"HOLD_DIRECT_MANIFEST")
     import resource_harness_endpoint as rh
     rh.verify_sources()
     import product_runtime as runtime
@@ -380,11 +398,11 @@ def direct_worker(args):
     write(args.output,safe)
     return 0 if result.get("status")=="PILOT_COMPLETION_RELEASE_PASS" else 2
 
-def direct_control(root,bundle,model,req,aider_row):
+def direct_control(root,bundle,model,req,aider_row,candidate_source=None,candidate_manifest_sha=None):
     plan=(aider_row.get("plan") or {}).get("plan") or {}
-    needed=("model_sha256","map_sha256","runtime_archive_sha256","cap_bytes","context","threads","observed_prompt_tokens")
+    needed=("model_sha256","map_sha256","runtime_archive_sha256","runtime_sha256","cap_bytes","context","threads","observed_prompt_tokens")
     need(all(plan.get(k) is not None for k in needed),"HOLD_PLAN_MISSING")
-    need(plan["model_sha256"]==MODEL_SHA and plan["map_sha256"]==MAP_SHA and plan["runtime_archive_sha256"]==ARCHIVE_SHA,
+    need(plan["model_sha256"]==MODEL_SHA and plan["map_sha256"]==MAP_SHA and plan["runtime_archive_sha256"]==ARCHIVE_SHA and plan["runtime_sha256"]==SERVER_SHA,
          "HOLD_PLAN_IDENTITY")
     need(plan["context"]==CONTEXT and plan["threads"]==THREADS,"HOLD_PLAN_PROFILE")
     need(plan["observed_prompt_tokens"]==aider_row["usage"]["prompt_tokens"],"HOLD_PLAN_PROMPT_COUNTER")
@@ -394,6 +412,7 @@ def direct_control(root,bundle,model,req,aider_row):
     write(input_file,{"body":req,"cap_bytes":plan["cap_bytes"]})
     command=[str(bundle/"runtime/python.exe"),"-I","-B","-S",str(Path(__file__).absolute()),"--direct",str(input_file),
              "--bundle",str(bundle),"--model",str(model),"--work",str(work),"--output",str(output)]
+    if candidate_source is not None:command += ["--candidate-source",candidate_source,"--candidate-manifest-sha",candidate_manifest_sha]
     with (loc/"direct.log").open("wb") as log:
         p=subprocess.Popen(command,cwd=loc,stdout=log,stderr=subprocess.STDOUT)
         try: rc=p.wait(timeout=240)
@@ -406,7 +425,7 @@ def direct_control(root,bundle,model,req,aider_row):
     usage=aider_row["usage"]
     parity=(rc==0 and row.get("status")=="PILOT_COMPLETION_RELEASE_PASS"
             and row.get("release")=="OWNED_JOB_EXIT" and row.get("real_dispatches")==1
-            and row.get("model_sha256")==MODEL_SHA and row.get("map_sha256")==MAP_SHA and row.get("runtime_sha256")==ARCHIVE_SHA
+            and row.get("model_sha256")==MODEL_SHA and row.get("map_sha256")==MAP_SHA and row.get("runtime_sha256")==plan["runtime_sha256"]==SERVER_SHA
             and row.get("context_tokens")==CONTEXT and row.get("cap_bytes")==plan["cap_bytes"]
             and row.get("content_sha256")==aider_row["content_sha256"] and row.get("finish")==aider_row["finish"]
             and row.get("prompt_tokens")==usage["prompt_tokens"] and row.get("completion_tokens")==usage["completion_tokens"])
@@ -445,8 +464,7 @@ def main_run(args):
     need(os.name=="nt","HOLD_WINDOWS_REQUIRED")
     need(callable(http_client.HTTPConnection),"HOLD_HTTP_TRANSPORT_BINDING")
     need(model.stat().st_size==144811072 and sha_file(model)==MODEL_SHA,"HOLD_MODEL_CUSTODY")
-    m=json.loads((bundle/"manifest.json").read_bytes())
-    need(m["source"]==RELEASE_SOURCE and m["engine_archive_sha256"]==ARCHIVE_SHA and not m["model_included"],"HOLD_PACKAGE_METADATA")
+    m=bundle_identity(bundle,args.candidate_source,args.candidate_manifest_sha)
     versions={k:importlib.metadata.version(k) for k in ("aider-chat","litellm","openai","httpx","psutil")}
     need(versions=={"aider-chat":"0.86.2","litellm":"1.81.10","openai":"2.20.0","httpx":"0.28.1","psutil":"7.2.2"},"HOLD_DEPENDENCY_PINS")
     receipt("CUSTODY",{"model_sha256":MODEL_SHA,"model_bytes":model.stat().st_size,"model_revision":"91e94c6d3178482531fc34c5532744446f584317",
@@ -486,8 +504,8 @@ def main_run(args):
                  and row["plan"]["release"]=="OWNED_JOB_EXIT" and row["plan"]["real_dispatches"]==1,
                  "HOLD_AIDER_COMPATIBILITY")
             need(req.get("model")=="Rapid" and req.get("context_tokens")==CONTEXT and req.get("threads")==THREADS
-                 and req.get("stream")==streaming and req.get("max_tokens",req.get("max_completion_tokens"))==OUTPUT,"HOLD_AIDER_PROFILE")
-            direct_control(root,bundle,model,req,row)
+                 and req.get("stream",False) is streaming and req.get("max_tokens",req.get("max_completion_tokens"))==OUTPUT,"HOLD_AIDER_PROFILE")
+            direct_control(root,bundle,model,req,row,args.candidate_source,args.candidate_manifest_sha)
             observed.append(req)
         cancellation(port,key,observed[-1])
         outcome="PASS_SCOPED_NAMED_AIDER_AND_TEXT_TOKEN_COUNT_PARITY"
@@ -515,7 +533,7 @@ def main_run(args):
         if not (released and cleanup and exit_code==0):outcome="HOLD_RELEASE_OR_CLEANUP"
         receipt("FINAL",{"decision":outcome,"release_confirmed":released,"cleanup_confirmed":cleanup,"owner_exit":exit_code,
                          "tool_calls":"UNSUPPORTED","independent_g00":"NOT_RUN","generated_token_ids":"NOT_EXPOSED",
-                         "physical_ssd_vram":"NOT_OBSERVED","runtime_paths":"original unchanged G16.9R + direct original CPU"})
+                         "physical_ssd_vram":"NOT_OBSERVED","runtime_paths":"candidate resource fence + direct original CPU" if args.candidate_source else "original unchanged G16.9R + direct original CPU"})
     return 0 if outcome.startswith("PASS_SCOPED") else 2
 
 def main():
@@ -523,6 +541,7 @@ def main():
     parser.add_argument("--wheel");parser.add_argument("--client-dir");parser.add_argument("--port",type=int)
     parser.add_argument("--streaming",action="store_true");parser.add_argument("--bundle");parser.add_argument("--model")
     parser.add_argument("--work");parser.add_argument("--direct");parser.add_argument("--output")
+    parser.add_argument("--candidate-source");parser.add_argument("--candidate-manifest-sha")
     a=parser.parse_args()
     if a.wheel: wheel_verify(a.wheel);return 0
     if a.client_dir:return aider_client(a)

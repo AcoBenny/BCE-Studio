@@ -125,18 +125,70 @@ class Fence(unittest.TestCase):
         with patch.object(e.pilot,'cancellable_post') as remote:
             with self.assertRaises(Exception):self.post('/completion',self.payload())
             remote.assert_not_called()
-    def test_receipt_identity_and_release(self):
+    def original_receipt(self):
+        # The producer's alpha_pilot.py stores real.SERVER_SHA, not ARCHIVE_SHA.
+        # Derive the two identities from independent original modules, then bind pins.
+        self.assertEqual(e.pilot.real.SERVER_SHA,e.backend.SERVER)
+        self.assertEqual(e.pilot.native.ARCHIVE_SHA,e.backend.ARCHIVE)
+        self.assertNotEqual(e.pilot.real.SERVER_SHA,e.pilot.native.ARCHIVE_SHA)
         self.prep()
         with patch.object(e.pilot,'cancellable_post',return_value={}):self.post('/completion',self.payload())
-        r=dict(status='PILOT_COMPLETION_RELEASE_PASS',role='Rapid',context_tokens=256,
+        return dict(status='PILOT_COMPLETION_RELEASE_PASS',role='Rapid',context_tokens=256,
             model_sha256=self.plan['model_sha256'],map_sha256=self.plan['map_sha256'],hardware_sha256=self.plan['host_sha256'],
-            volume_sha256=self.plan['volume_sha256'],runtime_sha256=e.backend.ARCHIVE,cap_bytes=self.plan['cap_bytes'],
+            volume_sha256=self.plan['volume_sha256'],runtime_sha256=e.pilot.real.SERVER_SHA,cap_bytes=self.plan['cap_bytes'],
             release='OWNED_JOB_EXIT',real_dispatches=1,neural_inference='COMPLETION_OBSERVED',
             resource_scope='ENFORCED_OS_JOB_CAP_NOT_ENGINE_ALLOCATOR',chat_template='RUNTIME_APPLIED_NOT_PHYSICALLY_QUALIFIED',
             memory=dict(job_limit_bytes=self.plan['cap_bytes'],active_processes=1),completion=dict(tokens_evaluated=3,tokens_predicted=2))
+    def test_receipt_identity_and_release(self):
+        r=self.original_receipt()
         self.f.check_result(r)
-        for k,v in (('runtime_sha256',e.backend.SERVER),('model_sha256','0'*64),('role','Complex'),('release','PENDING'),('context_tokens',512),('real_dispatches',2)):
-            with self.assertRaises(ValueError):self.f.check_result(dict(r,**{k:v}))
+        for k,v,code in (
+            ('runtime_sha256',e.backend.ARCHIVE,'HOLD_NATIVE_EXECUTABLE_RECEIPT'),
+            ('runtime_sha256','0'*64,'HOLD_NATIVE_EXECUTABLE_RECEIPT'),
+            ('model_sha256','0'*64,'HOLD_NATIVE_MODEL_RECEIPT'),
+            ('role','Complex','HOLD_NATIVE_REQUEST_RECEIPT'),('release','PENDING','HOLD_NATIVE_DISPATCH_RECEIPT'),
+            ('context_tokens',512,'HOLD_NATIVE_REQUEST_RECEIPT'),('real_dispatches',2,'HOLD_NATIVE_DISPATCH_RECEIPT'),
+            ('hardware_sha256','0'*64,'HOLD_NATIVE_HOST_RECEIPT'),('cap_bytes',1,'HOLD_NATIVE_RESOURCE_RECEIPT'),
+            ('memory',{'job_limit_bytes':1,'active_processes':1},'HOLD_NATIVE_RESOURCE_RECEIPT'),
+            ('chat_template','UNKNOWN','HOLD_NATIVE_TEMPLATE_RECEIPT'),
+            ('completion',{'tokens_evaluated':2,'tokens_predicted':2},'HOLD_NATIVE_TOKEN_RECEIPT'),
+            ('completion',None,'HOLD_NATIVE_RECEIPT_SHAPE')):
+            with self.subTest(field=k,value=v),self.assertRaisesRegex(ValueError,'^'+code+'$'):
+                self.f.check_result(dict(r,**{k:v}))
+    def test_archive_and_selected_executable_pins_independent(self):
+        r=self.original_receipt()
+        for bad in (e.backend.SERVER,'0'*64):
+            with self.subTest(held_archive=bad):
+                self.runtime.sha256=bad
+                with self.assertRaisesRegex(ValueError,'HOLD_NATIVE_ARCHIVE_RECEIPT'):self.f.check_result(r)
+        self.runtime.sha256=e.backend.ARCHIVE
+        for bad in (e.backend.ARCHIVE,'0'*64,None):
+            with self.subTest(selected_executable=bad):
+                self.plan['runtime_sha256']=bad
+                with self.assertRaisesRegex(ValueError,'HOLD_NATIVE_EXECUTABLE_RECEIPT'):self.f.check_result(r)
+        self.plan['runtime_sha256']=e.backend.SERVER;self.f.check_result(r)
+    def test_plan_diagnostic_allowlist(self):
+        self.assertIsNone(e.plan_reason({'status':'PILOT_COMPLETION_RELEASE_PASS'}))
+        for code in ('HOLD_NATIVE_ARCHIVE_RECEIPT','HOLD_NATIVE_EXECUTABLE_RECEIPT','HOLD_NATIVE_TOKEN_RECEIPT'):
+            self.assertEqual(e.plan_reason({'status':'HOLD_RESOURCE_PLAN','reason':code}),code)
+        for unsafe in ('C:/private/secret','HOLD_UNRECOGNIZED_SECRET',None,{'secret':'value'}):
+            self.assertEqual(e.plan_reason({'status':'HOLD_RESOURCE_PLAN','reason':unsafe}),'HOLD_RESOURCE_PLAN_UNCLASSIFIED')
+    def test_bridge_reports_exact_receipt_hold_without_releasing_content(self):
+        r=self.original_receipt()
+        r['runtime_sha256']=e.backend.ARCHIVE
+        r['completion']['response']='not exported'
+        from contextlib import contextmanager
+        @contextmanager
+        def prepare_fixture(archive,model,work,intent,cancel,state):
+            state['plan']=dict(self.plan,sample_ns=time.monotonic_ns(),native_worker_released=True)
+            yield self.plan,self.source,self.runtime
+        with patch.object(e,'prepare',prepare_fixture),patch.object(e,'NativeFence',return_value=self.f),patch.object(self.f,'run',return_value=r):
+            held=e.ResourceBridge(self.f.intent).generate(None,None,None,request=self.request,cancel=self.cancel)
+        self.assertEqual(held['status'],'HOLD_RESOURCE_PLAN')
+        self.assertEqual(held['reason'],'HOLD_NATIVE_EXECUTABLE_RECEIPT')
+        self.assertEqual(held['diagnostics']['resource_plan']['reason'],'HOLD_NATIVE_EXECUTABLE_RECEIPT')
+        self.assertEqual((held['real_dispatches'],held['release']),(1,'OWNED_JOB_EXIT'))
+        self.assertNotIn('completion',held)
     def test_original_live_budget_refusal(self):
         m=SimpleNamespace(source_sha256=self.plan['model_sha256'],map_sha256=self.plan['map_sha256'])
         with patch.object(e.pilot,'product_budget',return_value=dict(fit=False,cap_bytes=self.plan['cap_bytes'])):
