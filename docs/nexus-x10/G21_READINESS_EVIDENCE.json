@@ -1,0 +1,727 @@
+{
+  "schema": "BCE-GENESIS-G21-READINESS-1",
+  "stage": "G21",
+  "date": "2026-12-30",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "9e32cbbda0733b2883491014b7e96c1bc654d6ef",
+  "anchor_tree": "dc96d34a3007ffdfbec22ed2569b4bb94f7efac2",
+  "decision": "READINESS_AUDIT_COMPLETE_HOLD_MATCHED_MIXED_AND_INDEPENDENT_QUALIFICATION",
+  "product_decision": "NO_CHANGE",
+  "baseline_contract": {
+    "path": "docs/nexus-x10/G00_BASELINE_CONTRACT.md",
+    "blob": "e05df0e5d4c16a0a0733cd1dfbd0d18278d70a35"
+  },
+  "resume_contract": {
+    "path": "docs/nexus-x10/GENESIS-G21-RESUME-CONTRACT.md",
+    "blob": "0dd2642e4e581d62236e779fa52fdd0b22953b2b"
+  },
+  "prior_final_hosted_methods": 844,
+  "new_final_hosted_methods": 0,
+  "cumulative_final_hosted_methods": 844,
+  "inspected_pinned_blobs": [
+    {
+      "path": "AGENTS.md",
+      "blob": "3d7f42e00f572ef8d34b3a7e8d6a498078c23da3",
+      "mode": "100644"
+    },
+    {
+      "path": "app/arena_fcr.py",
+      "blob": "4e546f94340a786fb13f8de2b7c7effa53fa3485",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ann/product_controller.py",
+      "blob": "1513331440508d5fc9ffc7edb9d92a6f695b04e7",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ann/product_server.py",
+      "blob": "80db22c3dd9073ef18d18f57d0d836088bfbf799",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/graphify/INDEX.md",
+      "blob": "dd1d5682f910427566fd468eea6a0ff92a1a190d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/graphify/g02/receipt.json",
+      "blob": "821d4c890d77bd17b1afe28db59d9449bc76eeb4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/graphify/inputs.json",
+      "blob": "9a4fde2540624c7b6957f832056d8be70fc75de1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/graphify/receipt.json",
+      "blob": "702ffaaf992a39fd0b8e390556955b53f7606dac",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/CHECKPOINT.md",
+      "blob": "f394093c8233c7916f8842278df6379226711a02",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G00_BASELINE_CONTRACT.md",
+      "blob": "e05df0e5d4c16a0a0733cd1dfbd0d18278d70a35",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G01_PHYSICAL_BASELINE_STATUS.md",
+      "blob": "9c430f07cb21aea3283e1c8c0b9264cdd7efd333",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G06_HOSTED_QUALIFICATION.md",
+      "blob": "1c95ca081fb80c9f61ed99c47925d6c23c5052c6",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G08_HOSTED_EVIDENCE.json",
+      "blob": "5f7f78535d98fe14c20d69397b2ec1e19f93b0c7",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G09_HOSTED_QUALIFICATION.md",
+      "blob": "4cd0f0f18605d08006c4feb1ef14f81296c584b2",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G10_HOSTED_QUALIFICATION.md",
+      "blob": "42591db6019feb451152444b9c763a25f7269d70",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G12_2B_EVIDENCE.json",
+      "blob": "4b0ebcc853d4eabfcc9acb9d191a5f6537e8afee",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G14_2_HOSTED_EVIDENCE.json",
+      "blob": "51aef770d8e4db2e855e0119b074a531344b8a52",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G151_HOSTED_EVIDENCE.json",
+      "blob": "5c97063c7ff152b42ae9a3e00ed9298b10186831",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G15_ACCESS_EVIDENCE.json",
+      "blob": "c84088bf32a22ae8111659898b988bb4498b080f",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G1610R_HOSTED_EVIDENCE.json",
+      "blob": "be3317b97d6ff86552c45faa153949c1428ed67a",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G165_HOSTED_EVIDENCE.json",
+      "blob": "88f133a1f6e2028fb0057f04d9f5139059b2934c",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G166R_HOSTED_EVIDENCE.json",
+      "blob": "4387c8539e8a672164a04fc7d6b84c5195508c96",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G167R_HOSTED_EVIDENCE.json",
+      "blob": "59881f129cef22a32d48a38abb2ecc5e31d35694",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G168R_HOSTED_EVIDENCE.json",
+      "blob": "e978701b7bcce1ba50b3bef1e51b71f22dcec4f1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G169R_HOSTED_EVIDENCE.json",
+      "blob": "f399e222358f8aa0bf502d1f256c368c24ade901",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G17_HOSTED_EVIDENCE.json",
+      "blob": "24fa13d7a764d545b67e3a2c26334aa4fb50a55a",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G20_ELIGIBILITY_EVIDENCE.json",
+      "blob": "c3fb8013aced0cd69e5804da893e364d9ccd1a81",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/G20_GRAPHIFY_EVIDENCE.json",
+      "blob": "3a656e1e1f6b702b1a1072952f8dff696f7c3f0b",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS-G13-PROBE.md",
+      "blob": "e776d6ebca4a0c33e69f494fe7a0f163a0ed29d4",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS-G14-2-PREFIX-KV.md",
+      "blob": "c707fbe483c74a26781f58cedd10ef82674a3f2e",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS-G21-RESUME-CONTRACT.md",
+      "blob": "0dd2642e4e581d62236e779fa52fdd0b22953b2b",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS-WINDOWS-HARNESS-PRIORITY.md",
+      "blob": "ca071ea67a4e02d199a88f00af6fd84bd862e03c",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md",
+      "blob": "9e3f21644372be986f346d0fef6010c5e0e406d1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_PROGRESS.md",
+      "blob": "20450e5490a1592f42be5fa961a620b0bac48001",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md",
+      "blob": "38418bc245c8d666a0404ff2975c5847a87c6560",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/carrier_demand.py",
+      "blob": "ea4700e86695917c22e665584f9eaa880d9ef3be",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/harness_endpoint.py",
+      "blob": "ae4e1fde41fab0883452b8aec17240eafd4e732d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/portable_harness.py",
+      "blob": "0427a6358334c9b98441cc168d44d11c4d966424",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/resource_harness_endpoint.py",
+      "blob": "6ea64b3f260a62556296d70d5c8dc5392807d24d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/nexus-x10/genesis/warm_harness_endpoint.py",
+      "blob": "2f7ee8545a96aad5e6c0719bc121fe2539e68f2f",
+      "mode": "100644"
+    }
+  ],
+  "release_inventory": {
+    "count": 8,
+    "assets": [
+      {
+        "tag": "genesis-g169r-885f8aa3872c",
+        "name": "BCE-Genesis-G16.9R-Windows-x64.zip",
+        "bytes": 40916003,
+        "digest": "sha256:8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a"
+      },
+      {
+        "tag": "genesis-g169r-885f8aa3872c",
+        "name": "BCE-Genesis-G16.9R-Windows-x64.zip.sha256",
+        "bytes": 102,
+        "digest": "sha256:0df455142bc7eee636d69f4ead8cfa6e9096866b8631d7a4cfde332542be136e"
+      },
+      {
+        "tag": "genesis-g169r-885f8aa3872c",
+        "name": "build-evidence.json",
+        "bytes": 1300,
+        "digest": "sha256:23ff964fa017b540b0a1231871eac830df221e7f85e1e02a3d913cfeb88414d9"
+      },
+      {
+        "tag": "ann-alpha24-74755bad5d05",
+        "name": "BCE-ANN-Alpha24-Windows-x64.zip",
+        "bytes": 100587002,
+        "digest": "sha256:84e592f0f403a6d0b2432e655621c7347bb5bdf01a68e3dcfabb55bf58cf6453"
+      },
+      {
+        "tag": "ann-alpha24-74755bad5d05",
+        "name": "BCE-ANN-Alpha24-Windows-x64.zip.sha256",
+        "bytes": 99,
+        "digest": "sha256:d1b1d3898f6ba0683bfbf5330bcc738045c55638be91b9e15c90004ca2ae2a80"
+      },
+      {
+        "tag": "ann-alpha24-74755bad5d05",
+        "name": "BCE-ANN-Alpha24.exe",
+        "bytes": 4608,
+        "digest": "sha256:3f08a26d582eab2b81986692f768fe24464bc156dec890dc68e096fd499c2d1b"
+      },
+      {
+        "tag": "ann-alpha24-74755bad5d05",
+        "name": "BCE-ANN-Alpha24.exe.sha256",
+        "bytes": 87,
+        "digest": "sha256:46cbe1b814c33050056f9cf2a32b6611c2998d1d1c31fe6f8b40d460a8b8e17b"
+      },
+      {
+        "tag": "ann-alpha24-74755bad5d05",
+        "name": "build-evidence.json",
+        "bytes": 862,
+        "digest": "sha256:8a08d688ca5669bf80c51d6f5626a6a687e42a41f963d9b798d2a0c2b545734b"
+      },
+      {
+        "tag": "ann-alpha23-f9c910c69fa8",
+        "name": "BCE-ANN-Alpha23-Windows-x64.zip",
+        "bytes": 69545030,
+        "digest": "sha256:8e916e61c29a3748d0ab9b4a2d0f5321d965eeff339bc97c80003f42ccd3694e"
+      },
+      {
+        "tag": "ann-alpha23-f9c910c69fa8",
+        "name": "BCE-ANN-Alpha23-Windows-x64.zip.sha256",
+        "bytes": 99,
+        "digest": "sha256:e3c0130908c456003ffcf3926d0b72a8711004ce4949b60c84404604d239b63e"
+      },
+      {
+        "tag": "ann-alpha23-f9c910c69fa8",
+        "name": "build-evidence.json",
+        "bytes": 791,
+        "digest": "sha256:daab0191bc827686dcaa63f796f1d437440aa36948d6d5919b71325da57396c8"
+      },
+      {
+        "tag": "ann-alpha22-fa2d737573ee",
+        "name": "BCE-ANN-Alpha22-Windows-x64.zip",
+        "bytes": 69540471,
+        "digest": "sha256:5f4cdbad693093e8a618493db7c234cda2a670752cf28b7d33d059cffd81aeca"
+      },
+      {
+        "tag": "ann-alpha22-fa2d737573ee",
+        "name": "BCE-ANN-Alpha22-Windows-x64.zip.sha256",
+        "bytes": 99,
+        "digest": "sha256:8105f658439c928685b5bfafe83eaf58fd327d138f90721bb1e3a2d1a77e0a67"
+      },
+      {
+        "tag": "ann-alpha22-fa2d737573ee",
+        "name": "build-evidence.json",
+        "bytes": 723,
+        "digest": "sha256:3e0beba7e516d8987d9847b886d5da1d145a631f055f5491eb35c2f219263c8f"
+      },
+      {
+        "tag": "ann-alpha21-1d477e00ba34",
+        "name": "BCE-ANN-Alpha21-Windows-x64.zip",
+        "bytes": 69535256,
+        "digest": "sha256:6957a662866ad3a2ab23d3a53d2b2a2ca1e6e4152c218a1dbe0b0b4295bd9a64"
+      },
+      {
+        "tag": "ann-alpha21-1d477e00ba34",
+        "name": "BCE-ANN-Alpha21-Windows-x64.zip.sha256",
+        "bytes": 99,
+        "digest": "sha256:20a2177d0382b9d14866bf7001bca58ffeafe10cf47d6a0d1239274035806ec9"
+      },
+      {
+        "tag": "ann-alpha21-1d477e00ba34",
+        "name": "build-evidence.json",
+        "bytes": 664,
+        "digest": "sha256:56dfc381c43494cb79109b38e2b2bb6c9e4ca705ca84968b3613d535c7fde43b"
+      },
+      {
+        "tag": "ann-alpha2-2ee2517aa7a2",
+        "name": "BCE-ANN-Alpha2-Windows-x64.zip",
+        "bytes": 41851007,
+        "digest": "sha256:c3dee83b82d2fede370f4aae4221ebec6ecf33c9ddfc6dee53970e480e45b5d1"
+      },
+      {
+        "tag": "ann-alpha2-2ee2517aa7a2",
+        "name": "BCE-ANN-Alpha2-Windows-x64.zip.sha256",
+        "bytes": 98,
+        "digest": "sha256:dab7c6230be5eb87621a55319ffef5ba13476fb9ea8b73607ae2383bffc8ec95"
+      },
+      {
+        "tag": "ann-alpha2-2ee2517aa7a2",
+        "name": "build-evidence.json",
+        "bytes": 536,
+        "digest": "sha256:47d2c3910a8339fa6caee288b9fe6a11ea38be9f597143a52794eeb020b39f23"
+      },
+      {
+        "tag": "ann-alpha-8ae36693e4dd",
+        "name": "BCE-ANN-Alpha-Windows-x64.zip",
+        "bytes": 41837508,
+        "digest": "sha256:743696ea7645ec4729d74b675f071de034778c22dd69fe23aa6d7bf42687c701"
+      },
+      {
+        "tag": "ann-alpha-8ae36693e4dd",
+        "name": "BCE-ANN-Alpha-Windows-x64.zip.sha256",
+        "bytes": 97,
+        "digest": "sha256:2a55edabcea1e9cc7c5906727be67ecd7f531cda69f9a778752c2f1eccef2abc"
+      },
+      {
+        "tag": "ann-alpha-8ae36693e4dd",
+        "name": "build-evidence.json",
+        "bytes": 447,
+        "digest": "sha256:378919d7eea533686225d923f94060e0d933960e96ddb99ff43177dbd8e8ab7d"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "BCE-Arena-Windows-x64-experimental.zip",
+        "bytes": 50975911,
+        "digest": "sha256:8768ab9e17d759b847e341c09d23e9430ecc75c75db6133a512a4a7b83618b14"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "experimental-admission.json",
+        "bytes": 2116,
+        "digest": "sha256:c19a694fed1b61ac354ecec9a0b448148c98b3812aaeefaa0b730cef856dfed9"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "installed-diagnostic.zip",
+        "bytes": 11850,
+        "digest": "sha256:c511941d0287e48d7edaf6f2a89725ba0bffddba64a0785a4cf573ba24a97f79"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "notice-inventory.json",
+        "bytes": 26837,
+        "digest": "sha256:9c76788537641499def22662810e7c87bba32438ebe4c684022dec36ecab700c"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "package-manifest.json",
+        "bytes": 742964,
+        "digest": "sha256:e38f854277a563b6fa87f359b05418d9a8bf8e401869f5038b59bd13ffa587ad"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "package-qualification.json",
+        "bytes": 5329,
+        "digest": "sha256:a44fa1e15f807ae737a958d37f7ab3d2ad4cf2531e3bc8680b1bc506b3fcbfab"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "qualification.json",
+        "bytes": 2213,
+        "digest": "sha256:f74dfb991373ce56e1885f1b5f96bb81c4afe988b5e1fdb3656bb170f83143d3"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "SHA256SUMS.txt",
+        "bytes": 106,
+        "digest": "sha256:54fbbe24e177728899da942af1a4cc132f662a00c5cfd7dc4a71273e567abaed"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "source-manifest.json",
+        "bytes": 11864,
+        "digest": "sha256:55142233e31db9fb4669a3770139ea9ac782d58e9dd53bd27a0b57bd74be05b4"
+      },
+      {
+        "tag": "bce-ar09b-experimental-51380607894",
+        "name": "technical-qualification.json",
+        "bytes": 4869,
+        "digest": "sha256:c0422d4ff6ab5c46e3c23c7826f071f1872cc75fd51d9d1535a8c735f9fc381f"
+      }
+    ],
+    "model_extension_assets": [],
+    "metadata_only": true
+  },
+  "comparators": {
+    "A": {
+      "tag": "ann-alpha24-74755bad5d05",
+      "target": "74755bad5d05396040b5d9c3d4a3cce4093cf37d",
+      "prerelease": true,
+      "draft": false,
+      "assets": [
+        {
+          "name": "BCE-ANN-Alpha24-Windows-x64.zip",
+          "bytes": 100587002,
+          "digest": "sha256:84e592f0f403a6d0b2432e655621c7347bb5bdf01a68e3dcfabb55bf58cf6453"
+        },
+        {
+          "name": "BCE-ANN-Alpha24-Windows-x64.zip.sha256",
+          "bytes": 99,
+          "digest": "sha256:d1b1d3898f6ba0683bfbf5330bcc738045c55638be91b9e15c90004ca2ae2a80"
+        },
+        {
+          "name": "BCE-ANN-Alpha24.exe",
+          "bytes": 4608,
+          "digest": "sha256:3f08a26d582eab2b81986692f768fe24464bc156dec890dc68e096fd499c2d1b"
+        },
+        {
+          "name": "BCE-ANN-Alpha24.exe.sha256",
+          "bytes": 87,
+          "digest": "sha256:46cbe1b814c33050056f9cf2a32b6611c2998d1d1c31fe6f8b40d460a8b8e17b"
+        },
+        {
+          "name": "build-evidence.json",
+          "bytes": 862,
+          "digest": "sha256:8a08d688ca5669bf80c51d6f5626a6a687e42a41f963d9b798d2a0c2b545734b"
+        }
+      ]
+    },
+    "D": {
+      "tag": "genesis-g169r-885f8aa3872c",
+      "target": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "prerelease": true,
+      "draft": false,
+      "assets": [
+        {
+          "name": "BCE-Genesis-G16.9R-Windows-x64.zip",
+          "bytes": 40916003,
+          "digest": "sha256:8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a"
+        },
+        {
+          "name": "BCE-Genesis-G16.9R-Windows-x64.zip.sha256",
+          "bytes": 102,
+          "digest": "sha256:0df455142bc7eee636d69f4ead8cfa6e9096866b8631d7a4cfde332542be136e"
+        },
+        {
+          "name": "build-evidence.json",
+          "bytes": 1300,
+          "digest": "sha256:23ff964fa017b540b0a1231871eac830df221e7f85e1e02a3d913cfeb88414d9"
+        }
+      ]
+    },
+    "archive_byte_reduction": 59670999,
+    "archive_reduction_fraction": 0.5932277313524067,
+    "comparison_scope": "Distribution metadata only; CPU/Vulkan original vs CPU-only candidate. Not matched feature footprint or runtime economy.",
+    "cpu_runtime": {
+      "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "server_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+      "source": "G21 resume and G16.9R receipt, not binary rehash in G21"
+    }
+  },
+  "custody": {
+    "tree_entries": 2605,
+    "non_truncated": true,
+    "direct_model_extension_paths": [],
+    "unknown": "Opaque archives and private custody not inspected; exact admissible shared model not established; no claim that no model exists anywhere.",
+    "g142": "Historical disposable SmolLM2 b13667 CPU acquisition and cleanup, not current custody or permission to reacquire.",
+    "g165": "Existing private C21 Stories260K is a different P2 C17 route and has HOLD_REFERENCE. Not evidence of G00 same direct GGUF model or qualification.",
+    "selected_model": null,
+    "model_downloads": 0
+  },
+  "gates": {
+    "exact": "HOLD: selected original FCR015 and G06 demand source plausible; G00 canonical complete paired fixtures/oracle/state transitions not frozen",
+    "neural": "HOLD: common authorized model/custody and both exact product admissions not established; package proof model-free; prior G14.2 is a distinct restricted scope",
+    "mixed": "HOLD: common exact-plus-neural output and effect adapter not established; G00 full lifecycle/fixtures not frozen",
+    "independent": "NOT_RUN: no independent G21 oracle/quality review; self-audit not independent",
+    "physical_control": "G01 HOLD; Windows hosted VM not physical low-resource target, personal laptop excluded until final Stable",
+    "gpu": "G15 HOLD/NOT_RUN; CPU-only primary, GPU optional solely if actual admitted device evidence",
+    "named_harness": "NOT_RUN: no eligible pinned named client + trained GGUF end-to-end receipt; protocol not interoperability",
+    "strong_static_comparator": "NOT_SELECTED: calibration b100..105 not run, no hindsight or weak substitute"
+  },
+  "g00_plan": {
+    "seed": 20261228,
+    "complete_pairs_planned": 24,
+    "calibration_blocks_planned": 6,
+    "calibration_blocks_run": 0,
+    "AB_even_BA_odd": true,
+    "transactions_per_arm": 240,
+    "transaction_classes": {
+      "exact_per_arm": 96,
+      "neural_per_arm": 96,
+      "mixed_per_arm": 48
+    },
+    "neural_class_calls_per_arm": 120,
+    "total_calls_including_mixed": "NOT_ESTABLISHED; respect equivalent requested output and account actual calls",
+    "accounting": {
+      "A": {
+        "planned": 240,
+        "attempted": 0,
+        "verified": 0,
+        "not_run": 240
+      },
+      "D": {
+        "planned": 240,
+        "attempted": 0,
+        "verified": 0,
+        "not_run": 240
+      },
+      "valid_complete_paired_blocks": 0
+    },
+    "metrics": {
+      "exact_parity": null,
+      "quality": null,
+      "p50_latency_ms": null,
+      "p95_latency_ms": null,
+      "TTFT_ms": null,
+      "peak_RAM_bytes": null,
+      "peak_VRAM_bytes": null,
+      "SSD_io_physical_bytes": null,
+      "process_io_bytes": null,
+      "disk_allocated_bytes": null,
+      "overhead_ms": null,
+      "throughput": null,
+      "release": null,
+      "paired_ratio": null,
+      "bootstrap_95_CI": null
+    },
+    "metrics_status": "NOT_RUN/NOT_OBSERVED (null not zero)",
+    "gates_unchanged": {
+      "exact_percent": 100,
+      "essential_factual_quality": "2/2; blind independent rubric, overall D no worse by >0.25/8 or family >0.5/8",
+      "p95_TTFT": "A + max(5%,50ms)",
+      "peak_resource": "A + max(5%,64MiB) with all safety budgets and release",
+      "bootstrap_replicates": 10000,
+      "ten_x": "Only if complete valid paired coverage, all quality/resources/safety gates and independent review, point and lower bound >=10"
+    },
+    "qualification": "HOLD_NO_COMPLETE_PAIRS_OR_INDEPENDENT_EVIDENCE"
+  },
+  "historical_scope": [
+    {
+      "stage": "G06",
+      "receipt": "docs/nexus-x10/G06_HOSTED_QUALIFICATION.md",
+      "windows_pairs": 15,
+      "median_batch_direct_ms": 2111.471,
+      "median_batch_wrapped_ms": 2132.229,
+      "scope": "five exact state8 goal calls incl open/verify/close, not full G00"
+    },
+    {
+      "stage": "G08",
+      "receipt": "docs/nexus-x10/G08_HOSTED_EVIDENCE.json",
+      "exact_results": 390,
+      "total_results": 390,
+      "batch_ms": 179.0739,
+      "native_grouped_ms": 186.522,
+      "reference_grouped_ms": 148.2653,
+      "decision": "NO_CHANGE",
+      "timing_boundary": "median_worker_checked_ms for 12 goals; supervisor totals native_batch 209.9819, native_grouped 210.4978, Reference_grouped 163.544; sampled memory incomplete in some arms"
+    },
+    {
+      "stage": "G09",
+      "receipt": "docs/nexus-x10/G09_HOSTED_QUALIFICATION.md",
+      "parity": "216/216",
+      "uniform_windows_1024": {
+        "BFS_ms": 203.78,
+        "SQLite_ms": 240.05,
+        "ELRAM_ms": 269.15
+      },
+      "decision": "NO_CHANGE"
+    },
+    {
+      "stage": "G10",
+      "receipt": "docs/nexus-x10/G10_HOSTED_QUALIFICATION.md",
+      "restores": "600/600",
+      "matched_economic_pass": "0/20",
+      "windows_repeating": {
+        "raw_archive_bytes": 33906,
+        "rle_archive_bytes": 498,
+        "raw_full_ms": 118.84,
+        "rle_full_ms": 129.04,
+        "raw_second_ms": 12.09,
+        "rle_second_ms": 20.22
+      },
+      "decision": "NO_CHANGE"
+    },
+    {
+      "stage": "G13",
+      "receipt": "docs/nexus-x10/GENESIS-G13-PROBE.md",
+      "non_model_fixture_bytes": 144811072,
+      "turns": 8,
+      "rehash_ms": 1620.896,
+      "protected_identity_ms": 191.469,
+      "decision": "NO_CHANGE_ORIGINAL_PATH_HANDOFF_NOT_PROVEN"
+    },
+    {
+      "stage": "G14.2",
+      "receipt": "docs/nexus-x10/GENESIS-G14-2-PREFIX-KV.md",
+      "actual_completions": 9,
+      "paired_warm_comparisons": 3,
+      "native_counter_samples": "27/27",
+      "cache_off_TTFT_ms": 112.3095,
+      "cache_on_TTFT_ms": 20.5258,
+      "cache_off_E2E_ms": 657.1992,
+      "cache_on_E2E_ms": 578.0199,
+      "max_warm_boundary_private_sample_delta_bytes": 8192,
+      "scope": "Same slot/profile, exact output; not independent peak RAM/VRAM/the integrated harness or G00 quality",
+      "decision": "SCOPED_EXACT_WIN_WARM_HARNESS_HOLD"
+    },
+    {
+      "stage": "G16.5",
+      "receipt": "docs/nexus-x10/G165_HOSTED_EVIDENCE.json",
+      "generated_tokens": 4,
+      "mapped_events": 3368,
+      "logical_tensor_bytes": 8323072,
+      "physical_disk": "UNOBSERVED",
+      "strict_reference": "HOLD_REFERENCE",
+      "scope": "Different trained C17 route, not direct GGUF parity",
+      "logical_reads": 600,
+      "end_to_end_ms": 7140.4876
+    },
+    {
+      "stage": "G16.9R",
+      "receipt": "docs/nexus-x10/G169R_HOSTED_EVIDENCE.json",
+      "scoped_checks": "15/15",
+      "trained_model_loads": 0,
+      "named_harness": "NOT_RUN"
+    },
+    {
+      "stage": "G16.10R",
+      "receipt": "docs/nexus-x10/G1610R_HOSTED_EVIDENCE.json",
+      "actual_model_free_trials": 4,
+      "preflight_profile": "host capture dominated ~12.7-13.4 s, previous full bridge 21.17 s not TTFT",
+      "decision": "PARK_OPTIMIZATION_NO_CHANGE"
+    },
+    {
+      "stage": "G17-G20",
+      "receipt": "docs/nexus-x10/G20_ELIGIBILITY_EVIDENCE.json",
+      "decision": "NO_CHANGE/PARK; no new candidate eligible"
+    }
+  ],
+  "runtime_actions": {
+    "new_jobs_requested": 0,
+    "incremental_requested_spend_usd": 0,
+    "paid_fallback": "NOT_USED; actual account billing balance not available",
+    "no_replay": true,
+    "windows_only": true,
+    "personal_laptop": "EXCLUDED_UNTIL_FINAL_STABLE"
+  },
+  "progress": {
+    "principal_total": 22,
+    "closed_scoped": 19,
+    "reached": 22,
+    "open_hold": [
+      "G01",
+      "G15",
+      "G21"
+    ],
+    "unstarted": 0,
+    "not_stable": true
+  },
+  "next": "P1-F / G21.1R named native harness + existing exact admitted GGUF evidence, only if custody/client eligibility available; then resume frozen G00 independently. No recurring audit or benchmark replay.",
+  "graph_receipt": "docs/nexus-x10/G21_GRAPHIFY_EVIDENCE.json",
+  "release_source_readback": [
+    {
+      "ref": "74755bad5d05396040b5d9c3d4a3cce4093cf37d",
+      "path": "docs/ann/product_server.py",
+      "blob": "80db22c3dd9073ef18d18f57d0d836088bfbf799",
+      "identical_to_current": true
+    },
+    {
+      "ref": "74755bad5d05396040b5d9c3d4a3cce4093cf37d",
+      "path": "docs/ann/product_controller.py",
+      "blob": "1513331440508d5fc9ffc7edb9d92a6f695b04e7",
+      "identical_to_current": true
+    },
+    {
+      "ref": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "path": "docs/nexus-x10/genesis/portable_harness.py",
+      "blob": "0427a6358334c9b98441cc168d44d11c4d966424",
+      "identical_to_current": true
+    },
+    {
+      "ref": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "path": "docs/nexus-x10/genesis/resource_harness_endpoint.py",
+      "blob": "6ea64b3f260a62556296d70d5c8dc5392807d24d",
+      "identical_to_current": true
+    },
+    {
+      "ref": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "path": "docs/nexus-x10/genesis/harness_endpoint.py",
+      "blob": "ae4e1fde41fab0883452b8aec17240eafd4e732d",
+      "identical_to_current": true
+    }
+  ]
+}
