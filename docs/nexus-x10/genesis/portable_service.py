@@ -154,8 +154,13 @@ def run(args,manifest):
         if args.native_check:
             release='HOLD_RELEASE_UNCONFIRMED'
             r=e.backend.bridge(archive.parent,session,session)
-            need(r.get('status')=='PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY' and r.get('worker_released') is True
-                 and r.get('model_loads')==0 and r.get('real_dispatches')==0 and r.get('authority') is False,'HOLD_NATIVE_CHECK')
+            if r.get('status')!='PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY':
+                reason=e.cold.reason(r.get('status'),'HOLD_NATIVE_CHECK')
+                print('BCE_PACKAGED_NATIVE_HOLD '+json.dumps(dict(status=reason,elapsed_ns=r.get('elapsed_ns'),
+                      registered_capabilities=r.get('registered_capabilities'),authority=False)),flush=True)
+                raise ValueError(reason)
+            need(r.get('worker_released') is True and r.get('model_loads')==0 and r.get('real_dispatches')==0
+                 and r.get('authority') is False,'HOLD_NATIVE_CHECK')
             native=r['native_witness'];release='MODEL_FREE_WORKER_EXIT'
             print('BCE_PACKAGED_NATIVE '+json.dumps(dict(status=r['status'],profiles=len(native['profiles']),worker_released=True,
                   runtime_sha256=native['runtime_sha256'],archive_sha256=native['archive_sha256'],
