@@ -1,0 +1,307 @@
+{
+  "stage": "G18",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "3092c02f8452a3989e6ac83658ab590d12da4fa1",
+  "result": "PARK_NO_ELIGIBLE_PURE_BATCH_WIN",
+  "product_decision": "NO_CHANGE",
+  "prior_final_hosted": 844,
+  "new_final_hosted": 0,
+  "cumulative_final_hosted": 844,
+  "new_runtime_trials": 0,
+  "new_actions_runs": 0,
+  "reviewed_candidate_groups": 12,
+  "eligible_candidates": 0,
+  "gate": {
+    "pure_exact": "required",
+    "strongest_matched_e2e_benefit": "required",
+    "existing_pinned_windows_abi": "required",
+    "new_build": "not_authorized_for_this_eligibility_review"
+  },
+  "families": [
+    {
+      "family": "G17 bounded CPU integer budget projection",
+      "origin": "GENESIS-G17-BOUNDED-GENETICS.md / G17_HOSTED_EVIDENCE.json",
+      "exactness": "PASS bounded six-int proof; 1,868 cases",
+      "economic": "NO_CHANGE; raw strong direct 2.092708us vs interpreter 4.076725us; all four pair gates false; setup/cleanup 63.3572ms",
+      "abi": "No supported R2.1 or b13667 ABI for six-scalar envelope; direct Python already available",
+      "decision": "PARK"
+    },
+    {
+      "family": "G08 R2.1 read-only symbolic native batch",
+      "origin": "G08_HOSTED_QUALIFICATION.md / G08_HOSTED_EVIDENCE.json",
+      "exactness": "390/390 per-goal exact results in fixture; incomplete failure semantics outside scope",
+      "economic": "12-goal batch 179.0739ms vs grouped native 186.522ms (3.99% lower, <10% gate); Reference grouped 148.2653ms; singleton and memory gate fail",
+      "abi": "Existing bounded BCE/1 process frames, not native in-process general buffer ABI",
+      "decision": "NO_CHANGE"
+    },
+    {
+      "family": "AR02D native existing route; historical R2 write group",
+      "origin": "app/native/qualification.json / app/native-product.json / G08 contract",
+      "exactness": "Retained PE x64 original and scoped paired fixture",
+      "economic": "Native total fixture 365.9744ms vs Reference 451.1020ms; verified query median native 8.9425ms vs Reference 3.4065ms; prior 10.389x write groups different binary/workload",
+      "abi": "Existing stateful symbolic protocol; additions, DB effects, proofs, rollback not pure buffer",
+      "decision": "RETAIN_EXISTING_NOT_G18_CANDIDATE"
+    },
+    {
+      "family": "Historical Fusion C fixed integer map",
+      "origin": "fusion.py / fusion_evidence.json / evidence ledger",
+      "exactness": "100000 historical limited fixture parity; prior provenance U/N; no qualified Windows binary",
+      "economic": "native buffer 0.266401ms (no materialized result) vs Python 14.924005ms; guarded native full 35.422168ms; compile 110.486889ms",
+      "abi": "Temporary Linux .so via cc, ctypes; no proven Windows equivalent in custody",
+      "decision": "PARK"
+    },
+    {
+      "family": "Historical Physics C fixed integer map",
+      "origin": "physics.py / physics_evidence.json / evidence ledger",
+      "exactness": "100000 historical fixture parity; provenance U/N; int64 overflow outside small domain and no complete predicate guards",
+      "economic": "native 9.532840ms vs Python 10.487104ms; compile 313.399328ms, input conversion excluded",
+      "abi": "Temporary Linux .so, preallocated buffer, no qualified Windows ABI",
+      "decision": "PARK"
+    },
+    {
+      "family": "Historical Foundry compiled fixed Python expression",
+      "origin": "foundry.py / foundry_evidence.json / evidence ledger",
+      "exactness": "2000 historical parity; provenance U/N; effectful SQLite portion separately",
+      "economic": "compiled_eval median 54.929467ms vs direct 35.096772ms; compile 0.075724ms",
+      "abi": "Python fixed bytecode only, no native buffer; no arbitrary eval/code generation authorized",
+      "decision": "PARK"
+    },
+    {
+      "family": "Historical Endosymbiosis dense map-filter-reduce",
+      "origin": "endosymbiosis.js / endosymbiosis_evidence.json",
+      "exactness": "1,000 slices, three adverse JS fixtures: predicate/order/sparse holes; dense fixed inputs, guard illustrative",
+      "economic": "separate 210ms vs fused 188ms median for 20 runs of 200k dense values; one pair worse; logical intermediates 300000 to 0, not heap",
+      "abi": "Fused hand-written JS loop is already direct strong implementation; no matching qualified native ABI or Windows route economics, no additional compile benefit",
+      "decision": "POSITIVE_HISTORICAL_ONLY_PARK"
+    },
+    {
+      "family": "G09 exact relational streaming",
+      "origin": "G09_HOSTED_QUALIFICATION.md / G09_HOSTED_EVIDENCE.json",
+      "exactness": "216/216 exact results",
+      "economic": "Windows 1024 uniform original BFS 203.78ms, SQLite 240.05ms, ELRAM 269.15ms; all six host/shape gates fail",
+      "abi": "SSD/SQLite effectful lifecycle; no new native eligible pure family",
+      "decision": "NO_CHANGE"
+    },
+    {
+      "family": "G10 exact representations",
+      "origin": "G10_HOSTED_QUALIFICATION.md / G10_HOSTED_EVIDENCE.json",
+      "exactness": "600/600 exact restore",
+      "economic": "Windows RLE repeat full 129.04ms vs raw 118.84ms, second restore 20.22ms vs 12.09ms; 0/20 paired candidates",
+      "abi": "Persistence plus encode/restore costs; savings do not qualify compile/fuse",
+      "decision": "NO_CHANGE"
+    },
+    {
+      "family": "G03–G07 contracts, cache, Carrier/Ripple",
+      "origin": "G03/G04/G05/G06/G07_HOSTED_QUALIFICATION.md",
+      "exactness": "Cell/registry and declared local source subset retained; FCR completeness HOLD",
+      "economic": "G05 cache repeat gate fails and remains disabled; G06 no acceleration; G03/G04/G07 scoped functional, not a pure batch economic win",
+      "abi": "Registry authority, dependencies, invalidation and proof effects not a free pure map",
+      "decision": "NO_CHANGE_RESTRICTED"
+    },
+    {
+      "family": "G11–G16 ANN, protected identity, Prefix/KV and preflight",
+      "origin": "GENESIS-G13-PROBE.md / GENESIS-G14-2-PREFIX-KV.md / GENESIS-G15R-UNIVERSAL-PLACEMENT.md / G16_ELIGIBILITY_EVIDENCE.json / GENESIS-G16.10R-PREFLIGHT-ECONOMICS.md",
+      "exactness": "G14.2 real scoped Prefix/KV; other existing qualified scopes retained",
+      "economic": "G14.2 true stateful reuse win; G13 restricted same-descriptor fixture no original route change; G16 predictive PARK; G16.10R overhead identified, no removable check",
+      "abi": "Model/session/identity/Job and stateful backend native contracts; not arbitrary independent pure kernel",
+      "decision": "RETAIN_SCOPE_EXCLUDE_G18"
+    },
+    {
+      "family": "Other historical toy positive controls: selection, selective DAG, repetition, compression",
+      "origin": "GENESIS_EVIDENCE_LEDGER.md / selection_evidence.json",
+      "exactness": "Scoped authored demonstrations; e.g. selection two fixture cases",
+      "economic": "Selection indexed/adaptive 11/6ms on fixed two-case mixture; Event Horizon no strongest sliced baseline; Causality repeated hash toy unique-case loss; G05/G09/G10 live economics negative",
+      "abi": "Algorithmic policy/cache/representation mechanisms, no proven existing Windows native buffer candidate",
+      "decision": "NO_NEW_G18_CANDIDATE"
+    }
+  ],
+  "source_and_receipt_git_blob_pins": {
+    "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md": "07f31ccbf7d7a039949bedcf07a60746505c8c13",
+    "docs/nexus-x10/GENESIS_PROGRESS.md": "c7c38ed9577330b9c7aaf7a0556102a9175f496d",
+    "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md": "714086290922280db583bbaf129bfba48dc8dfba",
+    "docs/nexus-x10/G03_HOSTED_QUALIFICATION.md": "33d98684ab801324bd964d06bc5bc4fec74f2241",
+    "docs/nexus-x10/G04_HOSTED_QUALIFICATION.md": "efc9630c09eeef60d585a3ff6d9e278909fa2cd0",
+    "docs/nexus-x10/G05_HOSTED_QUALIFICATION.md": "920d93095fa33dc86ace3c6181ba27a2433c7116",
+    "docs/nexus-x10/G06_HOSTED_QUALIFICATION.md": "1c95ca081fb80c9f61ed99c47925d6c23c5052c6",
+    "docs/nexus-x10/G07_HOSTED_QUALIFICATION.md": "7cfaef69d450193adb0d58dbf84009b02a95f970",
+    "docs/nexus-x10/G08_HOSTED_QUALIFICATION.md": "45e21b332cbfdeebe57ac16c9103bf75f59326d8",
+    "docs/nexus-x10/G08_NATIVE_BATCH_ABI_PROBE.md": "1e0c058b85488accfccc1be120d6f9042be80281",
+    "docs/nexus-x10/G08_HOSTED_EVIDENCE.json": "5f7f78535d98fe14c20d69397b2ec1e19f93b0c7",
+    "docs/nexus-x10/G09_HOSTED_QUALIFICATION.md": "4cd0f0f18605d08006c4feb1ef14f81296c584b2",
+    "docs/nexus-x10/G09_HOSTED_EVIDENCE.json": "17bb6690422a4f29679e21267f6bc11a62935781",
+    "docs/nexus-x10/G10_HOSTED_QUALIFICATION.md": "42591db6019feb451152444b9c763a25f7269d70",
+    "docs/nexus-x10/G10_HOSTED_EVIDENCE.json": "d39e73edc438b5429a7d9190c2ee2592ecf5fbbe",
+    "docs/nexus-x10/GENESIS-G13-PROBE.md": "e776d6ebca4a0c33e69f494fe7a0f163a0ed29d4",
+    "docs/nexus-x10/G13_HOSTED_EVIDENCE.json": "6d7bb9d8fd82af15beac797848477f756957c4af",
+    "docs/nexus-x10/GENESIS-G14-2-PREFIX-KV.md": "c707fbe483c74a26781f58cedd10ef82674a3f2e",
+    "docs/nexus-x10/GENESIS-G15R-UNIVERSAL-PLACEMENT.md": "ccdef6ca1caf20a3ef1302c17561f39d313babc8",
+    "docs/nexus-x10/G16_ELIGIBILITY_EVIDENCE.json": "24b7825417931d4a8d9314f9058bd2fdb4c7a7db",
+    "docs/nexus-x10/GENESIS-G16.2-NEURAL-INTEGRATION.md": "f376192b3c485fae8a62823016661224a5a65a80",
+    "docs/nexus-x10/G167R_HOSTED_EVIDENCE.json": "59881f129cef22a32d48a38abb2ecc5e31d35694",
+    "docs/nexus-x10/GENESIS-G16.10R-PREFLIGHT-ECONOMICS.md": "d0dcc69e802a4f9688e624d9bfb96ab8c302cac2",
+    "docs/nexus-x10/G1610R_HOSTED_EVIDENCE.json": "be3317b97d6ff86552c45faa153949c1428ed67a",
+    "docs/nexus-x10/GENESIS-G17-BOUNDED-GENETICS.md": "020989cf01e5091e12d120fc1012fab2c6c8ba3c",
+    "docs/nexus-x10/G17_HOSTED_EVIDENCE.json": "24fa13d7a764d545b67e3a2c26334aa4fb50a55a",
+    "docs/nexus-x10/G17_GRAPHIFY_EVIDENCE.json": "4c134119daafa765813d6ef8c56a82b272048926",
+    "docs/nexus-x10/physics.py": "c5cd40d1a33ecbb232f0bdc62fb869a6d90cf5c4",
+    "docs/nexus-x10/physics_evidence.json": "59bc087f1a078f9601532bb44d090c8e09f5bc8a",
+    "docs/nexus-x10/fusion.py": "cfa9e26fe778e11157f8302f293ff37ef4f5ea31",
+    "docs/nexus-x10/fusion_evidence.json": "772ebec3726688285a33ccf5fe2ca3c169b9f7b3",
+    "docs/nexus-x10/foundry.py": "439b85db0ef338c0c4238706680dae7ce6d2d569",
+    "docs/nexus-x10/foundry_evidence.json": "a98d34aa1db6a10de38f99121edb219631024c41",
+    "docs/nexus-x10/endosymbiosis.js": "f340ecfeea06669da4dd792a92080ba77606c394",
+    "docs/nexus-x10/endosymbiosis_evidence.json": "f8ff39c73802c22f9757590cc740db953db27225",
+    "docs/nexus-x10/selection.js": "7f6ca46ce3a5a21f9f1df05fab96cd53f70202cc",
+    "docs/nexus-x10/selection_evidence.json": "a6c05e136127808bea59364695e19b68f4187469",
+    "docs/nexus-x10/BLOODSTREAM.md": "176d9e2bb192f343ed84e8962c3523d2f70f0e6f",
+    "docs/nexus-x10/bloodstream_fixture.js": "21701d73e457fc4cccc86659d455e631258d1eee",
+    "docs/nexus-x10/bloodstream_evidence.json": "1769d453124f532996d756aade153707fd0e7bae",
+    "app/native/build.json": "11fb8200fbc75ccfbba9942faa896fc2735f80b6",
+    "app/native/qualification.json": "c9663caaf973c3f9e47c634797f03e9b50aff259",
+    "app/native-product.json": "60430da583784d8ff2392c37882fb004f16185c0",
+    "app/native_runtime.py": "c4a8f89d8a42dad4737c454028084a67b32af8ce",
+    "docs/ann/product_runtime.py": "5c168ea33b20cff3bbcb33e242b91380b2c0ae89",
+    "docs/ann/ggml_native_probe.py": "a109825a79ad60a630ecdc2f5808f80d759d712c",
+    "docs/nexus-x10/genesis/native_batch_probe.py": "86ccb00db67065bdc6300aa6c123455333c428a8",
+    "docs/graphify/receipt.json": "702ffaaf992a39fd0b8e390556955b53f7606dac",
+    "docs/graphify/g02/receipt.json": "821d4c890d77bd17b1afe28db59d9449bc76eeb4"
+  },
+  "existing_native_exe": {
+    "blob": "ac2037b223ee6c35f4eba689ef4b380cf0c9b445",
+    "bytes": 2872832,
+    "prior_verified_sha256": "af0bb3dceecf854b8abff99b116b60426599608e66f52e4cddb3b8db0bc7cca4",
+    "present_at_anchor": true,
+    "executed_this_stage": false
+  },
+  "blood_inventory": {
+    "truncated": false,
+    "entries": 2593,
+    "blood": [
+      {
+        "path": "docs/nexus-x10/BLOODSTREAM.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "176d9e2bb192f343ed84e8962c3523d2f70f0e6f",
+        "size": 1421,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/176d9e2bb192f343ed84e8962c3523d2f70f0e6f"
+      },
+      {
+        "path": "docs/nexus-x10/bloodstream_evidence.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1769d453124f532996d756aade153707fd0e7bae",
+        "size": 397,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/1769d453124f532996d756aade153707fd0e7bae"
+      },
+      {
+        "path": "docs/nexus-x10/bloodstream_fixture.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21701d73e457fc4cccc86659d455e631258d1eee",
+        "size": 923,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/21701d73e457fc4cccc86659d455e631258d1eee"
+      }
+    ],
+    "native": [
+      {
+        "path": "app/native-product.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60430da583784d8ff2392c37882fb004f16185c0",
+        "size": 568,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/60430da583784d8ff2392c37882fb004f16185c0"
+      },
+      {
+        "path": "app/native/engine.exe",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac2037b223ee6c35f4eba689ef4b380cf0c9b445",
+        "size": 2872832,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/ac2037b223ee6c35f4eba689ef4b380cf0c9b445"
+      },
+      {
+        "path": "docs/nexus-x10/fusion.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cfa9e26fe778e11157f8302f293ff37ef4f5ea31",
+        "size": 2068,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/cfa9e26fe778e11157f8302f293ff37ef4f5ea31"
+      },
+      {
+        "path": "research/bce-executable-memory/BCE-011-D/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b6302a577d9eb5ac9e375b6a78316feec4df802a",
+        "size": 22096,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/b6302a577d9eb5ac9e375b6a78316feec4df802a"
+      },
+      {
+        "path": "research/bce-executable-memory/BCE-011-D/src/main.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e175a7e22449e118909f5f7da7a61cecb682184c",
+        "size": 5296,
+        "url": "https://api.github.com/repos/AcoBenny/BCE-Studio/git/blobs/e175a7e22449e118909f5f7da7a61cecb682184c"
+      }
+    ]
+  },
+  "blood_current_upstream_access": "NOT_RUN_REPO_ONLY",
+  "G19": "CONTRACT_PREPARED_NOT_STARTED",
+  "graphify": {
+    "non_truncated": true,
+    "tree_entries": 2593,
+    "admitted_blobs": 808,
+    "mismatches": 0,
+    "input_digest_receipt_match": true,
+    "graph_digest_cross_match": true,
+    "graph_publication_commit": "9a251c92f9d1590f3828fe5b0cb2870b444ceeca",
+    "graph_source_commit": "31f16e014c2f0c0ec0bd48988f0ffd48ecccb38e",
+    "verified_at": "3092c02f8452a3989e6ac83658ab590d12da4fa1",
+    "graph_run": 52717239862,
+    "checks_reused": 4,
+    "changed_since_graph": [
+      "docs/nexus-x10/CHECKPOINT.md",
+      "docs/nexus-x10/G17_GRAPHIFY_EVIDENCE.json",
+      "docs/nexus-x10/G17_HOSTED_EVIDENCE.json",
+      "docs/nexus-x10/GENESIS-G17-BOUNDED-GENETICS.md",
+      "docs/nexus-x10/GENESIS-G17-RESUME-CONTRACT.md",
+      "docs/nexus-x10/GENESIS-WINDOWS-HARNESS-PRIORITY.md",
+      "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md",
+      "docs/nexus-x10/GENESIS_PROGRESS.md",
+      "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md"
+    ],
+    "G01": "FRESH_BY_UNCHANGED_INVENTORY",
+    "G02": "FRESH_BY_UNCHANGED_GRAPH_AND_INDEXED_SOURCE",
+    "graph_extraction_run": "NOT_RUN_NO_INDEXED_CHANGE",
+    "scope_g17": "57/60",
+    "g17_unmatched": [
+      {
+        "line": 338,
+        "name": "windows_resources.Mem",
+        "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+      },
+      {
+        "line": 342,
+        "name": "windows_resources.IO",
+        "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+      },
+      {
+        "line": 23,
+        "name": "BoundedGeneticsTests.test_no_alias_or_effects.Trap",
+        "path": "docs/nexus-x10/genesis/test_bounded_genetics.py"
+      }
+    ]
+  },
+  "actions": "NOT_RUN_NO_ELIGIBLE_CANDIDATE_OR_CODE_CHANGE",
+  "new_compute_cost_usd": 0,
+  "account_billing": "NOT_ACCESSED",
+  "model_downloads": 0,
+  "external_fetch": false,
+  "rust_rebuild": false,
+  "original_change": false,
+  "merge": false,
+  "laptop_access": false,
+  "physical_qualification": "NOT_RUN",
+  "actual_named_harness": "NOT_RUN"
+}

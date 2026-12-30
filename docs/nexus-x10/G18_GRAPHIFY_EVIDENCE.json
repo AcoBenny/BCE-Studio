@@ -1,0 +1,49 @@
+{
+  "non_truncated": true,
+  "tree_entries": 2593,
+  "admitted_blobs": 808,
+  "mismatches": 0,
+  "input_digest_receipt_match": true,
+  "graph_digest_cross_match": true,
+  "graph_publication_commit": "9a251c92f9d1590f3828fe5b0cb2870b444ceeca",
+  "graph_source_commit": "31f16e014c2f0c0ec0bd48988f0ffd48ecccb38e",
+  "verified_at": "3092c02f8452a3989e6ac83658ab590d12da4fa1",
+  "graph_run": 52717239862,
+  "checks_reused": 4,
+  "changed_since_graph": [
+    "docs/nexus-x10/CHECKPOINT.md",
+    "docs/nexus-x10/G17_GRAPHIFY_EVIDENCE.json",
+    "docs/nexus-x10/G17_HOSTED_EVIDENCE.json",
+    "docs/nexus-x10/GENESIS-G17-BOUNDED-GENETICS.md",
+    "docs/nexus-x10/GENESIS-G17-RESUME-CONTRACT.md",
+    "docs/nexus-x10/GENESIS-WINDOWS-HARNESS-PRIORITY.md",
+    "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md",
+    "docs/nexus-x10/GENESIS_PROGRESS.md",
+    "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md"
+  ],
+  "G01": "FRESH_BY_UNCHANGED_INVENTORY",
+  "G02": "FRESH_BY_UNCHANGED_GRAPH_AND_INDEXED_SOURCE",
+  "graph_extraction_run": "NOT_RUN_NO_INDEXED_CHANGE",
+  "scope_g17": "57/60",
+  "g17_unmatched": [
+    {
+      "line": 338,
+      "name": "windows_resources.Mem",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 342,
+      "name": "windows_resources.IO",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 23,
+      "name": "BoundedGeneticsTests.test_no_alias_or_effects.Trap",
+      "path": "docs/nexus-x10/genesis/test_bounded_genetics.py"
+    }
+  ],
+  "stage": "G18",
+  "graph_run_reused": true,
+  "source_changes": "NONE_DOCUMENTATION_ONLY",
+  "postcommit_check": "Verify final branch diff and all admitted blobs; no re-extraction"
+}
