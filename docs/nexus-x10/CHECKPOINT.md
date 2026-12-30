@@ -1,5 +1,15 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — experimental policy storage lifecycle (2026-12-30)
+
+Owner anchor `543335645e65f97cc93efecc40021a2ac2e53d67`. [Run 52817774210](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json) found a nonempty policy directory with a lock and a report. Credential removal and native release passed. Reuse 844/844 scoped checks, prior Windows passes and six observer fixtures. Genesis stays at 19/22 (86.4%) with G01, G15 and G21 open. [Cancellation during native inference](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.
+
+The opt-in candidate builder binds a controller subclass in a fresh verified G16.9R extraction. Its manifest covers the adapted gateway, a policy adapter and 894 unchanged payloads. Original configuration checks and work directory remain in force. Only the policy argument shared by the existing lookup and observation exporter changes. The original owner cleanup and observer still check the empty session policy directory.
+
+The hosted job creates one exclusive, owner-protected sibling of its temporary package keyed by run and session. SSD identity must match the model volume. Only one lock byte and one bounded measured report are admitted. Check owner, file ACL, links, directory identity, held files, receipt binding and advisory history. Compare the controller and parent measurements privately before shutdown, after exit and after exact-inventory disposal. Foreign entries or unverifiable identity block disposal. No recursive removal, ACL repair, policy promotion or artifact upload. Retain the two files only through hosted runner recycling, with no cross-job persistence claim.
+
+Twelve focused Cloud tests passed with filesystem fixtures and a substituted ACL boundary. Windows qualification requires verified source, candidate inventory, fresh Graphify and remote readback before the dedicated marker. One public standard windows-2022 job, 30 minutes maximum, one CPU turn with pinned temporary SmolLM2 Q8_0 and no retry. Aider, parity and streaming remain inherited.
+
 ## G21.1R — instrumented owner cleanup (2026-12-30)
 
 Owner anchor `456b761502d61c601f15a20ec629a364a76d5023`. Apply [residual contract](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Retain 844 scoped historical checks, 6 observer fixtures and [run 52812340241](GENESIS-G21.1R-MATCHED-DETACHED-EVIDENCE.json). Historical residual unresolved. G01/G15/G21 open, 19/22 (86.4%). One standard public windows-2022 job only, 30 min cap, no retry. Exact source, Graphify, remote readback and marker-only request required in sequence.
