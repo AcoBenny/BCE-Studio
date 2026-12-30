@@ -1,0 +1,1201 @@
+{
+  "stage": "G16.10R",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "049daccc38d85d7dca3359562241fa868c63b39c",
+  "source_commit": "e038b766f9b4fb8c035bf7982d301a585ecb52bf",
+  "run_id": 52711587427,
+  "job_id": 163134903783,
+  "runner": "windows-2022",
+  "conclusion": "success",
+  "tests": "13/13",
+  "previous_final": 813,
+  "new_final": 13,
+  "cumulative_final": 826,
+  "prior_elapsed_ns": 21171753400,
+  "prior_transient_status": "HOLD_NATIVE_CHECK_SYNTHESIS_ONLY_CAUSE_NOT_RECORDED",
+  "release": {
+    "tag": "genesis-g169r-885f8aa3872c",
+    "source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "bytes": 40916003,
+    "sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+    "verified": "PASS",
+    "repacked": false
+  },
+  "rows": [
+    {
+      "authority": false,
+      "children": [],
+      "mode": "installed-baseline",
+      "owned_session_removed": true,
+      "phases": {},
+      "python": "3.12.10",
+      "result": {
+        "authority": false,
+        "elapsed_ns": 20130011700,
+        "exact_scope": {
+          "active_processes_after": 0,
+          "allocated_bytes": 1048576,
+          "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+          "cores": 4,
+          "cpu_index": [
+            0
+          ],
+          "cpu_sha256": "01de8b18b7625eb5ef8eb434ac7faab83ac9e278df144a0ecb5b6c07c218fab9",
+          "dll_sha256": {
+            "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+            "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+            "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+          },
+          "guard_status": "HOST_JOB_GUARD_PASS",
+          "job_limit_bytes": 2147483648,
+          "options": {
+            "status": "PINNED_RUNTIME_OPTIONS_PASS",
+            "version_exit": true
+          },
+          "profiles": [
+            [
+              256,
+              1
+            ],
+            [
+              256,
+              2
+            ],
+            [
+              256,
+              3
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              512,
+              1
+            ],
+            [
+              512,
+              2
+            ],
+            [
+              512,
+              3
+            ],
+            [
+              512,
+              4
+            ],
+            [
+              1024,
+              1
+            ],
+            [
+              1024,
+              2
+            ],
+            [
+              1024,
+              3
+            ],
+            [
+              1024,
+              4
+            ],
+            [
+              2048,
+              1
+            ],
+            [
+              2048,
+              2
+            ],
+            [
+              2048,
+              3
+            ],
+            [
+              2048,
+              4
+            ],
+            [
+              4096,
+              1
+            ],
+            [
+              4096,
+              2
+            ],
+            [
+              4096,
+              3
+            ],
+            [
+              4096,
+              4
+            ]
+          ],
+          "ram_total": 17174360064,
+          "release": [
+            "RETURNED",
+            "RETURNED",
+            "RETURNED",
+            "RETURNED"
+          ],
+          "requested_bytes": 1048576,
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578",
+          "work_volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578"
+        },
+        "model_downloads": 0,
+        "model_loads": 0,
+        "physical_qualification": "NOT_RUN",
+        "product_decision": "NO_CHANGE",
+        "real_dispatches": 0,
+        "registered_capabilities": 1,
+        "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+        "worker_released": true
+      },
+      "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1",
+      "source_verify_ns": 9341400
+    },
+    {
+      "authority": false,
+      "children": [
+        {
+          "exit_code": 0,
+          "process_wait_ns": 1707155100,
+          "worker": {
+            "authority": false,
+            "exit_code": 0,
+            "job_samples": [
+              {
+                "active_processes": 1,
+                "job_limit_bytes": 2147483648,
+                "peak_job_commit_bytes": 397312,
+                "peak_process_commit_bytes": 405504,
+                "private_bytes": 397312,
+                "working_set_bytes": 1359872
+              }
+            ],
+            "phases": {
+              "archive_verified_extraction": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 356281600,
+                "inclusive_ns": 356281600
+              },
+              "budget_native_memory": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1539100,
+                "inclusive_ns": 1539100
+              },
+              "digest_sha256": {
+                "calls": 5,
+                "errors": 0,
+                "exclusive_ns": 291200,
+                "inclusive_ns": 291200
+              },
+              "held_close": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 31900,
+                "inclusive_ns": 31900
+              },
+              "held_full_check": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 1158100,
+                "inclusive_ns": 1343700
+              },
+              "held_metadata_check": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 222500,
+                "inclusive_ns": 222500
+              },
+              "held_open": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 668000,
+                "inclusive_ns": 996100
+              },
+              "job_active": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 17200,
+                "inclusive_ns": 17200
+              },
+              "job_assign": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 21900,
+                "inclusive_ns": 21900
+              },
+              "job_budget_guard": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 19900,
+                "inclusive_ns": 1559000
+              },
+              "job_close": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 5100,
+                "inclusive_ns": 5100
+              },
+              "job_create": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 117700,
+                "inclusive_ns": 117700
+              },
+              "job_guard": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1126000,
+                "inclusive_ns": 2872500
+              },
+              "job_limits": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 8600,
+                "inclusive_ns": 8600
+              },
+              "job_sample": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 17000,
+                "inclusive_ns": 28200
+              },
+              "native_abi_allocator": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 13160600,
+                "inclusive_ns": 17362000
+              },
+              "native_file_sha256": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 4201400,
+                "inclusive_ns": 4201400
+              },
+              "original_options": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1629600,
+                "inclusive_ns": 220218200
+              },
+              "parser_help": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 115704000,
+                "inclusive_ns": 115704000
+              },
+              "parser_version": {
+                "calls": 21,
+                "errors": 0,
+                "exclusive_ns": 863114300,
+                "inclusive_ns": 863114300
+              },
+              "runtime_preflight": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 781700,
+                "inclusive_ns": 581180200
+              },
+              "worker_root": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 49040100,
+                "inclusive_ns": 1409157500
+              }
+            },
+            "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1"
+          }
+        }
+      ],
+      "mode": "installed-traced",
+      "owned_session_removed": true,
+      "phases": {
+        "bridge_root": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 378600,
+          "inclusive_ns": 14492428100
+        },
+        "budget_fresh_os_sample": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 115300,
+          "inclusive_ns": 115300
+        },
+        "budget_guard": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 40600,
+          "inclusive_ns": 40600
+        },
+        "budget_inventory_sample": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 324500,
+          "inclusive_ns": 324500
+        },
+        "budget_native_memory": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 3117200,
+          "inclusive_ns": 3117200
+        },
+        "capability_binding": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 112100,
+          "inclusive_ns": 170600
+        },
+        "digest_sha256": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 45799800,
+          "inclusive_ns": 45799800
+        },
+        "hardware_discover": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 2516100,
+          "inclusive_ns": 12723270400
+        },
+        "held_close": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 22200,
+          "inclusive_ns": 22200
+        },
+        "held_full_check": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 475400,
+          "inclusive_ns": 23389400
+        },
+        "held_metadata_check": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 441500,
+          "inclusive_ns": 441500
+        },
+        "held_open": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 333500,
+          "inclusive_ns": 23486800
+        },
+        "host_capture": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 786900,
+          "inclusive_ns": 12728699300
+        },
+        "host_identity_comparison": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 2400,
+          "inclusive_ns": 2400
+        },
+        "nvidia_metadata_command": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 33997600,
+          "inclusive_ns": 33997600
+        },
+        "owned_worker_transport": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 1715617000,
+          "inclusive_ns": 1715617000
+        },
+        "path_validation": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 375500,
+          "inclusive_ns": 375500
+        },
+        "powershell_cpu_gpu_identity": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 5095883600,
+          "inclusive_ns": 5095883600
+        },
+        "powershell_storage_inventory": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 7588375800,
+          "inclusive_ns": 7588375800
+        },
+        "volume_native_identity": {
+          "calls": 8,
+          "errors": 0,
+          "exclusive_ns": 3582300,
+          "inclusive_ns": 3582300
+        },
+        "witness_validation": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 130200,
+          "inclusive_ns": 130200
+        }
+      },
+      "python": "3.12.10",
+      "result": {
+        "authority": false,
+        "elapsed_ns": 14492381100,
+        "exact_scope": {
+          "active_processes_after": 0,
+          "allocated_bytes": 1048576,
+          "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+          "cores": 4,
+          "cpu_index": [
+            0
+          ],
+          "cpu_sha256": "01de8b18b7625eb5ef8eb434ac7faab83ac9e278df144a0ecb5b6c07c218fab9",
+          "dll_sha256": {
+            "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+            "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+            "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+          },
+          "guard_status": "HOST_JOB_GUARD_PASS",
+          "job_limit_bytes": 2147483648,
+          "options": {
+            "status": "PINNED_RUNTIME_OPTIONS_PASS",
+            "version_exit": true
+          },
+          "profiles": [
+            [
+              256,
+              1
+            ],
+            [
+              256,
+              2
+            ],
+            [
+              256,
+              3
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              512,
+              1
+            ],
+            [
+              512,
+              2
+            ],
+            [
+              512,
+              3
+            ],
+            [
+              512,
+              4
+            ],
+            [
+              1024,
+              1
+            ],
+            [
+              1024,
+              2
+            ],
+            [
+              1024,
+              3
+            ],
+            [
+              1024,
+              4
+            ],
+            [
+              2048,
+              1
+            ],
+            [
+              2048,
+              2
+            ],
+            [
+              2048,
+              3
+            ],
+            [
+              2048,
+              4
+            ],
+            [
+              4096,
+              1
+            ],
+            [
+              4096,
+              2
+            ],
+            [
+              4096,
+              3
+            ],
+            [
+              4096,
+              4
+            ]
+          ],
+          "ram_total": 17174360064,
+          "release": [
+            "RETURNED",
+            "RETURNED",
+            "RETURNED",
+            "RETURNED"
+          ],
+          "requested_bytes": 1048576,
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578",
+          "work_volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578"
+        },
+        "model_downloads": 0,
+        "model_loads": 0,
+        "physical_qualification": "NOT_RUN",
+        "product_decision": "NO_CHANGE",
+        "real_dispatches": 0,
+        "registered_capabilities": 1,
+        "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+        "worker_released": true
+      },
+      "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1",
+      "source_verify_ns": 9206700
+    },
+    {
+      "authority": false,
+      "children": [],
+      "mode": "portable-baseline",
+      "owned_session_removed": true,
+      "phases": {},
+      "python": "3.12.10",
+      "result": {
+        "authority": false,
+        "elapsed_ns": 14873071600,
+        "exact_scope": {
+          "active_processes_after": 0,
+          "allocated_bytes": 1048576,
+          "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+          "cores": 4,
+          "cpu_index": [
+            0
+          ],
+          "cpu_sha256": "01de8b18b7625eb5ef8eb434ac7faab83ac9e278df144a0ecb5b6c07c218fab9",
+          "dll_sha256": {
+            "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+            "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+            "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+          },
+          "guard_status": "HOST_JOB_GUARD_PASS",
+          "job_limit_bytes": 2147483648,
+          "options": {
+            "status": "PINNED_RUNTIME_OPTIONS_PASS",
+            "version_exit": true
+          },
+          "profiles": [
+            [
+              256,
+              1
+            ],
+            [
+              256,
+              2
+            ],
+            [
+              256,
+              3
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              512,
+              1
+            ],
+            [
+              512,
+              2
+            ],
+            [
+              512,
+              3
+            ],
+            [
+              512,
+              4
+            ],
+            [
+              1024,
+              1
+            ],
+            [
+              1024,
+              2
+            ],
+            [
+              1024,
+              3
+            ],
+            [
+              1024,
+              4
+            ],
+            [
+              2048,
+              1
+            ],
+            [
+              2048,
+              2
+            ],
+            [
+              2048,
+              3
+            ],
+            [
+              2048,
+              4
+            ],
+            [
+              4096,
+              1
+            ],
+            [
+              4096,
+              2
+            ],
+            [
+              4096,
+              3
+            ],
+            [
+              4096,
+              4
+            ]
+          ],
+          "ram_total": 17174360064,
+          "release": [
+            "RETURNED",
+            "RETURNED",
+            "RETURNED",
+            "RETURNED"
+          ],
+          "requested_bytes": 1048576,
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578",
+          "work_volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578"
+        },
+        "model_downloads": 0,
+        "model_loads": 0,
+        "physical_qualification": "NOT_RUN",
+        "product_decision": "NO_CHANGE",
+        "real_dispatches": 0,
+        "registered_capabilities": 1,
+        "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+        "worker_released": true
+      },
+      "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1",
+      "source_verify_ns": 233840000
+    },
+    {
+      "authority": false,
+      "children": [
+        {
+          "exit_code": 0,
+          "process_wait_ns": 2098127400,
+          "worker": {
+            "authority": false,
+            "exit_code": 0,
+            "job_samples": [
+              {
+                "active_processes": 1,
+                "job_limit_bytes": 2147483648,
+                "peak_job_commit_bytes": 393216,
+                "peak_process_commit_bytes": 393216,
+                "private_bytes": 393216,
+                "working_set_bytes": 1355776
+              }
+            ],
+            "phases": {
+              "archive_verified_extraction": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 360630300,
+                "inclusive_ns": 360630300
+              },
+              "budget_native_memory": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1596900,
+                "inclusive_ns": 1596900
+              },
+              "digest_sha256": {
+                "calls": 5,
+                "errors": 0,
+                "exclusive_ns": 317300,
+                "inclusive_ns": 317300
+              },
+              "held_close": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 34300,
+                "inclusive_ns": 34300
+              },
+              "held_full_check": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 1266400,
+                "inclusive_ns": 1474400
+              },
+              "held_metadata_check": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 220800,
+                "inclusive_ns": 220800
+              },
+              "held_open": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 675200,
+                "inclusive_ns": 1005300
+              },
+              "job_active": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 14700,
+                "inclusive_ns": 14700
+              },
+              "job_assign": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 25900,
+                "inclusive_ns": 25900
+              },
+              "job_budget_guard": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 23200,
+                "inclusive_ns": 1620100
+              },
+              "job_close": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 5400,
+                "inclusive_ns": 5400
+              },
+              "job_create": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 136700,
+                "inclusive_ns": 136700
+              },
+              "job_guard": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1256400,
+                "inclusive_ns": 3087400
+              },
+              "job_limits": {
+                "calls": 2,
+                "errors": 0,
+                "exclusive_ns": 8600,
+                "inclusive_ns": 8600
+              },
+              "job_sample": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 19600,
+                "inclusive_ns": 31800
+              },
+              "native_abi_allocator": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 13577300,
+                "inclusive_ns": 17873100
+              },
+              "native_file_sha256": {
+                "calls": 3,
+                "errors": 0,
+                "exclusive_ns": 4295800,
+                "inclusive_ns": 4295800
+              },
+              "original_options": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 1670900,
+                "inclusive_ns": 223281900
+              },
+              "parser_help": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 118671800,
+                "inclusive_ns": 118671800
+              },
+              "parser_version": {
+                "calls": 21,
+                "errors": 0,
+                "exclusive_ns": 877579800,
+                "inclusive_ns": 877579800
+              },
+              "runtime_preflight": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 827200,
+                "inclusive_ns": 588865700
+              },
+              "worker_root": {
+                "calls": 1,
+                "errors": 0,
+                "exclusive_ns": 50980800,
+                "inclusive_ns": 1433835300
+              }
+            },
+            "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1"
+          }
+        }
+      ],
+      "mode": "portable-traced",
+      "owned_session_removed": true,
+      "phases": {
+        "bridge_root": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 413400,
+          "inclusive_ns": 15521487200
+        },
+        "budget_fresh_os_sample": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 119700,
+          "inclusive_ns": 119700
+        },
+        "budget_guard": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 88000,
+          "inclusive_ns": 88000
+        },
+        "budget_inventory_sample": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 327200,
+          "inclusive_ns": 327200
+        },
+        "budget_native_memory": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 3119100,
+          "inclusive_ns": 3119100
+        },
+        "capability_binding": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 106500,
+          "inclusive_ns": 162500
+        },
+        "digest_sha256": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 46341200,
+          "inclusive_ns": 46341200
+        },
+        "hardware_discover": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 2787200,
+          "inclusive_ns": 13359027300
+        },
+        "held_close": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 21500,
+          "inclusive_ns": 21500
+        },
+        "held_full_check": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 592600,
+          "inclusive_ns": 24204000
+        },
+        "held_metadata_check": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 476200,
+          "inclusive_ns": 476200
+        },
+        "held_open": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 358400,
+          "inclusive_ns": 23386000
+        },
+        "host_capture": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 821100,
+          "inclusive_ns": 13364534000
+        },
+        "host_identity_comparison": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 2300,
+          "inclusive_ns": 2300
+        },
+        "nvidia_metadata_command": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 34087200,
+          "inclusive_ns": 34087200
+        },
+        "owned_worker_transport": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 2108033500,
+          "inclusive_ns": 2108033500
+        },
+        "path_validation": {
+          "calls": 1,
+          "errors": 0,
+          "exclusive_ns": 380700,
+          "inclusive_ns": 380700
+        },
+        "powershell_cpu_gpu_identity": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 5525218100,
+          "inclusive_ns": 5525218100
+        },
+        "powershell_storage_inventory": {
+          "calls": 4,
+          "errors": 0,
+          "exclusive_ns": 7794293900,
+          "inclusive_ns": 7794293900
+        },
+        "volume_native_identity": {
+          "calls": 8,
+          "errors": 0,
+          "exclusive_ns": 3760500,
+          "inclusive_ns": 3760500
+        },
+        "witness_validation": {
+          "calls": 2,
+          "errors": 0,
+          "exclusive_ns": 138900,
+          "inclusive_ns": 138900
+        }
+      },
+      "python": "3.12.10",
+      "result": {
+        "authority": false,
+        "elapsed_ns": 15521442300,
+        "exact_scope": {
+          "active_processes_after": 0,
+          "allocated_bytes": 1048576,
+          "archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+          "cores": 4,
+          "cpu_index": [
+            0
+          ],
+          "cpu_sha256": "01de8b18b7625eb5ef8eb434ac7faab83ac9e278df144a0ecb5b6c07c218fab9",
+          "dll_sha256": {
+            "ggml-base.dll": "1f103564c409bbe7d1d148b2a2701378529e2245223dd7a8b1826f6c083e38ad",
+            "ggml.dll": "2441ef2451a075ca0be216a54d6811fc687f6abacb94455b7d82fe3d9a2a2c95",
+            "llama.dll": "5aa5f13c734b4cf9be5ab5e83903251c4b79d45931302b6b16d8224e3b8f9bfe"
+          },
+          "guard_status": "HOST_JOB_GUARD_PASS",
+          "job_limit_bytes": 2147483648,
+          "options": {
+            "status": "PINNED_RUNTIME_OPTIONS_PASS",
+            "version_exit": true
+          },
+          "profiles": [
+            [
+              256,
+              1
+            ],
+            [
+              256,
+              2
+            ],
+            [
+              256,
+              3
+            ],
+            [
+              256,
+              4
+            ],
+            [
+              512,
+              1
+            ],
+            [
+              512,
+              2
+            ],
+            [
+              512,
+              3
+            ],
+            [
+              512,
+              4
+            ],
+            [
+              1024,
+              1
+            ],
+            [
+              1024,
+              2
+            ],
+            [
+              1024,
+              3
+            ],
+            [
+              1024,
+              4
+            ],
+            [
+              2048,
+              1
+            ],
+            [
+              2048,
+              2
+            ],
+            [
+              2048,
+              3
+            ],
+            [
+              2048,
+              4
+            ],
+            [
+              4096,
+              1
+            ],
+            [
+              4096,
+              2
+            ],
+            [
+              4096,
+              3
+            ],
+            [
+              4096,
+              4
+            ]
+          ],
+          "ram_total": 17174360064,
+          "release": [
+            "RETURNED",
+            "RETURNED",
+            "RETURNED",
+            "RETURNED"
+          ],
+          "requested_bytes": 1048576,
+          "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+          "volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578",
+          "work_volume_sha256": "8cdf62f7f6e1fdaa7bb579cabc4c5d555424a2f3fba93f20aabdcf622ea47578"
+        },
+        "model_downloads": 0,
+        "model_loads": 0,
+        "physical_qualification": "NOT_RUN",
+        "product_decision": "NO_CHANGE",
+        "real_dispatches": 0,
+        "registered_capabilities": 1,
+        "status": "PASS_SCOPED_MODEL_FREE_CPU_CAPABILITY",
+        "worker_released": true
+      },
+      "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1",
+      "source_verify_ns": 234775400
+    }
+  ],
+  "summary": {
+    "authority": false,
+    "exact_scope_parity": true,
+    "instrumentation_complete": true,
+    "optimization": "PARK_NO_REMOVABLE_CHECK_DEMONSTRATED",
+    "prior_refusal_cause": "UNKNOWN_NOT_RECORDED",
+    "product_decision": "NO_CHANGE",
+    "schema": "BCE-GENESIS-G16.10R-DIAGNOSTIC-1",
+    "scoped_passes": 4,
+    "trained_inference": "NOT_RUN",
+    "trials": 4
+  },
+  "derived_stats": [
+    {
+      "mode": "installed-traced",
+      "elapsed_s": 14.4923811,
+      "host_capture_s": 12.7286993,
+      "host_percent": 87.8302827683713,
+      "powershell_cpu_gpu_s": 5.0958836,
+      "powershell_storage_s": 7.5883758,
+      "native_volume_s": 0.0035823,
+      "budget_parent_s": 0.0035976,
+      "budget_worker_s": 0.001559,
+      "direct_hash_s": 0.0502924,
+      "parser_s": 0.9788183,
+      "parser_calls": 22,
+      "archive_extract_s": 0.3562816,
+      "job_guard_s": 0.0028725,
+      "allocator_s": 0.017362,
+      "worker_transport_s": 1.715617,
+      "worker_root_s": 1.4091575,
+      "worker_boundary_s": 0.2979976,
+      "explicit_source_verify_s": 0.0092067
+    },
+    {
+      "mode": "portable-traced",
+      "elapsed_s": 15.5214423,
+      "host_capture_s": 13.364534,
+      "host_percent": 86.10368638228935,
+      "powershell_cpu_gpu_s": 5.5252181,
+      "powershell_storage_s": 7.7942939,
+      "native_volume_s": 0.0037605,
+      "budget_parent_s": 0.003654,
+      "budget_worker_s": 0.0016201,
+      "direct_hash_s": 0.0509543,
+      "parser_s": 0.9962516,
+      "parser_calls": 22,
+      "archive_extract_s": 0.3606303,
+      "job_guard_s": 0.0030874,
+      "allocator_s": 0.0178731,
+      "worker_transport_s": 2.1080335,
+      "worker_root_s": 1.4338353,
+      "worker_boundary_s": 0.6642921,
+      "explicit_source_verify_s": 0.2347754
+    }
+  ],
+  "source_custody": "PASS",
+  "job_owned_cleanup": "PASS",
+  "original_product": "NO_CHANGE",
+  "inference": "NOT_RUN",
+  "actual_named_harness": "NOT_RUN",
+  "billing": "Public standard Free First expected USD0 incremental; account billing inaccessible; no paid jobs.",
+  "physical_qualification": "NOT_RUN",
+  "original_change": false,
+  "rust_rebuild": false,
+  "merge": false,
+  "laptop_access": false,
+  "model_downloads": 0
+}
