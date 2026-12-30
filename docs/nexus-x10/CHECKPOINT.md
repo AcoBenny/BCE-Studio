@@ -10,6 +10,16 @@ The hosted job creates one exclusive, owner-protected sibling of its temporary p
 
 Twelve focused Cloud tests passed with filesystem fixtures and a substituted ACL boundary. Windows qualification requires verified source, candidate inventory, fresh Graphify and remote readback before the dedicated marker. One public standard windows-2022 job, 30 minutes maximum, one CPU turn with pinned temporary SmolLM2 Q8_0 and no retry. Aider, parity and streaming remain inherited.
 
+### Windows result — owner cleanup PASS, policy lifecycle HOLD
+
+[Run 52821197123, job 163507105839](https://github.com/AcoBenny/BCE-Studio/actions/runs/52821197123/job/163507105839) ended in failure on attempt 1. [Sanitized evidence](GENESIS-G21.1R-POLICY-LIFECYCLE-EVIDENCE.json), blob `095f61c6de95ba4d99e2e859f59dde8dc19e4f84`. No retry or artifacts. Source `c34e8820639dfad9f626a3f796dac55c500840c6`, Graphify parent `a29ed8ab405d855a8cdb7f2f0d3bc4e1f9ab6665`, marker `7440a4e31744df5d31e974b12d935d989c238546`. GitHub readback passed before the marker. G01/G02 FRESH with 808/990 admitted files, receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `19371896b467f6827a9ca32e7640900aea8d8eda`. The Windows manifest digest matched the verified Cloud candidate.
+
+One cold turn completed and released the native worker. Owner shutdown succeeded with exit 0. The unchanged observer saw all 18 operations succeed, zero tracing errors and both credentials absent. Work, temporary policy, workspace and session were absent. This resolves the original nonempty temporary directory symptom for this candidate and turn only.
+
+The [storage gate](../../.github/genesis/g21_policy_store.py#L204-L214) reached `HOLD_LOCK_IDENTITY` after the verified SSD lookup returned `MISS`. The guard stopped before report export. No retained pair was verified. The parent withheld package and temporary model disposal, so their removal is unconfirmed. The job recorded no evidence of an ACL mismatch, changed file or sharing violation individually. The parent comparison flags are false when no snapshot is available.
+
+Next isolate the failing predicate using fixed codes for directory inventory and identity, lock metadata, owner, DACL and ACE, opened handle, stable read and lock byte. Keep all checks and private values local. A separate authorized Windows storage test can exercise the original lock path without inference. No retry under this authorization. Full qualification remains HOLD.
+
 ## G21.1R — instrumented owner cleanup (2026-12-30)
 
 Owner anchor `456b761502d61c601f15a20ec629a364a76d5023`. Apply [residual contract](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Retain 844 scoped historical checks, 6 observer fixtures and [run 52812340241](GENESIS-G21.1R-MATCHED-DETACHED-EVIDENCE.json). Historical residual unresolved. G01/G15/G21 open, 19/22 (86.4%). One standard public windows-2022 job only, 30 min cap, no retry. Exact source, Graphify, remote readback and marker-only request required in sequence.
