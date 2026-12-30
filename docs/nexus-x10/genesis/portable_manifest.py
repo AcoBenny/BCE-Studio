@@ -41,10 +41,13 @@ def relative(name):
          and p.name.lower() not in ('session.json','owner.json','settings.json'),'HOLD_PACKAGE_MEMBER')
     return p
 
+def walk_error(exc):
+    raise exc
+
 def inventory(root):
     root=Path(root);safe_chain(root);need(root.is_dir(),'HOLD_PACKAGE_ROOT')
     result={};seen=set();total=0
-    for folder,dirs,files in os.walk(root,followlinks=False):
+    for folder,dirs,files in os.walk(root,followlinks=False,onerror=walk_error):
         for name in sorted(dirs+files):
             p=Path(folder)/name
             s=p.lstat();need(not stat.S_ISLNK(s.st_mode) and not getattr(s,'st_file_attributes',0)&1024,'HOLD_PACKAGE_REPARSE')

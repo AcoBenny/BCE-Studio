@@ -88,10 +88,20 @@ def copy_python(dest):
             and sys.version_info[:2]==(3,12),'HOLD_WINDOWS_PYTHON_312_X64')
     base=Path(sys.base_prefix);pm.safe_chain(base);target=dest/'runtime';target.mkdir()
     for p in base.iterdir():
-        if p.is_file() and (p.suffix.lower() in ('.exe','.dll','.pyd') or p.name.lower().startswith(('license','notice'))):
-            pm.safe_chain(p);shutil.copyfile(p,target/p.name)
+        # Only the actual python.exe is used. Hosted installations may expose
+        # alternate .exe aliases as reparse points; deliberately omit all of them.
+        if p.suffix.lower()=='.exe' and p.name.lower()!='python.exe':
+            if getattr(p.lstat(),'st_file_attributes',0)&1024:
+                print('G169R_EXCLUDED_UNUSED_PYTHON_ALIAS '+p.name,flush=True)
+            continue
+        if p.is_file() and (p.name.lower()=='python.exe' or p.suffix.lower() in ('.dll','.pyd') or p.name.lower().startswith(('license','notice'))):
+            try:pm.safe_chain(p)
+            except ValueError:
+                print('G169R_REQUIRED_PYTHON_MEMBER_HOLD '+p.name,flush=True);raise
+            shutil.copyfile(p,target/p.name)
     for name in ('Lib','DLLs'):
-        shutil.copytree(base/name,target/name,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','*.pyc','ensurepip'))
+        pm.safe_chain(base/name)
+        shutil.copytree(base/name,target/name,symlinks=True,ignore=shutil.ignore_patterns('__pycache__','site-packages','test','tests','*.pyc','ensurepip'))
     pm.need((target/'LICENSE.txt').is_file() and (target/'python312.dll').is_file(),'HOLD_PYTHON_LICENSE')
     pe_x64(target/'python.exe')
 

@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 import uuid
 import zipfile
 
@@ -45,6 +46,8 @@ class Manifest(unittest.TestCase):
     def test_bad_paths(self):
         for name in ('../payload','C:/payload','/payload','a\\b','a//b','a./b','a/../b'):
             with self.assertRaises(ValueError):pm.relative(name)
+        with patch.object(pm.os,'walk',side_effect=lambda *a,**kw:kw['onerror'](PermissionError('unreadable'))):
+            with self.assertRaises(PermissionError):pm.inventory(self.root)
     def test_duplicate_manifest(self):
         self.make();p=self.root/'manifest.json'
         p.write_text(p.read_text().replace('"schema":','"schema":"duplicate","schema":',1),encoding='utf-8')
@@ -133,7 +136,6 @@ class Package(unittest.TestCase):
         headers={} if token is None else {'Authorization':'Bearer '+token}
         if extra:headers.update(extra)
         if body is not None:headers['Content-Type']='application/json';body=json.dumps(body)
-        with socket.socket():pass
         c=http.client.HTTPConnection('127.0.0.1',port,timeout=40)
         try:
             c.request(method,path,body,headers);r=c.getresponse();data=r.read(65537)

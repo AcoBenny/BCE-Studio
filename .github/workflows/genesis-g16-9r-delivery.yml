@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   delivery:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == '6c897b23ab359146f20ec7888763261b8f405c71' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G169R-REQUEST')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.event.before == 'd5245fc95fa4bc4e10e75c00278fdbc256cd749b' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G169R-REQUEST')
     runs-on: windows-2022
     timeout-minutes: 18
     env:
