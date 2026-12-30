@@ -1,4 +1,4 @@
-name: GENESIS G21.1R identity-corrected candidate Windows qualification
+name: GENESIS G21.1R matched detached comparator Windows qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
@@ -30,6 +30,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             /.github/genesis/g21_1r_probe.py
+            /.github/genesis/test_g21_1r_probe.py
             /.github/genesis/g21_1r_candidate.py
             /docs/nexus-x10/genesis/*.py
             /docs/ann/*.py
@@ -45,14 +46,15 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g21-1r-aider.request)"
-          test "$(git rev-parse HEAD^^^)" = "0ef5efb648880b8cfc19f02afd342871bd1f4318"
+          test "$(git rev-parse HEAD^^^)" = "147262b15aacc3a57d02ee7c9e4ca731b6289078"
           test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-aider.request"
-          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/genesis/g21_1r_candidate.py .github/genesis/g21_1r_probe.py .github/workflows/genesis-g21-1r-aider.yml docs/nexus-x10/CHECKPOINT.md docs/nexus-x10/GENESIS-G21.1R-RUNTIME-IDENTITY-CANDIDATE.md docs/nexus-x10/genesis/resource_harness_endpoint.py docs/nexus-x10/genesis/test_resource_harness_endpoint.py | sort)"
+          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/genesis/g21_1r_probe.py .github/genesis/test_g21_1r_probe.py .github/workflows/genesis-g21-1r-aider.yml docs/nexus-x10/CHECKPOINT.md | sort)"
           test -n "$(git diff --name-only HEAD^^ HEAD^ -- docs/graphify)"
           while IFS= read -r path; do
             case "$path" in docs/graphify/*|docs/nexus-x10/CHECKPOINT.md) ;; *) exit 1 ;; esac
           done < <(git diff --name-only HEAD^^ HEAD^)
-          test "$(git rev-parse HEAD:.github/genesis/g21_1r_probe.py)" = "76e0de5cff036c440afb399355447da6dadfe215"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_probe.py)" = "e78d71adb7e177335372b2929a93b0f0fb988b2a"
+          test "$(git rev-parse HEAD:.github/genesis/test_g21_1r_probe.py)" = "8ffc2a9b00c908ca54cc38d2b3d862545acae1f3"
           test "$(git rev-parse HEAD:.github/genesis/g21_1r_candidate.py)" = "457dbf945197b4230b5d0ba25cc87a20fcddf4f2"
           test "$(git rev-parse HEAD:docs/nexus-x10/genesis/resource_harness_endpoint.py)" = "27750fdf8cacd24a9c235ace51a1ff68c9468a16"
           test "$(git rev-parse HEAD:docs/nexus-x10/genesis/test_resource_harness_endpoint.py)" = "d788cbb9f75c4441dd076b0edaa5a919250705b6"
@@ -63,6 +65,8 @@ jobs:
         run: |
           py -3.12 -B -m unittest -v test_resource_harness_endpoint.Fence
           if ($LASTEXITCODE -ne 0) { throw 'HOLD_CANDIDATE_FENCE_TESTS' }
+          py -3.12 -B ../../../.github/genesis/test_g21_1r_probe.py -v
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_MATCHED_COMPARATOR_TESTS' }
       - name: Verify published Aider wheel and isolated dependencies
         shell: pwsh
         run: |

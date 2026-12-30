@@ -365,6 +365,68 @@ def bundle_identity(bundle, candidate_source=None, candidate_manifest_sha=None):
     return m
 
 
+CONTROL = "DIRECT_ORIGINAL_ENGINE_MATCHED_DETACHED_LAUNCHER"
+JOB_CAP = 800 * 1024**2
+PREDICATES = ("active_one", "exact_cap", "private_in_cap", "peak_in_cap")
+
+
+def matched_run(rh):
+    pilot = rh.pilot
+    engine = rh.bind_function(pilot._engine,
+                              SuspendedProcess=rh.launch.detached_class(pilot.SuspendedProcess))
+    return rh.bind_function(pilot.run_pilot, _engine=engine)
+
+
+def profiled(observer, run, *args, **kwargs):
+    need(sys.getprofile() is None, "HOLD_EXISTING_PROFILER")
+    try:
+        sys.setprofile(observer)
+        return run(*args, **kwargs)
+    finally:
+        sys.setprofile(None)
+
+
+def membership_summary(row, launch):
+    # Never serialize the raw reader, including on an incomplete snapshot.
+    live = [m for m in row.get("members", []) if m.get("status") == "HANDLE_VERIFIED"
+            and m.get("state") == "LIVE"]
+    names = [m.get("image_basename", "").casefold() for m in live]
+    return dict(stable=row.get("list_stable") is True,
+                owned_match=launch.single_live_row(row),
+                live_count=len(live) if row.get("status") == "NATIVE_LIST_OBSERVED" else None,
+                names=[n if n in ("llama-server.exe", "conhost.exe") else "OTHER" for n in names])
+
+
+def job_witness(observer, launch, cap):
+    diagnostic = launch.membership.diagnostic
+    gates = [r for r in observer.rows if r["event"] == "ORIGINAL_REMAINING_FIT_ENTRY"]
+    samples = [r for r in observer.rows if r["event"] == "OS_JOB_SAMPLE_RETURN"]
+    members = [r for r in observer.membership if r["event"] == "ORIGINAL_SAMPLE_RETURN"]
+    closes = [r for r in observer.membership if r["event"] == "ORIGINAL_CLOSE_ENTRY"]
+    # Cold route with no activity callback: sample at remaining_fit, then at completion.
+    # The observer captured the actual call arguments independently of both snapshots.
+    gate = None
+    if len(gates) == 1 and type(gates[0].get("cap_bytes")) is int:
+        gate = diagnostic.job_predicates(gates[0], gates[0]["cap_bytes"])
+        if any(gates[0].get(k) is not gate[k] for k in PREDICATES):
+            gate = None
+    snapshots = [membership_summary(r, launch) for r in members]
+    empty = len(closes) == 1 and launch.empty_row(closes[0])
+    errors = observer.errors + sum(r.get("status") != "NATIVE_LIST_OBSERVED" for r in observer.membership)
+    complete = bool(gate and gate["cap_bytes"] == cap == JOB_CAP
+                    and all(gate[k] for k in PREDICATES)
+                    and observer.sample_count == len(samples) == len(members) == 2
+                    and diagnostic.job_predicates(samples[0], cap) == gate
+                    and all(s["owned_match"] and s["names"] == ["llama-server.exe"] for s in snapshots)
+                    and all(r.get("observed_active") == 1 for r in members)
+                    and members[0]["owned_pid"] == members[1]["owned_pid"]
+                    and empty and observer.membership[-1] is closes[0]
+                    and launch.accepted_membership(observer)
+                    and not (observer.dropped or errors or observer.omitted))
+    return dict(remaining_fit=gate, membership=snapshots, empty_at_close=empty,
+                dropped=observer.dropped, errors=errors, omitted=observer.omitted, complete=complete)
+
+
 def direct_worker(args):
     # Frozen bundled CPython, original ANN direct cold path. No product edits.
     bundle=Path(args.bundle)
@@ -375,7 +437,9 @@ def direct_worker(args):
     import resource_harness_endpoint as rh
     rh.verify_sources()
     import product_runtime as runtime
-    from alpha_pilot import CompletionRequest,run_pilot
+    from alpha_pilot import CompletionRequest
+    direct_run = matched_run(rh)
+    observer = rh.launch.membership.MembershipObserver(rh.pilot)
     spec=json.loads(Path(args.direct).read_bytes()); req=spec["body"]
     body,_=rh.normalize(req)
     request=CompletionRequest(prompt=body["messages"][-1]["content"],role=body["role"],messages=body["messages"],stream=body["stream"],
@@ -384,10 +448,19 @@ def direct_worker(args):
     def emit(text):
         if text and first[0] is None:first[0]=time.perf_counter_ns()
         parts.append(text)
-    result=run_pilot(runtime.verify_archive(runtime.bundled_archive(bundle)),Path(args.model),Path(args.work),
-                     authorize=True,cap_mib=spec["cap_bytes"]//(1024**2),request=request,emit=emit if request.stream else None)
+    need(spec["cap_bytes"] == JOB_CAP, "HOLD_PLAN_JOB_CAP")
+    result = profiled(observer, direct_run, runtime.verify_archive(runtime.bundled_archive(bundle)),
+                      Path(args.model), Path(args.work), authorize=True, cap_mib=spec["cap_bytes"]//(1024**2),
+                      request=request, emit=emit if request.stream else None)
+    witness = job_witness(observer, rh.launch, spec["cap_bytes"])
     completion=result.get("completion") or {}; text=completion.get("response")
-    safe={"status":result.get("status"),"reason":result.get("reason"),"release":result.get("release"),"real_dispatches":result.get("real_dispatches"),
+    code = result.get("reason")
+    if code is not None and code not in ("HOLD_LIVE_JOB_ACCOUNTING", "HOLD_LIVE_JOB_HEADROOM",
+                                         "HOLD_JOB_ASSIGNMENT", "HOLD_JOB_ASSIGN", "HOLD_JOB_QUERY",
+                                         "HOLD_PROCESS_MEMORY", "HOLD_JOB_NOT_EMPTY", "HOLD_JOB_TERMINATION",
+                                         "HOLD_MODEL_PROCESS_EXIT", "HOLD_LAUNCHER_DRIFT"):
+        code = "HOLD_DIRECT_UNCLASSIFIED"
+    safe={"control":CONTROL,"job":witness,"status":result.get("status"),"reason":code,"release":result.get("release"),"real_dispatches":result.get("real_dispatches"),
           "neural_inference":result.get("neural_inference"),"role":result.get("role"),"context_tokens":result.get("context_tokens"),
           "model_sha256":result.get("model_sha256"),"map_sha256":result.get("map_sha256"),"runtime_sha256":result.get("runtime_sha256"),
           "cap_bytes":result.get("cap_bytes"),"memory":result.get("memory"),"native_wall_us":result.get("wall_us"),
@@ -396,7 +469,7 @@ def direct_worker(args):
           "finish":completion.get("finish_reason"),"content_sha256":digest(text.encode()) if isinstance(text,str) else None,
           "stream_matches":text=="".join(parts) if request.stream and isinstance(text,str) else None}
     write(args.output,safe)
-    return 0 if result.get("status")=="PILOT_COMPLETION_RELEASE_PASS" else 2
+    return 0 if result.get("status")=="PILOT_COMPLETION_RELEASE_PASS" and witness["complete"] else 2
 
 def direct_control(root,bundle,model,req,aider_row,candidate_source=None,candidate_manifest_sha=None):
     plan=(aider_row.get("plan") or {}).get("plan") or {}
@@ -404,9 +477,11 @@ def direct_control(root,bundle,model,req,aider_row,candidate_source=None,candida
     need(all(plan.get(k) is not None for k in needed),"HOLD_PLAN_MISSING")
     need(plan["model_sha256"]==MODEL_SHA and plan["map_sha256"]==MAP_SHA and plan["runtime_archive_sha256"]==ARCHIVE_SHA and plan["runtime_sha256"]==SERVER_SHA,
          "HOLD_PLAN_IDENTITY")
+    need(plan.get("native_completion_attempts")==1 and plan.get("native_worker_released") is True
+         and plan.get("release")=="OWNED_JOB_EXIT","HOLD_PLAN_RELEASE")
     need(plan["context"]==CONTEXT and plan["threads"]==THREADS,"HOLD_PLAN_PROFILE")
     need(plan["observed_prompt_tokens"]==aider_row["usage"]["prompt_tokens"],"HOLD_PLAN_PROMPT_COUNTER")
-    need(type(plan["cap_bytes"]) is int and plan["cap_bytes"]%(1024**2)==0,"HOLD_PLAN_JOB_CAP")
+    need(type(plan["cap_bytes"]) is int and plan["cap_bytes"]==JOB_CAP,"HOLD_PLAN_JOB_CAP")
     loc=root/("direct-stream" if req.get("stream") else "direct-unary");loc.mkdir()
     work=loc/"work";work.mkdir();input_file=loc/"input.json";output=loc/"result.json"
     write(input_file,{"body":req,"cap_bytes":plan["cap_bytes"]})
@@ -423,7 +498,12 @@ def direct_control(root,bundle,model,req,aider_row,candidate_source=None,candida
     else:
         row=json.loads(output.read_bytes());row["exit"]=rc
     usage=aider_row["usage"]
-    parity=(rc==0 and row.get("status")=="PILOT_COMPLETION_RELEASE_PASS"
+    parity=(row.get("control")==CONTROL and (row.get("job") or {}).get("complete") is True
+            and row.get("role")=="Rapid" and row.get("neural_inference")=="COMPLETION_OBSERVED"
+            and (not req.get("stream") or (row.get("stream_matches") is True and (row.get("ttft_ms") or 0)>0))
+            and (row.get("native_wall_us") or 0)>0 and (row.get("wall_ms") or 0)>0
+            and (row.get("memory") or {}).get("job_limit_bytes")==JOB_CAP
+            and rc==0 and row.get("status")=="PILOT_COMPLETION_RELEASE_PASS"
             and row.get("release")=="OWNED_JOB_EXIT" and row.get("real_dispatches")==1
             and row.get("model_sha256")==MODEL_SHA and row.get("map_sha256")==MAP_SHA and row.get("runtime_sha256")==plan["runtime_sha256"]==SERVER_SHA
             and row.get("context_tokens")==CONTEXT and row.get("cap_bytes")==plan["cap_bytes"]
@@ -432,6 +512,7 @@ def direct_control(root,bundle,model,req,aider_row,candidate_source=None,candida
     row["paired_exact_text_and_token_counts"]=parity
     row["generated_token_ids"]="NOT_EXPOSED"
     receipt("DIRECT",row)
+    need((row.get("job") or {}).get("complete") is True,"HOLD_DIRECT_JOB_WITNESS")
     need(parity,"HOLD_DIRECT_PARITY")
     return row
 
@@ -453,7 +534,10 @@ def cancellation(port,key,req):
             plan=get_plan(port,key,rid)
             if plan and plan.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED") and plan.get("status")!="EXECUTION_PENDING":break
             time.sleep(.25)
-        ok=status==202 and b"HOLD_CANCELLED" in raw and isinstance(plan,dict) and plan.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED")
+        ok=(status==202 and cancel.get("status")=="STOP_REQUESTED" and b"HOLD_CANCELLED" in raw and isinstance(plan,dict)
+            and plan.get("status") not in (None,"EXECUTION_PENDING","PILOT_COMPLETION_RELEASE_PASS")
+            and plan.get("real_dispatches")==0
+            and plan.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED"))
         receipt("CANCEL",{"accepted_status":status,"cancel_status":cancel.get("status"),"no_done":True,"plan":plan,"pass_scoped":ok,
                            "during_native_inference":"NOT_ESTABLISHED","no_followup_dispatch":True})
         need(ok,"HOLD_CANCEL_RELEASE")
@@ -505,6 +589,10 @@ def main_run(args):
                  "HOLD_AIDER_COMPATIBILITY")
             need(req.get("model")=="Rapid" and req.get("context_tokens")==CONTEXT and req.get("threads")==THREADS
                  and req.get("stream",False) is streaming and req.get("max_tokens",req.get("max_completion_tokens"))==OUTPUT,"HOLD_AIDER_PROFILE")
+            need(row["http_status"]==200 and (row["wire_ms"] or 0)>0
+                 and (not streaming or (row["ttft_ms"] or 0)>0)
+                 and all((row[k]["peak_sampled_tree_private_bytes"] or 0)>0
+                         for k in ("client_memory","gateway_tree_memory")), "HOLD_AIDER_MEASUREMENT")
             direct_control(root,bundle,model,req,row,args.candidate_source,args.candidate_manifest_sha)
             observed.append(req)
         cancellation(port,key,observed[-1])
@@ -529,11 +617,18 @@ def main_run(args):
                         cleanup=row.get("cleanup")=="PASS" and bool(cred is None or not cred.exists()) and bool(ownerfile is None or not ownerfile.exists())
                         receipt("OWNER_EXIT",{"release":row.get("release"),"cleanup":row.get("cleanup"),"status":row.get("status"),"launcher_exit":exit_code,"credentials_removed":cleanup})
                 # Never remove a still-active or unconfirmed native workspace.
+                direct_released = True
+                for loc in (root/"direct-unary", root/"direct-stream"):
+                    if loc.exists():
+                        result_file = loc/"result.json"
+                        direct_released &= result_file.is_file() and json.loads(result_file.read_bytes()).get("release") in (
+                            "NOT_STARTED", "OWNED_JOB_EXIT", "OWNED_PROCESS_EXIT_UNASSIGNED")
+                released = released and direct_released
                 if released and cleanup and exit_code==0:(root/"safe-to-delete").write_text("confirmed")
         if not (released and cleanup and exit_code==0):outcome="HOLD_RELEASE_OR_CLEANUP"
         receipt("FINAL",{"decision":outcome,"release_confirmed":released,"cleanup_confirmed":cleanup,"owner_exit":exit_code,
                          "tool_calls":"UNSUPPORTED","independent_g00":"NOT_RUN","generated_token_ids":"NOT_EXPOSED",
-                         "physical_ssd_vram":"NOT_OBSERVED","runtime_paths":"candidate resource fence + direct original CPU" if args.candidate_source else "original unchanged G16.9R + direct original CPU"})
+                         "physical_ssd_vram":"NOT_OBSERVED","runtime_paths":"candidate resource fence + "+CONTROL if args.candidate_source else "original unchanged G16.9R + direct original CPU"})
     return 0 if outcome.startswith("PASS_SCOPED") else 2
 
 def main():
