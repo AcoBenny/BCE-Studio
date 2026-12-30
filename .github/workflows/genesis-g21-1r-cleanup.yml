@@ -1,0 +1,81 @@
+name: GENESIS G21.1R instrumented cleanup Windows qualification
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g21-1r-cleanup.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g211r-cleanup-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G211R-CLEANUP-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /.github/genesis/g21_1r_cleanup.py
+            /.github/genesis/g21_1r_probe.py
+            /.github/genesis/g21_1r_cleanup_observer.py
+            /.github/genesis/g21_1r_candidate.py
+            /docs/nexus-x10/genesis/resource_harness_endpoint.py
+            /.github/workflows/genesis-g21-1r-cleanup.yml
+            /docs/nexus-x10/genesis-g21-1r-cleanup.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and owner-authorized single attempt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g21-1r-cleanup.request)"
+          test "$(git rev-parse HEAD^^^)" = "456b761502d61c601f15a20ec629a364a76d5023"
+          test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-cleanup.request"
+          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/genesis/g21_1r_cleanup.py .github/genesis/test_g21_1r_cleanup.py .github/genesis/g21_1r_probe.py .github/workflows/genesis-g21-1r-cleanup.yml docs/nexus-x10/CHECKPOINT.md | sort)"
+          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' docs/graphify/g02/facts.json.gz docs/graphify/g02/receipt.json docs/graphify/g02/MICRO_INDEX.md docs/graphify/g02/symbols-2.md | sort)"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_cleanup.py)" = "a6d4e1c33b28c4eefada3455d39a7adefb516d57"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_probe.py)" = "1eb0bec2d35603605e15a8bfeed298ef4c65607b"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_cleanup_observer.py)" = "02d0bf1ceb493640fb222cfb7191952597348a1b"
+          test "$(git rev-parse HEAD:.github/genesis/g21_1r_candidate.py)" = "457dbf945197b4230b5d0ba25cc87a20fcddf4f2"
+          test "$(git rev-parse HEAD:docs/nexus-x10/genesis/resource_harness_endpoint.py)" = "27750fdf8cacd24a9c235ace51a1ff68c9468a16"
+          echo G211R_CLEANUP_LINEAGE=PASS
+      - name: Verify the disposable candidate and pinned temporary model
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "G211R-cleanup-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          $zip = Join-Path $out 'base.zip'
+          curl.exe --fail --location --silent --show-error --retry 0 --max-time 240 --max-filesize 40916003 --output $zip 'https://github.com/AcoBenny/BCE-Studio/releases/download/genesis-g169r-885f8aa3872c/BCE-Genesis-G16.9R-Windows-x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_RELEASE_FETCH' }
+          if ((Get-Item -LiteralPath $zip).Length -ne 40916003 -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a') { throw 'HOLD_RELEASE_HASH' }
+          $candidateSource = (Get-Content -Raw -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'docs/nexus-x10/genesis-g21-1r-cleanup.request')).Trim()
+          $candidateScript = Join-Path $env:GITHUB_WORKSPACE '.github/genesis/g21_1r_candidate.py'
+          $candidateEvidence = Join-Path $out 'candidate-evidence.json'
+          py -3.12 -I -B $candidateScript --repo $env:GITHUB_WORKSPACE --source $candidateSource --base-zip $zip --out (Join-Path $out 'bundle') --evidence $candidateEvidence | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_CANDIDATE_PREPARATION' }
+          $model = Join-Path $out 'SmolLM2-135M-Instruct-Q8_0.gguf'
+          curl.exe --fail --location --silent --show-error --retry 0 --max-time 240 --max-filesize 144811072 --output $model 'https://huggingface.co/lmstudio-community/SmolLM2-135M-Instruct-GGUF/resolve/91e94c6d3178482531fc34c5532744446f584317/SmolLM2-135M-Instruct-Q8_0.gguf'
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_MODEL_FETCH' }
+          if ((Get-Item -LiteralPath $model).Length -ne 144811072 -or (Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -ne '40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357') { throw 'HOLD_MODEL_HASH' }
+          Write-Host 'G211R_CLEANUP_CUSTODY=PASS'
+      - name: Single cold turn and original owner cleanup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "G211R-cleanup-$env:GITHUB_RUN_ID"
+          $source = (Get-Content -Raw -LiteralPath 'docs/nexus-x10/genesis-g21-1r-cleanup.request').Trim()
+          py -3.12 -I -B .github/genesis/g21_1r_cleanup.py $out $source parent
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_INSTRUMENTED_CLEANUP' }

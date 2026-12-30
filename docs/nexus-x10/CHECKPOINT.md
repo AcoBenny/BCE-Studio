@@ -1,5 +1,13 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — instrumented owner cleanup (2026-12-30)
+
+Owner anchor `456b761502d61c601f15a20ec629a364a76d5023`. Apply [residual contract](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Retain 844 scoped historical checks, 6 observer fixtures and [run 52812340241](GENESIS-G21.1R-MATCHED-DETACHED-EVIDENCE.json). Historical residual unresolved. G01/G15/G21 open, 19/22 (86.4%). One standard public windows-2022 job only, 30 min cap, no retry. Exact source, Graphify, remote readback and marker-only request required in sequence.
+
+One nonstreaming loopback CPU turn is necessary to reach both the original policy lookup and the controller's post-completion observation path. Same ephemeral candidate, verified SmolLM2 Q8_0, 512 context, two threads, 64 output bound and original Job limits. No Aider, comparator, streaming or [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) qualification. No original or release edits. Observer blob `02d0bf1ceb493640fb222cfb7191952597348a1b` unchanged. The isolated wrapper retains the original portable main and exit. Independent parent checks run after exit even on HOLD. Any unconfirmed outcome withholds temporary disposal. No forced removal or permission changes.
+
+Six new Cloud integration tests passed on temporary fixture entries, including nested failure ordering, both credential outcomes and redaction. These tests cover the original Python cleanup sequence with a fixture ACL boundary. Windows results remain separate. G01 excludes probe helpers. G02 admits the new workflow.
+
 ## G21.1R — residual cleanup diagnosis (2026-12-30)
 
 Anchor `74c847e0915f71b600dc0dbb4dd9259372d98012`. [Source and log findings](GENESIS-G21.1R-RESIDUAL-CLEANUP.md). Job 163477030687 of run 52812340241 attempted owner cleanup, which failed. The individual operation is unknown. The probe short-circuited both credential existence checks. Lock-file and observation-report residue remain conditional. No artifact supplied the missing states. **HOLD_RELEASE_OR_CLEANUP** retained.

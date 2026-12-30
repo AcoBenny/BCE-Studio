@@ -543,6 +543,22 @@ def cancellation(port,key,req):
         need(ok,"HOLD_CANCEL_RELEASE")
     finally:conn.close()
 
+def owner_checks(cleanup, bundle, state, cred, ownerfile):
+    # Evaluate both paths even after a residual. Lack of a trusted binding is unknown.
+    if (cred is None or cred.parent.parent != state or cred.name != "session.json"
+            or ownerfile != cred.parent/"owner.json"
+            or not re.fullmatch(r"BCE-Genesis-Harness-[0-9a-f]{32}", cred.parent.name)):
+        return dict(credentials={"api":"UNKNOWN", "owner":"UNKNOWN"},
+                    absence_confirmed=False, cleanup_confirmed=False)
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(bundle/"docs/nexus-x10/genesis")]
+    try:
+        from g21_1r_cleanup_observer import owner_evidence
+        from portable_manifest import safe_chain
+    finally:
+        del sys.path[:2]
+    return owner_evidence(cleanup, cred.parent, safe_chain)
+
+
 def main_run(args):
     root=Path(args.work).absolute();bundle=Path(args.bundle).absolute();model=Path(args.model).absolute()
     need(os.name=="nt","HOLD_WINDOWS_REQUIRED")
@@ -614,8 +630,9 @@ def main_run(args):
                     if line.startswith("BCE_HARNESS_EXIT "):
                         row=json.loads(line.split(" ",1)[1])
                         released=row.get("release") in ("NOT_STARTED","OWNED_JOB_EXIT","OWNED_PROCESS_EXIT_UNASSIGNED")
-                        cleanup=row.get("cleanup")=="PASS" and bool(cred is None or not cred.exists()) and bool(ownerfile is None or not ownerfile.exists())
-                        receipt("OWNER_EXIT",{"release":row.get("release"),"cleanup":row.get("cleanup"),"status":row.get("status"),"launcher_exit":exit_code,"credentials_removed":cleanup})
+                        evidence=owner_checks(row.get("cleanup"),bundle,state,cred,ownerfile)
+                        cleanup=evidence["cleanup_confirmed"]
+                        receipt("OWNER_EXIT",{"release":row.get("release"),"cleanup":row.get("cleanup"),"status":row.get("status"),"launcher_exit":exit_code,**evidence})
                 # Never remove a still-active or unconfirmed native workspace.
                 direct_released = True
                 for loc in (root/"direct-unary", root/"direct-stream"):
