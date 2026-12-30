@@ -1,0 +1,56 @@
+{
+  "stage": "G19",
+  "anchor": "609cafce3dc8c06d6cd0d25d8b6e6d14120d0183",
+  "non_truncated": true,
+  "tree_entries": 2597,
+  "admitted_blobs": 808,
+  "mismatches": 0,
+  "input_digest_receipt_match": true,
+  "graph_digest_cross_match": true,
+  "graph_publication_commit": "9a251c92f9d1590f3828fe5b0cb2870b444ceeca",
+  "graph_source_commit": "31f16e014c2f0c0ec0bd48988f0ffd48ecccb38e",
+  "graph_run": 52717239862,
+  "job_id": 163153836585,
+  "prior_checks_reused": 4,
+  "prior_job_step_refresh": "success",
+  "index_digest": "59381c82b90e91d2598fac9268a13b13fa1f04f416e979acd1b29218b9e381cd",
+  "graph_digest": "e1e988ba6c11fac63923f4e191ca564421ddd6478788539ed3604f51ae74d6de",
+  "changed_since_graph": [
+    "docs/nexus-x10/CHECKPOINT.md",
+    "docs/nexus-x10/G17_GRAPHIFY_EVIDENCE.json",
+    "docs/nexus-x10/G17_HOSTED_EVIDENCE.json",
+    "docs/nexus-x10/G18_ELIGIBILITY_EVIDENCE.json",
+    "docs/nexus-x10/G18_GRAPHIFY_EVIDENCE.json",
+    "docs/nexus-x10/GENESIS-G17-BOUNDED-GENETICS.md",
+    "docs/nexus-x10/GENESIS-G17-RESUME-CONTRACT.md",
+    "docs/nexus-x10/GENESIS-G18-COMPILE-FUSION-ELIGIBILITY.md",
+    "docs/nexus-x10/GENESIS-G19-RESUME-CONTRACT.md",
+    "docs/nexus-x10/GENESIS-WINDOWS-HARNESS-PRIORITY.md",
+    "docs/nexus-x10/GENESIS_EVIDENCE_LEDGER.md",
+    "docs/nexus-x10/GENESIS_PROGRESS.md",
+    "docs/nexus-x10/GENESIS_ROADMAP_INSTANT.md"
+  ],
+  "G01": "FRESH_BY_UNCHANGED_INVENTORY",
+  "G02": "FRESH_BY_UNCHANGED_GRAPH_AND_INDEXED_SOURCE",
+  "graph_extraction_run": "NOT_RUN_NO_INDEXED_CHANGE",
+  "source_changes": "NONE_DOCUMENTATION_ONLY",
+  "g17_micro_scope": "57/60",
+  "g17_unmatched": [
+    {
+      "line": 338,
+      "name": "windows_resources.Mem",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 342,
+      "name": "windows_resources.IO",
+      "path": "docs/nexus-x10/genesis/bounded_genetics.py"
+    },
+    {
+      "line": 23,
+      "name": "BoundedGeneticsTests.test_no_alias_or_effects.Trap",
+      "path": "docs/nexus-x10/genesis/test_bounded_genetics.py"
+    }
+  ],
+  "postcommit_check": "Verify exact published branch and non-truncated final tree: 808/808 admitted blobs/modes unchanged and only Markdown/JSON changes; no indexed change."
+}

@@ -1,0 +1,412 @@
+{
+  "stage": "G19",
+  "as_of": "2026-12-30",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "609cafce3dc8c06d6cd0d25d8b6e6d14120d0183",
+  "authorization": "READ_ONLY_TWO_PUBLIC_SOURCE_REPOSITORIES_ONLY",
+  "result": "AUDIT_COMPLETE_PARK_NO_QUALIFIED_ABI_OR_ECONOMICS",
+  "product": "NO_CHANGE",
+  "prior_final_hosted": 844,
+  "new_final_hosted": 0,
+  "cumulative_final_hosted": 844,
+  "new_actions_runs": 0,
+  "new_runtime_trials": 0,
+  "new_benchmarks": 0,
+  "tests": "NOT_RUN",
+  "external_sources": {
+    "anomalyco/blood": {
+      "sha": "a84ea2d26da34d4ab47b7d2cbd6d2b287da460b3",
+      "tree": "f23f8bee18a4ecf1efaa2ee25c004707ebb44bf6",
+      "date": "2026-12-30T09:21:49Z",
+      "branch": "dev",
+      "tree_entries": 8917,
+      "truncated": false,
+      "license": "MIT; third-party notices additional; full dependency licensing not qualified",
+      "files_checked": 26,
+      "blob_matches": 26,
+      "source_files": [
+        {
+          "path": "LICENSE",
+          "blob": "66aed1269d38e8aa2c090fbe20c52775e0fa9b32",
+          "tree_match": true,
+          "lines": 22
+        },
+        {
+          "path": "THIRD-PARTY-NOTICES.md",
+          "blob": "ad21f9a88a629dd46891d932d5edbbb173e68402",
+          "tree_match": true,
+          "lines": 572
+        },
+        {
+          "path": "README.md",
+          "blob": "7cf40fcd6dc33110e2e58dbcb569d718ce0ed230",
+          "tree_match": true,
+          "lines": 242
+        },
+        {
+          "path": "compiler/README.md",
+          "blob": "fe419a0e11360ff073f7d636c9a8d21295124cd4",
+          "tree_match": true,
+          "lines": 21
+        },
+        {
+          "path": "docs/windows-bootstrap.md",
+          "blob": "cec4bf8c91bb5ac33059e331cb04fd22cd108de3",
+          "tree_match": true,
+          "lines": 132
+        },
+        {
+          "path": "docs/features/ownership-spec.md",
+          "blob": "8618c81c7ab8e0ccb91a88a22fd4eb85597cdfc3",
+          "tree_match": true,
+          "lines": 169
+        },
+        {
+          "path": "docs/guide/ffi.md",
+          "blob": "231753d368c46286c970f97e317a5dc6b0e0d861",
+          "tree_match": true,
+          "lines": 66
+        },
+        {
+          "path": "compiler/codegen/cabi.blood",
+          "blob": "fa601745f2dc648eef1dc4f0fe9e9f9947f8e516",
+          "tree_match": true,
+          "lines": 991
+        },
+        {
+          "path": "compiler/prove/verify_bir.blood",
+          "blob": "861ff60ca5c1e4c4326b238363f2144e84ba538b",
+          "tree_match": true,
+          "lines": 521
+        },
+        {
+          "path": "compiler/prove/verify_bir_own.blood",
+          "blob": "6371d929b3d5412bce368ac27ffdbf0961159d02",
+          "tree_match": true,
+          "lines": 7408
+        },
+        {
+          "path": ".github/workflows/windows.yml",
+          "blob": "170f05768a648fd78dead66149b6f113a6e571ca",
+          "tree_match": true,
+          "lines": 2249
+        },
+        {
+          "path": "package.blood",
+          "blob": "41738ee3d6960235c3bed20ce7e7c0f54972ec5f",
+          "tree_match": true,
+          "lines": 8
+        },
+        {
+          "path": "workspace.blood",
+          "blob": "2c2c0b0543814446e95439ee5a8e63b4564cfcd6",
+          "tree_match": true,
+          "lines": 6
+        },
+        {
+          "path": ".github/SECURITY.md",
+          "blob": "1a98cd99d6e77e518db5f2a417654ae2462a2eda",
+          "tree_match": true,
+          "lines": 49
+        },
+        {
+          "path": ".github/release/seed.json",
+          "blob": "011e9c6dd3ee27e1413ba7311e30d07f141bf58b",
+          "tree_match": true,
+          "lines": 10
+        },
+        {
+          "path": "compiler/emit/cdylib_header.blood",
+          "blob": "ffbbde820580f2974bb99125d51709ea42f256b5",
+          "tree_match": true,
+          "lines": 474
+        },
+        {
+          "path": "compiler/query/session.blood",
+          "blob": "a668979f225d7e47e1ab40f2f047c9c95e933dd1",
+          "tree_match": true,
+          "lines": 459
+        },
+        {
+          "path": "compiler/store_v2/wal.blood",
+          "blob": "7887bfa442c427d3f183ba7ee613c047af9c70dc",
+          "tree_match": true,
+          "lines": 468
+        },
+        {
+          "path": "compiler/llvm/ffi/cdylib_embed.blood",
+          "blob": "18a3bd19d04f6f7f10fe0594e9821b218ce46678",
+          "tree_match": true,
+          "lines": 600
+        },
+        {
+          "path": "std/mem/mmap_table.blood",
+          "blob": "f089f05aad71ecf9f1d22d8ac64f1088c4bec9eb",
+          "tree_match": true,
+          "lines": 763
+        },
+        {
+          "path": "compiler/llvm/simd/lane_arith.blood",
+          "blob": "a7b2f7091a1f737a05ef77a934bc05e12b545f53",
+          "tree_match": true,
+          "lines": 405
+        },
+        {
+          "path": "compiler/prove/bir/effects.blood",
+          "blob": "a3216067ddd4bba0baa444473c546ab2d1e5931d",
+          "tree_match": true,
+          "lines": 1323
+        },
+        {
+          "path": "compiler/check/contracts/refine.blood",
+          "blob": "eb930814ffe746d98ef1f6175a6bc67f95cc416d",
+          "tree_match": true,
+          "lines": 905
+        },
+        {
+          "path": "compiler/prove/domain/loops/refine.blood",
+          "blob": "2f6019004dd36ddea9e1371d1c15a172345f6ef2",
+          "tree_match": true,
+          "lines": 1104
+        },
+        {
+          "path": "compiler/drive_core/target.blood",
+          "blob": "54b9a60bb48cf3f4d80dacc281a402ffa6063521",
+          "tree_match": true,
+          "lines": 207
+        },
+        {
+          "path": "compiler/codegen/c_ffi.blood",
+          "blob": "4452bfd2e406ced4d1e5ec682159158aeeadfa0c",
+          "tree_match": true,
+          "lines": 377
+        }
+      ],
+      "toolchain": "NOT_ACQUIRED",
+      "runtime_abi": "NOT_RUN_UNQUALIFIED",
+      "economics": "NOT_RUN",
+      "disposition": "PARK"
+    },
+    "jkindrix/blood": {
+      "sha": "3ceccbd2d0a57d43bf6d45a197fdc90d553eddf2",
+      "tree": "80928a7013f13bb3d9baca1f29711c1614cf2086",
+      "date": "2026-12-12T21:29:16Z",
+      "branch": "main",
+      "tree_entries": 2215,
+      "truncated": false,
+      "license": "MIT OR Apache-2.0 per manifest and README; libmprompt MIT; full dependency licensing not qualified",
+      "files_checked": 27,
+      "blob_matches": 27,
+      "source_files": [
+        {
+          "path": "LICENSE-MIT",
+          "blob": "ba1824ac6d30cbf7b3d9928211438d92d090ae51",
+          "tree_match": true,
+          "lines": 22
+        },
+        {
+          "path": "LICENSE-APACHE",
+          "blob": "50c97242f6d70e3c75d736d56ec1873a5126702c",
+          "tree_match": true,
+          "lines": 191
+        },
+        {
+          "path": "README.md",
+          "blob": "0e09796e41a5529bc2d3617a4dde51b2be624e22",
+          "tree_match": true,
+          "lines": 205
+        },
+        {
+          "path": "src/bootstrap/README.md",
+          "blob": "cbf6a1ee2f655f5461e730a955998127fc4873be",
+          "tree_match": true,
+          "lines": 96
+        },
+        {
+          "path": "src/bootstrap/Cargo.toml",
+          "blob": "6623954a804fab6e6fa832d2693c5646a36b51fa",
+          "tree_match": true,
+          "lines": 110
+        },
+        {
+          "path": "src/bootstrap/bloodc/Cargo.toml",
+          "blob": "6ead1d0d50c0140ff8ba85b662afb6995ed02fdc",
+          "tree_match": true,
+          "lines": 69
+        },
+        {
+          "path": "src/bootstrap/blood-runtime/Cargo.toml",
+          "blob": "bb06d53885bcc97fa87db181aaf63375be3ea543",
+          "tree_match": true,
+          "lines": 79
+        },
+        {
+          "path": "docs/spec/FFI.md",
+          "blob": "43368d4e5233badaa5f5f65aefef05515ece440c",
+          "tree_match": true,
+          "lines": 1422
+        },
+        {
+          "path": "docs/spec/MEMORY_MODEL.md",
+          "blob": "5f1426e549f68dc779b8b08bdfc0ef67fc83ff51",
+          "tree_match": true,
+          "lines": 2278
+        },
+        {
+          "path": "src/bootstrap/blood-runtime/src/ffi.rs",
+          "blob": "479ef34144ac23ab7198ae7306597f774c5b81e7",
+          "tree_match": true,
+          "lines": 523
+        },
+        {
+          "path": "src/bootstrap/blood-runtime/src/ffi_exports.rs",
+          "blob": "d71921a48efbff37b297a0d0ef9bab8ca520315b",
+          "tree_match": true,
+          "lines": 12958
+        },
+        {
+          "path": "src/bootstrap/blood-runtime/src/memory.rs",
+          "blob": "2f44d9019e0baf996ff2f5c59ac17f0f2eacf9b5",
+          "tree_match": true,
+          "lines": 5159
+        },
+        {
+          "path": "src/bootstrap/bloodc/src/typeck/ffi.rs",
+          "blob": "2436f760c17447594fc6cc04910c80f485b96a45",
+          "tree_match": true,
+          "lines": 497
+        },
+        {
+          "path": "src/bootstrap/blood-runtime/src/simd.rs",
+          "blob": "b03e3bbb76b4cc6776ea292159cc64c40a5fad00",
+          "tree_match": true,
+          "lines": 884
+        },
+        {
+          "path": "docs/KNOWN_LIMITATIONS.md",
+          "blob": "8b6ecab2ee0ccc41981c02e9bbf6514a52b4d428",
+          "tree_match": true,
+          "lines": 472
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "blob": "4db58b24d640c190ead6d56c24f7515dd408ea99",
+          "tree_match": true,
+          "lines": 228
+        },
+        {
+          "path": "src/bootstrap/Cargo.lock",
+          "blob": "3c4efb40871263fd571152683806cc10a667d6f6",
+          "tree_match": true,
+          "lines": 3382
+        },
+        {
+          "path": "src/selfhost/content_hash.blood",
+          "blob": "a0232c3233270fa00d9c5d997023872f8fc1b12a",
+          "tree_match": true,
+          "lines": 222
+        },
+        {
+          "path": "src/selfhost/typeck_ffi.blood",
+          "blob": "82e48a6975aaf007083d1d29f944a415b450ccfd",
+          "tree_match": true,
+          "lines": 170
+        },
+        {
+          "path": "runtime/blood-runtime/rt_region.blood",
+          "blob": "6e437c29865b481203e5f103f43b8f1167832b62",
+          "tree_match": true,
+          "lines": 538
+        },
+        {
+          "path": "runtime/blood-runtime/alloc.blood",
+          "blob": "4f45b0ffb289c9875670718cb1723cc8756856e0",
+          "tree_match": true,
+          "lines": 965
+        },
+        {
+          "path": "runtime/blood-runtime/rt_effect.blood",
+          "blob": "b8ff21fb5614b8b57031a54343898f8319df8f90",
+          "tree_match": true,
+          "lines": 367
+        },
+        {
+          "path": "vendor/libmprompt/LICENSE",
+          "blob": "bb48f4f945fec35586d68453d5119abdd3f69c59",
+          "tree_match": true,
+          "lines": 22
+        },
+        {
+          "path": "src/bootstrap/bloodc/src/content/hash.rs",
+          "blob": "3b452f4162920659bd4bd9d963aead95ac179960",
+          "tree_match": true,
+          "lines": 513
+        },
+        {
+          "path": "runtime/blood-runtime/libc.blood",
+          "blob": "5c7f93338c3fa8cb25432666756d52b65660ceb6",
+          "tree_match": true,
+          "lines": 211
+        },
+        {
+          "path": "src/selfhost/codegen_emit.blood",
+          "blob": "7904cf52c2e7bd38e3e9299bf40e0f112133da09",
+          "tree_match": true,
+          "lines": 603
+        },
+        {
+          "path": "src/selfhost/codegen_expr.blood",
+          "blob": "f385276c564528c8045363778cd1f71a8c1010b5",
+          "tree_match": true,
+          "lines": 4853
+        }
+      ],
+      "toolchain": "NOT_ACQUIRED",
+      "runtime_abi": "NOT_RUN_UNQUALIFIED",
+      "economics": "NOT_RUN",
+      "disposition": "PARK"
+    }
+  },
+  "selected_blob_matches": 53,
+  "exec_admitted": 0,
+  "economic_admitted": 0,
+  "findings": {
+    "anomalyco": {
+      "win64": "SOURCE_TARGET_CLASSIFIER_HEADER_FLS_IMPLEMENTATION_EXPERIMENTAL",
+      "bir": "SOURCE_LAYERED_VERIFICATION_REFINEMENT_AND_EFFECT_ANALYSIS",
+      "ownership": "UPSTREAM_KNOWN_GAPS_AND_NATIVE_CODE_NOT_SANDBOX",
+      "revision": "SOURCE_QUERY_STORE_WAL_NOT_BCE_NEGATIVE_DEPENDENCY_CLOSURE",
+      "simd_mmap": "SOURCE_VECTOR_EMIT_READMAP_WINDOWS_ADVISE_NOOP_NOT_PHYSICAL_IO",
+      "seed": "SHA_PUBLISHED_NOT_ACQUIRED",
+      "preference": "FUTURE_ISOLATED_PROBE_ONLY_IF_NEW_AUTHORIZATION_AND_EVIDENCE"
+    },
+    "jkindrix": {
+      "windows": "LEGACY_RUST_CI_RECIPE_ONLY_SELFHOST_NATIVE_UNQUALIFIED",
+      "ownership": "GENERATION_LOOKUP_WITH_BYPASS_SENTINEL_UNREGISTERED_FFI_ACCEPTANCE",
+      "counter": "TAGGED_REGISTER_DIRECT_INCREMENT_DISTINCT_FROM_CHECKED_HELPER_STATIC_CONCERN_ONLY",
+      "effects": "PARTIAL_EFFECTS_IMPORTED_ERRORS_WARNINGS",
+      "identity": "GAP11_REFERENCING_HASH_UNSTABLE",
+      "simd_mmap": "RUST_BOOTSTRAP_SIMD_POSIX_SELFHOST_REGION_NOT_WINDOWS_ABI"
+    }
+  },
+  "internal": {
+    "anchor_tree_entries": 2597,
+    "source_blob": "176d9e2bb192f343ed84e8962c3523d2f70f0e6f",
+    "prior_js": "3 historical checks only; not replayed",
+    "opaque_archives": "NOT_INSPECTED"
+  },
+  "scope": "Selected static source audit, not whole-project verification; no upstream CI result claimed; no actual binary, build, source checkout, install, external write, download models or Rust rebuild",
+  "next": "G20_PREPARED_NOT_STARTED",
+  "roadmap": {
+    "closed": 18,
+    "reached": 20,
+    "total": 22
+  },
+  "cost": {
+    "new_compute_jobs": 0,
+    "incremental_actions_usd": 0,
+    "account_billing": "UNAVAILABLE_NOT_INFERRED",
+    "paid_fallback": "NOT_USED"
+  }
+}
