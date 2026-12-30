@@ -1,0 +1,413 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "147262b15aacc3a57d02ee7c9e4ca731b6289078",
+  "source": "d0a28edc66ce0fdb60a43d3ccce10388bfc0dac1",
+  "graph_parent": "9c73c3fe797057b5f9e907b29ae29909b7da6cf6",
+  "marker": "db61a2c4952aba430554b9569dd85388241bf4a6",
+  "run": 52812340241,
+  "job": 163477030687,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52812340241/job/163477030687",
+  "conclusion": "failure",
+  "attempt": 1,
+  "runner": "windows-2022",
+  "timeout_minutes": 30,
+  "scope": "Redacted G211R receipts. AIDER and DIRECT arrays ordered unary, streaming. No request IDs. Owner credentials_removed is a combined cleanup check. Actual residual and individual credential existence unknown.",
+  "checks": [
+    "G211R_EXACT_CUSTODY=PASS",
+    "Ran 10 tests in 0.003s",
+    "OK",
+    "Ran 9 tests in 0.020s",
+    "OK",
+    "G211R_DEPENDENCY_REPORT sha256=70f3e2a971e40c93658db2da4497b96452188789f0fe07844c0e09e9f2b9f1d2 packages=109 wheel_only=true",
+    "G211R_DEPENDENCY_TOKENIZER_CACHE=PASS",
+    "G211R_RELEASE_AND_MODEL_BYTES=PASS",
+    "G211R_TEMP_DISPOSAL=HOLD_UNCONFIRMED_RUNTIME_OR_NO_RECEIPT"
+  ],
+  "results": {
+    "WHEEL": {
+      "license": "Apache-2.0",
+      "publisher_attestation": "NOT_AVAILABLE",
+      "selected_source_blobs": 6,
+      "sha256": "64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e",
+      "source": "253f0368b873ba30d8ee26e463718f0c03614ddf"
+    },
+    "CANDIDATE": {
+      "base_source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+      "base_zip_sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+      "changed_payloads": [
+        "docs/nexus-x10/genesis/resource_harness_endpoint.py"
+      ],
+      "engine_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+      "files": 895,
+      "gateway_sha256": "fba98858028736be4c9a4a85e9fc97c41225d72500e6d3a044dd7e993e8d5d27",
+      "manifest_sha256": "66cf1ae9daafc99dd321cbaf02b0c26f0e708a505023d1d366cb19b5987d1bb6",
+      "model_included": false,
+      "source": "9c73c3fe797057b5f9e907b29ae29909b7da6cf6"
+    },
+    "CUSTODY": {
+      "model_bytes": 144811072,
+      "model_license": "Apache-2.0",
+      "model_revision": "91e94c6d3178482531fc34c5532744446f584317",
+      "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+      "package_files": 895,
+      "release_source": "9c73c3fe797057b5f9e907b29ae29909b7da6cf6",
+      "versions": {
+        "aider-chat": "0.86.2",
+        "httpx": "0.28.1",
+        "litellm": "1.81.10",
+        "openai": "2.20.0",
+        "psutil": "7.2.2"
+      }
+    },
+    "AUTH": {
+      "catalog_roles": [
+        "Rapid"
+      ],
+      "device": "CPU",
+      "negative_codes": [
+        401,
+        401,
+        403,
+        401
+      ],
+      "pass": true,
+      "tools": "UNSUPPORTED"
+    },
+    "AIDER": [
+      {
+        "aider_consumed_exact": true,
+        "aider_exit": 0,
+        "aider_wall_ms": 37841.9187,
+        "client_memory": {
+          "max_sampled_tree_read_bytes": 42008429,
+          "native_server_observed": false,
+          "peak_sampled_tree_private_bytes": 319176704,
+          "peak_sampled_tree_rss_bytes": 239996928,
+          "samples": 610,
+          "scope": "observed child tree incl root, 50ms; not allocator or physical I/O"
+        },
+        "complete": true,
+        "content_bytes": 11,
+        "content_sha256": "f5e471a2a989c28071dae6fb3195b3fa7ac14e65aeb1a77fcbb6c3eb468775d6",
+        "fields": [
+          "bce_device",
+          "context_tokens",
+          "max_tokens",
+          "messages",
+          "model",
+          "seed",
+          "temperature",
+          "threads"
+        ],
+        "finish": "stop",
+        "gateway_tree_memory": {
+          "max_sampled_tree_read_bytes": 1454656988,
+          "native_server_observed": true,
+          "peak_sampled_tree_private_bytes": 322863104,
+          "peak_sampled_tree_rss_bytes": 284495872,
+          "samples": 609,
+          "scope": "observed child tree incl root, 50ms; not allocator or physical I/O"
+        },
+        "http_status": 200,
+        "message_sha256": "e4b5626838916355047c6299461266a814c43c21b533c41590394cc67f023885",
+        "model": "Rapid",
+        "plan": {
+          "plan": {
+            "cap_bytes": 838860800,
+            "context": 512,
+            "elapsed_ns": 31383519000,
+            "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+            "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+            "native_completion_attempts": 1,
+            "native_worker_released": true,
+            "observed_prompt_tokens": 116,
+            "reason": null,
+            "release": "OWNED_JOB_EXIT",
+            "runtime_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+            "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+            "threads": 2
+          },
+          "real_dispatches": 1,
+          "release": "OWNED_JOB_EXIT",
+          "role": "Rapid",
+          "status": "PILOT_COMPLETION_RELEASE_PASS"
+        },
+        "request_sha256": "006db68f540bd239cb9eca486c1ca5c7b6008a9dd11cd714b89835f137d69d53",
+        "stream": null,
+        "ttft_ms": null,
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 116,
+          "total_tokens": 125
+        },
+        "wire_eof": true,
+        "wire_ms": 34495.4363,
+        "wire_observed": true
+      },
+      {
+        "aider_consumed_exact": true,
+        "aider_exit": 0,
+        "aider_wall_ms": 31971.0832,
+        "client_memory": {
+          "max_sampled_tree_read_bytes": 41292391,
+          "native_server_observed": false,
+          "peak_sampled_tree_private_bytes": 319442944,
+          "peak_sampled_tree_rss_bytes": 239685632,
+          "samples": 514,
+          "scope": "observed child tree incl root, 50ms; not allocator or physical I/O"
+        },
+        "complete": true,
+        "content_bytes": 11,
+        "content_sha256": "f5e471a2a989c28071dae6fb3195b3fa7ac14e65aeb1a77fcbb6c3eb468775d6",
+        "done": true,
+        "fields": [
+          "bce_device",
+          "context_tokens",
+          "max_tokens",
+          "messages",
+          "model",
+          "seed",
+          "stream",
+          "stream_options",
+          "temperature",
+          "threads"
+        ],
+        "finish": "stop",
+        "gateway_tree_memory": {
+          "max_sampled_tree_read_bytes": 2610397000,
+          "native_server_observed": true,
+          "peak_sampled_tree_private_bytes": 322273280,
+          "peak_sampled_tree_rss_bytes": 285196288,
+          "samples": 514,
+          "scope": "observed child tree incl root, 50ms; not allocator or physical I/O"
+        },
+        "http_status": 200,
+        "message_sha256": "e4b5626838916355047c6299461266a814c43c21b533c41590394cc67f023885",
+        "model": "Rapid",
+        "plan": {
+          "plan": {
+            "cap_bytes": 838860800,
+            "context": 512,
+            "elapsed_ns": 25833655700,
+            "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+            "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+            "native_completion_attempts": 1,
+            "native_worker_released": true,
+            "observed_prompt_tokens": 116,
+            "reason": null,
+            "release": "OWNED_JOB_EXIT",
+            "runtime_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+            "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+            "threads": 2
+          },
+          "real_dispatches": 1,
+          "release": "OWNED_JOB_EXIT",
+          "role": "Rapid",
+          "status": "PILOT_COMPLETION_RELEASE_PASS"
+        },
+        "reason": null,
+        "request_sha256": "1bc04c1e9687f49c4cdd8ec1c20b769801f2d4f1b807938df3a10068f9f6c5a1",
+        "stream": true,
+        "ttft_ms": 25620.7397,
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 116,
+          "total_tokens": 125
+        },
+        "wire_eof": false,
+        "wire_ms": 28952.036,
+        "wire_observed": true
+      }
+    ],
+    "DIRECT": [
+      {
+        "cap_bytes": 838860800,
+        "completion_tokens": 9,
+        "content_sha256": "f5e471a2a989c28071dae6fb3195b3fa7ac14e65aeb1a77fcbb6c3eb468775d6",
+        "context_tokens": 512,
+        "control": "DIRECT_ORIGINAL_ENGINE_MATCHED_DETACHED_LAUNCHER",
+        "exit": 0,
+        "finish": "stop",
+        "generated_token_ids": "NOT_EXPOSED",
+        "job": {
+          "complete": true,
+          "dropped": 0,
+          "empty_at_close": true,
+          "errors": 0,
+          "membership": [
+            {
+              "live_count": 1,
+              "names": [
+                "llama-server.exe"
+              ],
+              "owned_match": true,
+              "stable": true
+            },
+            {
+              "live_count": 1,
+              "names": [
+                "llama-server.exe"
+              ],
+              "owned_match": true,
+              "stable": true
+            }
+          ],
+          "omitted": 0,
+          "remaining_fit": {
+            "active_one": true,
+            "active_processes": 1,
+            "cap_bytes": 838860800,
+            "exact_cap": true,
+            "job_limit_bytes": 838860800,
+            "peak_in_cap": true,
+            "peak_job_commit_bytes": 296394752,
+            "private_bytes": 296386560,
+            "private_in_cap": true
+          }
+        },
+        "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+        "memory": {
+          "active_processes": 1,
+          "job_limit_bytes": 838860800,
+          "peak_job_commit_bytes": 297144320,
+          "peak_process_commit_bytes": 297144320,
+          "peak_working_set_bytes": 248913920,
+          "private_bytes": 297144320,
+          "working_set_bytes": 248913920
+        },
+        "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+        "native_wall_us": 133758,
+        "neural_inference": "COMPLETION_OBSERVED",
+        "paired_exact_text_and_token_counts": true,
+        "prompt_tokens": 116,
+        "real_dispatches": 1,
+        "reason": null,
+        "release": "OWNED_JOB_EXIT",
+        "role": "Rapid",
+        "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+        "status": "PILOT_COMPLETION_RELEASE_PASS",
+        "stream_matches": null,
+        "ttft_ms": null,
+        "wall_ms": 9669.7411
+      },
+      {
+        "cap_bytes": 838860800,
+        "completion_tokens": 9,
+        "content_sha256": "f5e471a2a989c28071dae6fb3195b3fa7ac14e65aeb1a77fcbb6c3eb468775d6",
+        "context_tokens": 512,
+        "control": "DIRECT_ORIGINAL_ENGINE_MATCHED_DETACHED_LAUNCHER",
+        "exit": 0,
+        "finish": "stop",
+        "generated_token_ids": "NOT_EXPOSED",
+        "job": {
+          "complete": true,
+          "dropped": 0,
+          "empty_at_close": true,
+          "errors": 0,
+          "membership": [
+            {
+              "live_count": 1,
+              "names": [
+                "llama-server.exe"
+              ],
+              "owned_match": true,
+              "stable": true
+            },
+            {
+              "live_count": 1,
+              "names": [
+                "llama-server.exe"
+              ],
+              "owned_match": true,
+              "stable": true
+            }
+          ],
+          "omitted": 0,
+          "remaining_fit": {
+            "active_one": true,
+            "active_processes": 1,
+            "cap_bytes": 838860800,
+            "exact_cap": true,
+            "job_limit_bytes": 838860800,
+            "peak_in_cap": true,
+            "peak_job_commit_bytes": 296296448,
+            "private_bytes": 296288256,
+            "private_in_cap": true
+          }
+        },
+        "map_sha256": "ec0ef57fe564da7b8e5d6dde3b09f3d2444b7d38dd722834145fd9c1a1abe2c6",
+        "memory": {
+          "active_processes": 1,
+          "job_limit_bytes": 838860800,
+          "peak_job_commit_bytes": 297164800,
+          "peak_process_commit_bytes": 297164800,
+          "peak_working_set_bytes": 248459264,
+          "private_bytes": 297164800,
+          "working_set_bytes": 248459264
+        },
+        "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+        "native_wall_us": 127702,
+        "neural_inference": "COMPLETION_OBSERVED",
+        "paired_exact_text_and_token_counts": true,
+        "prompt_tokens": 116,
+        "real_dispatches": 1,
+        "reason": null,
+        "release": "OWNED_JOB_EXIT",
+        "role": "Rapid",
+        "runtime_sha256": "9bffa472725bde2de0cf2935dfbef978aa3a49e7f10c68093680f90bdae0dd81",
+        "status": "PILOT_COMPLETION_RELEASE_PASS",
+        "stream_matches": true,
+        "ttft_ms": 9454.5036,
+        "wall_ms": 9679.3625
+      }
+    ],
+    "CANCEL": {
+      "accepted_status": 202,
+      "cancel_status": "STOP_REQUESTED",
+      "during_native_inference": "NOT_ESTABLISHED",
+      "no_done": true,
+      "no_followup_dispatch": true,
+      "pass_scoped": true,
+      "plan": {
+        "plan": {
+          "cap_bytes": null,
+          "context": null,
+          "elapsed_ns": null,
+          "map_sha256": null,
+          "model_sha256": null,
+          "native_completion_attempts": null,
+          "native_worker_released": null,
+          "observed_prompt_tokens": null,
+          "reason": "HOLD_RESOURCE_PLAN_UNCLASSIFIED",
+          "release": null,
+          "runtime_archive_sha256": null,
+          "runtime_sha256": null,
+          "threads": null
+        },
+        "real_dispatches": 0,
+        "release": "NOT_STARTED",
+        "role": "Rapid",
+        "status": "HOLD_RESOURCE_PLAN"
+      }
+    },
+    "OWNER_EXIT": {
+      "cleanup": "HOLD_RESIDUAL",
+      "credentials_removed": false,
+      "launcher_exit": 2,
+      "release": "NOT_STARTED",
+      "status": "HOLD"
+    },
+    "FINAL": {
+      "cleanup_confirmed": false,
+      "decision": "HOLD_RELEASE_OR_CLEANUP",
+      "generated_token_ids": "NOT_EXPOSED",
+      "independent_g00": "NOT_RUN",
+      "owner_exit": 2,
+      "physical_ssd_vram": "NOT_OBSERVED",
+      "release_confirmed": true,
+      "runtime_paths": "candidate resource fence + DIRECT_ORIGINAL_ENGINE_MATCHED_DETACHED_LAUNCHER",
+      "tool_calls": "UNSUPPORTED"
+    }
+  }
+}
