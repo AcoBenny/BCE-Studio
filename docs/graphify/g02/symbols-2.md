@@ -45,6 +45,9 @@
 ## .github/workflows/genesis-g16-8r-harness.yml
 
 
+## .github/workflows/genesis-g21-1r-aider.yml
+
+
 ## .github/workflows/nexus-graphify-recovery.yml
 
 
