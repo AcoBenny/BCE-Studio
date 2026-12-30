@@ -3,3 +3,6 @@ Read CHECKPOINT.md, RESEARCH_ARCHIVE.md, FUNDAMENTAL_PARADIGM.md and EXPERIMENT_
 
 ## Current resume override | MD-RC05
 Read MD-RC02-05_CONVERGENCE.md first, then original archive only as needed. Do not replay RC01–04. Next MD-RC06 E01 design freeze review: specify coverage, tolerances, fair synthesis baseline, sample sizing and independent verifier contract. Research only; no implementation, experimental execution, CI, costs, merge or new engine without separate owner authorization. Preserve negative results and physical hypothesis boundary. No automatic authorization.
+
+## Current resume override | MD-RC06
+Read E01_DESIGN_FREEZE.md and MD-RC02-05_CONVERGENCE.md. No replay. Next RC07 read-only protocol review and owner decision on separate preparation authorization. Do not execute or implement; no CI, cost, merge or new engine. Independent reviewer and executable preregistration remain HOLD.
