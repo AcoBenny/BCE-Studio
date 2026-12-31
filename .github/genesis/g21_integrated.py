@@ -9,6 +9,8 @@ import sys
 import threading
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import g21_cpu_delivery as delivery
+import g21_cpu_session as cpu
 import g21_stream_candidate as builder
 import g21_setup_observer as setup_observer
 from g21_cancel import stream, witness
@@ -149,6 +151,7 @@ def run_parent(root, source, digest):
     retained = dict(ssd_volume=False, opened_empty=False, lookup=False, handle_closed=False,
                     before_shutdown=False, after_exit=False, mode="UNCONFIRMED")
     phase = "owner_start"
+    session = None
     api = owner = control = None
     stopped = False
     wire = dict(stage="owner_start", authenticated_stream=False, cancel_requests=0, cancel_http=None,
@@ -176,6 +179,11 @@ def run_parent(root, source, digest):
         phase = "open_empty"
         store = sp.ps.Store(cred.parent/"workspace")
         retained["opened_empty"] = True
+        phase = "session_checks"
+        session = cpu.preflight(probe.http, port, token, control, store)
+        if not cpu.matched(session):
+            phase = "session_" + session["first_failure"]
+            raise ValueError("HOLD_SESSION_CHECKS")
         try:
             stream(port,token,signal,wire)
         except Exception:
@@ -198,6 +206,7 @@ def run_parent(root, source, digest):
                 stopped = status == 202 and reply == dict(status="STOP_REQUESTED",release="PENDING",session_id=sid)
             except Exception:
                 pass
+    probe.receipt("CPU_SESSION", session if session is not None else "NOT_RUN")
     probe.receipt("CANCEL_WIRE",wire)
     rc = child.wait(timeout=90)
     reader.join(5)
@@ -216,6 +225,9 @@ def run_parent(root, source, digest):
         except Exception:
             pass
     result = records.get("BCE_HARNESS_EXIT",{})
+    if diagnosis is not None:
+        probe.receipt("REFUSAL_SCOPE", cpu.startup_scope(
+            diagnosis, records.get("G211R_ORDER"), rc, result))
     checks = probe.owner_checks(result.get("cleanup"),bundle,state,api,owner)
     try:
         trace = cleanup.bounded_trace(records.get("G211R_CLEANUP_OBSERVER"))
@@ -250,7 +262,13 @@ def run_parent(root, source, digest):
         native_cancel_confirmed=cancelled, release_confirmed=released, shutdown_accepted=stopped,
         owner_exit=rc, owner_cleanup=result.get("cleanup") if result.get("cleanup") in ("PASS","HOLD_RESIDUAL")
         else "UNKNOWN", cleanup_pass=clean))
-    if fault == "NONE":
+    disposition = cpu.recovery(
+        released=released, stopped=stopped, clean=clean, fault=fault,
+        retained=(mode == sp.LOCK_ONLY and snap is not None and all(retained[k] is True for k in (
+            "ssd_volume", "opened_empty", "lookup", "handle_closed",
+            "before_shutdown", "after_exit", "pipe_consistent"))))
+    probe.receipt("RECOVERY", disposition)
+    if fault == "NONE" and cpu.matched(session) and disposition == "REVALIDATE":
         return store, mode, snap
 
 
@@ -264,6 +282,10 @@ def main():
             and re.fullmatch(r"[1-9][0-9]{0,19}",env["GITHUB_RUN_ID"])
             and root == Path(env["RUNNER_TEMP"])/("G211R-policy-"+env["GITHUB_RUN_ID"])
             and mode in ("parent","owner"))
+    require(source == delivery.SOURCE and digest == delivery.MANIFEST)
+    if mode == "parent":
+        # Trusted external interpreter, before importing or launching anything in the bundle.
+        probe.receipt("EXTERNAL_INVENTORY", delivery.verify(root/"bundle", source, digest))
     manifest = verified(root,source,digest)
     if mode == "owner":
         return run_owner(root)

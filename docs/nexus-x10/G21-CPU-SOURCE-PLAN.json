@@ -1,0 +1,33 @@
+{
+  "anchor": "9208f9e18e3259d96b1483917e09d40a6800d35c",
+  "authorized_jobs": 0,
+  "candidate_manifest_sha256": "3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6",
+  "candidate_source": "0ce24026382fe4aa0205f324b584a1f1bd06d406",
+  "external_sources_sha256": {
+    ".github/genesis/g21_1r_candidate.py": "8a981751e30f98cd056d7332c8f536a5c6199af570d51503cd6b5fa9041be6bb",
+    ".github/genesis/g21_1r_cleanup.py": "5e2b594b4d3ce7a096938fb2fabcbd55f2088d13ed8abce4c7f7b0530aee08a3",
+    ".github/genesis/g21_1r_cleanup_observer.py": "c10f2c679736a18c083b29c74850a4258d2c428515a16b7695a88945b95b95c5",
+    ".github/genesis/g21_1r_probe.py": "00b561c7f1923d52730ef2e1efdfcb70b5e83b7b240dd5a116f6b4d70809de31",
+    ".github/genesis/g21_cancel.py": "0375ed3f429c414aa927482501a6476d5cbbe3ed2fe905948e49584d92670308",
+    ".github/genesis/g21_cancel_observer.py": "107ed1ae99d2eb93d990de0ac73c56593b54f97aea8476c430bf3981d84ce80c",
+    ".github/genesis/g21_cpu_delivery.py": "a149008c29b757036bf4594d4a51b6d4da5536d464675fb7dde4e94050b8af33",
+    ".github/genesis/g21_cpu_session.py": "acdcd659d0b297df8222e888716f401b40f6a890cbe56d8d0733e3c7083cb39b",
+    ".github/genesis/g21_integrated.py": "a98d8bd7766787146f6513389cdcbf2eb28f1a56cde0f6e19c0ed258ba9cdce6",
+    ".github/genesis/g21_policy_store.py": "ed3786ac96130ab438b48f66b809f89e5edffdc9bf563e75257cc3e00bfd353c",
+    ".github/genesis/g21_real_observer.py": "01e47f089a9eea66f76a8b591fce26920bd3f99635ec000f2d15cb098c8021f3",
+    ".github/genesis/g21_setup_observer.py": "7ced37e200b135270634226f1565554dc77074f9be05a52388b8fbef0719960a",
+    ".github/genesis/g21_stream_candidate.py": "95fd04681e813c1903272db2a0a401196397ca155e1759be91ab184e0d89c868",
+    ".github/genesis/g21_stream_policy.py": "05030eeb2fd0adcc75fa69f6d333243c914d281568d28b1a071ab644e9b2fb1e",
+    "docs/nexus-x10/genesis/resource_harness_endpoint.py": "fba98858028736be4c9a4a85e9fc97c41225d72500e6d3a044dd7e993e8d5d27"
+  },
+  "model_acquisition": false,
+  "payload_sources": [
+    ".github/genesis/g21_policy_store.py",
+    ".github/genesis/g21_stream_policy.py",
+    "docs/nexus-x10/genesis/resource_harness_endpoint.py"
+  ],
+  "qualification": "HOLD",
+  "schema": "BCE-G21-CPU-SOURCE-PLAN-1",
+  "scope": "STATIC_G21_IMPORTS_AND_PAYLOAD_INPUTS_ONLY",
+  "windows": "PARK"
+}
