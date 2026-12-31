@@ -1,0 +1,61 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "a2b88c99c1b0e74417e145247d63fd20bd73a4d0",
+  "source": "a48c0d45e1ae63a4c4ccbe961ac3c4c6b3051573",
+  "graph_parent": "6787b61b250a96da9e73c598d7802b0a83c05546",
+  "marker": "614b662db92fe2a2b2a57fb8f8669eb86a49eddc",
+  "run": 52906939449,
+  "job": 163794893751,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52906939449/job/163794893751",
+  "runner": "windows-2022",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "scope": "One fresh PolicyMemory._locked cycle on a verified private SSD directory, followed by the unchanged lock checks. No plan, inference, model or report. No claim about the unobserved predicate in run 52821197123.",
+  "policy_adapter_sha256": "9bce02012480f2a0084f9ef27fbf3cef9c72870f6df58530478e24d5c957e904",
+  "policy_memory_sha256": "2a726ced37f1dbdfb070c1090e838910670ba299fc8f4643f16032a1ed900e85",
+  "receipts": {
+    "G211R_LOCK_LINEAGE": "PASS",
+    "G211R_LOCK": {
+      "decision": "HOLD",
+      "error": "REJECTED",
+      "first_failure": "lock.owner_sid",
+      "passed": [
+        "private_scope",
+        "ssd",
+        "empty",
+        "acquire",
+        "release",
+        "directory.type",
+        "directory.security_info",
+        "directory.protected_dacl",
+        "directory.owner_sid",
+        "directory.ace_count",
+        "directory.ace_read",
+        "directory.ace_access",
+        "directory.identity",
+        "inventory.name",
+        "inventory.lock",
+        "path_before.ordinary",
+        "lock.size",
+        "lock.security_info",
+        "lock.dacl_present"
+      ]
+    }
+  },
+  "finding": {
+    "predicate": "PolicyACL.verify_data: self.string_sid(owner) == self.sid",
+    "result": false,
+    "meaning": "The lock file owner SID differs from the process TokenUser SID. Directory ownership matched.",
+    "unreached": [
+      "lock ACE count and access",
+      "adapter handle identity",
+      "stable read",
+      "lock byte comparison"
+    ],
+    "unknown": "The actual owner and reason for its selection were not classified."
+  }
+}

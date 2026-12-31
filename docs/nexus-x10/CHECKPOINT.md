@@ -10,6 +10,16 @@ After unlock, observe [the original three lock checks](../../.github/genesis/g21
 
 Twelve new focused Cloud tests passed on temporary entries and in-memory descriptor fixtures. Sparse import and source binding checks passed. The dedicated marker requires remote Graphify readback first. Maximum one standard public windows-2022 job, 30 minutes, attempt 1 only.
 
+### Windows result — lock file ownership mismatch demonstrated, lifecycle HOLD
+
+[Run 52906939449, job 163794893751](https://github.com/AcoBenny/BCE-Studio/actions/runs/52906939449/job/163794893751) ended in failure on attempt 1 with [sanitized evidence](GENESIS-G21.1R-POLICY-LOCK-EVIDENCE.json), blob `c2a7e30df0ef8d08f6ee61c724123f39da8dab0d`. One standard Windows job, no retry and zero artifacts. Source `a48c0d45e1ae63a4c4ccbe961ac3c4c6b3051573`, Graphify parent `6787b61b250a96da9e73c598d7802b0a83c05546`, marker `614b662db92fe2a2b2a57fb8f8669eb86a49eddc`. GitHub readback passed before the marker. Graphify G01/G02 FRESH with 808/991 files, receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `8910c0b1cd2351ae0631389369b9b8a133ceb1fa`.
+
+First refusal after 19 passed checks was `lock.owner_sid`. [PolicyACL.verify_data](../../.github/genesis/g21_policy_store.py#L49-L65) rejected `self.string_sid(owner) == self.sid`. The lock owner differed from the [process TokenUser](genesis/portable_acl.py#L46-L54). The observer compared the private return value and confirmed the enclosing guard rejected it. The original acquisition and release, protected directory ACL, directory identity, inventory, ordinary file metadata, one-byte size, descriptor read and DACL presence passed. The file ACE count, ACE access, adapter handle comparison, stable read and byte comparison were short-circuited. No file owner identifier was exported.
+
+This isolates the reproduced refusal. Run 52821197123 alone cannot establish its historical subpredicate. [PolicyMemory](../ann/policy_memory.py#L142-L154) opens the lock with `os.open` and no explicit Windows owner descriptor. The directory uses an explicit owner. Which default Windows principal was selected and why remain unmeasured.
+
+Next evaluate exclusive creation of an empty lock with an explicit owner and protected file descriptor in the experimental adapter before the original lock primitive initializes it. Check unchanged object identity across the cycle, reject any preexisting entry and retain every ACL check. No change to existing permissions or lock semantics was made in this diagnostic. Report custody remains unqualified.
+
 ## G21.1R — experimental policy storage lifecycle (2026-12-30)
 
 Owner anchor `543335645e65f97cc93efecc40021a2ac2e53d67`. [Run 52817774210](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json) found a nonempty policy directory with a lock and a report. Credential removal and native release passed. Reuse 844/844 scoped checks, prior Windows passes and six observer fixtures. Genesis stays at 19/22 (86.4%) with G01, G15 and G21 open. [Cancellation during native inference](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.
