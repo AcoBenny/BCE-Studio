@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import g21_1r_candidate as candidate
 import g21_1r_cleanup_observer as observer
 import g21_1r_probe as probe
+import g21_real_observer as real
 
 MODEL = "SmolLM2-135M-Instruct-Q8_0.gguf"
 OPS = ["session.acl"]
@@ -53,13 +54,16 @@ def run_owner(root):
     portable_service.e.verify_sources()
     require(Path(sys.modules["g21_policy_store"].__file__).resolve() == (root/"bundle"/candidate.POLICY).resolve())
     argv = ["--headless", "--state-parent", str(state), "--rapid", str(root/MODEL)]
-    data = None
+    data = witness = None
     try:
         with observer.watch(portable_service, root/"bundle", state) as data:
-            return portable_harness.main(argv)
+            with real.observe(sys.modules["g21_policy_store"]) as witness:
+                return portable_harness.main(argv)
     finally:
         if data is not None:
             probe.receipt("CLEANUP_OBSERVER", data)
+        if witness is not None:
+            probe.receipt("REAL_OWNER", real.bounded(witness)[0])
 
 
 def bounded_trace(data):
@@ -135,7 +139,7 @@ def read_records(pipe, records, ready):
                 records["invalid"] = True
                 return
             prefix, _, raw = line.partition(b" ")
-            if prefix in (b"BCE_HARNESS_READY", b"BCE_HARNESS_EXIT", b"G211R_CLEANUP_OBSERVER", b"G211R_POLICY_STORAGE"):
+            if prefix in (b"BCE_HARNESS_READY", b"BCE_HARNESS_EXIT", b"G211R_CLEANUP_OBSERVER", b"G211R_POLICY_STORAGE", b"G211R_REAL_OWNER"):
                 key = prefix.decode("ascii")
                 if key in records:
                     records["duplicate"] = True
@@ -160,7 +164,9 @@ def run_parent(root, source):
     reader = threading.Thread(target=collect, args=(child.stdout, records, ready), daemon=True)
     reader.start()
     try:
+        stage = "owner_start"
         row = ready.get(timeout=90)
+        stage = "credentials"
         api, owner = Path(row["session_file"]), Path(row["owner_file"])
         require(api.parent.parent == state and owner.parent == api.parent)
         service.exact_session_path(api, "API")
@@ -171,10 +177,14 @@ def run_parent(root, source):
         api_port, token, api_sid = service.read_credential(acl, api, "API")
         require(port == api_port and sid == api_sid and token != control
                 and row["base_url"] == f"http://127.0.0.1:{port}/v1")
+        stage = "private_store"
         store = policy.Store(cred.parent/"workspace")
+        stage = "cpu_turn_release"
         turn(port, token)
         completed = True
+        stage = "snapshot_before_stop"
         before = store.snapshot()
+        stage = "NONE"
     except Exception:
         pass  # Still request original owner shutdown if bound. Never retry a turn.
     finally:
@@ -207,10 +217,26 @@ def run_parent(root, source):
             persisted = store.snapshot() == before
         except Exception:
             pass
-    probe.receipt("POLICY_EXIT", dict(status=storage, controller_identity_matched=matched,
+    try:
+        witness, witnessed = real.bounded(records.get("G211R_REAL_OWNER"))
+    except (ValueError,TypeError):
+        witness, witnessed = {}, False
+    probe.receipt("REAL_OWNER", witness)
+    failure = witness.get("first_failure", "UNCONFIRMED")
+    if failure == "NONE":
+        failure = next((name for name, ok in (
+            (storage, storage not in ("HOLD_PRIVATE_STORE","HOLD_SSD_SCOPE","HOLD_LOOKUP",
+                                      "HOLD_LOCK_IDENTITY","HOLD_EXPORT","HOLD_REPORT_CUSTODY")),
+            (stage, stage == "NONE"), (storage, storage == "SSD_LOOKUP_AND_EXPORT_VERIFIED"),
+            ("witness", witnessed), ("controller_seal", matched), ("shutdown", stopped),
+            ("release", released), (first if first != "NONE" else "cleanup", observed_clean and owner_ok
+                and checks["cleanup_confirmed"]), ("owner_exit", rc == 0 and result.get("status") == "PASS"),
+            ("retained_after_exit", persisted), ("pipe", not reader.is_alive()
+                and not records.get("duplicate") and not records.get("invalid"))) if not ok), "NONE")
+    probe.receipt("POLICY_EXIT", dict(status=storage, first_failure=failure, controller_identity_matched=matched,
                                      verified_before_stop=before is not None,
                                      retained_after_exit=persisted))
-    passed = (persisted and matched and storage == "SSD_LOOKUP_AND_EXPORT_VERIFIED" and completed and stopped and released and owner_ok and checks["cleanup_confirmed"]
+    passed = (witnessed and failure == "NONE" and persisted and matched and storage == "SSD_LOOKUP_AND_EXPORT_VERIFIED" and completed and stopped and released and owner_ok and checks["cleanup_confirmed"]
               and observed_clean and rc == 0 and result.get("status") == "PASS"
               and not reader.is_alive() and not records.get("duplicate") and not records.get("invalid"))
     probe.receipt("CLEANUP_OBSERVER", trace)
@@ -265,21 +291,28 @@ def main():
     source, mode = sys.argv[2:]
     require(os.name == "nt" and root == Path(os.environ["RUNNER_TEMP"])/("G211R-policy-"+os.environ["GITHUB_RUN_ID"])
             and os.environ["GITHUB_RUN_ATTEMPT"] == "1" and mode in ("parent","owner"))
+    print("G211R_STAGE=manifest_and_model", flush=True)
     manifest = verified(root, source)
     if mode == "owner":
         return run_owner(root)
     (root/"state").mkdir()
+    print("G211R_STAGE=temporary_inventory", flush=True)
     owned = temporary_inventory(root, manifest)
     evidence_sha = probe.sha_file(root/"candidate-evidence.json")
+    print("G211R_STAGE=owner_lifecycle", flush=True)
     retained = run_parent(root, source)
     if retained is None:
         print("G211R_DISPOSAL=WITHHELD")
         return 2
+    print("G211R_STAGE=revalidate_payloads", flush=True)
     require(verified(root, source) == manifest and probe.sha_file(root/"base.zip") == probe.ZIP_SHA)
     require(probe.sha_file(root/"candidate-evidence.json") == evidence_sha)
+    print("G211R_STAGE=dispose_owned_inventory", flush=True)
     dispose(root, manifest, owned)
+    require(not root.exists())
     print("G211R_DISPOSAL=PASS")
     store, snapshot = retained
+    print("G211R_STAGE=retention_after_disposal", flush=True)
     require(not root.exists() and store.snapshot() == snapshot)
     print("G211R_POLICY_RETENTION=PASS_JOB_SCOPED")
     return 0
