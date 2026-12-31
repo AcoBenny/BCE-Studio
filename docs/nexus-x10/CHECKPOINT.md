@@ -1,5 +1,15 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — Policy Memory lock diagnostic (2026-12-31)
+
+Anchor `a2b88c99c1b0e74417e145247d63fd20bd73a4d0`. [Run 52821197123](GENESIS-G21.1R-POLICY-LIFECYCLE-EVIDENCE.json) established cleanup PASS (18/18) but its log stops at `HOLD_LOCK_IDENTITY` before export. Reuse 844/844 scoped checks, 12 storage fixtures, prior Windows passes and G01/G02. No replay. G01, G15 and G21 remain open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) is separate.
+
+[Diagnostic](../../.github/genesis/g21_lock_diagnostic.py) uses the unchanged adapter, a new owner-only scope, same-volume SSD check and one call to [PolicyMemory._locked](../ann/policy_memory.py#L142-L175), the lock primitive from lookup. No plan, inference, model acquisition, report, release download or persistence beyond the hosted job. A deletion guard also blocks removal of an unexpected stage file. No permissions are changed.
+
+After unlock, observe [the original three lock checks](../../.github/genesis/g21_policy_store.py#L208-L211) in order. Record fixed labels from actual guard calls and return values. Compare SID results privately and distinguish an owner rejection from an ACE count check skipped by short circuit. No recovery, fallback, second lock acquisition or additional file reads. Later predicates have no result after rejection. A missing or incomplete trace or non-reproduction keeps the qualification on HOLD.
+
+Twelve new focused Cloud tests passed on temporary entries and in-memory descriptor fixtures. Sparse import and source binding checks passed. The dedicated marker requires remote Graphify readback first. Maximum one standard public windows-2022 job, 30 minutes, attempt 1 only.
+
 ## G21.1R — experimental policy storage lifecycle (2026-12-30)
 
 Owner anchor `543335645e65f97cc93efecc40021a2ac2e53d67`. [Run 52817774210](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json) found a nonempty policy directory with a lock and a report. Credential removal and native release passed. Reuse 844/844 scoped checks, prior Windows passes and six observer fixtures. Genesis stays at 19/22 (86.4%) with G01, G15 and G21 open. [Cancellation during native inference](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.

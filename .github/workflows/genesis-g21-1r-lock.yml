@@ -1,0 +1,66 @@
+name: GENESIS G21.1R Policy Memory lock diagnostic
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g21-1r-lock.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g211r-lock-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G211R-LOCK-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /.github/genesis/g21_lock_diagnostic.py
+            /.github/genesis/g21_policy_store.py
+            /docs/nexus-x10/genesis/portable_acl.py
+            /docs/nexus-x10/genesis/portable_manifest.py
+            /docs/ann/*.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /.github/workflows/genesis-g21-1r-lock.yml
+            /docs/nexus-x10/genesis-g21-1r-lock.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source, diagnostic and graph lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g21-1r-lock.request)"
+          test "$(git rev-parse HEAD^^^)" = "a2b88c99c1b0e74417e145247d63fd20bd73a4d0"
+          test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-lock.request"
+          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/genesis/g21_lock_diagnostic.py .github/genesis/test_g21_lock_diagnostic.py .github/workflows/genesis-g21-1r-lock.yml docs/nexus-x10/CHECKPOINT.md | sort)"
+          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' docs/graphify/g02/facts.json.gz docs/graphify/g02/receipt.json docs/graphify/g02/MICRO_INDEX.md docs/graphify/g02/symbols-3.md | sort)"
+          test "$(git hash-object .github/genesis/g21_lock_diagnostic.py)" = "377bd79bdbc77e79bb79f86d63c6970583053795"
+          test "$(git hash-object .github/genesis/g21_policy_store.py)" = "f3ea8a90de8673a6da89d0adcd30eb9cb8ddcf1a"
+          test "$(git hash-object docs/ann/policy_memory.py)" = "a2bd068dd9d0e44ba6118f0fead93752e40ff93b"
+          test "$(git hash-object docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object docs/nexus-x10/genesis/portable_acl.py)" = "80ae67154159c27f667842357f86e9cdb6f06d69"
+          test "$(git hash-object docs/nexus-x10/genesis/portable_manifest.py)" = "029d7095a9692dc297f2e86b8a822954dc0a3367"
+          echo G211R_LOCK_LINEAGE=PASS
+      - name: One original Policy Memory lock cycle with fixed-label observation
+        shell: pwsh
+        env:
+          G211R_HOST: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -I -B -S .github/genesis/g21_lock_diagnostic.py
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_POLICY_LOCK' }
