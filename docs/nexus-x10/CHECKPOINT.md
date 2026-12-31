@@ -1,5 +1,13 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — integrated streaming Policy Memory and cancellation (2026-12-31)
+
+Anchor `ce70a485b0d07d919bedc6cb0aa825ed81e1683b`. Apply [AGENTS.md](../../AGENTS.md). Owner resolution for the streaming workspace residual in [52817774210](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json) and [52947513134](GENESIS-G21.1R-NATIVE-CANCEL-EVIDENCE.json). Keep both historical variants intact. Reuse 844/844 scoped checks, 23/23, 14/14, 17/17, 5/5, 6/6 and 8/8 focused tests, NativeFence 10/10, comparator 9/9, identity 7/7 and the scoped passes from 52812340241, 52908702176, 52922690422 and 52923853875. No transfer of Windows results between candidates.
+
+The [distinct materializer](../../.github/genesis/g21_stream_candidate.py) requires 894 identical original payloads plus the bound gateway, unchanged policy store and [dedicated streaming controller](../../.github/genesis/g21_stream_policy.py). The parent opens the empty job/session store before one turn. The worker witnesses the actual lookup and owns the handle through finalization. A bounded private receipt precedes independent identity, digest, ACL and exclusive reopen checks. Cancellation requires only the original lock, zero reports, unknown effect and null dispatch count. A completion requires a separately verified real report and cannot qualify cancellation. Require unchanged retention before shutdown, after exit and after exact temporary disposal. No cross-job persistence claim.
+
+19/19 [Cloud integration tests](../../.github/genesis/test_g21_integrated.py) with fixture boundaries. [One public standard Windows job](../../.github/workflows/genesis-g21-1r-integrated.yml) authorized after Graphify, lineage, manifest and GitHub readback. 30 min, verified temporary SmolLM2-135M-Instruct Q8_0, CPU 512/2/64, temperature 0, seed 1, 800 MiB Job. One stream, at most one authenticated cancel, no retry, artifacts or paid fallback. USD 5 cumulative ceiling, billing unverified. Genesis 19/22 (86.4%), G01/G15/G21 open.
+
 ## G21.1R — one in-flight native cancellation (2026-12-31)
 
 Anchor `6acaaf4da786091b55519dd454526037f1b54c62`. Apply [AGENTS.md](../../AGENTS.md) and the [native cancellation contract](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md). Preserve 844/844 scoped checks, 23/23 candidate, 14/14 export, 17/17 independent, 5/5 lifecycle witness and 6/6 cleanup integration tests. Retain NativeFence 10/10, comparator 9/9, candidate identity 7/7 and the [earlier real passes](GENESIS-G21.1R-MATCHED-DETACHED-EVIDENCE.json), including pre-dispatch cancellation only. Keep 52908702176 lock, 52922690422 fixture and [52923853875 real job-local retention and 18/18 cleanup](GENESIS-G21.1R-REAL-LIFECYCLE-EVIDENCE.json) scoped to their own candidates.
