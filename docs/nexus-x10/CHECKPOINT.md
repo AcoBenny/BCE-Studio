@@ -1,5 +1,15 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — autonomous continuation and granular export qualification (2026-12-31)
+
+Resume from `bc37430ebbf7d07935ccd8ba7096a47f9d722477` under the [project execution protocol](../../AGENTS.md). Retain 844/844 scoped checks, 23/23 adapter fixtures, 14/14 Cloud report tests and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). G01/G15/G21 open, 19/22 (86.4%). Real observation custody, complete lifecycle and [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remain HOLD.
+
+[Run 52915766778](GENESIS-G21.1R-REPORT-EXPORT-EVIDENCE.json) stopped at the combined setup label before either export. The independently tested diagnostic at `9bf7071599fece3c5284b1014382a7065f600bd3` now separates private scope, SSD and host identity, mutation guard, control directory and fixture creation. The original one-shot workflow pinned the earlier helper. Use a new dedicated marker with that granular diagnostic and the unchanged candidate. A second failure at the same setup blocker requires independent analysis under the protocol.
+
+The owner authorized as many technically necessary jobs as required for this Windows setup diagnostic and report fixture qualification. Use standard public Windows jobs only, maximum 30 minutes each, Free First, no extra cost, no automatic retry. No inference, model acquisition, artifact publication or relaxation of guards. One job planned. Any additional job needs a distinct technical reason within that scope. No paid operation planned. The cumulative project ceiling is USD 5. Historical billing is not inferred from public visibility.
+
+Require exact lineage and remote Graphify readback before the marker. Accept only the explicit fixture after checking the original writer, protected TokenUser owner and ACE, object identity, stable digest and bytes, atomic visibility, collision refusal and final inventory. Record the first unconfirmed stage on HOLD. Do not promote a fixture to measured evidence.
+
 ## G21.1R — isolated report ownership and export fixture (2026-12-31)
 
 Anchor `e3543c2a60b05d2ba1e8d1e62bd456672807ba17`. Retain the 844/844 scoped checks, 23 targeted fixtures and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). G01/G15/G21 stay open at 19/22 (86.4%). Real observation custody, complete lifecycle and [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remain HOLD.
