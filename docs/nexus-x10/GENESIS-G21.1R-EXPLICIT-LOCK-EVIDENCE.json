@@ -1,0 +1,94 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "555689b074b93bdb462f244c32954480e76dbbfb",
+  "source": "75fbc5eb61b4f31790357fb41a830bc49e7ec34a",
+  "graph_parent": "734d93b81396127c4e51318f3cab3a98e813db23",
+  "marker": "3baeef6d708980af69c85507f3f4c47fdb8bd996",
+  "run": 52908702176,
+  "job": 163800672387,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52908702176/job/163800672387",
+  "runner": "windows-2022",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "success",
+  "artifacts": 0,
+  "scope": "One fresh explicit-owner lock on a verified private SSD directory, one negative CREATE_NEW collision and one original PolicyMemory._locked cycle. The Windows job exercised the pinned adapter directly. Cloud verified the disposable bundle inventory separately.",
+  "prior_failure": {
+    "run": 52906939449,
+    "first_failure": "lock.owner_sid"
+  },
+  "cloud_tests": {
+    "targeted": 23,
+    "passed": 23,
+    "new": 11
+  },
+  "cloud_inventory": {
+    "base_source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "base_zip_sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+    "source": "734d93b81396127c4e51318f3cab3a98e813db23",
+    "gateway_sha256": "138648a305247ea4e299e2324085257ca211a40217246970c0a5dcd7c7e06386",
+    "manifest_sha256": "8b4e00b66c0427efbb05c096fa6956ec588806d4237f566d8369f9aac11b91aa",
+    "files": 896,
+    "changed_payloads": [
+      "docs/nexus-x10/genesis/resource_harness_endpoint.py",
+      "docs/nexus-x10/genesis/g21_policy_store.py"
+    ],
+    "engine_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "model_included": false,
+    "policy_sha256": "75d0dd3fc57b9904a19b189c3a495e5a7b0522f1ed1566a2bef77a9b1d8e9441"
+  },
+  "receipts": {
+    "G211R_OWNED_LINEAGE": "PASS",
+    "G211R_OWNED_LOCK": {
+      "checks": [
+        "scope_ssd",
+        "exclusive_empty_protected",
+        "existing_refused_unchanged",
+        "bound_before_init",
+        "acquired_same_object",
+        "released",
+        "original_checks",
+        "same_object_protected_after",
+        "guard_closed",
+        "final_inventory"
+      ],
+      "decision": "PASS_LOCK_ONLY",
+      "first_failure": "NONE",
+      "predicates": [
+        "directory.type",
+        "directory.security_info",
+        "directory.protected_dacl",
+        "directory.owner_sid",
+        "directory.ace_count",
+        "directory.ace_read",
+        "directory.ace_access",
+        "directory.identity",
+        "inventory.name",
+        "inventory.lock",
+        "path_before.ordinary",
+        "lock.size",
+        "lock.security_info",
+        "lock.dacl_present",
+        "lock.owner_sid",
+        "lock.ace_count",
+        "lock.ace_read",
+        "lock.ace_access",
+        "handle_before.ordinary",
+        "handle_before.identity",
+        "handle_after.ordinary",
+        "handle_after.identity",
+        "path_after.ordinary",
+        "path_after.identity",
+        "lock.byte"
+      ]
+    }
+  },
+  "unqualified": [
+    "report export and custody",
+    "retention after session and package cleanup",
+    "full inference lifecycle with this candidate",
+    "cancellation during native inference"
+  ]
+}

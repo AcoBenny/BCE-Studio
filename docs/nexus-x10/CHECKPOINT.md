@@ -8,6 +8,14 @@ The [adapter](../../.github/genesis/g21_policy_store.py) checks an empty private
 
 23/23 targeted Cloud fixture tests passed, including 11 new cases. Sparse imports and source bindings passed. The [Windows check](../../.github/genesis/g21_owned_lock.py) requires a verified Graphify parent and marker-only request. One standard public windows-2022 job, 30 minutes maximum, no retry. Require exclusive refusal on the newly created file, unchanged metadata, one original lock/unlock and all post-unlock predicates from the existing observer. No inference, model, report or release downloads. Lock-only success cannot qualify report export, retention or the complete lifecycle.
 
+### Windows result — PASS_LOCK_ONLY
+
+[Run 52908702176, job 163800672387](https://github.com/AcoBenny/BCE-Studio/actions/runs/52908702176/job/163800672387) succeeded on the first attempt. [Sanitized receipts and Cloud inventory](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json), blob `fcbeece9ffb4fd291ab4d436d8052f232f0f1c72`. One standard Windows job, zero artifacts, no retry. Source `75fbc5eb61b4f31790357fb41a830bc49e7ec34a`, Graphify parent `734d93b81396127c4e51318f3cab3a98e813db23`, marker `3baeef6d708980af69c85507f3f4c47fdb8bd996`. GitHub readback passed before the marker. Graphify G01/G02 FRESH with 808/992 files, receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `14a29f975cbfe976ebe3523d024422a6a87d6749`. Cloud verified the 896-file disposable inventory separately. Windows ran the same pinned adapter directly.
+
+All 10 cycle checks and 25 original observer predicates passed. The duplicate CREATE_NEW was rejected and the empty file remained unchanged. The original lock primitive initialized one byte and released the same file. TokenUser ownership, protected DACL, single ACE, directory and file identities, stable handle and path reads, expected byte, handle closure and final inventory passed. This closes the isolated lock failure from run 52906939449 for this candidate.
+
+Full G21.1R remains HOLD. Next verify report ownership and export separately, then retention through owner shutdown and package disposal under a separately authorized lifecycle qualification. No inference or report was produced by this job. No cross-job persistence claim. Native cancellation stays separate.
+
 ## G21.1R — Policy Memory lock diagnostic (2026-12-31)
 
 Anchor `a2b88c99c1b0e74417e145247d63fd20bd73a4d0`. [Run 52821197123](GENESIS-G21.1R-POLICY-LIFECYCLE-EVIDENCE.json) established cleanup PASS (18/18) but its log stops at `HOLD_LOCK_IDENTITY` before export. Reuse 844/844 scoped checks, 12 storage fixtures, prior Windows passes and G01/G02. No replay. G01, G15 and G21 remain open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) is separate.
