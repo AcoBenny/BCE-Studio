@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · RC preparation delta
+
+Anchor `202cbb8dd87b386708a69eace6452a30020f53b6`. The historic 901 distribution includes portable_harness.py with a legacy state-parent path. The cold and resource gateways also expose their own settings/workspace main functions. HeldFile checks identity but accepts more than one file link. [Derivation](../../.github/genesis/g21_rc_derivation.py) drops only the legacy harness file, removes both alternate gateway main functions and command dispatches from fresh copies, refreshes the cold dependency pin and adds a [single-link and path check](../../.github/genesis/g21_rc_model.py). No modification to the 901 historical candidate or protected code. Original importable Python modules are not a security sandbox. Four focused tests passed plus a static derivative check on the verified archive. External verification and final manifest binding next. No Windows, model, workflow, paid operation or promotion. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
+
 ## Stable First · Portable CPU Cloud preparation
 
 Start `ed49b8451b592c1a4f8a58ffb8dddebdb38d75d5`. Prior inventory commit `a7346f4e596d295fff6b432aad1c871872d2f8b4`. See [portable candidate](PORTABLE-CPU.md), [inventory](PORTABLE-CPU-INVENTORY.json), [static plan](PORTABLE-CPU-PLAN.json) and [G00 v1.1](G00-V1.1.md). Final new checks run together to test shared import, owner trace and fixture isolation. 59/59 passed in Cloud (3 workload, 20 storage, 13 controller, 8 actual offline distribution, 15 qualification boundaries). No historical counts added. One original setup collection observed in fixtures. Replaced inferred checkout coverage with explicit payload roots plus import closure. Independent reader verifies the private chain and exact deltas. The sequence has no runtime authority. Full-state rollback and same-user compromise remain outside demonstrated protection.
