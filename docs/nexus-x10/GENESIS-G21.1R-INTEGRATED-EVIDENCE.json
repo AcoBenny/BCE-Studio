@@ -1,0 +1,133 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "ce70a485b0d07d919bedc6cb0aa825ed81e1683b",
+  "source": "f320c9057a593e4cc936563c4ca2a7c3735eba00",
+  "graph_parent": "0ce24026382fe4aa0205f324b584a1f1bd06d406",
+  "marker": "994970a95307ae578380a9b3ae5cba64d0d7ba40",
+  "workflow": ".github/workflows/genesis-g21-1r-integrated.yml",
+  "run": 52952579848,
+  "job": 163945612019,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52952579848/job/163945612019",
+  "runner": "windows-2022",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "scope": "Experimental integrated streaming candidate. Owner did not reach readiness. No authenticated stream, native attempt or cancellation. Requested bounds only.",
+  "authorized_limits": {
+    "model": "SmolLM2-135M-Instruct Q8_0",
+    "device": "CPU",
+    "context": 512,
+    "threads": 2,
+    "output_bound": 64,
+    "seed": 1,
+    "temperature": 0,
+    "cap_mib": 800,
+    "max_requests": 1,
+    "max_cancel": 1
+  },
+  "cloud_tests": {
+    "suite": ".github/genesis/test_g21_integrated.py",
+    "passed": 19,
+    "total": 19,
+    "windows_evidence": false
+  },
+  "cloud_candidate": {
+    "base_source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "base_zip_sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+    "source": "0ce24026382fe4aa0205f324b584a1f1bd06d406",
+    "gateway_sha256": "0465d6d4af5c30613365ea671ed09613c13a9a45cb7e248c17c76b006e7ed05a",
+    "policy_sha256": "ed3786ac96130ab438b48f66b809f89e5edffdc9bf563e75257cc3e00bfd353c",
+    "stream_sha256": "05030eeb2fd0adcc75fa69f6d333243c914d281568d28b1a071ab644e9b2fb1e",
+    "manifest_sha256": "3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6",
+    "files": 897,
+    "changed_payloads": [
+      "docs/nexus-x10/genesis/resource_harness_endpoint.py",
+      "docs/nexus-x10/genesis/g21_policy_store.py",
+      "docs/nexus-x10/genesis/g21_stream_policy.py"
+    ],
+    "engine_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "model_included": false
+  },
+  "checks": [
+    "G211R_INTEGRATED_LINEAGE=PASS",
+    "G211R_INTEGRATED_MANIFEST=3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6",
+    "G211R_INTEGRATED_CUSTODY=PASS",
+    "G211R_INTEGRATED_IDENTITY=PASS",
+    "G211R_DISPOSAL=WITHHELD"
+  ],
+  "results": {
+    "CANCEL_WIRE": {
+      "accepted": false,
+      "authenticated_stream": false,
+      "cancel_error_without_finish_or_done": false,
+      "cancel_http": null,
+      "cancel_requests": 0,
+      "stage": "owner_start",
+      "terminal_plan": false
+    },
+    "CLEANUP_OBSERVER": {
+      "calls": 1,
+      "cleanup": "UNOBSERVED",
+      "errors": 1,
+      "operations": {}
+    },
+    "NATIVE_ORDER": {
+      "attempts": 0,
+      "effect": "UNOBSERVED",
+      "events": [],
+      "fault": "NONE",
+      "owned_exit": false,
+      "real_dispatches": null,
+      "signal_count": 0,
+      "status": "UNOBSERVED",
+      "task_bound": false
+    },
+    "RETENTION": {
+      "after_exit": false,
+      "before_shutdown": false,
+      "handle_closed": false,
+      "lookup": false,
+      "mode": "UNCONFIRMED",
+      "opened_empty": false,
+      "pipe_consistent": false,
+      "ssd_volume": false
+    },
+    "CANCEL_EXIT": {
+      "absence_confirmed": false,
+      "cleanup_confirmed": false,
+      "cleanup_first_failure": "UNCONFIRMED",
+      "cleanup_pass": false,
+      "credentials": {
+        "api": "UNKNOWN",
+        "owner": "UNKNOWN"
+      },
+      "first_failure": "ssd",
+      "native_cancel_confirmed": false,
+      "owner_cleanup": "PASS",
+      "owner_exit": 2,
+      "release_confirmed": false,
+      "shutdown_accepted": false
+    }
+  },
+  "interpretation": {
+    "verdict": "HOLD_INTEGRATED_SETUP",
+    "first_failure_scope": "ssd",
+    "first_failed_predicate": null,
+    "medium_observed": null,
+    "verified_product_storage": false,
+    "scope_boundary": "After private store setup, before configured. Includes require_ssd and policy path binding via local_path. Individual cause unobserved.",
+    "credentials": "Owner configuration precedes credential creation. Independent file absence unconfirmed.",
+    "cleanup": "Owner reported PASS on startup exit. The 18-operation observer requires both created credentials. One observer error, zero recorded operations, full cleanup unverified.",
+    "native": "NOT_STARTED. No terminal task. Null dispatch field is an unobserved initial value.",
+    "retention": "UNCONFIRMED",
+    "disposal": "WITHHELD",
+    "integrated_g21_1r": "HOLD",
+    "g21": "HOLD_NOT_RUN",
+    "paid_operations_requested": false,
+    "cumulative_billing_verified": false
+  }
+}
