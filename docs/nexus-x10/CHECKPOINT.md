@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · independent G00 v1.1 delta
+
+Anchor `ed49b8451b592c1a4f8a58ffb8dddebdb38d75d5`. Owner approved the distinct experimental Portable CPU path, Known Folder and CurrentUser DPAPI preparation, 32 report ceiling without deletion, and [G00 v1.1](G00-V1.1.md). 3/3 Cloud tests cover reversible one-slot delta, schedule, all divergent N3 pairs and symmetric screen. Frozen v1 unchanged. G21 0/24, independent review and tokenizer HOLD. No Windows, CI, spend request or runtime authorization. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
+
 ## Stable First · consolidated CPU preparation and architecture decision
 
 [Single acceptance matrix](STABLE-WINDOWS-CPU.md) · [qualification sequence and recovery](G21-CPU-QUALIFICATION.md) · [source pins](G21-CPU-SOURCE-PLAN.json) · [offline G00 receipt](G21-CLOUD-WORKLOAD.json). AEGIS Unified GUIDED. From `ced0d6d22a77b62ec2774c74f94ca2405dd8dcd4` the external parent now verifies pinned delivery before importing the package, checks read-only auth, catalog, cold CPU capability and Store isolation after admission, separates refusal evidence, and requires positive custody before original disposal revalidation. Same 897 payloads. 11/11 new focused tests and three targeted pipe regressions. Across this Cloud preparation, 18 + 7 + 11 = 36 new methods, separate from 844 historical. No run, CI, model, artifacts, paid request or promotion. Billing unverified. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G01/G15/G21 open. G21.1R SSD PARK, G21 0/24 valid pairs. RC and Stable HOLD.
