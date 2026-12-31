@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · ownership and storage
+
+From `1006e9f4238c4199cad0832b40f77174cdce93bd`. New [scope](../../.github/genesis/g21_portable_scope.py) and [store](../../.github/genesis/g21_portable_store.py) use one dedicated LocalAppData child, exclusive owner handle, protected creation and append-only CurrentUser DPAPI records. Cap 32 reports, one initialization and at most 34 registration records of 16 KiB. No takeover, removal, migration or promotion. Full rollback of all state and a compromised same-user process are outside the protection demonstrated. Require independent review. 20 focused [Cloud fixture tests](../../.github/genesis/test_g21_portable_store.py) passed, including two reports, reopening, no new report at cancel, quota, contamination, interrupted publication and substitution. Injected filesystem/DPAPI/Windows boundaries only. Incomplete history fixture corrected and original export refusal verified as HOLD_PUBLICATION. Native security, SSD and lifecycle HOLD. No Windows, model, CI or spending request. Graphify 808/999 inputs unchanged, Genesis 19/22 (86.4%).
+
 ## Portable CPU · independent G00 v1.1 delta
 
 Anchor `ed49b8451b592c1a4f8a58ffb8dddebdb38d75d5`. Owner approved the distinct experimental Portable CPU path, Known Folder and CurrentUser DPAPI preparation, 32 report ceiling without deletion, and [G00 v1.1](G00-V1.1.md). 3/3 Cloud tests cover reversible one-slot delta, schedule, all divergent N3 pairs and symmetric screen. Frozen v1 unchanged. G21 0/24, independent review and tokenizer HOLD. No Windows, CI, spend request or runtime authorization. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
