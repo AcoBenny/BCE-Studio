@@ -55,6 +55,35 @@ class TestReport(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.publish()
 
+    def test_setup_classification_is_single_pass_and_redacted(self):
+        for medium,cpu,volume,label in (
+            ("UNKNOWN","x","y","ssd_medium_unconfirmed"),
+            ("SSD","x","y","cpu_identity_unconfirmed"),
+            ("SSD","a"*64,"y","volume_identity_unconfirmed"),
+            ("SSD","a"*64,"b"*64,"volume_match_unconfirmed")):
+            host=dict(storage=dict(medium=medium),cpu_hardware_sha256=cpu,volume_sha256=volume)
+            obj=q.Qualification()
+            with self.subTest(label=label), patch.object(ps.product.hd,"discover",return_value=host) as detect, \
+                    patch.object(ps.product.hd,"windows_volume",return_value=None), \
+                    patch.object(q.owner,"private_scope",side_effect=lambda: ps.require_ssd(self.folder,self.parent)):
+                with self.assertRaises(ValueError):
+                    obj.execute()
+                detect.assert_called_once()
+                self.assertEqual(obj.receipt()["first_failure"],label)
+                self.assertNotIn(str(self.parent),json.dumps(obj.receipt()))
+                self.assertNotIn("a"*64,json.dumps(obj.receipt()))
+
+    def test_control_directory_failure(self):
+        obj=q.Qualification()
+        with patch.object(q.owner,"private_scope",return_value=(self.store,"unused")), \
+                patch.object(sys,"addaudithook"), \
+                patch.object(self.store.acl,"create_private",side_effect=PermissionError("private")):
+            with self.assertRaises(PermissionError):
+                obj.execute()
+            self.assertEqual(obj.receipt()["first_failure"],"control_directory")
+            self.assertEqual(obj.checks,["private_scope_ssd","mutation_guard"])
+            self.assertEqual(obj.receipt()["decision"],"HOLD")
+
     def test_bad_digest(self):
         self.env["sha256"]="f"*64
         with self.assertRaises(ValueError):

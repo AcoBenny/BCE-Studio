@@ -95,9 +95,43 @@ def collision(acl, folder):
             "HOLD_COLLISION_CHANGED")
 
 
+def scope_failure(error):
+    """Classify a failed guard from the same call. Never rediscover or export host data."""
+    tb = error.__traceback__
+    label = "private_scope"
+    while tb is not None:
+        frame = tb.tb_frame
+        site = frame.f_code
+        if site is ps.require_ssd.__code__:
+            if type(error) is not ValueError or error.args != ("HOLD_POLICY_SSD",):
+                return "ssd_discovery"
+            host = frame.f_locals.get("host")
+            if type(host) is not dict:
+                return "ssd_discovery"
+            if host.get("storage",{}).get("medium") != "SSD":
+                return "ssd_medium_unconfirmed"
+            if not ps.product.h.digest(host.get("cpu_hardware_sha256")):
+                return "cpu_identity_unconfirmed"
+            if not ps.product.h.digest(host.get("volume_sha256")):
+                return "volume_identity_unconfirmed"
+            return "volume_match_unconfirmed"
+        if site is ps.Store.__init__.__code__:
+            label = "store_scope"
+        elif site is ps.PolicyACL.create_private.__code__:
+            label = "directory_creation"
+        elif site is ps.WindowsACL.verify.__code__:
+            label = "directory_acl"
+        elif site is ps.WindowsACL.new_root.__code__:
+            label = "session_creation"
+        elif site is ps.WindowsACL.__init__.__code__:
+            label = "token_setup"
+        tb = tb.tb_next
+    return label
+
+
 class Qualification:
     def __init__(self):
-        self.stage = "scope_ssd"
+        self.stage = "private_scope_ssd"
         self.checks = []
         self.original = {}
         self.candidate = {}
@@ -107,11 +141,18 @@ class Qualification:
         self.stage = stage
 
     def execute(self):
-        store, _ = owner.private_scope()
+        try:
+            store, _ = owner.private_scope()
+        except Exception as error:
+            self.stage = scope_failure(error)
+            raise
+        self.advance("mutation_guard")
         sys.addaudithook(owner.diagnostic.deny_mutation)
+        self.advance("control_directory")
         acl = store.acl
         control = store.root/"report-control"
         acl.create_private(control)
+        self.advance("fixture_envelope")
         envelope = fixture()
         self.advance("original_fixture")
         observer = Visibility()
