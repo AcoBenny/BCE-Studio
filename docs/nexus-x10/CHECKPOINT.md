@@ -1,5 +1,13 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — independent Windows report fixture and storage diagnostic (2026-12-31)
+
+The owner resolved the previous escalation at `579d62df6461abcb949d783875a38032a26cfc35`. Keep the [execution protocol](../../AGENTS.md). [First attempt](GENESIS-G21.1R-REPORT-EXPORT-EVIDENCE.json) only identifies the combined scope gate. [Second attempt](GENESIS-G21.1R-REPORT-SCOPE-EVIDENCE.json) identifies unconfirmed SSD medium. Neither identifies a disk type or executes an export. Preserve 844/844 scoped checks, 23/23 candidate tests, 14/14 report tests, original cleanup 18/18 and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). Genesis stays 19/22 (86.4%), G01/G15/G21 open.
+
+17/17 new Cloud tests cover separation, identity, sanitized failure states, single invocation and protection of the productive SSD gate. Cloud filesystem and command fixtures supply no Windows qualification. Only the new [experimental workflow](../../.github/workflows/genesis-g21-1r-independent.yml) may use the isolated temporary test root. The pinned WindowsProbe projection includes counts in its single storage invocation. Diagnostic PASS means the probe outcome is classified. Require a fixed local drive and matching native volume identities for both writers. No policy store, measured history, admission, promotion or inference. Characterize the original control separately and never adopt it. Require explicit TokenUser, protected single ACE, identity, stable bytes, handle publication, no overwrite, exact inventory and exclusive reopen for the candidate. Temporary fixture files stay on the disposable runner. No changes to existing permissions or forced cleanup.
+
+One new standard public Windows job planned, 30 minutes maximum, only after remote lineage and Graphify verification. No automatic retry or artifact upload. Only technically justified distinct jobs within the approved diagnostic scope. Free First, cumulative USD 5 ceiling, billing unverified. Keep productive storage, real observation, retention, full lifecycle and native cancellation HOLD until independently proved.
+
 ## G21.1R — autonomous continuation and granular export qualification (2026-12-31)
 
 Resume from `bc37430ebbf7d07935ccd8ba7096a47f9d722477` under the [project execution protocol](../../AGENTS.md). Retain 844/844 scoped checks, 23/23 adapter fixtures, 14/14 Cloud report tests and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). G01/G15/G21 open, 19/22 (86.4%). Real observation custody, complete lifecycle and [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remain HOLD.
