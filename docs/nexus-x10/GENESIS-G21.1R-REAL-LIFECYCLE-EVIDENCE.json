@@ -1,0 +1,148 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "80519cf330da525f4240bfaafa6fb82d1fe1e63d",
+  "source": "67fedbaff7de434e2c9afff8af2f3f51ce57d6a4",
+  "graph_parent": "8c6e7a6e6995fadf9f8251d0354010f920979656",
+  "marker": "9c10b7fa7c9cb1cec6b5ef64653bca9b3307969d",
+  "workflow": ".github/workflows/genesis-g21-1r-real.yml",
+  "run": 52923853875,
+  "job": 163850176341,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52923853875/job/163850176341",
+  "runner": "windows-2022",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "success",
+  "artifacts": 0,
+  "scope": "One real nonstreaming CPU turn with temporary verified SmolLM2-135M-Instruct Q8_0. Retention within the job only.",
+  "cloud_candidate": {
+    "base_source": "885f8aa3872c8a1f9fa8f6b7f5e6ae1a91d81c33",
+    "base_zip_sha256": "8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a",
+    "source": "8c6e7a6e6995fadf9f8251d0354010f920979656",
+    "gateway_sha256": "138648a305247ea4e299e2324085257ca211a40217246970c0a5dcd7c7e06386",
+    "manifest_sha256": "321352e5e9060e7e90fa0c6c874fd1ab04e0dd974e9c7551e18a4a3391a0d018",
+    "files": 896,
+    "changed_payloads": [
+      "docs/nexus-x10/genesis/resource_harness_endpoint.py",
+      "docs/nexus-x10/genesis/g21_policy_store.py"
+    ],
+    "engine_archive_sha256": "1210d24cd62458225181108ebd71fb80ae58765ff018ebd0865d6577dce6cd91",
+    "model_included": false,
+    "policy_sha256": "ed3786ac96130ab438b48f66b809f89e5edffdc9bf563e75257cc3e00bfd353c"
+  },
+  "cloud_tests": {
+    "new_observer": "5/5",
+    "affected_cleanup_integration": "6/6"
+  },
+  "graphify": {
+    "G01": {
+      "files": 808,
+      "receipt_blob": "2dce2f69d8dcd1cd7ad700a48ca736601487795b"
+    },
+    "G02": {
+      "files": 996,
+      "receipt_blob": "e9a05597b4dc14f6d618f8dc61347950cd57958f"
+    }
+  },
+  "receipts": {
+    "G211R_POLICY_LINEAGE": "PASS",
+    "G211R_POLICY_MANIFEST": "321352e5e9060e7e90fa0c6c874fd1ab04e0dd974e9c7551e18a4a3391a0d018",
+    "G211R_POLICY_CUSTODY": "PASS",
+    "G211R_REAL_OWNER": {
+      "checks": [
+        "ssd",
+        "empty_lock",
+        "completed_lock",
+        "publication",
+        "observation",
+        "binding"
+      ],
+      "cpu_identity": true,
+      "first_failure": "NONE",
+      "medium": "SSD",
+      "native_match": true,
+      "volume_identity": true
+    },
+    "G211R_POLICY_EXIT": {
+      "controller_identity_matched": true,
+      "first_failure": "NONE",
+      "retained_after_exit": true,
+      "status": "SSD_LOOKUP_AND_EXPORT_VERIFIED",
+      "verified_before_stop": true
+    },
+    "G211R_CLEANUP_OBSERVER": {
+      "calls": 1,
+      "cleanup": true,
+      "credentials": {
+        "api": "ABSENT",
+        "owner": "ABSENT"
+      },
+      "directories": {
+        "policy": {
+          "state": "ABSENT"
+        },
+        "session": {
+          "state": "ABSENT"
+        },
+        "work": {
+          "state": "ABSENT"
+        },
+        "workspace": {
+          "state": "ABSENT"
+        }
+      },
+      "errors": 0,
+      "operations": {
+        "api.acl": "RETURNED",
+        "api.identity": "MATCH",
+        "api.parent_acl": "RETURNED",
+        "api.remove": "RETURNED",
+        "api.unlink": "RETURNED",
+        "owner.acl": "RETURNED",
+        "owner.identity": "MATCH",
+        "owner.parent_acl": "RETURNED",
+        "owner.remove": "RETURNED",
+        "owner.unlink": "RETURNED",
+        "policy.chain": "RETURNED",
+        "policy.rmdir": "RETURNED",
+        "session.acl": "RETURNED",
+        "session.rmdir": "RETURNED",
+        "work.chain": "RETURNED",
+        "work.rmdir": "RETURNED",
+        "workspace.chain": "RETURNED",
+        "workspace.rmdir": "RETURNED"
+      }
+    },
+    "G211R_CLEANUP_EXIT": {
+      "absence_confirmed": true,
+      "cleanup_confirmed": true,
+      "credentials": {
+        "api": "ABSENT",
+        "owner": "ABSENT"
+      },
+      "decision": "CLEANUP_PASS_CURRENT_ONLY",
+      "first_failure": "NONE",
+      "owner_cleanup": "PASS",
+      "owner_exit": 0,
+      "release_confirmed": true,
+      "shutdown_accepted": true,
+      "turn_confirmed": true
+    },
+    "G211R_DISPOSAL": "PASS",
+    "G211R_POLICY_RETENTION": "PASS_JOB_SCOPED"
+  },
+  "decision": "PASS_REAL_POLICY_LIFECYCLE_JOB_SCOPED",
+  "first_failure": "NONE",
+  "interpretation": [
+    "The real owner witness recorded original SSD admission and the zero-byte to one-byte lock transition. The controller accepted the verified policy lookup and published through the pinned no-replace handle operation.",
+    "The measured observation matched the actual result, digest, protected files and advisory history. No promotion. The parent matched the private controller seal and independently rechecked both entries after exit and disposal.",
+    "The turn gate required one dispatch, one native completion attempt, worker release and OWNED_JOB_EXIT. Cleanup had 18 successful operations and zero observer errors."
+  ],
+  "limits": [
+    "Collision and foreign-entry rejection use existing adversarial evidence. No foreign files were injected in this real turn.",
+    "No retention claim across jobs. Native cancellation and overall G21 remain HOLD.",
+    "Public standard job. No paid operation requested. Cumulative billing unverified."
+  ]
+}
