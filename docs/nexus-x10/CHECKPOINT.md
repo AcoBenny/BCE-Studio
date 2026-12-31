@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Stable First · external delivery verification
+
+From `c7d8bbf540269e240bed1a01fcdfa28b79f9d749`. New [external verifier](../../.github/genesis/g21_cpu_delivery.py), 7/7 [focused boundary tests](../../.github/genesis/test_g21_cpu_delivery.py). Offline byte reconstruction from the existing 40,916,003-byte G16.9R archive (pinned SHA-256 and CRC) and three pinned Git payloads at `0ce24026382fe4aa0205f324b584a1f1bd06d406`. Independent check observed 897 files, all three CMD launchers and manifest `3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6`. Foreign .part rejected and left present at inspection. No archive code, runtime or model executed. This checks file identities and inventory across a bounded read, not signatures, continuity after return, native ACLs, portable usability or release. Original controls remain required. RC HOLD, integrated SSD PARK, Genesis 19/22 (86.4%).
+
 ## Stable First · G00 offline preparation
 
 From `3055ccc48cae18a42c6b1c581dee00a11890e7c4`. [Generator and CPU projection checks](G21-CLOUD-WORKLOAD.md), [plan hashes](G21-CLOUD-WORKLOAD.json), 18/18 focused Cloud methods. Six calibration blocks, 24 paired evaluation blocks planned, 240 transactions per arm. Unchanged G00 v1, N3 b=3 HOLD_CONTRACT_COLLISION. No measurement, 0/24 valid pairs. Real adapter bindings, oracle, calibrated controls and independent review remain open. No Windows, CI or inference. No new indexed input. Genesis 19/22 (86.4%).
