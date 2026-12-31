@@ -1,0 +1,116 @@
+name: GENESIS G21.1R instrumented setup and integrated native cancellation
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g21-1r-instrumented.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g211r-instrumented-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G211R-INSTRUMENTED-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 7
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /.github/genesis/g21_real_observer.py
+            /.github/genesis/g21_1r_cleanup.py
+            /.github/genesis/g21_1r_probe.py
+            /.github/genesis/g21_1r_cleanup_observer.py
+            /.github/genesis/g21_policy_store.py
+            /.github/genesis/g21_cancel_observer.py
+            /.github/genesis/g21_cancel.py
+            /.github/genesis/g21_stream_policy.py
+            /.github/genesis/g21_stream_candidate.py
+            /.github/genesis/g21_setup_observer.py
+            /.github/genesis/g21_integrated.py
+            /.github/genesis/g21_1r_candidate.py
+            /docs/nexus-x10/genesis/resource_harness_endpoint.py
+            /.github/workflows/genesis-g21-1r-instrumented.yml
+            /docs/nexus-x10/genesis-g21-1r-instrumented.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source and owner-authorized single attempt
+        shell: bash
+        env:
+          G211R_HOST: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$G211R_HOST" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          request=docs/nexus-x10/genesis-g21-1r-instrumented.request
+          test "$(wc -l < "$request")" -eq 3
+          test "$(git rev-parse HEAD^)" = "$(head -n 1 "$request")"
+          candidate=$(sed -n '2p' "$request")
+          test "$candidate" = "0ce24026382fe4aa0205f324b584a1f1bd06d406"
+          test "$(git rev-parse HEAD~6)" = "$candidate"
+          test "$(tail -n 1 "$request")" = "3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6"
+          for path in docs/nexus-x10/genesis/resource_harness_endpoint.py .github/genesis/g21_policy_store.py .github/genesis/g21_stream_policy.py; do
+            git cat-file -e "$candidate:$path"
+            test "$(git rev-parse "$candidate:$path")" = "$(git hash-object "$path")"
+          done
+          test "$(git rev-parse HEAD^^^)" = "791eb2c323618027fc9d29df76bc33ddf8f98203"
+          test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-instrumented.request"
+          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/workflows/genesis-g21-1r-instrumented.yml docs/nexus-x10/CHECKPOINT.md | sort)"
+          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' docs/graphify/g02/facts.json.gz docs/graphify/g02/receipt.json docs/graphify/g02/MICRO_INDEX.md docs/graphify/g02/symbols-7.md | sort)"
+          test "$(git hash-object .github/genesis/g21_real_observer.py)" = "9c16e2d83489249dcd3d23133791e57eb4632c75"
+          test "$(git hash-object .github/genesis/g21_1r_cleanup.py)" = "c2efcf4b667ab59da3ef763c567352a3f0b03881"
+          test "$(git hash-object .github/genesis/g21_1r_probe.py)" = "1eb0bec2d35603605e15a8bfeed298ef4c65607b"
+          test "$(git hash-object .github/genesis/g21_1r_cleanup_observer.py)" = "02d0bf1ceb493640fb222cfb7191952597348a1b"
+          test "$(git hash-object .github/genesis/g21_policy_store.py)" = "d385e4bac04e56a3fe2762cf9a552b74694df17a"
+          test "$(git hash-object .github/genesis/g21_cancel_observer.py)" = "6224317da139ab8731269f211667189a50fd96ef"
+          test "$(git hash-object .github/genesis/g21_cancel.py)" = "5484707faccd3d4104002caba7c7265beb2515e9"
+          test "$(git hash-object .github/genesis/g21_stream_policy.py)" = "538b03059f26fcf0b81338ff10ec2d448114752b"
+          test "$(git hash-object .github/genesis/g21_stream_candidate.py)" = "08d71b1da6dfb5d9c1c23e5a22f87e728c7b6ccc"
+          test "$(git hash-object .github/genesis/g21_setup_observer.py)" = "db6eb1146ef976dbcfed88811d034608564a1a5f"
+          test "$(git hash-object .github/genesis/g21_integrated.py)" = "29ec00fb4888fa77096ef87820c7958eac78c476"
+          test "$(git hash-object .github/genesis/g21_1r_candidate.py)" = "001c8bc055cd6e07891dce2056f4040af7726968"
+          test "$(git hash-object docs/nexus-x10/genesis/resource_harness_endpoint.py)" = "27750fdf8cacd24a9c235ace51a1ff68c9468a16"
+          echo G211R_INTEGRATED_LINEAGE=PASS
+      - name: Verify the disposable candidate and pinned temporary model
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "G211R-policy-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          $zip = Join-Path $out 'base.zip'
+          curl.exe --fail --location --silent --retry 0 --max-time 240 --max-filesize 40916003 --output $zip 'https://github.com/AcoBenny/BCE-Studio/releases/download/genesis-g169r-885f8aa3872c/BCE-Genesis-G16.9R-Windows-x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_RELEASE_FETCH' }
+          if ((Get-Item -LiteralPath $zip).Length -ne 40916003 -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a') { throw 'HOLD_RELEASE_HASH' }
+          $request = Get-Content -LiteralPath 'docs/nexus-x10/genesis-g21-1r-instrumented.request'
+          $candidateSource = $request[1]
+          $candidateScript = Join-Path $env:GITHUB_WORKSPACE '.github/genesis/g21_stream_candidate.py'
+          $candidateEvidence = Join-Path $out 'candidate-evidence.json'
+          py -3.12 -I -B $candidateScript --repo $env:GITHUB_WORKSPACE --source $candidateSource --base-zip $zip --out (Join-Path $out 'bundle') --evidence $candidateEvidence | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_CANDIDATE_PREPARATION' }
+          $digest = (Get-Content -Raw -LiteralPath $candidateEvidence | ConvertFrom-Json).manifest_sha256
+          if ($digest -cne $request[2] -or $digest -cnotmatch '^[0-9a-f]{64}$') { throw 'HOLD_MANIFEST_DIGEST' }
+          Write-Host "G211R_INTEGRATED_MANIFEST=$digest"
+          $model = Join-Path $out 'SmolLM2-135M-Instruct-Q8_0.gguf'
+          curl.exe --fail --location --silent --retry 0 --max-time 240 --max-filesize 144811072 --output $model 'https://huggingface.co/lmstudio-community/SmolLM2-135M-Instruct-GGUF/resolve/91e94c6d3178482531fc34c5532744446f584317/SmolLM2-135M-Instruct-Q8_0.gguf'
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_MODEL_FETCH' }
+          if ((Get-Item -LiteralPath $model).Length -ne 144811072 -or (Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -ne '40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357') { throw 'HOLD_MODEL_HASH' }
+          Write-Host 'G211R_INTEGRATED_CUSTODY=PASS'
+      - name: Observe setup and qualify one admitted turn with original cleanup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP "G211R-policy-$env:GITHUB_RUN_ID"
+          $request = Get-Content -LiteralPath 'docs/nexus-x10/genesis-g21-1r-instrumented.request'
+          $source = $request[1]
+          $digest = $request[2]
+          py -3.12 -I -B -S .github/genesis/g21_integrated.py $out $source $digest parent
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_CANCEL_QUALIFICATION' }

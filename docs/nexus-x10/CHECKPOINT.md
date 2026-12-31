@@ -1,5 +1,13 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — instrumented Windows admission and integrated qualification (2026-12-31)
+
+Anchor `791eb2c323618027fc9d29df76bc33ddf8f98203` under [AGENTS.md](../../AGENTS.md). Retain the prior scoped receipts below including 844/844 historical checks, 19/19 integration, [25/25 setup and one pipe regression](GENESIS-G21.1R-SETUP-DIAGNOSTIC-CLOUD.json). The original [52952579848](GENESIS-G21.1R-INTEGRATED-EVIDENCE.json) only identifies the combined ssd stage. The new external observer separates command, discovery, individual predicates and path binding, and inspects startup refusal separately. No historical disk attribution or repeated hardware probe.
+
+[Dedicated workflow](../../.github/workflows/genesis-g21-1r-instrumented.yml) checks seven commits of history. The three marker lines bind the exact launcher graph parent, historical candidate source `0ce24026382fe4aa0205f324b584a1f1bd06d406` and manifest SHA-256 `3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6`. Verified 13 source blobs, archived release digest and CRC, 894 unchanged payloads plus the gateway and two adapters, and observer imports from the selected checkout. No payload, prior workflow or prior marker changes.
+
+One owner-authorized standard public Windows job after Graphify and remote readback, attempt 1 only, 30 min cap. Verified temporary SmolLM2-135M-Instruct Q8_0. Only after admission, one CPU stream with context 512, two threads, 64-token maximum, seed 1, temperature 0 and 800 MiB Job, at most one authenticated cancel. Apply the [native contract](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) and require private handle finalization, independent lock-only retention before shutdown, after exit and after exact disposal, 18/18 cleanup and owner exit 0. No automatic retry, artifact or paid fallback. USD 5 cumulative ceiling, billing unverified. Genesis 19/22 (86.4%), G01/G15/G21 open.
+
 ## G21.1R — integrated setup diagnostic, Cloud only (2026-12-31)
 
 Resume from `8e65b561f3f8438b4e91e02c836950fc21859bca` under [AGENTS.md](../../AGENTS.md). Retain all scoped evidence below. [52952579848](GENESIS-G21.1R-INTEGRATED-EVIDENCE.json) only identifies the combined ssd stage. The failing predicate and storage medium on that runner are unrecoverable from the retained receipt. No new Windows authorization, marker, CI, runtime request, download or paid operation. Billing remains unverified, cumulative USD 5 ceiling.
