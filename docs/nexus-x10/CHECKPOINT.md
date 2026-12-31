@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Stable First · Windows CPU preparation
+
+Owner anchor `9208f9e18e3259d96b1483917e09d40a6800d35c`. [Acceptance matrix and rollback](STABLE-WINDOWS-CPU.md) separate RC portability, CPU safety, independently reviewed G21 and deferred physical qualification. 897 remains a single-turn Actions qualification target. No authorization to replace its private root or promote it. Preserve all earlier evidence and integrated HOLD below. [Prospective N3 proposal](G00-N3-PROPOSAL.md) only. Frozen b=3 still produces (13,13). Cloud only, Graphify G01/G02 FRESH 808/999, no Windows, CI, spend request or release. Billing unknown. Genesis 19/22 (86.4%), G01/G15/G21 open.
+
 ## G21.1R — instrumented Windows admission and integrated qualification (2026-12-31)
 
 Anchor `791eb2c323618027fc9d29df76bc33ddf8f98203` under [AGENTS.md](../../AGENTS.md). Retain the prior scoped receipts below including 844/844 historical checks, 19/19 integration, [25/25 setup and one pipe regression](GENESIS-G21.1R-SETUP-DIAGNOSTIC-CLOUD.json). The original [52952579848](GENESIS-G21.1R-INTEGRATED-EVIDENCE.json) only identifies the combined ssd stage. The new external observer separates command, discovery, individual predicates and path binding, and inspects startup refusal separately. No historical disk attribution or repeated hardware probe.
