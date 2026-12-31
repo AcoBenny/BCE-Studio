@@ -1,0 +1,70 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "8e65b561f3f8438b4e91e02c836950fc21859bca",
+  "scope": "Codex Cloud only. Synthetic Windows API boundaries. No new Windows observation.",
+  "source_blobs": {
+    ".github/genesis/g21_setup_observer.py": "db6eb1146ef976dbcfed88811d034608564a1a5f",
+    ".github/genesis/g21_integrated.py": "29ec00fb4888fa77096ef87820c7958eac78c476",
+    ".github/genesis/test_g21_setup_observer.py": "866dcbbccc5ad75d91f5b086a2e38742e92a69c9"
+  },
+  "new_tests": {
+    "passed": 25,
+    "total": 25,
+    "cases": [
+      "test_absent_command",
+      "test_bad_json",
+      "test_bad_receipts",
+      "test_collection_normalized_unknown",
+      "test_contradictory_attempt_before_ready",
+      "test_cpu_missing",
+      "test_discovery_failure",
+      "test_empty_output",
+      "test_failed_local_binding",
+      "test_foreign_entries",
+      "test_hdd_and_precredential_cleanup",
+      "test_interrupted_second_write",
+      "test_native_failed",
+      "test_native_unavailable",
+      "test_no_media",
+      "test_one_created",
+      "test_oversize",
+      "test_private_pipe_roundtrip",
+      "test_process_error",
+      "test_ssd_bound_and_original_observers",
+      "test_timeout",
+      "test_unrecognized_media",
+      "test_untrusted_path",
+      "test_volume_mismatch",
+      "test_volume_missing"
+    ]
+  },
+  "targeted_regression": {
+    "case": "test_private_channel_order_and_redaction",
+    "passed": true,
+    "reason": "Shared pipe collector accepts the additional bounded receipt."
+  },
+  "candidate_recheck": {
+    "graph_parent": "0ce24026382fe4aa0205f324b584a1f1bd06d406",
+    "marker": "994970a95307ae578380a9b3ae5cba64d0d7ba40",
+    "release_archive_crc": true,
+    "unchanged_original_payloads": 894,
+    "payloads": 897,
+    "manifest_sha256": "3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6",
+    "external_observer": true,
+    "verified_imports": true
+  },
+  "previous_windows": {
+    "run": 52952579848,
+    "job": 163945612019,
+    "first_stage": "ssd",
+    "individual_predicate": null,
+    "medium": null
+  },
+  "windows_jobs_started": 0,
+  "model_downloads": 0,
+  "native_attempts": 0,
+  "integrated_qualification": "HOLD",
+  "disposal": "WITHHELD_ON_STARTUP_REFUSAL",
+  "billing": "CUMULATIVE_UNVERIFIED"
+}

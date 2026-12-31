@@ -10,6 +10,7 @@ import threading
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import g21_stream_candidate as builder
+import g21_setup_observer as setup_observer
 from g21_cancel import stream, witness
 import g21_1r_cleanup as cleanup
 from g21_1r_cleanup import candidate, observer, probe, require
@@ -40,18 +41,26 @@ def verified(root, source, digest):
 def run_owner(root):
     import portable_harness
     import portable_service as service
+    import g21_stream_policy as sp
     state = root/"state"
-    trace = data = None
+    trace = data = diagnostic = None
     try:
         with observer.watch(service, root/"bundle", state) as trace:
             with witness.observe(service.e, lambda ok: probe.receipt("SIGNAL", ok)) as data:
-                return portable_harness.main(["--headless", "--state-parent", str(state),
-                                              "--rapid", str(root/cleanup.MODEL)])
+                with setup_observer.watch(service,sp.ps,state) as diagnostic:
+                    return portable_harness.main(["--headless", "--state-parent", str(state),
+                                                  "--rapid", str(root/cleanup.MODEL)])
     finally:
         if trace is not None:
             probe.receipt("CLEANUP_OBSERVER", cleanup.bounded_trace(trace))
         if data is not None:
             probe.receipt("ORDER", witness.validate(data))
+        if diagnostic is not None:
+            try:
+                payload = diagnostic.receipt()
+            except Exception:
+                payload = None
+            probe.receipt("SETUP_DIAGNOSTIC", payload)
 
 
 def collect(pipe, records, ready, signal, final):
@@ -67,7 +76,8 @@ def collect(pipe, records, ready, signal, final):
                 require(len(line) <= 8192)
                 name, _, raw = line.partition(b" ")
                 key = name.decode("ascii")
-                if key in queues or key in ("BCE_HARNESS_EXIT","G211R_CLEANUP_OBSERVER","G211R_ORDER","G211R_STORE_SETUP"):
+                if key in queues or key in ("BCE_HARNESS_EXIT","G211R_CLEANUP_OBSERVER","G211R_ORDER","G211R_STORE_SETUP",
+                                              "G211R_SETUP_DIAGNOSTIC"):
                     require(key not in records)
                     records[key] = json.loads(raw,object_pairs_hook=unique)
                     if key in queues:
@@ -109,6 +119,25 @@ def bound_pipe(records):
     return list(records) == ["G211R_STORE_SETUP","BCE_HARNESS_READY","G211R_SIGNAL",
                              "G211R_STORE_FINAL","BCE_HARNESS_EXIT","G211R_CLEANUP_OBSERVER",
                              "G211R_ORDER"] and records["G211R_STORE_SETUP"] == "configured"
+
+
+def setup_evidence(records):
+    # Keep the original cancellation/cleanup receipt sequence independently checkable.
+    require(records and next(reversed(records)) == "G211R_SETUP_DIAGNOSTIC")
+    row = setup_observer.bounded(records.pop("G211R_SETUP_DIAGNOSTIC"), records["G211R_STORE_SETUP"])
+    early = row["startup"]
+    require((early is None) == ("BCE_HARNESS_READY" in records))
+    if early is not None:
+        require(list(records) == ["G211R_STORE_SETUP","BCE_HARNESS_EXIT","G211R_CLEANUP_OBSERVER","G211R_ORDER"])
+        order = witness.validate(records["G211R_ORDER"])
+        require(not order["events"] and order["attempts"] == order["signal_count"] == 0
+                and order["status"] == order["effect"] == "UNOBSERVED"
+                and order["real_dispatches"] is None and not order["task_bound"] and not order["owned_exit"])
+        require(records["BCE_HARNESS_EXIT"]["cleanup"] in ("PASS","HOLD_RESIDUAL")
+                and records["BCE_HARNESS_EXIT"]["release"] == "NOT_STARTED"
+                and records["BCE_HARNESS_EXIT"]["status"] == "HOLD")
+        require((early["cleanup"] == "RETURNED_TRUE") == (records["BCE_HARNESS_EXIT"]["cleanup"] == "PASS"))
+    return row
 
 
 def run_parent(root, source, digest):
@@ -172,9 +201,15 @@ def run_parent(root, source, digest):
     probe.receipt("CANCEL_WIRE",wire)
     rc = child.wait(timeout=90)
     reader.join(5)
-    setup = records.get("G211R_STORE_SETUP")
-    if setup in ("setup","private_store","ssd"):
-        phase = setup
+    diagnosis = None
+    try:
+        require(not reader.is_alive() and not records.get("invalid"))
+        diagnosis = setup_evidence(records)
+        probe.receipt("SETUP_DIAGNOSTIC",diagnosis)
+        if diagnosis["first_failure"] != "NONE":
+            phase = diagnosis["first_failure"]
+    except Exception:
+        phase = "setup_unconfirmed"
     if snap is not None:
         try:
             retained["after_exit"] = sp.snapshot(store,mode) == snap
@@ -209,7 +244,7 @@ def run_parent(root, source, digest):
             ("cancel",cancelled), ("release",released), ("lock_only",mode == sp.LOCK_ONLY),
             ("shutdown",stopped), ("after_exit",retained["after_exit"]),
             (first if first != "NONE" else "cleanup",clean)) if not ok), "NONE")
-    retained["pipe_consistent"] = valid and bound_pipe(records)
+    retained["pipe_consistent"] = diagnosis is not None and valid and bound_pipe(records)
     probe.receipt("RETENTION",retained)
     probe.receipt("CANCEL_EXIT",dict(**checks,first_failure=fault,cleanup_first_failure=first,
         native_cancel_confirmed=cancelled, release_confirmed=released, shutdown_accepted=stopped,

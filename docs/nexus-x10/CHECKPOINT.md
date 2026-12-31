@@ -1,5 +1,19 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — integrated setup diagnostic, Cloud only (2026-12-31)
+
+Resume from `8e65b561f3f8438b4e91e02c836950fc21859bca` under [AGENTS.md](../../AGENTS.md). Retain all scoped evidence below. [52952579848](GENESIS-G21.1R-INTEGRATED-EVIDENCE.json) only identifies the combined ssd stage. The failing predicate and storage medium on that runner are unrecoverable from the retained receipt. No new Windows authorization, marker, CI, runtime request, download or paid operation. Billing remains unverified, cumulative USD 5 ceiling.
+
+[Cloud evidence](GENESIS-G21.1R-SETUP-DIAGNOSTIC-CLOUD.json) records 25/25 focused tests and one targeted regression for the changed private pipe collector. Windows API boundaries are fixtures. Verified historical source lineage, cached G16.9R archive hash and CRC, all 897 payloads, original manifest SHA-256 `3a00784433353c7739584e7074234f0f837b851be8f93b8a773ad7ae546b7fc6` and packaged observer bindings. The 895, 896 and 897 payload variants are unchanged.
+
+The [external owner observer](../../.github/genesis/g21_setup_observer.py) chains the cleanup trace on the owner thread only. It reuses the SSD return check in g21_real_observer.py. It observes the original storage command and parser, discovery, medium, actual digest checks, model-parent native volume comparison, local_path and completed binding. UNOBSERVED preserves short circuits. The unchanged command cannot resolve disk association counts behind missing media. [The launcher](../../.github/genesis/g21_integrated.py) validates a bounded SETUP_DIAGNOSTIC receipt and rejects missing or conflicting evidence. Worker profiling and native cancellation tracing remain independent.
+
+Before both credential registrations, classify each write and verified removal, independent filesystem presence, work, policy, workspace and session directories, and the original creator's private store. No reads of credential content. An absent file after an interrupted write can remain UNKNOWN. A partial exit cannot qualify 18/18. Startup refusal always withholds disposal. Existing owner cleanup, full observer and disposal authorization remain unchanged.
+
+**Next, only after fresh authorization.** Prepare one new standard public Windows job with exact current launcher and observer pins, Graphify readback and separate lineage for the unchanged candidate at `0ce24026382fe4aa0205f324b584a1f1bd06d406`. Include g21_setup_observer.py in the launcher checkout. Preserve the existing historical workflow and marker. Require the exact historical manifest, verified temporary SmolLM2 Q8_0 and unchanged SSD gate. Stop on setup refusal. Only after admission, one bounded stream and at most one authenticated cancel with the integrated contract below. No separate storage probe or automatic retry.
+
+**HOLD** for Windows diagnosis, integrated cancellation, native release, lock-only retention, complete cleanup and disposal. G21 still requires the G00 matched mixed workload and independent review. Genesis 19/22 (86.4%), G01/G15/G21 open. Graphify G01/G02 FRESH, 808/998 admitted files. The experimental Python helpers fall outside the indexed inventory and were inspected directly.
+
 ## G21.1R — integrated streaming Policy Memory and cancellation (2026-12-31)
 
 Anchor `ce70a485b0d07d919bedc6cb0aa825ed81e1683b`. Apply [AGENTS.md](../../AGENTS.md). Owner resolution for the streaming workspace residual in [52817774210](GENESIS-G21.1R-INSTRUMENTED-CLEANUP-EVIDENCE.json) and [52947513134](GENESIS-G21.1R-NATIVE-CANCEL-EVIDENCE.json). Keep both historical variants intact. Reuse 844/844 scoped checks, 23/23, 14/14, 17/17, 5/5, 6/6 and 8/8 focused tests, NativeFence 10/10, comparator 9/9, identity 7/7 and the scoped passes from 52812340241, 52908702176, 52922690422 and 52923853875. No transfer of Windows results between candidates.
