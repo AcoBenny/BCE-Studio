@@ -1,0 +1,68 @@
+name: GENESIS G21.1R explicit lock ownership
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-g21-1r-owned-lock.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-g211r-owned-lock-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-G211R-OWNED-LOCK-REQUEST')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            /.github/genesis/g21_owned_lock.py
+            /.github/genesis/g21_lock_diagnostic.py
+            /.github/genesis/g21_policy_store.py
+            /docs/nexus-x10/genesis/portable_acl.py
+            /docs/nexus-x10/genesis/portable_manifest.py
+            /docs/ann/*.py
+            /research/bce-executable-memory/BCE-RACA/cognitive_frames.py
+            /research/bce-executable-memory/BCE-RACA/cog004_resources.py
+            /research/bce-executable-memory/BCE-FCR015/conversion_contracts.py
+            /research/bce-executable-memory/BCE-FCR015/gguf_inspector.py
+            /.github/workflows/genesis-g21-1r-owned-lock.yml
+            /docs/nexus-x10/genesis-g21-1r-owned-lock.request
+          sparse-checkout-cone-mode: false
+      - name: Exact source, diagnostic and graph lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$(tr -d '\r\n' < docs/nexus-x10/genesis-g21-1r-owned-lock.request)"
+          test "$(git rev-parse HEAD^^^)" = "555689b074b93bdb462f244c32954480e76dbbfb"
+          test "$(git diff --name-only HEAD^ HEAD)" = "docs/nexus-x10/genesis-g21-1r-owned-lock.request"
+          test "$(git diff --name-only HEAD^^^ HEAD^^ | sort)" = "$(printf '%s\n' .github/genesis/g21_owned_lock.py .github/genesis/g21_policy_store.py .github/genesis/test_g21_policy_store.py .github/genesis/g21_1r_candidate.py .github/workflows/genesis-g21-1r-owned-lock.yml docs/nexus-x10/CHECKPOINT.md | sort)"
+          test "$(git diff --name-only HEAD^^ HEAD^ | sort)" = "$(printf '%s\n' docs/graphify/g02/facts.json.gz docs/graphify/g02/receipt.json docs/graphify/g02/MICRO_INDEX.md docs/graphify/g02/symbols-1.md | sort)"
+          test "$(git hash-object .github/genesis/g21_owned_lock.py)" = "da05485ce42c6b6a5eebc52ac1f6ce05e8b762cb"
+          test "$(git hash-object .github/genesis/g21_lock_diagnostic.py)" = "377bd79bdbc77e79bb79f86d63c6970583053795"
+          test "$(git hash-object .github/genesis/g21_policy_store.py)" = "0ef0b8214f16d49426fd771d42c41d250003ab9c"
+          test "$(git hash-object docs/ann/policy_memory.py)" = "a2bd068dd9d0e44ba6118f0fead93752e40ff93b"
+          test "$(git hash-object docs/ann/hardware_discovery.py)" = "710edf012c217fca344f20c689174786dfaa84ba"
+          test "$(git hash-object docs/nexus-x10/genesis/portable_acl.py)" = "80ae67154159c27f667842357f86e9cdb6f06d69"
+          test "$(git hash-object docs/nexus-x10/genesis/portable_manifest.py)" = "029d7095a9692dc297f2e86b8a822954dc0a3367"
+          echo G211R_OWNED_LINEAGE=PASS
+      - name: Verify explicit ownership through one original lock cycle
+        shell: pwsh
+        env:
+          G211R_HOST: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3.12 -I -B -S .github/genesis/g21_owned_lock.py
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_OWNED_LOCK' }

@@ -12,6 +12,8 @@ sys.path[:0] = [str(repo/"docs/nexus-x10/genesis"), str(Path(__file__).resolve()
 import portable_service as service
 import g21_policy_store as ps
 import g21_1r_cleanup as run
+import g21_owned_lock as owner
+from test_g21_lock_diagnostic import DescriptorFixture
 
 
 class FixtureACL(ps.WindowsACL):
@@ -24,6 +26,9 @@ class FixtureACL(ps.WindowsACL):
 
     def create_private(self, path):
         path.mkdir()
+
+    def create_empty_lock(self, folder):
+        return os.open(folder/ps.LOCK, os.O_CREAT | os.O_EXCL | os.O_RDONLY, 0o600)
 
     def verify_data(self, path):
         self.verify(path, False)
@@ -57,6 +62,8 @@ class Lifecycle(unittest.TestCase):
 
     def observation(self):
         store = self.configure()
+        store.prepare_lock()
+        self.addCleanup(store.close_lock)
         (store.path/ps.LOCK).write_bytes(b"0")
         self.row = dict(policy=dict(storage_verified=True,status="MISS"),volume_sha256="c"*64,
                         hardware_sha256="a"*64, model_sha256=ps.MODEL_SHA,
@@ -79,6 +86,119 @@ class Lifecycle(unittest.TestCase):
         for name in created:
             self.assertFalse((session/name).exists())
         return result
+
+    def prepared(self):
+        store = self.configure()
+        store.prepare_lock()
+        self.addCleanup(store.close_lock)
+        return store, store.path/ps.LOCK
+
+    def test_empty_to_one_byte(self):
+        store, path = self.prepared()
+        first = store.check_lock(0)
+        owner.refuse_existing(store)
+        self.assertEqual(path.read_bytes(), b"")
+        self.assertEqual(store.check_lock(0), first)
+        path.write_bytes(b"0")
+        self.assertEqual(store.completed_lock()[0][:2], first[:2])
+        store.close_lock()
+        self.assertIsNone(store.lock_fd)
+        with self.assertRaises(ValueError):
+            store.prepare_lock()
+
+    def test_no_attachment_by_reader(self):
+        self.configure()
+        reader = ps.Store(self.ws)
+        with self.assertRaisesRegex(ValueError,"LOCK_SCOPE"):
+            reader.prepare_lock()
+        self.assertEqual(reader.inventory(0), [])
+
+    def test_preexisting_lock(self):
+        store = self.configure()
+        path = store.path/ps.LOCK
+        path.write_bytes(b"untouched")
+        before = store.acl.identity(path)
+        with self.assertRaises(ValueError):
+            store.prepare_lock()
+        self.assertEqual(store.acl.identity(path),before)
+        self.assertEqual(path.read_bytes(),b"untouched")
+
+    def test_unknown_before_create(self):
+        store = self.configure()
+        foreign = store.path/"foreign"
+        foreign.touch()
+        with self.assertRaises(ValueError):
+            store.prepare_lock()
+        self.assertTrue(foreign.exists())
+        self.assertFalse((store.path/ps.LOCK).exists())
+
+    def test_reject_replacement_between_phases(self):
+        store, path = self.prepared()
+        # The Linux fixture allows replacement while open, unlike the Windows guard.
+        path.rename(self.root/"original")
+        path.write_bytes(b"0")
+        with self.assertRaises(ValueError):
+            store.completed_lock()
+        self.assertEqual((self.root/"original").read_bytes(),b"")
+
+    def test_wrong_byte(self):
+        store, path = self.prepared()
+        with self.assertRaises(ValueError):
+            store.completed_lock()
+        path.write_bytes(b"1")
+        with self.assertRaisesRegex(ValueError,"HOLD_POLICY_LOCK$"):
+            store.completed_lock()
+        path.write_bytes(b"00")
+        with self.assertRaisesRegex(ValueError,"LOCK_OBJECT"):
+            store.completed_lock()
+
+    def test_failure_closes_creation_handle(self):
+        store = self.configure()
+        with patch.object(store.acl,"verify_data",side_effect=PermissionError), self.assertRaises(PermissionError):
+            store.prepare_lock()
+        self.assertIsNone(store.lock_fd)
+        self.assertEqual((store.path/ps.LOCK).read_bytes(),b"")
+
+    def test_recheck_protected_file_after_write(self):
+        store, path = self.prepared()
+        path.write_bytes(b"0")
+        verify = store.acl.verify
+        def deny_file(p, directory):
+            if not directory:
+                raise PermissionError
+            verify(p,directory)
+        with patch.object(store.acl,"verify",side_effect=deny_file), self.assertRaises(PermissionError):
+            store.completed_lock()
+
+    def test_controller_rejects_foreign_before_dispatch(self):
+        store = self.configure()
+        (store.path/ps.LOCK).touch()
+        with patch.object(service.e.Controller,"generate") as dispatch:
+            with self.assertRaises(ValueError):
+                self.c.generate({"role":"Rapid"})
+            dispatch.assert_not_called()
+        self.assertIsNone(store.lock_fd)
+
+    def test_controller_prepares_before_dispatch_and_closes(self):
+        store = self.configure()
+        def boundary(body):
+            self.assertEqual(store.check_lock(0)[2],0)
+            raise RuntimeError("fixture boundary")
+        with patch.object(service.e.Controller,"generate",side_effect=boundary), self.assertRaises(RuntimeError):
+            self.c.generate({"role":"Rapid"})
+        self.assertIsNone(store.lock_fd)
+
+    def test_observer_contract(self):
+        store, path = self.prepared()
+        path.write_bytes(b"0")
+        obj = owner.Qualification()
+        with patch.object(store, "acl", DescriptorFixture()):
+            owner.diagnostic.observe(store, obj.observer)
+        owner.require_trace(obj.observer)
+        obj.observer.passed.pop()
+        with self.assertRaises(ValueError):
+            owner.require_trace(obj.observer)
+        self.assertEqual(obj.receipt(True)["decision"], "HOLD")
 
     def test_retention_and_original_cleanup(self):
         store = self.observation()

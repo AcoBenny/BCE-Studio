@@ -1,5 +1,13 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — explicit lock ownership in the experimental candidate (2026-12-31)
+
+Anchor `555689b074b93bdb462f244c32954480e76dbbfb`. [Run 52906939449](GENESIS-G21.1R-POLICY-LOCK-EVIDENCE.json) isolated `lock.owner_sid`. Preserve the 844/844 scoped checks and previous owner cleanup PASS. G01, G15 and G21 stay open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.
+
+The [adapter](../../.github/genesis/g21_policy_store.py) checks an empty private store and creates only `ann-policy.lock` with CreateFileW CREATE_NEW and the original TokenUser descriptor for protected files. Its one explicit full-access ACE has no inheritance flags. Hold the read handle without delete sharing across the original lock cycle. Compare volume and inode through the zero-to-one-byte transition. Require the protected ACL and ordinary single-link identity on the path and handle, then stable reads of the original writer's byte. Never adopt, repair or remove preexisting entries. The disposable candidate manifest pins the new adapter. No change to the original Policy Memory, G16.9R or report writer.
+
+23/23 targeted Cloud fixture tests passed, including 11 new cases. Sparse imports and source bindings passed. The [Windows check](../../.github/genesis/g21_owned_lock.py) requires a verified Graphify parent and marker-only request. One standard public windows-2022 job, 30 minutes maximum, no retry. Require exclusive refusal on the newly created file, unchanged metadata, one original lock/unlock and all post-unlock predicates from the existing observer. No inference, model, report or release downloads. Lock-only success cannot qualify report export, retention or the complete lifecycle.
+
 ## G21.1R — Policy Memory lock diagnostic (2026-12-31)
 
 Anchor `a2b88c99c1b0e74417e145247d63fd20bd73a4d0`. [Run 52821197123](GENESIS-G21.1R-POLICY-LIFECYCLE-EVIDENCE.json) established cleanup PASS (18/18) but its log stops at `HOLD_LOCK_IDENTITY` before export. Reuse 844/844 scoped checks, 12 storage fixtures, prior Windows passes and G01/G02. No replay. G01, G15 and G21 remain open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) is separate.

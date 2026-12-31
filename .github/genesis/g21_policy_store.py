@@ -46,8 +46,32 @@ class PolicyACL(WindowsACL):
             self.free(sd)
         self.verify(path, True)
 
+    def create_empty_lock(self, folder):
+        """Create only. The original PolicyMemory writer alone initializes the byte."""
+        import msvcrt
+        self.verify(folder, True)
+        path = folder / LOCK
+        safe_chain(path)
+        # Explicit TokenUser owner, protected single non-inheriting full-access ACE.
+        sd, attrs = self.attributes(False)
+        try:
+            # GENERIC_READ, share READ|WRITE (deny DELETE), CREATE_NEW, NORMAL.
+            handle = self.create(str(path), 0x80000000, 3, C.byref(attrs), 1, 0x80, None)
+            if handle in (None, C.c_void_p(-1).value):
+                if C.get_last_error() in (80, 183):
+                    raise FileExistsError("HOLD_POLICY_LOCK_EXISTS")
+                raise OSError("HOLD_POLICY_LOCK_CREATE")
+        finally:
+            self.free(sd)
+        try:
+            return msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+        except BaseException:
+            self.close(handle)
+            raise
+
     def verify_data(self, path):
-        # Original lock and report writers inherit the private directory's single ACE.
+        # The report can inherit the private directory's single ACE. Locks must
+        # additionally pass the original protected-file verifier in Store.
         # Credential files still use the original protected-file verifier.
         safe_chain(path)
         owner, dacl, sd = C.c_void_p(), C.c_void_p(), C.c_void_p()
@@ -88,6 +112,9 @@ def read_entry(path, acl, limit):
 
 class Store:
     def __init__(self, workspace, *, create=False):
+        self.lock_fd = None
+        self.lock_identity = None
+        self.creator = create
         self.root, self.path = locations(workspace)
         self.acl = PolicyACL()
         self.acl.verify(workspace.parent, True)
@@ -111,6 +138,47 @@ class Store:
         need(len(names) == count and (not count or LOCK in names), "HOLD_POLICY_INVENTORY")
         return names
 
+    def prepare_lock(self):
+        need(self.creator and self.lock_fd is None and self.lock_identity is None,
+             "HOLD_POLICY_LOCK_SCOPE")
+        self.inventory(0)
+        self.lock_fd = self.acl.create_empty_lock(self.path)
+        try:
+            created = signature(os.fstat(self.lock_fd))
+            need(created[2] == 0, "HOLD_POLICY_LOCK_NOT_EMPTY")
+            self.lock_identity = created[:2]
+            self.check_lock(0)
+        except BaseException:
+            self.close_lock()
+            raise
+
+    def check_lock(self, size):
+        need(self.lock_fd is not None and size in (0, 1), "HOLD_POLICY_LOCK_SCOPE")
+        self.inventory(1)
+        path = self.path / LOCK
+        self.acl.verify(path, False)
+        held = signature(os.fstat(self.lock_fd))
+        need(held[:2] == self.lock_identity and held[2] == size
+             and signature(path.lstat()) == held, "HOLD_POLICY_LOCK_OBJECT")
+        if size == 0:
+            self.acl.verify_data(path)
+            need(os.read(self.lock_fd, 1) == b"" and signature(os.fstat(self.lock_fd)) == held
+                 and signature(path.lstat()) == held, "HOLD_POLICY_LOCK_NOT_EMPTY")
+        return held
+
+    def completed_lock(self):
+        # Size and mtime legitimately change when _locked initializes the byte.
+        held = self.check_lock(1)
+        raw, record = read_entry(self.path / LOCK, self.acl, 1)
+        need(raw == b"0", "HOLD_POLICY_LOCK")
+        need(record[0] == held == self.check_lock(1), "HOLD_POLICY_LOCK_CHANGED")
+        return record
+
+    def close_lock(self):
+        if self.lock_fd is not None:
+            fd, self.lock_fd = self.lock_fd, None
+            os.close(fd)
+
     def seal(self, snapshot):
         # Private pipe only. Bind the parent's independently opened files to the
         # exact directory and objects observed by the controller at export.
@@ -119,6 +187,7 @@ class Store:
     def snapshot(self, result=None):
         names = self.inventory(2)
         report = self.path/next(n for n in names if n != LOCK)
+        self.acl.verify(self.path/LOCK, False)
         lock, lock_id = read_entry(self.path/LOCK, self.acl, 1)
         need(lock == b"0", "HOLD_POLICY_LOCK")
         raw, report_id = read_entry(report, self.acl, product.export.MAX_REPORT)
@@ -183,12 +252,20 @@ def scoped_controller(base):
             with self.lock:
                 need(self.store is not None and not self.used and self.config["policy"] == self.store.path
                      and not body.get("stream") and body.get("role") == "Rapid", "HOLD_POLICY_TURN")
-                self.store.inventory(0)
                 self.used = True
-                return super().generate(body)
+                self.evidence = "HOLD_LOCK_IDENTITY"
+                self.store.prepare_lock()
+                try:
+                    return super().generate(body)
+                finally:
+                    # An admitted turn owns the handle through asynchronous observation.
+                    if not self.busy():
+                        self.store.close_lock()
 
         def close(self):
             status = super().close()
+            if self.store is not None:
+                self.store.close_lock()
             print("G211R_POLICY_STORAGE " + json.dumps({"status":self.evidence,"seal":self.seal}), flush=True)
             return status
 
@@ -200,15 +277,15 @@ def scoped_controller(base):
                 return self._record(config, result)
             except (OSError, ValueError, TypeError, KeyError, AttributeError):
                 return self.evidence
+            finally:
+                self.store.close_lock()
 
         def _record(self, config, result):
             need(config["policy"] == self.store.path and result["policy"]["storage_verified"] is True
                  and result["policy"]["status"] == "MISS" and result["volume_sha256"] == self.volume,
                  "HOLD_POLICY_LOOKUP")
             self.evidence = "HOLD_LOCK_IDENTITY"
-            self.store.inventory(1)
-            raw, before = read_entry(self.store.path/LOCK, self.store.acl, 1)
-            need(raw == b"0", "HOLD_POLICY_LOCK")
+            before = self.store.completed_lock()
             self.evidence = "HOLD_EXPORT"
             outcome = super()._observe(config, result)
             need(outcome == "OBSERVATION_SAVED_NOT_PROMOTED", "HOLD_POLICY_EXPORT")
