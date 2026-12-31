@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Stable First · G00 offline preparation
+
+From `3055ccc48cae18a42c6b1c581dee00a11890e7c4`. [Generator and CPU projection checks](G21-CLOUD-WORKLOAD.md), [plan hashes](G21-CLOUD-WORKLOAD.json), 18/18 focused Cloud methods. Six calibration blocks, 24 paired evaluation blocks planned, 240 transactions per arm. Unchanged G00 v1, N3 b=3 HOLD_CONTRACT_COLLISION. No measurement, 0/24 valid pairs. Real adapter bindings, oracle, calibrated controls and independent review remain open. No Windows, CI or inference. No new indexed input. Genesis 19/22 (86.4%).
+
 ## Stable First · Windows CPU preparation
 
 Owner anchor `9208f9e18e3259d96b1483917e09d40a6800d35c`. [Acceptance matrix and rollback](STABLE-WINDOWS-CPU.md) separate RC portability, CPU safety, independently reviewed G21 and deferred physical qualification. 897 remains a single-turn Actions qualification target. No authorization to replace its private root or promote it. Preserve all earlier evidence and integrated HOLD below. [Prospective N3 proposal](G00-N3-PROPOSAL.md) only. Frozen b=3 still produces (13,13). Cloud only, Graphify G01/G02 FRESH 808/999, no Windows, CI, spend request or release. Billing unknown. Genesis 19/22 (86.4%), G01/G15/G21 open.
