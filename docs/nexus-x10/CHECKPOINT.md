@@ -10,6 +10,14 @@ The owner authorized as many technically necessary jobs as required for this Win
 
 Require exact lineage and remote Graphify readback before the marker. Accept only the explicit fixture after checking the original writer, protected TokenUser owner and ACE, object identity, stable digest and bytes, atomic visibility, collision refusal and final inventory. Record the first unconfirmed stage on HOLD. Do not promote a fixture to measured evidence.
 
+### ARCHITECT ESCALATION — report fixture setup HOLD
+
+[Run 52920683072, job 163839750495](https://github.com/AcoBenny/BCE-Studio/actions/runs/52920683072/job/163839750495) failed at `ssd_medium_unconfirmed`. [Sanitized receipt](GENESIS-G21.1R-REPORT-SCOPE-EVIDENCE.json), blob `b3595ce7f2067861beb96fce0fcb5d43d39f2c41`. One standard public Windows job for this stage, attempt 1, no retry and zero artifacts. Source `e036e4cafd7b9d49f8cd175a3bf02d94c046d930`, Graphify parent `5c68a5a50ed539d10b2c8d224e2cdc4be6297871`, marker `d77f17f54c8c6da12ff099eea5627b0843c2edc9`. GitHub readback passed before the marker. Graphify G01/G02 FRESH with 808/994 admitted files, receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `233070523d872045ee77baf60ef4ecd30e01c184`. No paid operation requested. Cumulative billing unverified.
+
+Lineage passed. The [granular diagnostic](../../.github/genesis/g21_report_qualification.py#L98-L117) identified the first false condition in [require_ssd](../../.github/genesis/g21_policy_store.py#L379-L385). The discovered medium did not equal SSD. Later CPU and volume checks short-circuited. Neither exporter ran. The normalized value could be HDD or UNKNOWN. [Discovery](../ann/hardware_discovery.py#L213-L230) uses a unique volume to disk to physical disk association. [Command failure or timeout](../ann/hardware_discovery.py#L34-L44), missing or ambiguous association and an unrecognized MediaType can all leave [UNKNOWN](../ann/hardware_discovery.py#L272-L292). No one mechanism is proved. A native volume identity alone cannot establish medium. An SSD pass on a different runner cannot qualify this one.
+
+Two attempts stopped in report setup. The first receipt cannot identify its subpredicate. Preserve all prior scoped passes. Pause this path for independent analysis before any further job. Decide how to distinguish a non-SSD from unavailable discovery evidence using the same probe, without weakening the SSD, ACL or identity gates. Retain the fixture-only acceptance boundary. No automatic replay, hardware substitution or inference.
+
 ## G21.1R — isolated report ownership and export fixture (2026-12-31)
 
 Anchor `e3543c2a60b05d2ba1e8d1e62bd456672807ba17`. Retain the 844/844 scoped checks, 23 targeted fixtures and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). G01/G15/G21 stay open at 19/22 (86.4%). Real observation custody, complete lifecycle and [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remain HOLD.

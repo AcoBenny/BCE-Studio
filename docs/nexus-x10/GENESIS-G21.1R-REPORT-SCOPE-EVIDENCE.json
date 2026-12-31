@@ -1,0 +1,49 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "bc37430ebbf7d07935ccd8ba7096a47f9d722477",
+  "source": "e036e4cafd7b9d49f8cd175a3bf02d94c046d930",
+  "graph_parent": "5c68a5a50ed539d10b2c8d224e2cdc4be6297871",
+  "marker": "d77f17f54c8c6da12ff099eea5627b0843c2edc9",
+  "run": 52920683072,
+  "job": 163839750495,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52920683072/job/163839750495",
+  "runner": "windows-2022",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "scope": "Model-free report fixture setup only. No inference. Neither export was reached.",
+  "previous": {
+    "run": 52915766778,
+    "first_failure": "scope_ssd",
+    "exact_predicate": "unknown"
+  },
+  "diagnostic_commit": "9bf7071599fece3c5284b1014382a7065f600bd3",
+  "receipts": {
+    "G211R_REPORT_LINEAGE": "PASS",
+    "G211R_REPORT": {
+      "candidate": {},
+      "checks": [],
+      "decision": "HOLD",
+      "first_failure": "ssd_medium_unconfirmed",
+      "fixture": "BCE-G211R-EXPORT-TEST-ONLY-1",
+      "original": {}
+    }
+  },
+  "predicate": {
+    "source": ".github/genesis/g21_policy_store.py#L382",
+    "expression": "host[\"storage\"][\"medium\"] == \"SSD\"",
+    "result": false,
+    "discovery": "The normalized medium can be HDD or UNKNOWN. The receipt does not distinguish them.",
+    "unreached": [
+      "CPU identity guard",
+      "volume identity guard",
+      "volume match guard",
+      "original and candidate fixture exports"
+    ]
+  },
+  "decision": "ARCHITECT ESCALATION",
+  "reason": "Two separate attempts blocked at report setup. Only the second identified the medium check. No further job launched."
+}
