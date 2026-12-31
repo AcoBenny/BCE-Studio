@@ -10,6 +10,14 @@ Only the [experimental adapter](../../.github/genesis/g21_policy_store.py) chang
 
 The [fixture](../../.github/genesis/g21_report_qualification.py) has its own test schema and no inference data. It calls the original exporter directly in a separate private control folder and compares candidate publication with the same test envelope. It never routes test data through measured history. One standard public windows-2022 job after Graphify readback, 30 minutes maximum, no retry or artifact upload. No inference, model acquisition or release changes. Cloud passed 12 focused export tests and 23 adapter fixtures with filesystem and ACL test boundaries. The Windows result is independent.
 
+### Windows result — setup HOLD, neither exporter reached
+
+[Run 52915766778, job 163823780071](https://github.com/AcoBenny/BCE-Studio/actions/runs/52915766778/job/163823780071) ended in failure on attempt 1. [Sanitized receipt](GENESIS-G21.1R-REPORT-EXPORT-EVIDENCE.json), blob `ffdcf603e8649e923103f6a3044e2ec85f0b07c3`. One standard Windows job, zero artifacts, no retry. Source `7d12112a65d1011b55f6c05d17ba475c93837ce9`, Graphify parent `8274813c8f25049f6051b8232f4bd3fcdb1f7020`, marker `ec5395dc4296df6cfd5d234533f98bfea49ff3fa`. GitHub readback passed before the marker. Graphify G01/G02 FRESH with 808/993 files, receipt blobs `2dce2f69d8dcd1cd7ad700a48ca736601487795b` and `03510983df37b484cf1c73d3b26983c4dad26692`. Cloud verified the disposable inventory separately.
+
+Lineage passed. The [executed runner](https://github.com/AcoBenny/BCE-Studio/blob/ec5395dc4296df6cfd5d234533f98bfea49ff3fa/.github/genesis/g21_report_qualification.py#L98-L118) reported `scope_ssd` with no completed checks and empty control and candidate results. The label also covers private workspace creation, the mutation guard, control directory and envelope construction. Neither a specific SSD failure nor a report owner mismatch can be inferred. No Windows claim for report ACLs, identity, integrity or atomicity.
+
+After the job, `9bf7071599fece3c5284b1014382a7065f600bd3` split the setup labels and added two Cloud tests (14/14 report tests total). No new host probe, job or marker. The private helpers are outside Graphify's admitted inventory and the refresh confirmed it was unchanged. The one-shot workflow remains pinned to the executed revision. Next use a separately authorized fixture run with fresh lineage and the granular setup checks. Keep the SSD guard and all original checks. Full lifecycle and native cancellation remain HOLD.
+
 ## G21.1R — explicit lock ownership in the experimental candidate (2026-12-31)
 
 Anchor `555689b074b93bdb462f244c32954480e76dbbfb`. [Run 52906939449](GENESIS-G21.1R-POLICY-LOCK-EVIDENCE.json) isolated `lock.owner_sid`. Preserve the 844/844 scoped checks and previous owner cleanup PASS. G01, G15 and G21 stay open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.
