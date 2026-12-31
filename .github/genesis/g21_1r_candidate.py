@@ -19,7 +19,7 @@ CANDIDATE_GATEWAY_SHA = "fba98858028736be4c9a4a85e9fc97c41225d72500e6d3a044dd7e9
 
 POLICY_SOURCE = ".github/genesis/g21_policy_store.py"
 POLICY = "docs/nexus-x10/genesis/g21_policy_store.py"
-POLICY_SHA = "75d0dd3fc57b9904a19b189c3a495e5a7b0522f1ed1566a2bef77a9b1d8e9441"
+POLICY_SHA = "ed3786ac96130ab438b48f66b809f89e5edffdc9bf563e75257cc3e00bfd353c"
 POLICY_GATEWAY_SHA = "138648a305247ea4e299e2324085257ca211a40217246970c0a5dcd7c7e06386"
 BINDING = b"from g21_policy_store import scoped_controller\nController = scoped_controller(Controller)\n"
 

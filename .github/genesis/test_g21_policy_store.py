@@ -30,6 +30,21 @@ class FixtureACL(ps.WindowsACL):
     def create_empty_lock(self, folder):
         return os.open(folder/ps.LOCK, os.O_CREAT | os.O_EXCL | os.O_RDONLY, 0o600)
 
+    def create_report(self, stage):
+        self.stage = stage
+        return os.open(stage, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600)
+
+    def report_security(self, fd):
+        # Linux fixture for the descriptor boundary only.
+        return dict.fromkeys(("owner_sid","dacl_present","protected","single_ace","allow",
+                              "explicit","size","full_access","trustee"), True)
+
+    def publish_report(self, fd, target):
+        # Fixture no-replace semantics only. Windows uses a handle rename.
+        ps.need(ps.signature(os.fstat(fd)) == ps.signature(self.stage.lstat()), "fixture identity")
+        os.link(self.stage, target)
+        self.stage.unlink()
+
     def verify_data(self, path):
         self.verify(path, False)
 

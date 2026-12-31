@@ -1,5 +1,15 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## G21.1R — isolated report ownership and export fixture (2026-12-31)
+
+Anchor `e3543c2a60b05d2ba1e8d1e62bd456672807ba17`. Retain the 844/844 scoped checks, 23 targeted fixtures and [PASS_LOCK_ONLY](GENESIS-G21.1R-EXPLICIT-LOCK-EVIDENCE.json). G01/G15/G21 stay open at 19/22 (86.4%). Real observation custody, complete lifecycle and [native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remain HOLD.
+
+[Controller._observe](../ann/product_controller.py#L442-L461) records measured history only after host/volume/SSD and count checks. [export_report](../ann/local_preflight.py#L107-L123) validates a digest and size but opens the final UUID name with os.open and O_EXCL before writing. Like the original lock, this gives no explicit Windows TokenUser owner or protected file descriptor. Exclusive creation prevents replacement but the final name is visible during the write.
+
+Only the [experimental adapter](../../.github/genesis/g21_policy_store.py) changes publication. Isolated function globals keep the original controller and exporter code and avoid changing shared modules. Use CREATE_NEW with an explicit TokenUser descriptor for a private sibling stage. Retain the creation handle, flush the original serialization, verify the held identity, protected DACL, ACE, digest and envelope. Rename by handle in the same directory without replacement. Reopen, revalidate security, compare identities and bytes, and bind the published record to the controller snapshot. No ACL changes or cleanup of unknown data.
+
+The [fixture](../../.github/genesis/g21_report_qualification.py) has its own test schema and no inference data. It calls the original exporter directly in a separate private control folder and compares candidate publication with the same test envelope. It never routes test data through measured history. One standard public windows-2022 job after Graphify readback, 30 minutes maximum, no retry or artifact upload. No inference, model acquisition or release changes. Cloud passed 12 focused export tests and 23 adapter fixtures with filesystem and ACL test boundaries. The Windows result is independent.
+
 ## G21.1R — explicit lock ownership in the experimental candidate (2026-12-31)
 
 Anchor `555689b074b93bdb462f244c32954480e76dbbfb`. [Run 52906939449](GENESIS-G21.1R-POLICY-LOCK-EVIDENCE.json) isolated `lock.owner_sid`. Preserve the 844/844 scoped checks and previous owner cleanup PASS. G01, G15 and G21 stay open at 19/22 (86.4%). [Native cancellation](GENESIS-G21.1R-NATIVE-CANCEL-CONTRACT.md) remains separate.

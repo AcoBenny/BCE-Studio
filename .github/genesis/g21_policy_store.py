@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import stat
 import struct
+from types import FunctionType, SimpleNamespace
 
 from portable_acl import ACL, WindowsACL
 from portable_manifest import need, safe_chain, unique
@@ -69,10 +70,73 @@ class PolicyACL(WindowsACL):
             self.close(handle)
             raise
 
+    def create_report(self, stage):
+        import msvcrt
+        safe_chain(stage)
+        self.verify(stage.parent, True)
+        sd, attrs = self.attributes(False)
+        try:
+            # GENERIC_READ | GENERIC_WRITE | DELETE, share READ only, CREATE_NEW.
+            handle = self.create(str(stage), 0xc0010000, 1, C.byref(attrs), 1, 0x80, None)
+            need(handle not in (None, C.c_void_p(-1).value), "HOLD_REPORT_CREATE")
+        finally:
+            self.free(sd)
+        try:
+            return msvcrt.open_osfhandle(handle, os.O_RDWR | os.O_BINARY)
+        except BaseException:
+            self.close(handle)
+            raise
+
+    def report_security(self, fd):
+        """Read the actual open object. Only booleans leave this check."""
+        import msvcrt
+        ptr = C.c_void_p
+        pp = C.POINTER(ptr)
+        get = self.a.GetSecurityInfo
+        get.argtypes = [W.HANDLE, C.c_int, W.DWORD, pp, pp, pp, pp, pp]
+        get.restype = W.DWORD
+        owner, dacl, sd = ptr(), ptr(), ptr()
+        status = get(msvcrt.get_osfhandle(fd), 1, 5, C.byref(owner), None,
+                     C.byref(dacl), None, C.byref(sd))
+        need(status == 0 and sd, "HOLD_REPORT_SECURITY")
+        try:
+            flags, rev = W.WORD(), W.DWORD()
+            need(owner and dacl and self.control(sd,C.byref(flags),C.byref(rev)),
+                 "HOLD_REPORT_DESCRIPTOR")
+            count = C.cast(dacl,C.POINTER(ACL)).contents.count
+            checks = dict(owner_sid=self.string_sid(owner) == self.sid,
+                          dacl_present=bool(flags.value & 4), protected=bool(flags.value & 0x1000),
+                          single_ace=count == 1)
+            if count == 1:
+                ace = ptr()
+                need(self.ace(dacl,0,C.byref(ace)) and ace, "HOLD_REPORT_ACE")
+                kind, inherit, size, mask = struct.unpack("<BBHI",C.string_at(ace,8))
+                checks.update(allow=kind == 0, explicit=inherit == 0, size=size >= 20,
+                              full_access=mask == 0x1f01ff,
+                              trustee=kind == 0 and size >= 20 and self.string_sid(ace.value+8) == self.sid)
+            return checks
+        finally:
+            self.free(sd)
+
+    def publish_report(self, fd, target):
+        """FileRenameInfo on the validated handle, same directory, no replacement."""
+        import msvcrt
+        class Rename(C.Structure):
+            _fields_ = [("flags",W.DWORD),("root",W.HANDLE),("length",W.DWORD),("name",W.WCHAR*1)]
+        raw = str(target).encode("utf-16-le")
+        buf = C.create_string_buffer(C.sizeof(Rename)+len(raw))
+        info = Rename.from_buffer(buf)
+        info.flags, info.root, info.length = 0, None, len(raw)
+        C.memmove(C.addressof(buf)+Rename.name.offset, raw, len(raw))
+        rename = self.k.SetFileInformationByHandle
+        rename.argtypes = [W.HANDLE,C.c_int,C.c_void_p,W.DWORD]
+        rename.restype = W.BOOL
+        if not rename(msvcrt.get_osfhandle(fd),3,buf,C.sizeof(buf)):
+            if C.get_last_error() in (80,183):
+                raise FileExistsError("HOLD_REPORT_EXISTS")
+            raise OSError("HOLD_REPORT_RENAME")
+
     def verify_data(self, path):
-        # The report can inherit the private directory's single ACE. Locks must
-        # additionally pass the original protected-file verifier in Store.
-        # Credential files still use the original protected-file verifier.
         safe_chain(path)
         owner, dacl, sd = C.c_void_p(), C.c_void_p(), C.c_void_p()
         status = self.security_info(str(path), 1, 5, C.byref(owner), None, C.byref(dacl), None, C.byref(sd))
@@ -108,6 +172,104 @@ def read_entry(path, acl, limit):
         need(signature(os.fstat(f.fileno())) == before, "HOLD_POLICY_CHANGED")
     need(len(raw) == before[2] and signature(path.lstat()) == before, "HOLD_POLICY_CHANGED")
     return raw, (before, hashlib.sha256(raw).digest())
+
+
+def isolated(function, **bindings):
+    # The pinned functions have module globals and no closures. Keep their exact
+    # code objects and all checks. Never patch os or a shared module, even briefly.
+    need(function.__closure__ is None, "HOLD_REPORT_BINDING")
+    return FunctionType(function.__code__, dict(function.__globals__, **bindings),
+                        function.__name__, function.__defaults__)
+
+
+def validate_envelope(raw, expected):
+    value = json.loads(raw, object_pairs_hook=unique)
+    need(type(value) is dict and set(value) == {"report","sha256"}
+         and value["sha256"] == product.h.identity(value["report"])
+         and value == expected, "HOLD_REPORT_ENVELOPE")
+
+
+class ReportPublisher:
+    """One bounded export in a newly owned store. No adoption or failed-stage cleanup."""
+    def __init__(self, store):
+        need(store.creator, "HOLD_REPORT_SCOPE")
+        self.store = store
+        self.acl = store.acl
+        self.path = store.path
+        self.fd = self.target = self.stage = None
+        self.phase = "writer"
+        self.synced = self.published = False
+        self.checks = {}
+        self.record = None
+
+    def open_stage(self, path, flags, mode):
+        need(self.target is None and path.parent == self.path and REPORT.fullmatch(path.name)
+             and flags == os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os,"O_BINARY",0)
+             and mode == 0o600, "HOLD_REPORT_OPEN")
+        self.phase = "stage_create"
+        self.target = path
+        self.stage = path.with_suffix(".part")
+        self.fd = self.acl.create_report(self.stage)
+        self.created = signature(os.fstat(self.fd))
+        need(self.created[2] == 0, "HOLD_REPORT_EMPTY")
+        self.phase = "stage_write"
+        return os.dup(self.fd)
+
+    def sync(self, fd):
+        need(signature(os.fstat(fd))[:2] == self.created[:2], "HOLD_REPORT_WRITE_HANDLE")
+        self.phase = "stage_flush"
+        os.fsync(fd)
+        self.synced = True
+
+    def verify_stage(self, envelope, expected_names):
+        self.phase = "stage_inventory"
+        self.acl.verify(self.path, True)
+        need(self.acl.identity(self.path)[:2] == self.store.directory, "HOLD_REPORT_DIRECTORY")
+        pending = set(expected_names) | {self.stage.name}
+        with os.scandir(self.path) as entries:
+            for entry in entries:
+                need(entry.name in pending, "HOLD_REPORT_RESIDUE")
+                pending.remove(entry.name)
+        need(not pending, "HOLD_REPORT_MISSING")
+        self.phase = "stage_security"
+        self.checks = self.acl.report_security(self.fd)
+        need(len(self.checks) == 9 and all(self.checks.values()), "HOLD_REPORT_ACL")
+        self.phase = "stage_identity"
+        written = signature(os.fstat(self.fd))
+        need(written[:2] == self.created[:2] and 0 < written[2] <= product.export.MAX_REPORT,
+             "HOLD_REPORT_IDENTITY")
+        os.lseek(self.fd, 0, os.SEEK_SET)
+        raw = os.read(self.fd, product.export.MAX_REPORT+1)
+        need(len(raw) == written[2] and signature(os.fstat(self.fd)) == written,
+             "HOLD_REPORT_STABILITY")
+        self.phase = "stage_integrity"
+        validate_envelope(raw, envelope)
+        return raw
+
+    def export_report(self, envelope, folder):
+        need(folder == self.path and self.target is None, "HOLD_REPORT_SCOPE")
+        names = self.store.inventory(1 if self.store.lock_fd is not None else 0)
+        io = SimpleNamespace(O_WRONLY=os.O_WRONLY, O_CREAT=os.O_CREAT, O_EXCL=os.O_EXCL,
+                             O_BINARY=getattr(os,"O_BINARY",0), fdopen=os.fdopen,
+                             open=self.open_stage, fsync=self.sync)
+        try:
+            target = isolated(product.export.export_report, os=io)(envelope, folder)
+            need(self.synced and target == self.target, "HOLD_REPORT_SYNC")
+            raw = self.verify_stage(envelope, names)
+            self.phase = "handle_rename"
+            self.acl.publish_report(self.fd, self.target)
+            self.published = True
+        finally:
+            if self.fd is not None:
+                fd, self.fd = self.fd, None
+                os.close(fd)
+        self.phase = "published_acl"
+        self.acl.verify(target, False)
+        self.phase = "published_integrity"
+        final, self.record = read_entry(target, self.acl, product.export.MAX_REPORT)
+        need(final == raw and self.record[0][:2] == self.created[:2], "HOLD_REPORT_PUBLISHED")
+        self.phase = "complete"
+        return target
 
 
 class Store:
@@ -190,6 +352,7 @@ class Store:
         self.acl.verify(self.path/LOCK, False)
         lock, lock_id = read_entry(self.path/LOCK, self.acl, 1)
         need(lock == b"0", "HOLD_POLICY_LOCK")
+        self.acl.verify(report, False)
         raw, report_id = read_entry(report, self.acl, product.export.MAX_REPORT)
         data = json.loads(raw, object_pairs_hook=unique)
         row = data["report"]
@@ -287,11 +450,15 @@ def scoped_controller(base):
             self.evidence = "HOLD_LOCK_IDENTITY"
             before = self.store.completed_lock()
             self.evidence = "HOLD_EXPORT"
-            outcome = super()._observe(config, result)
+            need(super()._observe is product.Controller._observe, "HOLD_OBSERVER_BINDING")
+            publisher = ReportPublisher(self.store)
+            outcome = isolated(super()._observe, export=publisher)(config, result)
             need(outcome == "OBSERVATION_SAVED_NOT_PROMOTED", "HOLD_POLICY_EXPORT")
             self.evidence = "HOLD_REPORT_CUSTODY"
             retained = self.store.snapshot(result)
             need(retained[0] == before, "HOLD_POLICY_LOCK_CHANGED")
+            need(publisher.published and retained[1] == publisher.target.name
+                 and retained[2] == publisher.record, "HOLD_POLICY_REPORT_CHANGED")
             self.seal = self.store.seal(retained)
             self.evidence = "SSD_LOOKUP_AND_EXPORT_VERIFIED"
             return outcome
