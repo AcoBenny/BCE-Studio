@@ -1,0 +1,140 @@
+{
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "anchor": "579d62df6461abcb949d783875a38032a26cfc35",
+  "source": "84b9172d85f540a08c2be1a09ba8d4f68f6c5ca9",
+  "graph_parent": "871c5eeb3584611d95c98943be4f866fb1346887",
+  "marker": "4374eeaeb4d6dd1c238f25be216e14f14844e945",
+  "workflow": ".github/workflows/genesis-g21-1r-independent.yml",
+  "run": 52922690422,
+  "job": 163846345685,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/52922690422/job/163846345685",
+  "runner": "windows-2022",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "success",
+  "artifacts": 0,
+  "scope": "Isolated temporary export test only. No measured data, model, inference, PolicyMemory lookup, promotion or retention qualification.",
+  "fixture_flags": {
+    "test_only": true,
+    "authority": false,
+    "policy_promotion": false
+  },
+  "new_cloud_tests": {
+    "passed": 17,
+    "total": 17
+  },
+  "graphify": {
+    "G01": {
+      "files": 808,
+      "receipt_blob": "2dce2f69d8dcd1cd7ad700a48ca736601487795b"
+    },
+    "G02": {
+      "files": 995,
+      "receipt_blob": "58f68aab26e894a183e522e029e0e0331e711744"
+    }
+  },
+  "receipts": {
+    "G211R_REPORT_LINEAGE": "PASS",
+    "G211R_INDEPENDENT": {
+      "FULL_LIFECYCLE": {
+        "decision": "HOLD",
+        "inference": "HOLD",
+        "native_cancellation": "HOLD",
+        "observation": "HOLD",
+        "retention": "HOLD"
+      },
+      "PRODUCT_STORAGE_ELIGIBILITY": {
+        "decision": "HOLD",
+        "reason": "PRODUCT_SCOPE_UNTESTED"
+      },
+      "REPORT_FIXTURE": {
+        "candidate": {
+          "security_after": {
+            "allow": true,
+            "dacl_present": true,
+            "explicit": true,
+            "full_access": true,
+            "owner_sid": true,
+            "protected": true,
+            "single_ace": true,
+            "size": true,
+            "trustee": true
+          },
+          "security_before": {
+            "allow": true,
+            "dacl_present": true,
+            "explicit": true,
+            "full_access": true,
+            "owner_sid": true,
+            "protected": true,
+            "single_ace": true,
+            "size": true,
+            "trustee": true
+          },
+          "visible": {
+            "empty": false,
+            "writer_return": false
+          }
+        },
+        "checks": [
+          "host_guard",
+          "local_private_directories",
+          "single_discovery",
+          "mutation_guard",
+          "native_volume_match",
+          "isolated_test_only",
+          "original_visibility",
+          "original_characterization",
+          "candidate_export",
+          "atomic_handle_publication",
+          "stable_identity_acl_digest_bytes",
+          "collision_no_replace",
+          "exact_inventory",
+          "exclusive_reopen_and_close"
+        ],
+        "decision": "PASS_REPORT_FIXTURE_ONLY",
+        "first_failure": "NONE",
+        "fixture": "BCE-G211R-EXPORT-TEST-ONLY-1",
+        "original": {
+          "admitted": false,
+          "security": {
+            "allow": true,
+            "dacl_present": true,
+            "explicit": false,
+            "full_access": true,
+            "owner_sid": false,
+            "protected": false,
+            "single_ace": true,
+            "size": true,
+            "trustee": true
+          },
+          "visible": {
+            "empty": true,
+            "writer_return": true
+          }
+        }
+      },
+      "STORAGE_DIAGNOSTIC": {
+        "command": "JSON",
+        "cpu_identity": true,
+        "decision": "PASS",
+        "disks": "ONE",
+        "media_type": "SSD",
+        "medium": "SSD",
+        "native_match": true,
+        "native_volume": true,
+        "physical": "ONE",
+        "storage_calls": 1,
+        "volume_identity": true
+      }
+    }
+  },
+  "limits": [
+    "The native volume match concerns the fixture and its root only. No productive store or model parent was verified.",
+    "No inference about the disk in run 52915766778 or 52920683072.",
+    "Public standard runner. No paid operation requested. Cumulative billing unverified."
+  ]
+}
