@@ -10,6 +10,8 @@ import g21_portable_candidate as c
 class Delivery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not os.environ.get("BCE_TEST_G169R_ZIP"):
+            raise unittest.SkipTest("External archive unavailable. Delivery remains HOLD.")
         cls.base = Path(os.environ["BCE_TEST_G169R_ZIP"])
         cls.tmp = cls.enterClassContext(tempfile.TemporaryDirectory())
         cls.root = Path(cls.tmp)/"other distribution"
