@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Corrected Windows qualification · preparation
+
+From `67299c964c5afe84994f8a17b3abdc114aa1e4d2`. One separately authorized public windows-2022 x64 job, maximum 30 minutes. Use both corrected external readers and the existing 901 manifest. Bind a new single-use marker to the exact source and verified Graphify parent. Model only after verified materialization. At most three CPU requests and one authenticated cancellation. No retry or release. RC and Stable HOLD pending evidence.
+
 ## Sprint 3/3 · HOLD_LINEAGE · HOLD_RC · HOLD_STABLE
 
 [Two sanitized attempts](PORTABLE-CPU-DELIVERY-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md) · [Current external plan](PORTABLE-CPU-DELIVERY-PLAN.json). Reuse previous results separately. The [first job](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130125353/job/164524508908) identified the archive lstat/fstat ctime mismatch. After a focused external fix the [second job](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130509990/job/164525728717) stopped earlier, during lineage. No inner site was logged. Both authorizations consumed. No retry, artifact, model, SSD observation, service or inference. Billing unverified, no paid request.

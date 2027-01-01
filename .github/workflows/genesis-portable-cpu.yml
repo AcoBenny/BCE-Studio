@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu-birthtime.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-corrected.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-BIRTHTIME')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-CORRECTED')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,7 +30,7 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = 'c787192077103f4f61feaed0b045f9cad3f56ce2'
+          base = '67299c964c5afe84994f8a17b3abdc114aa1e4d2'
           source = 'd24d51cb733d600d963902844037b94882ad5374'
           manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
           plan = '234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73'
@@ -38,7 +38,7 @@ jobs:
           operator = '593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu-birthtime.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-corrected.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -196,6 +196,12 @@ jobs:
                       label = names.get(tb.tb_frame.f_code.co_filename.casefold())
                       if label:
                           stack.append([label,tb.tb_lineno])
+                      if label=='launcher' and tb.tb_frame.f_code.co_name=='read_pin':
+                          views = tb.tb_frame.f_locals
+                          if 'opened' in views:
+                              fields = ('device','file','links','mode','size','birth','mtime')
+                              diff = [k for k,a,b in zip(fields,views['named'][0],views['opened'][0]) if a!=b]
+                              print('BCE901_PIN_DIFFERENCES='+json.dumps(diff),flush=True)
                       tb = tb.tb_next
                   kind = {ValueError:'CHECK',KeyError:'KEY',AttributeError:'ATTRIBUTE',
                           subprocess.TimeoutExpired:'TIMEOUT',subprocess.CalledProcessError:'PROCESS',
