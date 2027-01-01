@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · independent copy check
+
+From `80fd5794901cdc8427cc22a1d048291656743946`. The [validator](../../.github/genesis/g21_archive_review.py) compares a stopped source with a separately pinned copy and validates every registration prefix, original object identities, strict CPU report schema, ACL boundaries, exact bytes and stable inventories. 26/26 focused filesystem fixtures passed including actual 31 and 32 report cases, same-byte substitution, tampering, foreign entries, interruptions and refusal of promotion. Synthetic data only. No user export, no discovery, mutation, CI, Windows, model or paid request. Recovery routing and disposition next. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G21 0/24. RC and Stable HOLD.
+
 ## Portable CPU · preservation boundary
 
 From `422f25fd9c836ac8e32b643a857e89d9737ee060`. [Archive contract](PORTABLE-CPU-ARCHIVE.md) fixes the eligibility of original lock bytes, bounded DPAPI registrations and advisory reports. Excludes credentials, sessions and the live guard. Independent tip and copy pins required. Eight focused Cloud tests passed on generation reuse, order, quotas and malformed envelopes. Source and copy integration next. Unchanged 901 manifest and qualification inputs. No archive export, Windows, CI, spend request or mutation of retained data. SSD PARK, RC and Stable HOLD. Genesis 19/22 (86.4%), G21 0/24. Graphify 808/999 inputs unchanged.
