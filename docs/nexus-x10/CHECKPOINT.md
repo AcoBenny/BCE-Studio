@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · retention and recovery readiness
+
+Base `422f25fd9c836ac8e32b643a857e89d9737ee060`, code through `018f92d7b84c70de9053638182b7e6f5fc35e9b0`. [Cloud plan](PORTABLE-CPU-ARCHIVE-PLAN.json) SHA-256 `a618a6055e6a79165a341b8e2659fed7443149efefad58ae0a00a076c2dcea65`. [Private preservation and stopped recovery](PORTABLE-CPU-ARCHIVE.md) · [Stable matrix](STABLE-WINDOWS-CPU.md). 45/45 focused Cloud cases (8 contract, 26 copy, 11 recovery). No user archive or mutation. Retain prior 59/49/70 results separately. Unchanged 901 manifest and 29 external pre-RC inputs.
+
+**HOLD RC and Stable.** SSD PARK with no new environment evidence. Windows qualification requires separate authority. No job, CI, marker, model, inference, paid request or destructive operation. Cumulative billing unverified under USD 5 ceiling. Recovery and anti-rollback unproved. Next Cloud work can test interruptions and proposed identity rebinding in memory before deciding recovery authority, protected destination, independent tip and generation policy. No actual switch or fallback approval. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24. G00 v1.1 prospective only. No tokenizer, calibration, mixed measurements or 10× claim. Graphify 808/999 inputs unchanged.
+
 ## Portable CPU · recovery review
 
 From `df68cde831a04e0e15e9985192ff48a540578a18`. [Stopped-state dispositions and proposed rotation](PORTABLE-CPU-ARCHIVE.md) distinguish an intact copy from usable recovery. 11/11 new recovery tests. Combined gate 45/45 synthetic Cloud cases including contract and copy checks. No authorized fallback, recovery authority or durable independent tip. No persistent modification, Windows, marker, CI, spend request or runtime claim. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G21 0/24. RC and Stable HOLD.

@@ -1,0 +1,34 @@
+{
+  "anti_rollback": "UNPROVEN",
+  "authority": false,
+  "code_source": "018f92d7b84c70de9053638182b7e6f5fc35e9b0",
+  "export": false,
+  "inputs": {
+    ".github/genesis/g21_archive_contract.py": "ae0a99584cd9691b20d7ce8d480111e8d89ea35203d567c85859a1f622fccdc7",
+    ".github/genesis/g21_archive_recovery.py": "7b825fdaec212d7aab50dc6879f2b820bef7e0905e70f93797b19e9eeea7b55b",
+    ".github/genesis/g21_archive_review.py": "612c922c2642c19de240736567a746dc3f68dfb41a2e9e9b6b926ffb65e3ddce",
+    ".github/genesis/test_g21_archive_contract.py": "457a6599b3905eb5c866585b756bd28261c152f194bf48f75f441b31e4817827",
+    ".github/genesis/test_g21_archive_recovery.py": "d855e9f3c7998b4b52dc9d574e76379c0243fedc1c97a89b8d88abcbd3688276",
+    ".github/genesis/test_g21_archive_review.py": "c3559d940260d1d8bb368f9cddd058e801c2639a3f431cf05f9f74e73612ca31",
+    ".github/genesis/test_g21_lock_diagnostic.py": "d1c65b2237fb43fc79cd3b72095a7a1f7a2115e22907ddf12aedb00acae0769b",
+    ".github/genesis/test_g21_policy_store.py": "c97c33b578e38bb85e5b585b65524a378e66f95915c023c6ee292ed6bf37c6dc",
+    ".github/genesis/test_g21_portable_store.py": "67c9485856b3004e4f904dc579570ed1ef15208fdce4f41c48372d7962590e48",
+    "docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json": "243ce756dba352f2b785ce9635e06d787683640202d48a0c4d043642db6ddf45",
+    "docs/nexus-x10/PORTABLE-CPU-REVIEW-PLAN.json": "647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf"
+  },
+  "jobs_authorized": 0,
+  "manifest": "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743",
+  "mutation": false,
+  "passed_cloud_fixtures": {
+    "contract": 8,
+    "recovery": 11,
+    "review": 26
+  },
+  "payload_source": "d24d51cb733d600d963902844037b94882ad5374",
+  "qualification": "HOLD",
+  "restoration": "UNPROVEN",
+  "schema": "BCE-ARCHIVE-CLOUD-1",
+  "suite": "test_g21_archive*.py",
+  "windows": "PARK",
+  "workflow": null
+}
