@@ -1,0 +1,122 @@
+{
+  "logic-1": {
+    "order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "count": 1
+  },
+  "logic-2": {
+    "order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "count": 2
+  },
+  "logic-3": {
+    "order": [
+      "A",
+      "B",
+      "D",
+      "C"
+    ],
+    "count": 2
+  },
+  "debug-1": {
+    "patch": "A",
+    "outputs": [
+      0,
+      0.0,
+      3.0,
+      0.0
+    ]
+  },
+  "debug-2": {
+    "patch": "B",
+    "outputs": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "debug-3": {
+    "patch": "C",
+    "outputs": [
+      2,
+      0,
+      2,
+      0
+    ]
+  },
+  "evidence-1": {
+    "counts": {
+      "A": 2,
+      "B": 0
+    },
+    "failed": [],
+    "missing": [
+      "B"
+    ],
+    "verdict": "HOLD"
+  },
+  "evidence-2": {
+    "counts": {
+      "A": 2,
+      "B": 1
+    },
+    "failed": [
+      "B"
+    ],
+    "missing": [],
+    "verdict": "FAIL"
+  },
+  "evidence-3": {
+    "counts": {
+      "A": 2,
+      "B": 2
+    },
+    "failed": [],
+    "missing": [],
+    "verdict": "PASS"
+  },
+  "planning-1": {
+    "selected": [
+      "B"
+    ],
+    "reserve": 4,
+    "utility": 6,
+    "remaining": 0
+  },
+  "planning-2": {
+    "selected": [
+      "B",
+      "C"
+    ],
+    "reserve": 5,
+    "utility": 8,
+    "remaining": 0
+  },
+  "planning-3": {
+    "selected": [
+      "A",
+      "B"
+    ],
+    "reserve": 5,
+    "utility": 8,
+    "remaining": 0
+  }
+}

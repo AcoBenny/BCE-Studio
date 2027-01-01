@@ -1,0 +1,56 @@
+test_ace_budget_shorter_than_rca (test_bridge.Beta.test_ace_budget_shorter_than_rca) ... ok
+test_ace_pending_after_fault (test_bridge.Beta.test_ace_pending_after_fault) ... ok
+test_block_independent (test_bridge.Beta.test_block_independent) ... ok
+test_budget_limit (test_bridge.Beta.test_budget_limit) ... ok
+test_cancel (test_bridge.Beta.test_cancel) ... ok
+test_cancel_with_pending (test_bridge.Beta.test_cancel_with_pending) ... ok
+test_change_mode_does_not_reset (test_bridge.Beta.test_change_mode_does_not_reset) ... ok
+test_checkpoint_removal_does_not_reset (test_bridge.Beta.test_checkpoint_removal_does_not_reset) ... ok
+test_cognitive_hold (test_bridge.Beta.test_cognitive_hold) ... ok
+test_cognitive_recursion (test_bridge.Beta.test_cognitive_recursion) ... ok
+test_complete_two_gates (test_bridge.Beta.test_complete_two_gates) ... ok
+test_context_revision_mismatch (test_bridge.Beta.test_context_revision_mismatch) ... ok
+test_dependency_excludes_memory (test_bridge.Beta.test_dependency_excludes_memory) ... ok
+test_dup_ace_finding_not_progress (test_bridge.Beta.test_dup_ace_finding_not_progress) ... ok
+test_existing_ace_gate (test_bridge.Beta.test_existing_ace_gate) ... ok
+test_finish_failure_fences (test_bridge.Beta.test_finish_failure_fences) ... ok
+test_independent_ace_resolution_requires_handoff (test_bridge.Beta.test_independent_ace_resolution_requires_handoff) ... ok
+test_memory_scope_and_review (test_bridge.Beta.test_memory_scope_and_review) ... ok
+test_mutated_dependencies_fail_closed (test_bridge.Beta.test_mutated_dependencies_fail_closed) ... ok
+test_mutated_scope_fails_closed (test_bridge.Beta.test_mutated_scope_fails_closed) ... ok
+test_no_authority (test_bridge.Beta.test_no_authority) ... ok
+test_no_new_journal_on_attach (test_bridge.Beta.test_no_new_journal_on_attach) ... ok
+test_off (test_bridge.Beta.test_off) ... ok
+test_optional_no_authority (test_bridge.Beta.test_optional_no_authority) ... ok
+test_partial_hold_independent (test_bridge.Beta.test_partial_hold_independent) ... ok
+test_pending_rejects_second (test_bridge.Beta.test_pending_rejects_second) ... ok
+test_ppe_draft_only (test_bridge.Beta.test_ppe_draft_only) ... ok
+test_ppe_no_uninspected (test_bridge.Beta.test_ppe_no_uninspected) ... ok
+test_real_modules (test_bridge.Beta.test_real_modules) ... ok
+test_receipt_mismatch (test_bridge.Beta.test_receipt_mismatch) ... ok
+test_recent_checkpoint_sha_required (test_bridge.Beta.test_recent_checkpoint_sha_required) ... ok
+test_regression_retains_and_pivots (test_bridge.Beta.test_regression_retains_and_pivots) ... ok
+test_resume_no_reset (test_bridge.Beta.test_resume_no_reset) ... ok
+test_resume_pending (test_bridge.Beta.test_resume_pending) ... ok
+test_resume_requires_digest (test_bridge.Beta.test_resume_requires_digest) ... ok
+test_separate_journal_context (test_bridge.Beta.test_separate_journal_context) ... ok
+test_stagnation_independent (test_bridge.Beta.test_stagnation_independent) ... ok
+test_unreserved_claim (test_bridge.Beta.test_unreserved_claim) ... ok
+test_wrong_owner (test_bridge.Beta.test_wrong_owner) ... ok
+test_wrong_scope (test_bridge.Beta.test_wrong_scope) ... ok
+test_wrong_strategy (test_bridge.Beta.test_wrong_strategy) ... ok
+test_wrong_ticket (test_bridge.Beta.test_wrong_ticket) ... ok
+test_blind_order (test_p03.P03.test_blind_order) ... ok
+test_bool_not_number (test_p03.P03.test_bool_not_number) ... ok
+test_four_classes (test_p03.P03.test_four_classes) ... ok
+test_frozen_hashes (test_p03.P03.test_frozen_hashes) ... ok
+test_malformed_false_pass (test_p03.P03.test_malformed_false_pass) ... ok
+test_not_run (test_p03.P03.test_not_run) ... ok
+test_oracle_and_false_pass (test_p03.P03.test_oracle_and_false_pass) ... ok
+test_pairs_and_blind_ids (test_p03.P03.test_pairs_and_blind_ids) ... ok
+test_reproducibility (test_p03.P03.test_reproducibility) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.306s
+
+OK

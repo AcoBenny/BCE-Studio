@@ -1,0 +1,20 @@
+{
+  "status": "NOT_RUN",
+  "seed_assignment": 42,
+  "model_requested": "GPT-6.2 Instant",
+  "A": "standard; RCA OFF",
+  "B": "RCA-AUTO hard cap 3",
+  "ai_psychiatry": "constant, one control; AEGIS sole coordinator",
+  "cases": 12,
+  "pairs": 12,
+  "sessions": 24,
+  "session_outputs": 0,
+  "prompts_sha256": "0b2285bb1df6bf149423727df0c59257d95a13565d02e5392941dc0bb0f14f37",
+  "grader_sha256": "9e6784570a1dcc7ac3e31eacedbc47da353b1c92e13c5119373695f4085e45d9",
+  "allocation_sha256": "c052e61850be636bb55a0e1006626a6ace80a6a9606427e4c721f378ec0594b5",
+  "blind_order_sha256": "7361c10f36a2e6da2b3d47acfa179a23c399a62d72aa5c3f5fee3a4bc82451f0",
+  "activation": "HOLD until observed in actual isolated host sessions",
+  "resource_envelope": "freeze same allowed tools/action/time/token limits before first trial; unknown actual counter = no equal-budget claim",
+  "verdict_rule": "GO further study iff mean paired exact score delta > 0 and zero new critical false PASS, mandatory regression or completion loss; PARK if eligible and no benefit; HOLD if confounded/unknown",
+  "plan_id": "d099496182077b61ee1a558362ab2046cdbc914431662d1d5fa4ad5a086e914f"
+}

@@ -1,0 +1,34 @@
+{
+  "fixture": "executed synthetic two-gate local integration",
+  "before": {
+    "decision": "CONTINUE",
+    "rca_spent": 0,
+    "rca_cap": 3,
+    "ace_reserved": 0,
+    "ace_remaining": 4,
+    "mandatory_remaining": 2,
+    "final_acceptance": false
+  },
+  "step1": {
+    "decision": "CONTINUE",
+    "rca_spent": 1,
+    "rca_cap": 3,
+    "ace_reserved": 1,
+    "ace_remaining": 3,
+    "mandatory_remaining": 1,
+    "final_acceptance": false
+  },
+  "step2": {
+    "decision": "READY_FOR_AEGIS_REVIEW",
+    "rca_spent": 2,
+    "rca_cap": 3,
+    "ace_reserved": 2,
+    "ace_remaining": 2,
+    "mandatory_remaining": 0,
+    "final_acceptance": false
+  },
+  "source_pins": "interface-pins.json",
+  "host_activation": "NOT_VERIFIED",
+  "model_sessions": 0,
+  "graphify": "HOLD"
+}
