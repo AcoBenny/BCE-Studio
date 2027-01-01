@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
@@ -46,6 +47,33 @@ def check_checkout(pin):
         require(re.fullmatch(r"g21_[a-z0-9_]+\.py",name)
                 and read_pin(HERE/name,1024**2)[1]==digest)
     return paths
+
+
+def lineage(expected_head, plan_pin):
+    """External parent only. Require a reviewed, exact branch checkout and raw Git bytes."""
+    require(type(expected_head) is str and re.fullmatch("[0-9a-f]{40}",expected_head))
+    def git(*args):
+        return subprocess.check_output(["git","--no-replace-objects","-C",str(REPO),*args],
+                                       stderr=subprocess.DEVNULL).strip().decode("utf8")
+    require(git("remote","get-url","origin").removesuffix(".git")=="https://github.com/AcoBenny/BCE-Studio")
+    require(git("branch","--show-current")=="the-impossible-dreams-about-me"
+            and git("rev-parse","HEAD")==expected_head)
+    git("merge-base","--is-ancestor",SOURCE,expected_head)
+    targets = [HERE/name for name in check_checkout(plan_pin)] + [PLAN]
+    keys = [path.relative_to(REPO).as_posix() for path in targets]
+    rows = git("ls-tree",expected_head,"--",*keys).splitlines()
+    require(len(rows)==len(keys))
+    actual = {}
+    for row in rows:
+        meta,name = row.split("\t")
+        mode,kind,oid = meta.split()
+        require(mode in ("100644","100755") and kind=="blob")
+        actual[name] = oid
+    for path,name in zip(targets,keys):
+        raw,_ = read_pin(path,1024**2)
+        require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==actual[name])
+    require(git("rev-parse","HEAD")==expected_head)
+    return len(keys)
 
 
 def bootstrap(bundle,model,pin,*,child=False):
@@ -92,9 +120,10 @@ def load_package(bundle,paths,delivery):
     require(pm.verify(bundle)["source"]==SOURCE)
 
 
-def qualify(bundle,model,independent_pin):
+def qualify(bundle,model,independent_pin,*,expected_head):
     """For a separately authorized Windows host only, in a fresh trusted parent interpreter."""
     try:
+        lineage(expected_head,independent_pin)
         identity = bootstrap(bundle,model,independent_pin)
     except Exception:
         return dict(first_unconfirmed="bootstrap",authority=False,qualification="HOLD"),None
@@ -104,9 +133,11 @@ def qualify(bundle,model,independent_pin):
         for second in (False,True):
             if second:
                 trial.stage = "restart_identity"
+                lineage(expected_head,independent_pin)
                 require(bootstrap(bundle,model,independent_pin)==identity)
             trial.session(bundle,model,second,Path(__file__).absolute(),independent_pin)
         trial.stage = "pre_disposal"
+        lineage(expected_head,independent_pin)
         require(bootstrap(bundle,model,independent_pin)==identity)
         trial.stage = "disposed"
     except Exception:

@@ -202,7 +202,7 @@ class Trial:
                 channel.end()
                 need(rc==2 and trace["calls"]==trace["errors"]==0 and trace["operations"]=={})
                 self.refusal = recovery.refusal(before=before,after=recovery.offline(),
-                    **seen)
+                    retained=second and q.read_private()==self.sequence.last,**seen)
             elif session is not None:
                 row = channel.take("BCE_HARNESS_EXIT")
                 trace = q.cleanup.bounded_trace(channel.take("cleanup"))

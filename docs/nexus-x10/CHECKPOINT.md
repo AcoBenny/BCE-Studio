@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## RC preparation · parent lineage and restart refusal
+
+From `caab996df03002af5ea1923665ce961ba09b48b5`. The [launcher](../../.github/genesis/g21_rc_launcher.py) now checks the owner-supplied commit and plan digest, exact branch and origin, ancestry, and raw checkout bytes against Git before either session and before disposal review. The [updated plan](PORTABLE-CPU-RC-PLAN.json) SHA-256 is `3b551ee2d8874c9f118930204d64649d2eb8ad3066863a14ea7dc831c72ce723`. The first refusal case requires an absent root. A second-session refusal requires an identical private snapshot with both reports before any NOT_CREATED status. Three additional boundary methods passed with the affected refusal and launcher tests. No payload change. No Windows, model, trigger or paid request. Graphify 808/999 inputs unchanged, Genesis 19/22 (86.4%).
+
 ## RC preparation · private launcher
 
 From `5cab1e21aafca8423f56ba1d13f6c8f09a6cbb95`. [External library](../../.github/genesis/g21_rc_launcher.py) and [27-source plan](PORTABLE-CPU-RC-PLAN.json), plan SHA-256 `a31e6b428cb873ae6e630011c411dada0f2aa47b0a771d861108bfa184812845`. Trusted parent verification, pinned imports, ordered bounded pipes, original setup and cleanup observers, worker and lease barrier, two private owners, independent inventory and wire checks, refusal scope, one-use post-disposal check. No command to acquire, publish, or delete a model. No parent CLI or trigger. 21 protocol and 9 launcher Cloud tests passed together with fixture boundaries. A disposal test now uses two real fixture files for both independent reads. The projected evidence remains structural only even with all gates matched. Native eligibility, actual delivery, Windows sessions and recovery HOLD. No Windows, CI, spend request or promotion. Graphify 808/999 inputs unchanged, Genesis 19/22 (86.4%).

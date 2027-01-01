@@ -23,6 +23,16 @@ class Entry(unittest.TestCase):
         with self.assertRaises(ValueError):
             launcher.check_checkout("0"*64)
 
+    def test_head_pin_required(self):
+        for invalid in ("HEAD","f"*39,"../bad",None):
+            with self.assertRaises(ValueError):
+                launcher.lineage(invalid,"private")
+
+    def test_unrelated_origin_rejected(self):
+        with patch.object(launcher.subprocess,"check_output",return_value=b"https://github.com/other/repo"):
+            with self.assertRaises(ValueError):
+                launcher.lineage("a"*40,"private")
+
     def test_bad_checkout_before_import(self):
         with patch.object(launcher.importlib,"import_module") as loader:
             delivery = Mock()
@@ -32,15 +42,15 @@ class Entry(unittest.TestCase):
             loader.assert_not_called()
 
     def test_no_program_from_fixture(self):
-        with patch.object(launcher,"bootstrap",side_effect=ValueError("private")):
-            result,finalize = launcher.qualify(None,None,None)
+        with patch.object(launcher,"lineage"),patch.object(launcher,"bootstrap",side_effect=ValueError("private")):
+            result,finalize = launcher.qualify(None,None,None,expected_head=None)
         self.assertIsNone(finalize)
         self.assertEqual(result,dict(first_unconfirmed="bootstrap",authority=False,qualification="HOLD"))
 
     def test_swap_before_restart(self):
-        with patch.object(launcher,"bootstrap",side_effect=[("x",1),("y",1)]), patch.object(
+        with patch.object(launcher,"lineage"),patch.object(launcher,"bootstrap",side_effect=[("x",1),("y",1)]), patch.object(
                 s.Trial,"session") as session:
-            result,finalize = launcher.qualify(None,None,None)
+            result,finalize = launcher.qualify(None,None,None,expected_head=None)
             session.assert_called_once()
             self.assertIsNone(finalize)
             self.assertEqual(result["first_unconfirmed"],"restart_identity")
@@ -70,10 +80,10 @@ class Disposal(PortableBase):
         self.s.close()
         snapshot = s.q.read_private()
         trial.sequence.last = snapshot
-        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"bootstrap",return_value=1), \
+        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"lineage"), patch.object(launcher,"bootstrap",return_value=1), \
              patch.object(s,"Trial",return_value=trial),patch.object(trial,"session"):
             package,model = Path(tmp)/"bundle",Path(tmp)/"model"
-            pre,after = launcher.qualify(package,model,None)
+            pre,after = launcher.qualify(package,model,None,expected_head=None)
             self.assertEqual(pre["checks"]["disposed"],"NOT_OBSERVED")
             receipt = after(lambda identity:identity==1)
             self.assertEqual(receipt["checks"]["disposed"],"MATCH")
@@ -83,11 +93,11 @@ class Disposal(PortableBase):
                 after(lambda _:True)
 
     def test_disposal_refused_on_residue(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"bootstrap",return_value=1), \
+        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"lineage"), patch.object(launcher,"bootstrap",return_value=1), \
              patch.object(s.Trial,"session"), patch.object(s.q,"read_private",return_value=None):
             p = Path(tmp)/"private"
             p.touch()
-            pre,after = launcher.qualify(p,p,None)
+            pre,after = launcher.qualify(p,p,None,expected_head=None)
             with self.assertRaises(ValueError):
                 after(lambda _:True)
             self.assertTrue(p.exists())
@@ -113,3 +123,10 @@ class Startup(PortableBase):
         self.assertEqual(receipt["startup"]["credentials"],dict(api="NOT_CREATED",owner="NOT_CREATED"))
         self.assertFalse(receipt["owners"][0]["cleanup_18"])
         self.assertEqual(receipt["qualification"],"HOLD")
+
+    def test_second_refusal_requires_continuity(self):
+        before = s.recovery.result("REVALIDATE_ON_RESTART",credentials=s.recovery.ABSENT,count=2)
+        for retained,expected in [(False,"UNCONFIRMED"),(True,"BEFORE_SESSION")]:
+            result = s.recovery.refusal(before=before,after=before,entered_session=False,
+                       writes=0,attempts=0,accepted=False,retained=retained)
+            self.assertEqual(result["scope"],expected)

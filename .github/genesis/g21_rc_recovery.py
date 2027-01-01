@@ -77,10 +77,11 @@ def offline():
         return result(stage)
 
 
-def refusal(*, before, after, entered_session, writes, attempts, accepted):
+def refusal(*, before, after, entered_session, writes, attempts, accepted, retained=False):
     # Absence alone does not demonstrate that a credential was never created.
-    if (before == after and before in (result("ROOT_ABSENT",credentials=ABSENT),
-                                       result("REVALIDATE_ON_RESTART",credentials=ABSENT,count=0))
+    valid = (before == result("ROOT_ABSENT",credentials=ABSENT)
+             or (retained is True and before == result("REVALIDATE_ON_RESTART",credentials=ABSENT,count=2)))
+    if (before == after and valid
             and entered_session is False and type(writes) is int and writes==0
             and type(attempts) is int and attempts==0 and accepted is False):
         return dict(scope="BEFORE_SESSION",credentials=dict.fromkeys(ABSENT,"NOT_CREATED"),
