@@ -18,7 +18,7 @@ def result(reason, *, credentials=None, count=None):
                 reports=count, mutation=False, authority=False, qualification="HOLD")
 
 
-def offline():
+def offline(*, expected_seal=None):
     """Only for a stopped owner. Never request a new root or contact the service."""
     stage = "HOLD_ROOT"
     try:
@@ -67,6 +67,11 @@ def offline():
                 if exc.args in (("HOLD_DPAPI",),("HOLD_DPAPI_INPUT",)):
                     return result("HOLD_USER_PROTECTION",credentials=ABSENT.copy())
                 raise
+            # Compare before releasing the guard. Reopening after offline() returns
+            # would allow another owner to advance the registration in between.
+            if expected_seal is not None:
+                q.need(type(expected_seal) is bytes and len(expected_seal)==32 and seal==expected_seal)
+            q.need(ps.signature(os.fstat(fd))==ps.signature(guard.lstat()))
             count = len(inv["reports"])
             q.need(count <= LIMIT and len(chain) == 1+inv["lock"][2]+count)
             q.need(names(s.sessions,1)==set() and names(s.policy,LIMIT+2)==files
@@ -100,9 +105,24 @@ def review_target(path, approved_pin, previous_seal):
             return "HOLD_MIGRATION_REQUIRED"
         check = delivery.verify(path)
         q.need(check["manifest_sha256"] == approved_pin and check["source"] == delivery.SOURCE)
-        q.need(offline()["state"] == "REVALIDATE_ON_RESTART")
-        q.need(type(previous_seal) is bytes and len(previous_seal)==32
-               and previous_seal == q.read_private()[2])
+        q.need(type(previous_seal) is bytes and len(previous_seal)==32)
+        q.need(offline(expected_seal=previous_seal)["state"]=="REVALIDATE_ON_RESTART")
         return "MATCH_ONLY_REQUIRES_OWNER_APPROVAL"
     except Exception:
         return "HOLD_TARGET_OR_CONTINUITY"
+
+def retention_review(previous_seal):
+    """Report only capacity and disposition for a privately anchored stopped store."""
+    row = result("HOLD_MISSING_ANCHOR")
+    if type(previous_seal) is bytes and len(previous_seal)==32:
+        row = offline(expected_seal=previous_seal)
+    count = row["reports"]
+    decision = "PRESERVE_STOPPED"
+    remaining = None
+    if row["state"] in ("REVALIDATE_ON_RESTART","HOLD_REPORT_QUOTA"):
+        q.need(type(count) is int and 0<=count<=32
+               and (count==32)==(row["state"]=="HOLD_REPORT_QUOTA"))
+        remaining = 32-count
+        decision = "OWNER_REVIEW_REQUIRED" if not remaining else "REVALIDATE_ON_RESTART"
+    return dict(row,action=decision,remaining_reports=remaining,export=False,eviction=False,
+                migration=False,revocation=False,rollback=False)

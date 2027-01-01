@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · retention and stopped-state review
+
+From `bb01ec1329a83fe0b7238b6012ff598b884450c1`. The [reader](../../.github/genesis/g21_rc_recovery.py) now checks an expected private seal while the owner guard is held. Previously target review compared a second read outside that interval. Both external disposal boundaries require a matching stopped store. 5 new Cloud fixtures plus 11 affected regressions passed. Actual 32-report fixture and 34 registration records returned HOLD_REPORT_QUOTA without changes. No deletion, automatic rotation, migration, target approval or claim of anti-rollback. Plan pin `647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf`. No Windows, model, inference, CI or spend request. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
+
 ## Portable CPU · external custody
 
 From `de520cd33d61a0dbff6126319983dd38d791f860`. The [job object validator](../../.github/genesis/g21_rc_custody.py) binds an exclusive Known Folder child, distinct from persistent sessions, one bounded supplied byte stream, and every new temporary object to both private owners. [Plan](PORTABLE-CPU-REVIEW-PLAN.json) at this step has 29 inputs, no job or marker. Explicit parent loss path and job time reserves. A raw callback returning true no longer constitutes disposal proof. No destructive operation or downloader. 18 new tests including the actual pinned archive and equal-byte object substitution. The isolated host loaded the verified ACL primitives up to the expected non-Windows refusal. Runtime security, SSD and both sessions HOLD. No Windows, model, inference, CI or spend request. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).

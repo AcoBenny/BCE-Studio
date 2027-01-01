@@ -198,13 +198,13 @@ def qualify(case, independent_pin, *, expected_head):
         nonlocal consumed
         require(not consumed)
         consumed = True
-        from g21_portable_qualification import read_private
+        from g21_rc_recovery import offline
         from g21_1r_cleanup_observer import presence
         from portable_manifest import safe_chain
         lineage(expected_head,independent_pin)
         case.confirm(receipt)
-        require(read_private()==trial.sequence.last)
         require(all(presence(path,safe_chain)=="ABSENT" for path in (bundle,model)))
+        require(offline(expected_seal=trial.sequence.last[2])["state"]=="REVALIDATE_ON_RESTART")
         trial.sequence.advance("disposed",attestation=dict(package_absent=True,
                                temporary_model_absent=True,foreign_data_removed=False))
         trial.stage = "NONE"

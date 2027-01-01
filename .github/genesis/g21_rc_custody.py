@@ -274,8 +274,8 @@ class Custody:
         self.state = "HOLD"
         self.check()
         need(delivery.verify(self.root/BUNDLE)["manifest_sha256"]==delivery.MANIFEST)
-        from g21_portable_qualification import read_private
-        need(read_private()==self.retained)
+        from g21_rc_recovery import offline
+        need(offline(expected_seal=self.retained[2])["state"]=="REVALIDATE_ON_RESTART")
         self.state = "AWAIT_EVIDENCE"
         self.challenge = secrets.token_hex(32)
         return self.challenge,dict(self.objects)
