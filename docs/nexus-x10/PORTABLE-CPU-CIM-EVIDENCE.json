@@ -1,0 +1,187 @@
+{
+  "schema": "BCE-PORTABLE-CPU-CIM-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "a80fbe9f918c69823502315a50fc20a542206c51",
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "2b954d3dc08645ec317dc629fee4a4868dec3de8",
+  "workflow_sha256": "f22b82b9c1d99f27c3ae4090d631feb14aba54fd7ade265ee3da855f24f2f2c6",
+  "graph_parent": "056079dd6fd8686ec67a78091fb17b999c088b4e",
+  "marker": "7907d42df6630b039b8721418477812a930eafbd",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-cim.request",
+  "run": 53170181261,
+  "job": 164650280147,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53170181261/job/164650280147",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "retry": false,
+  "remaining_jobs": 0,
+  "source": "5e648ea07d21e35fad7f79f0be2760d8520ab21b",
+  "manifest": "89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a",
+  "payloads": 901,
+  "plan": "ebefc64cb1eddf5569fc811954aae56232c592c2c595237b53fc62ac905f1701",
+  "trust": "21f61023a5646446ec873b53c6c0e09151a0acb8b4e4d7e059a16a831ae9f169",
+  "operator": "af016c393109e2a05cf5b7aaacbfbb08637c836260c9d192bdbe029e9f71b51b",
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "rc_parent",
+        "discovery_parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 1813,
+      "distinct_ctimes": 50
+    },
+    "PARENT_SITES": [
+      [
+        "rc_session",
+        226,
+        "CHECK"
+      ],
+      [
+        "rc_launcher",
+        202,
+        "CHECK"
+      ]
+    ],
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "NOT_OBSERVED",
+        "disposed": "NOT_OBSERVED",
+        "exit_first": "NOT_OBSERVED",
+        "exit_second": "NOT_OBSERVED",
+        "fresh": "NOT_OBSERVED",
+        "restart": "NOT_OBSERVED",
+        "stream": "NOT_OBSERVED",
+        "unary": "NOT_OBSERVED"
+      },
+      "diagnostic": [
+        {
+          "command": "UNSPECIFIED",
+          "cpu_identity": "UNOBSERVED",
+          "discovery": "RETURNED",
+          "first_failure": "medium",
+          "medium": "UNKNOWN",
+          "native_match": "UNOBSERVED",
+          "ssd": "RAISED",
+          "storage_calls": 1,
+          "volume_identity": "UNOBSERVED"
+        }
+      ],
+      "disposal": "WITHHELD",
+      "effect": "UNOBSERVED",
+      "first_unconfirmed": "admission_medium",
+      "native": "NOT_OBSERVED",
+      "owners": [
+        {
+          "absent": false,
+          "cleanup_18": false,
+          "exit_zero": false,
+          "shutdown": false
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": "UNOBSERVED",
+      "release": "UNOBSERVED",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": {
+        "credentials": {
+          "api": "NOT_CREATED",
+          "owner": "NOT_CREATED"
+        },
+        "full_cleanup": "NOT_RUN",
+        "qualification": "HOLD",
+        "scope": "BEFORE_SESSION"
+      },
+      "storage": [
+        {
+          "entered": "UNOBSERVED",
+          "first_unconfirmed": "NONE",
+          "frames": 20,
+          "last_return": "json",
+          "rejected": "NONE"
+        }
+      ]
+    },
+    "HOLD": "operator"
+  },
+  "interpretation": {
+    "delivery": "PASS_WINDOWS_MATERIALIZATION",
+    "model_supply": "MATCH_SIZE_SHA256",
+    "model_bytes": 144811072,
+    "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "model_admission": "NOT_RUN",
+    "configured_storage_timeout_seconds": 30,
+    "storage_frames": 20,
+    "returned": [
+      "startup",
+      "storage_import",
+      "folder",
+      "get_volume",
+      "get_partition",
+      "get_disk",
+      "get_physical_disk",
+      "unique_id",
+      "media_type",
+      "json"
+    ],
+    "association": "One volume, one partition, one disk and one matching physical disk object.",
+    "last_confirmed": "JSON_RETURNED",
+    "first_unconfirmed_storage_operation": "NONE",
+    "cim": "UNSPECIFIED",
+    "basis": "The derived reader emits UNSPECIFIED only for an authentic Storage MSFT_PhysicalDisk with UInt16 property and value, and matching representation. Physical backing remains unknown.",
+    "first_failure": "UNKNOWN at the mandatory SSD gate before the first session.",
+    "first_false": "host[\"storage\"][\"medium\"] == \"SSD\"",
+    "sites": [
+      "g21_cim_delta.py:9-48",
+      "g21_portable_qualification.py:222-229",
+      "g21_policy_store.py:379-385",
+      "g21_rc_session.py:220-226,267-273",
+      "g21_rc_recovery.py:85-95"
+    ],
+    "physical_medium": "UNPROVEN",
+    "owner_exit": 2,
+    "private_root_before_and_after": "ABSENT",
+    "session_entries": 0,
+    "native_attempts": 0,
+    "cancellations": 0,
+    "proof": "First-owner BEFORE_SESSION receipt requires exit 2, no cleanup calls, unchanged absent root, no service entry, writes or attempts. False exit flags cannot establish residual files.",
+    "retention": "NOT_RUN",
+    "dpapi": "NOT_RUN",
+    "operator_disposal": "WITHHELD"
+  },
+  "decision": {
+    "status": "PARK_INFRASTRUCTURE",
+    "prior_runs": [
+      53132057566,
+      53136268202,
+      53164972928
+    ],
+    "scope": "No code or physical medium attributed to any earlier runner.",
+    "next": "Keep candidate fixed. Owner decision required for an isolated qualification environment with guest-visible SSD on the LocalAppData volume and a reviewed host trust boundary. No rerun."
+  },
+  "billing": "CUMULATIVE_UNVERIFIED",
+  "rc": "HOLD",
+  "stable": "HOLD"
+}

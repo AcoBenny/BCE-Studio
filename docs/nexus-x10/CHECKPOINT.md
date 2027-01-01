@@ -1,6 +1,12 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Portable CPU · typed CIM candidate · Windows pending
+## Portable CPU · PASS delivery and typed discovery · PARK infrastructure · HOLD RC and Stable
+
+[Run 53170181261, job 164650280147](https://github.com/AcoBenny/BCE-Studio/actions/runs/53170181261/job/164650280147) · [Sanitized results](PORTABLE-CPU-CIM-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Windows x64, marker 7907d42df6630b039b8721418477812a930eafbd. Verified 901 payloads, private staging and pinned model transfer. One storage command, 20/20 markers, unique association and JSON returned. The guest reported UNSPECIFIED, which requires CIM UInt16 0 and a concordant label. Normalized UNKNOWN. First false predicate at g21_policy_store.py:382. Physical medium unproven. CPU identity, volume identity and native match gates skipped. No retrospective claim about prior jobs.
+
+Before-session refusal verified, owner exit 2, root absent before and after, neither credential created. Zero native attempts and cancellations. No functional, full cleanup or retention credit. Disposal withheld. Keep this candidate frozen. No further run on the same infrastructure. Owner decision required for an eligible isolated Windows host and its trust boundary. One job consumed, no retry, artifacts or paid operations requested. Billing unverified. Graphify 808/1000. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24.
+
+## Preparation · typed CIM candidate
 
 [Inventory](PORTABLE-CPU-CIM-INVENTORY.json) · [Plan](PORTABLE-CPU-CIM-PLAN.json). Source 5e648ea07d21e35fad7f79f0be2760d8520ab21b, manifest 89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a. Direct derivative of the system Storage candidate. 897 identical files plus the shared probe and three dependent pins. One original association and 20 markers, 30 s limit unchanged. Check MSFT_PhysicalDisk in the Storage namespace, CimType UInt16 and UInt16 value before JSON. Accept only numeric 4 with matching SSD or decimal representation at the medium gate. All remaining identity, same-volume, security and runtime gates stand. No retrospective code inferred from old receipts.
 

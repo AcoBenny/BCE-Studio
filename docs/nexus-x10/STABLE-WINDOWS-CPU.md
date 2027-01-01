@@ -6,16 +6,22 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| [Typed CIM](PORTABLE-CPU-CIM-INVENTORY.json) | Cloud reproducibility, type and conflict checks. [Plan](PORTABLE-CPU-CIM-PLAN.json). | HOLD Windows admission and functional evidence. |
+| [Typed CIM](PORTABLE-CPU-CIM-INVENTORY.json) | [Windows 53170181261](PORTABLE-CPU-CIM-EVIDENCE.json) verified the package and model transfer. 20/20 frames in one query. [Plan](PORTABLE-CPU-CIM-PLAN.json). | PARK standard runner. Guest MediaType UNSPECIFIED. HOLD product admission. |
 | [System Storage](PORTABLE-CPU-DISCOVERY-INVENTORY.json) | [Windows 53164972928](PORTABLE-CPU-DISCOVERY-EVIDENCE.json) verified delivery and model transfer. One command returned through JSON with 20/20 markers and a unique association. [External pins](PORTABLE-CPU-DISCOVERY-PLAN.json). | HOLD MEDIA_UNRECOGNIZED. No session or inference. |
 | Storage derivative | [Windows 30 s build](PORTABLE-CPU-STORAGE-EVIDENCE.json) passed lineage, verified delivery, staging and model supply. 1,813 stable reads with 50 differing ctimes. Single storage command timed out before the first session. | HOLD SSD. Identify the blocking operation before a new execution decision. |
 | Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
-| Release Candidate | HOLD. The latest query completed. Admission refused UNKNOWN before the first session. No model execution. | Confirm SSD and volume, persistent ACL and DPAPI, GGUF, authentication, unary, streaming, two reports, restart, active cancellation, release, two clean exits, disposal and final retention on one qualified build. |
+| Release Candidate | HOLD. The typed query returned UNSPECIFIED. Admission refused UNKNOWN before the first session. No model execution. | Confirm SSD and volume, persistent ACL and DPAPI, GGUF, authentication, unary, streaming, two reports, restart, active cancellation, release, two clean exits, disposal and final retention on one qualified build. |
 | Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
+
+## Current qualification decision
+
+The [typed reader](../../.github/genesis/g21_cim_delta.py#L9) produced [UNSPECIFIED](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-physicaldisk) on this VM. The first failing condition was [medium](../../.github/genesis/g21_policy_store.py#L382). Do not rerun this infrastructure, extend the timeout, alter the device metadata or infer SSD from a runner label. The historical string-only result remains unresolved for its own host.
+
+Freeze the 901-file candidate. Further qualification requires an isolated, owner-approved Windows x64 environment with prior evidence of guest SSD reporting for the LocalAppData volume. Keep the model on the same volume and preserve original admission. The [workflow](../../.github/workflows/genesis-portable-cpu.yml#L103) and [custody](../../.github/genesis/g21_rc_custody.py#L43) both require GitHub-hosted execution. A different trust boundary requires a separate owner decision and review before any job. Never spoof host variables or attach a persistent machine to untrusted public workflows.
 
 ## Prior system Storage decision
 
@@ -39,9 +45,9 @@ The timeout is part of a pinned payload. No external reader change can extend it
 
 Job 164524508908 verified the input ZIP digest. Only ctime differed at the first descriptor comparison. Job 164525728717 reached checkout and stopped in lineage. The second job never tested the archive correction. The uninstrumented inner predicate is unknown. A separate Cloud reproduction found the same comparison pattern in source pinning. Both external readers now require matching Windows creation time and stable path and descriptor views, with digest, link and identity checks intact. No payload changed. No Windows runtime or release credit. The latest workflow is dormant pending new authority and a fresh marker binding.
 
-### Ghid scurt pentru calificare după autorizare
+### Ghid scurt pentru candidatul CIM după autorizare separată
 
-Pachetul experimental include Python privat 3.12.10 și trei comenzi. Nu este eligibil pentru instalare pe laptop. Înainte de pornire verifică dintr-un checkout de încredere inventarul complet prin `python -I -B -S .github/genesis/g21_rc_delivery.py "<director absolut>"` și compară manifestul cu [inventarul aprobat](PORTABLE-CPU-RC-INVENTORY.json). Oprește-te la orice diferență.
+Pachetul experimental include Python privat 3.12.10 și trei comenzi. Nu este eligibil pentru instalare pe laptop. Înainte de pornire verifică dintr-un checkout de încredere inventarul complet prin `python -I -B -S .github/genesis/g21_cim_delivery.py "<director absolut>"` și compară manifestul cu [inventarul CIM](PORTABLE-CPU-CIM-INVENTORY.json). Oprește-te la orice diferență.
 
 1. Din directorul verificat, `Start_BCE_Genesis_Harness.cmd --rapid "<cale absolută GGUF>"` selectează un model local extern pe același SSD confirmat cu LocalAppData. Pentru agent folosește adresa locală și cheia API din fișierul privat al sesiunii, rol Rapid. Păstrează separat cheia de control.
 2. În alt terminal, `Probe_BCE_Genesis_Harness.cmd "<cale session.json>"` verifică serviciul configurat. Admiterea inferenței se face la fiecare cerere.
