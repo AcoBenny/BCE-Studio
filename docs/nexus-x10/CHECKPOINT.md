@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Corrected Windows · PASS delivery · HOLD SSD admission
+
+[Run 53132057566, job 164530614818](https://github.com/AcoBenny/BCE-Studio/actions/runs/53132057566/job/164530614818) · [Sanitized evidence](PORTABLE-CPU-CORRECTED-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Marker `98d3e3c4565e149f5d52b0afe1a2ff7d6e0c92da`. Lineage, ZIP, actual 901-file materialization, independent verification, staging ACL and fixed temporary model supply passed. Private Python reached the first owner's storage admission. One storage command timed out under the original eight-second limit. Medium UNKNOWN, first false predicate at g21_policy_store.py:382. Physical medium and specific slow operation unknown. No session, credentials, inference or cancellation. Owner exit 2 with unchanged absent persistent root. Full cleanup not run. Disposal withheld. No retry or artifacts. Single authorization spent.
+
+Keep the unchanged 901 build and all historical results scoped. Do not retry for runner selection. Changing the pinned storage deadline needs an explicit prospective decision on a separate experimental derivative. Keep one bounded collection, exact SSD-only admission and the same volume and identity tests. No evidence that more time alone would establish SSD. RC and Stable HOLD. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24. Graphify 808/1000. Standard public runner, no paid request, cumulative billing unverified.
+
 ## Corrected Windows qualification · preparation
 
 From `67299c964c5afe84994f8a17b3abdc114aa1e4d2`. One separately authorized public windows-2022 x64 job, maximum 30 minutes. Use both corrected external readers and the existing 901 manifest. Bind a new single-use marker to the exact source and verified Graphify parent. Model only after verified materialization. At most three CPU requests and one authenticated cancellation. No retry or release. RC and Stable HOLD pending evidence.

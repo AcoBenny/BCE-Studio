@@ -1,0 +1,149 @@
+{
+  "schema": "BCE-PORTABLE-CPU-CORRECTED-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "67299c964c5afe84994f8a17b3abdc114aa1e4d2",
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "f455a5efcc14d1d484ebd5337e0f67a2c6abd025",
+  "workflow_sha256": "254021cdaedef6497123d9ceac928d7b694d2af44eba4dbfbd937bcfa6e14583",
+  "graph_parent": "0f1ca16ffe624a2e09ed0cf34069e6c050ae0eef",
+  "marker": "98d3e3c4565e149f5d52b0afe1a2ff7d6e0c92da",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-corrected.request",
+  "run": 53132057566,
+  "job": 164530614818,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53132057566/job/164530614818",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "retry": false,
+  "remaining_jobs": 0,
+  "source": "d24d51cb733d600d963902844037b94882ad5374",
+  "manifest": "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743",
+  "payloads": 901,
+  "payload_delta": 0,
+  "plan": "234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73",
+  "trust": "dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0",
+  "operator": "593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3",
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 1813,
+      "distinct_ctimes": 42
+    },
+    "PARENT_SITES": [
+      [
+        "rc_session",
+        224,
+        "CHECK"
+      ],
+      [
+        "rc_launcher",
+        193,
+        "CHECK"
+      ]
+    ],
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "NOT_OBSERVED",
+        "disposed": "NOT_OBSERVED",
+        "exit_first": "NOT_OBSERVED",
+        "exit_second": "NOT_OBSERVED",
+        "fresh": "NOT_OBSERVED",
+        "restart": "NOT_OBSERVED",
+        "stream": "NOT_OBSERVED",
+        "unary": "NOT_OBSERVED"
+      },
+      "diagnostic": [
+        {
+          "command": "TIMEOUT",
+          "cpu_identity": "UNOBSERVED",
+          "discovery": "RETURNED",
+          "first_failure": "medium",
+          "medium": "UNKNOWN",
+          "native_match": "UNOBSERVED",
+          "ssd": "RAISED",
+          "storage_calls": 1,
+          "volume_identity": "UNOBSERVED"
+        }
+      ],
+      "disposal": "WITHHELD",
+      "effect": "UNOBSERVED",
+      "first_unconfirmed": "admission_medium",
+      "native": "NOT_OBSERVED",
+      "owners": [
+        {
+          "absent": false,
+          "cleanup_18": false,
+          "exit_zero": false,
+          "shutdown": false
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": "UNOBSERVED",
+      "release": "UNOBSERVED",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": {
+        "credentials": {
+          "api": "NOT_CREATED",
+          "owner": "NOT_CREATED"
+        },
+        "full_cleanup": "NOT_RUN",
+        "qualification": "HOLD",
+        "scope": "BEFORE_SESSION"
+      }
+    },
+    "HOLD": "operator"
+  },
+  "interpretation": {
+    "delivery": "PASS_WINDOWS_MATERIALIZATION",
+    "model_supply": "MATCH_SIZE_SHA256",
+    "model_bytes": 144811072,
+    "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "model_admission": "NOT_RUN",
+    "first_failure": "PowerShell storage command timed out under the fixed 8 second limit. No single inner cmdlet identified.",
+    "first_false": "host[\"storage\"][\"medium\"] == \"SSD\"",
+    "sites": [
+      "docs/ann/hardware_discovery.py:40-44,217-223,291",
+      "g21_policy_store.py:382",
+      "g21_portable_scope.py:140",
+      "g21_rc_session.py:224,263-269",
+      "g21_rc_recovery.py:85-95"
+    ],
+    "physical_medium": "UNPROVEN",
+    "owner_exit": 2,
+    "private_root_before_and_after": "ABSENT",
+    "session_entries": 0,
+    "native_attempts": 0,
+    "cancellations": 0,
+    "proof": "BEFORE_SESSION on the first owner requires exit 2, no cleanup calls, identical absent root, no service entry, writes or attempts. False exit flags cannot establish residual files.",
+    "retention": "NOT_RUN",
+    "dpapi": "NOT_RUN",
+    "operator_disposal": "WITHHELD",
+    "limits": "No inference, synthetic credit, hardware inference, historical cause assignment, or pooling of other builds. No further job authorized."
+  },
+  "billing": "CUMULATIVE_UNVERIFIED",
+  "rc": "HOLD",
+  "stable": "HOLD"
+}

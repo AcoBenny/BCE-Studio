@@ -6,15 +6,21 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 invento
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| Cloud · sprint 1 | [External operator](../../.github/genesis/g21_rc_operator.py) now binds the trusted launcher to a one-use bounded model supply and handle-based temporary disposal. Five focused Cloud checks passed. Same 901 payloads. | Native transfer, handles, ACL, both sessions and disposal require actual Windows evidence. Windows attempt recorded below. |
+| Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
-| Release Candidate | HOLD. [Windows delivery evidence](PORTABLE-CPU-DELIVERY-EVIDENCE.json). Archive comparison corrected externally. Next job stopped at lineage before reaching it. No Windows service result for the 901 build. | Fresh authority, exact lineage, delivery, SSD and model admission, private ACL and DPAPI, two sessions, unary, streaming, native cancellation, independent reports and retention, both clean exits and verified disposal. |
+| Release Candidate | HOLD. Original storage query timed out, so admission refused UNKNOWN before the first session. No model execution. | Confirm SSD and volume, persistent ACL and DPAPI, GGUF, authentication, unary, streaming, two reports, restart, active cancellation, release, two clean exits, disposal and final retention on one qualified build. |
 | Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
-## Sprint 3 · Windows delivery decision
+## Corrected delivery · decision
+
+The first owner reached the [original admission](../../.github/genesis/g21_policy_store.py#L382). The [fixed command](../ann/hardware_discovery.py#L40) hit its 8 s timeout. The command covers multiple PowerShell operations. No specific slow cmdlet, physical medium or reason for the delay is established. This differs from the earlier unrecognized media result on another build. Startup refusal preserved the absent root and created no credentials. Full cleanup and retention remain unobserved, operator disposal withheld.
+
+The timeout is part of a pinned payload. No external reader change can extend it under this manifest. Park unchanged runs. Evaluate a separately approved derivative with a bounded storage-only deadline, no second query and unchanged fail-closed classification. No approval for a new job or release.
+
+## Sprint 3 · Windows delivery decision (historical)
 
 Job 164524508908 verified the input ZIP digest. Only ctime differed at the first descriptor comparison. Job 164525728717 reached checkout and stopped in lineage. The second job never tested the archive correction. The uninstrumented inner predicate is unknown. A separate Cloud reproduction found the same comparison pattern in source pinning. Both external readers now require matching Windows creation time and stable path and descriptor views, with digest, link and identity checks intact. No payload changed. No Windows runtime or release credit. The latest workflow is dormant pending new authority and a fresh marker binding.
 
