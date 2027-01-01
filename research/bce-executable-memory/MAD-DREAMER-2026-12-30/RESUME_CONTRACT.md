@@ -12,3 +12,6 @@ Read MD-RC07_FINAL_REVIEW.md and E01_DESIGN_FREEZE.md; retain RC01–06 evidence
 
 ## Current resume override | MD-E01-P01
 PARK E01. Read MD-E01-P01_PREPARATION_DECISION.md. No further conceptual loop or preparation without material change and owner authorization. No execution, CI, costs or merge.
+
+## Parallel research track | RCA-GNC-P00 (2027-01-01)
+Read RCA-GNC_RESEARCH_HANDOFF.md for the newly owner-approved research order: RCA bounded plugin orchestration first, then use an operationally validated candidate to investigate BCE GNC. Next RCA-P01 read-only overlap/capability audit and bounded contract; implementation, empirical benchmark and GNC qualification remain separate gates. E01 and LES-02 remain PARK; no replay, Stable changes, merge, CI, costs or automatic authorization from this pointer.
