@@ -4,7 +4,7 @@
 
 [Inventory](PORTABLE-CPU-CIM-INVENTORY.json) · [Plan](PORTABLE-CPU-CIM-PLAN.json). Source 5e648ea07d21e35fad7f79f0be2760d8520ab21b, manifest 89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a. Direct derivative of the system Storage candidate. 897 identical files plus the shared probe and three dependent pins. One original association and 20 markers, 30 s limit unchanged. Check MSFT_PhysicalDisk in the Storage namespace, CimType UInt16 and UInt16 value before JSON. Accept only numeric 4 with matching SSD or decimal representation at the medium gate. All remaining identity, same-volume, security and runtime gates stand. No retrospective code inferred from old receipts.
 
-Cloud 5/5 CIM tests and 2/2 affected plan and refusal checks. Reproduced 901 files, isolated imports, external inventory and cross-manifest refusals verified. One conditional Windows job pending Graphify and GitHub read-back. Stop at first unproven gate. No retry.
+Cloud 5/5 CIM tests and 2/2 affected plan and refusal checks. Reproduced 901 files, isolated imports, external inventory and cross-manifest refusals verified. One windows-2022 job gated on docs/nexus-x10/genesis-portable-cpu-cim.request, verified base a80fbe9f918c69823502315a50fc20a542206c51 and separate Graphify commit. Maximum two sessions, three CPU requests and one authenticated cancellation. No model before verified materialization. No disposal before verified exits. Stop at first unproven gate. No retry.
 
 ## Portable CPU · PASS Windows delivery and discovery · HOLD_POLICY_SSD · HOLD RC and Stable
 
