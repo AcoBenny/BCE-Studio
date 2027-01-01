@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-delivery.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-SINGLE')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-DELIVERY')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,7 +30,7 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = '08979472f1ca0e2653440634070180c6bf676b42'
+          base = 'bb625f93fba99f8f56ce153941dcae699ca03251'
           source = 'd24d51cb733d600d963902844037b94882ad5374'
           manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
           plan = '647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf'
@@ -38,7 +38,7 @@ jobs:
           operator = '3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-delivery.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -127,17 +127,38 @@ jobs:
                        for name in ('rc_custody','rc_launcher','rc_operator','rc_session','rc_protocol',
                                     'rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
               faults = []
+              observed = dict(python=list(sys.version_info[:3]), milestones=[])
+              milestones = {('portable_candidate','prepare'):'parent', ('rc_delivery','prepare'):'derived',
+                            ('rc_custody','materialize'):'written', ('rc_delivery','verify'):'verified',
+                            ('rc_custody','enroll_model'):'model', ('rc_custody','stage'):'staged'}
               def trace(frame,event,arg):
                   name = sites.get(frame.f_code.co_filename.casefold())
                   if not name:
                       return None
                   frame.f_trace_lines = False
+                  fn = frame.f_code.co_name
+                  if event=='return' and arg is not None:
+                      milestone = milestones.get((name,fn))
+                      if milestone and milestone not in observed['milestones']:
+                          observed['milestones'].append(milestone)
+                      if name=='cpu_delivery' and fn=='identity' and frame.f_back.f_code.co_name=='read_checked':
+                          prior = frame.f_back.f_locals.get('before')
+                          if prior and prior!=arg:
+                              observed['different'] = [k for k,a,b in zip(('device','file','size','mtime','ctime'),prior,arg) if a!=b]
                   if event=='exception' and arg[0] not in (StopIteration,GeneratorExit):
                       if name not in ('rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
                           return trace
                       kind = {ValueError:'CHECK', FileNotFoundError:'MISSING', KeyError:'KEY',
                               SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',
                               subprocess.CalledProcessError:'PROCESS'}.get(arg[0],'OTHER')
+                      if isinstance(arg[1],OSError):
+                          code = getattr(arg[1],'winerror',None) or arg[1].errno
+                          if type(code) is int and 0<=code<=65535:
+                              kind = 'OS_'+str(code)
+                      if name=='portable_candidate' and fn=='source':
+                          loc = frame.f_locals
+                          if 'data' in loc:
+                              observed['source_lf_matches'] = hashlib.sha256(loc['data'].replace(b'\r\n',b'\n')).hexdigest()==loc['expected']
                       faults.append([name,frame.f_lineno,kind])
                       del faults[:-12]
                   return trace
@@ -147,6 +168,7 @@ jobs:
                   row = ns['run'](head,operator,start)
               finally:
                   sys.settrace(None)
+              print('BCE901_OBSERVED='+json.dumps(observed,separators=(',',':')),flush=True)
               if row['first_unconfirmed']!='NONE':
                   print('BCE901_PARENT_SITES='+json.dumps(faults,separators=(',',':')),flush=True)
               raw = json.dumps(row,sort_keys=True,allow_nan=False,separators=(',',':'))

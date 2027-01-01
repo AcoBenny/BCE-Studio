@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 3/3 · delivery localization
+
+Base `bb625f93fba99f8f56ce153941dcae699ca03251`. One new marker for the full 901 path. Record bounded delivery milestones and differing identity field names only. Preserve all original checks. A second public standard job requires a demonstrated defect and a verified correction. No retry for storage eligibility. Maximum 30 minutes per authorized job, same temporary model after verified delivery, three requests and one cancellation at most. RC and Stable HOLD.
+
 ## Sprint 2/3 · HOLD_RC · Windows delivery preparation
 
 [Run 53128481610, job 164519379207](https://github.com/AcoBenny/BCE-Studio/actions/runs/53128481610/job/164519379207) at `d85f32e0bc70db9c7d8578f91ceb03355bfac7ae`. [Sanitized evidence](PORTABLE-CPU-WINDOWS-EVIDENCE.json). One public standard windows-2022 job failed. Lineage and original ZIP length and SHA-256 matched. First visible exception was [delivery line 25](../../.github/genesis/g21_rc_delivery.py#L25) during parent preparation or derivation. No individual predicate observed. No candidate materialization, model acquisition, SSD measurement, owner, inference or cancellation. Cleanup not run. Disposal withheld. Zero artifacts. No retry. Authorization consumed.
