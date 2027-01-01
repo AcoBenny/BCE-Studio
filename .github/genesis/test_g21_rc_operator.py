@@ -32,12 +32,13 @@ class Operator(unittest.TestCase):
 
     def test_private_receipt_boundary(self):
         row = Trial().projection()
-        row.update(first_unconfirmed="disposed",release="OWNED_JOB_EXIT",native="ORDER_MATCH",
+        from g21_portable_qualification import storage_report
+        row.update(storage=[storage_report(20,False,"SSD")]*2,first_unconfirmed="disposed",release="OWNED_JOB_EXIT",native="ORDER_MATCH",
                    real_dispatches=None,effect="HOLD_UNKNOWN_EFFECT",diagnostic=[ADMIT,ADMIT],
                    owners=[dict(shutdown=True,exit_zero=True,cleanup_18=True,absent=True)]*2)
         row["checks"].update(dict.fromkeys(Trial.sequence_steps[:-1],"MATCH"))
         op.ready(row)
-        for delta in (dict(owners=row["owners"][:1]),dict(effect="COMPLETION_OBSERVED"),
+        for delta in (dict(storage=[]),dict(owners=row["owners"][:1]),dict(effect="COMPLETION_OBSERVED"),
                       dict(diagnostic=[ADMIT,dict(ADMIT,medium="UNKNOWN")]),
                       dict(checks=dict(row["checks"],cancel="HOLD")),
                       dict(checks=dict(row["checks"],disposed="MATCH")),

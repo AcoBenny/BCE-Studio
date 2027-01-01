@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · approved system Storage derivative · HOLD Windows
+
+[Inventory](PORTABLE-CPU-DISCOVERY-INVENTORY.json) · [Plan](PORTABLE-CPU-DISCOVERY-PLAN.json). Recipe d401b556cfc27c9e157309931746e8d74de8afa1, manifest bbe6df078fa8df57080c25767b618f380664d78748330fef679e275935d0c501. Same verified RC parent as the 30 s candidate. Exactly 897 payloads identical to both, one shared hardware probe and three dependent pins changed. SystemDirectoryW, checked path chain, restricted PowerShell module search and explicit Storage import. One directory association per original call, 30 s storage budget. Ordered 3-byte stderr frames are independent of stdout JSON. Only bounded progress and refusal enums leave the owner. Startup entry denotes a launch request. Startup return requires the first script frame.
+
+Cloud 8/8 discovery cases and 5/5 affected boundary checks. Rebuilt all 901 payloads identically, isolated imports and external inventory matched. No inference or Windows credit. One authorized public standard job pending the workflow and Graphify gate. Stop on first unproved condition. No replay.
+
 ## ARCHITECT ESCALATION · HOLD SSD admission · HOLD RC and Stable
 
 [Run 53136268202, job 164543700973](https://github.com/AcoBenny/BCE-Studio/actions/runs/53136268202/job/164543700973) · [Sanitized results](PORTABLE-CPU-STORAGE-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Marker `8d21bec5c8f7887f5ecb71299373542a32c463ad`. Public windows-2022 x64. Lineage, ZIP, materialization, verification of all 901 payloads, private staging and pinned model supply passed. The one PowerShell storage call timed out under the 30 s setting. Medium UNKNOWN, first false predicate at g21_policy_store.py:382. Physical medium and failing inner operation unobserved. Before-session refusal verified, owner exit 2, root absent before and after, neither credential created. Zero inference and cancellation. No normal cleanup, retention or disposal credit.

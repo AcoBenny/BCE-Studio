@@ -2,10 +2,11 @@
 
 ## Current decision · HOLD_RC and HOLD_STABLE
 
-See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Windows inventory](PORTABLE-CPU-RC-INVENTORY.json), [storage derivative](PORTABLE-CPU-STORAGE-INVENTORY.json) and [current external inputs](PORTABLE-CPU-STORAGE-PLAN.json). Historical plans are scoped to their original commits.
+See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Windows inventory](PORTABLE-CPU-RC-INVENTORY.json), [storage derivative](PORTABLE-CPU-STORAGE-INVENTORY.json) and [previous external inputs](PORTABLE-CPU-STORAGE-PLAN.json). Historical plans are scoped to their original commits.
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
+| [System Storage](PORTABLE-CPU-DISCOVERY-INVENTORY.json) | Cloud reproduction, isolated imports and bounded progress verified. [External pins](PORTABLE-CPU-DISCOVERY-PLAN.json). | HOLD two real Windows sessions. |
 | Storage derivative | [Windows 30 s build](PORTABLE-CPU-STORAGE-EVIDENCE.json) passed lineage, verified delivery, staging and model supply. 1,813 stable reads with 50 differing ctimes. Single storage command timed out before the first session. | HOLD SSD. Identify the blocking operation before a new execution decision. |
 | Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
@@ -15,7 +16,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
-## ARCHITECT ESCALATION · storage admission
+## Previous escalation · storage admission
 
 [8 s parent](PORTABLE-CPU-CORRECTED-EVIDENCE.json) and [30 s derivative](PORTABLE-CPU-STORAGE-EVIDENCE.json) independently reported TIMEOUT and UNKNOWN. The timeout covers PowerShell startup, module loading, volume, partition, disk association and serialization. No evidence singles out one command or establishes physical media. Neither credential was created. No service turn or normal cleanup ran. Operator disposal was withheld because both verified exits are required.
 

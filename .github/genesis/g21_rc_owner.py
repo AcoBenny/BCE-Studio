@@ -114,7 +114,7 @@ def observe_main(service, model, emit, order):
                             result = state["setup"].receipt()
                         except Exception:
                             result = None
-                        emit("admission",result)
+                        emit("admission",[result,*state["setup"].progress])
                 return scope_exit
             if frame.f_code is socketserver.BaseServer.serve_forever.__code__:
                 server = frame.f_locals["self"]

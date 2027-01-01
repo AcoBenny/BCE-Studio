@@ -176,7 +176,7 @@ class Trace(PortableBase):
                     self.assertIs(threading.gettrace(),visitor)
         self.assertEqual(data["errors"],0)
         self.assertEqual(calls.count(True),1)
-        emit.assert_called_once_with("admission",ADMIT)
+        emit.assert_called_once_with("admission",[ADMIT,0,False])
         self.assertIsNone(sys.gettrace())
         self.assertIsNone(threading.gettrace())
 
@@ -200,7 +200,7 @@ class Sessions(PortableBase):
         self.s.session = self.s.sessions/("BCE-Genesis-Harness-"+sid)
         self.s.session.mkdir()
         self.creds = (self.s.session,1234,"old" if self.failure=="reuse" else "api"+sid,"owner"+sid,sid)
-        self.rows = dict(admission=ADMIT,BCE_HARNESS_READY={},opened=p.q.private_seal(self.s).hex())
+        self.rows = dict(admission=[ADMIT,20,False],BCE_HARNESS_READY={},opened=p.q.private_seal(self.s).hex())
         self.proc = Mock()
         self.proc.poll.return_value = None
         self.proc.wait.return_value = 0

@@ -15,8 +15,8 @@ import subprocess
 import sys
 import time
 
-PLAN = "46ec72ac296573dcf0a20ec513ca7c8fe09c3b01adc4841394357ab129820017"
-TRUST = "d34ea23ec9ae18da3758c61984f3b261b2eadf935095c30c07fa74827a4c57b2"
+PLAN = "3c3359bafbe9f78032299aeff469e00476783829e861560504f3b64144b013df"
+TRUST = "ae038761824c55efcdab4b2d9fcc31f0f8ac809f7593941f023cf217fa6fb41c"
 WORKFLOW = "AcoBenny/BCE-Studio/.github/workflows/genesis-portable-cpu.yml@refs/heads/the-impossible-dreams-about-me"
 HERE = Path(__file__).absolute().parent
 
@@ -213,7 +213,8 @@ def ready(row):
     need(row["checks"]=={k:("NOT_OBSERVED" if k=="disposed" else "MATCH")
                         for k in Trial.sequence_steps})
     need(len(row["owners"])==len(row["diagnostic"])==2)
-    from g21_portable_qualification import admission
+    from g21_portable_qualification import admission, storage_report
+    need(row["storage"]==[storage_report(20,False,"SSD")]*2)
     for exit_row,setup in zip(row["owners"],row["diagnostic"]):
         need(set(exit_row)=={"shutdown","exit_zero","cleanup_18","absent"}
              and all(v is True for v in exit_row.values()) and admission(setup)=="SSD_SAME_VOLUME")

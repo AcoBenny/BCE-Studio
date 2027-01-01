@@ -125,7 +125,7 @@ class Startup(PortableBase):
         row = dict(ADMIT,medium="UNKNOWN",command="MEDIA_UNRECOGNIZED",first_failure="medium",
                    ssd="RAISED",cpu_identity="UNOBSERVED",volume_identity="UNOBSERVED",native_match="UNOBSERVED")
         pipe = Mock()
-        pipe.take.side_effect = [row,dict(entered_session=False,writes=0,attempts=0,accepted=False),
+        pipe.take.side_effect = [[row,20,False],dict(entered_session=False,writes=0,attempts=0,accepted=False),
                                  dict(calls=0,errors=0,cleanup="UNOBSERVED",operations={})]
         child = Mock()
         child.wait.return_value=2

@@ -214,6 +214,13 @@ def setup_trace(service, scope, model):
                 return True
             return site in ("collect","identity","command","json") and super().enter(site,frame)
 
+        progress = (0, False)
+
+        def leave(self, site, frame, result):
+            if site == "command":
+                self.progress = storage_prefix(frame.f_locals.get("marks",b""))
+            super().leave(site, frame, result)
+
         def receipt(self):
             data = self.d
             need(not self.failed and data["ssd"] in ("RETURNED","RAISED")
@@ -252,3 +259,36 @@ def setup_trace(service, scope, model):
         finally:
             sys.settrace(previous)
     return watch()
+
+
+# Only an ordered prefix and a validated refusal bit cross the private pipe.
+OPERATIONS = ("startup","storage_import","folder","get_volume","get_partition",
+              "get_disk","get_physical_disk","unique_id","media_type","json")
+CODES = "SIFVPDHUMJ"
+FRAMES = tuple((k+suffix+";").encode() for k in CODES for suffix in "+-")
+
+
+def storage_prefix(raw):
+    if type(raw) is not bytes or len(raw)>64:
+        return -1,False
+    for i,frame in enumerate(FRAMES):
+        if not raw or len(raw)<3 and frame.startswith(raw):
+            return i,False
+        if not raw.startswith(frame):
+            for k in "FVPDU":
+                if i == 2*CODES.index(k)+(1 if k=="F" else 2) and raw==(k+"!;").encode():
+                    return i,True
+            return -1,False
+        raw = raw[3:]
+    return (len(FRAMES),False) if not raw else (-1,False)
+
+
+def storage_report(count, refused, command):
+    need(type(count) is int and -1<=count<=len(FRAMES) and type(refused) is bool)
+    need(not refused or (count in (5,8,10,12,16) and command=="PROCESS_ERROR"))
+    i = max(count,0)//2
+    gate = ("folder" if count==5 else OPERATIONS[i-1]) if refused else "NONE"
+    return dict(frames=count, last_return=OPERATIONS[i-1] if i else "UNOBSERVED",
+                first_unconfirmed=OPERATIONS[i] if i<len(OPERATIONS) else "NONE",
+                entered=OPERATIONS[i] if count>0 and count%2 else "UNOBSERVED",
+                rejected=gate)

@@ -8,7 +8,7 @@ from types import FunctionType
 
 import g21_rc_protocol as protocol
 from g21_rc_protocol import q, need, probe
-import g21_storage_delivery as delivery
+import g21_discovery_delivery as delivery
 import g21_rc_recovery as recovery
 
 # Reuse the historical sequence with the new lineage in private function globals.
@@ -141,6 +141,7 @@ class Trial:
         self.release = "UNOBSERVED"
         self.race = "NOT_OBSERVED"
         self.diagnostic = []
+        self.storage = []
 
     def advance_turn(self,channel,session,port,key,kind):
         need(kind in ("unary","stream","cancel"))
@@ -216,12 +217,15 @@ class Trial:
         state = dict(shutdown=False,exit_zero=False,cleanup_18=False,absent=False)
         self.exits.append(state)
         try:
-            diagnosis = channel.take("admission")
+            diagnosis,frames,refused = channel.take("admission")
             self.diagnostic.append(sanitized(diagnosis))
+            self.storage.append(q.storage_report(frames,refused,diagnosis["command"]))
             if q.admission(diagnosis)!="SSD_SAME_VOLUME":
                 self.stage = "admission_"+diagnosis["first_failure"]
                 early = self.diagnostic[-1].get("ssd")=="RAISED"
                 raise ValueError("HOLD_ADMISSION")
+            self.stage = "storage_markers"
+            need(frames==len(q.FRAMES) and not refused)
             self.stage = "credentials"
             session,port,key,control,sid = credentials(channel.take("BCE_HARNESS_READY",215))
             self.stage = "open_restart" if second else "open_fresh"
@@ -283,7 +287,7 @@ class Trial:
         return dict(self.sequence.projection(),first_unconfirmed=self.stage,
                     native=self.native,release=self.release,effect=self.effect,race=self.race,
                     real_dispatches=None if self.native=="ORDER_MATCH" else "UNOBSERVED",
-                    startup=self.refusal,owners=self.exits,diagnostic=self.diagnostic)
+                    startup=self.refusal,owners=self.exits,diagnostic=self.diagnostic,storage=self.storage)
 
 
 def sanitized(row):
