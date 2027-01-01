@@ -8,7 +8,7 @@ from types import FunctionType
 
 import g21_rc_protocol as protocol
 from g21_rc_protocol import q, need, probe
-import g21_discovery_delivery as delivery
+import g21_cim_delivery as delivery
 import g21_rc_recovery as recovery
 
 # Reuse the historical sequence with the new lineage in private function globals.
@@ -293,7 +293,7 @@ class Trial:
 def sanitized(row):
     import g21_setup_observer as d
     allowed = dict(ssd=("RETURNED","RAISED"),discovery=("RETURNED","COLLECT_FAILED","FAILED"),
-                   command=d.COMMANDS,medium=("SSD","HDD","UNKNOWN",d.NA),
+                   command=d.COMMANDS | q.CIM_HOLDS,medium=("SSD","HDD","UNKNOWN",d.NA),
                    cpu_identity=("PRESENT","ABSENT",d.NA),volume_identity=("PRESENT","ABSENT",d.NA),
                    native_match=("MATCH","UNAVAILABLE","DIFFERENT","FAILED",d.NA),
                    first_failure=("NONE","medium","discovery","collect","cpu_identity","volume_identity","native_match"))

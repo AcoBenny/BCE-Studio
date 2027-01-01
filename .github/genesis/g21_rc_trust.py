@@ -26,7 +26,7 @@ def verified_launcher(head, pin):
     require(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode
             and sys.version_info[:2]==(3,12) and not any(k.startswith("g21_") for k in sys.modules))
     here = Path(__file__).absolute().parent
-    plan = here.parents[1]/"docs/nexus-x10/PORTABLE-CPU-DISCOVERY-PLAN.json"
+    plan = here.parents[1]/"docs/nexus-x10/PORTABLE-CPU-CIM-PLAN.json"
     files = json.loads(source(plan,pin))["inputs"]
     source(Path(__file__),files["g21_rc_trust.py"])
     path = here/"g21_rc_launcher.py"

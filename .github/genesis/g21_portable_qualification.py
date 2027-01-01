@@ -187,6 +187,9 @@ def admission(row):
     return "SSD_SAME_VOLUME" if auth.exact(row,expected) else "HOLD"
 
 
+CIM_HOLDS = frozenset(("UNSPECIFIED","SCM","OTHER","INVALID_TYPE","MISSING","CONFLICT"))
+
+
 def setup_trace(service, scope, model):
     """Adapt only the observer's caller bindings. Use as a context manager on the owner."""
     from contextlib import contextmanager
@@ -219,13 +222,17 @@ def setup_trace(service, scope, model):
         def leave(self, site, frame, result):
             if site == "command":
                 self.progress = storage_prefix(frame.f_locals.get("marks",b""))
+            if (site == "json" and self.d["command"] == d.NA
+                    and frame.f_locals.get("storage") is True and type(result) is dict
+                    and result.get("media") in CIM_HOLDS):
+                self.d["command"] = result["media"]
             super().leave(site, frame, result)
 
         def receipt(self):
             data = self.d
             need(not self.failed and data["ssd"] in ("RETURNED","RAISED")
                  and data["discovery"] in ("RETURNED","COLLECT_FAILED","FAILED")
-                 and data["storage_calls"] in (0,1) and data["command"] in d.COMMANDS
+                 and data["storage_calls"] in (0,1) and data["command"] in (d.COMMANDS | CIM_HOLDS)
                  and bool(data["storage_calls"]) == (data["command"] != d.NA))
             failure = {"FAILED":"discovery","COLLECT_FAILED":"collect"}.get(data["discovery"],"NONE")
             for key, expected, allowed in (

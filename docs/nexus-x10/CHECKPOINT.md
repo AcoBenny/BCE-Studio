@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · typed CIM candidate · Windows pending
+
+[Inventory](PORTABLE-CPU-CIM-INVENTORY.json) · [Plan](PORTABLE-CPU-CIM-PLAN.json). Source 5e648ea07d21e35fad7f79f0be2760d8520ab21b, manifest 89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a. Direct derivative of the system Storage candidate. 897 identical files plus the shared probe and three dependent pins. One original association and 20 markers, 30 s limit unchanged. Check MSFT_PhysicalDisk in the Storage namespace, CimType UInt16 and UInt16 value before JSON. Accept only numeric 4 with matching SSD or decimal representation at the medium gate. All remaining identity, same-volume, security and runtime gates stand. No retrospective code inferred from old receipts.
+
+Cloud 5/5 CIM tests and 2/2 affected plan and refusal checks. Reproduced 901 files, isolated imports, external inventory and cross-manifest refusals verified. One conditional Windows job pending Graphify and GitHub read-back. Stop at first unproven gate. No retry.
+
 ## Portable CPU · PASS Windows delivery and discovery · HOLD_POLICY_SSD · HOLD RC and Stable
 
 [Run 53164972928, job 164633831137](https://github.com/AcoBenny/BCE-Studio/actions/runs/53164972928/job/164633831137) · [Sanitized results](PORTABLE-CPU-DISCOVERY-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Marker c93835a1f3263f6dafe82415c6e4253dfb173752. Public windows-2022 x64. One job consumed, no retry or artifact. Verified 901 payloads, private staging and pinned model transfer. One storage command, all 20 frames. System Storage import, real directory, volume, partition, disk, physical enumeration, unique association, MediaType and JSON returned. No missing storage operation. Nonempty unrecognized MediaType normalized to UNKNOWN. First false gate at g21_policy_store.py:382. Physical medium and exact provider value unproven. CPU and volume identity predicates skipped.

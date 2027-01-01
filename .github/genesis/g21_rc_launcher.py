@@ -12,9 +12,9 @@ import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
-PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-DISCOVERY-PLAN.json"
-SOURCE = "d401b556cfc27c9e157309931746e8d74de8afa1"
-MANIFEST = "bbe6df078fa8df57080c25767b618f380664d78748330fef679e275935d0c501"
+PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-CIM-PLAN.json"
+SOURCE = "5e648ea07d21e35fad7f79f0be2760d8520ab21b"
+MANIFEST = "89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a"
 
 
 def require(ok):
@@ -85,8 +85,13 @@ def lineage(expected_head, plan_pin):
             and git("rev-parse","HEAD")==expected_head)
     parent = "d24d51cb733d600d963902844037b94882ad5374"
     git("merge-base","--is-ancestor","20b8f4e5164a3791da614c9b0a9318e1d4087320",parent)
-    git("merge-base","--is-ancestor",parent,SOURCE)
-    recipe = ".github/genesis/g21_discovery_delta.py"
+    discovery = "d401b556cfc27c9e157309931746e8d74de8afa1"
+    git("merge-base","--is-ancestor",parent,discovery)
+    git("merge-base","--is-ancestor",discovery,SOURCE)
+    for dependency in ("g21_discovery_delivery.py","g21_discovery_delta.py"):
+        key = ":.github/genesis/"+dependency
+        require(git("rev-parse","33a8c2cc9f6161c14c7e117cffaccb908d5acfff"+key)==git("rev-parse",expected_head+key))
+    recipe = ".github/genesis/g21_cim_delta.py"
     require(git("rev-parse",SOURCE+":"+recipe)==git("rev-parse",expected_head+":"+recipe))
     git("merge-base","--is-ancestor",SOURCE,expected_head)
     targets = [HERE/name for name in check_checkout(plan_pin)] + [PLAN]
@@ -117,7 +122,7 @@ def bootstrap(bundle,model,pin,*,child=False):
         require(not Path(sys.executable).absolute().is_relative_to(bundle))
     paths = check_checkout(pin)
     sys.path.insert(0,str(HERE))
-    import g21_discovery_delivery as delivery
+    import g21_cim_delivery as delivery
     import g21_rc_protocol as protocol
     import g21_rc_session
     import g21_rc_owner

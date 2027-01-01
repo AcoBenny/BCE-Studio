@@ -6,6 +6,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
+| [Typed CIM](PORTABLE-CPU-CIM-INVENTORY.json) | Cloud reproducibility, type and conflict checks. [Plan](PORTABLE-CPU-CIM-PLAN.json). | HOLD Windows admission and functional evidence. |
 | [System Storage](PORTABLE-CPU-DISCOVERY-INVENTORY.json) | [Windows 53164972928](PORTABLE-CPU-DISCOVERY-EVIDENCE.json) verified delivery and model transfer. One command returned through JSON with 20/20 markers and a unique association. [External pins](PORTABLE-CPU-DISCOVERY-PLAN.json). | HOLD MEDIA_UNRECOGNIZED. No session or inference. |
 | Storage derivative | [Windows 30 s build](PORTABLE-CPU-STORAGE-EVIDENCE.json) passed lineage, verified delivery, staging and model supply. 1,813 stable reads with 50 differing ctimes. Single storage command timed out before the first session. | HOLD SSD. Identify the blocking operation before a new execution decision. |
 | Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
@@ -16,7 +17,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
-## Current storage decision
+## Prior system Storage decision
 
 The [derived probe](../../.github/genesis/g21_discovery_delta.py) reached JSON serialization. This rules out a blocked command for this job only. The first failing condition was medium at [require_ssd](../../.github/genesis/g21_policy_store.py#L382). Neither HDD nor SSD nor the numeric provider code can be inferred. Identity checks were short-circuited. The verified refusal is separate from session cleanup.
 
