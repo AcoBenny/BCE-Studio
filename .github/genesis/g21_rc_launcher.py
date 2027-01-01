@@ -6,11 +6,13 @@ import os
 from pathlib import Path
 import re
 import sys
+import stat
+import struct
 import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
-PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-RC-PLAN.json"
+PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-REVIEW-PLAN.json"
 SOURCE = "d24d51cb733d600d963902844037b94882ad5374"
 MANIFEST = "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743"
 
@@ -33,14 +35,30 @@ def read_pin(path, bound):
     return raw,hashlib.sha256(raw).hexdigest()
 
 
+def import_tree(folder):
+    # -B suppresses writes only. Reject packages, extension modules, cached
+    # bytecode and stdlib shadows before any checkout directory enters sys.path.
+    for parent in (*reversed(folder.parents),folder):
+        info = parent.lstat()
+        require(stat.S_ISDIR(info.st_mode) and not getattr(info,"st_file_attributes",0)&1024)
+    for path in folder.iterdir():
+        info = path.lstat()
+        require(re.fullmatch(r"(test_)?g21_[a-z0-9_]+[.]py",path.name)
+                and stat.S_ISREG(info.st_mode) and info.st_nlink==1
+                and not getattr(info,"st_file_attributes",0)&1024)
+
+
 def check_checkout(pin):
     # The separately trusted future caller must already have checked the exact
     # GitHub branch SHA and this bootstrap before invoking it with an independent pin.
+    import_tree(HERE)
     raw,actual = read_pin(PLAN,65536)
     require(actual==pin)
     plan = json.loads(raw)
     require(plan["source"]==SOURCE and plan["manifest"]==MANIFEST and
-            plan["jobs_authorized"]==0 and plan["retry"] is False)
+            plan["jobs_authorized"]==0 and plan["retry"] is False
+            and plan["sessions"]==2 and plan["max_cancel"]==1 and plan["timeout_minutes"]==30
+            and plan["requests"]==["unary","stream","cancel"] and plan["workflow"] is None)
     paths = plan["inputs"]
     require("g21_rc_launcher.py" in paths and len(paths)<=48)
     for name,digest in paths.items():
@@ -54,7 +72,7 @@ def lineage(expected_head, plan_pin):
     require(type(expected_head) is str and re.fullmatch("[0-9a-f]{40}",expected_head))
     def git(*args):
         return subprocess.check_output(["git","--no-replace-objects","-C",str(REPO),*args],
-                                       stderr=subprocess.DEVNULL).strip().decode("utf8")
+                                       timeout=20,stderr=subprocess.DEVNULL).strip().decode("utf8")
     require(git("remote","get-url","origin").removesuffix(".git")=="https://github.com/AcoBenny/BCE-Studio")
     require(git("branch","--show-current")=="the-impossible-dreams-about-me"
             and git("rev-parse","HEAD")==expected_head)
@@ -78,17 +96,22 @@ def lineage(expected_head, plan_pin):
 
 def bootstrap(bundle,model,pin,*,child=False):
     require(os.name=="nt" and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode
-            and sys.version_info[:2]==(3,12))
+            and sys.version_info[:2]==(3,12) and struct.calcsize("P")==8)
+    if child:
+        runtime = bundle/"runtime"
+        require(sys.version_info[:3]==(3,12,10) and Path(sys.executable).absolute()==runtime/"python.exe"
+                and all(Path(item).is_relative_to(runtime) for item in sys.path))
+    else:
+        require(not Path(sys.executable).absolute().is_relative_to(bundle))
     paths = check_checkout(pin)
     sys.path.insert(0,str(HERE))
     import g21_rc_delivery as delivery
     import g21_rc_protocol as protocol
     import g21_rc_session
     import g21_rc_owner
-    if child:
-        require(Path(sys.executable).absolute()==bundle/"runtime/python.exe")
-    else:
-        require(not Path(sys.executable).absolute().is_relative_to(bundle))
+    import g21_setup_observer
+    # Some historical helpers insert their own source directory.
+    sys.path[:] = [item for item in sys.path if Path(item) != HERE]
     load_package(bundle,paths,delivery)
     import portable_manifest as pm
     pm.safe_chain(model)
@@ -165,7 +188,7 @@ def owner():
     require(len(sys.argv)==3 and sys.argv[1]=="owner" and os.name=="nt" and not sys.stdin.isatty())
     raw = sys.stdin.buffer.readline(8193)
     require(len(raw)<=8192 and raw.endswith(b"\n") and not sys.stdin.buffer.read(1))
-    nonce,bundle,model,second = json.loads(raw)
+    nonce,bundle,model,second = json.loads(raw.decode("ascii"))
     require(re.fullmatch("[a-f0-9]{64}",nonce) and type(second) is bool)
     bundle,model = Path(bundle),Path(model)
     bootstrap(bundle,model,sys.argv[2],child=True)

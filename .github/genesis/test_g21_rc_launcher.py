@@ -17,7 +17,7 @@ class Entry(unittest.TestCase):
         plan = protocol.decode(raw)
         self.assertEqual(plan,g21_rc_plan.plan())
         self.assertEqual(launcher.check_checkout(pin),plan["inputs"])
-        self.assertEqual(len(plan["inputs"]),27)
+        self.assertEqual(len(plan["inputs"]),28)
         self.assertEqual(plan["jobs_authorized"],0)
         self.assertIsNone(plan["workflow"])
         with self.assertRaises(ValueError):

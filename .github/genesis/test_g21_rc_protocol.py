@@ -132,7 +132,7 @@ class Protocol(unittest.TestCase):
             channel = Mock()
             channel.take.return_value = signal
             with patch.object(s.http.client,"HTTPConnection",return_value=conn), patch.object(
-                    p.probe,"http",return_value=(202,dict(status="STOP_REQUESTED",release="PENDING"))) as http:
+                    s,"control_http",return_value=(202,dict(status="STOP_REQUESTED",release="PENDING"))) as http:
                 _,wire = s.request(1234,"private",RID,"cancel",channel)
             self.assertEqual(http.call_count,int(signal))
             self.assertEqual(wire["accepted"],signal)
@@ -191,7 +191,7 @@ class Sessions(PortableBase):
         self.enterContext(patch.object(s,"credentials",lambda _:self.creds))
         self.enterContext(patch.object(s,"shutdown",self.stop))
         self.enterContext(patch.object(s,"request",self.send))
-        self.enterContext(patch.object(p.probe,"get_plan",lambda *a:terminal(self.cancel)))
+        self.enterContext(patch.object(s,"terminal_plan",lambda *a:terminal(self.cancel)))
         self.enterContext(patch.object(p.q,"preflight",return_value="MATCH"))
 
     def child(self,bundle,model,second,launcher,pin):

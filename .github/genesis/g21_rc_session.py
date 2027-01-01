@@ -2,6 +2,7 @@
 import http.client
 from pathlib import Path
 import secrets
+import os
 import subprocess
 from types import FunctionType
 
@@ -15,6 +16,32 @@ class Sequence(q.Sequence):
     advance = FunctionType(q.Sequence.advance.__code__,
                            dict(vars(q),SOURCE=delivery.SOURCE,MANIFEST=delivery.MANIFEST))
     advance.__kwdefaults__ = q.Sequence.advance.__kwdefaults__.copy()
+
+
+def control_http(port, method, path, key=None, body=None, extra=None, timeout=10):
+    """Decode control-plane replies strictly, including null versus missing."""
+    headers = {} if key is None else {"Authorization":"Bearer "+key}
+    if extra:
+        headers.update(extra)
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        body = probe.canonical(body)
+    conn = http.client.HTTPConnection("127.0.0.1",port,timeout=timeout)
+    try:
+        conn.request(method,path,body,headers)
+        response = conn.getresponse()
+        raw = response.read(probe.LIMIT+1)
+        need(len(raw)<=probe.LIMIT)
+        return response.status,protocol.decode(raw)
+    finally:
+        conn.close()
+
+
+def terminal_plan(port,key,rid):
+    status,row = control_http(port,"GET","/v1/bce/plan",key,extra={"X-BCE-Request-ID":rid})
+    need(status==200 and set(row)=={"role","release","real_dispatches","status","plan","authority"}
+         and row["authority"] is False and type(row["plan"]) is dict)
+    return row
 
 
 def request(port,key,rid,kind,channel):
@@ -39,7 +66,7 @@ def request(port,key,rid,kind,channel):
             need(type(signal) is bool)
             if signal:
                 sent += 1
-                status,reply = probe.http(port,"POST","/v1/bce/cancel",key,{"request_id":rid},timeout=30)
+                status,reply = control_http(port,"POST","/v1/bce/cancel",key,{"request_id":rid},timeout=30)
                 cancel_http = status
                 accepted = status==202 and reply==dict(status="STOP_REQUESTED",release="PENDING")
         raw = res.read(probe.LIMIT+1)
@@ -64,17 +91,29 @@ def credentials(row):
 
 
 def shutdown(port,control,sid):
-    import portable_service as service
-    status,reply = service.call(port,control,"POST","/v1/bce/shutdown",{"session_id":sid})
+    status,reply = control_http(port,"POST","/v1/bce/shutdown",control,{"session_id":sid})
     return status==202 and reply==dict(status="STOP_REQUESTED",release="PENDING",session_id=sid)
+
+
+def owner_env(env):
+    # Preserve the actual user profile. No GitHub token or inherited provider credentials.
+    names = ("SystemRoot","WINDIR","SystemDrive","COMSPEC","PATHEXT","PROCESSOR_ARCHITECTURE",
+             "NUMBER_OF_PROCESSORS","USERPROFILE","LOCALAPPDATA","APPDATA","TEMP","TMP",
+             "HOMEDRIVE","HOMEPATH","PROGRAMDATA","ProgramFiles","ProgramFiles(x86)")
+    out = {k:env[k] for k in names if k in env}
+    system = Path(out["SystemRoot"])/"System32"
+    out["PATH"] = os.pathsep.join(map(str,(system,system.parent,system/"Wbem",
+                                           system/"WindowsPowerShell"/"v1.0")))
+    return out
 
 
 def child_process(bundle,model,second,launcher,pin):
     nonce = secrets.token_hex(32)
     command = [str(bundle/"runtime/python.exe"),"-I","-B","-S",str(launcher),"owner",pin]
-    p = subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
-                         cwd=bundle,close_fds=True)
     data = probe.canonical([nonce,str(bundle),str(model),second])+b"\n"
+    need(len(data)<=protocol.LIMIT)
+    p = subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+                         cwd=bundle,close_fds=True,env=owner_env(os.environ))
     with p.stdin:
         need(len(data)<=protocol.LIMIT and p.stdin.write(data)==len(data))
     return p,protocol.Channel(p.stdout,nonce)
@@ -104,7 +143,7 @@ class Trial:
         raw,wire = request(port,key,rid,kind,channel)
         self.stage = kind+"_custody"
         private = channel.take("turn")
-        terminal = probe.get_plan(port,key,rid)
+        terminal = terminal_plan(port,key,rid)
         interrupted = kind=="cancel" and terminal["status"]!="PILOT_COMPLETION_RELEASE_PASS"
         if kind!="cancel":
             need(private["order"] is None)
@@ -177,7 +216,7 @@ class Trial:
             self.keys.update((key,control))
             self.sessions.add(sid)
             snapshot = q.read_private(session)
-            need(opened==snapshot[2].hex() and q.preflight(probe.http,port,key,control,session,snapshot)=="MATCH")
+            need(opened==snapshot[2].hex() and q.preflight(control_http,port,key,control,session,snapshot)=="MATCH")
             self.sequence.advance("restart" if second else "fresh",session=session,attestation=dict(
                 source=delivery.SOURCE,manifest=delivery.MANIFEST,admission=diagnosis,preflight="MATCH",
                 isolated=True,owner_exclusive=True,model_verified=True))

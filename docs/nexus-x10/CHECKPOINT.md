@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · external trust review
+
+From `18f130ca99a12f82ad27c05bcb5055e4ff5a0834`. The [review plan](PORTABLE-CPU-REVIEW-PLAN.json) pins the standard-library bootstrap and launcher with 28 inputs. Historical plans and both 901 manifests remain unchanged. The new path excludes Python cache, package and extension shadows, isolates the child environment, bounds the startup record before process creation, and requires explicit real_dispatches even when null. Previously the projection used get() and ordinary JSON decoding. 6 new Cloud tests and 8 affected regressions passed. Isolated host Python imported the verified package and matched cleanup source pins. No Windows execution or promotion. Native ACL, DPAPI, sharing, interpreter paths and driver behavior still require Windows. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%). External temporary custody next.
+
 ## Stable First · RC preparation disposition
 
 From `202cbb8dd87b386708a69eace6452a30020f53b6` through code `f605b6534818807ff6124936dd12a41849ad6f3f`. [RC evidence, recovery and owner decisions](PORTABLE-CPU-RC.md) · [new inventory](PORTABLE-CPU-RC-INVENTORY.json) · [exact source plan](PORTABLE-CPU-RC-PLAN.json) · [current matrix](STABLE-WINDOWS-CPU.md). 49/49 new Cloud tests in one process covering the final 27-source checkout, observer isolation and changed launcher. 28 raw Git blobs verified including plan. Derived package reproduced and isolated Python source imports verified after external inventory. Same file count as parent, different manifest `d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743`. Reuse 59/59 historical Portable CPU tests under their own identity.
