@@ -8,7 +8,7 @@ from types import FunctionType
 
 import g21_rc_protocol as protocol
 from g21_rc_protocol import q, need, probe
-import g21_rc_delivery as delivery
+import g21_storage_delivery as delivery
 import g21_rc_recovery as recovery
 
 # Reuse the historical sequence with the new lineage in private function globals.

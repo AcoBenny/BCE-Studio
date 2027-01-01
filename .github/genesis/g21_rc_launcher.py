@@ -12,9 +12,9 @@ import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
-PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-DELIVERY-PLAN.json"
-SOURCE = "d24d51cb733d600d963902844037b94882ad5374"
-MANIFEST = "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743"
+PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-STORAGE-PLAN.json"
+SOURCE = "8bbbcc9d987ad33585946295ac0bd86e72bf703c"
+MANIFEST = "8dd6b1035c1d5e20431abfdf1a9baeeca3b6c8857114113f0f086de3be0e9faa"
 
 
 def require(ok):
@@ -83,7 +83,11 @@ def lineage(expected_head, plan_pin):
     require(git("remote","get-url","origin").removesuffix(".git")=="https://github.com/AcoBenny/BCE-Studio")
     require(git("branch","--show-current")=="the-impossible-dreams-about-me"
             and git("rev-parse","HEAD")==expected_head)
-    git("merge-base","--is-ancestor","20b8f4e5164a3791da614c9b0a9318e1d4087320",SOURCE)
+    parent = "d24d51cb733d600d963902844037b94882ad5374"
+    git("merge-base","--is-ancestor","20b8f4e5164a3791da614c9b0a9318e1d4087320",parent)
+    git("merge-base","--is-ancestor",parent,SOURCE)
+    recipe = ".github/genesis/g21_storage_delta.py"
+    require(git("rev-parse",SOURCE+":"+recipe)==git("rev-parse",expected_head+":"+recipe))
     git("merge-base","--is-ancestor",SOURCE,expected_head)
     targets = [HERE/name for name in check_checkout(plan_pin)] + [PLAN]
     keys = [path.relative_to(REPO).as_posix() for path in targets]
@@ -113,7 +117,7 @@ def bootstrap(bundle,model,pin,*,child=False):
         require(not Path(sys.executable).absolute().is_relative_to(bundle))
     paths = check_checkout(pin)
     sys.path.insert(0,str(HERE))
-    import g21_rc_delivery as delivery
+    import g21_storage_delivery as delivery
     import g21_rc_protocol as protocol
     import g21_rc_session
     import g21_rc_owner

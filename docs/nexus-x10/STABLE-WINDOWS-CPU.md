@@ -2,11 +2,12 @@
 
 ## Current decision · HOLD_RC and HOLD_STABLE
 
-See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 inventory](PORTABLE-CPU-RC-INVENTORY.json) and [current external inputs](PORTABLE-CPU-DELIVERY-PLAN.json). Historical plans are scoped to their original commits.
+See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Windows inventory](PORTABLE-CPU-RC-INVENTORY.json), [storage derivative](PORTABLE-CPU-STORAGE-INVENTORY.json) and [current external inputs](PORTABLE-CPU-STORAGE-PLAN.json). Historical plans are scoped to their original commits.
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
+| Storage derivative | Cloud only. Four changed files in a distinct 901-file candidate. One storage query has a 30 s bound. The original 8 s limit applies elsewhere. Both cross-manifest substitutions refused. | Separate Windows authorization and native evidence for this manifest. No assumption of SSD availability. |
+| Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
 | Release Candidate | HOLD. Original storage query timed out, so admission refused UNKNOWN before the first session. No model execution. | Confirm SSD and volume, persistent ACL and DPAPI, GGUF, authentication, unary, streaming, two reports, restart, active cancellation, release, two clean exits, disposal and final retention on one qualified build. |
@@ -14,7 +15,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 invento
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
-## Corrected delivery · decision
+## Corrected delivery · previous candidate
 
 The first owner reached the [original admission](../../.github/genesis/g21_policy_store.py#L382). The [fixed command](../ann/hardware_discovery.py#L40) hit its 8 s timeout. The command covers multiple PowerShell operations. No specific slow cmdlet, physical medium or reason for the delay is established. This differs from the earlier unrecognized media result on another build. Startup refusal preserved the absent root and created no credentials. Full cleanup and retention remain unobserved, operator disposal withheld.
 

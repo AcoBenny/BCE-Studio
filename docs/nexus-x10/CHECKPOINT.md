@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · bounded storage discovery · Cloud only
+
+From `ed68888e82615fbcf5c569c1079b308b0d30a118`. The [previous 8 s timeout](PORTABLE-CPU-CORRECTED-EVIDENCE.json) motivates a separate [901-file derivative](PORTABLE-CPU-STORAGE-INVENTORY.json), source `8bbbcc9d987ad33585946295ac0bd86e72bf703c`, manifest `8dd6b1035c1d5e20431abfdf1a9baeeca3b6c8857114113f0f086de3be0e9faa`. [External plan](PORTABLE-CPU-STORAGE-PLAN.json) binds 31 sources. Only the original Windows storage association command gets 30 s. All other metadata commands retain 8 s. Same scripts, one call, output limits, SSD and volume checks. Three dependent digest tables updated, 897 files byte-identical. No historical payload or manifest change.
+
+Cloud verified both deadline cases, plan, isolated package imports, exact file delta and rejection of both swapped manifests. Fixture outcomes confer no Windows credit. RC and Stable HOLD. No Windows execution under this preparation commit. Graphify 808/1000. Genesis 19/22 (86.4%), G21 0/24.
+
 ## Corrected Windows · PASS delivery · HOLD SSD admission
 
 [Run 53132057566, job 164530614818](https://github.com/AcoBenny/BCE-Studio/actions/runs/53132057566/job/164530614818) · [Sanitized evidence](PORTABLE-CPU-CORRECTED-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Marker `98d3e3c4565e149f5d52b0afe1a2ff7d6e0c92da`. Lineage, ZIP, actual 901-file materialization, independent verification, staging ACL and fixed temporary model supply passed. Private Python reached the first owner's storage admission. One storage command timed out under the original eight-second limit. Medium UNKNOWN, first false predicate at g21_policy_store.py:382. Physical medium and specific slow operation unknown. No session, credentials, inference or cancellation. Owner exit 2 with unchanged absent persistent root. Full cleanup not run. Disposal withheld. No retry or artifacts. Single authorization spent.

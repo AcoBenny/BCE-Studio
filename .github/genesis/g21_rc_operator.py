@@ -15,8 +15,8 @@ import subprocess
 import sys
 import time
 
-PLAN = "234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73"
-TRUST = "dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0"
+PLAN = "46ec72ac296573dcf0a20ec513ca7c8fe09c3b01adc4841394357ab129820017"
+TRUST = "d34ea23ec9ae18da3758c61984f3b261b2eadf935095c30c07fa74827a4c57b2"
 WORKFLOW = "AcoBenny/BCE-Studio/.github/workflows/genesis-portable-cpu.yml@refs/heads/the-impossible-dreams-about-me"
 HERE = Path(__file__).absolute().parent
 
@@ -254,5 +254,5 @@ def run(head, operator_pin, job_start):
 
 
 def verified_after(launcher,head,operator_pin):
-    return (launcher.lineage(head,PLAN)==30 and
+    return (launcher.lineage(head,PLAN)==32 and
             launcher.read_pin(HERE/"g21_rc_operator.py",1024**2)[1]==operator_pin)
