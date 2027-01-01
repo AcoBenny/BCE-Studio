@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · recovery review
+
+From `df68cde831a04e0e15e9985192ff48a540578a18`. [Stopped-state dispositions and proposed rotation](PORTABLE-CPU-ARCHIVE.md) distinguish an intact copy from usable recovery. 11/11 new recovery tests. Combined gate 45/45 synthetic Cloud cases including contract and copy checks. No authorized fallback, recovery authority or durable independent tip. No persistent modification, Windows, marker, CI, spend request or runtime claim. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G21 0/24. RC and Stable HOLD.
+
 ## Portable CPU · independent copy check
 
 From `80fd5794901cdc8427cc22a1d048291656743946`. The [validator](../../.github/genesis/g21_archive_review.py) compares a stopped source with a separately pinned copy and validates every registration prefix, original object identities, strict CPU report schema, ACL boundaries, exact bytes and stable inventories. 26/26 focused filesystem fixtures passed including actual 31 and 32 report cases, same-byte substitution, tampering, foreign entries, interruptions and refusal of promotion. Synthetic data only. No user export, no discovery, mutation, CI, Windows, model or paid request. Recovery routing and disposition next. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G21 0/24. RC and Stable HOLD.
