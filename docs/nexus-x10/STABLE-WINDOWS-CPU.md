@@ -6,15 +6,19 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 invento
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| Cloud · sprint 1 | [External operator](../../.github/genesis/g21_rc_operator.py) now binds the trusted launcher to a one-use bounded model supply and handle-based temporary disposal. Five focused Cloud checks passed. Same 901 payloads. | Native transfer, handles, ACL, both sessions and disposal require actual Windows evidence. No workflow or runtime authority. |
+| Cloud · sprint 1 | [External operator](../../.github/genesis/g21_rc_operator.py) now binds the trusted launcher to a one-use bounded model supply and handle-based temporary disposal. Five focused Cloud checks passed. Same 901 payloads. | Native transfer, handles, ACL, both sessions and disposal require actual Windows evidence. Windows attempt recorded below. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
-| Release Candidate | HOLD. No Windows run on the derivative. No demonstrated SSD eligibility change. | Eligible runner and separate authorization. Prove native trust, startup, private ACL and DPAPI, actual CPU admission, two sessions, three authenticated turns including active cancellation, independent retention and disposal after both clean exits. |
+| Release Candidate | HOLD. [First Windows attempt](PORTABLE-CPU-WINDOWS-EVIDENCE.json) stopped during preparation before materialization or SSD admission. Inner diagnostic corrected in Cloud only. | Eligible runner and separate authorization. Prove native trust, startup, private ACL and DPAPI, actual CPU admission, two sessions, three authenticated turns including active cancellation, independent retention and disposal after both clean exits. |
 | Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
-## Sprint 1 · Windows handoff
+## Sprint 2 · first Windows attempt
+
+One job consumed the authorization. The pre-RC source and ZIP checks passed. The expression calling parent preparation and RC derivation failed before the new package could be verified. No observation about this runner’s medium or the executable follows. Keep the 901 payloads frozen. A new approved attempt must bind new lineage, report the exact inner site on failure and reach a verified package before model acquisition. Full native criteria still apply. G00 v1.1 measurements and independent evaluation remain outstanding.
+
+## Sprint 1 · Windows handoff (historical)
 
 The [pre-RC contract](PORTABLE-CPU-PRE-RC.md) still specifies the two sessions. Its missing operator is now implemented externally. The 29-source plan and trust entry remain frozen. Operator SHA-256 `3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75` is a separate required pin.
 

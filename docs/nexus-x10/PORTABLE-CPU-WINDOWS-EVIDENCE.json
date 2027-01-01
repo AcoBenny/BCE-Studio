@@ -1,0 +1,92 @@
+{
+  "schema": "BCE-PORTABLE-CPU-901-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "08979472f1ca0e2653440634070180c6bf676b42",
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "938255762845f7bd1ba784dd7963e5c2b98702f6",
+  "workflow_sha256_at_run": "9cb66fc299762278a9e5b154f0cca46fad30e6dd539f231be6663e71858360b6",
+  "graph_parent": "11ab81de32bc8e643f7a8ad75cb18b93a02983c7",
+  "marker": "d85f32e0bc70db9c7d8578f91ceb03355bfac7ae",
+  "run": 53128481610,
+  "job": 164519379207,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53128481610/job/164519379207",
+  "host": "github-hosted",
+  "runner": "windows-2022",
+  "jobs": 1,
+  "attempt": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "retry": false,
+  "operator_pin": "3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75",
+  "expected_manifest": "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743",
+  "observed": {
+    "lineage": "MATCH",
+    "release_zip_size_and_sha256": "MATCH",
+    "parent_sites": [
+      [
+        "delivery",
+        25
+      ],
+      [
+        "custody",
+        225
+      ],
+      [
+        "launcher",
+        157
+      ],
+      [
+        "operator",
+        236
+      ]
+    ],
+    "result": {
+      "authority": false,
+      "disposal": "WITHHELD",
+      "first_unconfirmed": "stage",
+      "qualification": "HOLD"
+    },
+    "hold": "operator"
+  },
+  "localization": {
+    "first_observed": "g21_rc_delivery.py:25",
+    "operation": "delta.derive(old.prepare(archive),guard,SOURCE)",
+    "inner_predicate": "UNOBSERVED",
+    "exception_class": "UNOBSERVED",
+    "windows_candidate_manifest": "UNVERIFIED",
+    "basis": "The initial parent trace omitted g21_cpu_delivery, g21_portable_candidate and g21_rc_derivation. The failing nested operation is unresolved."
+  },
+  "control_flow": {
+    "basis": "g21_rc_custody.py:225 precedes ACL creation, materialization at 239, model enrollment at 244 and both service owners.",
+    "model_acquisition": "NOT_REACHED",
+    "ssd": "UNOBSERVED",
+    "private_store": "NOT_REACHED",
+    "credentials": "NOT_REACHED",
+    "sessions": 0,
+    "requests": 0,
+    "native_attempts": 0,
+    "cancellations": 0,
+    "effect": "UNOBSERVED",
+    "release": "NOT_RUN",
+    "retention": "NOT_RUN",
+    "cleanup": "NOT_RUN",
+    "disposal": "WITHHELD"
+  },
+  "cloud_only": {
+    "archive_crc_and_manifest": "MATCH",
+    "entries_including_manifest": 902,
+    "diagnostic_delta": "Add three omitted parent modules, case-normalized source matching and bounded exception categories. No raw exceptions or argument logging.",
+    "focused_refusals": [
+      "missing_archive",
+      "historical_source_hash",
+      "parent_manifest"
+    ],
+    "localized": 3,
+    "windows_fix": "UNPROVEN"
+  },
+  "authority": false,
+  "rc": "HOLD",
+  "stable": "HOLD"
+}

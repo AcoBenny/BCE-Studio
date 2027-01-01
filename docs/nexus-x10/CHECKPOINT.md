@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 2/3 · HOLD_RC · Windows delivery preparation
+
+[Run 53128481610, job 164519379207](https://github.com/AcoBenny/BCE-Studio/actions/runs/53128481610/job/164519379207) at `d85f32e0bc70db9c7d8578f91ceb03355bfac7ae`. [Sanitized evidence](PORTABLE-CPU-WINDOWS-EVIDENCE.json). One public standard windows-2022 job failed. Lineage and original ZIP length and SHA-256 matched. First visible exception was [delivery line 25](../../.github/genesis/g21_rc_delivery.py#L25) during parent preparation or derivation. No individual predicate observed. No candidate materialization, model acquisition, SSD measurement, owner, inference or cancellation. Cleanup not run. Disposal withheld. Zero artifacts. No retry. Authorization consumed.
+
+Cloud reproduced the exact manifest from the checked ZIP and historical Git sources, including with the original trace. The workflow now includes the three omitted inner sites. Three focused Cloud refusals localized. No Windows fix claimed. Preserve the executed workflow at the marker SHA. Any later job requires explicit approval, fresh marker and exact updated lineage. Earliest useful next action is to localize preparation on Windows before any supply. Stop on failure. Keep RC and Stable on HOLD. Graphify 808/1000 inputs, Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24. No paid request. Billing unverified.
+
 ## Sprint 2/3 · consolidated Windows preparation
 
 From `08979472f1ca0e2653440634070180c6bf676b42`. Owner authorized one public standard x64 Windows job, 30 minutes, fixed temporary Q8_0 and at most three CPU requests and one cancellation. The [workflow](../../.github/workflows/genesis-portable-cpu.yml) binds a single new marker to the exact branch, operator, 901 manifest and verified history. Original SSD refusal after model supply explicitly accepted. No retry. Only the exact staged model and bundle are eligible for handle disposal after both verified exits. No removal of persistent state. Await marker after GitHub and Graphify checks. RC and Stable HOLD, Genesis 19/22 (86.4%), G21 0/24.

@@ -123,16 +123,22 @@ jobs:
               print('BCE901_ARCHIVE=MATCH',flush=True)
               stage = 'operator'
               # Only parent call sites. No worker tracing, frame data or exception text in logs.
-              sites = {str(Path('.github/genesis/g21_rc_'+name+'.py').absolute()):name
-                       for name in ('custody','launcher','operator','session','protocol','delivery')}
+              sites = {str(Path('.github/genesis/g21_'+name+'.py').absolute()).casefold():name
+                       for name in ('rc_custody','rc_launcher','rc_operator','rc_session','rc_protocol',
+                                    'rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
               faults = []
               def trace(frame,event,arg):
-                  name = sites.get(frame.f_code.co_filename)
+                  name = sites.get(frame.f_code.co_filename.casefold())
                   if not name:
                       return None
                   frame.f_trace_lines = False
-                  if event=='exception' and arg[0] not in (StopIteration,GeneratorExit,FileNotFoundError):
-                      faults.append([name,frame.f_lineno])
+                  if event=='exception' and arg[0] not in (StopIteration,GeneratorExit):
+                      if name not in ('rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
+                          return trace
+                      kind = {ValueError:'CHECK', FileNotFoundError:'MISSING', KeyError:'KEY',
+                              SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',
+                              subprocess.CalledProcessError:'PROCESS'}.get(arg[0],'OTHER')
+                      faults.append([name,frame.f_lineno,kind])
                       del faults[:-12]
                   return trace
               need(sys.gettrace() is None)
