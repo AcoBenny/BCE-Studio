@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Stable First · RC preparation disposition
+
+From `202cbb8dd87b386708a69eace6452a30020f53b6` through code `f605b6534818807ff6124936dd12a41849ad6f3f`. [RC evidence, recovery and owner decisions](PORTABLE-CPU-RC.md) · [new inventory](PORTABLE-CPU-RC-INVENTORY.json) · [exact source plan](PORTABLE-CPU-RC-PLAN.json) · [current matrix](STABLE-WINDOWS-CPU.md). 49/49 new Cloud tests in one process covering the final 27-source checkout, observer isolation and changed launcher. 28 raw Git blobs verified including plan. Derived package reproduced and isolated Python source imports verified after external inventory. Same file count as parent, different manifest `d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743`. Reuse 59/59 historical Portable CPU tests under their own identity.
+
+HOLD_RC and HOLD_STABLE. Next independently review exact build, trust and qualification custody, retention and recovery choices, and establish a materially eligible Windows path before requesting any job. Prior admissions remain parked. No Windows, CI, model, inference, paid action or promotion authorized. No destructive operation. USD 5 cumulative ceiling and unverified billing. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G01/G15/G21 open and G21 0/24.
+
 ## RC preparation · parent lineage and restart refusal
 
 From `caab996df03002af5ea1923665ce961ba09b48b5`. The [launcher](../../.github/genesis/g21_rc_launcher.py) now checks the owner-supplied commit and plan digest, exact branch and origin, ancestry, and raw checkout bytes against Git before either session and before disposal review. The [updated plan](PORTABLE-CPU-RC-PLAN.json) SHA-256 is `3b551ee2d8874c9f118930204d64649d2eb8ad3066863a14ea7dc831c72ce723`. The first refusal case requires an absent root. A second-session refusal requires an identical private snapshot with both reports before any NOT_CREATED status. Three additional boundary methods passed with the affected refusal and launcher tests. No payload change. No Windows, model, trigger or paid request. Graphify 808/999 inputs unchanged, Genesis 19/22 (86.4%).

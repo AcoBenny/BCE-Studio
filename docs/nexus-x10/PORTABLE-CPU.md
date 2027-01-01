@@ -1,5 +1,7 @@
 # Product 1 · BCE Genesis Portable CPU
 
+**Historical parent**. Follow [RC preparation](PORTABLE-CPU-RC.md) for the separate 901-file derivative, current launcher and recovery controls. Match the exact manifest before use.
+
 Experimental development snapshot. The [Stable matrix](STABLE-WINDOWS-CPU.md) still governs promotion. This path supersedes the single-request design for new development. Historical receipts stay scoped to their original candidates. The [G00 v1.1 prospective delta](G00-V1.1.md) is independent. No performance, release or hardware claim.
 
 ## Trust and reproduction
