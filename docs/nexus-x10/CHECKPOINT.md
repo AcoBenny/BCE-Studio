@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 3/3 · corrected Windows qualification
+
+From `c787192077103f4f61feaed0b045f9cad3f56ce2`. The isolated ctime refusal and tested external correction meet the condition for the second and last authorized job. Bind the new plan, trust and operator separately to the unchanged 901 inventory. Stop after this marker regardless of outcome. No further authorization, automatic retry or promotion.
+
 ## Sprint 3/3 · archive reader correction
 
 [Job 164524508908](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130125353/job/164524508908) reached the first descriptor comparison on the original ZIP. Only ctime differed. No model or owner reached. [Evidence](PORTABLE-CPU-DELIVERY-EVIDENCE.json). Preserve historical candidate, plan and earlier unknown cause. The external reader now compares explicit Windows birth times and checks both views for drift. Four targeted Cloud cases, plan and reproduced 901 inventory passed. [New plan](PORTABLE-CPU-DELIVERY-PLAN.json) changes the external reader and two plan path references. No Windows credit yet. RC and Stable HOLD.

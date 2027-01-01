@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu-delivery.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-birthtime.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-DELIVERY')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-BIRTHTIME')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,15 +30,15 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = 'bb625f93fba99f8f56ce153941dcae699ca03251'
+          base = 'c787192077103f4f61feaed0b045f9cad3f56ce2'
           source = 'd24d51cb733d600d963902844037b94882ad5374'
           manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
-          plan = '647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf'
-          trust = '49f22b21cfc1ec1a19c0c89a8298289e4d3552254fcc5ebcad291d7dc2309465'
-          operator = '3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75'
+          plan = 'c61074fba138696733596272b4ba1674dfa6ad855d04aff23e7fee6ca274c5a6'
+          trust = 'dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0'
+          operator = 'ca0905e5c48ecdb6756dfb40ee3f61e4ca06b31db4aee3ea75c49f440146d092'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu-delivery.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-birthtime.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -71,7 +71,7 @@ jobs:
               for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json'):
                   need(git('hash-object','--no-filters',path)==git('rev-parse',head+':'+path))
               pinned('.github/genesis/g21_rc_trust.py',trust)
-              pinned('docs/nexus-x10/PORTABLE-CPU-REVIEW-PLAN.json',plan)
+              pinned('docs/nexus-x10/PORTABLE-CPU-DELIVERY-PLAN.json',plan)
               inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json',
                   '243ce756dba352f2b785ce9635e06d787683640202d48a0c4d043642db6ddf45'))
               need(inventory['manifest_sha256']==manifest and inventory['source']==source
@@ -126,9 +126,11 @@ jobs:
               sites = {str(Path('.github/genesis/g21_'+name+'.py').absolute()).casefold():name
                        for name in ('rc_custody','rc_launcher','rc_operator','rc_session','rc_protocol',
                                     'rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
+              sites.update({k+'.py':k for k in ('portable_manifest','portable_acl','g21_portable_scope')})
               faults = []
               observed = dict(python=list(sys.version_info[:3]), milestones=[])
               milestones = {('portable_candidate','prepare'):'parent', ('rc_delivery','prepare'):'derived',
+                            ('rc_custody','primitives'):'acl_known_folder',
                             ('rc_custody','materialize'):'written', ('rc_delivery','verify'):'verified',
                             ('rc_custody','enroll_model'):'model', ('rc_custody','stage'):'staged'}
               def trace(frame,event,arg):
@@ -145,11 +147,15 @@ jobs:
                           prior = frame.f_back.f_locals.get('before')
                           if prior and prior!=arg:
                               observed['different'] = [k for k,a,b in zip(('device','file','size','mtime','ctime'),prior,arg) if a!=b]
+                  if name=='rc_delivery' and fn=='windows_read' and event=='return' and arg is not None:
+                      observed['stable_reads'] = observed.get('stable_reads',0)+1
+                      if frame.f_locals['opened'][0][-1]!=frame.f_locals['before'][-1]:
+                          observed['distinct_ctimes'] = observed.get('distinct_ctimes',0)+1
                   if event=='exception' and arg[0] not in (StopIteration,GeneratorExit):
                       if name not in ('rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
                           return trace
                       kind = {ValueError:'CHECK', FileNotFoundError:'MISSING', KeyError:'KEY',
-                              SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',
+                              AttributeError:'ATTRIBUTE', ImportError:'IMPORT', SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',
                               subprocess.CalledProcessError:'PROCESS'}.get(arg[0],'OTHER')
                       if isinstance(arg[1],OSError):
                           code = getattr(arg[1],'winerror',None) or arg[1].errno
