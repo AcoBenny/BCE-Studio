@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 3/3 · HOLD_LINEAGE · HOLD_RC · HOLD_STABLE
+
+[Two sanitized attempts](PORTABLE-CPU-DELIVERY-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md) · [Current external plan](PORTABLE-CPU-DELIVERY-PLAN.json). Reuse previous results separately. The [first job](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130125353/job/164524508908) identified the archive lstat/fstat ctime mismatch. After a focused external fix the [second job](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130509990/job/164525728717) stopped earlier, during lineage. No inner site was logged. Both authorizations consumed. No retry, artifact, model, SSD observation, service or inference. Billing unverified, no paid request.
+
+The second marker and pins agree in Cloud. A descriptor-only ctime difference reproduces an independent refusal in the launcher's source check. This does not explain the second job conclusively. Applied the same per-view stability rule with explicit Windows birth time and added sanitized failing lineage sites. Preserve jobs at the two recorded marker SHAs. Plan `234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73`, trust `dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0`, operator `593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3`. Payload source and manifest unchanged. A future authorized job needs a fresh base, workflow binding and new marker after verified read-back. Stop at the first unmet predicate. No further Windows authority. Graphify 808/1000, Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24.
+
 ## Sprint 3/3 · corrected Windows qualification
 
 From `c787192077103f4f61feaed0b045f9cad3f56ce2`. The isolated ctime refusal and tested external correction meet the condition for the second and last authorized job. Bind the new plan, trust and operator separately to the unchanged 901 inventory. Stop after this marker regardless of outcome. No further authorization, automatic retry or promotion.

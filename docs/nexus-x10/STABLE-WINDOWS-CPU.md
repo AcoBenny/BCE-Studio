@@ -2,17 +2,29 @@
 
 ## Current decision · HOLD_RC and HOLD_STABLE
 
-See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 inventory](PORTABLE-CPU-RC-INVENTORY.json) and [current external inputs](PORTABLE-CPU-REVIEW-PLAN.json). Historical plans are scoped to their original commits.
+See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 inventory](PORTABLE-CPU-RC-INVENTORY.json) and [current external inputs](PORTABLE-CPU-DELIVERY-PLAN.json). Historical plans are scoped to their original commits.
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
 | Cloud · sprint 1 | [External operator](../../.github/genesis/g21_rc_operator.py) now binds the trusted launcher to a one-use bounded model supply and handle-based temporary disposal. Five focused Cloud checks passed. Same 901 payloads. | Native transfer, handles, ACL, both sessions and disposal require actual Windows evidence. Windows attempt recorded below. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
-| Release Candidate | HOLD. [First Windows attempt](PORTABLE-CPU-WINDOWS-EVIDENCE.json) stopped during preparation before materialization or SSD admission. Inner diagnostic corrected in Cloud only. | Eligible runner and separate authorization. Prove native trust, startup, private ACL and DPAPI, actual CPU admission, two sessions, three authenticated turns including active cancellation, independent retention and disposal after both clean exits. |
+| Release Candidate | HOLD. [Windows delivery evidence](PORTABLE-CPU-DELIVERY-EVIDENCE.json). Archive comparison corrected externally. Next job stopped at lineage before reaching it. No Windows service result for the 901 build. | Fresh authority, exact lineage, delivery, SSD and model admission, private ACL and DPAPI, two sessions, unary, streaming, native cancellation, independent reports and retention, both clean exits and verified disposal. |
 | Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
+
+## Sprint 3 · Windows delivery decision
+
+Job 164524508908 verified the input ZIP digest. Only ctime differed at the first descriptor comparison. Job 164525728717 reached checkout and stopped in lineage. The second job never tested the archive correction. The uninstrumented inner predicate is unknown. A separate Cloud reproduction found the same comparison pattern in source pinning. Both external readers now require matching Windows creation time and stable path and descriptor views, with digest, link and identity checks intact. No payload changed. No Windows runtime or release credit. The latest workflow is dormant pending new authority and a fresh marker binding.
+
+### Ghid scurt pentru calificare după autorizare
+
+Pachetul experimental include Python privat 3.12.10 și trei comenzi. Nu este eligibil pentru instalare pe laptop. Înainte de pornire verifică dintr-un checkout de încredere inventarul complet prin `python -I -B -S .github/genesis/g21_rc_delivery.py "<director absolut>"` și compară manifestul cu [inventarul aprobat](PORTABLE-CPU-RC-INVENTORY.json). Oprește-te la orice diferență.
+
+1. Din directorul verificat, `Start_BCE_Genesis_Harness.cmd --rapid "<cale absolută GGUF>"` selectează un model local extern pe același SSD confirmat cu LocalAppData. Pentru agent folosește adresa locală și cheia API din fișierul privat al sesiunii, rol Rapid. Păstrează separat cheia de control.
+2. În alt terminal, `Probe_BCE_Genesis_Harness.cmd "<cale session.json>"` verifică serviciul configurat. Admiterea inferenței se face la fiecare cerere.
+3. `Stop_BCE_Genesis_Harness.cmd "<cale owner.json>"` solicită oprirea. Așteaptă ieșirea și confirmarea curățării. La refuz, reziduuri, pierdere DPAPI sau 32 de rapoarte, păstrează starea și folosește diagnosticul [read-only](PORTABLE-CPU-PRE-RC.md). Fără ștergere, schimbare ACL, restaurare sau relansare automată.
 
 ## Sprint 2 · first Windows attempt
 

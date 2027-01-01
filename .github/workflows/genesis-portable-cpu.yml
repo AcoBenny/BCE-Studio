@@ -33,9 +33,9 @@ jobs:
           base = 'c787192077103f4f61feaed0b045f9cad3f56ce2'
           source = 'd24d51cb733d600d963902844037b94882ad5374'
           manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
-          plan = 'c61074fba138696733596272b4ba1674dfa6ad855d04aff23e7fee6ca274c5a6'
+          plan = '234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73'
           trust = 'dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0'
-          operator = 'ca0905e5c48ecdb6756dfb40ee3f61e4ca06b31db4aee3ea75c49f440146d092'
+          operator = '593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
           marker = 'docs/nexus-x10/genesis-portable-cpu-birthtime.request'
@@ -184,7 +184,23 @@ jobs:
                    and row['authority'] is False and row['qualification']=='HOLD'
                    and row['checks']==dict.fromkeys(('fresh','unary','stream','exit_first',
                        'restart','cancel','exit_second','disposed'),'MATCH'))
-          except Exception:
+          except Exception as error:
+              if stage=='lineage':
+                  # Trace only the failing bootstrap stack. Never print raw messages or paths.
+                  names = {'<stdin>':'workflow'}
+                  for key in ('operator','trust','launcher'):
+                      names[str(Path('.github/genesis/g21_rc_'+key+'.py').absolute()).casefold()] = key
+                  stack = []
+                  tb = error.__traceback__
+                  while tb:
+                      label = names.get(tb.tb_frame.f_code.co_filename.casefold())
+                      if label:
+                          stack.append([label,tb.tb_lineno])
+                      tb = tb.tb_next
+                  kind = {ValueError:'CHECK',KeyError:'KEY',AttributeError:'ATTRIBUTE',
+                          subprocess.TimeoutExpired:'TIMEOUT',subprocess.CalledProcessError:'PROCESS',
+                          FileNotFoundError:'MISSING'}.get(type(error),'OTHER')
+                  print('BCE901_LINEAGE_FAILURE='+json.dumps([kind,stack[-12:]],separators=(',',':')),flush=True)
               print('BCE901_HOLD='+stage,flush=True)
               raise SystemExit(2)
           '@ | py -3.12 -I -B -S -

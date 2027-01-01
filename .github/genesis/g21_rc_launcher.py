@@ -26,12 +26,19 @@ def read_pin(path, bound):
     first = path.lstat()
     require(first.st_nlink==1 and first.st_ino and not path.is_symlink() and path.is_file()
             and not getattr(first,"st_file_attributes",0)&1024 and 0<first.st_size<=bound)
-    def key(s):
-        return s.st_dev,s.st_ino,s.st_nlink,s.st_mode,s.st_size,s.st_ctime_ns,s.st_mtime_ns
+    def sample(s):
+        require(stat.S_ISREG(s.st_mode) and not getattr(s,"st_file_attributes",0)&1024)
+        # Compare birth time across Windows views. Keep each ctime stable in its own view.
+        stamp = s.st_birthtime_ns if os.name=="nt" else s.st_ctime_ns
+        require(type(stamp) is int and (os.name!="nt" or stamp>0))
+        return (s.st_dev,s.st_ino,s.st_nlink,s.st_mode,s.st_size,stamp,s.st_mtime_ns),s.st_ctime_ns
+    named = sample(first)
     with path.open("rb") as f:
-        require(key(first)==key(os.fstat(f.fileno())))
+        opened = sample(os.fstat(f.fileno()))
+        require(named[0]==opened[0] and sample(path.lstat())==named)
         raw = f.read(bound+1)
-        require(key(first)==key(os.fstat(f.fileno()))==key(path.lstat()) and len(raw)==first.st_size)
+        require(sample(os.fstat(f.fileno()))==opened and sample(path.lstat())==named)
+    require(sample(path.lstat())==named and len(raw)==first.st_size)
     return raw,hashlib.sha256(raw).hexdigest()
 
 

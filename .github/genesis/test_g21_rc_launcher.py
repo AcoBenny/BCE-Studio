@@ -146,3 +146,33 @@ class Startup(PortableBase):
             result = s.recovery.refusal(before=before,after=before,entered_session=False,
                        writes=0,attempts=0,accepted=False,retained=retained)
             self.assertEqual(result["scope"],expected)
+
+
+class PinnedViews(unittest.TestCase):
+    def read(self, **drift):
+        import io
+        import stat
+        from types import SimpleNamespace
+        base = dict(st_ino=8, st_dev=3, st_mode=stat.S_IFREG, st_nlink=1, st_size=3,
+                    st_birthtime_ns=10, st_ctime_ns=10, st_mtime_ns=14)
+        named = SimpleNamespace(**base)
+        opened = dict(base, st_ctime_ns=24)
+        stream = io.BytesIO(b"pin")
+        stream.fileno = lambda: 5
+        path = Mock()
+        path.open.return_value = stream
+        path.is_symlink.return_value = False
+        path.is_file.return_value = True
+        path.lstat.side_effect = [named,named,named,SimpleNamespace(**(base | drift.get("path",{})))]
+        fd = [SimpleNamespace(**(opened | drift.get(k,{}))) for k in ("open","close")]
+        with patch.object(launcher,"os",SimpleNamespace(name="nt",fstat=Mock(side_effect=fd))):
+            return launcher.read_pin(path,3)
+
+    def test_same_object_different_stable_ctimes(self):
+        self.assertEqual(self.read()[0],b"pin")
+
+    def test_reject_substitution_and_clock_drift(self):
+        for view,field in (("path","st_ctime_ns"),("close","st_ctime_ns"),
+                           ("open","st_birthtime_ns"),("open","st_ino"),("open","st_nlink")):
+            with self.subTest(view=view,field=field), self.assertRaises(ValueError):
+                self.read(**{view:{field:99}})

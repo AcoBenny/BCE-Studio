@@ -89,6 +89,36 @@
         "cancellations": 0,
         "cleanup": "NOT_RUN"
       }
+    },
+    {
+      "run": 53130509990,
+      "job": 164525728717,
+      "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53130509990/job/164525728717",
+      "base": "c787192077103f4f61feaed0b045f9cad3f56ce2",
+      "graph_parent": "274ea84a0ebbe67a70f8d48316da1fcc53174a78",
+      "marker": "9db8590b9b3e9c53a555f156993d42fe89a610ad",
+      "marker_path": "docs/nexus-x10/genesis-portable-cpu-birthtime.request",
+      "operator": "ca0905e5c48ecdb6756dfb40ee3f61e4ca06b31db4aee3ea75c49f440146d092",
+      "workflow_sha256": "4cc081eaef143148db0e4acaa050e42d8c9e4fc4724f41fd255e525281000d0a",
+      "runner": "windows-2022",
+      "attempt": 1,
+      "timeout_minutes": 30,
+      "conclusion": "failure",
+      "artifacts": 0,
+      "observed": {
+        "HOLD": "lineage"
+      },
+      "first_failure": "lineage. No inner predicate recorded. Stopped before release input, operator stage or Windows archive reader.",
+      "control_flow": {
+        "release_input": "NOT_REACHED",
+        "materialization": "NOT_REACHED",
+        "model": "NOT_REACHED",
+        "ssd": "UNOBSERVED",
+        "native": 0,
+        "cancellations": 0,
+        "cleanup": "NOT_RUN",
+        "disposal": "NOT_RUN"
+      }
     }
   ],
   "external_change": {
@@ -97,8 +127,18 @@
     "operator": "ca0905e5c48ecdb6756dfb40ee3f61e4ca06b31db4aee3ea75c49f440146d092",
     "payload_delta": 0,
     "checks": "Windows 3.12 birth time, device, file ID, size and mtime across views. Full lstat and fstat time tuples independently stable. Single link, regular file, no reparse, bounded size, digest and original inventory checks retained.",
-    "cloud_only": "4 focused Windows reader cases using fixture metadata, updated plan closure, reproduced original receipt. No native credit."
+    "cloud_only": "4 focused Windows reader cases using fixture metadata, updated plan closure, reproduced original receipt. No native credit.",
+    "additional_cloud_check": "Real pinned ZIP, synthetic differing stable ctimes. 901 payloads and manifest byte-identical to previous Cloud tree."
   },
   "rc": "HOLD",
-  "stable": "HOLD"
+  "stable": "HOLD",
+  "followup": {
+    "plan": "234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73",
+    "trust": "dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0",
+    "operator": "593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3",
+    "windows": "NOT_RUN",
+    "remaining_jobs": 0,
+    "cloud": "Exact marker 2 lineage passed locally. Injecting only a descriptor ctime difference reproduced launcher.read_pin line 32 rejection. It does not establish the Windows cause. Applied separate stability and common birth checks to pins, kept other fields and strict non-Windows equality. Two pin regressions, updated closure and sanitized lineage exception projection checked.",
+    "next": "New authorization and fresh lineage required. No replay. Hold Windows delivery, both sessions and disposal."
+  }
 }
