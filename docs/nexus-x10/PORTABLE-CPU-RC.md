@@ -1,5 +1,7 @@
 # Portable CPU · RC qualification preparation
 
+**Historical launcher.** Use the [pre-RC review](PORTABLE-CPU-PRE-RC.md) and [new source plan](PORTABLE-CPU-REVIEW-PLAN.json) for the current external contract. The 901 manifest remains identical.
+
 Cloud scope from `202cbb8dd87b386708a69eace6452a30020f53b6`. Implementation through `f605b6534818807ff6124936dd12a41849ad6f3f`. No Windows authorization, distribution upload or promotion. See the [acceptance matrix](STABLE-WINDOWS-CPU.md).
 
 ## Which build

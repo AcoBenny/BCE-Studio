@@ -2,13 +2,13 @@
 
 ## Current decision · HOLD_RC and HOLD_STABLE
 
-The [RC preparation record](PORTABLE-CPU-RC.md) updates the earlier evidence matrix below. Use the [new inventory](PORTABLE-CPU-RC-INVENTORY.json) and [launcher pins](PORTABLE-CPU-RC-PLAN.json) for further review. The previous 901 inventory remains a separate parent.
+See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [901 inventory](PORTABLE-CPU-RC-INVENTORY.json) and [current external inputs](PORTABLE-CPU-REVIEW-PLAN.json). Historical plans are scoped to their original commits.
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| Cloud implementation | Reproducible candidate, checked import paths, two-session protocol, no-replay gates, diagnostic and refusal logic. 49 targeted tests. | Independent review of the exact source, trust boundary, distribution and recovery design. |
-| Release Candidate | HOLD. Offline checks and fixture sequences are complete for this scope. | Trusted external delivery and custodian review, demonstrably eligible Windows host, separate authorization and same-build native start, probe, authenticated turns, cancellation, recovery, cleanup and disposal. Freeze only after reviewing results. |
-| Stable Windows CPU | HOLD. No signed release or inference claim. | Named client on the frozen build, safe retention administration and revocation, actual restart and interrupted-state recovery, approved rollback target, matched G00 quality and resources, independent evaluation and owner approval. |
+| Cloud | Technical review complete for this scope. Same payload. 29 new tests and 41 affected regressions. Exact temporary object checks, controlled channel loss, explicit null, guarded retention review. | Separate trusted operator, bounded source and approved temporary disposal implementation. |
+| Release Candidate | HOLD. No Windows run on the derivative. No demonstrated SSD eligibility change. | Eligible runner and separate authorization. Prove native trust, startup, private ACL and DPAPI, actual CPU admission, two sessions, three authenticated turns including active cancellation, independent retention and disposal after both clean exits. |
+| Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 

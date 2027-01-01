@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Stable First · Portable CPU pre-RC disposition
+
+From `18f130ca99a12f82ad27c05bcb5055e4ff5a0834` through code `6973ed185fb8531eebab17167a6fc05d3abd8ae9`. [Technical findings and retention proposal](PORTABLE-CPU-PRE-RC.md) · [Stable matrix](STABLE-WINDOWS-CPU.md) · [source plan](PORTABLE-CPU-REVIEW-PLAN.json) SHA-256 `647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf`. 29 pinned sources and plan match Git. Same [901 payloads](PORTABLE-CPU-RC-INVENTORY.json), manifest `d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743`. 70/70 combined scoped tests, 29 new and 41 affected regressions. Independent formal assessment outstanding.
+
+SSD PARK. Same-volume placement does not establish recognized MediaType. No Windows, marker, CI, model, inference, destructive operation, paid request or release. USD 5 cumulative ceiling and unverified billing. HOLD_RC and HOLD_STABLE pending verified Windows eligibility, separately approved delivery and disposal, real same-build lifecycle, recovery and release gates. Independent work can advance a read-only archive and restore verification contract before any retention decision. No migration, eviction or revocation authorized. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24.
+
 ## Portable CPU · retention and stopped-state review
 
 From `bb01ec1329a83fe0b7238b6012ff598b884450c1`. The [reader](../../.github/genesis/g21_rc_recovery.py) now checks an expected private seal while the owner guard is held. Previously target review compared a second read outside that interval. Both external disposal boundaries require a matching stopped store. 5 new Cloud fixtures plus 11 affected regressions passed. Actual 32-report fixture and 34 registration records returned HOLD_REPORT_QUOTA without changes. No deletion, automatic rotation, migration, target approval or claim of anti-rollback. Plan pin `647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf`. No Windows, model, inference, CI or spend request. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
