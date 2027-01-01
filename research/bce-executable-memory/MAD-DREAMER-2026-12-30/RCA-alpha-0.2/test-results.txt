@@ -1,0 +1,49 @@
+test_auto_blocked_mandatory_independent_optional (test_adaptive.AdaptiveTests.test_auto_blocked_mandatory_independent_optional) ... ok
+test_auto_extends_only_for_eligible_work (test_adaptive.AdaptiveTests.test_auto_extends_only_for_eligible_work) ... ok
+test_baseline_completion_zero_cycles (test_adaptive.AdaptiveTests.test_baseline_completion_zero_cycles) ... ok
+test_baseline_required (test_adaptive.AdaptiveTests.test_baseline_required) ... ok
+test_binding_bad_issue_digest_verifier (test_adaptive.AdaptiveTests.test_binding_bad_issue_digest_verifier) ... ok
+test_block_local_not_global (test_adaptive.AdaptiveTests.test_block_local_not_global) ... ok
+test_branch_limits_and_shared_budget (test_adaptive.AdaptiveTests.test_branch_limits_and_shared_budget) ... ok
+test_cancel_pending_and_no_replay (test_adaptive.AdaptiveTests.test_cancel_pending_and_no_replay) ... ok
+test_candidate_isolation (test_adaptive.AdaptiveTests.test_candidate_isolation) ... ok
+test_changed_text_without_objective_progress (test_adaptive.AdaptiveTests.test_changed_text_without_objective_progress) ... ok
+test_complexity_and_auto_cap (test_adaptive.AdaptiveTests.test_complexity_and_auto_cap) ... ok
+test_corrupt_contract_or_owner_mismatch (test_adaptive.AdaptiveTests.test_corrupt_contract_or_owner_mismatch) ... ok
+test_dependency_gate_and_claim (test_adaptive.AdaptiveTests.test_dependency_gate_and_claim) ... ok
+test_discovery_duplicate_evidence (test_adaptive.AdaptiveTests.test_discovery_duplicate_evidence) ... ok
+test_discovery_receipt_can_validate_once (test_adaptive.AdaptiveTests.test_discovery_receipt_can_validate_once) ... ok
+test_duplicate_evidence_rejected (test_adaptive.AdaptiveTests.test_duplicate_evidence_rejected) ... ok
+test_gate_improvement_same_candidate (test_adaptive.AdaptiveTests.test_gate_improvement_same_candidate) ... ok
+test_hard_caps_all_fixed_modes (test_adaptive.AdaptiveTests.test_hard_caps_all_fixed_modes) ... ok
+test_independent_mandatory_survives_two_stagnant_cycles (test_adaptive.AdaptiveTests.test_independent_mandatory_survives_two_stagnant_cycles) ... ok
+test_optional_dependency_requires_resolved_receipt (test_adaptive.AdaptiveTests.test_optional_dependency_requires_resolved_receipt) ... ok
+test_optional_stagnation_scoped_not_global (test_adaptive.AdaptiveTests.test_optional_stagnation_scoped_not_global) ... ok
+test_owner_authority_precedes_progress (test_adaptive.AdaptiveTests.test_owner_authority_precedes_progress) ... ok
+test_regression_in_gate_set (test_adaptive.AdaptiveTests.test_regression_in_gate_set) ... ok
+test_regression_in_score (test_adaptive.AdaptiveTests.test_regression_in_score) ... ok
+test_reserve_capacity_after_stagnation (test_adaptive.AdaptiveTests.test_reserve_capacity_after_stagnation) ... ok
+test_reserve_mandatory_before_optional (test_adaptive.AdaptiveTests.test_reserve_mandatory_before_optional) ... ok
+test_retry_receipt_can_validate_once (test_adaptive.AdaptiveTests.test_retry_receipt_can_validate_once) ... ok
+test_retry_requires_new_material_receipt_and_distinct_strategy (test_adaptive.AdaptiveTests.test_retry_requires_new_material_receipt_and_distinct_strategy) ... ok
+test_same_candidate_score_inflation_rejected (test_adaptive.AdaptiveTests.test_same_candidate_score_inflation_rejected) ... ok
+test_selectors (test_adaptive.AdaptiveTests.test_selectors) ... ok
+test_single_pending_bad_ticket (test_adaptive.AdaptiveTests.test_single_pending_bad_ticket) ... ok
+test_unverified_baseline_no_best (test_adaptive.AdaptiveTests.test_unverified_baseline_no_best) ... ok
+test_unverified_high_score (test_adaptive.AdaptiveTests.test_unverified_high_score) ... ok
+test_cancel_after_pending_resume (test_adaptive.CheckpointTests.test_cancel_after_pending_resume) ... ok
+test_changed_checkpoint_holds_stale_writer (test_adaptive.CheckpointTests.test_changed_checkpoint_holds_stale_writer) ... ok
+test_checkpoint_creation_cannot_reset (test_adaptive.CheckpointTests.test_checkpoint_creation_cannot_reset) ... ok
+test_contract_mismatch (test_adaptive.CheckpointTests.test_contract_mismatch) ... ok
+test_interrupted_publication_preserves_pending (test_adaptive.CheckpointTests.test_interrupted_publication_preserves_pending) ... ok
+test_pending_resume_no_dispatch_reconciliation (test_adaptive.CheckpointTests.test_pending_resume_no_dispatch_reconciliation) ... ok
+test_recomputed_digest_does_not_bypass_event_consistency (test_adaptive.CheckpointTests.test_recomputed_digest_does_not_bypass_event_consistency) ... ok
+test_resume_across_process (test_adaptive.CheckpointTests.test_resume_across_process) ... ok
+test_resume_exact_contract_best_and_count (test_adaptive.CheckpointTests.test_resume_exact_contract_best_and_count) ... ok
+test_resume_preserves_branch_and_retry (test_adaptive.CheckpointTests.test_resume_preserves_branch_and_retry) ... ok
+test_tamper_and_retained_floor (test_adaptive.CheckpointTests.test_tamper_and_retained_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.197s
+
+OK

@@ -1,0 +1,77 @@
+{
+  "alpha": {
+    "best_score": 3,
+    "spent": 5,
+    "stop": "COMPLETE",
+    "trace": [
+      {
+        "accepted": false,
+        "issue": "a",
+        "next": "CONTINUE",
+        "passed": [],
+        "spent": 1
+      },
+      {
+        "accepted": false,
+        "issue": "b",
+        "next": "CONTINUE",
+        "passed": [],
+        "spent": 2
+      },
+      {
+        "accepted": true,
+        "issue": "c",
+        "next": "HOLD_UNRESOLVED",
+        "passed": [
+          "c"
+        ],
+        "spent": 3
+      },
+      {
+        "accepted": true,
+        "issue": "a",
+        "next": "HOLD_UNRESOLVED",
+        "passed": [
+          "a",
+          "c"
+        ],
+        "spent": 4
+      },
+      {
+        "accepted": true,
+        "issue": "b",
+        "next": "COMPLETE",
+        "passed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "spent": 5
+      }
+    ]
+  },
+  "baseline": {
+    "a": 0,
+    "b": 0,
+    "c": 0
+  },
+  "legacy": {
+    "best_score": 0,
+    "spent": 2,
+    "stop": "NO_PROGRESS",
+    "trace": [
+      {
+        "accepted": false,
+        "issue": "a",
+        "spent": 1
+      },
+      {
+        "accepted": false,
+        "issue": "b",
+        "spent": 2
+      }
+    ]
+  },
+  "limits": "scenario deliberately includes two failed attempts plus an independent mandatory issue; not representative of LLM task accuracy",
+  "scope": "deterministic arithmetic fixture, no model invocation"
+}
