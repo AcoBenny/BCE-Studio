@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Final sprint 1/3 · Portable CPU
+
+From `009557b3b1cd3f418efe0183b127a670883d6b92`. [Windows handoff and decision](STABLE-WINDOWS-CPU.md) · [external operator](../../.github/genesis/g21_rc_operator.py). Same 901 payloads, trust and plan. Single-use bounded source, both existing sessions, release and exit gates, held-object disposition and independent retention check wired. Five focused Cloud checks passed. Read-only order check used the existing 901-file distribution and synthetic root/model identities. No download, deletion, Windows, marker, CI, spend request or runtime claim. Reuse 844 and 59/49/70/45 receipts separately. Graphify 808/999 inputs unchanged.
+
+**HOLD Windows admission, RC and Stable.** GitHub documents SSD capacity but cannot establish guest MediaType for the selected volume. Original admission may refuse after model acquisition. No new run authorized. Next decision is one separately approved, conditional first qualification of the 901 build with this bounded exposure or continued PARK. Preserve all Stable gates. Advanced recovery deferred. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24. G00 v1.1 prospective only. USD 5 ceiling, cumulative billing unverified.
+
 ## Portable CPU · retention and recovery readiness
 
 Base `422f25fd9c836ac8e32b643a857e89d9737ee060`, code through `018f92d7b84c70de9053638182b7e6f5fc35e9b0`. [Cloud plan](PORTABLE-CPU-ARCHIVE-PLAN.json) SHA-256 `a618a6055e6a79165a341b8e2659fed7443149efefad58ae0a00a076c2dcea65`. [Private preservation and stopped recovery](PORTABLE-CPU-ARCHIVE.md) · [Stable matrix](STABLE-WINDOWS-CPU.md). 45/45 focused Cloud cases (8 contract, 26 copy, 11 recovery). No user archive or mutation. Retain prior 59/49/70 results separately. Unchanged 901 manifest and 29 external pre-RC inputs.
