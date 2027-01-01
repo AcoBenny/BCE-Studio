@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## ARCHITECT ESCALATION · HOLD SSD admission · HOLD RC and Stable
+
+[Run 53136268202, job 164543700973](https://github.com/AcoBenny/BCE-Studio/actions/runs/53136268202/job/164543700973) · [Sanitized results](PORTABLE-CPU-STORAGE-EVIDENCE.json) · [Decision](STABLE-WINDOWS-CPU.md). Marker `8d21bec5c8f7887f5ecb71299373542a32c463ad`. Public windows-2022 x64. Lineage, ZIP, materialization, verification of all 901 payloads, private staging and pinned model supply passed. The one PowerShell storage call timed out under the 30 s setting. Medium UNKNOWN, first false predicate at g21_policy_store.py:382. Physical medium and failing inner operation unobserved. Before-session refusal verified, owner exit 2, root absent before and after, neither credential created. Zero inference and cancellation. No normal cleanup, retention or disposal credit.
+
+The [8 s parent](PORTABLE-CPU-CORRECTED-EVIDENCE.json) and this distinct derivative both stopped at medium. Park all reruns. Independent analysis required before any change to the query or owner environment. No further job authorized, retry, artifact or paid request. Billing unverified. Graphify 808/1000. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24.
+
 ## Portable CPU · storage qualification gate
 
 [Inventory](PORTABLE-CPU-STORAGE-INVENTORY.json) · [Plan](PORTABLE-CPU-STORAGE-PLAN.json). Qualification base `ab03be267e5f854021db7062265bc2a866ad65c7`. Public windows-2022 x64, at most 30 minutes. A new marker requires separate owner authorization and verified GitHub read-back. The workflow binds the 30 s storage derivative and both historical ancestors. Maximum three CPU requests and one authenticated cancellation. No retry. Refuse unconfirmed storage before session creation. Disposal only for operator objects after both exits. No release or promotion.

@@ -6,7 +6,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| Storage derivative | Cloud only. Four changed files in a distinct 901-file candidate. One storage query has a 30 s bound. The original 8 s limit applies elsewhere. Both cross-manifest substitutions refused. | Separate Windows authorization and native evidence for this manifest. No assumption of SSD availability. |
+| Storage derivative | [Windows 30 s build](PORTABLE-CPU-STORAGE-EVIDENCE.json) passed lineage, verified delivery, staging and model supply. 1,813 stable reads with 50 differing ctimes. Single storage command timed out before the first session. | HOLD SSD. Identify the blocking operation before a new execution decision. |
 | Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
@@ -14,6 +14,12 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 | Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
+
+## ARCHITECT ESCALATION · storage admission
+
+[8 s parent](PORTABLE-CPU-CORRECTED-EVIDENCE.json) and [30 s derivative](PORTABLE-CPU-STORAGE-EVIDENCE.json) independently reported TIMEOUT and UNKNOWN. The timeout covers PowerShell startup, module loading, volume, partition, disk association and serialization. No evidence singles out one command or establishes physical media. Neither credential was created. No service turn or normal cleanup ran. Operator disposal was withheld because both verified exits are required.
+
+Review the [restricted owner environment](../../.github/genesis/g21_rc_session.py#L98), [query](../ann/hardware_discovery.py#L193), [deadline change](../../.github/genesis/g21_storage_delta.py) and [observer](../../.github/genesis/g21_setup_observer.py#L136). Decide whether a bounded, single-pass diagnostic can distinguish these operations without exposing device identities or changing admission. No blind deadline increase or runner retry. No further job authorized.
 
 ## Corrected delivery · previous candidate
 

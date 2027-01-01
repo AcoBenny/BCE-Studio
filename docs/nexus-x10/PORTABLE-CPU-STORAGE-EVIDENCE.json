@@ -1,0 +1,157 @@
+{
+  "schema": "BCE-PORTABLE-CPU-STORAGE-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "ab03be267e5f854021db7062265bc2a866ad65c7",
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "64d6aed872a22da2eaf5aac3714aac2b3bf49e7b",
+  "workflow_sha256": "2135ee16b8ba1a41df18f5b6bd6cdabaaf1de4297b4e964ffce55e7477e67630",
+  "graph_parent": "e942115bb57cbc62ef5d7368f7be83d32f7ed754",
+  "marker": "8d21bec5c8f7887f5ecb71299373542a32c463ad",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-storage30.request",
+  "run": 53136268202,
+  "job": 164543700973,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53136268202/job/164543700973",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "attempt": 1,
+  "jobs": 1,
+  "timeout_minutes": 30,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "retry": false,
+  "remaining_jobs": 0,
+  "source": "8bbbcc9d987ad33585946295ac0bd86e72bf703c",
+  "manifest": "8dd6b1035c1d5e20431abfdf1a9baeeca3b6c8857114113f0f086de3be0e9faa",
+  "payloads": 901,
+  "plan": "46ec72ac296573dcf0a20ec513ca7c8fe09c3b01adc4841394357ab129820017",
+  "trust": "d34ea23ec9ae18da3758c61984f3b261b2eadf935095c30c07fa74827a4c57b2",
+  "operator": "d5b5410280f0591b0aa0e8f1bb92c5181dfedc550af37998dfed705bd15a16a9",
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "rc_parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 1813,
+      "distinct_ctimes": 50
+    },
+    "PARENT_SITES": [
+      [
+        "rc_session",
+        224,
+        "CHECK"
+      ],
+      [
+        "rc_launcher",
+        197,
+        "CHECK"
+      ]
+    ],
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "NOT_OBSERVED",
+        "disposed": "NOT_OBSERVED",
+        "exit_first": "NOT_OBSERVED",
+        "exit_second": "NOT_OBSERVED",
+        "fresh": "NOT_OBSERVED",
+        "restart": "NOT_OBSERVED",
+        "stream": "NOT_OBSERVED",
+        "unary": "NOT_OBSERVED"
+      },
+      "diagnostic": [
+        {
+          "command": "TIMEOUT",
+          "cpu_identity": "UNOBSERVED",
+          "discovery": "RETURNED",
+          "first_failure": "medium",
+          "medium": "UNKNOWN",
+          "native_match": "UNOBSERVED",
+          "ssd": "RAISED",
+          "storage_calls": 1,
+          "volume_identity": "UNOBSERVED"
+        }
+      ],
+      "disposal": "WITHHELD",
+      "effect": "UNOBSERVED",
+      "first_unconfirmed": "admission_medium",
+      "native": "NOT_OBSERVED",
+      "owners": [
+        {
+          "absent": false,
+          "cleanup_18": false,
+          "exit_zero": false,
+          "shutdown": false
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": "UNOBSERVED",
+      "release": "UNOBSERVED",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": {
+        "credentials": {
+          "api": "NOT_CREATED",
+          "owner": "NOT_CREATED"
+        },
+        "full_cleanup": "NOT_RUN",
+        "qualification": "HOLD",
+        "scope": "BEFORE_SESSION"
+      }
+    },
+    "HOLD": "operator"
+  },
+  "interpretation": {
+    "delivery": "PASS_WINDOWS_MATERIALIZATION",
+    "model_supply": "MATCH_SIZE_SHA256",
+    "model_bytes": 144811072,
+    "model_sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357",
+    "model_admission": "NOT_RUN",
+    "configured_storage_timeout_seconds": 30,
+    "first_failure": "PowerShell storage command returned TIMEOUT. Inner operation and elapsed time not separately observed.",
+    "first_false": "host[\"storage\"][\"medium\"] == \"SSD\"",
+    "sites": [
+      "g21_storage_delta.py:DEADLINE",
+      "g21_setup_observer.py:136-140,174-183",
+      "g21_policy_store.py:382",
+      "g21_portable_scope.py:140",
+      "g21_rc_session.py:224,263-269",
+      "g21_rc_recovery.py:85-95"
+    ],
+    "physical_medium": "UNPROVEN",
+    "owner_exit": 2,
+    "private_root_before_and_after": "ABSENT",
+    "session_entries": 0,
+    "native_attempts": 0,
+    "cancellations": 0,
+    "proof": "First-owner BEFORE_SESSION receipt requires exit 2, no cleanup calls, identical absent root, no service entry, writes or attempts. False exit flags cannot establish residual files.",
+    "retention": "NOT_RUN",
+    "dpapi": "NOT_RUN",
+    "operator_disposal": "WITHHELD"
+  },
+  "decision": {
+    "status": "ARCHITECT ESCALATION",
+    "previous_run": 53132057566,
+    "previous_receipt": "PORTABLE-CPU-CORRECTED-EVIDENCE.json",
+    "reason": "The 8 s parent and 30 s derivative each timed out before the SSD gate. Different builds and runners. No claim of identical inner causes.",
+    "next": "Independent review of the single original storage query and owner environment. No unchanged relaunch, speculative timeout increase, bypass or new job."
+  },
+  "billing": "CUMULATIVE_UNVERIFIED",
+  "rc": "HOLD",
+  "stable": "HOLD"
+}
