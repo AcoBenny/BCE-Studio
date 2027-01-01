@@ -1,0 +1,104 @@
+{
+  "schema": "BCE-PORTABLE-CPU-DELIVERY-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "source": "d24d51cb733d600d963902844037b94882ad5374",
+  "manifest": "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743",
+  "payloads": 901,
+  "attempts": [
+    {
+      "run": 53130125353,
+      "job": 164524508908,
+      "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53130125353/job/164524508908",
+      "base": "bb625f93fba99f8f56ce153941dcae699ca03251",
+      "graph_parent": "5282121e97b57b7a614d3a9ffe96e3e2b70b5028",
+      "marker": "48400168ea6ed3ce4576e8df15ea1b7cf2d9a309",
+      "marker_path": "docs/nexus-x10/genesis-portable-cpu-delivery.request",
+      "operator": "3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75",
+      "workflow_sha256": "4ce710337769461248d1500753e6dcb42a31949db57134bced733dcbbc164ce8",
+      "runner": "windows-2022",
+      "attempt": 1,
+      "timeout_minutes": 30,
+      "conclusion": "failure",
+      "artifacts": 0,
+      "observed": {
+        "LINEAGE": "MATCH",
+        "ARCHIVE": "MATCH",
+        "OBSERVED": {
+          "python": [
+            3,
+            12,
+            10
+          ],
+          "milestones": [],
+          "different": [
+            "ctime"
+          ]
+        },
+        "PARENT_SITES": [
+          [
+            "cpu_delivery",
+            17,
+            "CHECK"
+          ],
+          [
+            "cpu_delivery",
+            33,
+            "CHECK"
+          ],
+          [
+            "portable_candidate",
+            54,
+            "CHECK"
+          ],
+          [
+            "rc_delivery",
+            25,
+            "CHECK"
+          ],
+          [
+            "rc_custody",
+            225,
+            "CHECK"
+          ],
+          [
+            "rc_launcher",
+            157,
+            "CHECK"
+          ],
+          [
+            "rc_operator",
+            236,
+            "CHECK"
+          ]
+        ],
+        "RESULT": {
+          "authority": false,
+          "disposal": "WITHHELD",
+          "first_unconfirmed": "stage",
+          "qualification": "HOLD"
+        },
+        "HOLD": "operator"
+      },
+      "first_failure": "g21_cpu_delivery.py:33 pre-read fstat against lstat. Only st_ctime_ns differed. Cause of clock difference unobserved. Does not resolve the inner site of run 53128481610.",
+      "control_flow": {
+        "materialization": "NOT_REACHED",
+        "model": "NOT_REACHED",
+        "ssd": "UNOBSERVED",
+        "native": 0,
+        "cancellations": 0,
+        "cleanup": "NOT_RUN"
+      }
+    }
+  ],
+  "external_change": {
+    "plan": "c61074fba138696733596272b4ba1674dfa6ad855d04aff23e7fee6ca274c5a6",
+    "trust": "dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0",
+    "operator": "ca0905e5c48ecdb6756dfb40ee3f61e4ca06b31db4aee3ea75c49f440146d092",
+    "payload_delta": 0,
+    "checks": "Windows 3.12 birth time, device, file ID, size and mtime across views. Full lstat and fstat time tuples independently stable. Single link, regular file, no reparse, bounded size, digest and original inventory checks retained.",
+    "cloud_only": "4 focused Windows reader cases using fixture metadata, updated plan closure, reproduced original receipt. No native credit."
+  },
+  "rc": "HOLD",
+  "stable": "HOLD"
+}

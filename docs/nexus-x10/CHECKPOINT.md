@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 3/3 · archive reader correction
+
+[Job 164524508908](https://github.com/AcoBenny/BCE-Studio/actions/runs/53130125353/job/164524508908) reached the first descriptor comparison on the original ZIP. Only ctime differed. No model or owner reached. [Evidence](PORTABLE-CPU-DELIVERY-EVIDENCE.json). Preserve historical candidate, plan and earlier unknown cause. The external reader now compares explicit Windows birth times and checks both views for drift. Four targeted Cloud cases, plan and reproduced 901 inventory passed. [New plan](PORTABLE-CPU-DELIVERY-PLAN.json) changes the external reader and two plan path references. No Windows credit yet. RC and Stable HOLD.
+
 ## Sprint 3/3 · delivery localization
 
 Base `bb625f93fba99f8f56ce153941dcae699ca03251`. One new marker for the full 901 path. Record bounded delivery milestones and differing identity field names only. Preserve all original checks. A second public standard job requires a demonstrated defect and a verified correction. No retry for storage eligibility. Maximum 30 minutes per authorized job, same temporary model after verified delivery, three requests and one cancellation at most. RC and Stable HOLD.

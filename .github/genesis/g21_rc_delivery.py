@@ -1,5 +1,7 @@
 """Trusted checkout only. Offline RC preparation. No package imports or execution."""
 import argparse
+import hashlib
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -10,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import g21_rc_derivation as delta
 from g21_rc_derivation import old
-from g21_cpu_delivery import check, identity, inventory, read_checked
+from g21_cpu_delivery import check, identity, inventory, read_checked as original_read
 
 SOURCE = "d24d51cb733d600d963902844037b94882ad5374"
 MANIFEST = "d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743"
@@ -18,11 +20,47 @@ MODEL_GUARD = "ed2d37a36fb611c28c909886e249d39c3758311c5acd68b7baa23e83d90e3d32"
 DERIVE = "a74671d2680ba86c710174e9d3ccc94cacbd81d88663291ace1a9760dfdec404"
 
 
+def windows_read(path, bound, expected, *, retain=False):
+    """Match Windows birth time across views. Check both ctimes for drift independently."""
+    def sample(info):
+        # Keep the original tuple (including ctime) in inventory and custody seals.
+        row = identity(info)
+        birth = info.st_birthtime_ns
+        check(type(birth) is int and birth > 0)
+        return row, birth
+
+    named = sample(path.lstat())
+    before, birth = named
+    check(0 <= before[2] <= bound)
+    digest = hashlib.sha256()
+    data = bytearray()
+    size = 0
+    with path.open("rb") as stream:
+        opened = sample(os.fstat(stream.fileno()))
+        check(opened[0][:4] == before[:4] and opened[1] == birth)
+        check(sample(path.lstat()) == named)
+        while chunk := stream.read(1024**2):
+            size += len(chunk)
+            check(size <= before[2])
+            digest.update(chunk)
+            if retain:
+                data.extend(chunk)
+        check(sample(os.fstat(stream.fileno())) == opened)
+        check(sample(path.lstat()) == named)
+    check(sample(path.lstat()) == named and size == before[2] and digest.hexdigest() == expected)
+    return data, before
+
+
+read_checked = windows_read if os.name == "nt" else original_read
+
+
 def prepare(archive):
     guard = subprocess.check_output(["git","-C",str(HERE.parents[1]),"show",
                                      SOURCE+":.github/genesis/g21_rc_model.py"])
     check(old.sha(guard) == MODEL_GUARD and old.sha(Path(delta.__file__).read_bytes()) == DERIVE)
-    payload = delta.derive(old.prepare(archive),guard,SOURCE)
+    # Bind the same verified reader for the parent ZIP without changing historical modules.
+    parent = FunctionType(old.prepare.__code__,dict(vars(old),read_checked=read_checked))
+    payload = delta.derive(parent(archive),guard,SOURCE)
     check(old.sha(payload["manifest.json"]) == MANIFEST)
     return payload
 
