@@ -53,5 +53,5 @@ class Review(unittest.TestCase):
     def test_bounds_before_spawn(self):
         with patch.object(session.subprocess,"Popen") as start:
             with self.assertRaises(ValueError):
-                session.child_process(Path("/bundle"),"x"*9000,True,"private","pin")
+                session.child_process(Path("/bundle"),"x"*9000,True,"private","pin",{})
             start.assert_not_called()

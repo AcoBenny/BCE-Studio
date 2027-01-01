@@ -8,6 +8,17 @@ import g21_rc_plan
 import g21_rc_session as s
 import g21_rc_protocol as protocol
 from test_g21_portable_store import PortableBase
+from g21_rc_custody import Custody, MODEL
+
+
+def fixture_case(root):
+    case = object.__new__(Custody)
+    case.root,case.repo,case.budget = root,launcher.REPO,Mock()
+    case.objects = {}
+    case.check = Mock(return_value=1)
+    case.transition = Mock()
+    case.confirm = Mock()
+    return case
 from test_g21_rc_protocol import ADMIT
 
 
@@ -17,7 +28,7 @@ class Entry(unittest.TestCase):
         plan = protocol.decode(raw)
         self.assertEqual(plan,g21_rc_plan.plan())
         self.assertEqual(launcher.check_checkout(pin),plan["inputs"])
-        self.assertEqual(len(plan["inputs"]),28)
+        self.assertEqual(len(plan["inputs"]),29)
         self.assertEqual(plan["jobs_authorized"],0)
         self.assertIsNone(plan["workflow"])
         with self.assertRaises(ValueError):
@@ -43,14 +54,14 @@ class Entry(unittest.TestCase):
 
     def test_no_program_from_fixture(self):
         with patch.object(launcher,"lineage"),patch.object(launcher,"bootstrap",side_effect=ValueError("private")):
-            result,finalize = launcher.qualify(None,None,None,expected_head=None)
+            result,finalize = launcher.qualify(None,None,expected_head=None)
         self.assertIsNone(finalize)
         self.assertEqual(result,dict(first_unconfirmed="bootstrap",authority=False,qualification="HOLD"))
 
     def test_swap_before_restart(self):
-        with patch.object(launcher,"lineage"),patch.object(launcher,"bootstrap",side_effect=[("x",1),("y",1)]), patch.object(
+        with patch.object(launcher,"lineage"),patch.object(launcher,"bootstrap",side_effect=[1,2]), patch.object(
                 s.Trial,"session") as session:
-            result,finalize = launcher.qualify(None,None,None,expected_head=None)
+            result,finalize = launcher.qualify(fixture_case(Path("/fixture")),None,expected_head=None)
             session.assert_called_once()
             self.assertIsNone(finalize)
             self.assertEqual(result["first_unconfirmed"],"restart_identity")
@@ -82,10 +93,11 @@ class Disposal(PortableBase):
         trial.sequence.last = snapshot
         with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"lineage"), patch.object(launcher,"bootstrap",return_value=1), \
              patch.object(s,"Trial",return_value=trial),patch.object(trial,"session"):
-            package,model = Path(tmp)/"bundle",Path(tmp)/"model"
-            pre,after = launcher.qualify(package,model,None,expected_head=None)
+            case = fixture_case(Path(tmp))
+            pre,after = launcher.qualify(case,None,expected_head=None)
             self.assertEqual(pre["checks"]["disposed"],"NOT_OBSERVED")
-            receipt = after(lambda identity:identity==1)
+            receipt = after({"fixture":True})
+            case.confirm.assert_called_once()
             self.assertEqual(receipt["checks"]["disposed"],"MATCH")
             self.assertFalse(receipt["authority"])
             self.assertEqual(receipt["qualification"],"HOLD")
@@ -95,9 +107,13 @@ class Disposal(PortableBase):
     def test_disposal_refused_on_residue(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"lineage"), patch.object(launcher,"bootstrap",return_value=1), \
              patch.object(s.Trial,"session"), patch.object(s.q,"read_private",return_value=None):
-            p = Path(tmp)/"private"
+            trial = self.enterContext(patch.object(s,"Trial")).return_value
+            trial.sequence_steps = s.q.STEPS
+            trial.sequence.progress = list(s.q.STEPS[:-1])
+            trial.sequence.failure = trial.sequence.last = None
+            p = Path(tmp)/MODEL
             p.touch()
-            pre,after = launcher.qualify(p,p,None,expected_head=None)
+            pre,after = launcher.qualify(fixture_case(Path(tmp)),None,expected_head=None)
             with self.assertRaises(ValueError):
                 after(lambda _:True)
             self.assertTrue(p.exists())

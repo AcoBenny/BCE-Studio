@@ -1,6 +1,7 @@
 """Private qualification owner. Original portable main, one observer per boundary."""
 from contextlib import ExitStack, contextmanager, redirect_stdout
 import socketserver
+import os
 import sys
 import threading
 
@@ -26,6 +27,21 @@ class Capture:
 
     def flush(self):
         pass
+
+
+def parent_watch(server, stop, fd):
+    # Raw read avoids holding the buffered stdin lock at interpreter shutdown.
+    try:
+        if os.read(fd,1)==b"S":
+            return
+    except OSError:
+        pass
+    if not stop.is_set() and not server.stopping:
+        try:
+            from g21_rc_session import shutdown
+            shutdown(server.server_port,server.owner_token,server.session_id)
+        except Exception:
+            pass  # No retry or release claim. Outer job watchdog remains mandatory.
 
 
 def monitor(server, emit, order, stop):
@@ -103,6 +119,8 @@ def observe_main(service, model, emit, order):
             if frame.f_code is socketserver.BaseServer.serve_forever.__code__:
                 server = frame.f_locals["self"]
                 need(isinstance(server,service.DeliveryServer) and "worker" not in state)
+                threading.Thread(target=parent_watch,args=(server,stop,sys.stdin.fileno()),
+                                 daemon=True).start()
                 worker = threading.Thread(target=monitor,args=(server,emit,order,stop),daemon=True)
                 state["worker"] = worker
                 worker.start()

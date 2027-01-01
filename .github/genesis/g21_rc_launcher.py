@@ -76,6 +76,7 @@ def lineage(expected_head, plan_pin):
     require(git("remote","get-url","origin").removesuffix(".git")=="https://github.com/AcoBenny/BCE-Studio")
     require(git("branch","--show-current")=="the-impossible-dreams-about-me"
             and git("rev-parse","HEAD")==expected_head)
+    git("merge-base","--is-ancestor","20b8f4e5164a3791da614c9b0a9318e1d4087320",SOURCE)
     git("merge-base","--is-ancestor",SOURCE,expected_head)
     targets = [HERE/name for name in check_checkout(plan_pin)] + [PLAN]
     keys = [path.relative_to(REPO).as_posix() for path in targets]
@@ -110,6 +111,7 @@ def bootstrap(bundle,model,pin,*,child=False):
     import g21_rc_session
     import g21_rc_owner
     import g21_setup_observer
+    import g21_rc_custody
     # Some historical helpers insert their own source directory.
     sys.path[:] = [item for item in sys.path if Path(item) != HERE]
     load_package(bundle,paths,delivery)
@@ -143,39 +145,65 @@ def load_package(bundle,paths,delivery):
     require(pm.verify(bundle)["source"]==SOURCE)
 
 
-def qualify(bundle,model,independent_pin,*,expected_head):
-    """For a separately authorized Windows host only, in a fresh trusted parent interpreter."""
+def stage(archive, supply, independent_pin, *, expected_head, job_start, timeout_minutes):
+    """Private library only. External authority, trusted clock and bounded byte source required."""
+    require(os.name=="nt" and sys.flags.isolated and sys.flags.no_site
+            and sys.flags.dont_write_bytecode and sys.version_info[:2]==(3,12)
+            and struct.calcsize("P")==8)
+    lineage(expected_head,independent_pin)
+    sys.path.insert(0,str(HERE))
+    try:
+        from g21_rc_custody import Budget, Custody
+        return Custody.stage(REPO,expected_head,independent_pin,archive,supply,
+                             Budget(job_start,timeout_minutes))
+    finally:
+        sys.path[:] = [item for item in sys.path if Path(item)!=HERE]
+
+
+def qualify(case, independent_pin, *, expected_head):
+    """Only accept the private objects created in this process. No caller-supplied paths."""
     try:
         lineage(expected_head,independent_pin)
-        identity = bootstrap(bundle,model,independent_pin)
+        from g21_rc_custody import Custody, MODEL
+        require(type(case) is Custody and case.repo==REPO)
+        bundle,model = case.root/"bundle",case.root/MODEL
+        identity = case.check()
+        case.transition("STAGED","FIRST",identity,bundle,model,expected_head,independent_pin)
+        require(bootstrap(bundle,model,independent_pin)==identity)
     except Exception:
         return dict(first_unconfirmed="bootstrap",authority=False,qualification="HOLD"),None
     from g21_rc_session import Trial
     trial = Trial()
+    trial.budget = case.budget
+    trial.objects = case.objects
     try:
         for second in (False,True):
             if second:
                 trial.stage = "restart_identity"
                 lineage(expected_head,independent_pin)
+                case.transition("FIRST","SECOND",identity,bundle,model,expected_head,independent_pin)
                 require(bootstrap(bundle,model,independent_pin)==identity)
             trial.session(bundle,model,second,Path(__file__).absolute(),independent_pin)
         trial.stage = "pre_disposal"
         lineage(expected_head,independent_pin)
         require(bootstrap(bundle,model,independent_pin)==identity)
+        require(trial.sequence.progress==list(trial.sequence_steps[:-1]) and trial.sequence.failure is None)
+        case.transition("SECOND","EXIT_VERIFIED",identity,bundle,model,expected_head,independent_pin)
+        case.retained = trial.sequence.last
         trial.stage = "disposed"
     except Exception:
         return trial.projection(),None
-    # Keep this callable and all paths in the same private trusted parent.
-    # An external custodian must independently authorize and prove its own disposal.
     consumed = False
-    def after_disposal(custodian):
+    def after_disposal(receipt):
         nonlocal consumed
         require(not consumed)
         consumed = True
         from g21_portable_qualification import read_private
         from g21_1r_cleanup_observer import presence
         from portable_manifest import safe_chain
-        require(custodian(identity) is True and read_private()==trial.sequence.last)
+        lineage(expected_head,independent_pin)
+        case.confirm(receipt)
+        require(read_private()==trial.sequence.last)
         require(all(presence(path,safe_chain)=="ABSENT" for path in (bundle,model)))
         trial.sequence.advance("disposed",attestation=dict(package_absent=True,
                                temporary_model_absent=True,foreign_data_removed=False))
@@ -187,11 +215,13 @@ def qualify(bundle,model,independent_pin,*,expected_head):
 def owner():
     require(len(sys.argv)==3 and sys.argv[1]=="owner" and os.name=="nt" and not sys.stdin.isatty())
     raw = sys.stdin.buffer.readline(8193)
-    require(len(raw)<=8192 and raw.endswith(b"\n") and not sys.stdin.buffer.read(1))
-    nonce,bundle,model,second = json.loads(raw.decode("ascii"))
+    require(len(raw)<=8192 and raw.endswith(b"\n"))
+    nonce,bundle,model,second,seal = json.loads(raw.decode("ascii"))
     require(re.fullmatch("[a-f0-9]{64}",nonce) and type(second) is bool)
     bundle,model = Path(bundle),Path(model)
-    bootstrap(bundle,model,sys.argv[2],child=True)
+    identity = bootstrap(bundle,model,sys.argv[2],child=True)
+    from g21_rc_custody import verify_child
+    verify_child(bundle,model,identity,nonce,second,seal)
     import g21_rc_protocol as protocol
     import g21_rc_owner
     return g21_rc_owner.run(bundle,model,second,protocol.Emitter(sys.stdout.buffer,nonce))

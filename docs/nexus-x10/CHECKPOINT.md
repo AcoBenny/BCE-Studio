@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · external custody
+
+From `de520cd33d61a0dbff6126319983dd38d791f860`. The [job object validator](../../.github/genesis/g21_rc_custody.py) binds an exclusive Known Folder child, distinct from persistent sessions, one bounded supplied byte stream, and every new temporary object to both private owners. [Plan](PORTABLE-CPU-REVIEW-PLAN.json) at this step has 29 inputs, no job or marker. Explicit parent loss path and job time reserves. A raw callback returning true no longer constitutes disposal proof. No destructive operation or downloader. 18 new tests including the actual pinned archive and equal-byte object substitution. The isolated host loaded the verified ACL primitives up to the expected non-Windows refusal. Runtime security, SSD and both sessions HOLD. No Windows, model, inference, CI or spend request. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%).
+
 ## Portable CPU · external trust review
 
 From `18f130ca99a12f82ad27c05bcb5055e4ff5a0834`. The [review plan](PORTABLE-CPU-REVIEW-PLAN.json) pins the standard-library bootstrap and launcher with 28 inputs. Historical plans and both 901 manifests remain unchanged. The new path excludes Python cache, package and extension shadows, isolates the child environment, bounds the startup record before process creation, and requires explicit real_dispatches even when null. Previously the projection used get() and ordinary JSON decoding. 6 new Cloud tests and 8 affected regressions passed. Isolated host Python imported the verified package and matched cleanup source pins. No Windows execution or promotion. Native ACL, DPAPI, sharing, interpreter paths and driver behavior still require Windows. Graphify 808/999 inputs unchanged. Genesis 19/22 (86.4%). External temporary custody next.

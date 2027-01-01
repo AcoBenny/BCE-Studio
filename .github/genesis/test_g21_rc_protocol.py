@@ -194,7 +194,7 @@ class Sessions(PortableBase):
         self.enterContext(patch.object(s,"terminal_plan",lambda *a:terminal(self.cancel)))
         self.enterContext(patch.object(p.q,"preflight",return_value="MATCH"))
 
-    def child(self,bundle,model,second,launcher,pin):
+    def child(self,bundle,model,second,launcher,pin,objects):
         self.open()
         sid = ("b" if second else "a")*32
         self.s.session = self.s.sessions/("BCE-Genesis-Harness-"+sid)

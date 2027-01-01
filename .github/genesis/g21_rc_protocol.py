@@ -72,6 +72,9 @@ class Channel:
         self.reader = threading.Thread(target=read,daemon=True)
         self.reader.start()
 
+    def live(self):
+        need(not self.failed and not self.bad_frame and self.reader.is_alive() and self.queue.empty())
+
     def take(self, kind, timeout=90):
         need(not self.failed and not self.bad_frame)
         self.failed = True

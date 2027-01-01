@@ -107,19 +107,29 @@ def owner_env(env):
     return out
 
 
-def child_process(bundle,model,second,launcher,pin):
+def child_process(bundle,model,second,launcher,pin,objects):
+    from g21_rc_custody import seal
     nonce = secrets.token_hex(32)
     command = [str(bundle/"runtime/python.exe"),"-I","-B","-S",str(launcher),"owner",pin]
-    data = probe.canonical([nonce,str(bundle),str(model),second])+b"\n"
+    data = probe.canonical([nonce,str(bundle),str(model),second,seal(objects,nonce,second)])+b"\n"
     need(len(data)<=protocol.LIMIT)
     p = subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                          cwd=bundle,close_fds=True,env=owner_env(os.environ))
-    with p.stdin:
-        need(len(data)<=protocol.LIMIT and p.stdin.write(data)==len(data))
-    return p,protocol.Channel(p.stdout,nonce)
+    try:
+        need(p.stdin.write(data)==len(data))
+        p.stdin.flush()
+        return p,protocol.Channel(p.stdout,nonce)
+    except BaseException:
+        p.stdin.close()
+        p.wait(timeout=100)
+        raise
 
 
 class Trial:
+    sequence_steps = q.STEPS
+    budget = None
+    objects = None
+
     def __init__(self):
         self.sequence = Sequence()
         self.requests,self.tasks,self.keys,self.sessions = set(),set(),set(),set()
@@ -139,6 +149,9 @@ class Trial:
         need(rid not in self.requests and len(self.requests)<3
              and ("unary","stream","cancel")[len(self.requests)]==kind
              and self.sequence.failure is None and q.STEPS[len(self.sequence.progress)]==kind)
+        if self.budget is not None:
+            self.budget.check(420)
+            channel.live()
         self.requests.add(rid)
         raw,wire = request(port,key,rid,kind,channel)
         self.stage = kind+"_custody"
@@ -193,7 +206,9 @@ class Trial:
              if second else before==recovery.result("ROOT_ABSENT",credentials=recovery.ABSENT))
         if second:
             need(q.read_private()==self.sequence.last)
-        child,channel = child_process(bundle,model,second,launcher,pin)
+        if self.budget is not None:
+            self.budget.check(650)
+        child,channel = child_process(bundle,model,second,launcher,pin,self.objects)
         control = session = None
         stopped = False
         early = False
@@ -229,11 +244,21 @@ class Trial:
                 self.stage = "exit_second" if second else "exit_first"
             if control is not None and child.poll() is None:
                 try:
+                    # Claim the only shutdown attempt before sending HTTP.
+                    child.stdin.write(b"S")
+                    child.stdin.flush()
                     stopped = shutdown(port,control,sid)
                 except Exception:
                     stopped = False
             state["shutdown"] = stopped
-            rc = child.wait(timeout=100)
+            # EOF without a bound owner credential lets the private owner request
+            # its original authenticated shutdown. Never resend a control request.
+            if control is None:
+                child.stdin.close()
+            try:
+                rc = child.wait(timeout=100)
+            finally:
+                child.stdin.close()
             state["exit_zero"] = rc==0
             if early:
                 seen = channel.take("early")
