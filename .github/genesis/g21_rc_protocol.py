@@ -1,0 +1,198 @@
+"""Private, bounded, ordered owner pipe and wire validators. No launch or log authority."""
+import hashlib
+import json
+from queue import Queue
+import re
+import threading
+
+import g21_cancel as cancel
+import g21_portable_qualification as q
+from g21_portable_qualification import need
+from g21_1r_cleanup import probe
+
+LIMIT = 8192
+MAX = 8
+SUCCESS = "PILOT_COMPLETION_RELEASE_PASS"
+HEX = re.compile("[0-9a-f]{32}")
+
+
+def unique(items):
+    result = {}
+    for key,value in items:
+        need(key not in result)
+        result[key] = value
+    return result
+
+
+def decode(raw):
+    obj = json.loads(raw.decode("utf8"),object_pairs_hook=unique)
+    probe.canonical(obj)  # rejects nonfinite numbers
+    return obj
+
+
+def stream_records(pipe):
+    with pipe:
+        for index in range(MAX+1):
+            line = pipe.readline(LIMIT+1)
+            if not line:
+                return
+            need(index < MAX and len(line)<=LIMIT and line.endswith(b"\n"))
+            yield decode(line)
+    raise ValueError("HOLD_PIPE")
+
+
+class Emitter:
+    def __init__(self, pipe, nonce):
+        self.pipe, self.nonce = pipe,nonce
+        self.lock = threading.Lock()
+        self.index = 0
+
+    def send(self, kind, value):
+        with self.lock:
+            data = probe.canonical([self.nonce,self.index,kind,value])+b"\n"
+            need(self.index < MAX and len(data)<=LIMIT and self.pipe.write(data)==len(data))
+            self.pipe.flush()
+            self.index += 1
+
+
+class Channel:
+    def __init__(self, pipe, nonce):
+        self.queue = Queue(MAX+1)
+        self.index,self.nonce,self.failed = 0,nonce,False
+        self.bad_frame = False
+        def read():
+            try:
+                for row in stream_records(pipe):
+                    need(type(row) is list and len(row)==4)
+                    self.queue.put(row)
+            except Exception:
+                self.bad_frame = True
+            finally:
+                self.queue.put(None)
+        self.reader = threading.Thread(target=read,daemon=True)
+        self.reader.start()
+
+    def take(self, kind, timeout=90):
+        need(not self.failed and not self.bad_frame)
+        self.failed = True
+        row = self.queue.get(timeout=timeout)
+        need(row and row[0]==self.nonce and type(row[1]) is int and row[1]==self.index and row[2]==kind)
+        self.index += 1
+        self.failed = False
+        return row[3]
+
+    def end(self):
+        self.reader.join(5)
+        need(not self.reader.is_alive() and not self.failed and not self.bad_frame and self.queue.get_nowait() is None)
+
+
+def content(text, finish, usage):
+    need(type(text) is str and text.strip() and len(text.encode())<=probe.LIMIT and finish in ("length","stop"))
+    p,n = usage["prompt_tokens"],usage["completion_tokens"]
+    need(type(p) is type(n) is int and p>0 and 1<=n<=64 and p+n<=512
+         and q.auth.exact(usage,dict(prompt_tokens=p,completion_tokens=n,total_tokens=p+n)))
+    return hashlib.sha256(probe.canonical([text,finish,usage])).hexdigest()
+
+
+def wire(raw, streaming, interrupted):
+    need(len(raw)<=probe.LIMIT)
+    if not streaming:
+        obj = decode(raw)
+        ch, = obj["choices"]
+        need(not interrupted and obj["object"]=="chat.completion" and obj["model"]=="Rapid"
+             and ch["index"]==0 and ch["message"]["role"]=="assistant" and "error" not in obj)
+        return obj["id"],content(ch["message"]["content"],ch["finish_reason"],obj["usage"])
+    values = []
+    for line in raw.splitlines():
+        if line in (b"",b": waiting"):
+            continue
+        need(line.startswith(b"data: ") and len(values)<512)
+        values.append(line[6:])
+    if interrupted:
+        cancel.cancelled_stream(raw)
+        for value in values:
+            decode(value)
+        return decode(values[0])["id"],None
+    need(len(values)>=5 and values[-1]==b"[DONE]")
+    data = [decode(v) for v in values[:-1]]
+    task = data[0]["id"]
+    for row in data:
+        need(row["id"]==task and row["object"]=="chat.completion.chunk" and row["model"]=="Rapid"
+             and "error" not in row)
+    need(data[-1]["choices"]==[])
+    pieces = []
+    for i,row in enumerate(data[:-1]):
+        choice, = row["choices"]
+        delta = choice["delta"]
+        need(row["usage"] is None and type(choice["index"]) is int and choice["index"]==0)
+        if i==len(data)-2:
+            need(delta=={})
+            stop = choice["finish_reason"]
+        else:
+            need(choice["finish_reason"] is None)
+            if not i:
+                need(delta=={"role":"assistant"})
+            else:
+                need(set(delta)=={"content"} and type(delta["content"]) is str and delta["content"])
+                pieces.append(delta["content"])
+    return task,content("".join(pieces),stop,data[-1]["usage"])
+
+
+def plan(row, interrupted):
+    p = row["plan"]
+    expected = dict(model_sha256=probe.MODEL_SHA,map_sha256=probe.MAP_SHA,
+                    runtime_archive_sha256=probe.ARCHIVE_SHA,runtime_sha256=probe.SERVER_SHA,
+                    context=512,threads=2,cap_bytes=probe.JOB_CAP,native_completion_attempts=1,
+                    native_worker_released=True,release="OWNED_JOB_EXIT")
+    need(q.auth.exact({k:p[k] for k in expected},expected))
+    need(row["role"]=="Rapid" and row["release"]=="OWNED_JOB_EXIT" and
+         row["status"]==("HOLD_PILOT" if interrupted else SUCCESS) and
+         q.auth.exact(row["real_dispatches"],None if interrupted else 1))
+
+
+def owner_turn(server, index, order):
+    """Call after joining the worker and after HTTP lease closure. Private values only."""
+    with server.gate, server.controller.lock:
+        ctrl = server.controller
+        request,task = server.last
+        need(server.active is None and not server.blocked and request in server.used
+             and len(server.used)==index and ctrl.turn.worker is ctrl.thread)
+        seal = q.closed(ctrl,task)
+        row = ctrl.snapshot(task)
+        cancelled = row["status"] != SUCCESS
+        plan(dict(row,plan=row["diagnostics"]["resource_plan"]),cancelled)
+        need(row["streaming"] is (index==2 or order is not None))
+        digest = report = None
+        if cancelled:
+            need(order is not None and ctrl.store.published is None and ctrl.turn.cancel.is_set()
+                 and row["neural_inference"]=="HOLD_UNKNOWN_EFFECT")
+        else:
+            obj = row["completion"]
+            p,n = obj["tokens_evaluated"],obj["tokens_predicted"]
+            digest = content(obj["response"],obj["finish_reason"],
+                             dict(prompt_tokens=p,completion_tokens=n,total_tokens=p+n))
+            name,record = ctrl.store.published
+            need(ctrl.scope.expected["reports"][name]==record
+                 and row["observation_export"]=="OBSERVATION_SAVED_NOT_PROMOTED")
+            report = record[-1]
+        return dict(request=request,task=task,seal=seal.hex(),content=digest,report=report,
+                    order=q.native.validate(order) if order is not None else None)
+
+
+def checked_turn(private,rid,tasks,session,prior,stream,interrupted,raw,terminal):
+    need(set(private)=={"request","task","seal","content","report","order"} and private["request"]==rid)
+    task = private["task"]
+    need(HEX.fullmatch(task) and task not in tasks)
+    tasks.add(task)
+    plan(terminal,interrupted)
+    response, digest = wire(raw,stream,interrupted)
+    need(response=="chatcmpl-"+task and digest==private["content"])
+    snapshot = q.read_private(session)
+    need(snapshot[2].hex()==private["seal"])
+    if interrupted:
+        need(snapshot==prior and private["report"] is None and
+             q.native.assess(private["order"])==("NONE",True))
+    else:
+        new, = snapshot[0]["reports"].keys()-prior[0]["reports"].keys()
+        need(snapshot[0]["reports"][new][-1]==private["report"])
+    return snapshot[2]

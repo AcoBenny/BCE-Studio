@@ -1,0 +1,115 @@
+"""Cloud-only admission, plan and negative custody controls."""
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch, Mock
+import g21_rc_launcher as launcher
+import g21_rc_plan
+import g21_rc_session as s
+import g21_rc_protocol as protocol
+from test_g21_portable_store import PortableBase
+from test_g21_rc_protocol import ADMIT
+
+
+class Entry(unittest.TestCase):
+    def test_pins(self):
+        raw,pin = launcher.read_pin(launcher.PLAN,65536)
+        plan = protocol.decode(raw)
+        self.assertEqual(plan,g21_rc_plan.plan())
+        self.assertEqual(launcher.check_checkout(pin),plan["inputs"])
+        self.assertEqual(len(plan["inputs"]),27)
+        self.assertEqual(plan["jobs_authorized"],0)
+        self.assertIsNone(plan["workflow"])
+        with self.assertRaises(ValueError):
+            launcher.check_checkout("0"*64)
+
+    def test_bad_checkout_before_import(self):
+        with patch.object(launcher.importlib,"import_module") as loader:
+            delivery = Mock()
+            delivery.verify.return_value = {"manifest_sha256":"old"}
+            with self.assertRaises(ValueError):
+                launcher.load_package(Path("bad"),{},delivery)
+            loader.assert_not_called()
+
+    def test_no_program_from_fixture(self):
+        with patch.object(launcher,"bootstrap",side_effect=ValueError("private")):
+            result,finalize = launcher.qualify(None,None,None)
+        self.assertIsNone(finalize)
+        self.assertEqual(result,dict(first_unconfirmed="bootstrap",authority=False,qualification="HOLD"))
+
+    def test_swap_before_restart(self):
+        with patch.object(launcher,"bootstrap",side_effect=[("x",1),("y",1)]), patch.object(
+                s.Trial,"session") as session:
+            result,finalize = launcher.qualify(None,None,None)
+            session.assert_called_once()
+            self.assertIsNone(finalize)
+            self.assertEqual(result["first_unconfirmed"],"restart_identity")
+
+    def test_pinned_input_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/"source"
+            src.write_bytes(b"fixture")
+            (src.parent/"other").hardlink_to(src)
+            with self.assertRaises(ValueError):
+                launcher.read_pin(src,12)
+
+    def test_task_order_single_use(self):
+        trial = s.Trial()
+        with patch.object(s,"request",side_effect=ValueError) as send:
+            with self.assertRaises(ValueError):
+                trial.advance_turn(None,None,None,None,"cancel")
+            send.assert_not_called()
+
+class Disposal(PortableBase):
+    def test_after_disposal_never_authorizes(self):
+        trial = s.Trial()
+        trial.sequence.progress = list(s.q.STEPS[:-1])
+        self.open()
+        self.complete()
+        self.complete()
+        self.s.close()
+        snapshot = s.q.read_private()
+        trial.sequence.last = snapshot
+        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"bootstrap",return_value=1), \
+             patch.object(s,"Trial",return_value=trial),patch.object(trial,"session"):
+            package,model = Path(tmp)/"bundle",Path(tmp)/"model"
+            pre,after = launcher.qualify(package,model,None)
+            self.assertEqual(pre["checks"]["disposed"],"NOT_OBSERVED")
+            receipt = after(lambda identity:identity==1)
+            self.assertEqual(receipt["checks"]["disposed"],"MATCH")
+            self.assertFalse(receipt["authority"])
+            self.assertEqual(receipt["qualification"],"HOLD")
+            with self.assertRaises(ValueError):
+                after(lambda _:True)
+
+    def test_disposal_refused_on_residue(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(launcher,"bootstrap",return_value=1), \
+             patch.object(s.Trial,"session"), patch.object(s.q,"read_private",return_value=None):
+            p = Path(tmp)/"private"
+            p.touch()
+            pre,after = launcher.qualify(p,p,None)
+            with self.assertRaises(ValueError):
+                after(lambda _:True)
+            self.assertTrue(p.exists())
+
+
+class Startup(PortableBase):
+    def test_early_hold_preserves_absence(self):
+        trial = s.Trial()
+        row = dict(ADMIT,medium="UNKNOWN",command="MEDIA_UNRECOGNIZED",first_failure="medium",
+                   ssd="RAISED",cpu_identity="UNOBSERVED",volume_identity="UNOBSERVED",native_match="UNOBSERVED")
+        pipe = Mock()
+        pipe.take.side_effect = [row,dict(entered_session=False,writes=0,attempts=0,accepted=False),
+                                 dict(calls=0,errors=0,cleanup="UNOBSERVED",operations={})]
+        child = Mock()
+        child.wait.return_value=2
+        with patch.object(s,"child_process",return_value=(child,pipe)), patch.object(s,"request") as req:
+            with self.assertRaisesRegex(ValueError,"HOLD_ADMISSION"):
+                trial.session(self.package,self.model,False,None,None)
+            req.assert_not_called()
+        receipt = trial.projection()
+        self.assertEqual(receipt["first_unconfirmed"],"admission_medium")
+        self.assertEqual(receipt["startup"]["full_cleanup"],"NOT_RUN")
+        self.assertEqual(receipt["startup"]["credentials"],dict(api="NOT_CREATED",owner="NOT_CREATED"))
+        self.assertFalse(receipt["owners"][0]["cleanup_18"])
+        self.assertEqual(receipt["qualification"],"HOLD")
