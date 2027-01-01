@@ -1,0 +1,4 @@
+# RCA-P02 custody checkpoint
+2027-01-01. Candidate 0.1.1, archive CRC PASS; all seven Git blob identities match the original ZIP bytes. Historical 14/14 fixture report retained, no rerun. Source custody commit e75f4d7ae6352d473579e20f3132e3bf0cb1513f.
+Anchor limitation: SHA256 detects isolated checkpoint modification/rollback only while the separate anchor is trusted. Joint rollback or deletion of both files is not prevented. Single-writer assumption; lock string is not an OS lock. No authenticated verifier or host enforcement. SKILL.md retains original 0.1.0 heading intentionally for byte fidelity.
+Graphify HOLD: local CLI unavailable; no CI authorized. ACE/APM executable integration and installation HOLD; model benchmark NOT_RUN. No Stable modification or merge. Next: qualify private experimental packaging and actual integration interfaces before causal benchmark; preserve E01 and LES-02 PARK.
