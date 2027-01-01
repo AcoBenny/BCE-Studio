@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Sprint 2/3 · consolidated Windows preparation
+
+From `08979472f1ca0e2653440634070180c6bf676b42`. Owner authorized one public standard x64 Windows job, 30 minutes, fixed temporary Q8_0 and at most three CPU requests and one cancellation. The [workflow](../../.github/workflows/genesis-portable-cpu.yml) binds a single new marker to the exact branch, operator, 901 manifest and verified history. Original SSD refusal after model supply explicitly accepted. No retry. Only the exact staged model and bundle are eligible for handle disposal after both verified exits. No removal of persistent state. Await marker after GitHub and Graphify checks. RC and Stable HOLD, Genesis 19/22 (86.4%), G21 0/24.
+
 ## Final sprint 1/3 · Portable CPU
 
 From `009557b3b1cd3f418efe0183b127a670883d6b92`. [Windows handoff and decision](STABLE-WINDOWS-CPU.md) · [external operator](../../.github/genesis/g21_rc_operator.py). Same 901 payloads, trust and plan. Single-use bounded source, both existing sessions, release and exit gates, held-object disposition and independent retention check wired. Five focused Cloud checks passed. Read-only order check used the existing 901-file distribution and synthetic root/model identities. No download, deletion, Windows, marker, CI, spend request or runtime claim. Reuse 844 and 59/49/70/45 receipts separately. Graphify 808/999 inputs unchanged.

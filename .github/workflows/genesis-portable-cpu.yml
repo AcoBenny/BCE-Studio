@@ -1,0 +1,157 @@
+name: Genesis Portable CPU 901 consolidated qualification
+on:
+  push:
+    branches: [the-impossible-dreams-about-me]
+    paths: [docs/nexus-x10/genesis-portable-cpu.request]
+permissions:
+  contents: read
+concurrency:
+  group: genesis-portable-cpu-901
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-SINGLE')
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Verify branch, delivery and custody then run two owners once
+        shell: pwsh
+        env:
+          RC_HOST: ${{ runner.environment }}
+          RC_WORKFLOW_REF: ${{ github.workflow_ref }}
+          RC_WORKFLOW_SHA: ${{ github.workflow_sha }}
+          RC_BEFORE: ${{ github.event.before }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib, json, os, struct, subprocess, sys, time
+          from pathlib import Path
+          start = time.monotonic()
+          env = os.environ
+          base = '08979472f1ca0e2653440634070180c6bf676b42'
+          source = 'd24d51cb733d600d963902844037b94882ad5374'
+          manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
+          plan = '647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf'
+          trust = '49f22b21cfc1ec1a19c0c89a8298289e4d3552254fcc5ebcad291d7dc2309465'
+          operator = '3bcd0f14e3222f1b742dfa2afbd2094c6c9b5c046c13d6d92d99ee0950c87d75'
+          branch = 'the-impossible-dreams-about-me'
+          workflow = '.github/workflows/genesis-portable-cpu.yml'
+          marker = 'docs/nexus-x10/genesis-portable-cpu.request'
+          entry = '.github/genesis/g21_rc_operator.py'
+          repo = 'AcoBenny/BCE-Studio'
+          def need(ok):
+              if not ok:
+                  raise ValueError('HOLD')
+          def git(*args):
+              return subprocess.check_output(['git','--no-replace-objects',*args],
+                  stderr=subprocess.DEVNULL,timeout=300).decode('utf8').strip()
+          def pinned(name, digest):
+              p = Path(name)
+              s = p.lstat()
+              need(p.is_file() and s.st_nlink==1 and s.st_ino and not p.is_symlink()
+                   and not getattr(s,'st_file_attributes',0)&1024 and 0<s.st_size<=1048576)
+              raw = p.read_bytes()
+              need(hashlib.sha256(raw).hexdigest()==digest)
+              return raw
+          def lineage(head, before):
+              need(git('rev-parse','HEAD')==head and git('branch','--show-current')==branch)
+              need(git('rev-parse','--is-shallow-repository')=='false')
+              need(git('rev-parse','HEAD^')==before and git('rev-parse','HEAD~3')==base)
+              for rev in ('HEAD','HEAD^','HEAD^^'):
+                  need(len(git('rev-list','--parents','-1',rev).split())==2)
+              need(git('diff','--name-only','HEAD^','HEAD')==marker)
+              need(set(git('diff','--name-only',base,'HEAD^^').splitlines())==
+                   {workflow,'docs/nexus-x10/CHECKPOINT.md'})
+              graphs = git('diff','--name-only','HEAD^^','HEAD^').splitlines()
+              need(graphs and all(k.startswith('docs/graphify/') for k in graphs))
+              need(Path(marker).read_bytes()==('\n'.join((before,base,source,manifest,operator))+'\n').encode())
+              need(not git('status','--porcelain') and git('config','core.autocrlf')=='false')
+              for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json'):
+                  need(git('hash-object','--no-filters',path)==git('rev-parse',head+':'+path))
+              pinned('.github/genesis/g21_rc_trust.py',trust)
+              pinned('docs/nexus-x10/PORTABLE-CPU-REVIEW-PLAN.json',plan)
+              inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json',
+                  '243ce756dba352f2b785ce9635e06d787683640202d48a0c4d043642db6ddf45'))
+              need(inventory['manifest_sha256']==manifest and inventory['source']==source
+                   and inventory['payloads']==901 and inventory['model_included'] is False)
+              path = Path(entry).absolute()
+              raw = pinned(path,operator)
+              ns = dict(__file__=str(path),__name__='operator_entry')
+              exec(compile(raw,str(path),'exec'),ns)
+              ns['verified'](head,operator)
+              return ns
+          def release():
+              name = 'BCE-Genesis-G16.9R-Windows-x64.zip'
+              url = 'https://github.com/'+repo+'/releases/download/genesis-g169r-885f8aa3872c/'+name
+              path = Path(env['RUNNER_TEMP'])/name
+              with path.open('xb') as f:
+                  subprocess.run([str(Path(env['SystemRoot'])/'System32/curl.exe'),'--disable',
+                      '--silent','--fail','--location','--proto','=https','--proto-redir','=https',
+                      '--max-redirs','5','--retry','0','--connect-timeout','20','--max-time','240',
+                      '--max-filesize','40916003','--url',url],stdout=f,stderr=subprocess.DEVNULL,
+                      stdin=subprocess.DEVNULL,check=True,timeout=250)
+              need(path.stat().st_size==40916003)
+              with path.open('rb') as f:
+                  need(hashlib.file_digest(f,'sha256').hexdigest()=='8a793045f09f4acd8f6954207dd00ae8fd966e67295e958018da98317129fd6a')
+          stage = 'host'
+          try:
+              need(sys.version_info[:2]==(3,12) and struct.calcsize('P')==8 and os.name=='nt'
+                   and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode)
+              head = env['GITHUB_SHA']
+              need(env['RC_HOST']=='github-hosted' and env['RUNNER_ARCH']=='X64' and env['RUNNER_OS']=='Windows'
+                   and env['GITHUB_RUN_ATTEMPT']=='1' and env['GITHUB_REPOSITORY']==repo
+                   and env['GITHUB_REF']=='refs/heads/'+branch and env['RC_WORKFLOW_SHA']==head
+                   and env['RC_WORKFLOW_REF']==repo+'/'+workflow+'@refs/heads/'+branch)
+              for name,key in [('RUNNER_ENVIRONMENT','RC_HOST'),('GITHUB_WORKFLOW_REF','RC_WORKFLOW_REF'),
+                               ('GITHUB_WORKFLOW_SHA','RC_WORKFLOW_SHA')]:
+                  need(env.setdefault(name,env[key])==env[key])
+              stage = 'checkout'
+              need(Path.cwd()==Path(env['GITHUB_WORKSPACE']) and not any(Path.cwd().iterdir()))
+              git('init','--initial-branch='+branch)
+              git('config','core.autocrlf','false')
+              git('remote','add','origin','https://github.com/'+repo+'.git')
+              git('fetch','--no-tags','--no-recurse-submodules','origin','refs/heads/'+branch+':refs/remotes/origin/'+branch)
+              need(git('rev-parse','refs/remotes/origin/'+branch)==head)
+              git('checkout','-b',branch,'refs/remotes/origin/'+branch)
+              stage = 'lineage'
+              ns = lineage(head,env['RC_BEFORE'])
+              print('BCE901_LINEAGE=MATCH',flush=True)
+              stage = 'release_input'
+              release()
+              print('BCE901_ARCHIVE=MATCH',flush=True)
+              stage = 'operator'
+              # Only parent call sites. No worker tracing, frame data or exception text in logs.
+              sites = {str(Path('.github/genesis/g21_rc_'+name+'.py').absolute()):name
+                       for name in ('custody','launcher','operator','session','protocol','delivery')}
+              faults = []
+              def trace(frame,event,arg):
+                  name = sites.get(frame.f_code.co_filename)
+                  if not name:
+                      return None
+                  frame.f_trace_lines = False
+                  if event=='exception' and arg[0] not in (StopIteration,GeneratorExit,FileNotFoundError):
+                      faults.append([name,frame.f_lineno])
+                      del faults[:-12]
+                  return trace
+              need(sys.gettrace() is None)
+              try:
+                  sys.settrace(trace)
+                  row = ns['run'](head,operator,start)
+              finally:
+                  sys.settrace(None)
+              if row['first_unconfirmed']!='NONE':
+                  print('BCE901_PARENT_SITES='+json.dumps(faults,separators=(',',':')),flush=True)
+              raw = json.dumps(row,sort_keys=True,allow_nan=False,separators=(',',':'))
+              need(len(raw)<4096)
+              print('BCE901_RESULT='+raw,flush=True)
+              need(row['first_unconfirmed']=='NONE' and row['disposal']=='MATCH'
+                   and row['authority'] is False and row['qualification']=='HOLD'
+                   and row['checks']==dict.fromkeys(('fresh','unary','stream','exit_first',
+                       'restart','cancel','exit_second','disposed'),'MATCH'))
+          except Exception:
+              print('BCE901_HOLD='+stage,flush=True)
+              raise SystemExit(2)
+          '@ | py -3.12 -I -B -S -
+          if ($LASTEXITCODE -ne 0) { throw 'HOLD_PORTABLE_CPU' }
