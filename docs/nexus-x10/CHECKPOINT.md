@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · preservation boundary
+
+From `422f25fd9c836ac8e32b643a857e89d9737ee060`. [Archive contract](PORTABLE-CPU-ARCHIVE.md) fixes the eligibility of original lock bytes, bounded DPAPI registrations and advisory reports. Excludes credentials, sessions and the live guard. Independent tip and copy pins required. Eight focused Cloud tests passed on generation reuse, order, quotas and malformed envelopes. Source and copy integration next. Unchanged 901 manifest and qualification inputs. No archive export, Windows, CI, spend request or mutation of retained data. SSD PARK, RC and Stable HOLD. Genesis 19/22 (86.4%), G21 0/24. Graphify 808/999 inputs unchanged.
+
 ## Stable First · Portable CPU pre-RC disposition
 
 From `18f130ca99a12f82ad27c05bcb5055e4ff5a0834` through code `6973ed185fb8531eebab17167a6fc05d3abd8ae9`. [Technical findings and retention proposal](PORTABLE-CPU-PRE-RC.md) · [Stable matrix](STABLE-WINDOWS-CPU.md) · [source plan](PORTABLE-CPU-REVIEW-PLAN.json) SHA-256 `647959e0bce7c89fed0ae70670486b3b23050ed1a2fbcca69492267c5bab80bf`. 29 pinned sources and plan match Git. Same [901 payloads](PORTABLE-CPU-RC-INVENTORY.json), manifest `d906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743`. 70/70 combined scoped tests, 29 new and 41 affected regressions. Independent formal assessment outstanding.
