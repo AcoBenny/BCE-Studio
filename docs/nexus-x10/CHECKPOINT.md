@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · storage qualification gate
+
+[Inventory](PORTABLE-CPU-STORAGE-INVENTORY.json) · [Plan](PORTABLE-CPU-STORAGE-PLAN.json). Qualification base `ab03be267e5f854021db7062265bc2a866ad65c7`. Public windows-2022 x64, at most 30 minutes. A new marker requires separate owner authorization and verified GitHub read-back. The workflow binds the 30 s storage derivative and both historical ancestors. Maximum three CPU requests and one authenticated cancellation. No retry. Refuse unconfirmed storage before session creation. Disposal only for operator objects after both exits. No release or promotion.
+
 ## Portable CPU · bounded storage discovery · Cloud only
 
 From `ed68888e82615fbcf5c569c1079b308b0d30a118`. The [previous 8 s timeout](PORTABLE-CPU-CORRECTED-EVIDENCE.json) motivates a separate [901-file derivative](PORTABLE-CPU-STORAGE-INVENTORY.json), source `8bbbcc9d987ad33585946295ac0bd86e72bf703c`, manifest `8dd6b1035c1d5e20431abfdf1a9baeeca3b6c8857114113f0f086de3be0e9faa`. [External plan](PORTABLE-CPU-STORAGE-PLAN.json) binds 31 sources. Only the original Windows storage association command gets 30 s. All other metadata commands retain 8 s. Same scripts, one call, output limits, SSD and volume checks. Three dependent digest tables updated, 897 files byte-identical. No historical payload or manifest change.

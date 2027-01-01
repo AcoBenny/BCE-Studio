@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu-corrected.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-storage30.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-CORRECTED')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-STORAGE30')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,15 +30,15 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = '67299c964c5afe84994f8a17b3abdc114aa1e4d2'
-          source = 'd24d51cb733d600d963902844037b94882ad5374'
-          manifest = 'd906c95e101053057e434f90205adad44d617145b86c69970954553af4fc4743'
-          plan = '234fe62539d1aaa84ef5769690d4fe8a65507ec591d4575a146edc42e728bc73'
-          trust = 'dd4d710ffc44bee5ba3cf4f239a2bbef6bd4e2b04926705e0d0d0e9d0efc95e0'
-          operator = '593aaf70f16507155289800466689afe21512764e4e7e1c21285fb42e92befa3'
+          base = 'ab03be267e5f854021db7062265bc2a866ad65c7'
+          source = '8bbbcc9d987ad33585946295ac0bd86e72bf703c'
+          manifest = '8dd6b1035c1d5e20431abfdf1a9baeeca3b6c8857114113f0f086de3be0e9faa'
+          plan = '46ec72ac296573dcf0a20ec513ca7c8fe09c3b01adc4841394357ab129820017'
+          trust = 'd34ea23ec9ae18da3758c61984f3b261b2eadf935095c30c07fa74827a4c57b2'
+          operator = 'd5b5410280f0591b0aa0e8f1bb92c5181dfedc550af37998dfed705bd15a16a9'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu-corrected.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-storage30.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -68,12 +68,12 @@ jobs:
               need(graphs and all(k.startswith('docs/graphify/') for k in graphs))
               need(Path(marker).read_bytes()==('\n'.join((before,base,source,manifest,operator))+'\n').encode())
               need(not git('status','--porcelain') and git('config','core.autocrlf')=='false')
-              for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json'):
+              for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-STORAGE-INVENTORY.json'):
                   need(git('hash-object','--no-filters',path)==git('rev-parse',head+':'+path))
               pinned('.github/genesis/g21_rc_trust.py',trust)
-              pinned('docs/nexus-x10/PORTABLE-CPU-DELIVERY-PLAN.json',plan)
-              inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-RC-INVENTORY.json',
-                  '243ce756dba352f2b785ce9635e06d787683640202d48a0c4d043642db6ddf45'))
+              pinned('docs/nexus-x10/PORTABLE-CPU-STORAGE-PLAN.json',plan)
+              inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-STORAGE-INVENTORY.json',
+                  '26c6e82580c5524d604b69a8419a3210d97a27373e170cc695dc32f4d63f2cf6'))
               need(inventory['manifest_sha256']==manifest and inventory['source']==source
                    and inventory['payloads']==901 and inventory['model_included'] is False)
               path = Path(entry).absolute()
@@ -125,13 +125,14 @@ jobs:
               # Only parent call sites. No worker tracing, frame data or exception text in logs.
               sites = {str(Path('.github/genesis/g21_'+name+'.py').absolute()).casefold():name
                        for name in ('rc_custody','rc_launcher','rc_operator','rc_session','rc_protocol',
-                                    'rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
+                                    'storage_delivery','storage_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
               sites.update({k+'.py':k for k in ('portable_manifest','portable_acl','g21_portable_scope')})
               faults = []
               observed = dict(python=list(sys.version_info[:3]), milestones=[])
-              milestones = {('portable_candidate','prepare'):'parent', ('rc_delivery','prepare'):'derived',
+              milestones = {('portable_candidate','prepare'):'parent', ('rc_delivery','prepare'):'rc_parent',
+                            ('storage_delivery','prepare'):'derived',
                             ('rc_custody','primitives'):'acl_known_folder',
-                            ('rc_custody','materialize'):'written', ('rc_delivery','verify'):'verified',
+                            ('rc_custody','materialize'):'written', ('storage_delivery','verify'):'verified',
                             ('rc_custody','enroll_model'):'model', ('rc_custody','stage'):'staged'}
               def trace(frame,event,arg):
                   name = sites.get(frame.f_code.co_filename.casefold())
@@ -152,7 +153,7 @@ jobs:
                       if frame.f_locals['opened'][0][-1]!=frame.f_locals['before'][-1]:
                           observed['distinct_ctimes'] = observed.get('distinct_ctimes',0)+1
                   if event=='exception' and arg[0] not in (StopIteration,GeneratorExit):
-                      if name not in ('rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
+                      if name not in ('storage_delivery','storage_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
                           return trace
                       kind = {ValueError:'CHECK', FileNotFoundError:'MISSING', KeyError:'KEY',
                               AttributeError:'ATTRIBUTE', ImportError:'IMPORT', SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',
