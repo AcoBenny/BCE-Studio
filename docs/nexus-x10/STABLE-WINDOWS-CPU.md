@@ -6,6 +6,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
+| [Repeated lookup](PORTABLE-CPU-LOOKUP-INVENTORY.json) | Cloud build, new lock guard, private fault codes, [staged package and controls](PORTABLE-CPU-RO.md). | HOLD Windows. Confirm repeated lookup, clean shutdown and remaining functional gates on this exact derivative. No release. |
 | [Local CPU 53295836693](PORTABLE-CPU-LOCAL-EVIDENCE.json) | Same trial derivative, corrected stream operator. CIM 0 remained UNKNOWN, volume and CPU identity, authentication, unary, release and one report matched. | HOLD at second lookup before streaming dispatch. Quarantined. Both credential paths still present on exit. No restart, cancellation or disposal. |
 | [Stream qualification 53293168244](PORTABLE-CPU-STREAM-EVIDENCE.json) | Frozen 901 build, lineage and model verified. One Storage collection, 20/20 markers. Guest UNSPECIFIED. Both credentials never created. | PARK this host path. No new streaming, restart, cancellation, cleanup or disposal evidence. |
 | [Temporary trial 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json) | Windows startup reported SSD. Authentication, real unary, release and one report verified on a separate derivative. | HOLD stream custody, cleanup, restart, cancellation and disposal. No proof for CIM zero. |
