@@ -1,0 +1,153 @@
+{
+  "schema": "BCE-PORTABLE-CPU-STREAM-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "base": "2e043d3d5568a46f738be4eaa32f70212f9ad0ff",
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "21d59a08bcdb5e3f98fe32e65951b6ae1793ad2e",
+  "workflow_sha256": "b1b9d19528f251c11aa4c2d8ca2e9aacc75c4e580db32086e3d8c60b68cc9adf",
+  "graph_parent": "b9cdd414d90230076b545e407986ae7262b42b25",
+  "marker": "83ac476100b719ff32d0694fee89471ed2f32345",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-stream.request",
+  "run": 53293168244,
+  "job": 165042000411,
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53293168244/job/165042000411",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "timeout_minutes": 30,
+  "retry": false,
+  "remaining_jobs": 0,
+  "source": "5e648ea07d21e35fad7f79f0be2760d8520ab21b",
+  "manifest": "89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a",
+  "plan": "69d54eb0b5b5ce27e96e419f835d2c1cf46c481be2c82c5455dc513429e36ec4",
+  "trust": "8329592c063fe1085b05c3ed2599f297e98a104bd955b33ffae0d35ab9b188ed",
+  "operator": "5f1166f9081b226949796c145d518a3507a8a58b7f994f0bdc429775e92cd402",
+  "inventory_sha256": "9828a30400f0b3d817618bb2b2e88342007bb083452ea6d9c26da4b31c1f34fd",
+  "payloads": 901,
+  "ssd_exception": false,
+  "jobs": 1,
+  "attempt": 1,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "rc_parent",
+        "discovery_parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 1813,
+      "distinct_ctimes": 60
+    },
+    "PARENT_SITES": [
+      [
+        "rc_session",
+        240,
+        "CHECK"
+      ],
+      [
+        "rc_launcher",
+        202,
+        "CHECK"
+      ]
+    ],
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "NOT_OBSERVED",
+        "disposed": "NOT_OBSERVED",
+        "exit_first": "NOT_OBSERVED",
+        "exit_second": "NOT_OBSERVED",
+        "fresh": "NOT_OBSERVED",
+        "restart": "NOT_OBSERVED",
+        "stream": "NOT_OBSERVED",
+        "unary": "NOT_OBSERVED"
+      },
+      "diagnostic": [
+        {
+          "command": "UNSPECIFIED",
+          "cpu_identity": "UNOBSERVED",
+          "discovery": "RETURNED",
+          "first_failure": "medium",
+          "medium": "UNKNOWN",
+          "native_match": "UNOBSERVED",
+          "ssd": "RAISED",
+          "storage_calls": 1,
+          "volume_identity": "UNOBSERVED"
+        }
+      ],
+      "disposal": "WITHHELD",
+      "effect": "UNOBSERVED",
+      "failed_turn": null,
+      "first_unconfirmed": "admission_medium",
+      "native": "NOT_OBSERVED",
+      "owners": [
+        {
+          "absent": false,
+          "cleanup_18": false,
+          "exit_zero": false,
+          "shutdown": false
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": "UNOBSERVED",
+      "release": "UNOBSERVED",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": {
+        "credentials": {
+          "api": "NOT_CREATED",
+          "owner": "NOT_CREATED"
+        },
+        "full_cleanup": "NOT_RUN",
+        "qualification": "HOLD",
+        "scope": "BEFORE_SESSION"
+      },
+      "storage": [
+        {
+          "entered": "UNOBSERVED",
+          "first_unconfirmed": "NONE",
+          "frames": 20,
+          "last_return": "json",
+          "rejected": "NONE"
+        }
+      ]
+    },
+    "HOLD": "operator"
+  },
+  "assessment": {
+    "delivery": "MATCH",
+    "temporary_model": "MATCH",
+    "first_failed_predicate": "host[\"storage\"][\"medium\"] == \"SSD\"",
+    "source_site": "g21_policy_store.py:382",
+    "refusal_site": "g21_rc_session.py:240",
+    "hardware": "The guest reported CIM UInt16 0. Physical medium unproven.",
+    "scope": "BEFORE_SESSION",
+    "owner_exit": 2,
+    "credentials": "NOT_CREATED",
+    "private_root": "ABSENT_BEFORE_AND_AFTER",
+    "cpu_requests": 0,
+    "cancellations": 0,
+    "cleanup_18": "NOT_RUN",
+    "disposal": "WITHHELD",
+    "stream_custody": "NOT_REACHED",
+    "prior_trial": "53253106837 verified unary on its own derivative only. No new evidence for that stream failure.",
+    "decision": "PARK_UNCONFIRMED_STORAGE",
+    "rc": "HOLD",
+    "stable": "HOLD"
+  }
+}

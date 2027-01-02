@@ -1,8 +1,10 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Windows CPU · one authorized stream custody qualification
+## Windows CPU · PARK unconfirmed storage · stream custody not reached
 
-Base 2e043d3d5568a46f738be4eaa32f70212f9ad0ff. Keep the [frozen CIM distribution](PORTABLE-CPU-CIM-INVENTORY.json), SSD-only admission and the [updated external operator](PORTABLE-CPU-STREAM-PLAN.json). Reuse the eight Cloud checks. [Trial 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json) established unary on its own derivative. Require independent evidence for both sessions on this build. One free public Windows x64 job, 30 minutes, three CPU requests and one authenticated cancellation at most. Only verified temporary objects may be disposed. No retry. RC and Stable HOLD.
+[Run 53293168244, job 165042000411](https://github.com/AcoBenny/BCE-Studio/actions/runs/53293168244/job/165042000411) · [sanitized evidence](PORTABLE-CPU-STREAM-EVIDENCE.json) · [stream plan](PORTABLE-CPU-STREAM-PLAN.json). Marker 83ac476100b719ff32d0694fee89471ed2f32345 from base 2e043d3d5568a46f738be4eaa32f70212f9ad0ff. The frozen [901 payloads](PORTABLE-CPU-CIM-INVENTORY.json), verified model supply and lineage matched. No SSD exception. One guest query reached JSON with 20/20 markers. CIM UNSPECIFIED normalized to UNKNOWN. The [first false predicate](../../.github/genesis/g21_policy_store.py#L382) stopped admission before CPU and volume checks. Neither credential was created. Private root absent before and after. No functional session, inference, cancellation, full cleanup or disposal. The corrected operator never reached the stream boundary. No new product defect established.
+
+One standard public Windows job consumed, no retry or artifacts. Stop on this infrastructure. Resume only on evidence of an eligible guest SSD for the private root and model volume, with appropriate custody and new authority. No inference from provider labels or prior runner history. RC and Stable HOLD. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24.
 
 ## Windows CPU · first unary completion verified · HOLD stream custody
 
