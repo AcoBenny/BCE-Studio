@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu-cim.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-stream.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-CIM')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-STREAM')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,15 +30,15 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = 'a80fbe9f918c69823502315a50fc20a542206c51'
+          base = '2e043d3d5568a46f738be4eaa32f70212f9ad0ff'
           source = '5e648ea07d21e35fad7f79f0be2760d8520ab21b'
           manifest = '89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a'
-          plan = 'ebefc64cb1eddf5569fc811954aae56232c592c2c595237b53fc62ac905f1701'
-          trust = '21f61023a5646446ec873b53c6c0e09151a0acb8b4e4d7e059a16a831ae9f169'
-          operator = 'af016c393109e2a05cf5b7aaacbfbb08637c836260c9d192bdbe029e9f71b51b'
+          plan = '69d54eb0b5b5ce27e96e419f835d2c1cf46c481be2c82c5455dc513429e36ec4'
+          trust = '8329592c063fe1085b05c3ed2599f297e98a104bd955b33ffae0d35ab9b188ed'
+          operator = '5f1166f9081b226949796c145d518a3507a8a58b7f994f0bdc429775e92cd402'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu-cim.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-stream.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -71,7 +71,7 @@ jobs:
               for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-CIM-INVENTORY.json'):
                   need(git('hash-object','--no-filters',path)==git('rev-parse',head+':'+path))
               pinned('.github/genesis/g21_rc_trust.py',trust)
-              pinned('docs/nexus-x10/PORTABLE-CPU-CIM-PLAN.json',plan)
+              pinned('docs/nexus-x10/PORTABLE-CPU-STREAM-PLAN.json',plan)
               inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-CIM-INVENTORY.json',
                   '9828a30400f0b3d817618bb2b2e88342007bb083452ea6d9c26da4b31c1f34fd'))
               need(inventory['manifest_sha256']==manifest and inventory['source']==source

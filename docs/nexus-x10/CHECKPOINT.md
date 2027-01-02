@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Windows CPU · one authorized stream custody qualification
+
+Base 2e043d3d5568a46f738be4eaa32f70212f9ad0ff. Keep the [frozen CIM distribution](PORTABLE-CPU-CIM-INVENTORY.json), SSD-only admission and the [updated external operator](PORTABLE-CPU-STREAM-PLAN.json). Reuse the eight Cloud checks. [Trial 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json) established unary on its own derivative. Require independent evidence for both sessions on this build. One free public Windows x64 job, 30 minutes, three CPU requests and one authenticated cancellation at most. Only verified temporary objects may be disposed. No retry. RC and Stable HOLD.
+
 ## Windows CPU · first unary completion verified · HOLD stream custody
 
 [Run 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json), job 164914716285, marker ce030bbd015cc2d306e3eb845e5f6cab01699cd0. One authorized job, no retry or artifacts. The temporary derivative reported SSD with matching volume at startup, so the opening did not exercise the CIM-zero exception. Package, model, authenticated preflight, real unary, native release and one independently bound advisory report matched. Streaming returned HTTP 200 with the expected request and content type. The private turn check failed at g21_rc_protocol.py line 82 before terminal validation. The owner accepted shutdown and exited unsuccessfully. The latched channel prevented independent cleanup verification. No restart, cancellation or disposal. No claim for the frozen candidate or UNSPECIFIED.
