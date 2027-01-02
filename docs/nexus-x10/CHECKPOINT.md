@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · approved local storage policy
+
+[Plan](PORTABLE-CPU-LOCAL-PLAN.json) at 47490eefdfc56d4b05893788acab585e2b3ecee3 · [inventory](PORTABLE-CPU-LOCAL-INVENTORY.json). Reuse the exact separate derivative from 53253106837 with the corrected stream operator from the last checkpoint. The frozen SSD candidate remains unchanged. Prefer SSD. The local CPU route also accepts typed CIM UInt16 zero with a unique mapping, native volume identity and matching volumes. Record UNKNOWN. No admission for HDD, SCM, missing, inconsistent, ambiguous or failed discovery. Security checks and resource limits remain in force. Only advisory observations, no policy promotion.
+
+Reconstruction matched the original trial inventory byte for byte. Isolated imports, guarded receipts, 35 sources plus plan and separate operator pin verified. One public standard Windows x64 job authorized for up to 30 minutes, three requests, one cancellation, owned temporary disposal only after verified custody. No retry, publication or promotion.
+
 ## Windows CPU · PARK unconfirmed storage · stream custody not reached
 
 [Run 53293168244, job 165042000411](https://github.com/AcoBenny/BCE-Studio/actions/runs/53293168244/job/165042000411) · [sanitized evidence](PORTABLE-CPU-STREAM-EVIDENCE.json) · [stream plan](PORTABLE-CPU-STREAM-PLAN.json). Marker 83ac476100b719ff32d0694fee89471ed2f32345 from base 2e043d3d5568a46f738be4eaa32f70212f9ad0ff. The frozen [901 payloads](PORTABLE-CPU-CIM-INVENTORY.json), verified model supply and lineage matched. No SSD exception. One guest query reached JSON with 20/20 markers. CIM UNSPECIFIED normalized to UNKNOWN. The [first false predicate](../../.github/genesis/g21_policy_store.py#L382) stopped admission before CPU and volume checks. Neither credential was created. Private root absent before and after. No functional session, inference, cancellation, full cleanup or disposal. The corrected operator never reached the stream boundary. No new product defect established.
