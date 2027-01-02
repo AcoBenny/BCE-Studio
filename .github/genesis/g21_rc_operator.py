@@ -15,8 +15,8 @@ import subprocess
 import sys
 import time
 
-PLAN = "ebefc64cb1eddf5569fc811954aae56232c592c2c595237b53fc62ac905f1701"
-TRUST = "21f61023a5646446ec873b53c6c0e09151a0acb8b4e4d7e059a16a831ae9f169"
+PLAN = "69d54eb0b5b5ce27e96e419f835d2c1cf46c481be2c82c5455dc513429e36ec4"
+TRUST = "8329592c063fe1085b05c3ed2599f297e98a104bd955b33ffae0d35ab9b188ed"
 WORKFLOW = "AcoBenny/BCE-Studio/.github/workflows/genesis-portable-cpu.yml@refs/heads/the-impossible-dreams-about-me"
 HERE = Path(__file__).absolute().parent
 

@@ -51,6 +51,44 @@ class Protocol(unittest.TestCase):
     def channel(self,*frames):
         return p.Channel(io.BytesIO(b"".join(p.probe.canonical(r)+b"\n" for r in frames)),"private")
 
+    def test_negative_turn_keeps_only_exit_evidence(self):
+        fault = p.fault_fields(dict(step="RECEIPT", status="HOLD_PORTABLE_CUSTODY",
+                                    phase="QUARANTINED", reason=TEXT, task=TASK))
+        c = self.channel(["private",0,"fault",fault],
+                         ["private",1,"BCE_HARNESS_EXIT",{}],["private",2,"cleanup",{}])
+        with self.assertRaisesRegex(ValueError,"HOLD_OWNER_FAULT"):
+            c.take("turn")
+        self.assertEqual(c.fault["status"],"HOLD_PORTABLE_CUSTODY")
+        self.assertNotIn(TEXT,json.dumps(c.fault))
+        self.assertNotIn(TASK,json.dumps(c.fault))
+        self.assertEqual(c.take("BCE_HARNESS_EXIT"),{})
+        self.assertEqual(c.take("cleanup"),{})
+        c.end()
+        self.assertEqual(c.failure,"OWNER_FAULT")
+
+    def test_corrupt_or_unexpected_turn_is_terminal(self):
+        fault = p.fault_fields(dict(step="JOIN"))
+        for frames, label in (([], "EOF"), ([["other",0,"fault",fault]], "NONCE"),
+                              ([["private",1,"fault",fault]], "INDEX"),
+                              ([["private",0,"cleanup",{}]], "KIND"),
+                              ([["private",0,"fault",dict(fault,reason=TEXT)]],"FAULT_SCHEMA")):
+            c = self.channel(*frames)
+            with self.assertRaises(ValueError):
+                c.take("turn")
+            self.assertTrue(c.failed)
+            self.assertEqual(c.failure,label)
+            with self.assertRaises(ValueError):
+                c.take("BCE_HARNESS_EXIT")
+
+    def test_fault_never_accepts_another_turn(self):
+        c = self.channel(["private",0,"fault",p.fault_fields(dict(step="JOIN"))],
+                         ["private",1,"turn",{}])
+        with self.assertRaises(ValueError):
+            c.take("turn")
+        with self.assertRaises(ValueError):
+            c.take("turn")
+        self.assertTrue(c.failed)
+
     def test_roundtrip(self):
         buffer = io.BytesIO()
         emitter = p.Emitter(buffer,"private")
@@ -257,6 +295,29 @@ class Sessions(PortableBase):
         self.assertEqual(report["qualification"],"HOLD")
         for value in (TEXT,str(self.parent),self.s.head,*self.t.tasks,*self.t.keys,*self.t.requests):
             self.assertNotIn(value,json.dumps(report))
+
+    def test_failed_stream_retains_first_success_and_separate_absence(self):
+        child = self.child
+        def start(*args):
+            proc,channel = child(*args)
+            take = channel.take
+            def read(kind,*rest):
+                if kind=="turn" and len(self.turns)==2:
+                    channel.failed,channel.failure,channel.fault = True,"EOF",None
+                    raise ValueError("HOLD_MISSING_TURN")
+                return take(kind,*rest)
+            channel.take = read
+            return proc,channel
+        with patch.object(s,"child_process",start),self.assertRaisesRegex(ValueError,"HOLD_MISSING_TURN"):
+            self.first()
+        row = self.t.projection()
+        self.assertEqual(row["checks"]["unary"],"MATCH")
+        self.assertEqual(row["checks"]["stream"],"NOT_OBSERVED")
+        self.assertEqual(row["failed_turn"],dict(channel="EOF",owner=None,wire="COMPLETE_FORMAT_ONLY"))
+        self.assertEqual(row["qualification"],"HOLD")
+        self.assertTrue(row["owners"][0]["absent"])
+        self.assertFalse(row["owners"][0]["cleanup_18"])
+        self.assertNotIn(TEXT,json.dumps(row))
 
     def test_shutdown_refusal(self):
         self.failure="shutdown"

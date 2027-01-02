@@ -142,6 +142,7 @@ class Trial:
         self.race = "NOT_OBSERVED"
         self.diagnostic = []
         self.storage = []
+        self.failed_turn = None
 
     def advance_turn(self,channel,session,port,key,kind):
         need(kind in ("unary","stream","cancel"))
@@ -156,7 +157,20 @@ class Trial:
         self.requests.add(rid)
         raw,wire = request(port,key,rid,kind,channel)
         self.stage = kind+"_custody"
-        private = channel.take("turn")
+        try:
+            private = channel.take("turn")
+        except Exception:
+            # Assess the bounded HTTP bytes independently of owner custody.
+            # A syntactically complete reply alone cannot qualify a turn.
+            self.failed_turn = dict(channel=channel.failure, owner=channel.fault,
+                                    wire="UNCONFIRMED")
+            if kind!="cancel":
+                try:
+                    protocol.wire(raw,kind=="stream",False)
+                    self.failed_turn["wire"] = "COMPLETE_FORMAT_ONLY"
+                except Exception:
+                    pass
+            raise
         terminal = terminal_plan(port,key,rid)
         interrupted = kind=="cancel" and terminal["status"]!="PILOT_COMPLETION_RELEASE_PASS"
         if kind!="cancel":
@@ -198,7 +212,7 @@ class Trial:
 
     def session(self,bundle,model,second,launcher,pin):
         import portable_service as service
-        from g21_1r_cleanup_observer import owner_evidence,presence
+        from g21_1r_cleanup_observer import credential_state,presence
         need(len(self.exits)==int(second) and self.sequence.failure is None
              and len(self.sequence.progress)==(4 if second else 0))
         self.stage = "restart" if second else "fresh"
@@ -272,19 +286,27 @@ class Trial:
                 self.refusal = recovery.refusal(before=before,after=recovery.offline(),
                     retained=second and q.read_private()==self.sequence.last,**seen)
             elif session is not None:
-                row = channel.take("BCE_HARNESS_EXIT")
-                trace = q.cleanup.bounded_trace(channel.take("cleanup"))
-                channel.end()
-                state["cleanup_18"] = q.cleanup.observation(trace)==("NONE",True)
-                absent = owner_evidence(row["cleanup"],session,service.safe_chain)["absence_confirmed"]
-                state["absent"] = absent and presence(session,service.safe_chain)=="ABSENT"
-                if ok:
-                    need(row==dict(status="PASS",release="OWNED_JOB_EXIT",cleanup="PASS"))
-                    self.sequence.advance(self.stage,attestation=dict(
-                        cleanup=trace,exit=rc,shutdown=stopped,absent=state["absent"]))
+                credentials_after = credential_state(session, service.safe_chain)
+                directory_after = presence(session, service.safe_chain)
+                state["absent"] = (all(v=="ABSENT" for v in credentials_after.values())
+                                   and directory_after=="ABSENT")
+                if not ok:
+                    state.update(credentials=credentials_after,directory=directory_after)
+                # Never consume more frames after a transport or identity fault.
+                if getattr(channel,"failed",False):
+                    need(not ok)
+                else:
+                    row = channel.take("BCE_HARNESS_EXIT")
+                    trace = q.cleanup.bounded_trace(channel.take("cleanup"))
+                    channel.end()
+                    state["cleanup_18"] = q.cleanup.observation(trace)==("NONE",True)
+                    if ok:
+                        need(row==dict(status="PASS",release="OWNED_JOB_EXIT",cleanup="PASS"))
+                        self.sequence.advance(self.stage,attestation=dict(
+                            cleanup=trace,exit=rc,shutdown=stopped,absent=state["absent"]))
 
     def projection(self):
-        return dict(self.sequence.projection(),first_unconfirmed=self.stage,
+        return dict(self.sequence.projection(),first_unconfirmed=self.stage,failed_turn=self.failed_turn,
                     native=self.native,release=self.release,effect=self.effect,race=self.race,
                     real_dispatches=None if self.native=="ORDER_MATCH" else "UNOBSERVED",
                     startup=self.refusal,owners=self.exits,diagnostic=self.diagnostic,storage=self.storage)

@@ -6,6 +6,12 @@
 
 Restored all production checks, operator and workflow to f0990089c912fb8ce2538ba99b2512462507fe40. Frozen 901 payloads and manifest match the original reconstruction. No remaining job authority. RC and Stable HOLD, Genesis 19/22 (86.4%), G21 0/24.
 
+### Follow-up in Cloud · external operator only
+
+The old owner reduced every monitor exception to a boolean fault. The parent's combined turn check latched failure and then blocked exit evidence. The [updated plan](PORTABLE-CPU-STREAM-PLAN.json) binds a fixed fault vocabulary, separate channel checks, independent HTTP format assessment and post-exit credential and session probes. A valid negative receipt permits only exit and cleanup. Corrupt frames remain terminal. No failed turn may advance or authorize disposal. Four focused fault cases, three affected protocol regressions and the new plan binding passed in Cloud. These checks do not determine the historical failure or qualify Windows.
+
+Keep the unchanged CIM package and production SSD gate. The restored historical workflow retains its previous pins. A separately authorized future job needs a new marker and exact workflow lineage using the stream plan and updated operator. No retry to select a host. Do not infer success on UNSPECIFIED from a run whose opening reported SSD.
+
 ## Temporary SSD exception · Cloud only · production rule restored
 
 From d8e2c1a0cb56fe6fcd4ce4cdf00259586d27e837. Used the [last Windows result](PORTABLE-CPU-CIM-EVIDENCE.json) only for the UNSPECIFIED / UNKNOWN classification. All identities and native boundaries were fixtures. In an isolated Python process the original startup refused HOLD_POLICY_SSD. Allowing UNSPECIFIED at startup alone opened the temporary scope, then lookup refused HOLD_PORTABLE_LOOKUP (HOLD_NO_PRIVATE_SSD_SCOPE). The CPU fence and the read budget independently refused HOLD_PORTABLE_MEDIUM and HOLD_STORE_SCOPE. Missing CPU identity, volume mismatch, missing CIM and HDD stayed refused at startup.

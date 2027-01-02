@@ -46,6 +46,7 @@ def parent_watch(server, stop, fd):
 
 def monitor(server, emit, order, stop):
     """Observe through the original handler, waiting for both lease and worker."""
+    step = "OPEN"
     try:
         ctrl = server.controller
         from g21_portable_controller import Controller
@@ -75,11 +76,23 @@ def monitor(server, emit, order, stop):
                 stop.wait(.025)
             else:
                 return
+            step = "JOIN"
             worker.join(90)
             need(not worker.is_alive())
+            step = "RECEIPT"
             emit("turn",protocol.owner_turn(server,index,order))
     except Exception:
-        emit("fault",False)
+        detail = {"step":step}
+        # Only read terminal data after joining this worker. Never send a task,
+        # request identifier or a free-form reason, even on the private pipe.
+        if step=="RECEIPT":
+            with server.gate, ctrl.lock:
+                task = ctrl.task or {}
+                if server.last==last and ctrl.thread is worker and task.get("id")==last[1]:
+                    detail.update(status=task.get("status"),reason=task.get("reason"),
+                                  release=task.get("release"),phase=ctrl.phase,
+                                  turn=getattr(ctrl.turn,"state",None))
+        emit("fault",protocol.fault_fields(detail))
 
 
 @contextmanager

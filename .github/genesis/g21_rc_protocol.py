@@ -55,11 +55,37 @@ class Emitter:
             self.index += 1
 
 
+# Private owner failures carry no arbitrary strings, exceptions or generated text.
+FAULT_FIELDS = {
+    "step": ("OPEN", "JOIN", "RECEIPT"),
+    "status": (SUCCESS, "HOLD_PILOT", "HOLD_PORTABLE_CUSTODY", "HOLD_RESOURCE_PLAN",
+               "HOLD_CONTROLLER_UNKNOWN", "EXECUTION_PENDING"),
+    "reason": ("HOLD_PORTABLE_MEDIUM", "HOLD_PORTABLE_LOOKUP", "HOLD_POLICY_LOOKUP",
+               "HOLD_GOVERNOR_RESERVATION", "HOLD_COLD_JOB_HEADROOM", "HOLD_PLAN_STALE",
+               "HOLD_NATIVE_STREAM_CONTRACT", "HOLD_STREAM_INCOMPLETE", "HOLD_STREAM_BOUND",
+               "HOLD_STREAM_TIMEOUT", "HOLD_COMPLETION_CONTRACT", "HOLD_CANCELLED",
+               "HOLD_MODEL_PROCESS_EXIT", "HOLD_JOB_ASSIGNMENT", "HOLD_LISTENER_OWNER"),
+    "release": ("NOT_STARTED", "OWNED_JOB_EXIT", "HOLD_RELEASE_UNCONFIRMED",
+                "OWNED_PROCESS_EXIT_UNASSIGNED"),
+    "phase": ("READY", "ADMITTING", "QUARANTINED", "STOPPING", "CLOSED"),
+    "turn": ("ADMITTING", "LOOKUP_VERIFIED", "RUNNING", "VERIFY_RELEASE",
+             "VERIFY_STORAGE", "CUSTODY_CLOSED"),
+}
+
+
+def fault_fields(row):
+    return {k: row[k] if type(row.get(k)) is str and row[k] in allowed else "UNOBSERVED"
+            for k,allowed in FAULT_FIELDS.items()}
+
+
 class Channel:
     def __init__(self, pipe, nonce):
         self.queue = Queue(MAX+1)
         self.index,self.nonce,self.failed = 0,nonce,False
         self.bad_frame = False
+        self.fault = None
+        self.failure = None
+        self.tail = None
         def read():
             try:
                 for row in stream_records(pipe):
@@ -73,18 +99,44 @@ class Channel:
         self.reader.start()
 
     def live(self):
-        need(not self.failed and not self.bad_frame and self.reader.is_alive() and self.queue.empty())
+        need(not self.failed and self.tail is None and not self.bad_frame and self.reader.is_alive() and self.queue.empty())
 
     def take(self, kind, timeout=90):
-        need(not self.failed and not self.bad_frame)
+        need(not self.failed)
         self.failed = True
+        need(self.tail is None or (self.tail != "END" and self.tail == kind))
+        def require(ok, label):
+            if not ok:
+                self.failure = label
+                need(False)
+        require(not self.bad_frame, "FRAME")
+        self.failure = self.failure or "TIMEOUT"
         row = self.queue.get(timeout=timeout)
-        need(row and row[0]==self.nonce and type(row[1]) is int and row[1]==self.index and row[2]==kind)
+        require(row is not None, "EOF")
+        require(row[0]==self.nonce, "NONCE")
+        require(type(row[1]) is int and row[1]==self.index, "INDEX")
+        # A valid negative receipt stops qualification. Only the authenticated
+        # exit and cleanup pair may follow. Never resynchronize a corrupt stream.
+        if kind in ("turn","opened") and row[2]=="fault":
+            detail = row[3]
+            require(type(detail) is dict and detail==fault_fields(detail) and detail["step"]!="UNOBSERVED", "FAULT_SCHEMA")
+            self.fault = fault_fields(detail)
+            self.failure = "OWNER_FAULT"
+            self.tail = "BCE_HARNESS_EXIT"
+            self.index += 1
+            self.failed = False
+            raise ValueError("HOLD_OWNER_FAULT")
+        require(row[2]==kind, "KIND")
+        if self.tail is not None:
+            self.tail = "cleanup" if kind=="BCE_HARNESS_EXIT" else "END"
+        else:
+            self.failure = None
         self.index += 1
         self.failed = False
         return row[3]
 
     def end(self):
+        need(self.tail in (None,"END"))
         self.reader.join(5)
         need(not self.reader.is_alive() and not self.failed and not self.bad_frame and self.queue.get_nowait() is None)
 

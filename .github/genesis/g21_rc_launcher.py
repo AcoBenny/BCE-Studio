@@ -12,7 +12,7 @@ import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
-PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-CIM-PLAN.json"
+PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-STREAM-PLAN.json"
 SOURCE = "5e648ea07d21e35fad7f79f0be2760d8520ab21b"
 MANIFEST = "89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a"
 
