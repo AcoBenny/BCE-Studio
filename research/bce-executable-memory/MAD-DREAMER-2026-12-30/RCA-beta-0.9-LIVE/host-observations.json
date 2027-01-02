@@ -1,0 +1,50 @@
+{
+  "parent": "4d8761d31e2e6f5d58090eec223db3761af6142d",
+  "date": "2027-01-02",
+  "retained_technical_verifications": 244,
+  "release": {
+    "catalog_version": "0.9.0-rc.1",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "release_id_sha256": "25a12fddf98927df595ef206f089175f2fbc0ce88b08ef219ff51798b89a7506",
+    "host_cache_version": "0.9.0-rc.1",
+    "host_loaded_version": "UNKNOWN",
+    "exact_release_match": false,
+    "cache_files_exact": 15,
+    "cache_manifest_equivalence": "PASS; remove generated skills=./skills, canonical encode; candidate SHA256 matches",
+    "receipt": {
+      "class": "CATALOG_AND_EXECUTOR_SOURCE_READBACK",
+      "ref": "fresh personal plugin listing, cached release files compared to ACT package receipt; not native model activation"
+    }
+  },
+  "selector": {
+    "version": "0.9.0-rc.1",
+    "selector": "RCA-AUTO",
+    "mode": "AUTO",
+    "cap": 3,
+    "enabled": true,
+    "assurance": "EXPLICIT_LOCAL_SELECTION_ONLY",
+    "host_activation": "NOT_VERIFIED"
+  },
+  "aegis": {
+    "version": "0.3.3",
+    "module_hashes_match": 6,
+    "module_hashes_total": 6,
+    "guided_coordinator": "AEGIS",
+    "bridge_attachment": "NOT_RUN; existing authorized journal/checkpoint and independently reviewed verifier not demonstrated"
+  },
+  "ai_psychiatry": {
+    "version": "0.6.0",
+    "applied_guided_control": "evidence-gate",
+    "independent_host_control_receipt": "NOT_AVAILABLE"
+  },
+  "host_model_identity": "UNKNOWN",
+  "host_token_usage": "UNKNOWN",
+  "host_action_and_time_caps": "NOT_VERIFIED",
+  "host_context_isolation": "NOT_VERIFIED",
+  "sessions": [],
+  "non_p03_sessions": 0,
+  "p03_session_count": 0,
+  "graphify": "HOLD; command and graphify/graphifyy distributions absent; no CI fallback",
+  "costs_external": 0
+}
