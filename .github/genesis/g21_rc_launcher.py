@@ -12,9 +12,9 @@ import subprocess
 
 HERE = Path(__file__).absolute().parent
 REPO = HERE.parents[1]
-PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-LOCAL-PLAN.json"
-SOURCE = "c7a12d2de76ff24fc9ba52c77e96c58c3bacda68"
-MANIFEST = "430e7f831ebc95db001230d913d24b2a6c49613f47c94e8327a49758cb845a6c"
+PLAN = REPO/"docs/nexus-x10/PORTABLE-CPU-LOOKUP-PLAN.json"
+SOURCE = "44168f9bba9aa784d69560f3fa250e6cc35f7e9d"
+MANIFEST = "b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53"
 
 
 def require(ok):
@@ -95,7 +95,12 @@ def lineage(expected_head, plan_pin):
     for dependency in ("g21_cim_delivery.py","g21_cim_delta.py"):
         key = ":.github/genesis/"+dependency
         require(git("rev-parse","f0990089c912fb8ce2538ba99b2512462507fe40"+key)==git("rev-parse",expected_head+key))
-    recipe = ".github/genesis/g21_trial_delta.py"
+    trial = "c7a12d2de76ff24fc9ba52c77e96c58c3bacda68"
+    git("merge-base","--is-ancestor",trial,SOURCE)
+    for dependency in ("g21_trial_delivery.py","g21_trial_delta.py"):
+        key = ":.github/genesis/"+dependency
+        require(git("rev-parse","6c58db07fe734d1191bfdf194c495d2b47345268"+key)==git("rev-parse",expected_head+key))
+    recipe = ".github/genesis/g21_lookup_delta.py"
     require(git("rev-parse",SOURCE+":"+recipe)==git("rev-parse",expected_head+":"+recipe))
     git("merge-base","--is-ancestor",SOURCE,expected_head)
     targets = [HERE/name for name in check_checkout(plan_pin)] + [PLAN]
@@ -126,7 +131,7 @@ def bootstrap(bundle,model,pin,*,child=False):
         require(not Path(sys.executable).absolute().is_relative_to(bundle))
     paths = check_checkout(pin)
     sys.path.insert(0,str(HERE))
-    import g21_trial_delivery as delivery
+    import g21_lookup_delivery as delivery
     import g21_rc_protocol as protocol
     import g21_rc_session
     import g21_rc_owner
