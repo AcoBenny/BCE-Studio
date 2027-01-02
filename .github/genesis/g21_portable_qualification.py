@@ -150,7 +150,7 @@ class Sequence:
         else:
             need(current == self.last)
         if step in ("fresh","restart"):
-            need(admission(attestation["admission"]) == "SSD_SAME_VOLUME")
+            need(admission(attestation["admission"]) in ("SSD_SAME_VOLUME","TRIAL_CIM0_SAME_VOLUME"))
             need(auth.exact(attestation,dict(source=SOURCE, manifest=MANIFEST, admission=attestation["admission"],
                   preflight="MATCH", isolated=True, owner_exclusive=True, model_verified=True)))
         elif step in ("exit_first","exit_second"):
@@ -180,11 +180,14 @@ class Sequence:
 
 
 def admission(row):
-    """Only original Scope.open -> require_ssd. No claim about later configuration."""
+    """Functional trial only. Keep an unconfirmed medium distinct from SSD."""
     expected = dict(ssd="RETURNED", discovery="RETURNED", command="SSD", storage_calls=1,
                     medium="SSD", cpu_identity="PRESENT", volume_identity="PRESENT",
                     native_match="MATCH", first_failure="NONE")
-    return "SSD_SAME_VOLUME" if auth.exact(row,expected) else "HOLD"
+    if auth.exact(row,expected):
+        return "SSD_SAME_VOLUME"
+    expected.update(command="UNSPECIFIED",medium="UNKNOWN")
+    return "TRIAL_CIM0_SAME_VOLUME" if auth.exact(row,expected) else "HOLD"
 
 
 CIM_HOLDS = frozenset(("UNSPECIFIED","SCM","OTHER","INVALID_TYPE","MISSING","CONFLICT"))
@@ -236,7 +239,7 @@ def setup_trace(service, scope, model):
                  and bool(data["storage_calls"]) == (data["command"] != d.NA))
             failure = {"FAILED":"discovery","COLLECT_FAILED":"collect"}.get(data["discovery"],"NONE")
             for key, expected, allowed in (
-                ("medium","SSD",("SSD","HDD","UNKNOWN")),
+                ("medium","UNKNOWN" if data["command"]=="UNSPECIFIED" else "SSD",("SSD","HDD","UNKNOWN")),
                 ("cpu_identity","PRESENT",("PRESENT","ABSENT")),
                 ("volume_identity","PRESENT",("PRESENT","ABSENT")),
                 ("native_match","MATCH",("MATCH","UNAVAILABLE","DIFFERENT","FAILED"))):

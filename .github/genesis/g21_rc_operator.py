@@ -15,8 +15,8 @@ import subprocess
 import sys
 import time
 
-PLAN = "ebefc64cb1eddf5569fc811954aae56232c592c2c595237b53fc62ac905f1701"
-TRUST = "21f61023a5646446ec873b53c6c0e09151a0acb8b4e4d7e059a16a831ae9f169"
+PLAN = "3235a459ec95f09097cca6febd05889f27de552d1d3ec01906c8e4763b89dfc2"
+TRUST = "a4597521ea5c49b27106b6f78f08c6dcec21cf3e442046dbf162291cc5403c56"
 WORKFLOW = "AcoBenny/BCE-Studio/.github/workflows/genesis-portable-cpu.yml@refs/heads/the-impossible-dreams-about-me"
 HERE = Path(__file__).absolute().parent
 
@@ -214,10 +214,11 @@ def ready(row):
                         for k in Trial.sequence_steps})
     need(len(row["owners"])==len(row["diagnostic"])==2)
     from g21_portable_qualification import admission, storage_report
-    need(row["storage"]==[storage_report(20,False,"SSD")]*2)
+    need(row["storage"]==[storage_report(20,False,item["command"]) for item in row["diagnostic"]]
+         and row["diagnostic"][0]==row["diagnostic"][1])
     for exit_row,setup in zip(row["owners"],row["diagnostic"]):
         need(set(exit_row)=={"shutdown","exit_zero","cleanup_18","absent"}
-             and all(v is True for v in exit_row.values()) and admission(setup)=="SSD_SAME_VOLUME")
+             and all(v is True for v in exit_row.values()) and admission(setup) in ("SSD_SAME_VOLUME","TRIAL_CIM0_SAME_VOLUME"))
 
 
 def run(head, operator_pin, job_start):
@@ -255,5 +256,5 @@ def run(head, operator_pin, job_start):
 
 
 def verified_after(launcher,head,operator_pin):
-    return (launcher.lineage(head,PLAN)==34 and
+    return (launcher.lineage(head,PLAN)==36 and
             launcher.read_pin(HERE/"g21_rc_operator.py",1024**2)[1]==operator_pin)

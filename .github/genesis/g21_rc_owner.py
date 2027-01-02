@@ -108,13 +108,22 @@ def observe_main(service, model, emit, order):
                     state["setup"] = stack.enter_context(q.setup_trace(service,scope,model))
                 finally:
                     sys.settrace(trace)
+                site = []
                 def scope_exit(f,e,value):
+                    if e=="exception":
+                        site.clear()
+                        tb = value[2]
+                        while tb and len(site)<6:
+                            name = os.path.basename(tb.tb_frame.f_code.co_filename)
+                            if name in ("g21_portable_scope.py","g21_policy_store.py","portable_acl.py","portable_manifest.py"):
+                                site.append([name[:-3],tb.tb_lineno])
+                            tb = tb.tb_next
                     if e=="return":
                         try:
                             result = state["setup"].receipt()
                         except Exception:
                             result = None
-                        emit("admission",[result,*state["setup"].progress])
+                        emit("admission",[result,*state["setup"].progress, [] if value is scope else site])
                 return scope_exit
             if frame.f_code is socketserver.BaseServer.serve_forever.__code__:
                 server = frame.f_locals["self"]

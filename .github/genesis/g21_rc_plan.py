@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def plan():
-    inventory = json.loads((HERE.parents[1]/"docs/nexus-x10/PORTABLE-CPU-CIM-INVENTORY.json").read_bytes())
+    inventory = json.loads((HERE.parents[1]/"docs/nexus-x10/PORTABLE-CPU-TRIAL-INVENTORY.json").read_bytes())
     pending = {"g21_rc_trust","g21_rc_launcher","g21_rc_plan","g21_rc_derivation","g21_rc_model"}
     pins = {}
     while pending:
