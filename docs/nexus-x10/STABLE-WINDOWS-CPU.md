@@ -6,6 +6,7 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
+| [Temporary trial 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json) | Windows startup reported SSD. Authentication, real unary, release and one report verified on a separate derivative. | HOLD stream custody, cleanup, restart, cancellation and disposal. No proof for CIM zero. |
 | [Typed CIM](PORTABLE-CPU-CIM-INVENTORY.json) | [Windows 53170181261](PORTABLE-CPU-CIM-EVIDENCE.json) verified the package and model transfer. 20/20 frames in one query. [Plan](PORTABLE-CPU-CIM-PLAN.json). | PARK standard runner. Guest MediaType UNSPECIFIED. HOLD product admission. |
 | [System Storage](PORTABLE-CPU-DISCOVERY-INVENTORY.json) | [Windows 53164972928](PORTABLE-CPU-DISCOVERY-EVIDENCE.json) verified delivery and model transfer. One command returned through JSON with 20/20 markers and a unique association. [External pins](PORTABLE-CPU-DISCOVERY-PLAN.json). | HOLD MEDIA_UNRECOGNIZED. No session or inference. |
 | Storage derivative | [Windows 30 s build](PORTABLE-CPU-STORAGE-EVIDENCE.json) passed lineage, verified delivery, staging and model supply. 1,813 stable reads with 50 differing ctimes. Single storage command timed out before the first session. | HOLD SSD. Identify the blocking operation before a new execution decision. |

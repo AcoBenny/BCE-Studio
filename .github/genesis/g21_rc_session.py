@@ -8,7 +8,7 @@ from types import FunctionType
 
 import g21_rc_protocol as protocol
 from g21_rc_protocol import q, need, probe
-import g21_trial_delivery as delivery
+import g21_cim_delivery as delivery
 import g21_rc_recovery as recovery
 
 # Reuse the historical sequence with the new lineage in private function globals.
@@ -142,7 +142,6 @@ class Trial:
         self.race = "NOT_OBSERVED"
         self.diagnostic = []
         self.storage = []
-        self.scope_sites = []
 
     def advance_turn(self,channel,session,port,key,kind):
         need(kind in ("unary","stream","cancel"))
@@ -218,24 +217,15 @@ class Trial:
         state = dict(shutdown=False,exit_zero=False,cleanup_18=False,absent=False)
         self.exits.append(state)
         try:
-            diagnosis,frames,refused,sites = channel.take("admission")
-            need(type(sites) is list and len(sites)<=6 and all(
-                name in ("g21_portable_scope","g21_policy_store","portable_acl","portable_manifest")
-                and type(line) is int and 0<line<5000 for name,line in sites))
-            self.scope_sites = sites
+            diagnosis,frames,refused = channel.take("admission")
             self.diagnostic.append(sanitized(diagnosis))
             self.storage.append(q.storage_report(frames,refused,diagnosis["command"]))
-            if q.admission(diagnosis) not in ("SSD_SAME_VOLUME","TRIAL_CIM0_SAME_VOLUME"):
+            if q.admission(diagnosis)!="SSD_SAME_VOLUME":
                 self.stage = "admission_"+diagnosis["first_failure"]
                 early = self.diagnostic[-1].get("ssd")=="RAISED"
                 raise ValueError("HOLD_ADMISSION")
-            if second:
-                need(self.diagnostic[0]==self.diagnostic[1])
             self.stage = "storage_markers"
             need(frames==len(q.FRAMES) and not refused)
-            if sites:
-                self.stage = "private_scope"
-                raise ValueError("HOLD_PRIVATE_SCOPE")
             self.stage = "credentials"
             session,port,key,control,sid = credentials(channel.take("BCE_HARNESS_READY",215))
             self.stage = "open_restart" if second else "open_fresh"
@@ -297,7 +287,7 @@ class Trial:
         return dict(self.sequence.projection(),first_unconfirmed=self.stage,
                     native=self.native,release=self.release,effect=self.effect,race=self.race,
                     real_dispatches=None if self.native=="ORDER_MATCH" else "UNOBSERVED",
-                    startup=self.refusal,owners=self.exits,diagnostic=self.diagnostic,storage=self.storage,scope_sites=self.scope_sites)
+                    startup=self.refusal,owners=self.exits,diagnostic=self.diagnostic,storage=self.storage)
 
 
 def sanitized(row):
@@ -314,7 +304,7 @@ def sanitized(row):
     failure = {"FAILED":"discovery","COLLECT_FAILED":"collect"}.get(row["discovery"],"NONE")
     if row["discovery"]=="RETURNED":
         need(row["medium"]==(row["command"] if row["command"] in ("SSD","HDD") else "UNKNOWN"))
-    for name,value in (("medium","UNKNOWN" if row["command"]=="UNSPECIFIED" else "SSD"),("cpu_identity","PRESENT"),
+    for name,value in (("medium","SSD"),("cpu_identity","PRESENT"),
                        ("volume_identity","PRESENT"),("native_match","MATCH")):
         if failure=="NONE":
             need(row[name]!=d.NA)

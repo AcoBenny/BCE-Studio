@@ -1,8 +1,10 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Single hosted Windows CPU trial · no SSD qualification
+## Windows CPU · first unary completion verified · HOLD stream custody
 
-From f0990089c912fb8ce2538ba99b2512462507fe40. One authorized 30-minute standard Windows job. [Separate inventory](PORTABLE-CPU-TRIAL-INVENTORY.json) and [launcher pins](PORTABLE-CPU-TRIAL-PLAN.json). Only typed zero may continue as UNKNOWN on a matched native volume. No inference on discovery errors. No retries. Restore the original gates and workflow after this experiment. RC and Stable HOLD.
+[Run 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json), job 164914716285, marker ce030bbd015cc2d306e3eb845e5f6cab01699cd0. One authorized job, no retry or artifacts. The temporary derivative reported SSD with matching volume at startup, so the opening did not exercise the CIM-zero exception. Package, model, authenticated preflight, real unary, native release and one independently bound advisory report matched. Streaming returned HTTP 200 with the expected request and content type. The private turn check failed at g21_rc_protocol.py line 82 before terminal validation. The owner accepted shutdown and exited unsuccessfully. The latched channel prevented independent cleanup verification. No restart, cancellation or disposal. No claim for the frozen candidate or UNSPECIFIED.
+
+Restored all production checks, operator and workflow to f0990089c912fb8ce2538ba99b2512462507fe40. Frozen 901 payloads and manifest match the original reconstruction. No remaining job authority. RC and Stable HOLD, Genesis 19/22 (86.4%), G21 0/24.
 
 ## Temporary SSD exception · Cloud only · production rule restored
 

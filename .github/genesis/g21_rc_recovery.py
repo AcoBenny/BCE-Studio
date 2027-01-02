@@ -5,7 +5,7 @@ import re
 from types import MappingProxyType
 
 import g21_portable_qualification as q
-import g21_trial_delivery as delivery
+import g21_cim_delivery as delivery
 
 SESSION = re.compile("BCE-Genesis-Harness-[0-9a-f]{32}")
 ABSENT = {"api":"ABSENT","owner":"ABSENT"}
