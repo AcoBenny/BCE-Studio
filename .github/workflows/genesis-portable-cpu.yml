@@ -2,7 +2,7 @@ name: Genesis Portable CPU 901 consolidated qualification
 on:
   push:
     branches: [the-impossible-dreams-about-me]
-    paths: [docs/nexus-x10/genesis-portable-cpu-local.request]
+    paths: [docs/nexus-x10/genesis-portable-cpu-lookup.request]
 permissions:
   contents: read
 concurrency:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   qualify:
-    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-LOCAL')
+    if: github.repository == 'AcoBenny/BCE-Studio' && github.event.repository.private == false && github.ref == 'refs/heads/the-impossible-dreams-about-me' && github.run_attempt == 1 && contains(github.event.head_commit.message, 'GENESIS-PORTABLE-CPU-901-LOOKUP')
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,15 +30,15 @@ jobs:
           from pathlib import Path
           start = time.monotonic()
           env = os.environ
-          base = '47490eefdfc56d4b05893788acab585e2b3ecee3'
-          source = 'c7a12d2de76ff24fc9ba52c77e96c58c3bacda68'
-          manifest = '430e7f831ebc95db001230d913d24b2a6c49613f47c94e8327a49758cb845a6c'
-          plan = '4e4a2bcc21d670b5a65aa7c6399cc71d6f703a11f20912dd8614a1644842b8ab'
-          trust = '0e7574d7061cc47b29b5719ed47c2e87bce80e5a30ae161ed256ec24c455b589'
-          operator = 'dd4eb0986238cfab4c33aea750e8347cccf66db02f15aa716e8c71b044f6b937'
+          base = '2a528e995c1f489770f05694cb243989dbdb4d7b'
+          source = '44168f9bba9aa784d69560f3fa250e6cc35f7e9d'
+          manifest = 'b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53'
+          plan = '2c4eea4267cae3d4b3c152b06e5a4fded3f815cc6819560027606391bf6ff8fb'
+          trust = '8ccb9a9a3bf0cf99404902d0ec155602c935222f3dd012dc51e1472acd3c1d6b'
+          operator = '5ffac3920ba01f920280d9bd529794c76b936ccca1a538063d9fb74a57d6027e'
           branch = 'the-impossible-dreams-about-me'
           workflow = '.github/workflows/genesis-portable-cpu.yml'
-          marker = 'docs/nexus-x10/genesis-portable-cpu-local.request'
+          marker = 'docs/nexus-x10/genesis-portable-cpu-lookup.request'
           entry = '.github/genesis/g21_rc_operator.py'
           repo = 'AcoBenny/BCE-Studio'
           def need(ok):
@@ -68,12 +68,12 @@ jobs:
               need(graphs and all(k.startswith('docs/graphify/') for k in graphs))
               need(Path(marker).read_bytes()==('\n'.join((before,base,source,manifest,operator))+'\n').encode())
               need(not git('status','--porcelain') and git('config','core.autocrlf')=='false')
-              for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-LOCAL-INVENTORY.json'):
+              for path in (workflow,marker,entry,'docs/nexus-x10/PORTABLE-CPU-LOOKUP-INVENTORY.json'):
                   need(git('hash-object','--no-filters',path)==git('rev-parse',head+':'+path))
               pinned('.github/genesis/g21_rc_trust.py',trust)
-              pinned('docs/nexus-x10/PORTABLE-CPU-LOCAL-PLAN.json',plan)
-              inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-LOCAL-INVENTORY.json',
-                  'b6a2671345ebfbc2d15cb533b0a9aa095067cac1d6b2cd2e0f83d0947c1b9400'))
+              pinned('docs/nexus-x10/PORTABLE-CPU-LOOKUP-PLAN.json',plan)
+              inventory = json.loads(pinned('docs/nexus-x10/PORTABLE-CPU-LOOKUP-INVENTORY.json',
+                  '3c2e80cb91426b768fd5b58422f7ada1db8cb65b425699d6cd928b6f2287b46c'))
               need(inventory['manifest_sha256']==manifest and inventory['source']==source
                    and inventory['payloads']==901 and inventory['model_included'] is False)
               path = Path(entry).absolute()
@@ -125,14 +125,14 @@ jobs:
               # Only parent call sites. No worker tracing, frame data or exception text in logs.
               sites = {str(Path('.github/genesis/g21_'+name+'.py').absolute()).casefold():name
                        for name in ('rc_custody','rc_launcher','rc_operator','rc_session','rc_protocol',
-                                    'trial_delivery','trial_delta','cim_delivery','cim_delta','discovery_delivery','discovery_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
+                                    'lookup_delivery','lookup_delta','trial_delivery','trial_delta','cim_delivery','cim_delta','discovery_delivery','discovery_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery')}
               sites.update({k+'.py':k for k in ('portable_manifest','portable_acl','g21_portable_scope')})
               faults = []
               observed = dict(python=list(sys.version_info[:3]), milestones=[])
               milestones = {('portable_candidate','prepare'):'parent', ('rc_delivery','prepare'):'rc_parent',
-                            ('discovery_delivery','prepare'):'discovery_parent', ('trial_delivery','prepare'):'derived',
+                            ('discovery_delivery','prepare'):'discovery_parent', ('lookup_delivery','prepare'):'derived',
                             ('rc_custody','primitives'):'acl_known_folder',
-                            ('rc_custody','materialize'):'written', ('trial_delivery','verify'):'verified',
+                            ('rc_custody','materialize'):'written', ('lookup_delivery','verify'):'verified',
                             ('rc_custody','enroll_model'):'model', ('rc_custody','stage'):'staged'}
               def trace(frame,event,arg):
                   name = sites.get(frame.f_code.co_filename.casefold())
@@ -153,7 +153,7 @@ jobs:
                       if frame.f_locals['opened'][0][-1]!=frame.f_locals['before'][-1]:
                           observed['distinct_ctimes'] = observed.get('distinct_ctimes',0)+1
                   if event=='exception' and arg[0] not in (StopIteration,GeneratorExit):
-                      if name not in ('trial_delivery','trial_delta','cim_delivery','cim_delta','discovery_delivery','discovery_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
+                      if name not in ('lookup_delivery','lookup_delta','trial_delivery','trial_delta','cim_delivery','cim_delta','discovery_delivery','discovery_delta','rc_delivery','rc_derivation','portable_candidate','cpu_delivery') and arg[0] is FileNotFoundError:
                           return trace
                       kind = {ValueError:'CHECK', FileNotFoundError:'MISSING', KeyError:'KEY',
                               AttributeError:'ATTRIBUTE', ImportError:'IMPORT', SyntaxError:'SYNTAX', MemoryError:'MEMORY', TypeError:'TYPE',

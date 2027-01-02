@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · one authorized Windows qualification of repeated lookup
+
+Base 2a528e995c1f489770f05694cb243989dbdb4d7b · [37 inputs and plan](PORTABLE-CPU-LOOKUP-PLAN.json) · [inventory](PORTABLE-CPU-LOOKUP-INVENTORY.json). One public standard Windows x64 job, maximum 30 minutes. Keep the approved local CPU typed CIM zero exception with UNKNOWN and identity checks. One pinned temporary model after verified delivery. At most three requests, one authenticated cancellation, owned temporary disposal only on verified custody. No retry, publication or promotion. Reuse 53295836693 for its prior scope only.
+
 ## Portable CPU · repeated lock correction in Cloud · HOLD Windows, RC and Stable
 
 [Source plan](PORTABLE-CPU-LOOKUP-PLAN.json) at 09157d624aa0f94da9948b0926f7c76f595e753b · [inventory](PORTABLE-CPU-LOOKUP-INVENTORY.json) · [Romanian guide](PORTABLE-CPU-RO.md). Derived from the 901-file trial at c7a12d2de76ff24fc9ba52c77e96c58c3bacda68. New source 44168f9bba9aa784d69560f3fa250e6cc35f7e9d, manifest b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53. 896 files unchanged, five changes confined to the generated tree (lock guard, failure codes, two dependency pins and README). Original BCE, G16.9R and earlier candidates unchanged. No model or package published. External operator 5ffac3920ba01f920280d9bd529794c76b936ccca1a538063d9fb74a57d6027e, 37 input pins plus plan. Existing workflow remains bound to the spent marker. No job authority left.
