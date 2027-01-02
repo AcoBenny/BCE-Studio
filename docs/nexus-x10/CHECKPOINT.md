@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Portable CPU · local CIM-zero admission and unary PASS · HOLD second lookup
+
+[Run 53295836693, job 165050334472](https://github.com/AcoBenny/BCE-Studio/actions/runs/53295836693/job/165050334472) · [sanitized evidence](PORTABLE-CPU-LOCAL-EVIDENCE.json). Marker 6c58db07fe734d1191bfdf194c495d2b47345268. Typed UNSPECIFIED remained UNKNOWN, CPU and volume present, native volume matched. Authentication and one real unary turn passed with OWNED_JOB_EXIT and one independent report. HTTP 200 on the second request preceded HOLD_PORTABLE_LOOKUP, NOT_STARTED and quarantine. No native stream completion, restart or cancellation. Shutdown accepted. Nonzero exit, both credential paths and the session directory present, cleanup unverified, disposal withheld. No claim about contents or subsequent VM destruction. One public standard job consumed, no retry or artifacts. Do not infer the inner cause or apply it retroactively to 53253106837.
+
 ## Portable CPU · approved local storage policy
 
 [Plan](PORTABLE-CPU-LOCAL-PLAN.json) at 47490eefdfc56d4b05893788acab585e2b3ecee3 · [inventory](PORTABLE-CPU-LOCAL-INVENTORY.json). Reuse the exact separate derivative from 53253106837 with the corrected stream operator from the last checkpoint. The frozen SSD candidate remains unchanged. Prefer SSD. The local CPU route also accepts typed CIM UInt16 zero with a unique mapping, native volume identity and matching volumes. Record UNKNOWN. No admission for HDD, SCM, missing, inconsistent, ambiguous or failed discovery. Security checks and resource limits remain in force. Only advisory observations, no policy promotion.

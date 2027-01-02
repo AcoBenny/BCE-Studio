@@ -1,0 +1,176 @@
+{
+  "schema": "BCE-PORTABLE-CPU-LOCAL-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "start": "616159a18b4abd05ee513197e1b5dc711c7bcb7c",
+  "base": "47490eefdfc56d4b05893788acab585e2b3ecee3",
+  "source": "c7a12d2de76ff24fc9ba52c77e96c58c3bacda68",
+  "manifest": "430e7f831ebc95db001230d913d24b2a6c49613f47c94e8327a49758cb845a6c",
+  "plan": "4e4a2bcc21d670b5a65aa7c6399cc71d6f703a11f20912dd8614a1644842b8ab",
+  "trust": "0e7574d7061cc47b29b5719ed47c2e87bce80e5a30ae161ed256ec24c455b589",
+  "operator": "dd4eb0986238cfab4c33aea750e8347cccf66db02f15aa716e8c71b044f6b937",
+  "run": 53295836693,
+  "job": 165050334472,
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "5ad00421ae04b95d35620c02194a162df4ec3b2b",
+  "workflow_sha256": "0033dc9b764cc6841188f90d273d8040c9aaeddd96cfb158ee98cd513a0ffaf3",
+  "graph_parent": "d67843a98afbdbeafed048df2c27e54225a03aef",
+  "marker": "6c58db07fe734d1191bfdf194c495d2b47345268",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-local.request",
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53295836693/job/165050334472",
+  "inventory_sha256": "b6a2671345ebfbc2d15cb533b0a9aa095067cac1d6b2cd2e0f83d0947c1b9400",
+  "payloads": 901,
+  "parent_manifest": "89d22955ce1bda818f11f8febb7e1757d6cffa491b4869515d16d82eebbc313a",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "timeout_minutes": 30,
+  "jobs": 1,
+  "retry": false,
+  "attempt": 1,
+  "remaining_jobs": 0,
+  "artifacts": 0,
+  "conclusion": "failure",
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "rc_parent",
+        "discovery_parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 1813,
+      "distinct_ctimes": 46
+    },
+    "PARENT_SITES": [
+      [
+        "rc_protocol",
+        128,
+        "CHECK"
+      ],
+      [
+        "rc_session",
+        161,
+        "CHECK"
+      ],
+      [
+        "rc_protocol",
+        171,
+        "CHECK"
+      ],
+      [
+        "rc_session",
+        169,
+        "CHECK"
+      ],
+      [
+        "rc_session",
+        260,
+        "CHECK"
+      ],
+      [
+        "rc_launcher",
+        206,
+        "CHECK"
+      ]
+    ],
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "NOT_OBSERVED",
+        "disposed": "NOT_OBSERVED",
+        "exit_first": "NOT_OBSERVED",
+        "exit_second": "NOT_OBSERVED",
+        "fresh": "MATCH",
+        "restart": "NOT_OBSERVED",
+        "stream": "NOT_OBSERVED",
+        "unary": "MATCH"
+      },
+      "diagnostic": [
+        {
+          "command": "UNSPECIFIED",
+          "cpu_identity": "PRESENT",
+          "discovery": "RETURNED",
+          "first_failure": "NONE",
+          "medium": "UNKNOWN",
+          "native_match": "MATCH",
+          "ssd": "RETURNED",
+          "storage_calls": 1,
+          "volume_identity": "PRESENT"
+        }
+      ],
+      "disposal": "WITHHELD",
+      "effect": "UNOBSERVED",
+      "failed_turn": {
+        "channel": "OWNER_FAULT",
+        "owner": {
+          "phase": "QUARANTINED",
+          "reason": "HOLD_PORTABLE_LOOKUP",
+          "release": "NOT_STARTED",
+          "status": "HOLD_PORTABLE_CUSTODY",
+          "step": "RECEIPT",
+          "turn": "VERIFY_RELEASE"
+        },
+        "wire": "UNCONFIRMED"
+      },
+      "first_unconfirmed": "stream_custody",
+      "native": "NOT_OBSERVED",
+      "owners": [
+        {
+          "absent": false,
+          "cleanup_18": false,
+          "credentials": {
+            "api": "PRESENT",
+            "owner": "PRESENT"
+          },
+          "directory": "PRESENT",
+          "exit_zero": false,
+          "shutdown": true
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": "UNOBSERVED",
+      "release": "UNOBSERVED",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": null,
+      "storage": [
+        {
+          "entered": "UNOBSERVED",
+          "first_unconfirmed": "NONE",
+          "frames": 20,
+          "last_return": "json",
+          "rejected": "NONE"
+        }
+      ]
+    },
+    "HOLD": "operator"
+  },
+  "assessment": {
+    "storage": "Local CPU exception exercised. Typed CIM UInt16 0. No SSD claim.",
+    "startup_authentication": "MATCH",
+    "unary": "One completed native CPU inference, bound response, OWNED_JOB_EXIT and one independently verified advisory observation.",
+    "stream": "HTTP 200 and stream header matched. Owner refused lookup before native stream process creation. No successful completion receipt.",
+    "first_failed_guard": "g21_portable_store.Store.lookup composite HOLD_PORTABLE_LOOKUP. Inner predicate not recorded.",
+    "owner": "Turn failed before process creation. Quarantine precludes original cleanup. Shutdown accepted, nonzero exit. Both credential paths and the session directory present at inspection.",
+    "restart": "NOT_RUN",
+    "cancellation": "NOT_RUN",
+    "cleanup": "HOLD",
+    "retention_after_exit": "UNCONFIRMED",
+    "disposal": "WITHHELD",
+    "rc": "HOLD",
+    "stable": "HOLD"
+  }
+}
