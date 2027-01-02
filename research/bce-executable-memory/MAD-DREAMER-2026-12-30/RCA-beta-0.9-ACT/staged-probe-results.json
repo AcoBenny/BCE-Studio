@@ -1,0 +1,116 @@
+{
+  "qualification": "LOCAL_EXECUTOR_ONLY",
+  "fresh_processes": 2,
+  "separate_fixture_sqlite_stores": 2,
+  "canary_cross_leak": false,
+  "chatgpt_session_isolation": "NOT_VERIFIED",
+  "runs": [
+    {
+      "alpha_sha256": "b1f21b73de60f6933cc159aa0192fd9da440d8e61ebac8717c0ddbba543e26f7",
+      "bridge_sha256": "4b682a7e187c6939e9cb4444e31b072b8c7d0dfcd9afdaa7a6e9140b82567374",
+      "evidence_class": "LOCAL_FIXTURE_ONLY",
+      "graph_records": 1,
+      "host_skill_auto_activation": "NOT_VERIFIED",
+      "local_memory_records": [
+        "opaque synthetic canary withheld"
+      ],
+      "model_sessions": 0,
+      "pid": 6,
+      "plugin_candidate": "0.9.0-rc.1",
+      "selector": {
+        "assurance": "EXPLICIT_LOCAL_SELECTION_ONLY",
+        "cap": 3,
+        "enabled": true,
+        "host_activation": "NOT_VERIFIED",
+        "mode": "AUTO",
+        "selector": "RCA-AUTO",
+        "version": "0.9.0-rc.1"
+      },
+      "steps": [
+        {
+          "ace_remaining": 4,
+          "ace_reserved": 0,
+          "best_score": 0,
+          "checkpoint": "9ff2579813819fa183d6199b06650a50fd7895ee0c068ac23c46e77ea3ff3be6",
+          "decision": "CONTINUE",
+          "final_acceptance": false,
+          "mandatory_remaining": 2,
+          "rca_cap": 3,
+          "rca_spent": 0
+        },
+        {
+          "ace_remaining": 3,
+          "ace_reserved": 1,
+          "best_score": 2,
+          "checkpoint": "8a66c381bac657b9a949ebf8ef8fd02749d7a2d3ee4434b301f5c7abc254bc45",
+          "decision": "CONTINUE",
+          "final_acceptance": false,
+          "mandatory_remaining": 1,
+          "rca_cap": 3,
+          "rca_spent": 1
+        },
+        {
+          "ace_remaining": 2,
+          "ace_reserved": 2,
+          "best_score": 2,
+          "checkpoint": "87b0de53de96e590d4adc9f1dfa73343dc287d235e26039f2289aea236608d47",
+          "decision": "HOLD_UNRESOLVED",
+          "final_acceptance": false,
+          "mandatory_remaining": 1,
+          "rca_cap": 3,
+          "rca_spent": 2
+        },
+        {
+          "ace_remaining": 1,
+          "ace_reserved": 3,
+          "best_score": 3,
+          "checkpoint": "deac957bf891ad891d9a8d9b28343b2ab65c722e10b7d20b626f19f9ace728ea",
+          "decision": "READY_FOR_AEGIS_REVIEW",
+          "final_acceptance": false,
+          "mandatory_remaining": 0,
+          "rca_cap": 3,
+          "rca_spent": 3
+        }
+      ],
+      "tokens": "UNKNOWN"
+    },
+    {
+      "alpha_sha256": "b1f21b73de60f6933cc159aa0192fd9da440d8e61ebac8717c0ddbba543e26f7",
+      "bridge_sha256": "4b682a7e187c6939e9cb4444e31b072b8c7d0dfcd9afdaa7a6e9140b82567374",
+      "evidence_class": "LOCAL_FIXTURE_ONLY",
+      "graph_records": 1,
+      "host_skill_auto_activation": "NOT_VERIFIED",
+      "local_memory_records": [
+        "opaque synthetic canary withheld"
+      ],
+      "model_sessions": 0,
+      "pid": 7,
+      "plugin_candidate": "0.9.0-rc.1",
+      "selector": {
+        "assurance": "EXPLICIT_LOCAL_SELECTION_ONLY",
+        "cap": 0,
+        "enabled": false,
+        "host_activation": "NOT_VERIFIED",
+        "mode": "0",
+        "selector": "RCA-OFF",
+        "version": "0.9.0-rc.1"
+      },
+      "steps": [
+        {
+          "ace_remaining": 4,
+          "ace_reserved": 0,
+          "best_score": 0,
+          "checkpoint": "b4527099b053e71e1dd99b74bc4bc01d90786da7a99d5038b2ec6e3096fdb8ac",
+          "decision": "OFF",
+          "final_acceptance": false,
+          "mandatory_remaining": 2,
+          "rca_cap": 0,
+          "rca_spent": 0
+        }
+      ],
+      "tokens": "UNKNOWN"
+    }
+  ],
+  "model_sessions": 0,
+  "p03_sessions": 0
+}

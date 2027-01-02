@@ -1,0 +1,41 @@
+{
+  "candidate_version": "0.9.0-rc.1",
+  "archive_sha256": "bfda6c4a032d74389a35cebe0e3e99ca2cca53e2226fe75f26d9274e9c7e41a1",
+  "files": 16,
+  "existing_preserved": 6,
+  "changed": [
+    ".codex-plugin/plugin.json",
+    "skills/rca-experimental/SKILL.md"
+  ],
+  "added": [
+    "plugin.json",
+    "skills/rca-experimental/RCA-alpha-0.2/adaptive.py",
+    "skills/rca-experimental/RCA-beta-0.9/bridge.py",
+    "skills/rca-experimental/RCA-beta-0.9/interface-pins.json",
+    "skills/rca-experimental/RCA-experimental-0.1.1/governor.py",
+    "skills/rca-experimental/activate.py",
+    "skills/rca-experimental/agents/openai.yaml",
+    "skills/rca-experimental/fixture_probe.py"
+  ],
+  "file_sha256": {
+    ".codex-plugin/plugin.json": "a15c38e044851c1cb67e54b55c98e6eb39c74d3bb1054cbb3033cae4c8ec378e",
+    "plugin.json": "20bf895549eaac0c80ba3a327dbe0e66ca242a19df2aed9b44c22c76c6861b9a",
+    "skills/rca-experimental/RCA-alpha-0.2/adaptive.py": "b1f21b73de60f6933cc159aa0192fd9da440d8e61ebac8717c0ddbba543e26f7",
+    "skills/rca-experimental/RCA-beta-0.9/bridge.py": "4b682a7e187c6939e9cb4444e31b072b8c7d0dfcd9afdaa7a6e9140b82567374",
+    "skills/rca-experimental/RCA-beta-0.9/interface-pins.json": "5d5f4dab25bb3b91448d38e908a6cd00c490664cc8ea83eb2792c0a38762860c",
+    "skills/rca-experimental/RCA-experimental-0.1.1/governor.py": "4047b31605c6aabf7cd86cc00f0c3abbc40bb324d8490222af405277ccb3acbf",
+    "skills/rca-experimental/SKILL.md": "6d6562ef8a5b392dfce5616094a56463e0e715199ad3d374efca56de8a531d7d",
+    "skills/rca-experimental/activate.py": "caf19596866faa43b3ffbfb25cca352e0bc755190b57979b163cf89fc9455ce1",
+    "skills/rca-experimental/agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+    "skills/rca-experimental/fixture_probe.py": "56d9feb7b88c5210b5a9585bb830fe90fa9eaa5d8d7c163e8f7ace3274a462ea",
+    "skills/rca-experimental/governor.py": "4047b31605c6aabf7cd86cc00f0c3abbc40bb324d8490222af405277ccb3acbf",
+    "skills/rca-experimental/persistence.py": "6e8b175490deb253c7bd242b437791c1f52e975b67e1c1cc50e8329f3d655925",
+    "skills/rca-experimental/test-results.txt": "eecbeeea427d35c2ac35862d4ebcdf7e4cf97797869c308ecd1492ab9f190fb2",
+    "skills/rca-experimental/test_governor.py": "adc4b275a62b10e382abeaa006c542dcd5dc1c5d561d254cf26b64b43ff75b0b",
+    "skills/rca-experimental/test_hardening.py": "c0064bab4d7bed4c4c7861c7c1f547494aedfeebb6da3601bc617eaf0a844e89",
+    "skills/rca-experimental/test_persistence.py": "64b5ddde7af04ce8565a8332732ba9c8eb0da83b24ea6489f029854f28b1a8bf"
+  },
+  "upload": "NOT_RUN",
+  "installation": "NOT_RUN",
+  "host_activation": "NOT_VERIFIED"
+}
