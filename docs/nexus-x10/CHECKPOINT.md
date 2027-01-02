@@ -1,5 +1,11 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Temporary SSD exception · Cloud only · production rule restored
+
+From d8e2c1a0cb56fe6fcd4ce4cdf00259586d27e837. Used the [last Windows result](PORTABLE-CPU-CIM-EVIDENCE.json) only for the UNSPECIFIED / UNKNOWN classification. All identities and native boundaries were fixtures. In an isolated Python process the original startup refused HOLD_POLICY_SSD. Allowing UNSPECIFIED at startup alone opened the temporary scope, then lookup refused HOLD_PORTABLE_LOOKUP (HOLD_NO_PRIVATE_SSD_SCOPE). The CPU fence and the read budget independently refused HOLD_PORTABLE_MEDIUM and HOLD_STORE_SCOPE. Missing CPU identity, volume mismatch, missing CIM and HDD stayed refused at startup.
+
+With that exception extended in memory to the CPU guard, read-only lookup, budget and observation path, two fixture reports were saved without promotion and matched after reopening and a turn without completion. No Windows, model, inference, cancellation or release evidence. No SSD assertion. Original refusal reproduced after restoration, all 901 payload hashes matched the frozen manifest. No persistent exception or workflow change. Real qualification, RC and Stable HOLD. Genesis 19/22 (86.4%), G21 0/24.
+
 ## Private Windows qualification · HOLD host eligibility · PARK execution
 
 From 9d346154d308f3a1bf3ea252fc6f912189325cfa. Preserve the [901-file candidate](PORTABLE-CPU-CIM-INVENTORY.json), [two-session plan](PORTABLE-CPU-CIM-PLAN.json) and [UNSPECIFIED decision](PORTABLE-CPU-CIM-EVIDENCE.json). No eligible host demonstrated. No operator, workflow or payload change. No purchase, runner registration or job authorized. RC and Stable HOLD. Genesis 19/22 (86.4%), G21 0/24.
