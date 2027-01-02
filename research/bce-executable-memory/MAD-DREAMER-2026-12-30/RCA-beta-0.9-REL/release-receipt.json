@@ -1,0 +1,47 @@
+{
+  "parent": "e0d98725cf6689d21b8e42998ff951371060ae18",
+  "target_name": "rca-experimental",
+  "old_release_sha256": "b5387fc01d20aef97db5e0c10432c8204b71a2a5d31cc8850dcb754f005ecb90",
+  "new_release_sha256": "25a12fddf98927df595ef206f089175f2fbc0ce88b08ef219ff51798b89a7506",
+  "identity_unchanged": true,
+  "before": {
+    "version": "0.1.1",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "source_match": 8,
+    "sources": 8
+  },
+  "after": {
+    "version": "0.9.0-rc.1",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "files": 16,
+    "exact_readback": 15,
+    "equivalent_generated_manifest": 1,
+    "compatibility_manifest_delta": {
+      "added_field": "skills",
+      "value": "./skills"
+    },
+    "missing_files": 0,
+    "size_limited_files": 0
+  },
+  "sharing_audience_endpoint": {
+    "before_http_status": 400,
+    "after_http_status": 400,
+    "full_audience": "NOT_VERIFIED",
+    "sharing_change_requested": false,
+    "sharing_change_performed": false
+  },
+  "guarded_update": "SUCCESS",
+  "expected_release_id_used": true,
+  "catalog_readback": "PASS",
+  "archive_sha256": "bfda6c4a032d74389a35cebe0e3e99ca2cca53e2226fe75f26d9274e9c7e41a1",
+  "archive_files": 16,
+  "candidate_receipt_exact": true,
+  "cloud_skill_source": "EXACT_MATCH",
+  "executor_cache": "0.1.1",
+  "executor_candidate_cache_exists": false,
+  "live_non_p03_sessions": 0,
+  "p03_sessions": 0,
+  "graphify": "HOLD"
+}
