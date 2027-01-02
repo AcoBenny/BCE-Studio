@@ -1,0 +1,191 @@
+{
+  "schema": "BCE-PORTABLE-CPU-LOOKUP-WINDOWS-1",
+  "repository": "AcoBenny/BCE-Studio",
+  "branch": "the-impossible-dreams-about-me",
+  "start": "2a528e995c1f489770f05694cb243989dbdb4d7b",
+  "base": "2a528e995c1f489770f05694cb243989dbdb4d7b",
+  "source": "44168f9bba9aa784d69560f3fa250e6cc35f7e9d",
+  "manifest": "b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53",
+  "plan": "2c4eea4267cae3d4b3c152b06e5a4fded3f815cc6819560027606391bf6ff8fb",
+  "trust": "8ccb9a9a3bf0cf99404902d0ec155602c935222f3dd012dc51e1472acd3c1d6b",
+  "operator": "5ffac3920ba01f920280d9bd529794c76b936ccca1a538063d9fb74a57d6027e",
+  "run": 53307679963,
+  "job": 165087522814,
+  "workflow": ".github/workflows/genesis-portable-cpu.yml",
+  "workflow_commit": "d0f9f870f8e3cae00df48ff3bef8db3f705adb3f",
+  "workflow_sha256": "6253ebb7282e132267a71e930d544c2550417a8efe425ad6a0411969a5488967",
+  "graph_parent": "d6967a339cc041b26fb805c0627cbcb4ae6be9da",
+  "marker": "84468d6ff817e8008c9f535c6b3fbfb2eff53c6e",
+  "marker_path": "docs/nexus-x10/genesis-portable-cpu-lookup.request",
+  "url": "https://github.com/AcoBenny/BCE-Studio/actions/runs/53307679963/job/165087522814",
+  "inventory_sha256": "3c2e80cb91426b768fd5b58422f7ada1db8cb65b425699d6cd928b6f2287b46c",
+  "payloads": 901,
+  "parent_manifest": "430e7f831ebc95db001230d913d24b2a6c49613f47c94e8327a49758cb845a6c",
+  "runner": "windows-2022",
+  "architecture": "X64",
+  "host": "github-hosted",
+  "timeout_minutes": 30,
+  "jobs": 1,
+  "retry": false,
+  "attempt": 1,
+  "remaining_jobs": 0,
+  "artifacts": 0,
+  "conclusion": "success",
+  "observed": {
+    "LINEAGE": "MATCH",
+    "ARCHIVE": "MATCH",
+    "OBSERVED": {
+      "python": [
+        3,
+        12,
+        10
+      ],
+      "milestones": [
+        "parent",
+        "rc_parent",
+        "discovery_parent",
+        "derived",
+        "acl_known_folder",
+        "written",
+        "verified",
+        "model",
+        "staged"
+      ],
+      "stable_reads": 4528,
+      "distinct_ctimes": 91
+    },
+    "RESULT": {
+      "authority": false,
+      "checks": {
+        "cancel": "MATCH",
+        "disposed": "MATCH",
+        "exit_first": "MATCH",
+        "exit_second": "MATCH",
+        "fresh": "MATCH",
+        "restart": "MATCH",
+        "stream": "MATCH",
+        "unary": "MATCH"
+      },
+      "diagnostic": [
+        {
+          "command": "SSD",
+          "cpu_identity": "PRESENT",
+          "discovery": "RETURNED",
+          "first_failure": "NONE",
+          "medium": "SSD",
+          "native_match": "MATCH",
+          "ssd": "RETURNED",
+          "storage_calls": 1,
+          "volume_identity": "PRESENT"
+        },
+        {
+          "command": "SSD",
+          "cpu_identity": "PRESENT",
+          "discovery": "RETURNED",
+          "first_failure": "NONE",
+          "medium": "SSD",
+          "native_match": "MATCH",
+          "ssd": "RETURNED",
+          "storage_calls": 1,
+          "volume_identity": "PRESENT"
+        }
+      ],
+      "disposal": "MATCH",
+      "effect": "HOLD_UNKNOWN_EFFECT",
+      "failed_turn": null,
+      "first_unconfirmed": "NONE",
+      "native": "ORDER_MATCH",
+      "owners": [
+        {
+          "absent": true,
+          "cleanup_18": true,
+          "exit_zero": true,
+          "shutdown": true
+        },
+        {
+          "absent": true,
+          "cleanup_18": true,
+          "exit_zero": true,
+          "shutdown": true
+        }
+      ],
+      "qualification": "HOLD",
+      "race": "NOT_OBSERVED",
+      "real_dispatches": null,
+      "release": "OWNED_JOB_EXIT",
+      "scope": "STRUCTURAL_ONLY",
+      "startup": null,
+      "storage": [
+        {
+          "entered": "UNOBSERVED",
+          "first_unconfirmed": "NONE",
+          "frames": 20,
+          "last_return": "json",
+          "rejected": "NONE"
+        },
+        {
+          "entered": "UNOBSERVED",
+          "first_unconfirmed": "NONE",
+          "frames": 20,
+          "last_return": "json",
+          "rejected": "NONE"
+        }
+      ]
+    }
+  },
+  "assessment": {
+    "scope": "Live two-owner Windows service scenario only. Derived from the successful pinned workflow, the unmodified operator projection above and the checks required by each MATCH. No release authority.",
+    "first_failed_guard": "NONE",
+    "storage": "SSD reported at both owner admissions. Native volumes matched. The typed zero exception was not exercised. No physical hardware claim.",
+    "startup_authentication": "Private Rapid CPU service, exclusive owner and separate API and owner credentials. Valid loopback model and capability replies. Missing and owner credentials refused on API, foreign Origin refused.",
+    "model": "SmolLM2-135M-Instruct Q8_0, 144811072 bytes, SHA-256 40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357. Temporary model only.",
+    "profile": {
+      "context": 512,
+      "threads": 2,
+      "max_tokens": 64,
+      "seed": 1,
+      "temperature": 0,
+      "job_cap_bytes": 838860800
+    },
+    "session_1": "One real unary and one real streaming completion. One native attempt and one dispatch each. Authenticated wire results bound to individual joined workers and independent snapshots. Same lock object, second lookup required before process creation. Two new advisory reports in total. OWNED_JOB_EXIT for both.",
+    "session_2": "Same private store across owner restart within this job. New credentials and session. One native attempt. Nonterminal SSE content before the authenticated cancel. Owned process live, event set and consumed before native return. HTTP 202 STOP_REQUESTED. HOLD_CANCELLED with no success or DONE. HOLD_PILOT, unknown inference effect, null dispatch count. Empty Job and closed handles. No third report.",
+    "cleanup": [
+      {
+        "session": 1,
+        "owner_exit": 0,
+        "operations_passed": 18,
+        "api_credential": "ABSENT",
+        "owner_credential": "ABSENT",
+        "session_directory": "ABSENT"
+      },
+      {
+        "session": 2,
+        "owner_exit": 0,
+        "operations_passed": 18,
+        "api_credential": "ABSENT",
+        "owner_credential": "ABSENT",
+        "session_directory": "ABSENT"
+      }
+    ],
+    "retention": "Same lock, two reports, DPAPI chain and seal through both owner exits, restart, cancellation and verified disposal. No cross-job persistence claim.",
+    "disposal": "Normal disposition of owned temporary objects by handle, verified package and temporary model absence. Persistent data excluded.",
+    "causality": "The second lookup passed on this candidate. Different ctimes during delivery reads do not establish the old lock failure cause.",
+    "rc": "HOLD_DELIVERY. Direct CMD startup, probe and stop from a cleanly extracted ZIP not exercised by this service job.",
+    "stable": "HOLD"
+  },
+  "cloud_package": {
+    "filename": "BCE-Genesis-PortableCPU-44168f9-Windows-x64.zip",
+    "bytes": 64468128,
+    "sha256": "4254c77ab5fd09ef9415f7dbf1f6ae3d0381ae7693ec9dfaef1076db4b5f1d0b",
+    "manifest_sha256": "b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53",
+    "zip_entries": 902,
+    "crc_and_content": "MATCH",
+    "byte_match_previous_cloud_zip": true,
+    "packager_sha256": "a3c762cdd3ef36dad4c406eee4d2c5fe680d1722cf10eff1375dc468d5af0df7",
+    "romanian_guide_sha256": "a694669f38cad50a7ac68d87bc660e831a4e06ca76e9eacba281eea89a0bd39b",
+    "sha256sums_sha256": "5e17085a365813710834132a1f119db547b2cab5b0ada6233ab3fcb1ef2c0bc3",
+    "model_included": false,
+    "published": false,
+    "cmd_execution": "NOT_RUN"
+  }
+}

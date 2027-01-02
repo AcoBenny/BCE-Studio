@@ -1,10 +1,19 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
-## Portable CPU · one authorized Windows qualification of repeated lookup
+## Portable CPU · PASS Windows service · HOLD RC delivery and Stable
 
-Base 2a528e995c1f489770f05694cb243989dbdb4d7b · [37 inputs and plan](PORTABLE-CPU-LOOKUP-PLAN.json) · [inventory](PORTABLE-CPU-LOOKUP-INVENTORY.json). One public standard Windows x64 job, maximum 30 minutes. Keep the approved local CPU typed CIM zero exception with UNKNOWN and identity checks. One pinned temporary model after verified delivery. At most three requests, one authenticated cancellation, owned temporary disposal only on verified custody. No retry, publication or promotion. Reuse 53295836693 for its prior scope only.
+[Run 53307679963, job 165087522814](https://github.com/AcoBenny/BCE-Studio/actions/runs/53307679963/job/165087522814) succeeded on the [lookup build](PORTABLE-CPU-LOOKUP-INVENTORY.json). [Sanitized results](PORTABLE-CPU-LOOKUP-EVIDENCE.json) · [source plan](PORTABLE-CPU-LOOKUP-PLAN.json) · [acceptance matrix](STABLE-WINDOWS-CPU.md). Marker 84468d6ff817e8008c9f535c6b3fbfb2eff53c6e. One authorized public standard Windows x64 job consumed. No retry, artifact or further job authority. No paid operation requested. Cumulative billing unverified.
 
-## Portable CPU · repeated lock correction in Cloud · HOLD Windows, RC and Stable
+- Admission reported SSD with matching native volume in both owners. One storage command and all 20 markers at each startup. The approved CPU UNKNOWN path was not exercised. No inference about earlier runners.
+- First owner authenticated the session, completed unary and streaming turns, reused the lock and passed the second lookup before dispatch. Two independently verified advisory reports. The earlier stream blockage is resolved for this build. The prior lock timestamp cause remains unproved.
+- Second owner reopened the same private state with fresh credentials in this job. Live nonterminal SSE preceded one authenticated cancellation. HTTP 202 STOP_REQUESTED and HOLD_CANCELLED without success or DONE. HOLD_PILOT, HOLD_UNKNOWN_EFFECT and explicit null real_dispatches preserved. OWNED_JOB_EXIT, empty Job and closed handles. No replay.
+- Both exits returned zero with 18/18 cleanup each. API credential, owner credential and session directory absent at both exits. Same lock, two reports and protected chain retained after restart, cancellation and verified temporary package/model disposal. No cross-job claim. No failed predicate. The external operator has no release authority, so its original STRUCTURAL_ONLY and HOLD projection remains intact.
+
+[Private Cloud assembly](../../.github/genesis/g21_lookup_package.py) · [Romanian guide](PORTABLE-CPU-RO.md). ZIP SHA-256 4254c77ab5fd09ef9415f7dbf1f6ae3d0381ae7693ec9dfaef1076db4b5f1d0b, byte-identical to prior staging, 901 payloads plus the manifest, no GGUF. The inventory records its original build-time scope. No ZIP or model committed. Original BCE, G16.9R and historical candidates unchanged.
+
+**Next delivery gate** after separate authorization only. Use this exact ZIP on clean Windows, verify extraction, tamper rejection on an isolated copy, and actual Start, Probe and Stop CMD entry points. The service job used the private interpreter and HTTP directly. Do not repeat inference, streaming or cancellation for that check. Stable still requires the named client, recovery, retention management, G00/G21, independent assessment and owner approval. Genesis 19/22 (86.4%), G01/G15/G21 open, G21 0/24. Physical qualification deferred.
+
+## Historical · repeated lock correction before the Windows run
 
 [Source plan](PORTABLE-CPU-LOOKUP-PLAN.json) at 09157d624aa0f94da9948b0926f7c76f595e753b · [inventory](PORTABLE-CPU-LOOKUP-INVENTORY.json) · [Romanian guide](PORTABLE-CPU-RO.md). Derived from the 901-file trial at c7a12d2de76ff24fc9ba52c77e96c58c3bacda68. New source 44168f9bba9aa784d69560f3fa250e6cc35f7e9d, manifest b682829864b695f628e0ee80753f06a2d72bc67b83524409b1cb759fa486ec53. 896 files unchanged, five changes confined to the generated tree (lock guard, failure codes, two dependency pins and README). Original BCE, G16.9R and earlier candidates unchanged. No model or package published. External operator 5ffac3920ba01f920280d9bd529794c76b936ccca1a538063d9fb74a57d6027e, 37 input pins plus plan. Existing workflow remains bound to the spent marker. No job authority left.
 

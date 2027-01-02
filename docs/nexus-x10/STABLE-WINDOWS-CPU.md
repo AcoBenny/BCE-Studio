@@ -1,12 +1,13 @@
 # Product 1 Windows x64 CPU acceptance matrix
 
-## Current decision · HOLD_RC and HOLD_STABLE
+## Current decision · PASS Windows service · HOLD_RC delivery · HOLD_STABLE
 
 See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Windows inventory](PORTABLE-CPU-RC-INVENTORY.json), [storage derivative](PORTABLE-CPU-STORAGE-INVENTORY.json) and [previous external inputs](PORTABLE-CPU-STORAGE-PLAN.json). Historical plans are scoped to their original commits.
 
 | Decision | Evidence now | Still required |
 | --- | --- | --- |
-| [Repeated lookup](PORTABLE-CPU-LOOKUP-INVENTORY.json) | Cloud build, new lock guard, private fault codes, [staged package and controls](PORTABLE-CPU-RO.md). | HOLD Windows. Confirm repeated lookup, clean shutdown and remaining functional gates on this exact derivative. No release. |
+| [Repeated lookup 53307679963](PORTABLE-CPU-LOOKUP-EVIDENCE.json) | Same 901-file candidate in both sessions. SSD and volume match, authenticated refusals, unary and complete stream, repeated lookup, two reports, fresh credentials and verified restart. Active cancellation and release, 18/18 cleanup twice, credentials absent, retained inventory unchanged through disposal. | PASS for this live service scenario only. Cancellation effect unknown. No CPU CIM zero, physical SSD or cross-job persistence claim. |
+| [Private Windows package](PORTABLE-CPU-RO.md) | [Offline assembly](../../.github/genesis/g21_lookup_package.py) reproduces 64,468,128 bytes. CRC and identical contents for 901 files and manifest. Private Python, three CMD files, notices and no model. | Windows used the verified materialized tree and service entry. The final ZIP and CMD files have not been launched on Windows. |
 | [Local CPU 53295836693](PORTABLE-CPU-LOCAL-EVIDENCE.json) | Same trial derivative, corrected stream operator. CIM 0 remained UNKNOWN, volume and CPU identity, authentication, unary, release and one report matched. | HOLD at second lookup before streaming dispatch. Quarantined. Both credential paths still present on exit. No restart, cancellation or disposal. |
 | [Stream qualification 53293168244](PORTABLE-CPU-STREAM-EVIDENCE.json) | Frozen 901 build, lineage and model verified. One Storage collection, 20/20 markers. Guest UNSPECIFIED. Both credentials never created. | PARK this host path. No new streaming, restart, cancellation, cleanup or disposal evidence. |
 | [Temporary trial 53253106837](PORTABLE-CPU-TRIAL-EVIDENCE.json) | Windows startup reported SSD. Authentication, real unary, release and one report verified on a separate derivative. | HOLD stream custody, cleanup, restart, cancellation and disposal. No proof for CIM zero. |
@@ -16,14 +17,14 @@ See [pre-RC review and operating proposal](PORTABLE-CPU-PRE-RC.md), [previous Wi
 | Previous Windows delivery | [Corrected run](PORTABLE-CPU-CORRECTED-EVIDENCE.json) passed lineage, G16.9R input, 901 payloads, staging ACL and model transfer. 1,813 stable reads, including 42 with distinct ctimes. | HOLD service admission. Verified model bytes alone cannot establish GGUF runtime compatibility. |
 | Retention | [Private preservation](PORTABLE-CPU-ARCHIVE.md) checked on 45 synthetic Cloud cases. Exact source and copy, binding and 32-report stop. [Separate source pins](PORTABLE-CPU-ARCHIVE-PLAN.json) outside the 901 payloads. | HOLD actual preservation. Need a protected destination, independent fresh tip, Windows security evidence and explicitly approved generation management. |
 | Recovery | Stopped-state triage only. A matching copy still embeds original IDs. No compatible fallback is approved. | HOLD recovery and rollback. Rehearse interrupted transitions and identity rebinding with synthetic data. Require proof of key recovery, controlled revocation, restart, migration and rollback before Stable. |
-| Release Candidate | HOLD. Local CPU admitted. Only the unary turn completed. | Successful repeated lookup, streaming and second report, two clean exits including credential removal, restart, native cancellation, release, disposal and final retention on one qualified build. |
-| Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Frozen build, named client, authorized retention management, revocation and interrupted-state recovery, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
+| Release Candidate | Functional scenario complete. Delivery HOLD. | Independently verify the exact ZIP on clean Windows, reject modified input before execution, start with an explicit local GGUF, probe and stop through the packaged commands. Require clean exit and removal of credentials. |
+| Stable Windows CPU | HOLD. Quota stops admission. No formal independent sign-off. | Qualified frozen distribution, named client, controlled refusals and recovery, authorized retention management, revocation, approved migration and rollback, matched G00 quality and resources, independent evaluation and owner approval. |
 | G21 | 0/24 complete pairs. [G00 v1.1](G00-V1.1.md) resolved the prospective N3 input collision only. | Tokenizer, controls, calibration, matched mixed evaluation and independent review. The 10× goal remains separate. |
 | Physical qualification | PARK. Genesis 19/22 (86.4%). G01, G15 and G21 remain open. | Independent physical host, weak CPU control and GPU evidence after separate authorization. No owner laptop before Stable. |
 
 ## Current qualification decision
 
-SSD remains preferred. The separate [local CPU trial](PORTABLE-CPU-LOCAL-INVENTORY.json) admits a uniquely associated typed CIM zero only with native volume and CPU identity. UNKNOWN stays UNKNOWN. This does not qualify hardware or change the strict SSD build. Stop on unverified custody, preserve state and keep credentials private. No automatic replay.
+The [lookup candidate](PORTABLE-CPU-LOOKUP-INVENTORY.json) retains the approved CPU-only storage policy. SSD remains preferred. The [local CPU trial](PORTABLE-CPU-LOCAL-INVENTORY.json) admits a uniquely associated typed CIM zero only with native volume and CPU identity. UNKNOWN stays UNKNOWN. This does not qualify hardware or change the strict SSD build. Stop on unverified custody, preserve state and keep credentials private. No automatic replay.
 
 ## Prior strict SSD decision
 
