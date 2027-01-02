@@ -1,5 +1,9 @@
 # The Impossible Dreams About Me — BCE NEXUS X10
 
+## Single hosted Windows CPU trial · no SSD qualification
+
+From f0990089c912fb8ce2538ba99b2512462507fe40. One authorized 30-minute standard Windows job. [Separate inventory](PORTABLE-CPU-TRIAL-INVENTORY.json) and [launcher pins](PORTABLE-CPU-TRIAL-PLAN.json). Only typed zero may continue as UNKNOWN on a matched native volume. No inference on discovery errors. No retries. Restore the original gates and workflow after this experiment. RC and Stable HOLD.
+
 ## Temporary SSD exception · Cloud only · production rule restored
 
 From d8e2c1a0cb56fe6fcd4ce4cdf00259586d27e837. Used the [last Windows result](PORTABLE-CPU-CIM-EVIDENCE.json) only for the UNSPECIFIED / UNKNOWN classification. All identities and native boundaries were fixtures. In an isolated Python process the original startup refused HOLD_POLICY_SSD. Allowing UNSPECIFIED at startup alone opened the temporary scope, then lookup refused HOLD_PORTABLE_LOOKUP (HOLD_NO_PRIVATE_SSD_SCOPE). The CPU fence and the read budget independently refused HOLD_PORTABLE_MEDIUM and HOLD_STORE_SCOPE. Missing CPU identity, volume mismatch, missing CIM and HDD stayed refused at startup.
