@@ -14,7 +14,7 @@ import time
 from types import ModuleType
 import uuid
 
-import g21_cim_delivery as delivery
+import g21_trial_delivery as delivery
 from g21_rc_protocol import need, probe, q
 
 MODEL = q.cleanup.MODEL

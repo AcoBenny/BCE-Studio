@@ -8,7 +8,7 @@ from types import FunctionType
 
 import g21_rc_protocol as protocol
 from g21_rc_protocol import q, need, probe
-import g21_cim_delivery as delivery
+import g21_trial_delivery as delivery
 import g21_rc_recovery as recovery
 
 # Reuse the historical sequence with the new lineage in private function globals.
@@ -234,10 +234,12 @@ class Trial:
             diagnosis,frames,refused = channel.take("admission")
             self.diagnostic.append(sanitized(diagnosis))
             self.storage.append(q.storage_report(frames,refused,diagnosis["command"]))
-            if q.admission(diagnosis)!="SSD_SAME_VOLUME":
+            if q.admission(diagnosis) not in ("SSD_SAME_VOLUME","TRIAL_CIM0_SAME_VOLUME"):
                 self.stage = "admission_"+diagnosis["first_failure"]
                 early = self.diagnostic[-1].get("ssd")=="RAISED"
                 raise ValueError("HOLD_ADMISSION")
+            if second:
+                need(self.diagnostic[0]==self.diagnostic[1])
             self.stage = "storage_markers"
             need(frames==len(q.FRAMES) and not refused)
             self.stage = "credentials"
@@ -326,7 +328,7 @@ def sanitized(row):
     failure = {"FAILED":"discovery","COLLECT_FAILED":"collect"}.get(row["discovery"],"NONE")
     if row["discovery"]=="RETURNED":
         need(row["medium"]==(row["command"] if row["command"] in ("SSD","HDD") else "UNKNOWN"))
-    for name,value in (("medium","SSD"),("cpu_identity","PRESENT"),
+    for name,value in (("medium","UNKNOWN" if row["command"]=="UNSPECIFIED" else "SSD"),("cpu_identity","PRESENT"),
                        ("volume_identity","PRESENT"),("native_match","MATCH")):
         if failure=="NONE":
             need(row[name]!=d.NA)
